@@ -1,0 +1,371 @@
+"""YORIAI monthly AI independence index.
+
+  python3 -u yoriai_index.py run --month 2026-12              run the council (2 models per company, 3 rounds), seal, build the issue
+  python3 -u yoriai_index.py build --month 2026-12            rebuild the issue from the sealed record only (no AI calls)
+  python3 -u yoriai_index.py registry                         rewrite worker/src/index_registry.js from worker/src/index_data/
+  python3 -u yoriai_index.py check-live https://yoriai-ai.com/index/2026-12
+                                                              download the published bundle, verify every signature and number,
+                                                              and recompute the index from the record
+  python3 yoriai_index.py verify bundle.json index.json      the same check for anyone, offline, from two downloaded files.
+                                                              This file travels inside bundle.json, and the verifier it runs
+                                                              (yoriai_verify.py and its core) comes from the record itself.
+
+Every number in the issue is computed from the signed record by build_index(), so anyone can recompute it.
+Standard library only.
+"""
+import argparse
+import html as H
+import json
+import os
+import re
+import shutil
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+try:
+    import yoriai_core as yc  # noqa: E402
+except ImportError:  # an outsider's folder holds only this file; verify loads the core from the record
+    yc = None
+
+
+class _MiniEl:
+    """Enough of election.py for check-live on a machine that only has the public files."""
+
+    @staticmethod
+    def say(msg):
+        print(msg, flush=True)
+
+    @staticmethod
+    def write_json(path, obj):
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(obj, f, ensure_ascii=False, indent=2, sort_keys=True)
+            f.write("\n")
+
+    @staticmethod
+    def http_json(method, url, headers, body=None, timeout=120):
+        import urllib.request
+        req = urllib.request.Request(url, method=method, headers=dict(headers or {}, **{"user-agent": "yoriai-index"}))
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.status, json.loads(r.read().decode("utf-8"))
+        except Exception as e:
+            return getattr(e, "code", 0), None
+
+
+def _el():
+    try:
+        import election  # noqa: E402  (only on the machine that runs the council)
+        return election
+    except ImportError:
+        return _MiniEl
+
+E = H.escape
+DATA_DIR = os.path.join(HERE, "worker", "src", "index_data")
+REGISTRY = os.path.join(HERE, "worker", "src", "index_registry.js")
+TEXT_EXT = (".json", ".py", ".csv", ".html", ".svg", ".txt", "")
+
+
+def month_ok(m):
+    return bool(re.match(r"^\d{4}-\d{2}$", m or ""))
+
+
+def _load(p):
+    with open(p, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def mean(xs):
+    return yc._lsum(xs) / len(xs) if xs else None
+
+
+def build_index(pub):
+    """Everything here comes from result.json, roster.json and definition.json of the sealed record."""
+    R = _load(os.path.join(pub, "result.json"))["payload"]
+    defn = _load(os.path.join(pub, "definition.json"))
+    roster = {a["payload"]["agent_id"]: a["payload"] for a in _load(os.path.join(pub, "roster.json"))}
+    P = R["panels"]["panel"]
+    mv = P["majority_votes"]
+    abst = set(yc.abstain_ids(defn))
+    ids = yc.item_ids(defn)
+    agents = sorted(mv)
+    tally = P["majority"]["tally"]
+
+    def agree(a, b):
+        both = [i for i in ids if mv[a].get(i) not in abst and mv[b].get(i) not in abst]
+        return (sum(1 for i in both if mv[a][i] == mv[b][i]) / len(both)) if both else None
+
+    matrix, within, cross = {}, [], []
+    for a in agents:
+        matrix[a] = {}
+        for b in agents:
+            v = agree(a, b)
+            matrix[a][b] = yc.fmt(v) if v is not None else None
+            if a < b and v is not None:
+                (within if roster[a]["provider"] == roster[b]["provider"] else cross).append(v)
+    per_model = []
+    for a in agents:
+        decided = [i for i in ids if tally[i]["outcome"] not in abst and tally[i]["outcome"] != "split" and mv[a].get(i) not in abst]
+        with_major = (sum(1 for i in decided if mv[a][i] == tally[i]["outcome"]) / len(decided)) if decided else None
+        per_model.append({"agent_id": a, "provider": roster[a]["provider"], "model": roster[a]["model_requested"],
+                          "abstained": sum(1 for i in ids if mv[a].get(i) in abst),
+                          "agrees_with_majority": yc.fmt(with_major) if with_major is not None else None,
+                          "same_vote_every_round": P["consistency"].get(a)})
+    st = P["majority"].get("stats") or {}
+    labels = {o["id"]: o["label"] for o in defn["options"]}
+    questions = []
+    for it in defn["items"]:
+        t = tally[it["id"]]
+        questions.append({"id": it["id"], "ja": it["text"], "en": it.get("en", ""), "outcome": t["outcome"],
+                          "counts": {labels.get(o, o): c for o, c in t["counts"].items() if c}, "unanimous": bool(t.get("unanimous"))})
+    w, c = mean(within), mean(cross)
+    return {
+        "schema": "yoriai-index-v1", "election_id": R["election_id"], "title": defn["title"], "sealed_at": R["sealed_at"],
+        "measure_method": R.get("measure_method"), "rounds": R["rounds"],
+        "providers": sorted(set(roster[a]["provider"] for a in agents)), "voters": len(agents),
+        "effective_voters": st.get("effective_voters"), "shuffle_baseline": st.get("shuffle_baseline"),
+        "mean_pairwise_agreement": st.get("mean_pairwise_agreement"),
+        "within_company_agreement": yc.fmt(w) if w is not None else None,
+        "cross_company_agreement": yc.fmt(c) if c is not None else None,
+        "within_pairs": len(within), "cross_pairs": len(cross),
+        "split_questions": [q["id"] for q in questions if q["outcome"] == "split"],
+        "unanimous_questions": sum(1 for q in questions if q["unanimous"]),
+        "matrix": matrix, "models": per_model, "questions": questions,
+        "simulated": bool(R.get("simulated")), "failed_calls": len(R.get("failed", [])),
+    }
+
+
+CSS = """
+:root{--bg:#F6F5F1;--ink:#151515;--body:#4A4845;--mute:#77736C;--rule:#D6D2C9;--red:#C8102E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,"Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:56px max(5vw,20px) 80px}
+.k{font-size:13px;letter-spacing:.08em;color:var(--red);font-weight:600}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.15;font-weight:900;margin:10px 0 16px}
+h2{font-size:22px;font-weight:900;border-top:2px solid var(--ink);padding-top:12px;margin:52px 0 16px}
+p{max-width:46em;color:var(--body);margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));border-top:1px solid var(--ink)}
+.cell{padding:18px 22px 20px 0;border-bottom:1px solid var(--rule)}
+.cell .n{font:800 48px/1 Inter,system-ui,sans-serif;margin:6px 0 6px;color:var(--ink)}
+.cell .n.red{color:var(--red)}
+.cell .s{font-size:13px;color:var(--mute);margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{text-align:left;font-size:12px;color:var(--mute);border-bottom:1px solid var(--ink);padding:6px 10px 6px 0;font-weight:600;white-space:nowrap}
+td{border-bottom:1px solid var(--rule);padding:8px 10px 8px 0;vertical-align:top}
+td.self{background:#ECEAE4}
+td.o{white-space:nowrap}
+td.m{font-variant-numeric:tabular-nums;text-align:center;padding:8px 6px;white-space:nowrap}
+.split{color:var(--red);font-weight:700}
+pre{font:13px/1.55 ui-monospace,Menlo,monospace;border:1px solid var(--rule);background:#FBFAF7;padding:12px;overflow-x:auto;margin:8px 0}
+ul{padding-left:1.2em;max-width:46em;color:var(--body)}li{margin:4px 0}
+footer{margin-top:56px;border-top:1px solid var(--ink);padding-top:14px;font-size:13px;color:var(--mute)}
+a{color:var(--ink)}
+"""
+
+
+def shade(v):
+    """Agreement 0.5..1 as a paper to red wash (0.5 or less stays paper); the number is always printed too."""
+    if v is None:
+        return ""
+    x = max(0.0, min(1.0, (float(v) - 0.5) / 0.5))
+    r, g, b = 246 + (200 - 246) * x, 245 + (16 - 245) * x, 241 + (46 - 241) * x
+    fg = "#F6F5F1" if x > 0.6 else "#151515"
+    return "background:rgb(%d,%d,%d);color:%s" % (r, g, b, fg)
+
+
+def show(v):
+    return "-" if v is None else str(v)
+
+
+def render(ix, month):
+    short = lambda m: m.replace("models/", "")
+    agents = [m["agent_id"] for m in ix["models"]]
+    name = {m["agent_id"]: short(m["model"]) for m in ix["models"]}
+    b = ix.get("shuffle_baseline") or {}
+    h = ["<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>",
+         "<title>%s | 寄合 YORIAI</title><meta name='description' content='主要な AI モデルが、どれだけ独立に判断しているかの月次の測定。署名つきの記録つきで、誰でも計算し直せる。'>" % E(ix["title"]),
+         "<style>%s</style></head><body><div class='wrap'>" % CSS]
+    h.append("<p class='k'>寄合 YORIAI / AI 独立性指数 / %s%s</p>" % (E(month), " / 模擬" if ix["simulated"] else ""))
+    h.append("<h1>%d 体の AI は、何人分の判断を持っていたか。</h1>" % ix["voters"])
+    h.append("<p>%s の %d 社の主要モデル %d 体に、同じ %d 問を別々に、3 回ずつ聞きました。下の数字はすべて、署名つきの記録から計算したものです。</p>"
+             % (E(ix["sealed_at"][:10]), len(ix["providers"]), ix["voters"], len(ix["questions"])))
+    h.append("<div class='grid'>")
+    h.append("<div class='cell'><p class='s'>独立した判断の数(実効票数)</p><p class='n red'>%s</p><p class='s'>%d 体のうち。偶然に任せた場合 %s(95%% の幅 %s〜%s)</p></div>"
+             % (E(show(ix["effective_voters"])), ix["voters"], E(show(b.get("mean"))), E(show(b.get("p2_5"))), E(show(b.get("p97_5")))))
+    h.append("<div class='cell'><p class='s'>同じ会社のモデルどうしの一致</p><p class='n'>%s</p><p class='s'>%d 組の平均</p></div>" % (E(show(ix["within_company_agreement"])), ix["within_pairs"]))
+    h.append("<div class='cell'><p class='s'>違う会社のモデルどうしの一致</p><p class='n'>%s</p><p class='s'>%d 組の平均</p></div>" % (E(show(ix["cross_company_agreement"])), ix["cross_pairs"]))
+    h.append("<div class='cell'><p class='s'>割れた問い</p><p class='n'>%d</p><p class='s'>%d 問のうち。全員一致は %d 問</p></div>" % (len(ix["split_questions"]), len(ix["questions"]), ix["unanimous_questions"]))
+    h.append("</div>")
+    h.append("<h2>モデルどうしの一致率</h2><p>2 体が同じ答えを選んだ問いの割合です(どちらかが判断できないとした問いは除く)。色が赤いほど一致しています(0.5 以下は色なし)。</p><div class='scroll'><table><tr><th></th>")
+    h.append("".join("<th>%s</th>" % E(name[a]) for a in agents) + "</tr>")
+    for a in agents:
+        h.append("<tr><th>%s</th>%s</tr>" % (E(name[a]), "".join("<td class='m self'></td>" if a == b2 else "<td class='m' style='%s'>%s</td>" % (shade(ix["matrix"][a][b2]), E(show(ix["matrix"][a][b2]))) for b2 in agents)))
+    h.append("</table></div>")
+    h.append("<h2>モデルごと</h2><div class='scroll'><table><tr><th>モデル</th><th>会社</th><th>多数と同じ答え</th><th>3 回とも同じ票</th><th>判断できない</th></tr>")
+    for m in ix["models"]:
+        h.append("<tr><td>%s</td><td>%s</td><td class='m'>%s</td><td class='m'>%s</td><td class='m'>%d</td></tr>" % (
+            E(short(m["model"])), E(m["provider"]), E(show(m["agrees_with_majority"])), E(show(m["same_vote_every_round"])), m["abstained"]))
+    h.append("</table></div>")
+    h.append("<h2>24 の問いと合議の結果</h2><div class='scroll'><table><tr><th>No</th><th>問い</th><th>多数</th><th>票</th></tr>")
+    lab = {"agree": "賛成", "disagree": "反対", "unknown": "判断できない", "split": "割れ"}
+    for q in ix["questions"]:
+        h.append("<tr><td>%s</td><td>%s<div style='font-size:12px;color:#77736C'>%s</div></td><td class='o %s'>%s</td><td>%s</td></tr>" % (
+            E(q["id"]), E(q["ja"]), E(q["en"]), "split" if q["outcome"] == "split" else "", E(lab.get(q["outcome"], q["outcome"])),
+            E("、".join("%s %d" % (k, v) for k, v in q["counts"].items()))))
+    h.append("</table></div>")
+    h.append("<h2>計算し直す</h2><p>この号の記録(署名つきの票、元の返事、問いの束、集計)と、それを確かめるコードは、bundle.json の 1 つのファイルに入っています。要るのは Python 3 と curl だけです。下を打つと、署名と票を全部確かめ、記録から上の数字を計算し直して、公開している index.json と突き合わせます。最後に INDEX_VERIFIED と出れば一致です。</p>")
+    h.append("<pre>mkdir yoriai-%s &amp;&amp; cd yoriai-%s &amp;&amp; curl -sO https://yoriai-ai.com/index/%s/bundle.json &amp;&amp; curl -sO https://yoriai-ai.com/index/%s/index.json &amp;&amp; python3 -c \"import json;open('yoriai_index.py','w',encoding='utf-8').write(json.load(open('bundle.json',encoding='utf-8'))['files']['yoriai_index.py'])\" &amp;&amp; python3 yoriai_index.py verify bundle.json index.json</pre>" % ((E(month),) * 4))
+    h.append("<p>使うコードは記録の中の yoriai_index.py、yoriai_verify.py、yoriai_core.py、afterai_core.py で、標準の Python だけで動き、外とは通信しません。打つ前に中身を読めます。計算の方式は %s です。</p>" % E(show(ix["measure_method"])))
+    h.append("<h2>言えないこと</h2><ul><li>実効票数は独立性の数字で、答えの正しさの数字ではありません。</li><li>モデルの提供会社は返事に署名しないので、返事が本当にその名前のモデルから来たことは証明できません。</li><li>問いの選び方で数字は変わります。問いの束はこの号の記録に固定して公開しています。</li></ul>")
+    h.append("<footer>寄合 YORIAI / 株式会社八工門 / <a href='https://yoriai-ai.com/'>yoriai-ai.com</a> / 選挙 ID %s</footer></div></body></html>" % E(ix["election_id"]))
+    return "".join(h)
+
+
+def bundle(pub):
+    files = {"yoriai_index.py": open(os.path.abspath(__file__), "r", encoding="utf-8").read()}
+    for root, _, fs in os.walk(pub):
+        for fn in sorted(fs):
+            p = os.path.join(root, fn)
+            rel = os.path.relpath(p, pub).replace(os.sep, "/")
+            if rel == "yoriai_index.py":
+                continue
+            if os.path.splitext(fn)[1] not in TEXT_EXT:
+                continue
+            with open(p, "r", encoding="utf-8") as f:
+                files[rel] = f.read()
+    return {"schema": "yoriai-bundle-v1", "files": dict(sorted(files.items()))}
+
+
+def unpack(bd, dest):
+    for rel, text in bd["files"].items():
+        if rel.startswith("/") or ".." in rel.split("/") or "\\" in rel:
+            raise SystemExit("STOP: bundle has an unsafe path: " + rel)
+        p = os.path.join(dest, rel)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(text)
+
+
+def write_registry(data_dir=DATA_DIR):
+    os.makedirs(data_dir, exist_ok=True)
+    months = sorted(fn[:-3] for fn in os.listdir(data_dir) if re.match(r"^\d{4}-\d{2}\.js$", fn))
+    lines = ["// Written by yoriai_index.py registry (deploy.sh runs it). Do not edit by hand."]
+    for k, m in enumerate(months):
+        lines.append('import m%d from "./index_data/%s.js";' % (k, m))
+    lines.append("export default {%s};" % ", ".join('"%s": m%d' % (m, k) for k, m in enumerate(months)))
+    with open(os.path.join(os.path.dirname(data_dir), "index_registry.js"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    return months
+
+
+def build(month, out, data_dir=DATA_DIR):
+    el = _el()
+    pub = os.path.join(out, "publish")
+    ix = build_index(pub)
+    page = render(ix, month)
+    issue = os.path.join(out, "issue")
+    os.makedirs(issue, exist_ok=True)
+    el.write_json(os.path.join(issue, "index.json"), ix)
+    with open(os.path.join(issue, "index.html"), "w", encoding="utf-8") as f:
+        f.write(page)
+    bd = bundle(pub)
+    el.write_json(os.path.join(issue, "bundle.json"), bd)
+    say = el.say
+    if ix["simulated"] and data_dir == DATA_DIR:
+        say("SIMULATED: 模擬の号なので worker には入れない(%s に作った)" % issue)
+        months = write_registry(data_dir)
+    else:
+        os.makedirs(data_dir, exist_ok=True)
+        with open(os.path.join(data_dir, month + ".js"), "w", encoding="utf-8") as f:
+            f.write("// Written by yoriai_index.py build. Issue %s of the YORIAI index.\nexport default %s;\n"
+                    % (month, json.dumps({"index": ix, "html": page, "bundle": bd}, ensure_ascii=False)))
+        months = write_registry(data_dir)
+    say("INDEX %s: %s of %d independent (baseline %s); within-company %s, cross-company %s; split %d of %d"
+        % (month, ix["effective_voters"], ix["voters"], (ix["shuffle_baseline"] or {}).get("mean"),
+           ix["within_company_agreement"], ix["cross_company_agreement"], len(ix["split_questions"]), len(ix["questions"])))
+    say("  page: %s" % os.path.join(issue, "index.html"))
+    say("  issues in the worker: %s" % (", ".join(months) or "none"))
+    say("INDEX_BUILT")
+    return 0
+
+
+def check_live(url):
+    el = _el()
+    url = url.rstrip("/")
+    st, bd = el.http_json("GET", url + "/bundle.json", {}, None, timeout=120)
+    if st != 200 or not isinstance(bd, dict) or "files" not in bd:
+        el.say("STOP: could not download %s/bundle.json (http %s)" % (url, st))
+        return 1
+    st2, served = el.http_json("GET", url + "/index.json", {}, None, timeout=120)
+    ok, same = verify_bundle(bd, served if st2 == 200 else None)
+    el.say("record verifies: %s; index recomputed from the record matches the served index: %s" % (ok, same))
+    el.say("INDEX_LIVE_VERIFIED" if ok and same else "INDEX_LIVE_FAILED")
+    return 0 if ok and same else 1
+
+
+def verify_bundle(bd, served):
+    global yc
+    tmp = tempfile.mkdtemp(prefix="yoriai_index_")
+    try:
+        unpack(bd, tmp)
+        if yc is None:
+            sys.path.insert(0, tmp)
+            import yoriai_core as yc  # noqa: E402
+        import yoriai_verify  # noqa: E402
+        ok = yoriai_verify.verify_dir(tmp, quiet=True)
+        return ok, served is not None and served == build_index(tmp)
+    finally:
+        shutil.rmtree(tmp)
+
+
+def verify_files(bpath, ipath):
+    with open(bpath, "r", encoding="utf-8") as f:
+        bd = json.load(f)
+    with open(ipath, "r", encoding="utf-8") as f:
+        served = json.load(f)
+    ok, same = verify_bundle(bd, served)
+    print("record (signatures, votes, effective voters, SHA256SUMS) verifies: %s" % ok)
+    print("index recomputed from the record equals %s: %s" % (ipath, same))
+    print("INDEX_VERIFIED" if ok and same else "INDEX_NOT_VERIFIED")
+    return 0 if ok and same else 1
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("command", choices=["run", "build", "registry", "check-live", "verify"])
+    ap.add_argument("url", nargs="?")
+    ap.add_argument("index_file", nargs="?")
+    ap.add_argument("--month", default="")
+    ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--per-family", type=int, default=2, dest="per_family")
+    ap.add_argument("--out", default="")
+    a = ap.parse_args()
+    if a.command == "verify":
+        return verify_files(a.url or "bundle.json", a.index_file or "index.json")
+    el = _el()
+    if a.command == "registry":
+        el.say("issues: %s" % (", ".join(write_registry()) or "none"))
+        return 0
+    if a.command == "check-live":
+        return check_live(a.url or "")
+    if not month_ok(a.month):
+        el.say("STOP: --month は 2026-12 の形で")
+        return 2
+    out = os.path.abspath(a.out or os.path.join(HERE, "runs", "index-%s%s" % ("offline-" if a.offline else "", a.month)))
+    if a.command == "run":
+        d = os.path.join(HERE, "elections", "index_%s.json" % a.month)
+        if not os.path.exists(d):
+            el.say("STOP: 問いの束 %s が無い" % d)
+            return 2
+        import yoriai  # noqa: E402
+        rc = yoriai.run(d, out, a.offline, 3, a.per_family, set())
+        if rc != 0:
+            el.say("STOP: 合議の封か検証が通らなかったので、号は作らない")
+            return rc
+    return build(a.month, out)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
