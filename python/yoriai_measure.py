@@ -16,7 +16,7 @@ sys.path.insert(0, HERE)
 import afterai_core as ac  # noqa: E402
 import yoriai_core as yc  # noqa: E402
 
-VERSION = "0.8.0"
+VERSION = "0.9.0"
 ABSTAIN_WORDS = {"", "abstain", "unknown", "判断できない", "棄権", "わからない", "分からない", "n/a", "none"}
 
 
@@ -74,13 +74,19 @@ def measure(args):
                  "outcome": back.get(tl[qmap[q]]["outcome"], tl[qmap[q]]["outcome"])} for q in qids}
     ev = float(st["effective_voters"])
     base = st["shuffle_baseline"]
+    item = yc.item_baseline(vl, defn, seed)
     reading = ("No independent judgement: every voter abstained everywhere." if ev == 0 else
-               "%s of %d voters are independent. The shuffle baseline is %s (95%% range %s to %s); %s." % (
-                   st["effective_voters"], len(voters), base["mean"], base["p2_5"], base["p97_5"],
-                   "the voters move together far more than chance" if ev < float(base["p2_5"]) else
-                   "within what unrelated voters would show" if ev <= float(base["p97_5"]) else "more spread than chance"))
+               "%s of %d voters' worth of independent judgement. If each voter kept its own mix of answers but answered "
+               "without regard to the question, the number would be about %s (95%% range %s to %s). If each question kept "
+               "its own answers but they were dealt out among the voters at random, it would be about %s (95%% range %s to %s); %s." % (
+                   st["effective_voters"], len(voters), base["mean"], base["p2_5"], base["p97_5"], item["mean"], item["p2_5"], item["p97_5"],
+                   "the voters fall into groups that agree with each other more than the questions alone explain" if ev < float(item["p2_5"]) else
+                   "that is what the questions alone explain, so this does not show that the voters depend on each other"
+                   if ev <= float(item["p97_5"]) else "the voters are more spread out than the questions alone explain"))
     out = {"voters": len(voters), "questions": len(qids), "effective_voters": st["effective_voters"],
-            "mean_pairwise_agreement": st["mean_pairwise_agreement"], "shuffle_baseline": base, "reading": reading,
+            "mean_pairwise_agreement": st["mean_pairwise_agreement"], "shuffle_baseline": base, "item_baseline": item,
+            "effective_voters_answered": ac.fmt(yc.effective_voters_answered(vl, defn)),
+            "abstain_rate": ac.fmt(yc.abstain_rate(vl, defn)), "reading": reading,
             "tally": tally, "seed": seed, "measure_method": yc.MEASURE_V2, "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
             "tool": "YORIAI %s (株式会社八工門)" % VERSION}
     if args.get("gold") is not None:
