@@ -2,8 +2,9 @@
  "name": "yoriai-measure-v2 conformance vectors",
  "method": "yoriai-measure-v2",
  "generated_by": "python/yoriai_measure.py",
- "count": 65,
- "compare": "every key of expected except 'reading' must be equal; numbers are strings with exactly three decimals",
+ "count": 91,
+ "with_gold": 26,
+ "compare": "compare as JSON values (key order does not matter); every key of expected except 'reading' must be equal; numbers are strings with exactly three decimals",
  "cases": [
   {
    "input": {
@@ -6221,6 +6222,4238 @@
    },
    "expected": {
     "error": "votes needs two or more voters"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "審査0": {
+      "q00": null,
+      "q01": "yes",
+      "q02": "yes",
+      "q03": "yes",
+      "q04": "yes",
+      "q05": "yes",
+      "q06": "no",
+      "q07": "no",
+      "q08": "yes",
+      "q09": "no",
+      "q10": "no",
+      "q11": "yes"
+     },
+     "審査1": {
+      "q00": "yes",
+      "q01": "no",
+      "q02": "no",
+      "q03": "no",
+      "q04": "yes",
+      "q05": "no",
+      "q06": "no",
+      "q07": "no",
+      "q08": "no",
+      "q09": "no",
+      "q10": "yes",
+      "q11": "no"
+     },
+     "審査2": {
+      "q00": "no",
+      "q01": "yes",
+      "q02": "yes",
+      "q03": "yes",
+      "q04": "yes",
+      "q05": "no",
+      "q06": "yes",
+      "q07": "no",
+      "q08": "yes",
+      "q09": "no",
+      "q10": "yes",
+      "q11": "yes"
+     },
+     "審査3": {
+      "q00": "yes",
+      "q01": "no",
+      "q02": "yes",
+      "q03": "no",
+      "q04": "yes",
+      "q05": "yes",
+      "q06": "no",
+      "q07": "yes",
+      "q08": "no",
+      "q09": "no",
+      "q10": "no",
+      "q11": "no"
+     }
+    },
+    "gold": {
+     "q00": "no",
+     "q01": "yes",
+     "q02": "no",
+     "q03": "no",
+     "q04": "no",
+     "q05": "no",
+     "q06": "no",
+     "q07": "yes",
+     "q09": "yes",
+     "q10": "yes",
+     "q11": "yes"
+    },
+    "options": [
+     "yes",
+     "no"
+    ]
+   },
+   "expected": {
+    "voters": 4,
+    "questions": 12,
+    "effective_voters": "3.014",
+    "mean_pairwise_agreement": "0.495",
+    "shuffle_baseline": {
+     "mean": "3.234",
+     "p2_5": "2.540",
+     "p97_5": "3.740",
+     "draws": 2000
+    },
+    "reading": "3.014 of 4 voters are independent. The shuffle baseline is 3.234 (95% range 2.540 to 3.740); within what unrelated voters would show.",
+    "tally": {
+     "q00": {
+      "counts": {
+       "no": 1,
+       "yes": 2,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "q01": {
+      "counts": {
+       "no": 2,
+       "yes": 2
+      },
+      "outcome": "split"
+     },
+     "q02": {
+      "counts": {
+       "no": 1,
+       "yes": 3
+      },
+      "outcome": "yes"
+     },
+     "q03": {
+      "counts": {
+       "no": 2,
+       "yes": 2
+      },
+      "outcome": "split"
+     },
+     "q04": {
+      "counts": {
+       "yes": 4
+      },
+      "outcome": "yes"
+     },
+     "q05": {
+      "counts": {
+       "no": 2,
+       "yes": 2
+      },
+      "outcome": "split"
+     },
+     "q06": {
+      "counts": {
+       "no": 3,
+       "yes": 1
+      },
+      "outcome": "no"
+     },
+     "q07": {
+      "counts": {
+       "no": 3,
+       "yes": 1
+      },
+      "outcome": "no"
+     },
+     "q08": {
+      "counts": {
+       "no": 2,
+       "yes": 2
+      },
+      "outcome": "split"
+     },
+     "q09": {
+      "counts": {
+       "no": 4
+      },
+      "outcome": "no"
+     },
+     "q10": {
+      "counts": {
+       "no": 2,
+       "yes": 2
+      },
+      "outcome": "split"
+     },
+     "q11": {
+      "counts": {
+       "no": 2,
+       "yes": 2
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "yoriai-mcp|92e0408ad980f075caa2b9538bb457e2d7215f899b4e8ebc38e5388cd58d6c74",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 11,
+     "accuracy": {
+      "審査0": "0.300",
+      "審査1": "0.455",
+      "審査2": "0.455",
+      "審査3": "0.273"
+     },
+     "best_single_accuracy": "0.455",
+     "majority_accuracy": "0.091",
+     "split_questions": 5,
+     "mean_error_phi": "-0.035",
+     "pairs_used": 6,
+     "kish_effective_voters": "4.475",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "j0": {
+      "q00": "賛成",
+      "q01": "賛成",
+      "q02": "賛成",
+      "q03": "反対",
+      "q04": "賛成",
+      "q05": "反対",
+      "q06": "賛成",
+      "q07": "反対",
+      "q08": "反対"
+     },
+     "j1": {
+      "q00": "賛成",
+      "q01": "反対",
+      "q02": "賛成",
+      "q03": "反対",
+      "q04": "賛成",
+      "q05": "反対",
+      "q06": "賛成",
+      "q07": "反対",
+      "q08": "賛成"
+     },
+     "j2": {
+      "q00": "反対",
+      "q01": "賛成",
+      "q02": "賛成",
+      "q03": "反対",
+      "q04": null,
+      "q05": "賛成",
+      "q06": "反対",
+      "q07": "賛成",
+      "q08": "反対"
+     }
+    },
+    "gold": {
+     "q00": "賛成",
+     "q01": "反対",
+     "q02": "反対",
+     "q03": "賛成",
+     "q04": "賛成",
+     "q05": "賛成",
+     "q07": null,
+     "q08": "賛成"
+    }
+   },
+   "expected": {
+    "voters": 3,
+    "questions": 9,
+    "effective_voters": "2.216",
+    "mean_pairwise_agreement": "0.509",
+    "shuffle_baseline": {
+     "mean": "2.447",
+     "p2_5": "1.761",
+     "p97_5": "2.976",
+     "draws": 2000
+    },
+    "reading": "2.216 of 3 voters are independent. The shuffle baseline is 2.447 (95% range 1.761 to 2.976); within what unrelated voters would show.",
+    "tally": {
+     "q00": {
+      "counts": {
+       "反対": 1,
+       "賛成": 2
+      },
+      "outcome": "賛成"
+     },
+     "q01": {
+      "counts": {
+       "反対": 1,
+       "賛成": 2
+      },
+      "outcome": "賛成"
+     },
+     "q02": {
+      "counts": {
+       "賛成": 3
+      },
+      "outcome": "賛成"
+     },
+     "q03": {
+      "counts": {
+       "反対": 3
+      },
+      "outcome": "反対"
+     },
+     "q04": {
+      "counts": {
+       "賛成": 2,
+       "abstain": 1
+      },
+      "outcome": "賛成"
+     },
+     "q05": {
+      "counts": {
+       "反対": 2,
+       "賛成": 1
+      },
+      "outcome": "反対"
+     },
+     "q06": {
+      "counts": {
+       "反対": 1,
+       "賛成": 2
+      },
+      "outcome": "賛成"
+     },
+     "q07": {
+      "counts": {
+       "反対": 2,
+       "賛成": 1
+      },
+      "outcome": "反対"
+     },
+     "q08": {
+      "counts": {
+       "反対": 2,
+       "賛成": 1
+      },
+      "outcome": "反対"
+     }
+    },
+    "seed": "yoriai-mcp|c4fd106092bf037a08c31916029413f1198788c09d9644e6bba9f36e0a832870",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 7,
+     "accuracy": {
+      "j0": "0.286",
+      "j1": "0.571",
+      "j2": "0.167"
+     },
+     "best_single_accuracy": "0.571",
+     "majority_accuracy": "0.286",
+     "split_questions": 0,
+     "mean_error_phi": "-0.033",
+     "pairs_used": 3,
+     "kish_effective_voters": "3.213",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "審査0": {
+      "q00": "yes",
+      "q01": "no",
+      "q02": null,
+      "q03": null,
+      "q04": "yes",
+      "q05": "no",
+      "q06": "yes",
+      "q07": "yes",
+      "q08": "no",
+      "q09": "yes",
+      "q10": "no",
+      "q11": "yes",
+      "q12": "yes"
+     },
+     "審査1": {
+      "q00": "yes",
+      "q01": "no",
+      "q02": null,
+      "q03": "yes",
+      "q04": "no",
+      "q05": "yes",
+      "q06": "no",
+      "q07": "yes",
+      "q08": "yes",
+      "q09": "yes",
+      "q10": "no",
+      "q11": "yes",
+      "q12": "no"
+     },
+     "審査2": {
+      "q00": "yes",
+      "q01": "no",
+      "q02": "no",
+      "q03": "no",
+      "q04": "yes",
+      "q05": "yes",
+      "q06": "yes",
+      "q07": "yes",
+      "q08": "no",
+      "q09": "yes",
+      "q10": "no",
+      "q11": "no",
+      "q12": "no"
+     },
+     "審査3": {
+      "q00": "yes",
+      "q01": "yes",
+      "q02": "no",
+      "q03": "yes",
+      "q04": null,
+      "q05": "no",
+      "q06": "yes",
+      "q07": "yes",
+      "q08": "no",
+      "q09": "yes",
+      "q10": "yes",
+      "q11": "yes",
+      "q12": "yes"
+     }
+    },
+    "gold": {
+     "q01": "no",
+     "q02": "no",
+     "q03": "yes",
+     "q05": "no",
+     "q06": "yes",
+     "q07": "no",
+     "q08": "no",
+     "q09": "no",
+     "q10": "no",
+     "q11": "no",
+     "q12": "no"
+    }
+   },
+   "expected": {
+    "voters": 4,
+    "questions": 13,
+    "effective_voters": "3.216",
+    "mean_pairwise_agreement": "0.602",
+    "shuffle_baseline": {
+     "mean": "3.310",
+     "p2_5": "2.652",
+     "p97_5": "3.809",
+     "draws": 2000
+    },
+    "reading": "3.216 of 4 voters are independent. The shuffle baseline is 3.310 (95% range 2.652 to 3.809); within what unrelated voters would show.",
+    "tally": {
+     "q00": {
+      "counts": {
+       "yes": 4
+      },
+      "outcome": "yes"
+     },
+     "q01": {
+      "counts": {
+       "no": 3,
+       "yes": 1
+      },
+      "outcome": "no"
+     },
+     "q02": {
+      "counts": {
+       "no": 2,
+       "abstain": 2
+      },
+      "outcome": "split"
+     },
+     "q03": {
+      "counts": {
+       "no": 1,
+       "yes": 2,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "q04": {
+      "counts": {
+       "no": 1,
+       "yes": 2,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "q05": {
+      "counts": {
+       "no": 2,
+       "yes": 2
+      },
+      "outcome": "split"
+     },
+     "q06": {
+      "counts": {
+       "no": 1,
+       "yes": 3
+      },
+      "outcome": "yes"
+     },
+     "q07": {
+      "counts": {
+       "yes": 4
+      },
+      "outcome": "yes"
+     },
+     "q08": {
+      "counts": {
+       "no": 3,
+       "yes": 1
+      },
+      "outcome": "no"
+     },
+     "q09": {
+      "counts": {
+       "yes": 4
+      },
+      "outcome": "yes"
+     },
+     "q10": {
+      "counts": {
+       "no": 3,
+       "yes": 1
+      },
+      "outcome": "no"
+     },
+     "q11": {
+      "counts": {
+       "no": 1,
+       "yes": 3
+      },
+      "outcome": "yes"
+     },
+     "q12": {
+      "counts": {
+       "no": 2,
+       "yes": 2
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "yoriai-mcp|8566a9093f906e95cf263ddedd561b0a90c31f8b9db3a86ea7bf6a805a23aa19",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 11,
+     "accuracy": {
+      "審査0": "0.556",
+      "審査1": "0.400",
+      "審査2": "0.636",
+      "審査3": "0.455"
+     },
+     "best_single_accuracy": "0.636",
+     "majority_accuracy": "0.455",
+     "split_questions": 3,
+     "mean_error_phi": "0.173",
+     "pairs_used": 6,
+     "kish_effective_voters": "2.633",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "j0": {
+      "q00": "no",
+      "q01": "no",
+      "q02": "no",
+      "q03": "no",
+      "q04": "no",
+      "q05": "no"
+     },
+     "j1": {
+      "q00": null,
+      "q01": "no",
+      "q02": "yes",
+      "q03": "no",
+      "q04": "yes",
+      "q05": "no"
+     },
+     "j2": {
+      "q00": "yes",
+      "q01": "yes",
+      "q02": "yes",
+      "q03": "yes",
+      "q04": "no",
+      "q05": "yes"
+     },
+     "j3": {
+      "q00": "no",
+      "q01": "no",
+      "q02": "yes",
+      "q03": "yes",
+      "q04": "no",
+      "q05": "no"
+     },
+     "j4": {
+      "q00": "no",
+      "q01": "no",
+      "q02": "yes",
+      "q03": "yes",
+      "q04": "no",
+      "q05": "yes"
+     },
+     "j5": {
+      "q00": "yes",
+      "q01": "no",
+      "q02": "yes",
+      "q03": "no",
+      "q04": "yes",
+      "q05": "no"
+     },
+     "j6": {
+      "q00": null,
+      "q01": "yes",
+      "q02": "yes",
+      "q03": "yes",
+      "q04": "yes",
+      "q05": "no"
+     }
+    },
+    "gold": {
+     "q00": "yes",
+     "q01": "no",
+     "q02": "yes",
+     "q03": "yes",
+     "q04": "no",
+     "q05": "yes"
+    },
+    "options": [
+     "yes",
+     "no"
+    ]
+   },
+   "expected": {
+    "voters": 7,
+    "questions": 6,
+    "effective_voters": "3.746",
+    "mean_pairwise_agreement": "0.514",
+    "shuffle_baseline": {
+     "mean": "3.651",
+     "p2_5": "2.891",
+     "p97_5": "4.405",
+     "draws": 2000
+    },
+    "reading": "3.746 of 7 voters are independent. The shuffle baseline is 3.651 (95% range 2.891 to 4.405); within what unrelated voters would show.",
+    "tally": {
+     "q00": {
+      "counts": {
+       "no": 3,
+       "yes": 2,
+       "abstain": 2
+      },
+      "outcome": "no"
+     },
+     "q01": {
+      "counts": {
+       "no": 5,
+       "yes": 2
+      },
+      "outcome": "no"
+     },
+     "q02": {
+      "counts": {
+       "no": 1,
+       "yes": 6
+      },
+      "outcome": "yes"
+     },
+     "q03": {
+      "counts": {
+       "no": 3,
+       "yes": 4
+      },
+      "outcome": "yes"
+     },
+     "q04": {
+      "counts": {
+       "no": 4,
+       "yes": 3
+      },
+      "outcome": "no"
+     },
+     "q05": {
+      "counts": {
+       "no": 5,
+       "yes": 2
+      },
+      "outcome": "no"
+     }
+    },
+    "seed": "yoriai-mcp|ee80aa16467464116a9c6ee8a09f886bd3bdd323582870ee15fb393fecec6eab",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 6,
+     "accuracy": {
+      "j0": "0.333",
+      "j1": "0.400",
+      "j2": "0.833",
+      "j3": "0.667",
+      "j4": "0.833",
+      "j5": "0.500",
+      "j6": "0.400"
+     },
+     "best_single_accuracy": "0.833",
+     "majority_accuracy": "0.667",
+     "split_questions": 0,
+     "mean_error_phi": "0.045",
+     "pairs_used": 19,
+     "kish_effective_voters": "5.517",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "審査0": {
+      "q00": "no",
+      "q01": "yes",
+      "q02": "yes",
+      "q03": "no",
+      "q04": "no",
+      "q05": null,
+      "q06": "yes",
+      "q07": "yes",
+      "q08": "yes",
+      "q09": "no",
+      "q10": "no",
+      "q11": "yes"
+     },
+     "審査1": {
+      "q00": "no",
+      "q01": "no",
+      "q02": "no",
+      "q03": "no",
+      "q04": "no",
+      "q05": "yes",
+      "q06": "no",
+      "q07": "yes",
+      "q08": "no",
+      "q09": "no",
+      "q10": "no",
+      "q11": "no"
+     },
+     "審査2": {
+      "q00": "yes",
+      "q01": "yes",
+      "q02": "no",
+      "q03": "no",
+      "q04": "yes",
+      "q05": "yes",
+      "q06": "no",
+      "q07": null,
+      "q08": "yes",
+      "q09": "no",
+      "q10": "no",
+      "q11": "yes"
+     },
+     "審査3": {
+      "q00": "no",
+      "q01": "no",
+      "q02": "no",
+      "q03": "no",
+      "q04": "no",
+      "q05": "yes",
+      "q06": "no",
+      "q07": "no",
+      "q08": "no",
+      "q09": "no",
+      "q10": "yes",
+      "q11": "no"
+     },
+     "審査4": {
+      "q00": "no",
+      "q01": "yes",
+      "q02": "yes",
+      "q03": "no",
+      "q04": "yes",
+      "q05": "no",
+      "q06": "yes",
+      "q07": "no",
+      "q08": null,
+      "q09": "yes",
+      "q10": "no",
+      "q11": "yes"
+     },
+     "審査5": {
+      "q00": "no",
+      "q01": "yes",
+      "q02": "yes",
+      "q03": "no",
+      "q04": "no",
+      "q05": "no",
+      "q06": "yes",
+      "q07": "yes",
+      "q08": null,
+      "q09": null,
+      "q10": "yes",
+      "q11": "no"
+     }
+    },
+    "gold": {
+     "q00": "no",
+     "q01": "no",
+     "q02": "yes",
+     "q04": null,
+     "q05": "no",
+     "q06": "yes",
+     "q07": "yes",
+     "q08": "yes",
+     "q11": null
+    }
+   },
+   "expected": {
+    "voters": 6,
+    "questions": 12,
+    "effective_voters": "3.938",
+    "mean_pairwise_agreement": "0.513",
+    "shuffle_baseline": {
+     "mean": "4.331",
+     "p2_5": "3.500",
+     "p97_5": "5.031",
+     "draws": 2000
+    },
+    "reading": "3.938 of 6 voters are independent. The shuffle baseline is 4.331 (95% range 3.500 to 5.031); within what unrelated voters would show.",
+    "tally": {
+     "q00": {
+      "counts": {
+       "no": 5,
+       "yes": 1
+      },
+      "outcome": "no"
+     },
+     "q01": {
+      "counts": {
+       "no": 2,
+       "yes": 4
+      },
+      "outcome": "yes"
+     },
+     "q02": {
+      "counts": {
+       "no": 3,
+       "yes": 3
+      },
+      "outcome": "split"
+     },
+     "q03": {
+      "counts": {
+       "no": 6
+      },
+      "outcome": "no"
+     },
+     "q04": {
+      "counts": {
+       "no": 4,
+       "yes": 2
+      },
+      "outcome": "no"
+     },
+     "q05": {
+      "counts": {
+       "no": 2,
+       "yes": 3,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "q06": {
+      "counts": {
+       "no": 3,
+       "yes": 3
+      },
+      "outcome": "split"
+     },
+     "q07": {
+      "counts": {
+       "no": 2,
+       "yes": 3,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "q08": {
+      "counts": {
+       "no": 2,
+       "yes": 2,
+       "abstain": 2
+      },
+      "outcome": "split"
+     },
+     "q09": {
+      "counts": {
+       "no": 4,
+       "yes": 1,
+       "abstain": 1
+      },
+      "outcome": "no"
+     },
+     "q10": {
+      "counts": {
+       "no": 4,
+       "yes": 2
+      },
+      "outcome": "no"
+     },
+     "q11": {
+      "counts": {
+       "no": 3,
+       "yes": 3
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "yoriai-mcp|b1719ce7fa8bace6e9cb5ca26d11305daef2c6f20047b05e04b21877a7af780d",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 7,
+     "accuracy": {
+      "審査0": "0.833",
+      "審査1": "0.429",
+      "審査2": "0.167",
+      "審査3": "0.286",
+      "審査4": "0.667",
+      "審査5": "0.833"
+     },
+     "best_single_accuracy": "0.833",
+     "majority_accuracy": "0.286",
+     "split_questions": 3,
+     "mean_error_phi": "-0.040",
+     "pairs_used": 13,
+     "kish_effective_voters": "7.514",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "j0": {
+      "q00": "contradiction",
+      "q01": "neutral",
+      "q02": "entailment",
+      "q03": "entailment",
+      "q04": "entailment",
+      "q05": "entailment",
+      "q06": "entailment",
+      "q07": "contradiction",
+      "q08": "contradiction",
+      "q09": "neutral"
+     },
+     "j1": {
+      "q00": "neutral",
+      "q01": "entailment",
+      "q02": "neutral",
+      "q03": "neutral",
+      "q04": "contradiction",
+      "q05": "contradiction",
+      "q06": "neutral",
+      "q07": null,
+      "q08": "neutral",
+      "q09": "entailment"
+     },
+     "j2": {
+      "q00": "contradiction",
+      "q01": "entailment",
+      "q02": "contradiction",
+      "q03": "neutral",
+      "q04": "entailment",
+      "q05": "entailment",
+      "q06": "entailment",
+      "q07": "entailment",
+      "q08": "contradiction",
+      "q09": "entailment"
+     },
+     "j3": {
+      "q00": "neutral",
+      "q01": "neutral",
+      "q02": "entailment",
+      "q03": "neutral",
+      "q04": "contradiction",
+      "q05": "entailment",
+      "q06": "neutral",
+      "q07": "contradiction",
+      "q08": "neutral",
+      "q09": "contradiction"
+     },
+     "j4": {
+      "q00": "contradiction",
+      "q01": "neutral",
+      "q02": "entailment",
+      "q03": "neutral",
+      "q04": "contradiction",
+      "q05": null,
+      "q06": "contradiction",
+      "q07": "entailment",
+      "q08": "contradiction",
+      "q09": "neutral"
+     },
+     "j5": {
+      "q00": "entailment",
+      "q01": "contradiction",
+      "q02": "contradiction",
+      "q03": "contradiction",
+      "q04": "neutral",
+      "q05": "contradiction",
+      "q06": "neutral",
+      "q07": "neutral",
+      "q08": "contradiction",
+      "q09": "entailment"
+     },
+     "j6": {
+      "q00": "contradiction",
+      "q01": "contradiction",
+      "q02": "neutral",
+      "q03": "contradiction",
+      "q04": "entailment",
+      "q05": "contradiction",
+      "q06": "entailment",
+      "q07": "entailment",
+      "q08": "contradiction",
+      "q09": "entailment"
+     }
+    },
+    "gold": {
+     "q00": "contradiction",
+     "q01": "neutral",
+     "q02": "neutral",
+     "q03": "entailment",
+     "q04": "neutral",
+     "q05": "neutral",
+     "q06": "contradiction",
+     "q07": "entailment",
+     "q08": "entailment",
+     "q09": "entailment"
+    }
+   },
+   "expected": {
+    "voters": 7,
+    "questions": 10,
+    "effective_voters": "4.970",
+    "mean_pairwise_agreement": "0.324",
+    "shuffle_baseline": {
+     "mean": "5.417",
+     "p2_5": "4.692",
+     "p97_5": "6.080",
+     "draws": 2000
+    },
+    "reading": "4.970 of 7 voters are independent. The shuffle baseline is 5.417 (95% range 4.692 to 6.080); within what unrelated voters would show.",
+    "tally": {
+     "q00": {
+      "counts": {
+       "contradiction": 4,
+       "entailment": 1,
+       "neutral": 2
+      },
+      "outcome": "contradiction"
+     },
+     "q01": {
+      "counts": {
+       "contradiction": 2,
+       "entailment": 2,
+       "neutral": 3
+      },
+      "outcome": "neutral"
+     },
+     "q02": {
+      "counts": {
+       "contradiction": 2,
+       "entailment": 3,
+       "neutral": 2
+      },
+      "outcome": "entailment"
+     },
+     "q03": {
+      "counts": {
+       "contradiction": 2,
+       "entailment": 1,
+       "neutral": 4
+      },
+      "outcome": "neutral"
+     },
+     "q04": {
+      "counts": {
+       "contradiction": 3,
+       "entailment": 3,
+       "neutral": 1
+      },
+      "outcome": "split"
+     },
+     "q05": {
+      "counts": {
+       "contradiction": 3,
+       "entailment": 3,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "q06": {
+      "counts": {
+       "contradiction": 1,
+       "entailment": 3,
+       "neutral": 3
+      },
+      "outcome": "split"
+     },
+     "q07": {
+      "counts": {
+       "contradiction": 2,
+       "entailment": 3,
+       "neutral": 1,
+       "abstain": 1
+      },
+      "outcome": "entailment"
+     },
+     "q08": {
+      "counts": {
+       "contradiction": 5,
+       "neutral": 2
+      },
+      "outcome": "contradiction"
+     },
+     "q09": {
+      "counts": {
+       "contradiction": 1,
+       "entailment": 4,
+       "neutral": 2
+      },
+      "outcome": "entailment"
+     }
+    },
+    "seed": "yoriai-mcp|c021b6a24fd2981e7ed56a46b3e657988338e70ba4909b4850835624f7140c04",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 10,
+     "accuracy": {
+      "j0": "0.300",
+      "j1": "0.222",
+      "j2": "0.300",
+      "j3": "0.100",
+      "j4": "0.444",
+      "j5": "0.200",
+      "j6": "0.400"
+     },
+     "best_single_accuracy": "0.444",
+     "majority_accuracy": "0.400",
+     "split_questions": 3,
+     "mean_error_phi": "0.081",
+     "pairs_used": 21,
+     "kish_effective_voters": "4.702",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "審査0": {
+      "q00": "A",
+      "q01": "B",
+      "q02": null,
+      "q03": "B",
+      "q04": "C",
+      "q05": "A",
+      "q06": "C",
+      "q07": "B",
+      "q08": "C",
+      "q09": "A",
+      "q10": "A",
+      "q11": "A",
+      "q12": "B",
+      "q13": "A"
+     },
+     "審査1": {
+      "q00": "B",
+      "q01": "B",
+      "q02": "C",
+      "q03": "B",
+      "q04": "C",
+      "q05": "A",
+      "q06": "A",
+      "q07": "B",
+      "q08": "B",
+      "q09": "B",
+      "q10": "C",
+      "q11": "A",
+      "q12": "C",
+      "q13": "B"
+     },
+     "審査2": {
+      "q00": "C",
+      "q01": null,
+      "q02": "C",
+      "q03": "C",
+      "q04": "B",
+      "q05": "B",
+      "q06": "C",
+      "q07": "C",
+      "q08": "B",
+      "q09": "A",
+      "q10": "A",
+      "q11": "A",
+      "q12": "C",
+      "q13": "A"
+     },
+     "審査3": {
+      "q00": "A",
+      "q01": "B",
+      "q02": "C",
+      "q03": "C",
+      "q04": "B",
+      "q05": "C",
+      "q06": "B",
+      "q07": "B",
+      "q08": "B",
+      "q09": "B",
+      "q10": "A",
+      "q11": "B",
+      "q12": "C",
+      "q13": "C"
+     },
+     "審査4": {
+      "q00": "C",
+      "q01": "A",
+      "q02": "B",
+      "q03": "A",
+      "q04": "C",
+      "q05": "B",
+      "q06": "C",
+      "q07": "B",
+      "q08": "A",
+      "q09": "A",
+      "q10": "C",
+      "q11": "C",
+      "q12": "B",
+      "q13": "C"
+     },
+     "審査5": {
+      "q00": "A",
+      "q01": "A",
+      "q02": "B",
+      "q03": "A",
+      "q04": "C",
+      "q05": "B",
+      "q06": "C",
+      "q07": "B",
+      "q08": "A",
+      "q09": "C",
+      "q10": "A",
+      "q11": "A",
+      "q12": "B",
+      "q13": "B"
+     },
+     "審査6": {
+      "q00": null,
+      "q01": null,
+      "q02": "B",
+      "q03": "C",
+      "q04": "C",
+      "q05": "A",
+      "q06": "B",
+      "q07": "C",
+      "q08": "A",
+      "q09": "B",
+      "q10": "C",
+      "q11": "A",
+      "q12": "B",
+      "q13": "B"
+     }
+    },
+    "gold": {
+     "q00": "C",
+     "q01": "A",
+     "q02": "B",
+     "q03": "C",
+     "q04": null,
+     "q05": "A",
+     "q07": "C",
+     "q08": "A",
+     "q09": "C",
+     "q10": null,
+     "q11": "B",
+     "q13": "B"
+    },
+    "options": [
+     "A",
+     "B",
+     "C"
+    ]
+   },
+   "expected": {
+    "voters": 7,
+    "questions": 14,
+    "effective_voters": "5.809",
+    "mean_pairwise_agreement": "0.367",
+    "shuffle_baseline": {
+     "mean": "5.789",
+     "p2_5": "5.172",
+     "p97_5": "6.313",
+     "draws": 2000
+    },
+    "reading": "5.809 of 7 voters are independent. The shuffle baseline is 5.789 (95% range 5.172 to 6.313); within what unrelated voters would show.",
+    "tally": {
+     "q00": {
+      "counts": {
+       "A": 3,
+       "B": 1,
+       "C": 2,
+       "abstain": 1
+      },
+      "outcome": "A"
+     },
+     "q01": {
+      "counts": {
+       "A": 2,
+       "B": 3,
+       "abstain": 2
+      },
+      "outcome": "B"
+     },
+     "q02": {
+      "counts": {
+       "B": 3,
+       "C": 3,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "q03": {
+      "counts": {
+       "A": 2,
+       "B": 2,
+       "C": 3
+      },
+      "outcome": "C"
+     },
+     "q04": {
+      "counts": {
+       "B": 2,
+       "C": 5
+      },
+      "outcome": "C"
+     },
+     "q05": {
+      "counts": {
+       "A": 3,
+       "B": 3,
+       "C": 1
+      },
+      "outcome": "split"
+     },
+     "q06": {
+      "counts": {
+       "A": 1,
+       "B": 2,
+       "C": 4
+      },
+      "outcome": "C"
+     },
+     "q07": {
+      "counts": {
+       "B": 5,
+       "C": 2
+      },
+      "outcome": "B"
+     },
+     "q08": {
+      "counts": {
+       "A": 3,
+       "B": 3,
+       "C": 1
+      },
+      "outcome": "split"
+     },
+     "q09": {
+      "counts": {
+       "A": 3,
+       "B": 3,
+       "C": 1
+      },
+      "outcome": "split"
+     },
+     "q10": {
+      "counts": {
+       "A": 4,
+       "C": 3
+      },
+      "outcome": "A"
+     },
+     "q11": {
+      "counts": {
+       "A": 5,
+       "B": 1,
+       "C": 1
+      },
+      "outcome": "A"
+     },
+     "q12": {
+      "counts": {
+       "B": 4,
+       "C": 3
+      },
+      "outcome": "B"
+     },
+     "q13": {
+      "counts": {
+       "A": 2,
+       "B": 3,
+       "C": 2
+      },
+      "outcome": "B"
+     }
+    },
+    "seed": "yoriai-mcp|1457d5290f022d5e5f1051e64c3551a03cc71b0835afb47be69d0c13e82ac189",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 10,
+     "accuracy": {
+      "審査0": "0.111",
+      "審査1": "0.200",
+      "審査2": "0.333",
+      "審査3": "0.200",
+      "審査4": "0.400",
+      "審査5": "0.500",
+      "審査6": "0.750"
+     },
+     "best_single_accuracy": "0.750",
+     "majority_accuracy": "0.200",
+     "split_questions": 4,
+     "mean_error_phi": "-0.069",
+     "pairs_used": 21,
+     "kish_effective_voters": "11.901",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "j0": {
+      "q00": null,
+      "q01": "entailment",
+      "q02": "contradiction",
+      "q03": "neutral"
+     },
+     "j1": {
+      "q00": "entailment",
+      "q01": "contradiction",
+      "q02": "entailment",
+      "q03": "neutral"
+     },
+     "j2": {
+      "q00": "entailment",
+      "q01": "entailment",
+      "q02": "contradiction",
+      "q03": "entailment"
+     },
+     "j3": {
+      "q00": "entailment",
+      "q01": "neutral",
+      "q02": "neutral",
+      "q03": "contradiction"
+     },
+     "j4": {
+      "q00": "contradiction",
+      "q01": "neutral",
+      "q02": "entailment",
+      "q03": null
+     },
+     "j5": {
+      "q00": "entailment",
+      "q01": "contradiction",
+      "q02": "neutral",
+      "q03": "entailment"
+     },
+     "j6": {
+      "q00": "neutral",
+      "q01": "neutral",
+      "q02": "entailment",
+      "q03": "entailment"
+     }
+    },
+    "gold": {
+     "q01": "neutral",
+     "q02": "contradiction",
+     "q03": "contradiction"
+    }
+   },
+   "expected": {
+    "voters": 7,
+    "questions": 4,
+    "effective_voters": "4.693",
+    "mean_pairwise_agreement": "0.266",
+    "shuffle_baseline": {
+     "mean": "3.971",
+     "p2_5": "3.051",
+     "p97_5": "4.769",
+     "draws": 2000
+    },
+    "reading": "4.693 of 7 voters are independent. The shuffle baseline is 3.971 (95% range 3.051 to 4.769); within what unrelated voters would show.",
+    "tally": {
+     "q00": {
+      "counts": {
+       "contradiction": 1,
+       "entailment": 4,
+       "neutral": 1,
+       "abstain": 1
+      },
+      "outcome": "entailment"
+     },
+     "q01": {
+      "counts": {
+       "contradiction": 2,
+       "entailment": 2,
+       "neutral": 3
+      },
+      "outcome": "neutral"
+     },
+     "q02": {
+      "counts": {
+       "contradiction": 2,
+       "entailment": 3,
+       "neutral": 2
+      },
+      "outcome": "entailment"
+     },
+     "q03": {
+      "counts": {
+       "contradiction": 1,
+       "entailment": 3,
+       "neutral": 2,
+       "abstain": 1
+      },
+      "outcome": "entailment"
+     }
+    },
+    "seed": "yoriai-mcp|affd8a699266fe975ee08f2a190d66b1b2b154a64a7d59750b05ddbf202db240",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 3,
+     "accuracy": {
+      "j0": "0.333",
+      "j1": "0.000",
+      "j2": "0.333",
+      "j3": "0.667",
+      "j4": "0.500",
+      "j5": "0.000",
+      "j6": "0.333"
+     },
+     "best_single_accuracy": "0.667",
+     "majority_accuracy": "0.333",
+     "split_questions": 0,
+     "mean_error_phi": "-0.150",
+     "pairs_used": 10,
+     "kish_effective_voters": "70.000",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "審査0": {
+      "q00": "反対",
+      "q01": "反対",
+      "q02": "賛成",
+      "q03": "賛成"
+     },
+     "審査1": {
+      "q00": "賛成",
+      "q01": "反対",
+      "q02": "賛成",
+      "q03": "賛成"
+     },
+     "審査2": {
+      "q00": "反対",
+      "q01": "反対",
+      "q02": "反対",
+      "q03": "賛成"
+     }
+    },
+    "gold": {
+     "q02": "反対",
+     "q03": "賛成"
+    }
+   },
+   "expected": {
+    "voters": 3,
+    "questions": 4,
+    "effective_voters": "2.250",
+    "mean_pairwise_agreement": "0.667",
+    "shuffle_baseline": {
+     "mean": "2.057",
+     "p2_5": "1.500",
+     "p97_5": "2.250",
+     "draws": 2000
+    },
+    "reading": "2.250 of 3 voters are independent. The shuffle baseline is 2.057 (95% range 1.500 to 2.250); within what unrelated voters would show.",
+    "tally": {
+     "q00": {
+      "counts": {
+       "反対": 2,
+       "賛成": 1
+      },
+      "outcome": "反対"
+     },
+     "q01": {
+      "counts": {
+       "反対": 3
+      },
+      "outcome": "反対"
+     },
+     "q02": {
+      "counts": {
+       "反対": 1,
+       "賛成": 2
+      },
+      "outcome": "賛成"
+     },
+     "q03": {
+      "counts": {
+       "賛成": 3
+      },
+      "outcome": "賛成"
+     }
+    },
+    "seed": "yoriai-mcp|787c5bf5d3e721df8319619405d776748db4b10fdc36349cde089754d65314b9",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 2,
+     "accuracy": {
+      "審査0": "0.500",
+      "審査1": "0.500",
+      "審査2": "1.000"
+     },
+     "best_single_accuracy": "1.000",
+     "majority_accuracy": "0.500",
+     "split_questions": 0,
+     "mean_error_phi": "1.000",
+     "pairs_used": 1,
+     "kish_effective_voters": "1.000",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "j0": {
+      "q00": "entailment",
+      "q01": "neutral",
+      "q02": null,
+      "q03": "contradiction"
+     },
+     "j1": {
+      "q00": "entailment",
+      "q01": "contradiction",
+      "q02": "entailment",
+      "q03": "neutral"
+     },
+     "j2": {
+      "q00": "neutral",
+      "q01": "neutral",
+      "q02": "contradiction",
+      "q03": "contradiction"
+     }
+    },
+    "gold": {
+     "q00": "contradiction",
+     "q02": "entailment",
+     "q03": "contradiction"
+    },
+    "options": [
+     "entailment",
+     "neutral",
+     "contradiction"
+    ]
+   },
+   "expected": {
+    "voters": 3,
+    "questions": 4,
+    "effective_voters": "2.323",
+    "mean_pairwise_agreement": "0.333",
+    "shuffle_baseline": {
+     "mean": "2.414",
+     "p2_5": "1.674",
+     "p97_5": "2.969",
+     "draws": 2000
+    },
+    "reading": "2.323 of 3 voters are independent. The shuffle baseline is 2.414 (95% range 1.674 to 2.969); within what unrelated voters would show.",
+    "tally": {
+     "q00": {
+      "counts": {
+       "entailment": 2,
+       "neutral": 1
+      },
+      "outcome": "entailment"
+     },
+     "q01": {
+      "counts": {
+       "contradiction": 1,
+       "neutral": 2
+      },
+      "outcome": "neutral"
+     },
+     "q02": {
+      "counts": {
+       "contradiction": 1,
+       "entailment": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "q03": {
+      "counts": {
+       "contradiction": 2,
+       "neutral": 1
+      },
+      "outcome": "contradiction"
+     }
+    },
+    "seed": "yoriai-mcp|e834e6a1aee43c931bbf2ca220a5fb70c14c5480715bc845ad39883fa4e2fed4",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 3,
+     "accuracy": {
+      "j0": "0.500",
+      "j1": "0.333",
+      "j2": "0.333"
+     },
+     "best_single_accuracy": "0.500",
+     "majority_accuracy": "0.333",
+     "split_questions": 1,
+     "mean_error_phi": "0.250",
+     "pairs_used": 2,
+     "kish_effective_voters": "2.000",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "審査0": {
+      "q00": "no",
+      "q01": "no",
+      "q02": "no",
+      "q03": "no",
+      "q04": "no",
+      "q05": "yes",
+      "q06": null,
+      "q07": null,
+      "q08": "yes",
+      "q09": "no",
+      "q10": "no",
+      "q11": "no"
+     },
+     "審査1": {
+      "q00": null,
+      "q01": "yes",
+      "q02": "no",
+      "q03": "no",
+      "q04": "no",
+      "q05": "yes",
+      "q06": "yes",
+      "q07": "no",
+      "q08": "yes",
+      "q09": null,
+      "q10": "yes",
+      "q11": "no"
+     },
+     "審査2": {
+      "q00": "yes",
+      "q01": "no",
+      "q02": "yes",
+      "q03": "no",
+      "q04": "no",
+      "q05": "no",
+      "q06": "yes",
+      "q07": "no",
+      "q08": "yes",
+      "q09": "yes",
+      "q10": "no",
+      "q11": "yes"
+     },
+     "審査3": {
+      "q00": "no",
+      "q01": "yes",
+      "q02": "no",
+      "q03": "no",
+      "q04": "no",
+      "q05": "no",
+      "q06": "yes",
+      "q07": "no",
+      "q08": "no",
+      "q09": "yes",
+      "q10": "no",
+      "q11": "no"
+     },
+     "審査4": {
+      "q00": "yes",
+      "q01": "no",
+      "q02": "no",
+      "q03": "no",
+      "q04": "yes",
+      "q05": null,
+      "q06": "no",
+      "q07": "yes",
+      "q08": "yes",
+      "q09": null,
+      "q10": "yes",
+      "q11": "yes"
+     },
+     "審査5": {
+      "q00": "no",
+      "q01": "no",
+      "q02": null,
+      "q03": "no",
+      "q04": "no",
+      "q05": "yes",
+      "q06": "no",
+      "q07": "yes",
+      "q08": "no",
+      "q09": "yes",
+      "q10": "yes",
+      "q11": "no"
+     }
+    },
+    "gold": {
+     "q00": "no",
+     "q01": "no",
+     "q03": "yes",
+     "q04": "yes",
+     "q05": "yes",
+     "q06": "no",
+     "q07": "no",
+     "q08": "yes",
+     "q09": null,
+     "q10": "yes",
+     "q11": "no"
+    }
+   },
+   "expected": {
+    "voters": 6,
+    "questions": 12,
+    "effective_voters": "4.687",
+    "mean_pairwise_agreement": "0.531",
+    "shuffle_baseline": {
+     "mean": "4.305",
+     "p2_5": "3.492",
+     "p97_5": "5.058",
+     "draws": 2000
+    },
+    "reading": "4.687 of 6 voters are independent. The shuffle baseline is 4.305 (95% range 3.492 to 5.058); within what unrelated voters would show.",
+    "tally": {
+     "q00": {
+      "counts": {
+       "no": 3,
+       "yes": 2,
+       "abstain": 1
+      },
+      "outcome": "no"
+     },
+     "q01": {
+      "counts": {
+       "no": 4,
+       "yes": 2
+      },
+      "outcome": "no"
+     },
+     "q02": {
+      "counts": {
+       "no": 4,
+       "yes": 1,
+       "abstain": 1
+      },
+      "outcome": "no"
+     },
+     "q03": {
+      "counts": {
+       "no": 6
+      },
+      "outcome": "no"
+     },
+     "q04": {
+      "counts": {
+       "no": 5,
+       "yes": 1
+      },
+      "outcome": "no"
+     },
+     "q05": {
+      "counts": {
+       "no": 2,
+       "yes": 3,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "q06": {
+      "counts": {
+       "no": 2,
+       "yes": 3,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "q07": {
+      "counts": {
+       "no": 3,
+       "yes": 2,
+       "abstain": 1
+      },
+      "outcome": "no"
+     },
+     "q08": {
+      "counts": {
+       "no": 2,
+       "yes": 4
+      },
+      "outcome": "yes"
+     },
+     "q09": {
+      "counts": {
+       "no": 1,
+       "yes": 3,
+       "abstain": 2
+      },
+      "outcome": "yes"
+     },
+     "q10": {
+      "counts": {
+       "no": 3,
+       "yes": 3
+      },
+      "outcome": "split"
+     },
+     "q11": {
+      "counts": {
+       "no": 4,
+       "yes": 2
+      },
+      "outcome": "no"
+     }
+    },
+    "seed": "yoriai-mcp|9d38c412c94ca7da50404037ce1ac399ebd5190b9ac95b979d7945f298feb8d4",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 10,
+     "accuracy": {
+      "審査0": "0.625",
+      "審査1": "0.556",
+      "審査2": "0.300",
+      "審査3": "0.300",
+      "審査4": "0.556",
+      "審査5": "0.600"
+     },
+     "best_single_accuracy": "0.625",
+     "majority_accuracy": "0.600",
+     "split_questions": 1,
+     "mean_error_phi": "0.089",
+     "pairs_used": 15,
+     "kish_effective_voters": "4.150",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "j0": {
+      "q00": "A",
+      "q01": "B",
+      "q02": "C",
+      "q03": "C",
+      "q04": "C",
+      "q05": "B",
+      "q06": "B",
+      "q07": "B",
+      "q08": "A",
+      "q09": "A",
+      "q10": "A"
+     },
+     "j1": {
+      "q00": "B",
+      "q01": "B",
+      "q02": "B",
+      "q03": "A",
+      "q04": "B",
+      "q05": "B",
+      "q06": "B",
+      "q07": "B",
+      "q08": "C",
+      "q09": "A",
+      "q10": "C"
+     },
+     "j2": {
+      "q00": "B",
+      "q01": null,
+      "q02": "C",
+      "q03": "C",
+      "q04": "B",
+      "q05": "C",
+      "q06": "A",
+      "q07": "B",
+      "q08": "B",
+      "q09": "C",
+      "q10": null
+     },
+     "j3": {
+      "q00": null,
+      "q01": null,
+      "q02": "B",
+      "q03": "B",
+      "q04": "B",
+      "q05": "A",
+      "q06": "B",
+      "q07": "C",
+      "q08": null,
+      "q09": "C",
+      "q10": "C"
+     }
+    },
+    "gold": {
+     "q01": "A",
+     "q02": "C",
+     "q03": null,
+     "q04": null,
+     "q07": "B",
+     "q08": "C",
+     "q09": "B",
+     "q10": null
+    }
+   },
+   "expected": {
+    "voters": 4,
+    "questions": 11,
+    "effective_voters": "3.716",
+    "mean_pairwise_agreement": "0.339",
+    "shuffle_baseline": {
+     "mean": "3.525",
+     "p2_5": "3.023",
+     "p97_5": "3.880",
+     "draws": 2000
+    },
+    "reading": "3.716 of 4 voters are independent. The shuffle baseline is 3.525 (95% range 3.023 to 3.880); within what unrelated voters would show.",
+    "tally": {
+     "q00": {
+      "counts": {
+       "A": 1,
+       "B": 2,
+       "abstain": 1
+      },
+      "outcome": "B"
+     },
+     "q01": {
+      "counts": {
+       "B": 2,
+       "abstain": 2
+      },
+      "outcome": "split"
+     },
+     "q02": {
+      "counts": {
+       "B": 2,
+       "C": 2
+      },
+      "outcome": "split"
+     },
+     "q03": {
+      "counts": {
+       "A": 1,
+       "B": 1,
+       "C": 2
+      },
+      "outcome": "C"
+     },
+     "q04": {
+      "counts": {
+       "B": 3,
+       "C": 1
+      },
+      "outcome": "B"
+     },
+     "q05": {
+      "counts": {
+       "A": 1,
+       "B": 2,
+       "C": 1
+      },
+      "outcome": "B"
+     },
+     "q06": {
+      "counts": {
+       "A": 1,
+       "B": 3
+      },
+      "outcome": "B"
+     },
+     "q07": {
+      "counts": {
+       "B": 3,
+       "C": 1
+      },
+      "outcome": "B"
+     },
+     "q08": {
+      "counts": {
+       "A": 1,
+       "B": 1,
+       "C": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "q09": {
+      "counts": {
+       "A": 2,
+       "C": 2
+      },
+      "outcome": "split"
+     },
+     "q10": {
+      "counts": {
+       "A": 1,
+       "C": 2,
+       "abstain": 1
+      },
+      "outcome": "C"
+     }
+    },
+    "seed": "yoriai-mcp|24e8c2a19564375b0ffc2cf66a6ef0d6ca84ac998d53c563396e66eb07626c74",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 5,
+     "accuracy": {
+      "j0": "0.400",
+      "j1": "0.400",
+      "j2": "0.500",
+      "j3": "0.000"
+     },
+     "best_single_accuracy": "0.500",
+     "majority_accuracy": "0.200",
+     "split_questions": 4,
+     "mean_error_phi": "0.389",
+     "pairs_used": 3,
+     "kish_effective_voters": "1.846",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "審査0": {
+      "q00": null,
+      "q01": "反対",
+      "q02": "反対",
+      "q03": "賛成",
+      "q04": null,
+      "q05": "賛成"
+     },
+     "審査1": {
+      "q00": "賛成",
+      "q01": "賛成",
+      "q02": "反対",
+      "q03": "反対",
+      "q04": "反対",
+      "q05": "反対"
+     }
+    },
+    "gold": {
+     "q00": "賛成",
+     "q01": "賛成",
+     "q02": "賛成",
+     "q03": "賛成",
+     "q04": "賛成",
+     "q05": null
+    },
+    "options": [
+     "賛成",
+     "反対"
+    ]
+   },
+   "expected": {
+    "voters": 2,
+    "questions": 6,
+    "effective_voters": "1.714",
+    "mean_pairwise_agreement": "0.250",
+    "shuffle_baseline": {
+     "mean": "1.743",
+     "p2_5": "1.200",
+     "p97_5": "2.000",
+     "draws": 2000
+    },
+    "reading": "1.714 of 2 voters are independent. The shuffle baseline is 1.743 (95% range 1.200 to 2.000); within what unrelated voters would show.",
+    "tally": {
+     "q00": {
+      "counts": {
+       "賛成": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "q01": {
+      "counts": {
+       "反対": 1,
+       "賛成": 1
+      },
+      "outcome": "split"
+     },
+     "q02": {
+      "counts": {
+       "反対": 2
+      },
+      "outcome": "反対"
+     },
+     "q03": {
+      "counts": {
+       "反対": 1,
+       "賛成": 1
+      },
+      "outcome": "split"
+     },
+     "q04": {
+      "counts": {
+       "反対": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "q05": {
+      "counts": {
+       "反対": 1,
+       "賛成": 1
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "yoriai-mcp|44ca031e53dff08e23516da2b046f8ca73ad42f002f31b398de7c07384635891",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 5,
+     "accuracy": {
+      "審査0": "0.333",
+      "審査1": "0.400"
+     },
+     "best_single_accuracy": "0.400",
+     "majority_accuracy": "0.000",
+     "split_questions": 4,
+     "mean_error_phi": "-0.500",
+     "pairs_used": 1,
+     "kish_effective_voters": "4.000",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "j0": {
+      "q00": "neutral",
+      "q01": "entailment",
+      "q02": "contradiction",
+      "q03": "contradiction",
+      "q04": "neutral",
+      "q05": "contradiction"
+     },
+     "j1": {
+      "q00": "contradiction",
+      "q01": "entailment",
+      "q02": "neutral",
+      "q03": "contradiction",
+      "q04": "contradiction",
+      "q05": "contradiction"
+     },
+     "j2": {
+      "q00": "entailment",
+      "q01": "neutral",
+      "q02": "contradiction",
+      "q03": "neutral",
+      "q04": "contradiction",
+      "q05": "contradiction"
+     },
+     "j3": {
+      "q00": "neutral",
+      "q01": "neutral",
+      "q02": "entailment",
+      "q03": "contradiction",
+      "q04": "contradiction",
+      "q05": "neutral"
+     }
+    },
+    "gold": {
+     "q00": "entailment",
+     "q01": "neutral",
+     "q02": "contradiction",
+     "q03": "neutral",
+     "q04": null,
+     "q05": "contradiction"
+    }
+   },
+   "expected": {
+    "voters": 4,
+    "questions": 6,
+    "effective_voters": "3.879",
+    "mean_pairwise_agreement": "0.361",
+    "shuffle_baseline": {
+     "mean": "3.195",
+     "p2_5": "2.415",
+     "p97_5": "3.765",
+     "draws": 2000
+    },
+    "reading": "3.879 of 4 voters are independent. The shuffle baseline is 3.195 (95% range 2.415 to 3.765); more spread than chance.",
+    "tally": {
+     "q00": {
+      "counts": {
+       "contradiction": 1,
+       "entailment": 1,
+       "neutral": 2
+      },
+      "outcome": "neutral"
+     },
+     "q01": {
+      "counts": {
+       "entailment": 2,
+       "neutral": 2
+      },
+      "outcome": "split"
+     },
+     "q02": {
+      "counts": {
+       "contradiction": 2,
+       "entailment": 1,
+       "neutral": 1
+      },
+      "outcome": "contradiction"
+     },
+     "q03": {
+      "counts": {
+       "contradiction": 3,
+       "neutral": 1
+      },
+      "outcome": "contradiction"
+     },
+     "q04": {
+      "counts": {
+       "contradiction": 3,
+       "neutral": 1
+      },
+      "outcome": "contradiction"
+     },
+     "q05": {
+      "counts": {
+       "contradiction": 3,
+       "neutral": 1
+      },
+      "outcome": "contradiction"
+     }
+    },
+    "seed": "yoriai-mcp|5234f638e994944e8c41b24a2439a1b460bc9080d7a388307b917ba759d1fb77",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 5,
+     "accuracy": {
+      "j0": "0.400",
+      "j1": "0.200",
+      "j2": "1.000",
+      "j3": "0.200"
+     },
+     "best_single_accuracy": "1.000",
+     "majority_accuracy": "0.400",
+     "split_questions": 1,
+     "mean_error_phi": "-0.015",
+     "pairs_used": 3,
+     "kish_effective_voters": "4.192",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "審査0": {
+      "q00": "no",
+      "q01": "yes",
+      "q02": "no",
+      "q03": "no",
+      "q04": "yes",
+      "q05": "yes",
+      "q06": "no",
+      "q07": "yes",
+      "q08": "yes",
+      "q09": "no",
+      "q10": "no"
+     },
+     "審査1": {
+      "q00": "no",
+      "q01": "yes",
+      "q02": "no",
+      "q03": "yes",
+      "q04": "yes",
+      "q05": "no",
+      "q06": "no",
+      "q07": "no",
+      "q08": "no",
+      "q09": "yes",
+      "q10": "yes"
+     },
+     "審査2": {
+      "q00": "no",
+      "q01": "no",
+      "q02": "yes",
+      "q03": "no",
+      "q04": "yes",
+      "q05": "yes",
+      "q06": "no",
+      "q07": "no",
+      "q08": "yes",
+      "q09": "no",
+      "q10": "yes"
+     }
+    },
+    "gold": {
+     "q00": "no",
+     "q01": "no",
+     "q02": "yes",
+     "q03": null,
+     "q04": null,
+     "q05": "yes",
+     "q06": "no",
+     "q07": "no",
+     "q08": "yes",
+     "q09": "no",
+     "q10": "no"
+    }
+   },
+   "expected": {
+    "voters": 3,
+    "questions": 11,
+    "effective_voters": "2.829",
+    "mean_pairwise_agreement": "0.515",
+    "shuffle_baseline": {
+     "mean": "2.539",
+     "p2_5": "1.941",
+     "p97_5": "2.951",
+     "draws": 2000
+    },
+    "reading": "2.829 of 3 voters are independent. The shuffle baseline is 2.539 (95% range 1.941 to 2.951); within what unrelated voters would show.",
+    "tally": {
+     "q00": {
+      "counts": {
+       "no": 3
+      },
+      "outcome": "no"
+     },
+     "q01": {
+      "counts": {
+       "no": 1,
+       "yes": 2
+      },
+      "outcome": "yes"
+     },
+     "q02": {
+      "counts": {
+       "no": 2,
+       "yes": 1
+      },
+      "outcome": "no"
+     },
+     "q03": {
+      "counts": {
+       "no": 2,
+       "yes": 1
+      },
+      "outcome": "no"
+     },
+     "q04": {
+      "counts": {
+       "yes": 3
+      },
+      "outcome": "yes"
+     },
+     "q05": {
+      "counts": {
+       "no": 1,
+       "yes": 2
+      },
+      "outcome": "yes"
+     },
+     "q06": {
+      "counts": {
+       "no": 3
+      },
+      "outcome": "no"
+     },
+     "q07": {
+      "counts": {
+       "no": 2,
+       "yes": 1
+      },
+      "outcome": "no"
+     },
+     "q08": {
+      "counts": {
+       "no": 1,
+       "yes": 2
+      },
+      "outcome": "yes"
+     },
+     "q09": {
+      "counts": {
+       "no": 2,
+       "yes": 1
+      },
+      "outcome": "no"
+     },
+     "q10": {
+      "counts": {
+       "no": 1,
+       "yes": 2
+      },
+      "outcome": "yes"
+     }
+    },
+    "seed": "yoriai-mcp|b612a70e315dd9c9cf1daf02e75de20bb85b75284afa434307ebbc5af0be657b",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 9,
+     "accuracy": {
+      "審査0": "0.667",
+      "審査1": "0.333",
+      "審査2": "0.889"
+     },
+     "best_single_accuracy": "0.889",
+     "majority_accuracy": "0.667",
+     "split_questions": 0,
+     "mean_error_phi": "0.000",
+     "pairs_used": 3,
+     "kish_effective_voters": "3.000",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "j0": {
+      "q00": "反対",
+      "q01": "反対",
+      "q02": "賛成",
+      "q03": null,
+      "q04": "反対",
+      "q05": "反対",
+      "q06": "賛成",
+      "q07": "反対",
+      "q08": "賛成",
+      "q09": "反対"
+     },
+     "j1": {
+      "q00": "反対",
+      "q01": "賛成",
+      "q02": "反対",
+      "q03": "反対",
+      "q04": "賛成",
+      "q05": null,
+      "q06": "反対",
+      "q07": "賛成",
+      "q08": "賛成",
+      "q09": "賛成"
+     },
+     "j2": {
+      "q00": "賛成",
+      "q01": "反対",
+      "q02": "賛成",
+      "q03": "賛成",
+      "q04": "反対",
+      "q05": "反対",
+      "q06": "反対",
+      "q07": "賛成",
+      "q08": "反対",
+      "q09": "反対"
+     },
+     "j3": {
+      "q00": "反対",
+      "q01": "反対",
+      "q02": "反対",
+      "q03": "反対",
+      "q04": null,
+      "q05": "反対",
+      "q06": "賛成",
+      "q07": "賛成",
+      "q08": "賛成",
+      "q09": "賛成"
+     },
+     "j4": {
+      "q00": "反対",
+      "q01": "反対",
+      "q02": "反対",
+      "q03": "賛成",
+      "q04": "反対",
+      "q05": null,
+      "q06": "反対",
+      "q07": "反対",
+      "q08": "賛成",
+      "q09": "賛成"
+     }
+    },
+    "gold": {
+     "q00": "賛成",
+     "q01": "賛成",
+     "q02": "反対",
+     "q03": "賛成",
+     "q04": "反対",
+     "q05": "反対",
+     "q06": "賛成",
+     "q07": "反対",
+     "q08": "反対",
+     "q09": null
+    },
+    "options": [
+     "賛成",
+     "反対"
+    ]
+   },
+   "expected": {
+    "voters": 5,
+    "questions": 10,
+    "effective_voters": "3.617",
+    "mean_pairwise_agreement": "0.499",
+    "shuffle_baseline": {
+     "mean": "3.615",
+     "p2_5": "2.754",
+     "p97_5": "4.396",
+     "draws": 2000
+    },
+    "reading": "3.617 of 5 voters are independent. The shuffle baseline is 3.615 (95% range 2.754 to 4.396); within what unrelated voters would show.",
+    "tally": {
+     "q00": {
+      "counts": {
+       "反対": 4,
+       "賛成": 1
+      },
+      "outcome": "反対"
+     },
+     "q01": {
+      "counts": {
+       "反対": 4,
+       "賛成": 1
+      },
+      "outcome": "反対"
+     },
+     "q02": {
+      "counts": {
+       "反対": 3,
+       "賛成": 2
+      },
+      "outcome": "反対"
+     },
+     "q03": {
+      "counts": {
+       "反対": 2,
+       "賛成": 2,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "q04": {
+      "counts": {
+       "反対": 3,
+       "賛成": 1,
+       "abstain": 1
+      },
+      "outcome": "反対"
+     },
+     "q05": {
+      "counts": {
+       "反対": 3,
+       "abstain": 2
+      },
+      "outcome": "反対"
+     },
+     "q06": {
+      "counts": {
+       "反対": 3,
+       "賛成": 2
+      },
+      "outcome": "反対"
+     },
+     "q07": {
+      "counts": {
+       "反対": 2,
+       "賛成": 3
+      },
+      "outcome": "賛成"
+     },
+     "q08": {
+      "counts": {
+       "反対": 1,
+       "賛成": 4
+      },
+      "outcome": "賛成"
+     },
+     "q09": {
+      "counts": {
+       "反対": 2,
+       "賛成": 3
+      },
+      "outcome": "賛成"
+     }
+    },
+    "seed": "yoriai-mcp|5c4ee738c079821f415a03c187ac2678aeeae1c07709e782a79f671d13a3361d",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 9,
+     "accuracy": {
+      "j0": "0.500",
+      "j1": "0.250",
+      "j2": "0.556",
+      "j3": "0.375",
+      "j4": "0.500"
+     },
+     "best_single_accuracy": "0.556",
+     "majority_accuracy": "0.333",
+     "split_questions": 1,
+     "mean_error_phi": "-0.016",
+     "pairs_used": 10,
+     "kish_effective_voters": "5.339",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "審査0": {
+      "q00": "yes",
+      "q01": "no",
+      "q02": "no",
+      "q03": "no",
+      "q04": "yes",
+      "q05": "no"
+     },
+     "審査1": {
+      "q00": "no",
+      "q01": "no",
+      "q02": "no",
+      "q03": "no",
+      "q04": "yes",
+      "q05": "no"
+     },
+     "審査2": {
+      "q00": "yes",
+      "q01": "yes",
+      "q02": null,
+      "q03": "yes",
+      "q04": "yes",
+      "q05": "yes"
+     },
+     "審査3": {
+      "q00": "no",
+      "q01": "no",
+      "q02": "no",
+      "q03": "yes",
+      "q04": "no",
+      "q05": "no"
+     },
+     "審査4": {
+      "q00": "no",
+      "q01": "no",
+      "q02": "yes",
+      "q03": "no",
+      "q04": "no",
+      "q05": "no"
+     }
+    },
+    "gold": {
+     "q00": "no",
+     "q01": "no",
+     "q02": "yes",
+     "q03": "yes",
+     "q04": "no",
+     "q05": "yes"
+    }
+   },
+   "expected": {
+    "voters": 5,
+    "questions": 6,
+    "effective_voters": "2.635",
+    "mean_pairwise_agreement": "0.463",
+    "shuffle_baseline": {
+     "mean": "2.539",
+     "p2_5": "1.817",
+     "p97_5": "3.099",
+     "draws": 2000
+    },
+    "reading": "2.635 of 5 voters are independent. The shuffle baseline is 2.539 (95% range 1.817 to 3.099); within what unrelated voters would show.",
+    "tally": {
+     "q00": {
+      "counts": {
+       "no": 3,
+       "yes": 2
+      },
+      "outcome": "no"
+     },
+     "q01": {
+      "counts": {
+       "no": 4,
+       "yes": 1
+      },
+      "outcome": "no"
+     },
+     "q02": {
+      "counts": {
+       "no": 3,
+       "yes": 1,
+       "abstain": 1
+      },
+      "outcome": "no"
+     },
+     "q03": {
+      "counts": {
+       "no": 3,
+       "yes": 2
+      },
+      "outcome": "no"
+     },
+     "q04": {
+      "counts": {
+       "no": 2,
+       "yes": 3
+      },
+      "outcome": "yes"
+     },
+     "q05": {
+      "counts": {
+       "no": 4,
+       "yes": 1
+      },
+      "outcome": "no"
+     }
+    },
+    "seed": "yoriai-mcp|f3e3026f76443406c738f49892c57cb4b7e0732aedcfbe2f224312eb41adf260",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 6,
+     "accuracy": {
+      "審査0": "0.167",
+      "審査1": "0.333",
+      "審査2": "0.400",
+      "審査3": "0.667",
+      "審査4": "0.667"
+     },
+     "best_single_accuracy": "0.667",
+     "majority_accuracy": "0.333",
+     "split_questions": 0,
+     "mean_error_phi": "-0.017",
+     "pairs_used": 10,
+     "kish_effective_voters": "5.370",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "j0": {
+      "q00": "neutral",
+      "q01": "neutral",
+      "q02": "contradiction",
+      "q03": "contradiction",
+      "q04": "entailment",
+      "q05": "entailment",
+      "q06": "contradiction"
+     },
+     "j1": {
+      "q00": "neutral",
+      "q01": "contradiction",
+      "q02": "neutral",
+      "q03": "contradiction",
+      "q04": "neutral",
+      "q05": "entailment",
+      "q06": "neutral"
+     }
+    },
+    "gold": {
+     "q00": "neutral",
+     "q01": "neutral",
+     "q02": "contradiction",
+     "q04": "entailment",
+     "q05": "neutral",
+     "q06": "entailment"
+    }
+   },
+   "expected": {
+    "voters": 2,
+    "questions": 7,
+    "effective_voters": "1.960",
+    "mean_pairwise_agreement": "0.429",
+    "shuffle_baseline": {
+     "mean": "1.884",
+     "p2_5": "1.508",
+     "p97_5": "1.990",
+     "draws": 2000
+    },
+    "reading": "1.960 of 2 voters are independent. The shuffle baseline is 1.884 (95% range 1.508 to 1.990); within what unrelated voters would show.",
+    "tally": {
+     "q00": {
+      "counts": {
+       "neutral": 2
+      },
+      "outcome": "neutral"
+     },
+     "q01": {
+      "counts": {
+       "contradiction": 1,
+       "neutral": 1
+      },
+      "outcome": "split"
+     },
+     "q02": {
+      "counts": {
+       "contradiction": 1,
+       "neutral": 1
+      },
+      "outcome": "split"
+     },
+     "q03": {
+      "counts": {
+       "contradiction": 2
+      },
+      "outcome": "contradiction"
+     },
+     "q04": {
+      "counts": {
+       "entailment": 1,
+       "neutral": 1
+      },
+      "outcome": "split"
+     },
+     "q05": {
+      "counts": {
+       "entailment": 2
+      },
+      "outcome": "entailment"
+     },
+     "q06": {
+      "counts": {
+       "contradiction": 1,
+       "neutral": 1
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "yoriai-mcp|599fbdf55722ef9d0f9b1a940c9e3d0d22aff143cc257f22cc8b618341f92a39",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 6,
+     "accuracy": {
+      "j0": "0.667",
+      "j1": "0.167"
+     },
+     "best_single_accuracy": "0.667",
+     "majority_accuracy": "0.167",
+     "split_questions": 4,
+     "mean_error_phi": "0.316",
+     "pairs_used": 1,
+     "kish_effective_voters": "1.519",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "審査0": {
+      "q00": "C",
+      "q01": "A",
+      "q02": null,
+      "q03": "C",
+      "q04": "A",
+      "q05": "A",
+      "q06": "B",
+      "q07": "C",
+      "q08": "C",
+      "q09": "B",
+      "q10": "A",
+      "q11": "A",
+      "q12": "A"
+     },
+     "審査1": {
+      "q00": "A",
+      "q01": null,
+      "q02": "A",
+      "q03": "A",
+      "q04": "C",
+      "q05": "C",
+      "q06": "A",
+      "q07": "C",
+      "q08": "C",
+      "q09": "C",
+      "q10": "B",
+      "q11": "A",
+      "q12": "C"
+     }
+    },
+    "gold": {
+     "q00": "B",
+     "q01": "B",
+     "q02": "B",
+     "q04": "C",
+     "q05": "A",
+     "q06": "C",
+     "q07": "B",
+     "q09": "C",
+     "q10": "C",
+     "q11": "C",
+     "q12": "B"
+    },
+    "options": [
+     "A",
+     "B",
+     "C"
+    ]
+   },
+   "expected": {
+    "voters": 2,
+    "questions": 13,
+    "effective_voters": "1.986",
+    "mean_pairwise_agreement": "0.273",
+    "shuffle_baseline": {
+     "mean": "1.919",
+     "p2_5": "1.653",
+     "p97_5": "1.997",
+     "draws": 2000
+    },
+    "reading": "1.986 of 2 voters are independent. The shuffle baseline is 1.919 (95% range 1.653 to 1.997); within what unrelated voters would show.",
+    "tally": {
+     "q00": {
+      "counts": {
+       "A": 1,
+       "C": 1
+      },
+      "outcome": "split"
+     },
+     "q01": {
+      "counts": {
+       "A": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "q02": {
+      "counts": {
+       "A": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "q03": {
+      "counts": {
+       "A": 1,
+       "C": 1
+      },
+      "outcome": "split"
+     },
+     "q04": {
+      "counts": {
+       "A": 1,
+       "C": 1
+      },
+      "outcome": "split"
+     },
+     "q05": {
+      "counts": {
+       "A": 1,
+       "C": 1
+      },
+      "outcome": "split"
+     },
+     "q06": {
+      "counts": {
+       "A": 1,
+       "B": 1
+      },
+      "outcome": "split"
+     },
+     "q07": {
+      "counts": {
+       "C": 2
+      },
+      "outcome": "C"
+     },
+     "q08": {
+      "counts": {
+       "C": 2
+      },
+      "outcome": "C"
+     },
+     "q09": {
+      "counts": {
+       "B": 1,
+       "C": 1
+      },
+      "outcome": "split"
+     },
+     "q10": {
+      "counts": {
+       "A": 1,
+       "B": 1
+      },
+      "outcome": "split"
+     },
+     "q11": {
+      "counts": {
+       "A": 2
+      },
+      "outcome": "A"
+     },
+     "q12": {
+      "counts": {
+       "A": 1,
+       "C": 1
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "yoriai-mcp|80387e0659be6043f48b4e797b036c081f55beec447febfce26cbffb6e62a936",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 11,
+     "accuracy": {
+      "審査0": "0.100",
+      "審査1": "0.200"
+     },
+     "best_single_accuracy": "0.200",
+     "majority_accuracy": "0.000",
+     "split_questions": 9,
+     "mean_error_phi": "-0.189",
+     "pairs_used": 1,
+     "kish_effective_voters": "2.466",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "j0": {
+      "q00": "no",
+      "q01": "no",
+      "q02": "no",
+      "q03": "yes",
+      "q04": "yes",
+      "q05": "no",
+      "q06": "no",
+      "q07": "yes",
+      "q08": "yes",
+      "q09": "yes",
+      "q10": "no",
+      "q11": "yes",
+      "q12": "yes",
+      "q13": "no"
+     },
+     "j1": {
+      "q00": null,
+      "q01": "no",
+      "q02": "yes",
+      "q03": "yes",
+      "q04": "no",
+      "q05": "no",
+      "q06": "yes",
+      "q07": "no",
+      "q08": "yes",
+      "q09": "yes",
+      "q10": "no",
+      "q11": "yes",
+      "q12": "yes",
+      "q13": "yes"
+     },
+     "j2": {
+      "q00": "no",
+      "q01": "no",
+      "q02": "yes",
+      "q03": "no",
+      "q04": "no",
+      "q05": "no",
+      "q06": "no",
+      "q07": "yes",
+      "q08": null,
+      "q09": "yes",
+      "q10": "yes",
+      "q11": "no",
+      "q12": "yes",
+      "q13": "no"
+     },
+     "j3": {
+      "q00": "no",
+      "q01": "yes",
+      "q02": "yes",
+      "q03": "no",
+      "q04": null,
+      "q05": "yes",
+      "q06": "yes",
+      "q07": null,
+      "q08": "no",
+      "q09": null,
+      "q10": "no",
+      "q11": "no",
+      "q12": "no",
+      "q13": "no"
+     },
+     "j4": {
+      "q00": "no",
+      "q01": "yes",
+      "q02": "no",
+      "q03": "no",
+      "q04": "yes",
+      "q05": "yes",
+      "q06": "no",
+      "q07": "no",
+      "q08": "yes",
+      "q09": "no",
+      "q10": "yes",
+      "q11": "yes",
+      "q12": "no",
+      "q13": "yes"
+     },
+     "j5": {
+      "q00": "yes",
+      "q01": "yes",
+      "q02": "yes",
+      "q03": null,
+      "q04": "yes",
+      "q05": null,
+      "q06": null,
+      "q07": "yes",
+      "q08": "yes",
+      "q09": "no",
+      "q10": "yes",
+      "q11": "no",
+      "q12": "no",
+      "q13": "no"
+     }
+    },
+    "gold": {
+     "q00": "no",
+     "q01": "yes",
+     "q02": "yes",
+     "q03": "no",
+     "q04": null,
+     "q06": "no",
+     "q07": "yes",
+     "q08": null,
+     "q09": "yes",
+     "q10": "yes",
+     "q11": "yes",
+     "q12": "yes",
+     "q13": "no"
+    }
+   },
+   "expected": {
+    "voters": 6,
+    "questions": 14,
+    "effective_voters": "4.473",
+    "mean_pairwise_agreement": "0.436",
+    "shuffle_baseline": {
+     "mean": "4.429",
+     "p2_5": "3.594",
+     "p97_5": "5.145",
+     "draws": 2000
+    },
+    "reading": "4.473 of 6 voters are independent. The shuffle baseline is 4.429 (95% range 3.594 to 5.145); within what unrelated voters would show.",
+    "tally": {
+     "q00": {
+      "counts": {
+       "no": 4,
+       "yes": 1,
+       "abstain": 1
+      },
+      "outcome": "no"
+     },
+     "q01": {
+      "counts": {
+       "no": 3,
+       "yes": 3
+      },
+      "outcome": "split"
+     },
+     "q02": {
+      "counts": {
+       "no": 2,
+       "yes": 4
+      },
+      "outcome": "yes"
+     },
+     "q03": {
+      "counts": {
+       "no": 3,
+       "yes": 2,
+       "abstain": 1
+      },
+      "outcome": "no"
+     },
+     "q04": {
+      "counts": {
+       "no": 2,
+       "yes": 3,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "q05": {
+      "counts": {
+       "no": 3,
+       "yes": 2,
+       "abstain": 1
+      },
+      "outcome": "no"
+     },
+     "q06": {
+      "counts": {
+       "no": 3,
+       "yes": 2,
+       "abstain": 1
+      },
+      "outcome": "no"
+     },
+     "q07": {
+      "counts": {
+       "no": 2,
+       "yes": 3,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "q08": {
+      "counts": {
+       "no": 1,
+       "yes": 4,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "q09": {
+      "counts": {
+       "no": 2,
+       "yes": 3,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "q10": {
+      "counts": {
+       "no": 3,
+       "yes": 3
+      },
+      "outcome": "split"
+     },
+     "q11": {
+      "counts": {
+       "no": 3,
+       "yes": 3
+      },
+      "outcome": "split"
+     },
+     "q12": {
+      "counts": {
+       "no": 3,
+       "yes": 3
+      },
+      "outcome": "split"
+     },
+     "q13": {
+      "counts": {
+       "no": 4,
+       "yes": 2
+      },
+      "outcome": "no"
+     }
+    },
+    "seed": "yoriai-mcp|9aa984c7c8664538da0c280ea3ac5d7467486f7d052a6ef7e2c307ea676427be",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 11,
+     "accuracy": {
+      "j0": "0.636",
+      "j1": "0.400",
+      "j2": "0.818",
+      "j3": "0.556",
+      "j4": "0.545",
+      "j5": "0.556"
+     },
+     "best_single_accuracy": "0.818",
+     "majority_accuracy": "0.636",
+     "split_questions": 4,
+     "mean_error_phi": "-0.174",
+     "pairs_used": 15,
+     "kish_effective_voters": "45.537",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "審査0": {
+      "q00": "yes",
+      "q01": "no",
+      "q02": "no",
+      "q03": "no",
+      "q04": "yes",
+      "q05": "no",
+      "q06": "no"
+     },
+     "審査1": {
+      "q00": "yes",
+      "q01": "no",
+      "q02": "no",
+      "q03": "no",
+      "q04": "yes",
+      "q05": "no",
+      "q06": "no"
+     },
+     "審査2": {
+      "q00": "no",
+      "q01": "no",
+      "q02": "yes",
+      "q03": "yes",
+      "q04": "yes",
+      "q05": "yes",
+      "q06": "yes"
+     },
+     "審査3": {
+      "q00": "no",
+      "q01": "yes",
+      "q02": "yes",
+      "q03": "yes",
+      "q04": "yes",
+      "q05": "yes",
+      "q06": null
+     },
+     "審査4": {
+      "q00": "no",
+      "q01": "no",
+      "q02": "no",
+      "q03": "yes",
+      "q04": "no",
+      "q05": "yes",
+      "q06": "yes"
+     },
+     "審査5": {
+      "q00": "no",
+      "q01": "yes",
+      "q02": "no",
+      "q03": "yes",
+      "q04": "yes",
+      "q05": "no",
+      "q06": "yes"
+     }
+    },
+    "gold": {
+     "q00": "no",
+     "q01": "yes",
+     "q02": "yes",
+     "q03": "no",
+     "q04": "no",
+     "q06": "yes"
+    }
+   },
+   "expected": {
+    "voters": 6,
+    "questions": 7,
+    "effective_voters": "2.885",
+    "mean_pairwise_agreement": "0.479",
+    "shuffle_baseline": {
+     "mean": "3.600",
+     "p2_5": "2.659",
+     "p97_5": "4.523",
+     "draws": 2000
+    },
+    "reading": "2.885 of 6 voters are independent. The shuffle baseline is 3.600 (95% range 2.659 to 4.523); within what unrelated voters would show.",
+    "tally": {
+     "q00": {
+      "counts": {
+       "no": 4,
+       "yes": 2
+      },
+      "outcome": "no"
+     },
+     "q01": {
+      "counts": {
+       "no": 4,
+       "yes": 2
+      },
+      "outcome": "no"
+     },
+     "q02": {
+      "counts": {
+       "no": 4,
+       "yes": 2
+      },
+      "outcome": "no"
+     },
+     "q03": {
+      "counts": {
+       "no": 2,
+       "yes": 4
+      },
+      "outcome": "yes"
+     },
+     "q04": {
+      "counts": {
+       "no": 1,
+       "yes": 5
+      },
+      "outcome": "yes"
+     },
+     "q05": {
+      "counts": {
+       "no": 3,
+       "yes": 3
+      },
+      "outcome": "split"
+     },
+     "q06": {
+      "counts": {
+       "no": 2,
+       "yes": 3,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     }
+    },
+    "seed": "yoriai-mcp|7e51c6d4b7c573f8310f2a18078d30da98c1cd9ce8b2fd12f623047fc8becf93",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 6,
+     "accuracy": {
+      "審査0": "0.167",
+      "審査1": "0.167",
+      "審査2": "0.500",
+      "審査3": "0.600",
+      "審査4": "0.500",
+      "審査5": "0.500"
+     },
+     "best_single_accuracy": "0.600",
+     "majority_accuracy": "0.333",
+     "split_questions": 0,
+     "mean_error_phi": "-0.049",
+     "pairs_used": 15,
+     "kish_effective_voters": "7.969",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "j0": {
+      "q00": "no",
+      "q01": "no",
+      "q02": "yes",
+      "q03": "no",
+      "q04": "no",
+      "q05": "no",
+      "q06": "yes",
+      "q07": "no",
+      "q08": null,
+      "q09": "yes",
+      "q10": "yes"
+     },
+     "j1": {
+      "q00": "no",
+      "q01": "yes",
+      "q02": "no",
+      "q03": "yes",
+      "q04": "no",
+      "q05": "no",
+      "q06": "yes",
+      "q07": "yes",
+      "q08": "no",
+      "q09": "no",
+      "q10": "no"
+     }
+    },
+    "gold": {
+     "q00": "yes",
+     "q01": "no",
+     "q02": "yes",
+     "q03": "yes",
+     "q04": "no",
+     "q06": "yes",
+     "q07": null,
+     "q08": "yes",
+     "q09": "no",
+     "q10": "no"
+    },
+    "options": [
+     "yes",
+     "no"
+    ]
+   },
+   "expected": {
+    "voters": 2,
+    "questions": 11,
+    "effective_voters": "1.930",
+    "mean_pairwise_agreement": "0.400",
+    "shuffle_baseline": {
+     "mean": "1.855",
+     "p2_5": "1.507",
+     "p97_5": "2.000",
+     "draws": 2000
+    },
+    "reading": "1.930 of 2 voters are independent. The shuffle baseline is 1.855 (95% range 1.507 to 2.000); within what unrelated voters would show.",
+    "tally": {
+     "q00": {
+      "counts": {
+       "no": 2
+      },
+      "outcome": "no"
+     },
+     "q01": {
+      "counts": {
+       "no": 1,
+       "yes": 1
+      },
+      "outcome": "split"
+     },
+     "q02": {
+      "counts": {
+       "no": 1,
+       "yes": 1
+      },
+      "outcome": "split"
+     },
+     "q03": {
+      "counts": {
+       "no": 1,
+       "yes": 1
+      },
+      "outcome": "split"
+     },
+     "q04": {
+      "counts": {
+       "no": 2
+      },
+      "outcome": "no"
+     },
+     "q05": {
+      "counts": {
+       "no": 2
+      },
+      "outcome": "no"
+     },
+     "q06": {
+      "counts": {
+       "yes": 2
+      },
+      "outcome": "yes"
+     },
+     "q07": {
+      "counts": {
+       "no": 1,
+       "yes": 1
+      },
+      "outcome": "split"
+     },
+     "q08": {
+      "counts": {
+       "no": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "q09": {
+      "counts": {
+       "no": 1,
+       "yes": 1
+      },
+      "outcome": "split"
+     },
+     "q10": {
+      "counts": {
+       "no": 1,
+       "yes": 1
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "yoriai-mcp|3ec54a5a466da00c6d180486f87ed287373ae1d4c44bd9512b41c842b98b0260",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 9,
+     "accuracy": {
+      "j0": "0.500",
+      "j1": "0.556"
+     },
+     "best_single_accuracy": "0.556",
+     "majority_accuracy": "0.222",
+     "split_questions": 6,
+     "mean_error_phi": "-0.258",
+     "pairs_used": 1,
+     "kish_effective_voters": "2.696",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "審査0": {
+      "q00": "反対",
+      "q01": "反対",
+      "q02": "反対",
+      "q03": "賛成",
+      "q04": "賛成",
+      "q05": null
+     },
+     "審査1": {
+      "q00": "賛成",
+      "q01": "賛成",
+      "q02": "反対",
+      "q03": "賛成",
+      "q04": "反対",
+      "q05": "反対"
+     },
+     "審査2": {
+      "q00": "賛成",
+      "q01": "反対",
+      "q02": "賛成",
+      "q03": "反対",
+      "q04": "反対",
+      "q05": "反対"
+     },
+     "審査3": {
+      "q00": "反対",
+      "q01": "反対",
+      "q02": "反対",
+      "q03": "賛成",
+      "q04": "反対",
+      "q05": "賛成"
+     },
+     "審査4": {
+      "q00": "反対",
+      "q01": "反対",
+      "q02": "反対",
+      "q03": "反対",
+      "q04": "賛成",
+      "q05": "反対"
+     },
+     "審査5": {
+      "q00": null,
+      "q01": "反対",
+      "q02": "賛成",
+      "q03": "反対",
+      "q04": "賛成",
+      "q05": "賛成"
+     },
+     "審査6": {
+      "q00": "反対",
+      "q01": "賛成",
+      "q02": "反対",
+      "q03": "反対",
+      "q04": "反対",
+      "q05": "反対"
+     }
+    },
+    "gold": {
+     "q00": "賛成",
+     "q01": "賛成",
+     "q02": "反対",
+     "q03": "賛成",
+     "q04": "賛成",
+     "q05": "反対"
+    }
+   },
+   "expected": {
+    "voters": 7,
+    "questions": 6,
+    "effective_voters": "3.987",
+    "mean_pairwise_agreement": "0.471",
+    "shuffle_baseline": {
+     "mean": "3.629",
+     "p2_5": "2.678",
+     "p97_5": "4.509",
+     "draws": 2000
+    },
+    "reading": "3.987 of 7 voters are independent. The shuffle baseline is 3.629 (95% range 2.678 to 4.509); within what unrelated voters would show.",
+    "tally": {
+     "q00": {
+      "counts": {
+       "反対": 4,
+       "賛成": 2,
+       "abstain": 1
+      },
+      "outcome": "反対"
+     },
+     "q01": {
+      "counts": {
+       "反対": 5,
+       "賛成": 2
+      },
+      "outcome": "反対"
+     },
+     "q02": {
+      "counts": {
+       "反対": 5,
+       "賛成": 2
+      },
+      "outcome": "反対"
+     },
+     "q03": {
+      "counts": {
+       "反対": 4,
+       "賛成": 3
+      },
+      "outcome": "反対"
+     },
+     "q04": {
+      "counts": {
+       "反対": 4,
+       "賛成": 3
+      },
+      "outcome": "反対"
+     },
+     "q05": {
+      "counts": {
+       "反対": 4,
+       "賛成": 2,
+       "abstain": 1
+      },
+      "outcome": "反対"
+     }
+    },
+    "seed": "yoriai-mcp|7bd24bb79e24324d18b8033a71df9cb1bcfae98aff1f2c321104dcf5dec481b6",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 6,
+     "accuracy": {
+      "審査0": "0.600",
+      "審査1": "0.833",
+      "審査2": "0.333",
+      "審査3": "0.333",
+      "審査4": "0.500",
+      "審査5": "0.200",
+      "審査6": "0.500"
+     },
+     "best_single_accuracy": "0.833",
+     "majority_accuracy": "0.333",
+     "split_questions": 0,
+     "mean_error_phi": "-0.044",
+     "pairs_used": 21,
+     "kish_effective_voters": "9.486",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "j0": {
+      "q00": "B",
+      "q01": "B",
+      "q02": "C",
+      "q03": "B",
+      "q04": "B"
+     },
+     "j1": {
+      "q00": "A",
+      "q01": "C",
+      "q02": "C",
+      "q03": "C",
+      "q04": "A"
+     },
+     "j2": {
+      "q00": "B",
+      "q01": "C",
+      "q02": "C",
+      "q03": "C",
+      "q04": "C"
+     },
+     "j3": {
+      "q00": "C",
+      "q01": "B",
+      "q02": "A",
+      "q03": "B",
+      "q04": "C"
+     },
+     "j4": {
+      "q00": "A",
+      "q01": "A",
+      "q02": "B",
+      "q03": "C",
+      "q04": "A"
+     },
+     "j5": {
+      "q00": "C",
+      "q01": "A",
+      "q02": "A",
+      "q03": "A",
+      "q04": "A"
+     }
+    },
+    "gold": {
+     "q00": "A",
+     "q01": "B",
+     "q02": "B",
+     "q03": "C",
+     "q04": "C"
+    }
+   },
+   "expected": {
+    "voters": 6,
+    "questions": 5,
+    "effective_voters": "3.774",
+    "mean_pairwise_agreement": "0.240",
+    "shuffle_baseline": {
+     "mean": "4.068",
+     "p2_5": "3.429",
+     "p97_5": "4.688",
+     "draws": 2000
+    },
+    "reading": "3.774 of 6 voters are independent. The shuffle baseline is 4.068 (95% range 3.429 to 4.688); within what unrelated voters would show.",
+    "tally": {
+     "q00": {
+      "counts": {
+       "A": 2,
+       "B": 2,
+       "C": 2
+      },
+      "outcome": "split"
+     },
+     "q01": {
+      "counts": {
+       "A": 2,
+       "B": 2,
+       "C": 2
+      },
+      "outcome": "split"
+     },
+     "q02": {
+      "counts": {
+       "A": 2,
+       "B": 1,
+       "C": 3
+      },
+      "outcome": "C"
+     },
+     "q03": {
+      "counts": {
+       "A": 1,
+       "B": 2,
+       "C": 3
+      },
+      "outcome": "C"
+     },
+     "q04": {
+      "counts": {
+       "A": 3,
+       "B": 1,
+       "C": 2
+      },
+      "outcome": "A"
+     }
+    },
+    "seed": "yoriai-mcp|92021ed2ff9974e62209cc3bd0ec7fa8e4f264efa6e3622e2f25c084b6c8f43c",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 5,
+     "accuracy": {
+      "j0": "0.200",
+      "j1": "0.400",
+      "j2": "0.400",
+      "j3": "0.400",
+      "j4": "0.600",
+      "j5": "0.000"
+     },
+     "best_single_accuracy": "0.600",
+     "majority_accuracy": "0.200",
+     "split_questions": 2,
+     "mean_error_phi": "-0.165",
+     "pairs_used": 10,
+     "kish_effective_voters": "34.269",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "審査0": {
+      "q00": "neutral",
+      "q01": "neutral",
+      "q02": "neutral",
+      "q03": "contradiction",
+      "q04": "neutral",
+      "q05": null,
+      "q06": "contradiction"
+     },
+     "審査1": {
+      "q00": "neutral",
+      "q01": "neutral",
+      "q02": "entailment",
+      "q03": "neutral",
+      "q04": "entailment",
+      "q05": "neutral",
+      "q06": "contradiction"
+     },
+     "審査2": {
+      "q00": "neutral",
+      "q01": "entailment",
+      "q02": "entailment",
+      "q03": "contradiction",
+      "q04": "entailment",
+      "q05": "entailment",
+      "q06": "neutral"
+     },
+     "審査3": {
+      "q00": "entailment",
+      "q01": "entailment",
+      "q02": "contradiction",
+      "q03": "entailment",
+      "q04": null,
+      "q05": "neutral",
+      "q06": "entailment"
+     },
+     "審査4": {
+      "q00": "entailment",
+      "q01": "entailment",
+      "q02": "entailment",
+      "q03": "neutral",
+      "q04": "entailment",
+      "q05": "entailment",
+      "q06": "neutral"
+     }
+    },
+    "gold": {
+     "q00": "entailment",
+     "q01": "neutral",
+     "q02": "entailment",
+     "q03": "contradiction",
+     "q04": "contradiction",
+     "q05": "contradiction",
+     "q06": null
+    },
+    "options": [
+     "entailment",
+     "neutral",
+     "contradiction"
+    ]
+   },
+   "expected": {
+    "voters": 5,
+    "questions": 7,
+    "effective_voters": "3.659",
+    "mean_pairwise_agreement": "0.307",
+    "shuffle_baseline": {
+     "mean": "3.872",
+     "p2_5": "3.151",
+     "p97_5": "4.484",
+     "draws": 2000
+    },
+    "reading": "3.659 of 5 voters are independent. The shuffle baseline is 3.872 (95% range 3.151 to 4.484); within what unrelated voters would show.",
+    "tally": {
+     "q00": {
+      "counts": {
+       "entailment": 2,
+       "neutral": 3
+      },
+      "outcome": "neutral"
+     },
+     "q01": {
+      "counts": {
+       "entailment": 3,
+       "neutral": 2
+      },
+      "outcome": "entailment"
+     },
+     "q02": {
+      "counts": {
+       "contradiction": 1,
+       "entailment": 3,
+       "neutral": 1
+      },
+      "outcome": "entailment"
+     },
+     "q03": {
+      "counts": {
+       "contradiction": 2,
+       "entailment": 1,
+       "neutral": 2
+      },
+      "outcome": "split"
+     },
+     "q04": {
+      "counts": {
+       "entailment": 3,
+       "neutral": 1,
+       "abstain": 1
+      },
+      "outcome": "entailment"
+     },
+     "q05": {
+      "counts": {
+       "entailment": 2,
+       "neutral": 2,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "q06": {
+      "counts": {
+       "contradiction": 2,
+       "entailment": 1,
+       "neutral": 2
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "yoriai-mcp|39218dece3dda171096acdb88b502dd29265ac00e125cea6780d2dcd3d9cf2e4",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 6,
+     "accuracy": {
+      "審査0": "0.400",
+      "審査1": "0.333",
+      "審査2": "0.333",
+      "審査3": "0.200",
+      "審査4": "0.333"
+     },
+     "best_single_accuracy": "0.400",
+     "majority_accuracy": "0.167",
+     "split_questions": 2,
+     "mean_error_phi": "-0.036",
+     "pairs_used": 10,
+     "kish_effective_voters": "5.854",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "a": {
+      "q1": "x",
+      "q2": "x",
+      "q3": "y",
+      "q4": "y"
+     },
+     "b": {
+      "q1": "x",
+      "q2": "x",
+      "q3": "y",
+      "q4": "y"
+     },
+     "c": {
+      "q1": "x",
+      "q2": "x",
+      "q3": "y",
+      "q4": "y"
+     }
+    },
+    "gold": {
+     "q1": "x",
+     "q2": "y",
+     "q3": "y",
+     "q4": "x"
+    }
+   },
+   "expected": {
+    "voters": 3,
+    "questions": 4,
+    "effective_voters": "1.000",
+    "mean_pairwise_agreement": "1.000",
+    "shuffle_baseline": {
+     "mean": "1.997",
+     "p2_5": "1.000",
+     "p97_5": "3.000",
+     "draws": 2000
+    },
+    "reading": "1.000 of 3 voters are independent. The shuffle baseline is 1.997 (95% range 1.000 to 3.000); within what unrelated voters would show.",
+    "tally": {
+     "q1": {
+      "counts": {
+       "x": 3
+      },
+      "outcome": "x"
+     },
+     "q2": {
+      "counts": {
+       "x": 3
+      },
+      "outcome": "x"
+     },
+     "q3": {
+      "counts": {
+       "y": 3
+      },
+      "outcome": "y"
+     },
+     "q4": {
+      "counts": {
+       "y": 3
+      },
+      "outcome": "y"
+     }
+    },
+    "seed": "yoriai-mcp|dc1d4fb03a7f57e37fb02aa8780a8dffd747345957932ba7baa93b54964c23bf",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 4,
+     "accuracy": {
+      "a": "0.500",
+      "b": "0.500",
+      "c": "0.500"
+     },
+     "best_single_accuracy": "0.500",
+     "majority_accuracy": "0.500",
+     "split_questions": 0,
+     "mean_error_phi": "1.000",
+     "pairs_used": 3,
+     "kish_effective_voters": "1.000",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    }
    }
   }
  ]
