@@ -1,12 +1,13 @@
 """YORIAI measure (yoriai-measure-v2): how many independent judgements does a panel of voters really hold?
 
-  python3 yoriai_measure.py votes.json           votes.json = {"votes": {voter: {question: choice}}, "options"?: [...], "abstain_labels"?: [...], "seed"?: "..."}
+  python3 yoriai_measure.py votes.json           votes.json = {"votes": {voter: {question: choice}}, "options"?: [...], "abstain_labels"?: [...], "seed"?: "...", "gold"?: {question: correct choice}}
   echo '{"votes": {...}}' | python3 yoriai_measure.py -
 
 The same function answers POST https://yoriai-ai.com/measure and the MCP tool measure_effective_voters.
 Standard library only. Python 3.9 or later. Apache-2.0, Yakumo Co., Ltd.
 """
 import json
+import math
 import os
 import sys
 
@@ -15,7 +16,7 @@ sys.path.insert(0, HERE)
 import afterai_core as ac  # noqa: E402
 import yoriai_core as yc  # noqa: E402
 
-VERSION = "0.7.1"
+VERSION = "0.8.0"
 ABSTAIN_WORDS = {"", "abstain", "unknown", "判断できない", "棄権", "わからない", "分からない", "n/a", "none"}
 
 
@@ -78,10 +79,80 @@ def measure(args):
                    st["effective_voters"], len(voters), base["mean"], base["p2_5"], base["p97_5"],
                    "the voters move together far more than chance" if ev < float(base["p2_5"]) else
                    "within what unrelated voters would show" if ev <= float(base["p97_5"]) else "more spread than chance"))
-    return {"voters": len(voters), "questions": len(qids), "effective_voters": st["effective_voters"],
+    out = {"voters": len(voters), "questions": len(qids), "effective_voters": st["effective_voters"],
             "mean_pairwise_agreement": st["mean_pairwise_agreement"], "shuffle_baseline": base, "reading": reading,
             "tally": tally, "seed": seed, "measure_method": yc.MEASURE_V2, "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
             "tool": "YORIAI %s (株式会社八工門)" % VERSION}
+    if args.get("gold") is not None:
+        g = gold_block(votes, voters, qids, args.get("gold"), abst, tally)
+        if "error" in g:
+            return g
+        out["gold"] = g
+    return out
+
+
+def gold_block(votes, voters, qids, gold, abst, tally):
+    """With known correct answers: per-voter accuracy, majority accuracy, and the Kish effective number of voters
+    from the phi correlation of their error vectors. The label-free numbers above are not changed by gold."""
+    if not isinstance(gold, dict):
+        return {"error": "gold must be an object of question -> correct choice"}
+    for q, g in gold.items():
+        if not (g is None or isinstance(g, str)):
+            return {"error": "gold choices must be strings or null"}
+    qset = set(qids)
+    unknown = sorted(q for q in gold if q not in qset)
+    if unknown:
+        return {"error": "gold names questions that have no votes: " + ", ".join(unknown[:5])}
+    G = [q for q in qids if isinstance(gold.get(q), str) and gold[q].strip().lower() not in abst]
+    if not G:
+        return {"error": "gold has no usable answer"}
+
+    def err(vid, q):
+        c = (votes[vid] or {}).get(q)
+        if c is None or str(c).strip().lower() in abst:
+            return None
+        return 0 if str(c) == gold[q] else 1
+
+    E = [[err(v, q) for q in G] for v in voters]
+    acc, accvals = {}, []
+    for v, row in zip(voters, E):
+        ans = [x for x in row if x is not None]
+        if ans:
+            a = sum(1 for x in ans if x == 0) / len(ans)
+            acc[v] = ac.fmt(a)
+            accvals.append(a)
+        else:
+            acc[v] = None
+    phis = []
+    for a in range(len(voters)):
+        for b in range(a + 1, len(voters)):
+            n11 = n10 = n01 = n00 = 0
+            for x, y in zip(E[a], E[b]):
+                if x is None or y is None:
+                    continue
+                if x and y:
+                    n11 += 1
+                elif x:
+                    n10 += 1
+                elif y:
+                    n01 += 1
+                else:
+                    n00 += 1
+            den = (n11 + n10) * (n01 + n00) * (n11 + n01) * (n10 + n00)
+            if den == 0:
+                continue
+            phis.append((n11 * n00 - n10 * n01) / math.sqrt(den))
+    k = len(voters)
+    mphi = yc._lsum(phis) / len(phis) if phis else None
+    kish = None
+    if mphi is not None and 1 + (k - 1) * mphi > 0:
+        kish = k / (1 + (k - 1) * mphi)
+    maj_ok = sum(1 for q in G if tally[q]["outcome"] == gold[q])
+    return {"questions": len(G), "accuracy": acc, "best_single_accuracy": ac.fmt(max(accvals)) if accvals else None,
+            "majority_accuracy": ac.fmt(maj_ok / len(G)), "split_questions": sum(1 for q in G if tally[q]["outcome"] == "split"),
+            "mean_error_phi": ac.fmt(mphi) if mphi is not None else None, "pairs_used": len(phis),
+            "kish_effective_voters": ac.fmt(kish) if kish is not None else None,
+            "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"}
 
 
 if __name__ == "__main__":
