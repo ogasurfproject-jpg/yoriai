@@ -6,7 +6,9 @@ Teams now ask several AI models the same question and trust the answer when they
 
 Identical voters count as 1. Fully independent voters count as N.
 
-> **Issue 1 of the AI Independence Index (2026-12):** 8 models from Anthropic, OpenAI, Google and xAI answered the same 24 questions, 3 rounds each, without seeing each other. They held **1.73** independent judgements. Answering on their own, the same voters would hold about **6.18**. Two models from the same company agreed on 93% of the questions they both answered; two from different companies, on 89%.
+> **Issue 1 of the AI Independence Index (2026-12):** 8 models from Anthropic, OpenAI, Google and xAI answered the same 24 questions, 3 rounds each, without seeing each other. They held **1.73** independent judgements. Two models from the same company agreed on 93% of the questions they both answered; two from different companies, on 89%.
+>
+> **Correction (2026-12-01):** we first wrote that, answering on their own, the same voters would hold about 6.18. That was wrong. 6.18 is what they would score if each kept its own mix of answers but answered without regard to the question. If each question keeps its own answers and they are dealt out among the eight models at random, the score is about **1.737** (95% range 1.709 to 1.755). The questions alone explain the 1.73, so Issue 1 does not show that the models depend on each other. Both baselines come from the live measure (0.9.0) run on Issue 1's majority votes. The reference implementations in this repository do not compute the second one yet.
 >
 > [yoriai-ai.com/index/2026-12](https://yoriai-ai.com/index/2026-12) · the full signed record is in [`index/2026-12/`](index/2026-12/)
 
@@ -108,7 +110,7 @@ The service that runs councils (choosing the models, putting the questions, coll
 
 寄合(YORIAI)は、AI を何台か並べて同じ問いを聞いたとき、その合議が本当は何人分の独立した判断を持っているか(実効票数)を測り、署名つきの記録として残す仕組みです。全員が同じなら 1 人分、全員が独立なら N 人分になります。
 
-AI 独立性指数の第 1 号では、4 社 8 体の AI が持っていた判断は 1.73 人分でした。それぞれが自分で考えていたら約 6.18 人分になるはずの数です。記録と計算のコードはこのリポジトリにあり、誰でも手元で計算し直せます。
+AI 独立性指数の第 1 号では、4 社 8 体の AI が持っていた判断は 1.73 人分でした。訂正(2026-12-01): 初めに「それぞれが自分で考えていたら約 6.18 人分」と書きましたが、誤りでした。6.18 は、各モデルが自分の答えの割合を保ったまま、問いと関係なく答えた場合の値です。問いごとの答えを保ったまま 8 体に配り直すと約 1.737 人分(95% の幅 1.709〜1.755)になり、1.73 は問いの性質だけで説明できます。第 1 号は、モデルどうしが互いに頼っていることを示していません。2 つの基準は、本番の測る口(0.9.0)を第 1 号の多数決の票にかけた値です。このリポジトリの参照実装は、2 つ目の基準をまだ計算しません。記録と計算のコードはこのリポジトリにあり、誰でも手元で計算し直せます。
 
 測る口: `https://yoriai-ai.com/mcp`(MCP)、`https://yoriai-ai.com/measure`(HTTP)。測っているのは独立性で、答えの正しさではありません。
 
