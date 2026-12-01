@@ -2,7 +2,7 @@
 
 How many independent judgements does a panel of voters really hold?
 
-This document fixes the computation so that any language reproduces every digit. Two reference implementations follow it: `python/yoriai_measure.py` and `js/measure.js`. The file `vectors/measure-v2.json` holds 65 inputs with their expected outputs. An implementation conforms when it returns the same values for every vector.
+This document fixes the computation so that any language reproduces every digit. Two reference implementations follow it: `python/yoriai_measure.py` and `js/measure.js`. The file `vectors/measure-v2.json` holds 91 inputs with their expected outputs, 26 of them with known answers. An implementation conforms when it returns the same values for every vector.
 
 Words: MUST and MUST NOT are normative. "Sorted" always means sorted by Unicode code point (not UTF-16 code units, not locale).
 
@@ -13,7 +13,8 @@ Words: MUST and MUST NOT are normative. "Sorted" always means sorted by Unicode 
   "votes": { "<voter>": { "<question>": "<choice or null>" } },
   "options": ["<every choice a voter could pick>"],
   "abstain_labels": ["<labels that mean abstain>"],
-  "seed": "<text that fixes the shuffle baseline>"
+  "seed": "<text that fixes the shuffle baseline>",
+  "gold": { "<question>": "<correct choice or null>" }
 }
 ```
 
@@ -75,6 +76,20 @@ Count each real label and the abstentions. Among real labels, find the top count
 
 One vote never outranks three abstentions.
 
+## 6a. With known answers (optional `gold`)
+
+When the correct choice is known for some questions, `gold` adds a second, label-based number next to the label-free one. Nothing in sections 2 to 6 changes when `gold` is given.
+
+- `gold` keys MUST be questions that appear in `votes`. A `null` or abstaining gold value leaves that question out. G is the remaining questions, in sorted order. If G is empty, the input is an error.
+- For each voter (sorted) and each question in G, the error is 1 when the voter chose a real label that is not exactly the gold text, 0 when it is exactly the gold text, and missing when the voter abstained.
+- `accuracy` per voter = correct / answered over G (null when the voter answered none). `best_single_accuracy` is the highest of these.
+- `majority_accuracy` = questions in G whose tally outcome (section 6) equals the gold text, divided by |G|. `split_questions` counts outcomes of `split` in G.
+- For each pair of voters a < b, count over questions where neither is missing: n11 (both wrong), n10, n01, n00 (both right). With den = (n11 + n10)(n01 + n00)(n11 + n01)(n10 + n00), the pair is skipped when den is 0; otherwise phi = (n11 n00 - n10 n01) / sqrt(den). The products are exact integers.
+- `mean_error_phi` = left-to-right sum of the phis divided by their number (null when there are none). `pairs_used` is that number.
+- `kish_effective_voters` = k / (1 + (k - 1) * mean_error_phi), with k the number of voters, or null when the denominator is not above 0.
+
+This is the estimate used by Kohli (arXiv:2605.29800). The label-free number asks how much the voters move together; the Kish number asks how much they are wrong together. On questions with a right answer, independent voters that are all right also agree, so the label-free number reads low there; the Kish number does not.
+
 ## 7. Numbers
 
 Every number in the output is a string with exactly three decimals: the decimal closest to the exact value of the double, with exact ties going to the even last digit. This is Python's `"%.3f" % x`. In JavaScript, `toFixed(3)` is not the same; `js/measure.js` shows one correct way.
@@ -90,12 +105,14 @@ Every number in the output is a string with exactly three decimals: the decimal 
   "tally": { "<question>": { "counts": { "<label>": 3 }, "outcome": "<label | split | abstain>" } },
   "seed": "...",
   "measure_method": "yoriai-measure-v2",
+  "gold": { "questions": 60, "accuracy": { "<voter>": "0.850" }, "best_single_accuracy": "0.883", "majority_accuracy": "0.867",
+            "split_questions": 1, "mean_error_phi": "0.391", "pairs_used": 28, "kish_effective_voters": "2.180", "method": "..." },
   "reading": "...",
   "method": "..."
 }
 ```
 
-`reading` and `method` are for people and are not compared. `counts` lists only labels with at least one vote, plus `abstain` when anyone abstained.
+`reading` and the `method` texts are for people. `gold` appears only when `gold` was given. The values in this example show the shape, not a real run. `counts` lists only labels with at least one vote, plus `abstain` when anyone abstained.
 
 ## 9. Signed council records
 

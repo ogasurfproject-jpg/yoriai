@@ -47,6 +47,8 @@ measure({ votes: { a: { q1: "yes", q2: "no" }, b: { q1: "yes", q2: "no" }, c: { 
 
 Nothing is stored. Every request is computed and forgotten.
 
+**With known answers.** Add `"gold": {"q1": "yes", ...}` and the same call also returns each voter's accuracy, the majority's accuracy, and the Kish effective number of voters from correlated errors, the estimate used in [Kohli 2026](https://arxiv.org/abs/2605.29800). The label-free numbers do not change. One number tells you how much the panel moves together; the other, how much it is wrong together.
+
 ## Recompute Issue 1 yourself
 
 Two files, Python 3, no network after the download:
@@ -64,7 +66,7 @@ python3 python/yoriai_index.py check-live https://yoriai-ai.com/index/2026-12
 
 ## Implement it
 
-[`SPEC.md`](SPEC.md) fixes the computation (`yoriai-measure-v2`) so every language gets the same digits: left-to-right sums, a SHA-256 counter-mode random stream for the baseline, and exact three-decimal formatting. [`vectors/measure-v2.json`](vectors/measure-v2.json) holds 65 conformance vectors.
+[`SPEC.md`](SPEC.md) fixes the computation (`yoriai-measure-v2`) so every language gets the same digits: left-to-right sums, a SHA-256 counter-mode random stream for the baseline, and exact three-decimal formatting. [`vectors/measure-v2.json`](vectors/measure-v2.json) holds 91 conformance vectors, 26 with known answers.
 
 ```bash
 python3 vectors/check_python.py     # VECTORS_PASS
@@ -72,6 +74,14 @@ node vectors/check_js.mjs           # VECTORS_PASS
 ```
 
 If you write an implementation in another language and it passes the vectors, open an issue and we will list it.
+
+## Issue 2 is fixed before it runs
+
+The 24 questions of Issue 2 (2027-01) are in [`index/2027-01/`](index/2027-01/) with their SHA-256, published before any model is asked. The record of Issue 2 must carry the same hash, so the questions cannot be swapped after seeing the answers. Four of them repeat Issue 1, to show change over time.
+
+## Related work
+
+Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evaluation Panels* ([arXiv:2605.29800](https://arxiv.org/abs/2605.29800), 2026) found that 9 frontier judges held about 2 independent votes on ChaosNLI, using correlated errors against human labels. YORIAI reaches the same direction without labels, keeps signed records anyone can recompute, and publishes monthly. With `gold`, YORIAI also returns the label-based estimate, so both can be read from the same ballots. A side-by-side run on ChaosNLI-MNLI is in preparation.
 
 ## What is in this repository
 
@@ -84,6 +94,7 @@ If you write an implementation in another language and it passes the vectors, op
 | `python/yoriai_index.py` | verify an index issue from its two files, or against the live site |
 | `vectors/` | conformance vectors and the two checkers |
 | `index/2026-12/` | Issue 1: `index.json` (the numbers) and `bundle.json` (the whole signed record) |
+| `index/2027-01/` | Issue 2, fixed in advance: the questions and their SHA-256 |
 
 The service that runs councils (choosing the models, putting the questions, collecting and signing the replies) is operated by Yakumo Co., Ltd. and is not part of this repository. Everything needed to check its output is.
 
