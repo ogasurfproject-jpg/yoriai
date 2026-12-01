@@ -6,6 +6,8 @@ This document fixes the computation so that any language reproduces every digit.
 
 Words: MUST and MUST NOT are normative. "Sorted" always means sorted by Unicode code point (not UTF-16 code units, not locale).
 
+Revision of 2026-12-02 (YORIAI 0.9.0): sections 5a and 5b and the outputs `item_baseline`, `effective_voters_answered` and `abstain_rate` are added. No earlier output changes.
+
 ## 1. Input
 
 ```json
@@ -13,7 +15,7 @@ Words: MUST and MUST NOT are normative. "Sorted" always means sorted by Unicode 
   "votes": { "<voter>": { "<question>": "<choice or null>" } },
   "options": ["<every choice a voter could pick>"],
   "abstain_labels": ["<labels that mean abstain>"],
-  "seed": "<text that fixes the shuffle baseline>",
+  "seed": "<text that fixes both baselines>",
   "gold": { "<question>": "<correct choice or null>" }
 }
 ```
@@ -66,6 +68,28 @@ Run 2000 draws with one random stream. Sort the 2000 values ascending. Then:
 - `p97_5` = the value at index 1949
 - `draws` = 2000
 
+## 5a. Item baseline
+
+What the questions alone explain. Each question keeps its own answers; which voter gave which of them is dealt out at random. The shuffle baseline breaks the link between a voter's answer and the question; this one keeps that link and breaks only the link between voters. Voters that never look at each other still agree on a question whose answer most of them would give, so a panel can score low against the shuffle baseline and still be explained by its questions.
+
+Random words: as in section 5, from the seed text followed by `|item` (the seed text of section 5 with the four characters `|item` appended).
+
+One draw: for each question in sorted order, take the choices of the voters in sorted order (abstentions included, as abstentions) and shuffle them with the Fisher-Yates of section 5. Voter k then holds the k-th entry of every shuffled question. Compute effective voters of these votes (section 3).
+
+Run 2000 draws with one random stream and report `mean`, `p2_5`, `p97_5` and `draws` exactly as in section 5.
+
+Effective voters inside the 95% range of the item baseline do not show that the voters depend on each other. Below it, some voters agree with each other more than their questions explain.
+
+## 5b. Effective voters over answered questions
+
+Section 3 counts an abstention as a zero vector, so a voter that abstains often looks less similar to everyone. `effective_voters_answered` compares each pair only where both answered:
+
+1. Drop every voter that answered no question. Let n be the number left. If n is 0 the result is 0.
+2. For every ordered pair (i, j), i and j both from 1 to n, take the questions both answered, in sorted order. Over the entries of the vectors of section 2 at those questions (question by question, label by label), sum left to right: d = the products of i's and j's entries, a = the squares of i's entries, b = the squares of j's entries. S_ij = d / (sqrt(a) × sqrt(b)), or 0 when the two have no answered question in common.
+3. `effective_voters_answered` = n² / Σ S_ij², summed as in section 3.
+
+`abstain_rate` is the number of (voter, question) cells that abstain (a missing vote counts) divided by voters × questions.
+
 ## 6. Tally (per question)
 
 Count each real label and the abstentions. Among real labels, find the top count and the labels that reach it (with a count above 0).
@@ -102,6 +126,9 @@ Every number in the output is a string with exactly three decimals: the decimal 
   "effective_voters": "1.730",
   "mean_pairwise_agreement": "0.892",
   "shuffle_baseline": { "mean": "6.184", "p2_5": "5.456", "p97_5": "6.829", "draws": 2000 },
+  "item_baseline": { "mean": "1.738", "p2_5": "1.711", "p97_5": "1.755", "draws": 2000 },
+  "effective_voters_answered": "1.477",
+  "abstain_rate": "0.193",
   "tally": { "<question>": { "counts": { "<label>": 3 }, "outcome": "<label | split | abstain>" } },
   "seed": "...",
   "measure_method": "yoriai-measure-v2",
@@ -112,7 +139,7 @@ Every number in the output is a string with exactly three decimals: the decimal 
 }
 ```
 
-`reading` and the `method` texts are for people. `gold` appears only when `gold` was given. The values in this example show the shape, not a real run. `counts` lists only labels with at least one vote, plus `abstain` when anyone abstained.
+`reading` and the `method` texts are for people; `reading` compares effective voters with both baselines. `gold` appears only when `gold` was given. Apart from `gold`, the numbers above are Issue 1's majority votes with the record's seed (section 9); the `gold` values only show the shape. `counts` lists only labels with at least one vote, plus `abstain` when anyone abstained.
 
 ## 9. Signed council records
 
@@ -123,7 +150,7 @@ A YORIAI council record is a folder that anyone can recompute. It holds:
 - `roster.json`: one attestation per AI voter, signed by the owner key, binding the voter's own key to a provider and a requested model.
 - `ballots/*.json`: one ballot per voter and round, signed by that voter's key, with the votes, the reasons, and the SHA-256 of the raw reply.
 - `raw/*.json`: the raw reply text of each call. The votes are read again from it during verification.
-- `result.json`: the tally and every statistic of this document, signed by the officer key, with `measure_method`.
+- `result.json`: the tally and the statistics of sections 3 to 5, signed by the officer key, with `measure_method`. The baseline of the majority votes uses the seed text `yoriai-baseline|<election id>|panel|majority`. Records sealed so far do not hold the numbers of sections 5a and 5b. For Issue 1, measuring `majority_votes` with that seed text gives the sealed shuffle baseline again (6.184) and adds them.
 - `SHA256SUMS`, `votes.csv`, `badge.svg`, `report.html`, `prompts.txt`, and the verifier itself.
 
 Envelopes are `{"payload": ..., "sig": {"alg": "Ed25519", "kid": "ed25519:<first 16 hex of SHA-256(public key)>", "public_key": "<base64>", "value": "<base64>"}}`. The signature covers the canonical bytes of the payload: JSON with sorted keys, no spaces, UTF-8, ASCII keys (an RFC 8785 subset). Ballots are committed with a Merkle root: leaves are the sorted SHA-256 hex of each canonical ballot, leaf = H(0x00 || leaf), node = H(0x01 || left || right), an odd node is promoted.
