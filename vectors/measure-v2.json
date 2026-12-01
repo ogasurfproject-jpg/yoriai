@@ -4,6 +4,7 @@
  "generated_by": "python/yoriai_measure.py",
  "count": 91,
  "with_gold": 26,
+ "live_check": "2026-12-02: every case also equals POST https://yoriai-ai.com/measure (YORIAI 0.9.0), with reading and tool left out",
  "compare": "compare as JSON values (key order does not matter); every key of expected except 'reading' must be equal; numbers are strings with exactly three decimals",
  "cases": [
   {
@@ -86,7 +87,15 @@
      "p97_5": "3.750",
      "draws": 2000
     },
-    "reading": "2.727 of 5 voters are independent. The shuffle baseline is 3.062 (95% range 2.143 to 3.750); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.729",
+     "p2_5": "2.055",
+     "p97_5": "3.158",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.174",
+    "abstain_rate": "0.267",
+    "reading": "2.727 of 5 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 3.062 (95% range 2.143 to 3.750). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.729 (95% range 2.055 to 3.158); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -181,7 +190,15 @@
      "p97_5": "3.728",
      "draws": 2000
     },
-    "reading": "3.153 of 4 voters are independent. The shuffle baseline is 3.149 (95% range 2.421 to 3.728); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "3.290",
+     "p2_5": "2.662",
+     "p97_5": "3.790",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.811",
+    "abstain_rate": "0.200",
+    "reading": "3.153 of 4 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 3.149 (95% range 2.421 to 3.728). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.290 (95% range 2.662 to 3.790); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -315,7 +332,15 @@
      "p97_5": "3.568",
      "draws": 2000
     },
-    "reading": "2.584 of 4 voters are independent. The shuffle baseline is 2.946 (95% range 2.203 to 3.568); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.663",
+     "p2_5": "2.457",
+     "p97_5": "2.822",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.390",
+    "abstain_rate": "0.143",
+    "reading": "2.584 of 4 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.946 (95% range 2.203 to 3.568). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.663 (95% range 2.457 to 2.822); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -413,7 +438,15 @@
      "p97_5": "1.923",
      "draws": 2000
     },
-    "reading": "1.923 of 5 voters are independent. The shuffle baseline is 1.923 (95% range 1.923 to 1.923); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "1.820",
+     "p2_5": "1.667",
+     "p97_5": "1.923",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.471",
+    "abstain_rate": "0.100",
+    "reading": "1.923 of 5 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.923 (95% range 1.923 to 1.923). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.820 (95% range 1.667 to 1.923); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -476,7 +509,15 @@
      "p97_5": "2.909",
      "draws": 2000
     },
-    "reading": "2.133 of 4 voters are independent. The shuffle baseline is 2.383 (95% range 1.391 to 2.909); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.369",
+     "p2_5": "1.391",
+     "p97_5": "2.909",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.133",
+    "abstain_rate": "0.000",
+    "reading": "2.133 of 4 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.383 (95% range 1.391 to 2.909). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.369 (95% range 1.391 to 2.909); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -588,7 +629,15 @@
      "p97_5": "4.990",
      "draws": 2000
     },
-    "reading": "4.742 of 6 voters are independent. The shuffle baseline is 4.322 (95% range 3.541 to 4.990); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "4.626",
+     "p2_5": "3.910",
+     "p97_5": "5.230",
+     "draws": 2000
+    },
+    "effective_voters_answered": "3.771",
+    "abstain_rate": "0.229",
+    "reading": "4.742 of 6 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 4.322 (95% range 3.541 to 4.990). If each question kept its own answers but they were dealt out among the voters at random, it would be about 4.626 (95% range 3.910 to 5.230); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -705,7 +754,15 @@
      "p97_5": "1.820",
      "draws": 2000
     },
-    "reading": "1.636 of 2 voters are independent. The shuffle baseline is 1.697 (95% range 1.434 to 1.820); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "1.636",
+     "p2_5": "1.636",
+     "p97_5": "1.636",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.600",
+    "abstain_rate": "0.056",
+    "reading": "1.636 of 2 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.697 (95% range 1.434 to 1.820). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.636 (95% range 1.636 to 1.636); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -827,7 +884,15 @@
      "p97_5": "3.703",
      "draws": 2000
     },
-    "reading": "3.300 of 5 voters are independent. The shuffle baseline is 3.216 (95% range 2.555 to 3.703); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "3.365",
+     "p2_5": "2.522",
+     "p97_5": "4.044",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.984",
+    "abstain_rate": "0.120",
+    "reading": "3.300 of 5 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 3.216 (95% range 2.555 to 3.703). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.365 (95% range 2.522 to 4.044); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -932,7 +997,15 @@
      "p97_5": "4.790",
      "draws": 2000
     },
-    "reading": "4.243 of 6 voters are independent. The shuffle baseline is 4.026 (95% range 3.176 to 4.790); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "3.795",
+     "p2_5": "3.085",
+     "p97_5": "4.452",
+     "draws": 2000
+    },
+    "effective_voters_answered": "3.733",
+    "abstain_rate": "0.167",
+    "reading": "4.243 of 6 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 4.026 (95% range 3.176 to 4.790). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.795 (95% range 3.085 to 4.452); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -1042,7 +1115,15 @@
      "p97_5": "3.452",
      "draws": 2000
     },
-    "reading": "3.017 of 5 voters are independent. The shuffle baseline is 2.841 (95% range 2.147 to 3.452); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.702",
+     "p2_5": "2.293",
+     "p97_5": "3.044",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.774",
+    "abstain_rate": "0.171",
+    "reading": "3.017 of 5 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.841 (95% range 2.147 to 3.452). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.702 (95% range 2.293 to 3.044); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -1187,7 +1268,15 @@
      "p97_5": "3.323",
      "draws": 2000
     },
-    "reading": "3.029 of 6 voters are independent. The shuffle baseline is 2.908 (95% range 2.397 to 3.323); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "3.070",
+     "p2_5": "2.617",
+     "p97_5": "3.397",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.453",
+    "abstain_rate": "0.200",
+    "reading": "3.029 of 6 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.908 (95% range 2.397 to 3.323). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.070 (95% range 2.617 to 3.397); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -1301,7 +1390,15 @@
      "p97_5": "1.875",
      "draws": 2000
     },
-    "reading": "1.250 of 2 voters are independent. The shuffle baseline is 1.692 (95% range 1.250 to 1.875); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "1.266",
+     "p2_5": "1.250",
+     "p97_5": "1.280",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.000",
+    "abstain_rate": "0.200",
+    "reading": "1.250 of 2 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.692 (95% range 1.250 to 1.875). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.266 (95% range 1.250 to 1.280); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -1393,7 +1490,15 @@
      "p97_5": "2.969",
      "draws": 2000
     },
-    "reading": "2.682 of 3 voters are independent. The shuffle baseline is 2.705 (95% range 2.240 to 2.969); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.751",
+     "p2_5": "2.361",
+     "p97_5": "2.928",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.568",
+    "abstain_rate": "0.148",
+    "reading": "2.682 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.705 (95% range 2.240 to 2.969). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.751 (95% range 2.361 to 2.928); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -1516,7 +1621,15 @@
      "p97_5": "3.947",
      "draws": 2000
     },
-    "reading": "2.647 of 5 voters are independent. The shuffle baseline is 3.061 (95% range 2.103 to 3.947); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.994",
+     "p2_5": "2.419",
+     "p97_5": "3.462",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.647",
+    "abstain_rate": "0.000",
+    "reading": "2.647 of 5 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 3.061 (95% range 2.103 to 3.947). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.994 (95% range 2.419 to 3.462); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -1605,7 +1718,15 @@
      "p97_5": "4.082",
      "draws": 2000
     },
-    "reading": "3.785 of 5 voters are independent. The shuffle baseline is 3.252 (95% range 2.362 to 4.082); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "3.465",
+     "p2_5": "2.834",
+     "p97_5": "4.100",
+     "draws": 2000
+    },
+    "effective_voters_answered": "3.279",
+    "abstain_rate": "0.240",
+    "reading": "3.785 of 5 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 3.252 (95% range 2.362 to 4.082). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.465 (95% range 2.834 to 4.100); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -1704,7 +1825,15 @@
      "p97_5": "3.618",
      "draws": 2000
     },
-    "reading": "2.376 of 4 voters are independent. The shuffle baseline is 2.774 (95% range 1.920 to 3.618); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.944",
+     "p2_5": "2.149",
+     "p97_5": "3.618",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.326",
+    "abstain_rate": "0.042",
+    "reading": "2.376 of 4 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.774 (95% range 1.920 to 3.618). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.944 (95% range 2.149 to 3.618); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -1794,7 +1923,15 @@
      "p97_5": "2.963",
      "draws": 2000
     },
-    "reading": "2.544 of 3 voters are independent. The shuffle baseline is 2.545 (95% range 1.946 to 2.963); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.527",
+     "p2_5": "2.083",
+     "p97_5": "2.778",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.368",
+    "abstain_rate": "0.167",
+    "reading": "2.544 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.545 (95% range 1.946 to 2.963). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.527 (95% range 2.083 to 2.778); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -1891,7 +2028,15 @@
      "p97_5": "2.659",
      "draws": 2000
     },
-    "reading": "2.411 of 3 voters are independent. The shuffle baseline is 2.360 (95% range 1.831 to 2.659); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.616",
+     "p2_5": "2.153",
+     "p97_5": "2.845",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.297",
+    "abstain_rate": "0.083",
+    "reading": "2.411 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.360 (95% range 1.831 to 2.659). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.616 (95% range 2.153 to 2.845); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -2001,7 +2146,15 @@
      "p97_5": "2.963",
      "draws": 2000
     },
-    "reading": "1.930 of 3 voters are independent. The shuffle baseline is 2.584 (95% range 1.991 to 2.963); the voters move together far more than chance.",
+    "item_baseline": {
+     "mean": "1.930",
+     "p2_5": "1.843",
+     "p97_5": "1.994",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.429",
+    "abstain_rate": "0.208",
+    "reading": "1.930 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.584 (95% range 1.991 to 2.963). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.930 (95% range 1.843 to 1.994); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -2128,7 +2281,15 @@
      "p97_5": "4.811",
      "draws": 2000
     },
-    "reading": "3.923 of 6 voters are independent. The shuffle baseline is 4.032 (95% range 3.182 to 4.811); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "3.911",
+     "p2_5": "3.230",
+     "p97_5": "4.524",
+     "draws": 2000
+    },
+    "effective_voters_answered": "3.543",
+    "abstain_rate": "0.133",
+    "reading": "3.923 of 6 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 4.032 (95% range 3.182 to 4.811). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.911 (95% range 3.230 to 4.524); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -2245,7 +2406,15 @@
      "p97_5": "4.575",
      "draws": 2000
     },
-    "reading": "4.157 of 5 voters are independent. The shuffle baseline is 4.007 (95% range 3.313 to 4.575); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "3.969",
+     "p2_5": "3.339",
+     "p97_5": "4.421",
+     "draws": 2000
+    },
+    "effective_voters_answered": "3.926",
+    "abstain_rate": "0.100",
+    "reading": "4.157 of 5 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 4.007 (95% range 3.313 to 4.575). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.969 (95% range 3.339 to 4.421); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -2355,7 +2524,15 @@
      "p97_5": "2.000",
      "draws": 2000
     },
-    "reading": "1.920 of 2 voters are independent. The shuffle baseline is 1.889 (95% range 1.455 to 2.000); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "1.922",
+     "p2_5": "1.920",
+     "p97_5": "1.923",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.882",
+    "abstain_rate": "0.167",
+    "reading": "1.920 of 2 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.889 (95% range 1.455 to 2.000). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.922 (95% range 1.920 to 1.923); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -2455,7 +2632,15 @@
      "p97_5": "2.000",
      "draws": 2000
     },
-    "reading": "1.846 of 2 voters are independent. The shuffle baseline is 1.836 (95% range 1.500 to 2.000); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "1.830",
+     "p2_5": "1.714",
+     "p97_5": "1.846",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.000",
+    "abstain_rate": "0.417",
+    "reading": "1.846 of 2 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.836 (95% range 1.500 to 2.000). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.830 (95% range 1.714 to 1.846); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -2560,7 +2745,15 @@
      "p97_5": "2.968",
      "draws": 2000
     },
-    "reading": "2.043 of 5 voters are independent. The shuffle baseline is 2.442 (95% range 1.844 to 2.968); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.535",
+     "p2_5": "2.112",
+     "p97_5": "2.828",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.163",
+    "abstain_rate": "0.320",
+    "reading": "2.043 of 5 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.442 (95% range 1.844 to 2.968). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.535 (95% range 2.112 to 2.828); the voters fall into groups that agree with each other more than the questions alone explain.",
     "tally": {
      "Q0": {
       "counts": {
@@ -2688,7 +2881,15 @@
      "p97_5": "4.962",
      "draws": 2000
     },
-    "reading": "3.919 of 6 voters are independent. The shuffle baseline is 4.248 (95% range 3.422 to 4.962); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "4.559",
+     "p2_5": "3.924",
+     "p97_5": "5.149",
+     "draws": 2000
+    },
+    "effective_voters_answered": "3.472",
+    "abstain_rate": "0.167",
+    "reading": "3.919 of 6 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 4.248 (95% range 3.422 to 4.962). If each question kept its own answers but they were dealt out among the voters at random, it would be about 4.559 (95% range 3.924 to 5.149); the voters fall into groups that agree with each other more than the questions alone explain.",
     "tally": {
      "問00": {
       "counts": {
@@ -2791,7 +2992,15 @@
      "p97_5": "2.000",
      "draws": 2000
     },
-    "reading": "2.000 of 2 voters are independent. The shuffle baseline is 1.497 (95% range 1.000 to 2.000); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "1.512",
+     "p2_5": "1.000",
+     "p97_5": "2.000",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.000",
+    "abstain_rate": "0.500",
+    "reading": "2.000 of 2 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.497 (95% range 1.000 to 2.000). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.512 (95% range 1.000 to 2.000); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -2862,7 +3071,15 @@
      "p97_5": "2.990",
      "draws": 2000
     },
-    "reading": "2.638 of 3 voters are independent. The shuffle baseline is 2.707 (95% range 2.172 to 2.990); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.746",
+     "p2_5": "2.287",
+     "p97_5": "2.980",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.469",
+    "abstain_rate": "0.185",
+    "reading": "2.638 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.707 (95% range 2.172 to 2.990). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.746 (95% range 2.287 to 2.980); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -3067,7 +3284,15 @@
      "p97_5": "1.480",
      "draws": 2000
     },
-    "reading": "1.327 of 3 voters are independent. The shuffle baseline is 1.360 (95% range 1.098 to 1.480); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "1.323",
+     "p2_5": "1.311",
+     "p97_5": "1.327",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.000",
+    "abstain_rate": "0.222",
+    "reading": "1.327 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.360 (95% range 1.098 to 1.480). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.323 (95% range 1.311 to 1.327); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -3181,7 +3406,15 @@
      "p97_5": "4.551",
      "draws": 2000
     },
-    "reading": "3.497 of 5 voters are independent. The shuffle baseline is 4.017 (95% range 3.316 to 4.551); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "3.703",
+     "p2_5": "3.067",
+     "p97_5": "4.201",
+     "draws": 2000
+    },
+    "effective_voters_answered": "3.100",
+    "abstain_rate": "0.200",
+    "reading": "3.497 of 5 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 4.017 (95% range 3.316 to 4.551). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.703 (95% range 3.067 to 4.201); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -3308,7 +3541,15 @@
      "p97_5": "4.861",
      "draws": 2000
     },
-    "reading": "3.874 of 6 voters are independent. The shuffle baseline is 4.163 (95% range 3.398 to 4.861); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "4.189",
+     "p2_5": "3.465",
+     "p97_5": "4.900",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.441",
+    "abstain_rate": "0.300",
+    "reading": "3.874 of 6 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 4.163 (95% range 3.398 to 4.861). If each question kept its own answers but they were dealt out among the voters at random, it would be about 4.189 (95% range 3.465 to 4.900); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -3394,7 +3635,15 @@
      "p97_5": "2.455",
      "draws": 2000
     },
-    "reading": "2.455 of 3 voters are independent. The shuffle baseline is 2.198 (95% range 1.831 to 2.455); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.175",
+     "p2_5": "2.038",
+     "p97_5": "2.455",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.400",
+    "abstain_rate": "0.111",
+    "reading": "2.455 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.198 (95% range 1.831 to 2.455). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.175 (95% range 2.038 to 2.455); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -3455,7 +3704,15 @@
      "p97_5": "2.909",
      "draws": 2000
     },
-    "reading": "2.415 of 4 voters are independent. The shuffle baseline is 2.504 (95% range 2.286 to 2.909); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.415",
+     "p2_5": "2.415",
+     "p97_5": "2.415",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.969",
+    "abstain_rate": "0.125",
+    "reading": "2.415 of 4 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.504 (95% range 2.286 to 2.909). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.415 (95% range 2.415 to 2.415); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -3535,7 +3792,15 @@
      "p97_5": "3.599",
      "draws": 2000
     },
-    "reading": "3.132 of 5 voters are independent. The shuffle baseline is 3.127 (95% range 2.586 to 3.599); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "3.424",
+     "p2_5": "2.816",
+     "p97_5": "3.952",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.020",
+    "abstain_rate": "0.333",
+    "reading": "3.132 of 5 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 3.127 (95% range 2.586 to 3.599). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.424 (95% range 2.816 to 3.952); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -3624,7 +3889,15 @@
      "p97_5": "1.991",
      "draws": 2000
     },
-    "reading": "1.991 of 2 voters are independent. The shuffle baseline is 1.900 (95% range 1.642 to 1.991); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "1.991",
+     "p2_5": "1.991",
+     "p97_5": "1.991",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.991",
+    "abstain_rate": "0.000",
+    "reading": "1.991 of 2 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.900 (95% range 1.642 to 1.991). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.991 (95% range 1.991 to 1.991); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -3707,7 +3980,15 @@
      "p97_5": "2.769",
      "draws": 2000
     },
-    "reading": "2.400 of 3 voters are independent. The shuffle baseline is 2.161 (95% range 1.412 to 2.769); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.340",
+     "p2_5": "1.714",
+     "p97_5": "2.769",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.282",
+    "abstain_rate": "0.200",
+    "reading": "2.400 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.161 (95% range 1.412 to 2.769). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.340 (95% range 1.714 to 2.769); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -3810,7 +4091,15 @@
      "p97_5": "3.440",
      "draws": 2000
     },
-    "reading": "2.193 of 5 voters are independent. The shuffle baseline is 2.837 (95% range 2.145 to 3.440); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.380",
+     "p2_5": "2.119",
+     "p97_5": "2.563",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.787",
+    "abstain_rate": "0.171",
+    "reading": "2.193 of 5 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.837 (95% range 2.145 to 3.440). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.380 (95% range 2.119 to 2.563); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -3907,7 +4196,15 @@
      "p97_5": "2.273",
      "draws": 2000
     },
-    "reading": "2.000 of 5 voters are independent. The shuffle baseline is 1.983 (95% range 1.852 to 2.273); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.336",
+     "p2_5": "1.685",
+     "p97_5": "2.830",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.316",
+    "abstain_rate": "0.267",
+    "reading": "2.000 of 5 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.983 (95% range 1.852 to 2.273). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.336 (95% range 1.685 to 2.830); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -4002,7 +4299,15 @@
      "p97_5": "3.707",
      "draws": 2000
     },
-    "reading": "3.441 of 4 voters are independent. The shuffle baseline is 3.171 (95% range 2.475 to 3.707); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "3.244",
+     "p2_5": "2.851",
+     "p97_5": "3.531",
+     "draws": 2000
+    },
+    "effective_voters_answered": "3.281",
+    "abstain_rate": "0.250",
+    "reading": "3.441 of 4 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 3.171 (95% range 2.475 to 3.707). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.244 (95% range 2.851 to 3.531); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -4123,7 +4428,15 @@
      "p97_5": "1.946",
      "draws": 2000
     },
-    "reading": "1.800 of 3 voters are independent. The shuffle baseline is 1.871 (95% range 1.800 to 1.946); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "1.861",
+     "p2_5": "1.800",
+     "p97_5": "1.986",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.600",
+    "abstain_rate": "0.083",
+    "reading": "1.800 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.871 (95% range 1.800 to 1.946). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.861 (95% range 1.800 to 1.986); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -4194,7 +4507,15 @@
      "p97_5": "2.817",
      "draws": 2000
     },
-    "reading": "2.326 of 5 voters are independent. The shuffle baseline is 2.610 (95% range 2.326 to 2.817); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.161",
+     "p2_5": "1.923",
+     "p97_5": "2.326",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.326",
+    "abstain_rate": "0.000",
+    "reading": "2.326 of 5 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.610 (95% range 2.326 to 2.817). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.161 (95% range 1.923 to 2.326); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -4261,7 +4582,15 @@
      "p97_5": "3.125",
      "draws": 2000
     },
-    "reading": "2.941 of 5 voters are independent. The shuffle baseline is 2.800 (95% range 2.273 to 3.125); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.879",
+     "p2_5": "2.000",
+     "p97_5": "3.333",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.941",
+    "abstain_rate": "0.000",
+    "reading": "2.941 of 5 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.800 (95% range 2.273 to 3.125). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.879 (95% range 2.000 to 3.333); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -4323,7 +4652,15 @@
      "p97_5": "2.000",
      "draws": 2000
     },
-    "reading": "2.000 of 4 voters are independent. The shuffle baseline is 2.000 (95% range 2.000 to 2.000); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "1.758",
+     "p2_5": "1.000",
+     "p97_5": "2.000",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.000",
+    "abstain_rate": "0.000",
+    "reading": "2.000 of 4 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.000 (95% range 2.000 to 2.000). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.758 (95% range 1.000 to 2.000); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -4416,7 +4753,15 @@
      "p97_5": "4.318",
      "draws": 2000
     },
-    "reading": "3.349 of 5 voters are independent. The shuffle baseline is 3.668 (95% range 2.976 to 4.318); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "3.228",
+     "p2_5": "2.863",
+     "p97_5": "3.516",
+     "draws": 2000
+    },
+    "effective_voters_answered": "3.300",
+    "abstain_rate": "0.050",
+    "reading": "3.349 of 5 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 3.668 (95% range 2.976 to 4.318). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.228 (95% range 2.863 to 3.516); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -4523,7 +4868,15 @@
      "p97_5": "3.000",
      "draws": 2000
     },
-    "reading": "2.571 of 3 voters are independent. The shuffle baseline is 2.339 (95% range 1.742 to 3.000); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.513",
+     "p2_5": "1.929",
+     "p97_5": "2.832",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.800",
+    "abstain_rate": "0.222",
+    "reading": "2.571 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.339 (95% range 1.742 to 3.000). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.513 (95% range 1.929 to 2.832); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -4634,7 +4987,15 @@
      "p97_5": "3.850",
      "draws": 2000
     },
-    "reading": "3.776 of 4 voters are independent. The shuffle baseline is 3.405 (95% range 2.720 to 3.850); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "3.482",
+     "p2_5": "2.898",
+     "p97_5": "3.891",
+     "draws": 2000
+    },
+    "effective_voters_answered": "3.755",
+    "abstain_rate": "0.056",
+    "reading": "3.776 of 4 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 3.405 (95% range 2.720 to 3.850). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.482 (95% range 2.898 to 3.891); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -4780,7 +5141,15 @@
      "p97_5": "5.133",
      "draws": 2000
     },
-    "reading": "4.561 of 6 voters are independent. The shuffle baseline is 4.443 (95% range 3.661 to 5.133); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "4.459",
+     "p2_5": "3.737",
+     "p97_5": "5.110",
+     "draws": 2000
+    },
+    "effective_voters_answered": "3.890",
+    "abstain_rate": "0.214",
+    "reading": "4.561 of 6 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 4.443 (95% range 3.661 to 5.133). If each question kept its own answers but they were dealt out among the voters at random, it would be about 4.459 (95% range 3.737 to 5.110); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -4876,7 +5245,15 @@
      "p97_5": "1.600",
      "draws": 2000
     },
-    "reading": "1.600 of 2 voters are independent. The shuffle baseline is 1.600 (95% range 1.600 to 1.600); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "1.600",
+     "p2_5": "1.600",
+     "p97_5": "1.600",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.600",
+    "abstain_rate": "0.000",
+    "reading": "1.600 of 2 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.600 (95% range 1.600 to 1.600). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.600 (95% range 1.600 to 1.600); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -4963,7 +5340,15 @@
      "p97_5": "4.665",
      "draws": 2000
     },
-    "reading": "3.398 of 5 voters are independent. The shuffle baseline is 4.146 (95% range 3.425 to 4.665); the voters move together far more than chance.",
+    "item_baseline": {
+     "mean": "3.245",
+     "p2_5": "2.854",
+     "p97_5": "3.513",
+     "draws": 2000
+    },
+    "effective_voters_answered": "3.258",
+    "abstain_rate": "0.114",
+    "reading": "3.398 of 5 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 4.146 (95% range 3.425 to 4.665). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.245 (95% range 2.854 to 3.513); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -5085,7 +5470,15 @@
      "p97_5": "3.421",
      "draws": 2000
     },
-    "reading": "2.789 of 5 voters are independent. The shuffle baseline is 2.918 (95% range 2.334 to 3.421); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "3.083",
+     "p2_5": "2.405",
+     "p97_5": "3.622",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.250",
+    "abstain_rate": "0.229",
+    "reading": "2.789 of 5 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.918 (95% range 2.334 to 3.421). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.083 (95% range 2.405 to 3.622); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -5227,7 +5620,15 @@
      "p97_5": "4.734",
      "draws": 2000
     },
-    "reading": "4.361 of 6 voters are independent. The shuffle baseline is 4.129 (95% range 3.411 to 4.734); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "4.408",
+     "p2_5": "3.766",
+     "p97_5": "4.938",
+     "draws": 2000
+    },
+    "effective_voters_answered": "3.682",
+    "abstain_rate": "0.185",
+    "reading": "4.361 of 6 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 4.129 (95% range 3.411 to 4.734). If each question kept its own answers but they were dealt out among the voters at random, it would be about 4.408 (95% range 3.766 to 4.938); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -5348,7 +5749,15 @@
      "p97_5": "3.048",
      "draws": 2000
     },
-    "reading": "2.560 of 4 voters are independent. The shuffle baseline is 2.669 (95% range 2.065 to 3.048); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.625",
+     "p2_5": "1.939",
+     "p97_5": "3.048",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.969",
+    "abstain_rate": "0.250",
+    "reading": "2.560 of 4 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.669 (95% range 2.065 to 3.048). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.625 (95% range 1.939 to 3.048); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -5412,7 +5821,15 @@
      "p97_5": "2.000",
      "draws": 2000
     },
-    "reading": "1.920 of 2 voters are independent. The shuffle baseline is 1.788 (95% range 1.200 to 2.000); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "1.920",
+     "p2_5": "1.909",
+     "p97_5": "1.923",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.800",
+    "abstain_rate": "0.286",
+    "reading": "1.920 of 2 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.788 (95% range 1.200 to 2.000). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.920 (95% range 1.909 to 1.923); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -5502,7 +5919,15 @@
      "p97_5": "2.348",
      "draws": 2000
     },
-    "reading": "2.348 of 3 voters are independent. The shuffle baseline is 2.018 (95% range 1.385 to 2.348); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.055",
+     "p2_5": "1.929",
+     "p97_5": "2.348",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.282",
+    "abstain_rate": "0.083",
+    "reading": "2.348 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.018 (95% range 1.385 to 2.348). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.055 (95% range 1.929 to 2.348); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -5614,7 +6039,15 @@
      "p97_5": "3.925",
      "draws": 2000
     },
-    "reading": "3.017 of 6 voters are independent. The shuffle baseline is 3.282 (95% range 2.531 to 3.925); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "3.318",
+     "p2_5": "2.696",
+     "p97_5": "3.818",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.396",
+    "abstain_rate": "0.167",
+    "reading": "3.017 of 6 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 3.282 (95% range 2.531 to 3.925). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.318 (95% range 2.696 to 3.818); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -5796,7 +6229,15 @@
      "p97_5": "3.423",
      "draws": 2000
     },
-    "reading": "2.580 of 4 voters are independent. The shuffle baseline is 2.765 (95% range 2.038 to 3.423); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.497",
+     "p2_5": "2.142",
+     "p97_5": "2.717",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.995",
+    "abstain_rate": "0.175",
+    "reading": "2.580 of 4 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.765 (95% range 2.038 to 3.423). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.497 (95% range 2.142 to 2.717); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -5921,7 +6362,15 @@
      "p97_5": "3.191",
      "draws": 2000
     },
-    "reading": "3.061 of 5 voters are independent. The shuffle baseline is 2.827 (95% range 2.239 to 3.191); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.770",
+     "p2_5": "1.974",
+     "p97_5": "3.629",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.184",
+    "abstain_rate": "0.150",
+    "reading": "3.061 of 5 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.827 (95% range 2.239 to 3.191). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.770 (95% range 1.974 to 3.629); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "Q0": {
       "counts": {
@@ -6008,7 +6457,15 @@
      "p97_5": "2.945",
      "draws": 2000
     },
-    "reading": "2.246 of 3 voters are independent. The shuffle baseline is 2.608 (95% range 2.087 to 2.945); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.431",
+     "p2_5": "2.172",
+     "p97_5": "2.568",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.050",
+    "abstain_rate": "0.222",
+    "reading": "2.246 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.608 (95% range 2.087 to 2.945). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.431 (95% range 2.172 to 2.568); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "問00": {
       "counts": {
@@ -6104,7 +6561,15 @@
      "p97_5": "1.000",
      "draws": 2000
     },
-    "reading": "1.000 of 2 voters are independent. The shuffle baseline is 1.000 (95% range 1.000 to 1.000); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "1.000",
+     "p2_5": "1.000",
+     "p97_5": "1.000",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.000",
+    "abstain_rate": "0.000",
+    "reading": "1.000 of 2 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.000 (95% range 1.000 to 1.000). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.000 (95% range 1.000 to 1.000); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q1": {
       "counts": {
@@ -6150,7 +6615,15 @@
      "p97_5": "1.800",
      "draws": 2000
     },
-    "reading": "1.000 of 2 voters are independent. The shuffle baseline is 1.543 (95% range 1.000 to 1.800); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "1.000",
+     "p2_5": "1.000",
+     "p97_5": "1.000",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.000",
+    "abstain_rate": "0.000",
+    "reading": "1.000 of 2 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.543 (95% range 1.000 to 1.800). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.000 (95% range 1.000 to 1.000); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q1": {
       "counts": {
@@ -6313,7 +6786,15 @@
      "p97_5": "3.740",
      "draws": 2000
     },
-    "reading": "3.014 of 4 voters are independent. The shuffle baseline is 3.234 (95% range 2.540 to 3.740); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "3.384",
+     "p2_5": "2.687",
+     "p97_5": "3.849",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.987",
+    "abstain_rate": "0.021",
+    "reading": "3.014 of 4 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 3.234 (95% range 2.540 to 3.740). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.384 (95% range 2.687 to 3.849); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q00": {
       "counts": {
@@ -6479,7 +6960,15 @@
      "p97_5": "2.976",
      "draws": 2000
     },
-    "reading": "2.216 of 3 voters are independent. The shuffle baseline is 2.447 (95% range 1.761 to 2.976); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.631",
+     "p2_5": "2.014",
+     "p97_5": "2.976",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.186",
+    "abstain_rate": "0.037",
+    "reading": "2.216 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.447 (95% range 1.761 to 2.976). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.631 (95% range 2.014 to 2.976); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q00": {
       "counts": {
@@ -6652,7 +7141,15 @@
      "p97_5": "3.809",
      "draws": 2000
     },
-    "reading": "3.216 of 4 voters are independent. The shuffle baseline is 3.310 (95% range 2.652 to 3.809); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "3.180",
+     "p2_5": "2.687",
+     "p97_5": "3.545",
+     "draws": 2000
+    },
+    "effective_voters_answered": "3.064",
+    "abstain_rate": "0.077",
+    "reading": "3.216 of 4 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 3.310 (95% range 2.652 to 3.809). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.180 (95% range 2.687 to 3.545); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q00": {
       "counts": {
@@ -6850,7 +7347,15 @@
      "p97_5": "4.405",
      "draws": 2000
     },
-    "reading": "3.746 of 7 voters are independent. The shuffle baseline is 3.651 (95% range 2.891 to 4.405); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "3.598",
+     "p2_5": "2.698",
+     "p97_5": "4.476",
+     "draws": 2000
+    },
+    "effective_voters_answered": "3.565",
+    "abstain_rate": "0.048",
+    "reading": "3.746 of 7 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 3.651 (95% range 2.891 to 4.405). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.598 (95% range 2.698 to 4.476); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q00": {
       "counts": {
@@ -7031,7 +7536,15 @@
      "p97_5": "5.031",
      "draws": 2000
     },
-    "reading": "3.938 of 6 voters are independent. The shuffle baseline is 4.331 (95% range 3.500 to 5.031); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "4.438",
+     "p2_5": "3.647",
+     "p97_5": "5.130",
+     "draws": 2000
+    },
+    "effective_voters_answered": "3.739",
+    "abstain_rate": "0.069",
+    "reading": "3.938 of 6 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 4.331 (95% range 3.500 to 5.031). If each question kept its own answers but they were dealt out among the voters at random, it would be about 4.438 (95% range 3.647 to 5.130); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q00": {
       "counts": {
@@ -7256,7 +7769,15 @@
      "p97_5": "6.080",
      "draws": 2000
     },
-    "reading": "4.970 of 7 voters are independent. The shuffle baseline is 5.417 (95% range 4.692 to 6.080); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "5.450",
+     "p2_5": "4.717",
+     "p97_5": "6.084",
+     "draws": 2000
+    },
+    "effective_voters_answered": "4.903",
+    "abstain_rate": "0.029",
+    "reading": "4.970 of 7 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 5.417 (95% range 4.692 to 6.080). If each question kept its own answers but they were dealt out among the voters at random, it would be about 5.450 (95% range 4.717 to 6.084); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q00": {
       "counts": {
@@ -7510,7 +8031,15 @@
      "p97_5": "6.313",
      "draws": 2000
     },
-    "reading": "5.809 of 7 voters are independent. The shuffle baseline is 5.789 (95% range 5.172 to 6.313); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "5.721",
+     "p2_5": "5.105",
+     "p97_5": "6.236",
+     "draws": 2000
+    },
+    "effective_voters_answered": "5.756",
+    "abstain_rate": "0.041",
+    "reading": "5.809 of 7 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 5.789 (95% range 5.172 to 6.313). If each question kept its own answers but they were dealt out among the voters at random, it would be about 5.721 (95% range 5.105 to 6.236); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q00": {
       "counts": {
@@ -7709,7 +8238,15 @@
      "p97_5": "4.769",
      "draws": 2000
     },
-    "reading": "4.693 of 7 voters are independent. The shuffle baseline is 3.971 (95% range 3.051 to 4.769); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "4.144",
+     "p2_5": "3.321",
+     "p97_5": "4.900",
+     "draws": 2000
+    },
+    "effective_voters_answered": "4.226",
+    "abstain_rate": "0.071",
+    "reading": "4.693 of 7 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 3.971 (95% range 3.051 to 4.769). If each question kept its own answers but they were dealt out among the voters at random, it would be about 4.144 (95% range 3.321 to 4.900); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q00": {
       "counts": {
@@ -7808,7 +8345,15 @@
      "p97_5": "2.250",
      "draws": 2000
     },
-    "reading": "2.250 of 3 voters are independent. The shuffle baseline is 2.057 (95% range 1.500 to 2.250); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.101",
+     "p2_5": "1.800",
+     "p97_5": "2.250",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.250",
+    "abstain_rate": "0.000",
+    "reading": "2.250 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.057 (95% range 1.500 to 2.250). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.101 (95% range 1.800 to 2.250); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q00": {
       "counts": {
@@ -7901,7 +8446,15 @@
      "p97_5": "2.969",
      "draws": 2000
     },
-    "reading": "2.323 of 3 voters are independent. The shuffle baseline is 2.414 (95% range 1.674 to 2.969); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.485",
+     "p2_5": "1.674",
+     "p97_5": "2.969",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.250",
+    "abstain_rate": "0.083",
+    "reading": "2.323 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.414 (95% range 1.674 to 2.969). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.485 (95% range 1.674 to 2.969); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q00": {
       "counts": {
@@ -8066,7 +8619,15 @@
      "p97_5": "5.058",
      "draws": 2000
     },
-    "reading": "4.687 of 6 voters are independent. The shuffle baseline is 4.305 (95% range 3.492 to 5.058); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "4.399",
+     "p2_5": "3.614",
+     "p97_5": "5.101",
+     "draws": 2000
+    },
+    "effective_voters_answered": "4.424",
+    "abstain_rate": "0.097",
+    "reading": "4.687 of 6 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 4.305 (95% range 3.492 to 5.058). If each question kept its own answers but they were dealt out among the voters at random, it would be about 4.399 (95% range 3.614 to 5.101); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q00": {
       "counts": {
@@ -8259,7 +8820,15 @@
      "p97_5": "3.880",
      "draws": 2000
     },
-    "reading": "3.716 of 4 voters are independent. The shuffle baseline is 3.525 (95% range 3.023 to 3.880); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "3.556",
+     "p2_5": "3.070",
+     "p97_5": "3.903",
+     "draws": 2000
+    },
+    "effective_voters_answered": "3.639",
+    "abstain_rate": "0.114",
+    "reading": "3.716 of 4 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 3.525 (95% range 3.023 to 3.880). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.556 (95% range 3.070 to 3.903); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q00": {
       "counts": {
@@ -8410,7 +8979,15 @@
      "p97_5": "2.000",
      "draws": 2000
     },
-    "reading": "1.714 of 2 voters are independent. The shuffle baseline is 1.743 (95% range 1.200 to 2.000); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "1.719",
+     "p2_5": "1.714",
+     "p97_5": "1.724",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.600",
+    "abstain_rate": "0.167",
+    "reading": "1.714 of 2 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.743 (95% range 1.200 to 2.000). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.719 (95% range 1.714 to 1.724); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q00": {
       "counts": {
@@ -8529,7 +9106,15 @@
      "p97_5": "3.765",
      "draws": 2000
     },
-    "reading": "3.879 of 4 voters are independent. The shuffle baseline is 3.195 (95% range 2.415 to 3.765); more spread than chance.",
+    "item_baseline": {
+     "mean": "3.260",
+     "p2_5": "2.612",
+     "p97_5": "3.657",
+     "draws": 2000
+    },
+    "effective_voters_answered": "3.879",
+    "abstain_rate": "0.000",
+    "reading": "3.879 of 4 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 3.195 (95% range 2.415 to 3.765). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.260 (95% range 2.612 to 3.657); the voters are more spread out than the questions alone explain.",
     "tally": {
      "q00": {
       "counts": {
@@ -8665,7 +9250,15 @@
      "p97_5": "2.951",
      "draws": 2000
     },
-    "reading": "2.829 of 3 voters are independent. The shuffle baseline is 2.539 (95% range 1.941 to 2.951); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "2.706",
+     "p2_5": "2.123",
+     "p97_5": "2.951",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.829",
+    "abstain_rate": "0.000",
+    "reading": "2.829 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.539 (95% range 1.941 to 2.951). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.706 (95% range 2.123 to 2.951); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q00": {
       "counts": {
@@ -8854,7 +9447,15 @@
      "p97_5": "4.396",
      "draws": 2000
     },
-    "reading": "3.617 of 5 voters are independent. The shuffle baseline is 3.615 (95% range 2.754 to 4.396); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "3.650",
+     "p2_5": "2.776",
+     "p97_5": "4.423",
+     "draws": 2000
+    },
+    "effective_voters_answered": "3.430",
+    "abstain_rate": "0.080",
+    "reading": "3.617 of 5 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 3.615 (95% range 2.754 to 4.396). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.650 (95% range 2.776 to 4.423); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q00": {
       "counts": {
@@ -9015,7 +9616,15 @@
      "p97_5": "3.099",
      "draws": 2000
     },
-    "reading": "2.635 of 5 voters are independent. The shuffle baseline is 2.539 (95% range 1.817 to 3.099); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "3.104",
+     "p2_5": "2.255",
+     "p97_5": "4.004",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.481",
+    "abstain_rate": "0.033",
+    "reading": "2.635 of 5 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.539 (95% range 1.817 to 3.099). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.104 (95% range 2.255 to 4.004); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q00": {
       "counts": {
@@ -9125,7 +9734,15 @@
      "p97_5": "1.990",
      "draws": 2000
     },
-    "reading": "1.960 of 2 voters are independent. The shuffle baseline is 1.884 (95% range 1.508 to 1.990); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "1.960",
+     "p2_5": "1.960",
+     "p97_5": "1.960",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.960",
+    "abstain_rate": "0.000",
+    "reading": "1.960 of 2 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.884 (95% range 1.508 to 1.990). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.960 (95% range 1.960 to 1.960); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q00": {
       "counts": {
@@ -9257,7 +9874,15 @@
      "p97_5": "1.997",
      "draws": 2000
     },
-    "reading": "1.986 of 2 voters are independent. The shuffle baseline is 1.919 (95% range 1.653 to 1.997); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "1.986",
+     "p2_5": "1.986",
+     "p97_5": "1.986",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.984",
+    "abstain_rate": "0.077",
+    "reading": "1.986 of 2 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.919 (95% range 1.653 to 1.997). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.986 (95% range 1.986 to 1.986); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q00": {
       "counts": {
@@ -9494,7 +10119,15 @@
      "p97_5": "5.145",
      "draws": 2000
     },
-    "reading": "4.473 of 6 voters are independent. The shuffle baseline is 4.429 (95% range 3.594 to 5.145); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "4.289",
+     "p2_5": "3.540",
+     "p97_5": "4.929",
+     "draws": 2000
+    },
+    "effective_voters_answered": "4.183",
+    "abstain_rate": "0.095",
+    "reading": "4.473 of 6 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 4.429 (95% range 3.594 to 5.145). If each question kept its own answers but they were dealt out among the voters at random, it would be about 4.289 (95% range 3.540 to 4.929); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q00": {
       "counts": {
@@ -9704,7 +10337,15 @@
      "p97_5": "4.523",
      "draws": 2000
     },
-    "reading": "2.885 of 6 voters are independent. The shuffle baseline is 3.600 (95% range 2.659 to 4.523); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "3.598",
+     "p2_5": "2.708",
+     "p97_5": "4.523",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.793",
+    "abstain_rate": "0.024",
+    "reading": "2.885 of 6 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 3.600 (95% range 2.659 to 4.523). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.598 (95% range 2.708 to 4.523); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q00": {
       "counts": {
@@ -9838,7 +10479,15 @@
      "p97_5": "2.000",
      "draws": 2000
     },
-    "reading": "1.930 of 2 voters are independent. The shuffle baseline is 1.855 (95% range 1.507 to 2.000); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "1.930",
+     "p2_5": "1.930",
+     "p97_5": "1.930",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.923",
+    "abstain_rate": "0.045",
+    "reading": "1.930 of 2 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.855 (95% range 1.507 to 2.000). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.930 (95% range 1.930 to 1.930); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q00": {
       "counts": {
@@ -10013,7 +10662,15 @@
      "p97_5": "4.509",
      "draws": 2000
     },
-    "reading": "3.987 of 7 voters are independent. The shuffle baseline is 3.629 (95% range 2.678 to 4.509); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "3.554",
+     "p2_5": "2.678",
+     "p97_5": "4.437",
+     "draws": 2000
+    },
+    "effective_voters_answered": "3.721",
+    "abstain_rate": "0.048",
+    "reading": "3.987 of 7 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 3.629 (95% range 2.678 to 4.509). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.554 (95% range 2.678 to 4.437); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q00": {
       "counts": {
@@ -10149,7 +10806,15 @@
      "p97_5": "4.688",
      "draws": 2000
     },
-    "reading": "3.774 of 6 voters are independent. The shuffle baseline is 4.068 (95% range 3.429 to 4.688); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "4.009",
+     "p2_5": "3.279",
+     "p97_5": "4.651",
+     "draws": 2000
+    },
+    "effective_voters_answered": "3.774",
+    "abstain_rate": "0.000",
+    "reading": "3.774 of 6 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 4.068 (95% range 3.429 to 4.688). If each question kept its own answers but they were dealt out among the voters at random, it would be about 4.009 (95% range 3.279 to 4.651); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q00": {
       "counts": {
@@ -10290,7 +10955,15 @@
      "p97_5": "4.484",
      "draws": 2000
     },
-    "reading": "3.659 of 5 voters are independent. The shuffle baseline is 3.872 (95% range 3.151 to 4.484); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "3.973",
+     "p2_5": "3.214",
+     "p97_5": "4.571",
+     "draws": 2000
+    },
+    "effective_voters_answered": "3.516",
+    "abstain_rate": "0.057",
+    "reading": "3.659 of 5 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 3.872 (95% range 3.151 to 4.484). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.973 (95% range 3.214 to 4.571); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q00": {
       "counts": {
@@ -10409,7 +11082,15 @@
      "p97_5": "3.000",
      "draws": 2000
     },
-    "reading": "1.000 of 3 voters are independent. The shuffle baseline is 1.997 (95% range 1.000 to 3.000); within what unrelated voters would show.",
+    "item_baseline": {
+     "mean": "1.000",
+     "p2_5": "1.000",
+     "p97_5": "1.000",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.000",
+    "abstain_rate": "0.000",
+    "reading": "1.000 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.997 (95% range 1.000 to 3.000). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.000 (95% range 1.000 to 1.000); that is what the questions alone explain, so this does not show that the voters depend on each other.",
     "tally": {
      "q1": {
       "counts": {

@@ -3,7 +3,7 @@
 // rounded to 3 decimals exactly like Python "%.3f" (round half to even on the exact binary value).
 // No dependencies. Works in Cloudflare Workers, Node 18+ and browsers.
 
-export const VERSION = "0.8.0";
+export const VERSION = "0.9.0";
 export const MEASURE_V2 = "yoriai-measure-v2";
 const ABSTAIN_WORDS = new Set(["", "abstain", "unknown", "判断できない", "棄権", "わからない", "分からない", "n/a", "none"]);
 const DRAWS = 2000;
@@ -195,6 +195,56 @@ function effectiveVoters(vectors) {
   return (n * n) / tot;
 }
 
+// Section 5a: each question keeps its own answers; which voter gave which of them is dealt out at random.
+// The random stream is seeded with the seed text followed by "|item".
+function itemBaseline(rows, items, real, abst, seed) {
+  const rng = new CtrRng(seed + "|item");
+  const n = rows.length;
+  const vals = [];
+  for (let d = 0; d < DRAWS; d++) {
+    const cols = items.map((i) => shuffle(rng, rows.map((r) => r[i])));
+    const dealt = [];
+    for (let k = 0; k < n; k++) { const o = {}; items.forEach((i, t) => { o[i] = cols[t][k]; }); dealt.push(o); }
+    vals.push(effectiveVoters(dealt.map((r) => voteVector(r, items, real, abst))));
+  }
+  vals.sort((a, b) => a - b);
+  return { mean: fmt(lsum(vals) / DRAWS), p2_5: fmt(vals[Math.trunc(0.025 * DRAWS)]), p97_5: fmt(vals[Math.trunc(0.975 * DRAWS) - 1]), draws: DRAWS };
+}
+
+// Section 5b: each pair of voters is compared only on the questions both answered.
+function effectiveVotersAnswered(rows, items, real, abst) {
+  const k = real.length;
+  const hit = 1.0 - 1.0 / k, miss = -1.0 / k;
+  const kept = [];
+  for (const r of rows) {
+    const blocks = items.map((i) => (abst.has(r[i]) || k < 2) ? null : real.map((o) => (o === r[i] ? hit : miss)));
+    if (blocks.some((b) => b !== null)) kept.push(blocks);
+  }
+  const n = kept.length;
+  if (n === 0) return 0.0;
+  let tot = 0.0;
+  for (let a = 0; a < n; a++) {
+    for (let b = 0; b < n; b++) {
+      let dot = 0.0, na = 0.0, nb = 0.0;
+      for (let t = 0; t < items.length; t++) {
+        const x = kept[a][t], y = kept[b][t];
+        if (x === null || y === null) continue;
+        for (let p = 0; p < k; p++) { dot = dot + x[p] * y[p]; na = na + x[p] * x[p]; nb = nb + y[p] * y[p]; }
+      }
+      const c = na > 0 && nb > 0 ? dot / (Math.sqrt(na) * Math.sqrt(nb)) : 0.0;
+      tot = tot + c * c;
+    }
+  }
+  return (n * n) / tot;
+}
+
+function abstainRate(rows, items, abst) {
+  const cells = rows.length * items.length;
+  let a = 0;
+  for (const r of rows) for (const i of items) if (abst.has(r[i])) a++;
+  return cells ? a / cells : 0.0;
+}
+
 function meanAgreement(rows, items, abst) {
   const rates = [];
   for (let a = 0; a < rows.length; a++) for (let b = a + 1; b < rows.length; b++) {
@@ -277,13 +327,19 @@ export function measure(args) {
     for (const o of allOpts) if (counts[o] && back.has(o)) outCounts[back.get(o)] = counts[o];
     tally[q] = { counts: outCounts, outcome: back.has(outcome) ? back.get(outcome) : outcome };
   }
+  const item = itemBaseline(rows, items, real, abstIds, seed);
   const evf = parseFloat(st.effective_voters);
   const reading = evf === 0 ? "No independent judgement: every voter abstained everywhere."
-    : `${st.effective_voters} of ${voters.length} voters are independent. The shuffle baseline is ${base.mean} (95% range ${base.p2_5} to ${base.p97_5}); ` +
-      (evf < parseFloat(base.p2_5) ? "the voters move together far more than chance" : evf <= parseFloat(base.p97_5) ? "within what unrelated voters would show" : "more spread than chance") + ".";
+    : `${st.effective_voters} of ${voters.length} voters' worth of independent judgement. If each voter kept its own mix of answers but answered ` +
+      `without regard to the question, the number would be about ${base.mean} (95% range ${base.p2_5} to ${base.p97_5}). If each question kept ` +
+      `its own answers but they were dealt out among the voters at random, it would be about ${item.mean} (95% range ${item.p2_5} to ${item.p97_5}); ` +
+      (evf < parseFloat(item.p2_5) ? "the voters fall into groups that agree with each other more than the questions alone explain"
+        : evf <= parseFloat(item.p97_5) ? "that is what the questions alone explain, so this does not show that the voters depend on each other"
+        : "the voters are more spread out than the questions alone explain") + ".";
   const out = {
     voters: voters.length, questions: qids.length, effective_voters: st.effective_voters, mean_pairwise_agreement: st.mean_pairwise_agreement,
-    shuffle_baseline: base, reading, tally, seed, measure_method: MEASURE_V2,
+    shuffle_baseline: base, item_baseline: item, effective_voters_answered: fmt(effectiveVotersAnswered(rows, items, real, abstIds)),
+    abstain_rate: fmt(abstainRate(rows, items, abstIds)), reading, tally, seed, measure_method: MEASURE_V2,
     method: "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
     tool: `YORIAI ${VERSION} (株式会社八工門)`,
   };
