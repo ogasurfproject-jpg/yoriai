@@ -8,7 +8,7 @@ Identical voters count as 1. Fully independent voters count as N.
 
 > **Issue 1 of the AI Independence Index (2026-12):** 8 models from Anthropic, OpenAI, Google and xAI answered the same 24 questions, 3 rounds each, without seeing each other. They held **1.73** independent judgements. Two models from the same company agreed on 93% of the questions they both answered; two from different companies, on 89%.
 >
-> **Correction (2026-12-01):** we first wrote that, answering on their own, the same voters would hold about 6.18. That was wrong. 6.18 is what they would score if each kept its own mix of answers but answered without regard to the question. If each question keeps its own answers and they are dealt out among the eight models at random, the score is about **1.738** (95% range 1.711 to 1.755). The questions alone explain the 1.73, so Issue 1 does not show that the models depend on each other. Both baselines are computed from Issue 1's majority votes with the record's own seed, the one that gives the sealed 6.184; the commands are under [Recompute Issue 1 yourself](#recompute-issue-1-yourself).
+> **Correction (2026-12-01):** we first wrote that, answering on their own, the same voters would hold about 6.18. That was wrong. 6.18 is what they would score if each kept its own mix of answers but answered without regard to the question. If each question keeps its own answers and they are dealt out among the eight models at random, the score is about **1.737** (95% range 1.712 to 1.755). The questions alone explain the 1.73, so Issue 1 does not show that the models depend on each other. The issue page and its `index.json` now carry this item baseline, and `check-live` under [Recompute Issue 1 yourself](#recompute-issue-1-yourself) recomputes it from the signed record.
 >
 > [yoriai-ai.com/index/2026-12](https://yoriai-ai.com/index/2026-12) · the full signed record is in [`index/2026-12/`](index/2026-12/)
 
@@ -66,14 +66,7 @@ It checks every signature, re-reads every vote from the raw model replies, recom
 python3 python/yoriai_index.py check-live https://yoriai-ai.com/index/2026-12
 ```
 
-The second baseline of the correction is not in the sealed record. It comes from the record's majority votes and the record's own seed, from the repository root:
-
-```bash
-python3 -c "import json; r = json.loads(json.load(open('index/2026-12/bundle.json', encoding='utf-8'))['files']['result.json'])['payload']; json.dump({'votes': r['panels']['panel']['majority_votes'], 'options': ['agree', 'disagree'], 'seed': 'yoriai-baseline|' + r['election_id'] + '|panel|majority'}, open('majority.json', 'w'))"
-python3 python/yoriai_measure.py majority.json
-```
-
-The output repeats the sealed shuffle baseline (6.184, 95% range 5.456 to 6.829), which shows that the votes and the seed are the record's, and adds the item baseline (1.738, 1.711 to 1.755).
+The item baseline of the correction is not part of the sealed record. The issue computes it from the record's majority votes with the seed text `yoriai-index-v2|<election id>` (section 5a of [`SPEC.md`](SPEC.md)), so both commands above recompute it. On 2026-12-02 the issue was rebuilt from the same signed record to add it: in the bundle only `yoriai_index.py` changed, and the index gained `item_baseline`, `reading` and `abstain_rate`.
 
 ## Implement it
 
@@ -119,7 +112,7 @@ The service that runs councils (choosing the models, putting the questions, coll
 
 寄合(YORIAI)は、AI を何台か並べて同じ問いを聞いたとき、その合議が本当は何人分の独立した判断を持っているか(実効票数)を測り、署名つきの記録として残す仕組みです。全員が同じなら 1 人分、全員が独立なら N 人分になります。
 
-AI 独立性指数の第 1 号では、4 社 8 体の AI が持っていた判断は 1.73 人分でした。訂正(2026-12-01): 初めに「それぞれが自分で考えていたら約 6.18 人分」と書きましたが、誤りでした。6.18 は、各モデルが自分の答えの割合を保ったまま、問いと関係なく答えた場合の値です。問いごとの答えを保ったまま 8 体に配り直すと約 1.738 人分(95% の幅 1.711〜1.755)になり、1.73 は問いの性質だけで説明できます。第 1 号は、モデルどうしが互いに頼っていることを示していません。2 つの基準は、第 1 号の多数決の票に記録と同じ種(封じた 6.184 を出す種)をかけた値で、このリポジトリの参照実装(Python と JavaScript)で計算し直せます(上の Recompute Issue 1 yourself)。記録と計算のコードはこのリポジトリにあり、誰でも手元で計算し直せます。
+AI 独立性指数の第 1 号では、4 社 8 体の AI が持っていた判断は 1.73 人分でした。訂正(2026-12-01): 初めに「それぞれが自分で考えていたら約 6.18 人分」と書きましたが、誤りでした。6.18 は、各モデルが自分の答えの割合を保ったまま、問いと関係なく答えた場合の値です。問いごとの答えを保ったまま 8 体に配り直すと約 1.737 人分(95% の幅 1.712〜1.755)になり、1.73 は問いの性質だけで説明できます。第 1 号は、モデルどうしが互いに頼っていることを示していません。この基準は第 1 号のページと index.json に足してあり、上の check-live で署名つきの記録から計算し直せます。記録と計算のコードはこのリポジトリにあり、誰でも手元で計算し直せます。
 
 測る口: `https://yoriai-ai.com/mcp`(MCP)、`https://yoriai-ai.com/measure`(HTTP)。測っているのは独立性で、答えの正しさではありません。
 
