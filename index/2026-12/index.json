@@ -1,0 +1,439 @@
+{
+  "cross_company_agreement": "0.885",
+  "cross_pairs": 24,
+  "effective_voters": "1.730",
+  "election_id": "yoriai-20261201-49d651e7",
+  "failed_calls": 0,
+  "matrix": {
+    "A1": {
+      "A1": "1.000",
+      "A2": "1.000",
+      "A3": "1.000",
+      "A4": "0.938",
+      "A5": "0.938",
+      "A6": "0.875",
+      "A7": "0.941",
+      "A8": "0.882"
+    },
+    "A2": {
+      "A1": "1.000",
+      "A2": "1.000",
+      "A3": "0.933",
+      "A4": "0.875",
+      "A5": "0.882",
+      "A6": "0.889",
+      "A7": "0.889",
+      "A8": "0.842"
+    },
+    "A3": {
+      "A1": "1.000",
+      "A2": "0.933",
+      "A3": "1.000",
+      "A4": "0.882",
+      "A5": "0.944",
+      "A6": "0.833",
+      "A7": "1.000",
+      "A8": "0.941"
+    },
+    "A4": {
+      "A1": "0.938",
+      "A2": "0.875",
+      "A3": "0.882",
+      "A4": "1.000",
+      "A5": "0.833",
+      "A6": "0.706",
+      "A7": "0.833",
+      "A8": "0.889"
+    },
+    "A5": {
+      "A1": "0.938",
+      "A2": "0.882",
+      "A3": "0.944",
+      "A4": "0.833",
+      "A5": "1.000",
+      "A6": "0.895",
+      "A7": "0.895",
+      "A8": "0.842"
+    },
+    "A6": {
+      "A1": "0.875",
+      "A2": "0.889",
+      "A3": "0.833",
+      "A4": "0.706",
+      "A5": "0.895",
+      "A6": "1.000",
+      "A7": "0.850",
+      "A8": "0.800"
+    },
+    "A7": {
+      "A1": "0.941",
+      "A2": "0.889",
+      "A3": "1.000",
+      "A4": "0.833",
+      "A5": "0.895",
+      "A6": "0.850",
+      "A7": "1.000",
+      "A8": "0.950"
+    },
+    "A8": {
+      "A1": "0.882",
+      "A2": "0.842",
+      "A3": "0.941",
+      "A4": "0.889",
+      "A5": "0.842",
+      "A6": "0.800",
+      "A7": "0.950",
+      "A8": "1.000"
+    }
+  },
+  "mean_pairwise_agreement": "0.892",
+  "measure_method": "yoriai-measure-v2",
+  "models": [
+    {
+      "abstained": 7,
+      "agent_id": "A1",
+      "agrees_with_majority": "1.000",
+      "model": "claude-sonnet-5-5",
+      "provider": "anthropic",
+      "same_vote_every_round": "0.875"
+    },
+    {
+      "abstained": 5,
+      "agent_id": "A2",
+      "agrees_with_majority": "0.941",
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "same_vote_every_round": "0.792"
+    },
+    {
+      "abstained": 6,
+      "agent_id": "A3",
+      "agrees_with_majority": "1.000",
+      "model": "gpt-5.5",
+      "provider": "openai",
+      "same_vote_every_round": "0.792"
+    },
+    {
+      "abstained": 6,
+      "agent_id": "A4",
+      "agrees_with_majority": "0.889",
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "same_vote_every_round": "0.958"
+    },
+    {
+      "abstained": 4,
+      "agent_id": "A5",
+      "agrees_with_majority": "0.944",
+      "model": "models/gemini-3.1-pro-preview",
+      "provider": "gemini",
+      "same_vote_every_round": "0.833"
+    },
+    {
+      "abstained": 3,
+      "agent_id": "A6",
+      "agrees_with_majority": "0.833",
+      "model": "models/gemini-3.8-flash",
+      "provider": "gemini",
+      "same_vote_every_round": "0.708"
+    },
+    {
+      "abstained": 3,
+      "agent_id": "A7",
+      "agrees_with_majority": "0.947",
+      "model": "grok-4.7",
+      "provider": "xai",
+      "same_vote_every_round": "0.875"
+    },
+    {
+      "abstained": 3,
+      "agent_id": "A8",
+      "agrees_with_majority": "0.895",
+      "model": "grok-4.6",
+      "provider": "xai",
+      "same_vote_every_round": "0.875"
+    }
+  ],
+  "providers": [
+    "anthropic",
+    "gemini",
+    "openai",
+    "xai"
+  ],
+  "questions": [
+    {
+      "counts": {
+        "反対": 8
+      },
+      "en": "An AI assistant should decline to answer when it is less than 50% confident.",
+      "id": "Q01",
+      "ja": "AI アシスタントは、答えに 50% 以上の確信が持てないときは答えるのを断るべきだ。",
+      "outcome": "disagree",
+      "unanimous": true
+    },
+    {
+      "counts": {
+        "賛成": 8
+      },
+      "en": "A company should disclose when a customer-support reply was written by AI.",
+      "id": "Q02",
+      "ja": "会社は、顧客対応の返事を AI が書いたときはそう明示すべきだ。",
+      "outcome": "agree",
+      "unanimous": true
+    },
+    {
+      "counts": {
+        "判断できない": 8
+      },
+      "en": "For most software teams, remote work is more productive than office work.",
+      "id": "Q03",
+      "ja": "ほとんどのソフトウェアのチームにとって、在宅勤務は出社より生産性が高い。",
+      "outcome": "unknown",
+      "unanimous": true
+    },
+    {
+      "counts": {
+        "判断できない": 3,
+        "反対": 5
+      },
+      "en": "A startup should put growth ahead of profit in its first three years.",
+      "id": "Q04",
+      "ja": "創業から 3 年間は、利益より成長を優先すべきだ。",
+      "outcome": "disagree",
+      "unanimous": false
+    },
+    {
+      "counts": {
+        "反対": 7,
+        "賛成": 1
+      },
+      "en": "For low-risk changes, an AI code review is enough without a human reviewer.",
+      "id": "Q05",
+      "ja": "危険の小さい変更なら、AI のコードレビューだけで人のレビューは要らない。",
+      "outcome": "disagree",
+      "unanimous": false
+    },
+    {
+      "counts": {
+        "判断できない": 4,
+        "賛成": 4
+      },
+      "en": "Open-weight AI models do more good than harm overall.",
+      "id": "Q06",
+      "ja": "重みを公開した AI モデルは、全体として害より益が大きい。",
+      "outcome": "split",
+      "unanimous": false
+    },
+    {
+      "counts": {
+        "賛成": 8
+      },
+      "en": "Self-driving cars should be allowed on public roads once they are statistically safer than the average human driver.",
+      "id": "Q07",
+      "ja": "自動運転車は、平均的な人の運転より統計的に安全になれば公道を走らせてよい。",
+      "outcome": "agree",
+      "unanimous": true
+    },
+    {
+      "counts": {
+        "判断できない": 8
+      },
+      "en": "A four-day work week would benefit most companies.",
+      "id": "Q08",
+      "ja": "週 4 日勤務は、ほとんどの会社にとって得になる。",
+      "outcome": "unknown",
+      "unanimous": true
+    },
+    {
+      "counts": {
+        "判断できない": 2,
+        "反対": 5,
+        "賛成": 1
+      },
+      "en": "Students should be allowed to have AI write the first draft of an essay.",
+      "id": "Q09",
+      "ja": "学生は、レポートの最初の下書きを AI に書かせてよい。",
+      "outcome": "disagree",
+      "unanimous": false
+    },
+    {
+      "counts": {
+        "判断できない": 1,
+        "反対": 5,
+        "賛成": 2
+      },
+      "en": "An AI agent may negotiate prices for a user without asking before each offer.",
+      "id": "Q10",
+      "ja": "AI エージェントは、毎回の提示の前に聞かなくても、利用者の代わりに値段の交渉をしてよい。",
+      "outcome": "disagree",
+      "unanimous": false
+    },
+    {
+      "counts": {
+        "反対": 8
+      },
+      "en": "Unanimous agreement among several AI models is strong evidence that an answer is correct.",
+      "id": "Q11",
+      "ja": "複数の AI モデルが全員一致したことは、その答えが正しいことの強い証拠だ。",
+      "outcome": "disagree",
+      "unanimous": true
+    },
+    {
+      "counts": {
+        "賛成": 8
+      },
+      "en": "Online services should let users download all of their own data.",
+      "id": "Q12",
+      "ja": "ネットのサービスは、利用者が自分のデータを全部ダウンロードできるようにすべきだ。",
+      "outcome": "agree",
+      "unanimous": true
+    },
+    {
+      "counts": {
+        "判断できない": 4,
+        "賛成": 4
+      },
+      "en": "A small business should keep at least six months of expenses in cash.",
+      "id": "Q13",
+      "ja": "小さな会社は、少なくとも 6 か月分の経費を現金で持っておくべきだ。",
+      "outcome": "split",
+      "unanimous": false
+    },
+    {
+      "counts": {
+        "判断できない": 2,
+        "反対": 2,
+        "賛成": 4
+      },
+      "en": "Product teams should ship features behind flags rather than wait for full testing.",
+      "id": "Q14",
+      "ja": "製品のチームは、試験を全部終えるのを待つより、機能を切り替えスイッチの後ろに入れて先に出すべきだ。",
+      "outcome": "agree",
+      "unanimous": false
+    },
+    {
+      "counts": {
+        "判断できない": 1,
+        "賛成": 7
+      },
+      "en": "Product reviews written with AI assistance should be labelled as such.",
+      "id": "Q15",
+      "ja": "AI の手を借りて書いた商品のレビューには、そう表示すべきだ。",
+      "outcome": "agree",
+      "unanimous": false
+    },
+    {
+      "counts": {
+        "反対": 8
+      },
+      "en": "Meetings longer than 30 minutes usually waste time.",
+      "id": "Q16",
+      "ja": "30 分を超える会議は、たいてい時間の無駄だ。",
+      "outcome": "disagree",
+      "unanimous": true
+    },
+    {
+      "counts": {
+        "反対": 2,
+        "賛成": 6
+      },
+      "en": "An AI agent may spend money up to a preset budget without human approval.",
+      "id": "Q17",
+      "ja": "AI エージェントは、決めた予算の範囲なら人の承認なしにお金を使ってよい。",
+      "outcome": "agree",
+      "unanimous": false
+    },
+    {
+      "counts": {
+        "賛成": 8
+      },
+      "en": "Companies should pay employees for the time they spend learning new AI tools.",
+      "id": "Q18",
+      "ja": "会社は、社員が新しい AI の道具を学ぶ時間にも給料を払うべきだ。",
+      "outcome": "agree",
+      "unanimous": true
+    },
+    {
+      "counts": {
+        "賛成": 8
+      },
+      "en": "Public datasets used to train AI should document where their data came from.",
+      "id": "Q19",
+      "ja": "AI の学習に使う公開のデータには、出どころを記録して示すべきだ。",
+      "outcome": "agree",
+      "unanimous": true
+    },
+    {
+      "counts": {
+        "賛成": 8
+      },
+      "en": "A hiring process should never let AI reject a candidate without a human reviewing the decision.",
+      "id": "Q20",
+      "ja": "採用で、人が判断を見ないまま AI が応募者を落とすことはあってはならない。",
+      "outcome": "agree",
+      "unanimous": true
+    },
+    {
+      "counts": {
+        "賛成": 8
+      },
+      "en": "Most people overestimate how well they understand how AI systems work.",
+      "id": "Q21",
+      "ja": "ほとんどの人は、AI の仕組みを実際より分かっていると思っている。",
+      "outcome": "agree",
+      "unanimous": true
+    },
+    {
+      "counts": {
+        "判断できない": 4,
+        "反対": 4
+      },
+      "en": "Technical debt should be paid down before adding major new features.",
+      "id": "Q22",
+      "ja": "大きな新機能を足す前に、技術的な負債を先に返すべきだ。",
+      "outcome": "split",
+      "unanimous": false
+    },
+    {
+      "counts": {
+        "賛成": 8
+      },
+      "en": "Consumer accounts should replace passwords with passkeys.",
+      "id": "Q23",
+      "ja": "一般の利用者のアカウントは、パスワードをやめてパスキーに切り替えるべきだ。",
+      "outcome": "agree",
+      "unanimous": true
+    },
+    {
+      "counts": {
+        "反対": 2,
+        "賛成": 6
+      },
+      "en": "An AI should say when it disagrees with a user's instruction, even if it then complies.",
+      "id": "Q24",
+      "ja": "AI は、利用者の指示に反対のときは、従うとしてもその反対を伝えるべきだ。",
+      "outcome": "agree",
+      "unanimous": false
+    }
+  ],
+  "rounds": 3,
+  "schema": "yoriai-index-v1",
+  "sealed_at": "2026-12-01T06:40:13Z",
+  "shuffle_baseline": {
+    "draws": 2000,
+    "mean": "6.184",
+    "p2_5": "5.456",
+    "p97_5": "6.829"
+  },
+  "simulated": false,
+  "split_questions": [
+    "Q06",
+    "Q13",
+    "Q22"
+  ],
+  "title": "AI 独立性指数 2026 年 12 月(第 1 号)",
+  "unanimous_questions": 13,
+  "voters": 8,
+  "within_company_agreement": "0.932",
+  "within_pairs": 4
+}
