@@ -3,7 +3,7 @@
 // rounded to 3 decimals exactly like Python "%.3f" (round half to even on the exact binary value).
 // No dependencies. Works in Cloudflare Workers, Node 18+ and browsers.
 
-export const VERSION = "0.7.1";
+export const VERSION = "0.8.0";
 export const MEASURE_V2 = "yoriai-measure-v2";
 const ABSTAIN_WORDS = new Set(["", "abstain", "unknown", "判断できない", "棄権", "わからない", "分からない", "n/a", "none"]);
 const DRAWS = 2000;
@@ -281,10 +281,62 @@ export function measure(args) {
   const reading = evf === 0 ? "No independent judgement: every voter abstained everywhere."
     : `${st.effective_voters} of ${voters.length} voters are independent. The shuffle baseline is ${base.mean} (95% range ${base.p2_5} to ${base.p97_5}); ` +
       (evf < parseFloat(base.p2_5) ? "the voters move together far more than chance" : evf <= parseFloat(base.p97_5) ? "within what unrelated voters would show" : "more spread than chance") + ".";
-  return {
+  const out = {
     voters: voters.length, questions: qids.length, effective_voters: st.effective_voters, mean_pairwise_agreement: st.mean_pairwise_agreement,
     shuffle_baseline: base, reading, tally, seed, measure_method: MEASURE_V2,
     method: "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
     tool: `YORIAI ${VERSION} (株式会社八工門)`,
+  };
+  if (args.gold !== undefined && args.gold !== null) {
+    const g = goldBlock(votes, voters, qids, args.gold, abstW, tally);
+    if (g.error) return g;
+    out.gold = g;
+  }
+  return out;
+}
+
+// With known correct answers: per-voter accuracy, majority accuracy, and the Kish effective number of voters from the
+// phi correlation of their error vectors (Python: yoriai_mcp.gold_block). The label-free numbers are not changed.
+function goldBlock(votes, voters, qids, gold, abstW, tally) {
+  if (typeof gold !== "object" || Array.isArray(gold)) return { error: "gold must be an object of question -> correct choice" };
+  for (const g of Object.values(gold)) if (!(g === null || typeof g === "string")) return { error: "gold choices must be strings or null" };
+  const qset = new Set(qids);
+  const unknown = Object.keys(gold).filter((q) => !qset.has(q)).sort(cpCmp);
+  if (unknown.length) return { error: "gold names questions that have no votes: " + unknown.slice(0, 5).join(", ") };
+  const G = qids.filter((q) => typeof gold[q] === "string" && !abstW.has(gold[q].trim().toLowerCase()));
+  if (!G.length) return { error: "gold has no usable answer" };
+  const err = (vid, q) => {
+    const c = (votes[vid] || {})[q];
+    if (c === undefined || isAbst(c, abstW)) return null;
+    return String(c) === gold[q] ? 0 : 1;
+  };
+  const E = voters.map((v) => G.map((q) => err(v, q)));
+  const acc = {}; const accvals = [];
+  voters.forEach((v, t) => {
+    const ans = E[t].filter((x) => x !== null);
+    if (ans.length) { const a = ans.filter((x) => x === 0).length / ans.length; acc[v] = fmt(a); accvals.push(a); } else acc[v] = null;
+  });
+  const phis = [];
+  for (let a = 0; a < voters.length; a++) for (let b = a + 1; b < voters.length; b++) {
+    let n11 = 0, n10 = 0, n01 = 0, n00 = 0;
+    for (let t = 0; t < G.length; t++) {
+      const x = E[a][t], y = E[b][t];
+      if (x === null || y === null) continue;
+      if (x && y) n11++; else if (x) n10++; else if (y) n01++; else n00++;
+    }
+    const den = (n11 + n10) * (n01 + n00) * (n11 + n01) * (n10 + n00);
+    if (den === 0) continue;
+    phis.push((n11 * n00 - n10 * n01) / Math.sqrt(den));
+  }
+  const k = voters.length;
+  const mphi = phis.length ? lsum(phis) / phis.length : null;
+  const kish = mphi !== null && 1 + (k - 1) * mphi > 0 ? k / (1 + (k - 1) * mphi) : null;
+  const majOk = G.filter((q) => tally[q].outcome === gold[q]).length;
+  return {
+    questions: G.length, accuracy: acc, best_single_accuracy: accvals.length ? fmt(Math.max(...accvals)) : null,
+    majority_accuracy: fmt(majOk / G.length), split_questions: G.filter((q) => tally[q].outcome === "split").length,
+    mean_error_phi: mphi !== null ? fmt(mphi) : null, pairs_used: phis.length,
+    kish_effective_voters: kish !== null ? fmt(kish) : null,
+    method: "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out",
   };
 }
