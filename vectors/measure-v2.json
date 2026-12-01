@@ -1,0 +1,6227 @@
+{
+ "name": "yoriai-measure-v2 conformance vectors",
+ "method": "yoriai-measure-v2",
+ "generated_by": "python/yoriai_measure.py",
+ "count": 65,
+ "compare": "every key of expected except 'reading' must be equal; numbers are strings with exactly three decimals",
+ "cases": [
+  {
+   "input": {
+    "votes": {
+     "投票者0": {
+      "Q0": "賛成",
+      "Q1": "賛成",
+      "Q2": "賛成",
+      "Q3": "反対",
+      "Q4": "賛成"
+     },
+     "投票者1": {
+      "Q0": "判断できない",
+      "Q1": "賛成",
+      "Q2": null,
+      "Q3": "賛成",
+      "Q4": "反対"
+     },
+     "投票者2": {
+      "Q0": "賛成",
+      "Q1": "賛成",
+      "Q2": "賛成",
+      "Q3": "賛成",
+      "Q4": "反対"
+     }
+    },
+    "options": [
+     "賛成",
+     "反対"
+    ],
+    "seed": "vector-seed-0",
+    "abstain_labels": [
+     "n/a",
+     "skip"
+    ]
+   },
+   "expected": {
+    "error": "votes use choices that are not in options: 判断できない"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "問00": "mid",
+      "問01": "mid",
+      "問02": "low"
+     },
+     "v1": {
+      "問00": "low",
+      "問01": "low",
+      "問02": "high"
+     },
+     "v2": {
+      "問00": "low",
+      "問01": "判断できない",
+      "問02": "low"
+     },
+     "v3": {
+      "問00": "n/a",
+      "問01": null,
+      "問02": "high"
+     },
+     "v4": {
+      "問00": "low",
+      "問01": "判断できない",
+      "問02": "low"
+     }
+    }
+   },
+   "expected": {
+    "voters": 5,
+    "questions": 3,
+    "effective_voters": "2.727",
+    "mean_pairwise_agreement": "0.400",
+    "shuffle_baseline": {
+     "mean": "3.062",
+     "p2_5": "2.143",
+     "p97_5": "3.750",
+     "draws": 2000
+    },
+    "reading": "2.727 of 5 voters are independent. The shuffle baseline is 3.062 (95% range 2.143 to 3.750); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "low": 3,
+       "mid": 1,
+       "abstain": 1
+      },
+      "outcome": "low"
+     },
+     "問01": {
+      "counts": {
+       "low": 1,
+       "mid": 1,
+       "abstain": 3
+      },
+      "outcome": "abstain"
+     },
+     "問02": {
+      "counts": {
+       "high": 2,
+       "low": 3
+      },
+      "outcome": "low"
+     }
+    },
+    "seed": "yoriai-mcp|93a7307d63a309946f3299d7c989fb355632bfca7a79bbd17148e7b45fee05c1",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "yes",
+      "Q1": "yes",
+      "Q2": "yes",
+      "Q3": "no",
+      "Q4": "no",
+      "Q5": "no",
+      "Q6": "yes",
+      "Q7": null,
+      "Q8": "判断できない",
+      "Q9": "yes"
+     },
+     "v1": {
+      "Q0": "no",
+      "Q1": "yes",
+      "Q2": "yes",
+      "Q3": "no",
+      "Q4": "yes",
+      "Q5": "no",
+      "Q6": "yes",
+      "Q7": "yes",
+      "Q8": "yes",
+      "Q9": "yes"
+     },
+     "v2": {
+      "Q0": "判断できない",
+      "Q1": "yes",
+      "Q2": "no",
+      "Q3": null,
+      "Q4": "判断できない",
+      "Q5": "yes",
+      "Q6": "yes",
+      "Q7": "yes",
+      "Q8": "yes",
+      "Q9": "判断できない"
+     },
+     "v3": {
+      "Q0": "no",
+      "Q1": "no",
+      "Q2": "no",
+      "Q3": "yes",
+      "Q4": "yes",
+      "Q5": "判断できない",
+      "Q6": "yes",
+      "Q7": "no",
+      "Q8": "yes",
+      "Q9": "判断できない"
+     }
+    }
+   },
+   "expected": {
+    "voters": 4,
+    "questions": 10,
+    "effective_voters": "3.153",
+    "mean_pairwise_agreement": "0.531",
+    "shuffle_baseline": {
+     "mean": "3.149",
+     "p2_5": "2.421",
+     "p97_5": "3.728",
+     "draws": 2000
+    },
+    "reading": "3.153 of 4 voters are independent. The shuffle baseline is 3.149 (95% range 2.421 to 3.728); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "no": 2,
+       "yes": 1,
+       "abstain": 1
+      },
+      "outcome": "no"
+     },
+     "Q1": {
+      "counts": {
+       "no": 1,
+       "yes": 3
+      },
+      "outcome": "yes"
+     },
+     "Q2": {
+      "counts": {
+       "no": 2,
+       "yes": 2
+      },
+      "outcome": "split"
+     },
+     "Q3": {
+      "counts": {
+       "no": 2,
+       "yes": 1,
+       "abstain": 1
+      },
+      "outcome": "no"
+     },
+     "Q4": {
+      "counts": {
+       "no": 1,
+       "yes": 2,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "Q5": {
+      "counts": {
+       "no": 2,
+       "yes": 1,
+       "abstain": 1
+      },
+      "outcome": "no"
+     },
+     "Q6": {
+      "counts": {
+       "yes": 4
+      },
+      "outcome": "yes"
+     },
+     "Q7": {
+      "counts": {
+       "no": 1,
+       "yes": 2,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "Q8": {
+      "counts": {
+       "yes": 3,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "Q9": {
+      "counts": {
+       "yes": 2,
+       "abstain": 2
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "yoriai-mcp|c2b7c3c8e0adcf0a6dc4364d30705b9328d65459af588527e7a9aa16f69648bf",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "投票者0": {
+      "問00": "B",
+      "問01": "C",
+      "問02": "A",
+      "問03": "A",
+      "問04": "A",
+      "問05": "A",
+      "問06": "A"
+     },
+     "投票者1": {
+      "問00": "判断できない",
+      "問01": "B",
+      "問02": "A",
+      "問03": "A",
+      "問04": "A",
+      "問05": "A",
+      "問06": "A"
+     },
+     "投票者2": {
+      "問00": "A",
+      "問01": "判断できない",
+      "問02": "C",
+      "問03": "A",
+      "問04": "A",
+      "問05": "A",
+      "問06": "B"
+     },
+     "投票者3": {
+      "問00": "A",
+      "問01": "判断できない",
+      "問02": "B",
+      "問03": "A",
+      "問04": "判断できない",
+      "問05": "A",
+      "問06": "B"
+     }
+    }
+   },
+   "expected": {
+    "voters": 4,
+    "questions": 7,
+    "effective_voters": "2.584",
+    "mean_pairwise_agreement": "0.606",
+    "shuffle_baseline": {
+     "mean": "2.946",
+     "p2_5": "2.203",
+     "p97_5": "3.568",
+     "draws": 2000
+    },
+    "reading": "2.584 of 4 voters are independent. The shuffle baseline is 2.946 (95% range 2.203 to 3.568); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "A": 2,
+       "B": 1,
+       "abstain": 1
+      },
+      "outcome": "A"
+     },
+     "問01": {
+      "counts": {
+       "B": 1,
+       "C": 1,
+       "abstain": 2
+      },
+      "outcome": "abstain"
+     },
+     "問02": {
+      "counts": {
+       "A": 2,
+       "B": 1,
+       "C": 1
+      },
+      "outcome": "A"
+     },
+     "問03": {
+      "counts": {
+       "A": 4
+      },
+      "outcome": "A"
+     },
+     "問04": {
+      "counts": {
+       "A": 3,
+       "abstain": 1
+      },
+      "outcome": "A"
+     },
+     "問05": {
+      "counts": {
+       "A": 4
+      },
+      "outcome": "A"
+     },
+     "問06": {
+      "counts": {
+       "A": 2,
+       "B": 2
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "yoriai-mcp|e2a9cf665c6bd07c2eab1c11a2db848139b51a1b3301cecd96d8b48cbbfa8336",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "no",
+      "Q1": "yes"
+     },
+     "v1": {
+      "Q0": "no",
+      "Q1": "判断できない"
+     },
+     "v2": {
+      "Q0": "no",
+      "Q1": "yes"
+     },
+     "v3": {
+      "Q0": "yes",
+      "Q1": "yes"
+     },
+     "v4": {
+      "Q0": "yes",
+      "Q1": "yes"
+     }
+    },
+    "options": [
+     "yes",
+     "no"
+    ]
+   },
+   "expected": {
+    "voters": 5,
+    "questions": 2,
+    "effective_voters": "1.923",
+    "mean_pairwise_agreement": "0.600",
+    "shuffle_baseline": {
+     "mean": "1.923",
+     "p2_5": "1.923",
+     "p97_5": "1.923",
+     "draws": 2000
+    },
+    "reading": "1.923 of 5 voters are independent. The shuffle baseline is 1.923 (95% range 1.923 to 1.923); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "no": 3,
+       "yes": 2
+      },
+      "outcome": "no"
+     },
+     "Q1": {
+      "counts": {
+       "yes": 4,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     }
+    },
+    "seed": "yoriai-mcp|f44eadac7c14105d5c3e6b3f932c86aa311303d42d211107410b825ca20dd805",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "問00": "yes",
+      "問01": "no",
+      "問02": "no",
+      "問03": "no"
+     },
+     "v1": {
+      "問00": "no",
+      "問01": "no",
+      "問02": "no",
+      "問03": "yes"
+     },
+     "v2": {
+      "問00": "yes",
+      "問01": "no",
+      "問02": "no",
+      "問03": "yes"
+     },
+     "v3": {
+      "問00": "no",
+      "問01": "yes",
+      "問02": "yes",
+      "問03": "yes"
+     }
+    },
+    "seed": "vector-seed-5"
+   },
+   "expected": {
+    "voters": 4,
+    "questions": 4,
+    "effective_voters": "2.133",
+    "mean_pairwise_agreement": "0.458",
+    "shuffle_baseline": {
+     "mean": "2.383",
+     "p2_5": "1.391",
+     "p97_5": "2.909",
+     "draws": 2000
+    },
+    "reading": "2.133 of 4 voters are independent. The shuffle baseline is 2.383 (95% range 1.391 to 2.909); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "no": 2,
+       "yes": 2
+      },
+      "outcome": "split"
+     },
+     "問01": {
+      "counts": {
+       "no": 3,
+       "yes": 1
+      },
+      "outcome": "no"
+     },
+     "問02": {
+      "counts": {
+       "no": 3,
+       "yes": 1
+      },
+      "outcome": "no"
+     },
+     "問03": {
+      "counts": {
+       "no": 1,
+       "yes": 3
+      },
+      "outcome": "yes"
+     }
+    },
+    "seed": "vector-seed-5",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "投票者0": {
+      "Q0": "mid",
+      "Q1": "low",
+      "Q2": "low",
+      "Q3": "mid",
+      "Q4": "low",
+      "Q5": "low",
+      "Q6": "low",
+      "Q7": "low"
+     },
+     "投票者1": {
+      "Q0": "low",
+      "Q1": "low",
+      "Q2": "high",
+      "Q3": "low",
+      "Q4": "mid",
+      "Q5": "low",
+      "Q6": "low",
+      "Q7": "low"
+     },
+     "投票者2": {
+      "Q0": "mid",
+      "Q1": "n/a",
+      "Q2": "mid",
+      "Q3": "mid",
+      "Q4": "low",
+      "Q5": "判断できない",
+      "Q6": "high",
+      "Q7": "low"
+     },
+     "投票者3": {
+      "Q0": "判断できない",
+      "Q1": "low",
+      "Q2": "判断できない",
+      "Q3": "判断できない",
+      "Q4": "判断できない",
+      "Q5": "n/a",
+      "Q6": "mid",
+      "Q7": "low"
+     },
+     "投票者4": {
+      "Q0": null,
+      "Q1": "mid",
+      "Q2": "low",
+      "Q3": "low",
+      "Q4": "low",
+      "Q5": "mid",
+      "Q6": "n/a",
+      "Q7": "判断できない"
+     },
+     "投票者5": {
+      "Q0": "mid",
+      "Q1": "high",
+      "Q2": "high",
+      "Q3": "判断できない",
+      "Q4": "mid",
+      "Q5": "low",
+      "Q6": "high",
+      "Q7": "mid"
+     }
+    }
+   },
+   "expected": {
+    "voters": 6,
+    "questions": 8,
+    "effective_voters": "4.742",
+    "mean_pairwise_agreement": "0.348",
+    "shuffle_baseline": {
+     "mean": "4.322",
+     "p2_5": "3.541",
+     "p97_5": "4.990",
+     "draws": 2000
+    },
+    "reading": "4.742 of 6 voters are independent. The shuffle baseline is 4.322 (95% range 3.541 to 4.990); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "low": 1,
+       "mid": 3,
+       "abstain": 2
+      },
+      "outcome": "mid"
+     },
+     "Q1": {
+      "counts": {
+       "high": 1,
+       "low": 3,
+       "mid": 1,
+       "abstain": 1
+      },
+      "outcome": "low"
+     },
+     "Q2": {
+      "counts": {
+       "high": 2,
+       "low": 2,
+       "mid": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "Q3": {
+      "counts": {
+       "low": 2,
+       "mid": 2,
+       "abstain": 2
+      },
+      "outcome": "split"
+     },
+     "Q4": {
+      "counts": {
+       "low": 3,
+       "mid": 2,
+       "abstain": 1
+      },
+      "outcome": "low"
+     },
+     "Q5": {
+      "counts": {
+       "low": 3,
+       "mid": 1,
+       "abstain": 2
+      },
+      "outcome": "low"
+     },
+     "Q6": {
+      "counts": {
+       "high": 2,
+       "low": 2,
+       "mid": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "Q7": {
+      "counts": {
+       "low": 4,
+       "mid": 1,
+       "abstain": 1
+      },
+      "outcome": "low"
+     }
+    },
+    "seed": "yoriai-mcp|8e36dd37854a5c2d86fd35eb803f0aaec3f091239a6e5d58a2f483d5c5c7f53c",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "問00": null,
+      "問01": "𠮷",
+      "問02": "x",
+      "問03": "𠮷",
+      "問04": "𠮷",
+      "問05": "𠮷",
+      "問06": "𠮷",
+      "問07": "𠮷",
+      "問08": "𠮷"
+     },
+     "v1": {
+      "問00": "𠮷",
+      "問01": "𠮷",
+      "問02": "吉",
+      "問03": "吉",
+      "問04": "𠮷",
+      "問05": "𠮷",
+      "問06": "𠮷",
+      "問07": "𠮷",
+      "問08": "判断できない"
+     }
+    },
+    "abstain_labels": [
+     "n/a",
+     "skip"
+    ]
+   },
+   "expected": {
+    "voters": 2,
+    "questions": 9,
+    "effective_voters": "1.636",
+    "mean_pairwise_agreement": "0.625",
+    "shuffle_baseline": {
+     "mean": "1.697",
+     "p2_5": "1.434",
+     "p97_5": "1.820",
+     "draws": 2000
+    },
+    "reading": "1.636 of 2 voters are independent. The shuffle baseline is 1.697 (95% range 1.434 to 1.820); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "𠮷": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "問01": {
+      "counts": {
+       "𠮷": 2
+      },
+      "outcome": "𠮷"
+     },
+     "問02": {
+      "counts": {
+       "x": 1,
+       "吉": 1
+      },
+      "outcome": "split"
+     },
+     "問03": {
+      "counts": {
+       "吉": 1,
+       "𠮷": 1
+      },
+      "outcome": "split"
+     },
+     "問04": {
+      "counts": {
+       "𠮷": 2
+      },
+      "outcome": "𠮷"
+     },
+     "問05": {
+      "counts": {
+       "𠮷": 2
+      },
+      "outcome": "𠮷"
+     },
+     "問06": {
+      "counts": {
+       "𠮷": 2
+      },
+      "outcome": "𠮷"
+     },
+     "問07": {
+      "counts": {
+       "𠮷": 2
+      },
+      "outcome": "𠮷"
+     },
+     "問08": {
+      "counts": {
+       "判断できない": 1,
+       "𠮷": 1
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "yoriai-mcp|d36dd15dba40710030e14e02f55213f179f9ccffcb33fc51260cf5974130b2f8",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "𠮷",
+      "Q1": "𠮷",
+      "Q2": "𠮷",
+      "Q3": "𠮷",
+      "Q4": "𠮷"
+     },
+     "v1": {
+      "Q0": "𠮷",
+      "Q1": "𠮷",
+      "Q2": "x",
+      "Q3": "𠮷",
+      "Q4": "吉"
+     },
+     "v2": {
+      "Q0": "吉",
+      "Q1": "𠮷",
+      "Q2": "吉",
+      "Q3": "𠮷",
+      "Q4": "𠮷"
+     },
+     "v3": {
+      "Q0": "吉",
+      "Q1": null,
+      "Q2": "𠮷",
+      "Q3": "𠮷",
+      "Q4": "𠮷"
+     },
+     "v4": {
+      "Q0": null,
+      "Q1": "吉",
+      "Q2": "𠮷",
+      "Q3": "吉",
+      "Q4": "判断できない"
+     }
+    },
+    "options": [
+     "𠮷",
+     "吉",
+     "x"
+    ]
+   },
+   "expected": {
+    "voters": 5,
+    "questions": 5,
+    "effective_voters": "3.300",
+    "mean_pairwise_agreement": "0.418",
+    "shuffle_baseline": {
+     "mean": "3.216",
+     "p2_5": "2.555",
+     "p97_5": "3.703",
+     "draws": 2000
+    },
+    "reading": "3.300 of 5 voters are independent. The shuffle baseline is 3.216 (95% range 2.555 to 3.703); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "吉": 2,
+       "𠮷": 2,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "Q1": {
+      "counts": {
+       "吉": 1,
+       "𠮷": 3,
+       "abstain": 1
+      },
+      "outcome": "𠮷"
+     },
+     "Q2": {
+      "counts": {
+       "x": 1,
+       "吉": 1,
+       "𠮷": 3
+      },
+      "outcome": "𠮷"
+     },
+     "Q3": {
+      "counts": {
+       "吉": 1,
+       "𠮷": 4
+      },
+      "outcome": "𠮷"
+     },
+     "Q4": {
+      "counts": {
+       "吉": 1,
+       "𠮷": 3,
+       "abstain": 1
+      },
+      "outcome": "𠮷"
+     }
+    },
+    "seed": "yoriai-mcp|922855dd385b2fcef32224d3e51fe61b82ad06a0740e64cc96332d5f832168f1",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "投票者0": {
+      "問00": "low",
+      "問01": "low",
+      "問02": "mid",
+      "問03": "判断できない",
+      "問04": "mid"
+     },
+     "投票者1": {
+      "問00": "low",
+      "問01": null,
+      "問02": "high",
+      "問03": "判断できない",
+      "問04": "high"
+     },
+     "投票者2": {
+      "問00": "mid",
+      "問01": "high",
+      "問02": "low",
+      "問03": "low",
+      "問04": "mid"
+     },
+     "投票者3": {
+      "問00": "low",
+      "問01": "high",
+      "問02": "high",
+      "問03": "low",
+      "問04": "low"
+     },
+     "投票者4": {
+      "問00": "判断できない",
+      "問01": "low",
+      "問02": "high",
+      "問03": "low",
+      "問04": "mid"
+     },
+     "投票者5": {
+      "問00": "low",
+      "問01": "high",
+      "問02": "low",
+      "問03": "low",
+      "問04": "n/a"
+     }
+    }
+   },
+   "expected": {
+    "voters": 6,
+    "questions": 5,
+    "effective_voters": "4.243",
+    "mean_pairwise_agreement": "0.449",
+    "shuffle_baseline": {
+     "mean": "4.026",
+     "p2_5": "3.176",
+     "p97_5": "4.790",
+     "draws": 2000
+    },
+    "reading": "4.243 of 6 voters are independent. The shuffle baseline is 4.026 (95% range 3.176 to 4.790); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "low": 4,
+       "mid": 1,
+       "abstain": 1
+      },
+      "outcome": "low"
+     },
+     "問01": {
+      "counts": {
+       "high": 3,
+       "low": 2,
+       "abstain": 1
+      },
+      "outcome": "high"
+     },
+     "問02": {
+      "counts": {
+       "high": 3,
+       "low": 2,
+       "mid": 1
+      },
+      "outcome": "high"
+     },
+     "問03": {
+      "counts": {
+       "low": 4,
+       "abstain": 2
+      },
+      "outcome": "low"
+     },
+     "問04": {
+      "counts": {
+       "high": 1,
+       "low": 1,
+       "mid": 3,
+       "abstain": 1
+      },
+      "outcome": "mid"
+     }
+    },
+    "seed": "yoriai-mcp|22e909311b52d38d466c2c4a539e73f3ab85f87c387bb7f83e03a02872d2f78d",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "yes",
+      "Q1": "yes",
+      "Q2": "yes",
+      "Q3": "yes",
+      "Q4": "yes",
+      "Q5": "no",
+      "Q6": "yes"
+     },
+     "v1": {
+      "Q0": "yes",
+      "Q1": "yes",
+      "Q2": "yes",
+      "Q3": "no",
+      "Q4": "判断できない",
+      "Q5": "yes",
+      "Q6": "判断できない"
+     },
+     "v2": {
+      "Q0": "yes",
+      "Q1": "yes",
+      "Q2": "no",
+      "Q3": "yes",
+      "Q4": "判断できない",
+      "Q5": "yes",
+      "Q6": "no"
+     },
+     "v3": {
+      "Q0": "yes",
+      "Q1": "yes",
+      "Q2": "no",
+      "Q3": "判断できない",
+      "Q4": null,
+      "Q5": "yes",
+      "Q6": "yes"
+     },
+     "v4": {
+      "Q0": "yes",
+      "Q1": "yes",
+      "Q2": "yes",
+      "Q3": "yes",
+      "Q4": "判断できない",
+      "Q5": "yes",
+      "Q6": "yes"
+     }
+    },
+    "seed": "vector-seed-10"
+   },
+   "expected": {
+    "voters": 5,
+    "questions": 7,
+    "effective_voters": "3.017",
+    "mean_pairwise_agreement": "0.695",
+    "shuffle_baseline": {
+     "mean": "2.841",
+     "p2_5": "2.147",
+     "p97_5": "3.452",
+     "draws": 2000
+    },
+    "reading": "3.017 of 5 voters are independent. The shuffle baseline is 2.841 (95% range 2.147 to 3.452); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "yes": 5
+      },
+      "outcome": "yes"
+     },
+     "Q1": {
+      "counts": {
+       "yes": 5
+      },
+      "outcome": "yes"
+     },
+     "Q2": {
+      "counts": {
+       "no": 2,
+       "yes": 3
+      },
+      "outcome": "yes"
+     },
+     "Q3": {
+      "counts": {
+       "no": 1,
+       "yes": 3,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "Q4": {
+      "counts": {
+       "yes": 1,
+       "abstain": 4
+      },
+      "outcome": "abstain"
+     },
+     "Q5": {
+      "counts": {
+       "no": 1,
+       "yes": 4
+      },
+      "outcome": "yes"
+     },
+     "Q6": {
+      "counts": {
+       "no": 1,
+       "yes": 3,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     }
+    },
+    "seed": "vector-seed-10",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "問00": "反対",
+      "問01": "賛成",
+      "問02": null,
+      "問03": "賛成",
+      "問04": "判断できない",
+      "問05": "賛成",
+      "問06": null,
+      "問07": "賛成",
+      "問08": "反対",
+      "問09": "賛成"
+     },
+     "v1": {
+      "問00": "賛成",
+      "問01": "賛成",
+      "問02": "賛成",
+      "問03": "賛成",
+      "問04": "賛成",
+      "問05": "判断できない",
+      "問06": "賛成",
+      "問07": "賛成",
+      "問08": "賛成",
+      "問09": "反対"
+     },
+     "v2": {
+      "問00": "賛成",
+      "問01": "賛成",
+      "問02": "判断できない",
+      "問03": "反対",
+      "問04": "賛成",
+      "問05": "判断できない",
+      "問06": "賛成",
+      "問07": "賛成",
+      "問08": "賛成",
+      "問09": "反対"
+     },
+     "v3": {
+      "問00": "賛成",
+      "問01": null,
+      "問02": "賛成",
+      "問03": "賛成",
+      "問04": "賛成",
+      "問05": "賛成",
+      "問06": "判断できない",
+      "問07": "判断できない",
+      "問08": "賛成",
+      "問09": "賛成"
+     },
+     "v4": {
+      "問00": "賛成",
+      "問01": "賛成",
+      "問02": null,
+      "問03": "賛成",
+      "問04": "賛成",
+      "問05": "賛成",
+      "問06": "賛成",
+      "問07": null,
+      "問08": "賛成",
+      "問09": "賛成"
+     },
+     "v5": {
+      "問00": "反対",
+      "問01": "賛成",
+      "問02": "賛成",
+      "問03": "賛成",
+      "問04": "賛成",
+      "問05": "賛成",
+      "問06": "賛成",
+      "問07": "反対",
+      "問08": "賛成",
+      "問09": "判断できない"
+     }
+    }
+   },
+   "expected": {
+    "voters": 6,
+    "questions": 10,
+    "effective_voters": "3.029",
+    "mean_pairwise_agreement": "0.711",
+    "shuffle_baseline": {
+     "mean": "2.908",
+     "p2_5": "2.397",
+     "p97_5": "3.323",
+     "draws": 2000
+    },
+    "reading": "3.029 of 6 voters are independent. The shuffle baseline is 2.908 (95% range 2.397 to 3.323); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "反対": 2,
+       "賛成": 4
+      },
+      "outcome": "賛成"
+     },
+     "問01": {
+      "counts": {
+       "賛成": 5,
+       "abstain": 1
+      },
+      "outcome": "賛成"
+     },
+     "問02": {
+      "counts": {
+       "賛成": 3,
+       "abstain": 3
+      },
+      "outcome": "split"
+     },
+     "問03": {
+      "counts": {
+       "反対": 1,
+       "賛成": 5
+      },
+      "outcome": "賛成"
+     },
+     "問04": {
+      "counts": {
+       "賛成": 5,
+       "abstain": 1
+      },
+      "outcome": "賛成"
+     },
+     "問05": {
+      "counts": {
+       "賛成": 4,
+       "abstain": 2
+      },
+      "outcome": "賛成"
+     },
+     "問06": {
+      "counts": {
+       "賛成": 4,
+       "abstain": 2
+      },
+      "outcome": "賛成"
+     },
+     "問07": {
+      "counts": {
+       "反対": 1,
+       "賛成": 3,
+       "abstain": 2
+      },
+      "outcome": "賛成"
+     },
+     "問08": {
+      "counts": {
+       "反対": 1,
+       "賛成": 5
+      },
+      "outcome": "賛成"
+     },
+     "問09": {
+      "counts": {
+       "反対": 2,
+       "賛成": 3,
+       "abstain": 1
+      },
+      "outcome": "賛成"
+     }
+    },
+    "seed": "yoriai-mcp|30afa21b75788e240f24bc469bac819bb7f60c0e8c396d3488bf4c5b44928f91",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "投票者0": {
+      "Q0": "賛成",
+      "Q1": "賛成",
+      "Q2": "反対",
+      "Q3": "賛成",
+      "Q4": "反対"
+     },
+     "投票者1": {
+      "Q0": "反対",
+      "Q1": "反対",
+      "Q2": "判断できない",
+      "Q3": null,
+      "Q4": "賛成"
+     }
+    },
+    "options": [
+     "賛成",
+     "反対"
+    ]
+   },
+   "expected": {
+    "voters": 2,
+    "questions": 5,
+    "effective_voters": "1.250",
+    "mean_pairwise_agreement": "0.000",
+    "shuffle_baseline": {
+     "mean": "1.692",
+     "p2_5": "1.250",
+     "p97_5": "1.875",
+     "draws": 2000
+    },
+    "reading": "1.250 of 2 voters are independent. The shuffle baseline is 1.692 (95% range 1.250 to 1.875); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "反対": 1,
+       "賛成": 1
+      },
+      "outcome": "split"
+     },
+     "Q1": {
+      "counts": {
+       "反対": 1,
+       "賛成": 1
+      },
+      "outcome": "split"
+     },
+     "Q2": {
+      "counts": {
+       "反対": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "Q3": {
+      "counts": {
+       "賛成": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "Q4": {
+      "counts": {
+       "反対": 1,
+       "賛成": 1
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "yoriai-mcp|cf5b40a12f9d16f2c23bfd090fd7fd09d2b0b4735c282d56a3a815564bd82d06",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "問00": "吉",
+      "問01": "吉",
+      "問02": "判断できない",
+      "問03": "𠮷",
+      "問04": "𠮷",
+      "問05": "𠮷",
+      "問06": "𠮷",
+      "問07": "𠮷",
+      "問08": "𠮷"
+     },
+     "v1": {
+      "問00": "判断できない",
+      "問01": "𠮷",
+      "問02": "𠮷",
+      "問03": "x",
+      "問04": "吉",
+      "問05": "吉",
+      "問06": "𠮷",
+      "問07": "判断できない",
+      "問08": "吉"
+     },
+     "v2": {
+      "問00": "吉",
+      "問01": "吉",
+      "問02": "𠮷",
+      "問03": null,
+      "問04": "x",
+      "問05": "𠮷",
+      "問06": "𠮷",
+      "問07": "x",
+      "問08": "吉"
+     }
+    }
+   },
+   "expected": {
+    "voters": 3,
+    "questions": 9,
+    "effective_voters": "2.682",
+    "mean_pairwise_agreement": "0.413",
+    "shuffle_baseline": {
+     "mean": "2.705",
+     "p2_5": "2.240",
+     "p97_5": "2.969",
+     "draws": 2000
+    },
+    "reading": "2.682 of 3 voters are independent. The shuffle baseline is 2.705 (95% range 2.240 to 2.969); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "吉": 2,
+       "abstain": 1
+      },
+      "outcome": "吉"
+     },
+     "問01": {
+      "counts": {
+       "吉": 2,
+       "𠮷": 1
+      },
+      "outcome": "吉"
+     },
+     "問02": {
+      "counts": {
+       "𠮷": 2,
+       "abstain": 1
+      },
+      "outcome": "𠮷"
+     },
+     "問03": {
+      "counts": {
+       "x": 1,
+       "𠮷": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "問04": {
+      "counts": {
+       "x": 1,
+       "吉": 1,
+       "𠮷": 1
+      },
+      "outcome": "split"
+     },
+     "問05": {
+      "counts": {
+       "吉": 1,
+       "𠮷": 2
+      },
+      "outcome": "𠮷"
+     },
+     "問06": {
+      "counts": {
+       "𠮷": 3
+      },
+      "outcome": "𠮷"
+     },
+     "問07": {
+      "counts": {
+       "x": 1,
+       "𠮷": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "問08": {
+      "counts": {
+       "吉": 2,
+       "𠮷": 1
+      },
+      "outcome": "吉"
+     }
+    },
+    "seed": "yoriai-mcp|5cafb1dddbfef92806f5c1e9062803d6499aa9bfd6351200e6fd70aa7ddb033f",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "A",
+      "Q1": "A",
+      "Q2": "B",
+      "Q3": "A"
+     },
+     "v1": {
+      "Q0": "A",
+      "Q1": "A",
+      "Q2": "B",
+      "Q3": "A"
+     },
+     "v2": {
+      "Q0": "A",
+      "Q1": "A",
+      "Q2": "C",
+      "Q3": "B"
+     },
+     "v3": {
+      "Q0": "C",
+      "Q1": "判断できない",
+      "Q2": "A",
+      "Q3": "B"
+     },
+     "v4": {
+      "Q0": "A",
+      "Q1": "A",
+      "Q2": "A",
+      "Q3": "B"
+     }
+    },
+    "abstain_labels": [
+     "n/a",
+     "skip"
+    ]
+   },
+   "expected": {
+    "voters": 5,
+    "questions": 4,
+    "effective_voters": "2.647",
+    "mean_pairwise_agreement": "0.450",
+    "shuffle_baseline": {
+     "mean": "3.061",
+     "p2_5": "2.103",
+     "p97_5": "3.947",
+     "draws": 2000
+    },
+    "reading": "2.647 of 5 voters are independent. The shuffle baseline is 3.061 (95% range 2.103 to 3.947); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "A": 4,
+       "C": 1
+      },
+      "outcome": "A"
+     },
+     "Q1": {
+      "counts": {
+       "A": 4,
+       "判断できない": 1
+      },
+      "outcome": "A"
+     },
+     "Q2": {
+      "counts": {
+       "A": 2,
+       "B": 2,
+       "C": 1
+      },
+      "outcome": "split"
+     },
+     "Q3": {
+      "counts": {
+       "A": 2,
+       "B": 3
+      },
+      "outcome": "B"
+     }
+    },
+    "seed": "yoriai-mcp|2280fe8681919689daf50bb3cd7ecc2a8c9968690910110e427c88257d42fa0c",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "投票者0": {
+      "問00": "mid",
+      "問01": "mid",
+      "問02": "判断できない",
+      "問03": "low",
+      "問04": "low"
+     },
+     "投票者1": {
+      "問00": "low",
+      "問01": "low",
+      "問02": "mid",
+      "問03": "n/a",
+      "問04": "low"
+     },
+     "投票者2": {
+      "問00": "low",
+      "問01": "判断できない",
+      "問02": "low",
+      "問03": "判断できない",
+      "問04": "mid"
+     },
+     "投票者3": {
+      "問00": "low",
+      "問01": "判断できない",
+      "問02": "high",
+      "問03": "mid",
+      "問04": "mid"
+     },
+     "投票者4": {
+      "問00": "low",
+      "問01": "mid",
+      "問02": "low",
+      "問03": "n/a",
+      "問04": "low"
+     }
+    },
+    "seed": "vector-seed-15"
+   },
+   "expected": {
+    "voters": 5,
+    "questions": 5,
+    "effective_voters": "3.785",
+    "mean_pairwise_agreement": "0.383",
+    "shuffle_baseline": {
+     "mean": "3.252",
+     "p2_5": "2.362",
+     "p97_5": "4.082",
+     "draws": 2000
+    },
+    "reading": "3.785 of 5 voters are independent. The shuffle baseline is 3.252 (95% range 2.362 to 4.082); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "low": 4,
+       "mid": 1
+      },
+      "outcome": "low"
+     },
+     "問01": {
+      "counts": {
+       "low": 1,
+       "mid": 2,
+       "abstain": 2
+      },
+      "outcome": "split"
+     },
+     "問02": {
+      "counts": {
+       "high": 1,
+       "low": 2,
+       "mid": 1,
+       "abstain": 1
+      },
+      "outcome": "low"
+     },
+     "問03": {
+      "counts": {
+       "low": 1,
+       "mid": 1,
+       "abstain": 3
+      },
+      "outcome": "abstain"
+     },
+     "問04": {
+      "counts": {
+       "low": 3,
+       "mid": 2
+      },
+      "outcome": "low"
+     }
+    },
+    "seed": "vector-seed-15",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "反対",
+      "Q1": "賛成",
+      "Q2": "賛成",
+      "Q3": "反対",
+      "Q4": "反対",
+      "Q5": "賛成"
+     },
+     "v1": {
+      "Q0": "賛成",
+      "Q1": "判断できない",
+      "Q2": "賛成",
+      "Q3": "賛成",
+      "Q4": "反対",
+      "Q5": "賛成"
+     },
+     "v2": {
+      "Q0": "反対",
+      "Q1": "賛成",
+      "Q2": "反対",
+      "Q3": "反対",
+      "Q4": "反対",
+      "Q5": "賛成"
+     },
+     "v3": {
+      "Q0": "賛成",
+      "Q1": "反対",
+      "Q2": "賛成",
+      "Q3": "賛成",
+      "Q4": "賛成",
+      "Q5": "賛成"
+     }
+    },
+    "options": [
+     "賛成",
+     "反対"
+    ]
+   },
+   "expected": {
+    "voters": 4,
+    "questions": 6,
+    "effective_voters": "2.376",
+    "mean_pairwise_agreement": "0.522",
+    "shuffle_baseline": {
+     "mean": "2.774",
+     "p2_5": "1.920",
+     "p97_5": "3.618",
+     "draws": 2000
+    },
+    "reading": "2.376 of 4 voters are independent. The shuffle baseline is 2.774 (95% range 1.920 to 3.618); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "反対": 2,
+       "賛成": 2
+      },
+      "outcome": "split"
+     },
+     "Q1": {
+      "counts": {
+       "反対": 1,
+       "賛成": 2,
+       "abstain": 1
+      },
+      "outcome": "賛成"
+     },
+     "Q2": {
+      "counts": {
+       "反対": 1,
+       "賛成": 3
+      },
+      "outcome": "賛成"
+     },
+     "Q3": {
+      "counts": {
+       "反対": 2,
+       "賛成": 2
+      },
+      "outcome": "split"
+     },
+     "Q4": {
+      "counts": {
+       "反対": 3,
+       "賛成": 1
+      },
+      "outcome": "反対"
+     },
+     "Q5": {
+      "counts": {
+       "賛成": 4
+      },
+      "outcome": "賛成"
+     }
+    },
+    "seed": "yoriai-mcp|f9f444786fcaf4e082f7184ae13a63c66d1e99c9fcb7e8e5d47d4e90713f9277",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "問00": "A",
+      "問01": "B",
+      "問02": "A",
+      "問03": "C",
+      "問04": "A",
+      "問05": "A"
+     },
+     "v1": {
+      "問00": null,
+      "問01": "C",
+      "問02": "A",
+      "問03": "判断できない",
+      "問04": "A",
+      "問05": "A"
+     },
+     "v2": {
+      "問00": "A",
+      "問01": "判断できない",
+      "問02": "A",
+      "問03": "A",
+      "問04": "B",
+      "問05": "B"
+     }
+    }
+   },
+   "expected": {
+    "voters": 3,
+    "questions": 6,
+    "effective_voters": "2.544",
+    "mean_pairwise_agreement": "0.494",
+    "shuffle_baseline": {
+     "mean": "2.545",
+     "p2_5": "1.946",
+     "p97_5": "2.963",
+     "draws": 2000
+    },
+    "reading": "2.544 of 3 voters are independent. The shuffle baseline is 2.545 (95% range 1.946 to 2.963); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "A": 2,
+       "abstain": 1
+      },
+      "outcome": "A"
+     },
+     "問01": {
+      "counts": {
+       "B": 1,
+       "C": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "問02": {
+      "counts": {
+       "A": 3
+      },
+      "outcome": "A"
+     },
+     "問03": {
+      "counts": {
+       "A": 1,
+       "C": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "問04": {
+      "counts": {
+       "A": 2,
+       "B": 1
+      },
+      "outcome": "A"
+     },
+     "問05": {
+      "counts": {
+       "A": 2,
+       "B": 1
+      },
+      "outcome": "A"
+     }
+    },
+    "seed": "yoriai-mcp|01d676ca98398ba5327811e3fd7cf806f40bbe3b1cdd3c99ccf623d8626b977a",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "投票者0": {
+      "Q0": "吉",
+      "Q1": "𠮷",
+      "Q2": "x",
+      "Q3": "𠮷",
+      "Q4": "吉",
+      "Q5": "吉",
+      "Q6": "𠮷",
+      "Q7": "吉"
+     },
+     "投票者1": {
+      "Q0": "判断できない",
+      "Q1": "𠮷",
+      "Q2": "𠮷",
+      "Q3": "𠮷",
+      "Q4": "𠮷",
+      "Q5": "吉",
+      "Q6": "𠮷",
+      "Q7": "𠮷"
+     },
+     "投票者2": {
+      "Q0": "𠮷",
+      "Q1": "𠮷",
+      "Q2": "𠮷",
+      "Q3": "吉",
+      "Q4": "𠮷",
+      "Q5": "𠮷",
+      "Q6": "判断できない",
+      "Q7": "𠮷"
+     }
+    }
+   },
+   "expected": {
+    "voters": 3,
+    "questions": 8,
+    "effective_voters": "2.411",
+    "mean_pairwise_agreement": "0.460",
+    "shuffle_baseline": {
+     "mean": "2.360",
+     "p2_5": "1.831",
+     "p97_5": "2.659",
+     "draws": 2000
+    },
+    "reading": "2.411 of 3 voters are independent. The shuffle baseline is 2.360 (95% range 1.831 to 2.659); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "吉": 1,
+       "𠮷": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "Q1": {
+      "counts": {
+       "𠮷": 3
+      },
+      "outcome": "𠮷"
+     },
+     "Q2": {
+      "counts": {
+       "x": 1,
+       "𠮷": 2
+      },
+      "outcome": "𠮷"
+     },
+     "Q3": {
+      "counts": {
+       "吉": 1,
+       "𠮷": 2
+      },
+      "outcome": "𠮷"
+     },
+     "Q4": {
+      "counts": {
+       "吉": 1,
+       "𠮷": 2
+      },
+      "outcome": "𠮷"
+     },
+     "Q5": {
+      "counts": {
+       "吉": 2,
+       "𠮷": 1
+      },
+      "outcome": "吉"
+     },
+     "Q6": {
+      "counts": {
+       "𠮷": 2,
+       "abstain": 1
+      },
+      "outcome": "𠮷"
+     },
+     "Q7": {
+      "counts": {
+       "吉": 1,
+       "𠮷": 2
+      },
+      "outcome": "𠮷"
+     }
+    },
+    "seed": "yoriai-mcp|eac1ea2bf4aa99f29a2d8f63ef4967085c8b7013217a9cb70c2ee127aef1e658",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "問00": "mid",
+      "問01": "low",
+      "問02": "low",
+      "問03": "判断できない",
+      "問04": "low",
+      "問05": "low",
+      "問06": "判断できない",
+      "問07": "high"
+     },
+     "v1": {
+      "問00": "mid",
+      "問01": "low",
+      "問02": "low",
+      "問03": "low",
+      "問04": "low",
+      "問05": "n/a",
+      "問06": "mid",
+      "問07": null
+     },
+     "v2": {
+      "問00": "mid",
+      "問01": "判断できない",
+      "問02": "low",
+      "問03": "low",
+      "問04": "high",
+      "問05": "low",
+      "問06": "mid",
+      "問07": "low"
+     }
+    }
+   },
+   "expected": {
+    "voters": 3,
+    "questions": 8,
+    "effective_voters": "1.930",
+    "mean_pairwise_agreement": "0.800",
+    "shuffle_baseline": {
+     "mean": "2.584",
+     "p2_5": "1.991",
+     "p97_5": "2.963",
+     "draws": 2000
+    },
+    "reading": "1.930 of 3 voters are independent. The shuffle baseline is 2.584 (95% range 1.991 to 2.963); the voters move together far more than chance.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "mid": 3
+      },
+      "outcome": "mid"
+     },
+     "問01": {
+      "counts": {
+       "low": 2,
+       "abstain": 1
+      },
+      "outcome": "low"
+     },
+     "問02": {
+      "counts": {
+       "low": 3
+      },
+      "outcome": "low"
+     },
+     "問03": {
+      "counts": {
+       "low": 2,
+       "abstain": 1
+      },
+      "outcome": "low"
+     },
+     "問04": {
+      "counts": {
+       "high": 1,
+       "low": 2
+      },
+      "outcome": "low"
+     },
+     "問05": {
+      "counts": {
+       "low": 2,
+       "abstain": 1
+      },
+      "outcome": "low"
+     },
+     "問06": {
+      "counts": {
+       "mid": 2,
+       "abstain": 1
+      },
+      "outcome": "mid"
+     },
+     "問07": {
+      "counts": {
+       "high": 1,
+       "low": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "yoriai-mcp|935aa721e458f416c8c39e59d4d0f99744d428add70d39885765a9cc283e5297",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "C",
+      "Q1": "C",
+      "Q2": "C",
+      "Q3": "A",
+      "Q4": "B"
+     },
+     "v1": {
+      "Q0": "C",
+      "Q1": "B",
+      "Q2": "A",
+      "Q3": "A",
+      "Q4": "B"
+     },
+     "v2": {
+      "Q0": "判断できない",
+      "Q1": "A",
+      "Q2": "A",
+      "Q3": "判断できない",
+      "Q4": "C"
+     },
+     "v3": {
+      "Q0": "A",
+      "Q1": "A",
+      "Q2": "判断できない",
+      "Q3": "A",
+      "Q4": "B"
+     },
+     "v4": {
+      "Q0": "A",
+      "Q1": "C",
+      "Q2": "B",
+      "Q3": "A",
+      "Q4": "B"
+     },
+     "v5": {
+      "Q0": "判断できない",
+      "Q1": "B",
+      "Q2": "A",
+      "Q3": "A",
+      "Q4": "C"
+     }
+    },
+    "options": [
+     "A",
+     "B",
+     "C"
+    ],
+    "seed": "vector-seed-20"
+   },
+   "expected": {
+    "voters": 6,
+    "questions": 5,
+    "effective_voters": "3.923",
+    "mean_pairwise_agreement": "0.429",
+    "shuffle_baseline": {
+     "mean": "4.032",
+     "p2_5": "3.182",
+     "p97_5": "4.811",
+     "draws": 2000
+    },
+    "reading": "3.923 of 6 voters are independent. The shuffle baseline is 4.032 (95% range 3.182 to 4.811); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "A": 2,
+       "C": 2,
+       "abstain": 2
+      },
+      "outcome": "split"
+     },
+     "Q1": {
+      "counts": {
+       "A": 2,
+       "B": 2,
+       "C": 2
+      },
+      "outcome": "split"
+     },
+     "Q2": {
+      "counts": {
+       "A": 3,
+       "B": 1,
+       "C": 1,
+       "abstain": 1
+      },
+      "outcome": "A"
+     },
+     "Q3": {
+      "counts": {
+       "A": 5,
+       "abstain": 1
+      },
+      "outcome": "A"
+     },
+     "Q4": {
+      "counts": {
+       "B": 4,
+       "C": 2
+      },
+      "outcome": "B"
+     }
+    },
+    "seed": "vector-seed-20",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "投票者0": {
+      "問00": null,
+      "問01": "判断できない",
+      "問02": "C",
+      "問03": "A",
+      "問04": "A",
+      "問05": "A",
+      "問06": "B",
+      "問07": "A"
+     },
+     "投票者1": {
+      "問00": null,
+      "問01": "A",
+      "問02": "A",
+      "問03": "A",
+      "問04": "A",
+      "問05": "B",
+      "問06": "A",
+      "問07": "C"
+     },
+     "投票者2": {
+      "問00": "C",
+      "問01": "A",
+      "問02": "B",
+      "問03": "A",
+      "問04": "A",
+      "問05": "A",
+      "問06": "判断できない",
+      "問07": null
+     },
+     "投票者3": {
+      "問00": "C",
+      "問01": "A",
+      "問02": "B",
+      "問03": "C",
+      "問04": "A",
+      "問05": null,
+      "問06": "A",
+      "問07": "A"
+     },
+     "投票者4": {
+      "問00": "B",
+      "問01": "B",
+      "問02": "判断できない",
+      "問03": "A",
+      "問04": "B",
+      "問05": "A",
+      "問06": "A",
+      "問07": "B"
+     }
+    },
+    "abstain_labels": [
+     "n/a",
+     "skip"
+    ]
+   },
+   "expected": {
+    "voters": 5,
+    "questions": 8,
+    "effective_voters": "4.157",
+    "mean_pairwise_agreement": "0.379",
+    "shuffle_baseline": {
+     "mean": "4.007",
+     "p2_5": "3.313",
+     "p97_5": "4.575",
+     "draws": 2000
+    },
+    "reading": "4.157 of 5 voters are independent. The shuffle baseline is 4.007 (95% range 3.313 to 4.575); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "B": 1,
+       "C": 2,
+       "abstain": 2
+      },
+      "outcome": "split"
+     },
+     "問01": {
+      "counts": {
+       "A": 3,
+       "B": 1,
+       "判断できない": 1
+      },
+      "outcome": "A"
+     },
+     "問02": {
+      "counts": {
+       "A": 1,
+       "B": 2,
+       "C": 1,
+       "判断できない": 1
+      },
+      "outcome": "B"
+     },
+     "問03": {
+      "counts": {
+       "A": 4,
+       "C": 1
+      },
+      "outcome": "A"
+     },
+     "問04": {
+      "counts": {
+       "A": 4,
+       "B": 1
+      },
+      "outcome": "A"
+     },
+     "問05": {
+      "counts": {
+       "A": 3,
+       "B": 1,
+       "abstain": 1
+      },
+      "outcome": "A"
+     },
+     "問06": {
+      "counts": {
+       "A": 3,
+       "B": 1,
+       "判断できない": 1
+      },
+      "outcome": "A"
+     },
+     "問07": {
+      "counts": {
+       "A": 2,
+       "B": 1,
+       "C": 1,
+       "abstain": 1
+      },
+      "outcome": "A"
+     }
+    },
+    "seed": "yoriai-mcp|5ce9dc8943239827394d2a343d2731fc0900acc752a83458838db3367d5752c5",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "A",
+      "Q1": "A",
+      "Q2": "B",
+      "Q3": "A",
+      "Q4": "A",
+      "Q5": "C",
+      "Q6": "A",
+      "Q7": "B",
+      "Q8": "B"
+     },
+     "v1": {
+      "Q0": "A",
+      "Q1": null,
+      "Q2": "A",
+      "Q3": null,
+      "Q4": "A",
+      "Q5": "判断できない",
+      "Q6": "B",
+      "Q7": "C",
+      "Q8": "B"
+     }
+    }
+   },
+   "expected": {
+    "voters": 2,
+    "questions": 9,
+    "effective_voters": "1.920",
+    "mean_pairwise_agreement": "0.500",
+    "shuffle_baseline": {
+     "mean": "1.889",
+     "p2_5": "1.455",
+     "p97_5": "2.000",
+     "draws": 2000
+    },
+    "reading": "1.920 of 2 voters are independent. The shuffle baseline is 1.889 (95% range 1.455 to 2.000); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "A": 2
+      },
+      "outcome": "A"
+     },
+     "Q1": {
+      "counts": {
+       "A": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "Q2": {
+      "counts": {
+       "A": 1,
+       "B": 1
+      },
+      "outcome": "split"
+     },
+     "Q3": {
+      "counts": {
+       "A": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "Q4": {
+      "counts": {
+       "A": 2
+      },
+      "outcome": "A"
+     },
+     "Q5": {
+      "counts": {
+       "C": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "Q6": {
+      "counts": {
+       "A": 1,
+       "B": 1
+      },
+      "outcome": "split"
+     },
+     "Q7": {
+      "counts": {
+       "B": 1,
+       "C": 1
+      },
+      "outcome": "split"
+     },
+     "Q8": {
+      "counts": {
+       "B": 2
+      },
+      "outcome": "B"
+     }
+    },
+    "seed": "yoriai-mcp|bc57540483dc32037e119196e43bb2e7c2ec07e87b973d583921d61a97065659",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "問00": "判断できない",
+      "問01": "A",
+      "問02": "A",
+      "問03": null,
+      "問04": "判断できない",
+      "問05": "A"
+     },
+     "v1": {
+      "問00": "A",
+      "問01": "判断できない",
+      "問02": "B",
+      "問03": "A",
+      "問04": "B",
+      "問05": "判断できない"
+     }
+    }
+   },
+   "expected": {
+    "voters": 2,
+    "questions": 6,
+    "effective_voters": "1.846",
+    "mean_pairwise_agreement": "0.000",
+    "shuffle_baseline": {
+     "mean": "1.836",
+     "p2_5": "1.500",
+     "p97_5": "2.000",
+     "draws": 2000
+    },
+    "reading": "1.846 of 2 voters are independent. The shuffle baseline is 1.836 (95% range 1.500 to 2.000); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "A": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "問01": {
+      "counts": {
+       "A": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "問02": {
+      "counts": {
+       "A": 1,
+       "B": 1
+      },
+      "outcome": "split"
+     },
+     "問03": {
+      "counts": {
+       "A": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "問04": {
+      "counts": {
+       "B": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "問05": {
+      "counts": {
+       "A": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "yoriai-mcp|f4fbef3454b7f1caaefd9b2072a9e97b4e419630be3120a300fdaf5a77777775",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "投票者0": {
+      "Q0": null,
+      "Q1": "賛成",
+      "Q2": "判断できない",
+      "Q3": "賛成",
+      "Q4": "賛成"
+     },
+     "投票者1": {
+      "Q0": "判断できない",
+      "Q1": "賛成",
+      "Q2": "賛成",
+      "Q3": "賛成",
+      "Q4": "賛成"
+     },
+     "投票者2": {
+      "Q0": "賛成",
+      "Q1": "判断できない",
+      "Q2": null,
+      "Q3": "賛成",
+      "Q4": "賛成"
+     },
+     "投票者3": {
+      "Q0": "賛成",
+      "Q1": "賛成",
+      "Q2": "反対",
+      "Q3": "賛成",
+      "Q4": "賛成"
+     },
+     "投票者4": {
+      "Q0": "反対",
+      "Q1": "判断できない",
+      "Q2": "賛成",
+      "Q3": "判断できない",
+      "Q4": null
+     }
+    },
+    "options": [
+     "賛成",
+     "反対"
+    ]
+   },
+   "expected": {
+    "voters": 5,
+    "questions": 5,
+    "effective_voters": "2.043",
+    "mean_pairwise_agreement": "0.750",
+    "shuffle_baseline": {
+     "mean": "2.442",
+     "p2_5": "1.844",
+     "p97_5": "2.968",
+     "draws": 2000
+    },
+    "reading": "2.043 of 5 voters are independent. The shuffle baseline is 2.442 (95% range 1.844 to 2.968); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "反対": 1,
+       "賛成": 2,
+       "abstain": 2
+      },
+      "outcome": "split"
+     },
+     "Q1": {
+      "counts": {
+       "賛成": 3,
+       "abstain": 2
+      },
+      "outcome": "賛成"
+     },
+     "Q2": {
+      "counts": {
+       "反対": 1,
+       "賛成": 2,
+       "abstain": 2
+      },
+      "outcome": "split"
+     },
+     "Q3": {
+      "counts": {
+       "賛成": 4,
+       "abstain": 1
+      },
+      "outcome": "賛成"
+     },
+     "Q4": {
+      "counts": {
+       "賛成": 4,
+       "abstain": 1
+      },
+      "outcome": "賛成"
+     }
+    },
+    "seed": "yoriai-mcp|dacbb42dcdce51af60cf752dd99a86b29eb96769282bc4ef1bbb2c283e2bdac4",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "問00": "x",
+      "問01": null,
+      "問02": "𠮷",
+      "問03": "𠮷",
+      "問04": "判断できない",
+      "問05": "吉",
+      "問06": "𠮷",
+      "問07": "𠮷",
+      "問08": "𠮷"
+     },
+     "v1": {
+      "問00": "吉",
+      "問01": "𠮷",
+      "問02": "𠮷",
+      "問03": "𠮷",
+      "問04": "𠮷",
+      "問05": "𠮷",
+      "問06": "吉",
+      "問07": "𠮷",
+      "問08": "吉"
+     },
+     "v2": {
+      "問00": "判断できない",
+      "問01": "x",
+      "問02": "判断できない",
+      "問03": "x",
+      "問04": "x",
+      "問05": null,
+      "問06": "𠮷",
+      "問07": "吉",
+      "問08": "x"
+     },
+     "v3": {
+      "問00": "𠮷",
+      "問01": "𠮷",
+      "問02": null,
+      "問03": "吉",
+      "問04": null,
+      "問05": "𠮷",
+      "問06": "x",
+      "問07": "𠮷",
+      "問08": "吉"
+     },
+     "v4": {
+      "問00": "判断できない",
+      "問01": "𠮷",
+      "問02": "𠮷",
+      "問03": "𠮷",
+      "問04": "𠮷",
+      "問05": "吉",
+      "問06": "𠮷",
+      "問07": "吉",
+      "問08": "x"
+     },
+     "v5": {
+      "問00": "𠮷",
+      "問01": null,
+      "問02": "𠮷",
+      "問03": "𠮷",
+      "問04": "𠮷",
+      "問05": "吉",
+      "問06": "𠮷",
+      "問07": "吉",
+      "問08": "𠮷"
+     }
+    },
+    "seed": "vector-seed-25"
+   },
+   "expected": {
+    "voters": 6,
+    "questions": 9,
+    "effective_voters": "3.919",
+    "mean_pairwise_agreement": "0.384",
+    "shuffle_baseline": {
+     "mean": "4.248",
+     "p2_5": "3.422",
+     "p97_5": "4.962",
+     "draws": 2000
+    },
+    "reading": "3.919 of 6 voters are independent. The shuffle baseline is 4.248 (95% range 3.422 to 4.962); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "x": 1,
+       "吉": 1,
+       "𠮷": 2,
+       "abstain": 2
+      },
+      "outcome": "split"
+     },
+     "問01": {
+      "counts": {
+       "x": 1,
+       "𠮷": 3,
+       "abstain": 2
+      },
+      "outcome": "𠮷"
+     },
+     "問02": {
+      "counts": {
+       "𠮷": 4,
+       "abstain": 2
+      },
+      "outcome": "𠮷"
+     },
+     "問03": {
+      "counts": {
+       "x": 1,
+       "吉": 1,
+       "𠮷": 4
+      },
+      "outcome": "𠮷"
+     },
+     "問04": {
+      "counts": {
+       "x": 1,
+       "𠮷": 3,
+       "abstain": 2
+      },
+      "outcome": "𠮷"
+     },
+     "問05": {
+      "counts": {
+       "吉": 3,
+       "𠮷": 2,
+       "abstain": 1
+      },
+      "outcome": "吉"
+     },
+     "問06": {
+      "counts": {
+       "x": 1,
+       "吉": 1,
+       "𠮷": 4
+      },
+      "outcome": "𠮷"
+     },
+     "問07": {
+      "counts": {
+       "吉": 3,
+       "𠮷": 3
+      },
+      "outcome": "split"
+     },
+     "問08": {
+      "counts": {
+       "x": 2,
+       "吉": 2,
+       "𠮷": 2
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "vector-seed-25",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "C",
+      "Q1": null
+     },
+     "v1": {
+      "Q0": "判断できない",
+      "Q1": "A"
+     }
+    }
+   },
+   "expected": {
+    "voters": 2,
+    "questions": 2,
+    "effective_voters": "2.000",
+    "mean_pairwise_agreement": "0.000",
+    "shuffle_baseline": {
+     "mean": "1.497",
+     "p2_5": "1.000",
+     "p97_5": "2.000",
+     "draws": 2000
+    },
+    "reading": "2.000 of 2 voters are independent. The shuffle baseline is 1.497 (95% range 1.000 to 2.000); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "C": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "Q1": {
+      "counts": {
+       "A": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "yoriai-mcp|52d1232368f3d6f6fe9f1db542d985de2438000e0abbec5045f1157efe12d877",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "投票者0": {
+      "問00": "high",
+      "問01": "判断できない",
+      "問02": "low",
+      "問03": "mid",
+      "問04": "mid",
+      "問05": "low",
+      "問06": "low",
+      "問07": null,
+      "問08": "high"
+     },
+     "投票者1": {
+      "問00": "mid",
+      "問01": "mid",
+      "問02": "low",
+      "問03": "判断できない",
+      "問04": "low",
+      "問05": "high",
+      "問06": "low",
+      "問07": "mid",
+      "問08": "判断できない"
+     },
+     "投票者2": {
+      "問00": "mid",
+      "問01": "low",
+      "問02": "mid",
+      "問03": "low",
+      "問04": "low",
+      "問05": "high",
+      "問06": "判断できない",
+      "問07": "low",
+      "問08": "low"
+     }
+    }
+   },
+   "expected": {
+    "voters": 3,
+    "questions": 9,
+    "effective_voters": "2.638",
+    "mean_pairwise_agreement": "0.300",
+    "shuffle_baseline": {
+     "mean": "2.707",
+     "p2_5": "2.172",
+     "p97_5": "2.990",
+     "draws": 2000
+    },
+    "reading": "2.638 of 3 voters are independent. The shuffle baseline is 2.707 (95% range 2.172 to 2.990); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "high": 1,
+       "mid": 2
+      },
+      "outcome": "mid"
+     },
+     "問01": {
+      "counts": {
+       "low": 1,
+       "mid": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "問02": {
+      "counts": {
+       "low": 2,
+       "mid": 1
+      },
+      "outcome": "low"
+     },
+     "問03": {
+      "counts": {
+       "low": 1,
+       "mid": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "問04": {
+      "counts": {
+       "low": 2,
+       "mid": 1
+      },
+      "outcome": "low"
+     },
+     "問05": {
+      "counts": {
+       "high": 2,
+       "low": 1
+      },
+      "outcome": "high"
+     },
+     "問06": {
+      "counts": {
+       "low": 2,
+       "abstain": 1
+      },
+      "outcome": "low"
+     },
+     "問07": {
+      "counts": {
+       "low": 1,
+       "mid": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "問08": {
+      "counts": {
+       "high": 1,
+       "low": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "yoriai-mcp|3e201e80b394d2b8fd4812da2d5e11448380806f26aaa8893116c52e027ca504",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "A",
+      "Q1": "B",
+      "Q2": "判断できない",
+      "Q3": "A",
+      "Q4": "B",
+      "Q5": "B",
+      "Q6": "B",
+      "Q7": "A",
+      "Q8": "B",
+      "Q9": "A"
+     },
+     "v1": {
+      "Q0": "A",
+      "Q1": "C",
+      "Q2": "A",
+      "Q3": "C",
+      "Q4": "A",
+      "Q5": "B",
+      "Q6": "A",
+      "Q7": "判断できない",
+      "Q8": "A",
+      "Q9": "B"
+     },
+     "v2": {
+      "Q0": "B",
+      "Q1": "判断できない",
+      "Q2": "B",
+      "Q3": "B",
+      "Q4": "A",
+      "Q5": "B",
+      "Q6": "B",
+      "Q7": "C",
+      "Q8": "A",
+      "Q9": "B"
+     },
+     "v3": {
+      "Q0": "B",
+      "Q1": "A",
+      "Q2": "A",
+      "Q3": "A",
+      "Q4": "A",
+      "Q5": "B",
+      "Q6": "B",
+      "Q7": "C",
+      "Q8": "C",
+      "Q9": "判断できない"
+     },
+     "v4": {
+      "Q0": "A",
+      "Q1": "A",
+      "Q2": "A",
+      "Q3": "判断できない",
+      "Q4": "C",
+      "Q5": "B",
+      "Q6": "B",
+      "Q7": "A",
+      "Q8": "A",
+      "Q9": "A"
+     },
+     "v5": {
+      "Q0": "C",
+      "Q1": "A",
+      "Q2": "A",
+      "Q3": "A",
+      "Q4": "B",
+      "Q5": "A",
+      "Q6": "B",
+      "Q7": "B",
+      "Q8": "A",
+      "Q9": "判断できない"
+     }
+    },
+    "options": [
+     "A",
+     "B",
+     "C"
+    ],
+    "abstain_labels": [
+     "n/a",
+     "skip"
+    ]
+   },
+   "expected": {
+    "error": "votes use choices that are not in options: 判断できない"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "問00": "賛成",
+      "問01": "賛成",
+      "問02": "賛成",
+      "問03": "賛成",
+      "問04": "判断できない",
+      "問05": "賛成"
+     },
+     "v1": {
+      "問00": "賛成",
+      "問01": "判断できない",
+      "問02": "賛成",
+      "問03": "賛成",
+      "問04": null,
+      "問05": "賛成"
+     },
+     "v2": {
+      "問00": "賛成",
+      "問01": "賛成",
+      "問02": "賛成",
+      "問03": "賛成",
+      "問04": "賛成",
+      "問05": "判断できない"
+     }
+    }
+   },
+   "expected": {
+    "voters": 3,
+    "questions": 6,
+    "effective_voters": "1.327",
+    "mean_pairwise_agreement": "1.000",
+    "shuffle_baseline": {
+     "mean": "1.360",
+     "p2_5": "1.098",
+     "p97_5": "1.480",
+     "draws": 2000
+    },
+    "reading": "1.327 of 3 voters are independent. The shuffle baseline is 1.360 (95% range 1.098 to 1.480); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "賛成": 3
+      },
+      "outcome": "賛成"
+     },
+     "問01": {
+      "counts": {
+       "賛成": 2,
+       "abstain": 1
+      },
+      "outcome": "賛成"
+     },
+     "問02": {
+      "counts": {
+       "賛成": 3
+      },
+      "outcome": "賛成"
+     },
+     "問03": {
+      "counts": {
+       "賛成": 3
+      },
+      "outcome": "賛成"
+     },
+     "問04": {
+      "counts": {
+       "賛成": 1,
+       "abstain": 2
+      },
+      "outcome": "abstain"
+     },
+     "問05": {
+      "counts": {
+       "賛成": 2,
+       "abstain": 1
+      },
+      "outcome": "賛成"
+     }
+    },
+    "seed": "yoriai-mcp|eb2bd3c3c1806a1771ca9ae64980bd1860aa95db9cd70b2f99cbc7f615219046",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "投票者0": {
+      "Q0": "mid",
+      "Q1": "mid",
+      "Q2": "high",
+      "Q3": "判断できない",
+      "Q4": "low",
+      "Q5": "mid",
+      "Q6": "high",
+      "Q7": "low"
+     },
+     "投票者1": {
+      "Q0": "low",
+      "Q1": "判断できない",
+      "Q2": "判断できない",
+      "Q3": "low",
+      "Q4": "high",
+      "Q5": "mid",
+      "Q6": null,
+      "Q7": "low"
+     },
+     "投票者2": {
+      "Q0": "mid",
+      "Q1": "mid",
+      "Q2": "mid",
+      "Q3": "low",
+      "Q4": "low",
+      "Q5": "mid",
+      "Q6": "low",
+      "Q7": "mid"
+     },
+     "投票者3": {
+      "Q0": "判断できない",
+      "Q1": "n/a",
+      "Q2": "mid",
+      "Q3": "low",
+      "Q4": "low",
+      "Q5": "mid",
+      "Q6": "low",
+      "Q7": "mid"
+     },
+     "投票者4": {
+      "Q0": null,
+      "Q1": "判断できない",
+      "Q2": "high",
+      "Q3": "high",
+      "Q4": "low",
+      "Q5": "low",
+      "Q6": "low",
+      "Q7": "high"
+     }
+    },
+    "seed": "vector-seed-30"
+   },
+   "expected": {
+    "voters": 5,
+    "questions": 8,
+    "effective_voters": "3.497",
+    "mean_pairwise_agreement": "0.444",
+    "shuffle_baseline": {
+     "mean": "4.017",
+     "p2_5": "3.316",
+     "p97_5": "4.551",
+     "draws": 2000
+    },
+    "reading": "3.497 of 5 voters are independent. The shuffle baseline is 4.017 (95% range 3.316 to 4.551); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "low": 1,
+       "mid": 2,
+       "abstain": 2
+      },
+      "outcome": "split"
+     },
+     "Q1": {
+      "counts": {
+       "mid": 2,
+       "abstain": 3
+      },
+      "outcome": "abstain"
+     },
+     "Q2": {
+      "counts": {
+       "high": 2,
+       "mid": 2,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "Q3": {
+      "counts": {
+       "high": 1,
+       "low": 3,
+       "abstain": 1
+      },
+      "outcome": "low"
+     },
+     "Q4": {
+      "counts": {
+       "high": 1,
+       "low": 4
+      },
+      "outcome": "low"
+     },
+     "Q5": {
+      "counts": {
+       "low": 1,
+       "mid": 4
+      },
+      "outcome": "mid"
+     },
+     "Q6": {
+      "counts": {
+       "high": 1,
+       "low": 3,
+       "abstain": 1
+      },
+      "outcome": "low"
+     },
+     "Q7": {
+      "counts": {
+       "high": 1,
+       "low": 2,
+       "mid": 2
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "vector-seed-30",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "問00": "判断できない",
+      "問01": "吉",
+      "問02": "x",
+      "問03": "𠮷",
+      "問04": "吉"
+     },
+     "v1": {
+      "問00": "吉",
+      "問01": "吉",
+      "問02": "吉",
+      "問03": "判断できない",
+      "問04": "𠮷"
+     },
+     "v2": {
+      "問00": "𠮷",
+      "問01": "判断できない",
+      "問02": "x",
+      "問03": "x",
+      "問04": "吉"
+     },
+     "v3": {
+      "問00": "𠮷",
+      "問01": "𠮷",
+      "問02": "𠮷",
+      "問03": "判断できない",
+      "問04": "判断できない"
+     },
+     "v4": {
+      "問00": "判断できない",
+      "問01": "吉",
+      "問02": "判断できない",
+      "問03": "𠮷",
+      "問04": null
+     },
+     "v5": {
+      "問00": "x",
+      "問01": "𠮷",
+      "問02": "吉",
+      "問03": "判断できない",
+      "問04": "𠮷"
+     }
+    }
+   },
+   "expected": {
+    "voters": 6,
+    "questions": 5,
+    "effective_voters": "3.874",
+    "mean_pairwise_agreement": "0.289",
+    "shuffle_baseline": {
+     "mean": "4.163",
+     "p2_5": "3.398",
+     "p97_5": "4.861",
+     "draws": 2000
+    },
+    "reading": "3.874 of 6 voters are independent. The shuffle baseline is 4.163 (95% range 3.398 to 4.861); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "x": 1,
+       "吉": 1,
+       "𠮷": 2,
+       "abstain": 2
+      },
+      "outcome": "split"
+     },
+     "問01": {
+      "counts": {
+       "吉": 3,
+       "𠮷": 2,
+       "abstain": 1
+      },
+      "outcome": "吉"
+     },
+     "問02": {
+      "counts": {
+       "x": 2,
+       "吉": 2,
+       "𠮷": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "問03": {
+      "counts": {
+       "x": 1,
+       "𠮷": 2,
+       "abstain": 3
+      },
+      "outcome": "abstain"
+     },
+     "問04": {
+      "counts": {
+       "吉": 2,
+       "𠮷": 2,
+       "abstain": 2
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "yoriai-mcp|74a6e194d97ff2e7a244c16c649d05173aec9d94766b2ed62d994b28970ca459",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "low",
+      "Q1": "mid",
+      "Q2": null
+     },
+     "v1": {
+      "Q0": "low",
+      "Q1": "low",
+      "Q2": "low"
+     },
+     "v2": {
+      "Q0": "low",
+      "Q1": "low",
+      "Q2": "mid"
+     }
+    },
+    "options": [
+     "low",
+     "mid",
+     "high"
+    ]
+   },
+   "expected": {
+    "voters": 3,
+    "questions": 3,
+    "effective_voters": "2.455",
+    "mean_pairwise_agreement": "0.556",
+    "shuffle_baseline": {
+     "mean": "2.198",
+     "p2_5": "1.831",
+     "p97_5": "2.455",
+     "draws": 2000
+    },
+    "reading": "2.455 of 3 voters are independent. The shuffle baseline is 2.198 (95% range 1.831 to 2.455); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "low": 3
+      },
+      "outcome": "low"
+     },
+     "Q1": {
+      "counts": {
+       "low": 2,
+       "mid": 1
+      },
+      "outcome": "low"
+     },
+     "Q2": {
+      "counts": {
+       "low": 1,
+       "mid": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "yoriai-mcp|2bd37ee02b347f8cfec3771744191f163b55bdf2776a03e3fca5db472175429d",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "投票者0": {
+      "問00": "high",
+      "問01": "low"
+     },
+     "投票者1": {
+      "問00": "low",
+      "問01": null
+     },
+     "投票者2": {
+      "問00": "low",
+      "問01": "mid"
+     },
+     "投票者3": {
+      "問00": "high",
+      "問01": "high"
+     }
+    }
+   },
+   "expected": {
+    "voters": 4,
+    "questions": 2,
+    "effective_voters": "2.415",
+    "mean_pairwise_agreement": "0.250",
+    "shuffle_baseline": {
+     "mean": "2.504",
+     "p2_5": "2.286",
+     "p97_5": "2.909",
+     "draws": 2000
+    },
+    "reading": "2.415 of 4 voters are independent. The shuffle baseline is 2.504 (95% range 2.286 to 2.909); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "high": 2,
+       "low": 2
+      },
+      "outcome": "split"
+     },
+     "問01": {
+      "counts": {
+       "high": 1,
+       "low": 1,
+       "mid": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "yoriai-mcp|a63db961a8cade9c20e31e3a8ec848bb009e4efc07d03c3a864f1ea924fee36d",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": null,
+      "Q1": "𠮷",
+      "Q2": null,
+      "Q3": "吉",
+      "Q4": "𠮷",
+      "Q5": "判断できない"
+     },
+     "v1": {
+      "Q0": "𠮷",
+      "Q1": "判断できない",
+      "Q2": "𠮷",
+      "Q3": "𠮷",
+      "Q4": "𠮷",
+      "Q5": "𠮷"
+     },
+     "v2": {
+      "Q0": "判断できない",
+      "Q1": "x",
+      "Q2": null,
+      "Q3": "𠮷",
+      "Q4": "x",
+      "Q5": "x"
+     },
+     "v3": {
+      "Q0": "𠮷",
+      "Q1": "x",
+      "Q2": "𠮷",
+      "Q3": "𠮷",
+      "Q4": "𠮷",
+      "Q5": "𠮷"
+     },
+     "v4": {
+      "Q0": null,
+      "Q1": "𠮷",
+      "Q2": "判断できない",
+      "Q3": null,
+      "Q4": null,
+      "Q5": "𠮷"
+     }
+    }
+   },
+   "expected": {
+    "voters": 5,
+    "questions": 6,
+    "effective_voters": "3.132",
+    "mean_pairwise_agreement": "0.517",
+    "shuffle_baseline": {
+     "mean": "3.127",
+     "p2_5": "2.586",
+     "p97_5": "3.599",
+     "draws": 2000
+    },
+    "reading": "3.132 of 5 voters are independent. The shuffle baseline is 3.127 (95% range 2.586 to 3.599); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "𠮷": 2,
+       "abstain": 3
+      },
+      "outcome": "abstain"
+     },
+     "Q1": {
+      "counts": {
+       "x": 2,
+       "𠮷": 2,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "Q2": {
+      "counts": {
+       "𠮷": 2,
+       "abstain": 3
+      },
+      "outcome": "abstain"
+     },
+     "Q3": {
+      "counts": {
+       "吉": 1,
+       "𠮷": 3,
+       "abstain": 1
+      },
+      "outcome": "𠮷"
+     },
+     "Q4": {
+      "counts": {
+       "x": 1,
+       "𠮷": 3,
+       "abstain": 1
+      },
+      "outcome": "𠮷"
+     },
+     "Q5": {
+      "counts": {
+       "x": 1,
+       "𠮷": 3,
+       "abstain": 1
+      },
+      "outcome": "𠮷"
+     }
+    },
+    "seed": "yoriai-mcp|d6f2ae8e13e3f9085479234798b5c1abc7d1ba2a5a6ddb27739e717c4f49db71",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "問00": "low",
+      "問01": "判断できない",
+      "問02": "high",
+      "問03": "low",
+      "問04": "high"
+     },
+     "v1": {
+      "問00": "low",
+      "問01": "high",
+      "問02": "mid",
+      "問03": "mid",
+      "問04": "low"
+     }
+    },
+    "seed": "vector-seed-35",
+    "abstain_labels": [
+     "n/a",
+     "skip"
+    ]
+   },
+   "expected": {
+    "voters": 2,
+    "questions": 5,
+    "effective_voters": "1.991",
+    "mean_pairwise_agreement": "0.200",
+    "shuffle_baseline": {
+     "mean": "1.900",
+     "p2_5": "1.642",
+     "p97_5": "1.991",
+     "draws": 2000
+    },
+    "reading": "1.991 of 2 voters are independent. The shuffle baseline is 1.900 (95% range 1.642 to 1.991); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "low": 2
+      },
+      "outcome": "low"
+     },
+     "問01": {
+      "counts": {
+       "high": 1,
+       "判断できない": 1
+      },
+      "outcome": "split"
+     },
+     "問02": {
+      "counts": {
+       "high": 1,
+       "mid": 1
+      },
+      "outcome": "split"
+     },
+     "問03": {
+      "counts": {
+       "low": 1,
+       "mid": 1
+      },
+      "outcome": "split"
+     },
+     "問04": {
+      "counts": {
+       "high": 1,
+       "low": 1
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "vector-seed-35",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "投票者0": {
+      "Q0": null,
+      "Q1": "反対",
+      "Q2": "賛成",
+      "Q3": "反対",
+      "Q4": "賛成"
+     },
+     "投票者1": {
+      "Q0": "賛成",
+      "Q1": "賛成",
+      "Q2": "反対",
+      "Q3": null,
+      "Q4": "賛成"
+     },
+     "投票者2": {
+      "Q0": "賛成",
+      "Q1": "反対",
+      "Q2": "反対",
+      "Q3": null,
+      "Q4": "賛成"
+     }
+    },
+    "options": [
+     "賛成",
+     "反対"
+    ]
+   },
+   "expected": {
+    "voters": 3,
+    "questions": 5,
+    "effective_voters": "2.400",
+    "mean_pairwise_agreement": "0.583",
+    "shuffle_baseline": {
+     "mean": "2.161",
+     "p2_5": "1.412",
+     "p97_5": "2.769",
+     "draws": 2000
+    },
+    "reading": "2.400 of 3 voters are independent. The shuffle baseline is 2.161 (95% range 1.412 to 2.769); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "賛成": 2,
+       "abstain": 1
+      },
+      "outcome": "賛成"
+     },
+     "Q1": {
+      "counts": {
+       "反対": 2,
+       "賛成": 1
+      },
+      "outcome": "反対"
+     },
+     "Q2": {
+      "counts": {
+       "反対": 2,
+       "賛成": 1
+      },
+      "outcome": "反対"
+     },
+     "Q3": {
+      "counts": {
+       "反対": 1,
+       "abstain": 2
+      },
+      "outcome": "abstain"
+     },
+     "Q4": {
+      "counts": {
+       "賛成": 3
+      },
+      "outcome": "賛成"
+     }
+    },
+    "seed": "yoriai-mcp|e0ed64823d85553b7379fde19673bfa0b67d031adaa33a7d28e666c902b1ff1a",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "問00": "判断できない",
+      "問01": "賛成",
+      "問02": "判断できない",
+      "問03": "賛成",
+      "問04": "反対",
+      "問05": "賛成",
+      "問06": "賛成"
+     },
+     "v1": {
+      "問00": "賛成",
+      "問01": "賛成",
+      "問02": "賛成",
+      "問03": null,
+      "問04": "賛成",
+      "問05": "賛成",
+      "問06": "賛成"
+     },
+     "v2": {
+      "問00": "賛成",
+      "問01": "賛成",
+      "問02": "賛成",
+      "問03": null,
+      "問04": "反対",
+      "問05": "賛成",
+      "問06": "賛成"
+     },
+     "v3": {
+      "問00": "賛成",
+      "問01": "賛成",
+      "問02": null,
+      "問03": "賛成",
+      "問04": "反対",
+      "問05": "賛成",
+      "問06": "賛成"
+     },
+     "v4": {
+      "問00": "賛成",
+      "問01": "賛成",
+      "問02": "判断できない",
+      "問03": "反対",
+      "問04": "賛成",
+      "問05": "賛成",
+      "問06": "反対"
+     }
+    }
+   },
+   "expected": {
+    "voters": 5,
+    "questions": 7,
+    "effective_voters": "2.193",
+    "mean_pairwise_agreement": "0.768",
+    "shuffle_baseline": {
+     "mean": "2.837",
+     "p2_5": "2.145",
+     "p97_5": "3.440",
+     "draws": 2000
+    },
+    "reading": "2.193 of 5 voters are independent. The shuffle baseline is 2.837 (95% range 2.145 to 3.440); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "賛成": 4,
+       "abstain": 1
+      },
+      "outcome": "賛成"
+     },
+     "問01": {
+      "counts": {
+       "賛成": 5
+      },
+      "outcome": "賛成"
+     },
+     "問02": {
+      "counts": {
+       "賛成": 2,
+       "abstain": 3
+      },
+      "outcome": "abstain"
+     },
+     "問03": {
+      "counts": {
+       "反対": 1,
+       "賛成": 2,
+       "abstain": 2
+      },
+      "outcome": "split"
+     },
+     "問04": {
+      "counts": {
+       "反対": 3,
+       "賛成": 2
+      },
+      "outcome": "反対"
+     },
+     "問05": {
+      "counts": {
+       "賛成": 5
+      },
+      "outcome": "賛成"
+     },
+     "問06": {
+      "counts": {
+       "反対": 1,
+       "賛成": 4
+      },
+      "outcome": "賛成"
+     }
+    },
+    "seed": "yoriai-mcp|5ffc0e543d4aefa1122007ef440c8527e8167ce207cac10653adc5bcf09d4e73",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "判断できない",
+      "Q1": "判断できない",
+      "Q2": "no"
+     },
+     "v1": {
+      "Q0": "yes",
+      "Q1": "yes",
+      "Q2": "yes"
+     },
+     "v2": {
+      "Q0": "yes",
+      "Q1": "no",
+      "Q2": "判断できない"
+     },
+     "v3": {
+      "Q0": "yes",
+      "Q1": "判断できない",
+      "Q2": "yes"
+     },
+     "v4": {
+      "Q0": "yes",
+      "Q1": "yes",
+      "Q2": "yes"
+     }
+    }
+   },
+   "expected": {
+    "voters": 5,
+    "questions": 3,
+    "effective_voters": "2.000",
+    "mean_pairwise_agreement": "0.556",
+    "shuffle_baseline": {
+     "mean": "1.983",
+     "p2_5": "1.852",
+     "p97_5": "2.273",
+     "draws": 2000
+    },
+    "reading": "2.000 of 5 voters are independent. The shuffle baseline is 1.983 (95% range 1.852 to 2.273); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "yes": 4,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "Q1": {
+      "counts": {
+       "no": 1,
+       "yes": 2,
+       "abstain": 2
+      },
+      "outcome": "split"
+     },
+     "Q2": {
+      "counts": {
+       "no": 1,
+       "yes": 3,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     }
+    },
+    "seed": "yoriai-mcp|ca440efd993da319e1de959f44c9311f79f1837b6c262275b2bb76285fd004c5",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "投票者0": {
+      "問00": null,
+      "問01": "𠮷",
+      "問02": null,
+      "問03": "𠮷",
+      "問04": "𠮷",
+      "問05": "𠮷",
+      "問06": "𠮷",
+      "問07": "吉",
+      "問08": null,
+      "問09": "吉"
+     },
+     "投票者1": {
+      "問00": "吉",
+      "問01": "𠮷",
+      "問02": "判断できない",
+      "問03": "判断できない",
+      "問04": "吉",
+      "問05": "判断できない",
+      "問06": "𠮷",
+      "問07": "𠮷",
+      "問08": "𠮷",
+      "問09": "x"
+     },
+     "投票者2": {
+      "問00": null,
+      "問01": "𠮷",
+      "問02": "判断できない",
+      "問03": "吉",
+      "問04": "𠮷",
+      "問05": "𠮷",
+      "問06": "吉",
+      "問07": "判断できない",
+      "問08": "𠮷",
+      "問09": "吉"
+     },
+     "投票者3": {
+      "問00": "𠮷",
+      "問01": "𠮷",
+      "問02": null,
+      "問03": "吉",
+      "問04": "吉",
+      "問05": "𠮷",
+      "問06": "𠮷",
+      "問07": "𠮷",
+      "問08": "吉",
+      "問09": "𠮷"
+     }
+    }
+   },
+   "expected": {
+    "voters": 4,
+    "questions": 10,
+    "effective_voters": "3.441",
+    "mean_pairwise_agreement": "0.483",
+    "shuffle_baseline": {
+     "mean": "3.171",
+     "p2_5": "2.475",
+     "p97_5": "3.707",
+     "draws": 2000
+    },
+    "reading": "3.441 of 4 voters are independent. The shuffle baseline is 3.171 (95% range 2.475 to 3.707); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "吉": 1,
+       "𠮷": 1,
+       "abstain": 2
+      },
+      "outcome": "abstain"
+     },
+     "問01": {
+      "counts": {
+       "𠮷": 4
+      },
+      "outcome": "𠮷"
+     },
+     "問02": {
+      "counts": {
+       "abstain": 4
+      },
+      "outcome": "abstain"
+     },
+     "問03": {
+      "counts": {
+       "吉": 2,
+       "𠮷": 1,
+       "abstain": 1
+      },
+      "outcome": "吉"
+     },
+     "問04": {
+      "counts": {
+       "吉": 2,
+       "𠮷": 2
+      },
+      "outcome": "split"
+     },
+     "問05": {
+      "counts": {
+       "𠮷": 3,
+       "abstain": 1
+      },
+      "outcome": "𠮷"
+     },
+     "問06": {
+      "counts": {
+       "吉": 1,
+       "𠮷": 3
+      },
+      "outcome": "𠮷"
+     },
+     "問07": {
+      "counts": {
+       "吉": 1,
+       "𠮷": 2,
+       "abstain": 1
+      },
+      "outcome": "𠮷"
+     },
+     "問08": {
+      "counts": {
+       "吉": 1,
+       "𠮷": 2,
+       "abstain": 1
+      },
+      "outcome": "𠮷"
+     },
+     "問09": {
+      "counts": {
+       "x": 1,
+       "吉": 2,
+       "𠮷": 1
+      },
+      "outcome": "吉"
+     }
+    },
+    "seed": "yoriai-mcp|7c66b8f8845503e9f8f83010b749f7aea4321bcfa3430431eadd016b86d71460",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "B",
+      "Q1": "A",
+      "Q2": "A",
+      "Q3": "C"
+     },
+     "v1": {
+      "Q0": "A",
+      "Q1": "A",
+      "Q2": "A",
+      "Q3": "A"
+     },
+     "v2": {
+      "Q0": "A",
+      "Q1": "A",
+      "Q2": "A",
+      "Q3": "判断できない"
+     }
+    },
+    "options": [
+     "A",
+     "B",
+     "C"
+    ],
+    "seed": "vector-seed-40"
+   },
+   "expected": {
+    "voters": 3,
+    "questions": 4,
+    "effective_voters": "1.800",
+    "mean_pairwise_agreement": "0.722",
+    "shuffle_baseline": {
+     "mean": "1.871",
+     "p2_5": "1.800",
+     "p97_5": "1.946",
+     "draws": 2000
+    },
+    "reading": "1.800 of 3 voters are independent. The shuffle baseline is 1.871 (95% range 1.800 to 1.946); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "A": 2,
+       "B": 1
+      },
+      "outcome": "A"
+     },
+     "Q1": {
+      "counts": {
+       "A": 3
+      },
+      "outcome": "A"
+     },
+     "Q2": {
+      "counts": {
+       "A": 3
+      },
+      "outcome": "A"
+     },
+     "Q3": {
+      "counts": {
+       "A": 1,
+       "C": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "vector-seed-40",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "問00": "B",
+      "問01": "A"
+     },
+     "v1": {
+      "問00": "A",
+      "問01": "A"
+     },
+     "v2": {
+      "問00": "A",
+      "問01": "A"
+     },
+     "v3": {
+      "問00": "A",
+      "問01": "C"
+     },
+     "v4": {
+      "問00": "B",
+      "問01": "A"
+     }
+    }
+   },
+   "expected": {
+    "voters": 5,
+    "questions": 2,
+    "effective_voters": "2.326",
+    "mean_pairwise_agreement": "0.500",
+    "shuffle_baseline": {
+     "mean": "2.610",
+     "p2_5": "2.326",
+     "p97_5": "2.817",
+     "draws": 2000
+    },
+    "reading": "2.326 of 5 voters are independent. The shuffle baseline is 2.610 (95% range 2.326 to 2.817); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "A": 3,
+       "B": 2
+      },
+      "outcome": "A"
+     },
+     "問01": {
+      "counts": {
+       "A": 4,
+       "C": 1
+      },
+      "outcome": "A"
+     }
+    },
+    "seed": "yoriai-mcp|a2893dfba3b457cd78e43c98c437f267a02b2e31d57bc3e900531bc03f1edbea",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "投票者0": {
+      "Q0": "no",
+      "Q1": "yes",
+      "Q2": "no"
+     },
+     "投票者1": {
+      "Q0": "yes",
+      "Q1": "yes",
+      "Q2": "yes"
+     },
+     "投票者2": {
+      "Q0": "判断できない",
+      "Q1": "yes",
+      "Q2": "yes"
+     },
+     "投票者3": {
+      "Q0": "yes",
+      "Q1": "no",
+      "Q2": "no"
+     },
+     "投票者4": {
+      "Q0": "yes",
+      "Q1": "yes",
+      "Q2": "yes"
+     }
+    },
+    "abstain_labels": [
+     "n/a",
+     "skip"
+    ]
+   },
+   "expected": {
+    "voters": 5,
+    "questions": 3,
+    "effective_voters": "2.941",
+    "mean_pairwise_agreement": "0.433",
+    "shuffle_baseline": {
+     "mean": "2.800",
+     "p2_5": "2.273",
+     "p97_5": "3.125",
+     "draws": 2000
+    },
+    "reading": "2.941 of 5 voters are independent. The shuffle baseline is 2.800 (95% range 2.273 to 3.125); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "no": 1,
+       "yes": 3,
+       "判断できない": 1
+      },
+      "outcome": "yes"
+     },
+     "Q1": {
+      "counts": {
+       "no": 1,
+       "yes": 4
+      },
+      "outcome": "yes"
+     },
+     "Q2": {
+      "counts": {
+       "no": 2,
+       "yes": 3
+      },
+      "outcome": "yes"
+     }
+    },
+    "seed": "yoriai-mcp|6bce7f73449169ec4b796dc772fcc21d4d7a939740c0b37120f411933cb31025",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "問00": "yes",
+      "問01": "yes"
+     },
+     "v1": {
+      "問00": "no",
+      "問01": "yes"
+     },
+     "v2": {
+      "問00": "yes",
+      "問01": "no"
+     },
+     "v3": {
+      "問00": "yes",
+      "問01": "yes"
+     }
+    }
+   },
+   "expected": {
+    "voters": 4,
+    "questions": 2,
+    "effective_voters": "2.000",
+    "mean_pairwise_agreement": "0.500",
+    "shuffle_baseline": {
+     "mean": "2.000",
+     "p2_5": "2.000",
+     "p97_5": "2.000",
+     "draws": 2000
+    },
+    "reading": "2.000 of 4 voters are independent. The shuffle baseline is 2.000 (95% range 2.000 to 2.000); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "no": 1,
+       "yes": 3
+      },
+      "outcome": "yes"
+     },
+     "問01": {
+      "counts": {
+       "no": 1,
+       "yes": 3
+      },
+      "outcome": "yes"
+     }
+    },
+    "seed": "yoriai-mcp|17f9c671328bcfbec5524f4a73c9de5116c7b65fdb46e290302d2e72dbda63e8",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "𠮷",
+      "Q1": "𠮷",
+      "Q2": "𠮷",
+      "Q3": "𠮷",
+      "Q4": "𠮷",
+      "Q5": "吉",
+      "Q6": "𠮷",
+      "Q7": "𠮷"
+     },
+     "v1": {
+      "Q0": "𠮷",
+      "Q1": "𠮷",
+      "Q2": "𠮷",
+      "Q3": "𠮷",
+      "Q4": "吉",
+      "Q5": "吉",
+      "Q6": "𠮷",
+      "Q7": "吉"
+     },
+     "v2": {
+      "Q0": "𠮷",
+      "Q1": "吉",
+      "Q2": "吉",
+      "Q3": "𠮷",
+      "Q4": "x",
+      "Q5": null,
+      "Q6": "𠮷",
+      "Q7": "𠮷"
+     },
+     "v3": {
+      "Q0": "𠮷",
+      "Q1": "x",
+      "Q2": "𠮷",
+      "Q3": "𠮷",
+      "Q4": "𠮷",
+      "Q5": "吉",
+      "Q6": "吉",
+      "Q7": "𠮷"
+     },
+     "v4": {
+      "Q0": "吉",
+      "Q1": "判断できない",
+      "Q2": "𠮷",
+      "Q3": "𠮷",
+      "Q4": "x",
+      "Q5": "吉",
+      "Q6": "吉",
+      "Q7": "吉"
+     }
+    },
+    "options": [
+     "𠮷",
+     "吉",
+     "x"
+    ]
+   },
+   "expected": {
+    "voters": 5,
+    "questions": 8,
+    "effective_voters": "3.349",
+    "mean_pairwise_agreement": "0.533",
+    "shuffle_baseline": {
+     "mean": "3.668",
+     "p2_5": "2.976",
+     "p97_5": "4.318",
+     "draws": 2000
+    },
+    "reading": "3.349 of 5 voters are independent. The shuffle baseline is 3.668 (95% range 2.976 to 4.318); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "吉": 1,
+       "𠮷": 4
+      },
+      "outcome": "𠮷"
+     },
+     "Q1": {
+      "counts": {
+       "x": 1,
+       "吉": 1,
+       "𠮷": 2,
+       "abstain": 1
+      },
+      "outcome": "𠮷"
+     },
+     "Q2": {
+      "counts": {
+       "吉": 1,
+       "𠮷": 4
+      },
+      "outcome": "𠮷"
+     },
+     "Q3": {
+      "counts": {
+       "𠮷": 5
+      },
+      "outcome": "𠮷"
+     },
+     "Q4": {
+      "counts": {
+       "x": 2,
+       "吉": 1,
+       "𠮷": 2
+      },
+      "outcome": "split"
+     },
+     "Q5": {
+      "counts": {
+       "吉": 4,
+       "abstain": 1
+      },
+      "outcome": "吉"
+     },
+     "Q6": {
+      "counts": {
+       "吉": 2,
+       "𠮷": 3
+      },
+      "outcome": "𠮷"
+     },
+     "Q7": {
+      "counts": {
+       "吉": 2,
+       "𠮷": 3
+      },
+      "outcome": "𠮷"
+     }
+    },
+    "seed": "yoriai-mcp|c9db56b6fecb85335e3bc221463aa7a0cc37522529fdab3ad2a039693d119be4",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "投票者0": {
+      "問00": "yes",
+      "問01": "yes",
+      "問02": "yes",
+      "問03": "yes",
+      "問04": "no",
+      "問05": "no"
+     },
+     "投票者1": {
+      "問00": null,
+      "問01": "判断できない",
+      "問02": "yes",
+      "問03": "yes",
+      "問04": "yes",
+      "問05": "yes"
+     },
+     "投票者2": {
+      "問00": "no",
+      "問01": "yes",
+      "問02": "yes",
+      "問03": "判断できない",
+      "問04": "判断できない",
+      "問05": "yes"
+     }
+    },
+    "seed": "vector-seed-45"
+   },
+   "expected": {
+    "voters": 3,
+    "questions": 6,
+    "effective_voters": "2.571",
+    "mean_pairwise_agreement": "0.667",
+    "shuffle_baseline": {
+     "mean": "2.339",
+     "p2_5": "1.742",
+     "p97_5": "3.000",
+     "draws": 2000
+    },
+    "reading": "2.571 of 3 voters are independent. The shuffle baseline is 2.339 (95% range 1.742 to 3.000); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "no": 1,
+       "yes": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "問01": {
+      "counts": {
+       "yes": 2,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "問02": {
+      "counts": {
+       "yes": 3
+      },
+      "outcome": "yes"
+     },
+     "問03": {
+      "counts": {
+       "yes": 2,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "問04": {
+      "counts": {
+       "no": 1,
+       "yes": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "問05": {
+      "counts": {
+       "no": 1,
+       "yes": 2
+      },
+      "outcome": "yes"
+     }
+    },
+    "seed": "vector-seed-45",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "B",
+      "Q1": "C",
+      "Q2": "A",
+      "Q3": "A",
+      "Q4": "B",
+      "Q5": "B",
+      "Q6": "A",
+      "Q7": "A",
+      "Q8": "C"
+     },
+     "v1": {
+      "Q0": "A",
+      "Q1": "B",
+      "Q2": "A",
+      "Q3": "A",
+      "Q4": "A",
+      "Q5": "判断できない",
+      "Q6": "C",
+      "Q7": "A",
+      "Q8": "B"
+     },
+     "v2": {
+      "Q0": "判断できない",
+      "Q1": "B",
+      "Q2": "B",
+      "Q3": "B",
+      "Q4": "A",
+      "Q5": "B",
+      "Q6": "A",
+      "Q7": "C",
+      "Q8": "A"
+     },
+     "v3": {
+      "Q0": "C",
+      "Q1": "B",
+      "Q2": "A",
+      "Q3": "A",
+      "Q4": "B",
+      "Q5": "A",
+      "Q6": "B",
+      "Q7": "A",
+      "Q8": "A"
+     }
+    }
+   },
+   "expected": {
+    "voters": 4,
+    "questions": 9,
+    "effective_voters": "3.776",
+    "mean_pairwise_agreement": "0.351",
+    "shuffle_baseline": {
+     "mean": "3.405",
+     "p2_5": "2.720",
+     "p97_5": "3.850",
+     "draws": 2000
+    },
+    "reading": "3.776 of 4 voters are independent. The shuffle baseline is 3.405 (95% range 2.720 to 3.850); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "A": 1,
+       "B": 1,
+       "C": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "Q1": {
+      "counts": {
+       "B": 3,
+       "C": 1
+      },
+      "outcome": "B"
+     },
+     "Q2": {
+      "counts": {
+       "A": 3,
+       "B": 1
+      },
+      "outcome": "A"
+     },
+     "Q3": {
+      "counts": {
+       "A": 3,
+       "B": 1
+      },
+      "outcome": "A"
+     },
+     "Q4": {
+      "counts": {
+       "A": 2,
+       "B": 2
+      },
+      "outcome": "split"
+     },
+     "Q5": {
+      "counts": {
+       "A": 1,
+       "B": 2,
+       "abstain": 1
+      },
+      "outcome": "B"
+     },
+     "Q6": {
+      "counts": {
+       "A": 2,
+       "B": 1,
+       "C": 1
+      },
+      "outcome": "A"
+     },
+     "Q7": {
+      "counts": {
+       "A": 3,
+       "C": 1
+      },
+      "outcome": "A"
+     },
+     "Q8": {
+      "counts": {
+       "A": 2,
+       "B": 1,
+       "C": 1
+      },
+      "outcome": "A"
+     }
+    },
+    "seed": "yoriai-mcp|07e30e8f88e8a450e44d72e0b83ecc7ca8a217b9c1514826d546cd7e5bbdb3cf",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "問00": "mid",
+      "問01": "mid",
+      "問02": "判断できない",
+      "問03": "low",
+      "問04": "判断できない",
+      "問05": "low",
+      "問06": "high"
+     },
+     "v1": {
+      "問00": "low",
+      "問01": "high",
+      "問02": "mid",
+      "問03": "mid",
+      "問04": "low",
+      "問05": "n/a",
+      "問06": "high"
+     },
+     "v2": {
+      "問00": "low",
+      "問01": "low",
+      "問02": "low",
+      "問03": "low",
+      "問04": "high",
+      "問05": "mid",
+      "問06": "low"
+     },
+     "v3": {
+      "問00": null,
+      "問01": "mid",
+      "問02": "high",
+      "問03": "判断できない",
+      "問04": "mid",
+      "問05": "mid",
+      "問06": "high"
+     },
+     "v4": {
+      "問00": "low",
+      "問01": "n/a",
+      "問02": "low",
+      "問03": "high",
+      "問04": "判断できない",
+      "問05": "mid",
+      "問06": "low"
+     },
+     "v5": {
+      "問00": "mid",
+      "問01": null,
+      "問02": "low",
+      "問03": null,
+      "問04": "low",
+      "問05": "mid",
+      "問06": "high"
+     }
+    }
+   },
+   "expected": {
+    "voters": 6,
+    "questions": 7,
+    "effective_voters": "4.561",
+    "mean_pairwise_agreement": "0.379",
+    "shuffle_baseline": {
+     "mean": "4.443",
+     "p2_5": "3.661",
+     "p97_5": "5.133",
+     "draws": 2000
+    },
+    "reading": "4.561 of 6 voters are independent. The shuffle baseline is 4.443 (95% range 3.661 to 5.133); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "low": 3,
+       "mid": 2,
+       "abstain": 1
+      },
+      "outcome": "low"
+     },
+     "問01": {
+      "counts": {
+       "high": 1,
+       "low": 1,
+       "mid": 2,
+       "abstain": 2
+      },
+      "outcome": "split"
+     },
+     "問02": {
+      "counts": {
+       "high": 1,
+       "low": 3,
+       "mid": 1,
+       "abstain": 1
+      },
+      "outcome": "low"
+     },
+     "問03": {
+      "counts": {
+       "high": 1,
+       "low": 2,
+       "mid": 1,
+       "abstain": 2
+      },
+      "outcome": "split"
+     },
+     "問04": {
+      "counts": {
+       "high": 1,
+       "low": 2,
+       "mid": 1,
+       "abstain": 2
+      },
+      "outcome": "split"
+     },
+     "問05": {
+      "counts": {
+       "low": 1,
+       "mid": 4,
+       "abstain": 1
+      },
+      "outcome": "mid"
+     },
+     "問06": {
+      "counts": {
+       "high": 4,
+       "low": 2
+      },
+      "outcome": "high"
+     }
+    },
+    "seed": "yoriai-mcp|30e2b5fa9f35d7d1359a3040a152be995501ea94f5ba8b1786b56b71ca55e6dc",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "投票者0": {
+      "Q0": "x",
+      "Q1": "x"
+     },
+     "投票者1": {
+      "Q0": "𠮷",
+      "Q1": "吉"
+     }
+    },
+    "options": [
+     "𠮷",
+     "吉",
+     "x"
+    ]
+   },
+   "expected": {
+    "voters": 2,
+    "questions": 2,
+    "effective_voters": "1.600",
+    "mean_pairwise_agreement": "0.000",
+    "shuffle_baseline": {
+     "mean": "1.600",
+     "p2_5": "1.600",
+     "p97_5": "1.600",
+     "draws": 2000
+    },
+    "reading": "1.600 of 2 voters are independent. The shuffle baseline is 1.600 (95% range 1.600 to 1.600); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "x": 1,
+       "𠮷": 1
+      },
+      "outcome": "split"
+     },
+     "Q1": {
+      "counts": {
+       "x": 1,
+       "吉": 1
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "yoriai-mcp|9b153a39495a444e501674cca86589b71214ea5883c42d65123f2f9d9ba95710",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "問00": "low",
+      "問01": "n/a",
+      "問02": "low",
+      "問03": "high",
+      "問04": "mid",
+      "問05": "mid",
+      "問06": "low"
+     },
+     "v1": {
+      "問00": "判断できない",
+      "問01": null,
+      "問02": "mid",
+      "問03": "high",
+      "問04": "low",
+      "問05": "mid",
+      "問06": "low"
+     },
+     "v2": {
+      "問00": "n/a",
+      "問01": "low",
+      "問02": "判断できない",
+      "問03": "mid",
+      "問04": "low",
+      "問05": "low",
+      "問06": "low"
+     },
+     "v3": {
+      "問00": "mid",
+      "問01": "low",
+      "問02": "判断できない",
+      "問03": "high",
+      "問04": "mid",
+      "問05": "high",
+      "問06": "low"
+     },
+     "v4": {
+      "問00": "mid",
+      "問01": null,
+      "問02": "判断できない",
+      "問03": "high",
+      "問04": "low",
+      "問05": "mid",
+      "問06": "low"
+     }
+    },
+    "abstain_labels": [
+     "n/a",
+     "skip"
+    ]
+   },
+   "expected": {
+    "voters": 5,
+    "questions": 7,
+    "effective_voters": "3.398",
+    "mean_pairwise_agreement": "0.487",
+    "shuffle_baseline": {
+     "mean": "4.146",
+     "p2_5": "3.425",
+     "p97_5": "4.665",
+     "draws": 2000
+    },
+    "reading": "3.398 of 5 voters are independent. The shuffle baseline is 4.146 (95% range 3.425 to 4.665); the voters move together far more than chance.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "low": 1,
+       "mid": 2,
+       "判断できない": 1,
+       "abstain": 1
+      },
+      "outcome": "mid"
+     },
+     "問01": {
+      "counts": {
+       "low": 2,
+       "abstain": 3
+      },
+      "outcome": "abstain"
+     },
+     "問02": {
+      "counts": {
+       "low": 1,
+       "mid": 1,
+       "判断できない": 3
+      },
+      "outcome": "判断できない"
+     },
+     "問03": {
+      "counts": {
+       "high": 4,
+       "mid": 1
+      },
+      "outcome": "high"
+     },
+     "問04": {
+      "counts": {
+       "low": 3,
+       "mid": 2
+      },
+      "outcome": "low"
+     },
+     "問05": {
+      "counts": {
+       "high": 1,
+       "low": 1,
+       "mid": 3
+      },
+      "outcome": "mid"
+     },
+     "問06": {
+      "counts": {
+       "low": 5
+      },
+      "outcome": "low"
+     }
+    },
+    "seed": "yoriai-mcp|5c0cb93aef9f61a738620e9f93dc53b735d9492c043b0e7eeaa779ec6843f256",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "yes",
+      "Q1": "判断できない",
+      "Q2": "yes",
+      "Q3": "yes",
+      "Q4": null,
+      "Q5": "yes",
+      "Q6": "yes"
+     },
+     "v1": {
+      "Q0": "no",
+      "Q1": "no",
+      "Q2": "yes",
+      "Q3": "yes",
+      "Q4": "no",
+      "Q5": null,
+      "Q6": "yes"
+     },
+     "v2": {
+      "Q0": "yes",
+      "Q1": "no",
+      "Q2": "yes",
+      "Q3": "yes",
+      "Q4": "yes",
+      "Q5": "yes",
+      "Q6": "yes"
+     },
+     "v3": {
+      "Q0": "yes",
+      "Q1": "yes",
+      "Q2": "yes",
+      "Q3": "判断できない",
+      "Q4": "判断できない",
+      "Q5": "yes",
+      "Q6": "yes"
+     },
+     "v4": {
+      "Q0": "判断できない",
+      "Q1": null,
+      "Q2": "no",
+      "Q3": "判断できない",
+      "Q4": "yes",
+      "Q5": "no",
+      "Q6": "yes"
+     }
+    },
+    "seed": "vector-seed-50"
+   },
+   "expected": {
+    "voters": 5,
+    "questions": 7,
+    "effective_voters": "2.789",
+    "mean_pairwise_agreement": "0.622",
+    "shuffle_baseline": {
+     "mean": "2.918",
+     "p2_5": "2.334",
+     "p97_5": "3.421",
+     "draws": 2000
+    },
+    "reading": "2.789 of 5 voters are independent. The shuffle baseline is 2.918 (95% range 2.334 to 3.421); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "no": 1,
+       "yes": 3,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "Q1": {
+      "counts": {
+       "no": 2,
+       "yes": 1,
+       "abstain": 2
+      },
+      "outcome": "split"
+     },
+     "Q2": {
+      "counts": {
+       "no": 1,
+       "yes": 4
+      },
+      "outcome": "yes"
+     },
+     "Q3": {
+      "counts": {
+       "yes": 3,
+       "abstain": 2
+      },
+      "outcome": "yes"
+     },
+     "Q4": {
+      "counts": {
+       "no": 1,
+       "yes": 2,
+       "abstain": 2
+      },
+      "outcome": "split"
+     },
+     "Q5": {
+      "counts": {
+       "no": 1,
+       "yes": 3,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "Q6": {
+      "counts": {
+       "yes": 5
+      },
+      "outcome": "yes"
+     }
+    },
+    "seed": "vector-seed-50",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "投票者0": {
+      "問00": "A",
+      "問01": "A",
+      "問02": "C",
+      "問03": "B",
+      "問04": "B",
+      "問05": "B",
+      "問06": "A",
+      "問07": "判断できない",
+      "問08": "A"
+     },
+     "投票者1": {
+      "問00": "A",
+      "問01": null,
+      "問02": "判断できない",
+      "問03": "B",
+      "問04": "A",
+      "問05": "判断できない",
+      "問06": "A",
+      "問07": "A",
+      "問08": "A"
+     },
+     "投票者2": {
+      "問00": "B",
+      "問01": "C",
+      "問02": "A",
+      "問03": "B",
+      "問04": "A",
+      "問05": "C",
+      "問06": "A",
+      "問07": "C",
+      "問08": "判断できない"
+     },
+     "投票者3": {
+      "問00": "A",
+      "問01": "A",
+      "問02": "A",
+      "問03": "A",
+      "問04": "B",
+      "問05": "A",
+      "問06": "A",
+      "問07": "A",
+      "問08": "判断できない"
+     },
+     "投票者4": {
+      "問00": "B",
+      "問01": "B",
+      "問02": "判断できない",
+      "問03": null,
+      "問04": "A",
+      "問05": "B",
+      "問06": "C",
+      "問07": "A",
+      "問08": "C"
+     },
+     "投票者5": {
+      "問00": "B",
+      "問01": "判断できない",
+      "問02": "A",
+      "問03": "A",
+      "問04": null,
+      "問05": "A",
+      "問06": "A",
+      "問07": "A",
+      "問08": "A"
+     }
+    }
+   },
+   "expected": {
+    "voters": 6,
+    "questions": 9,
+    "effective_voters": "4.361",
+    "mean_pairwise_agreement": "0.456",
+    "shuffle_baseline": {
+     "mean": "4.129",
+     "p2_5": "3.411",
+     "p97_5": "4.734",
+     "draws": 2000
+    },
+    "reading": "4.361 of 6 voters are independent. The shuffle baseline is 4.129 (95% range 3.411 to 4.734); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "A": 3,
+       "B": 3
+      },
+      "outcome": "split"
+     },
+     "問01": {
+      "counts": {
+       "A": 2,
+       "B": 1,
+       "C": 1,
+       "abstain": 2
+      },
+      "outcome": "split"
+     },
+     "問02": {
+      "counts": {
+       "A": 3,
+       "C": 1,
+       "abstain": 2
+      },
+      "outcome": "A"
+     },
+     "問03": {
+      "counts": {
+       "A": 2,
+       "B": 3,
+       "abstain": 1
+      },
+      "outcome": "B"
+     },
+     "問04": {
+      "counts": {
+       "A": 3,
+       "B": 2,
+       "abstain": 1
+      },
+      "outcome": "A"
+     },
+     "問05": {
+      "counts": {
+       "A": 2,
+       "B": 2,
+       "C": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "問06": {
+      "counts": {
+       "A": 5,
+       "C": 1
+      },
+      "outcome": "A"
+     },
+     "問07": {
+      "counts": {
+       "A": 4,
+       "C": 1,
+       "abstain": 1
+      },
+      "outcome": "A"
+     },
+     "問08": {
+      "counts": {
+       "A": 3,
+       "C": 1,
+       "abstain": 2
+      },
+      "outcome": "A"
+     }
+    },
+    "seed": "yoriai-mcp|d660f6687ccfa559835408abce9b1f40b6a38002f39a803e198b1cd01f669735",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "𠮷",
+      "Q1": "吉",
+      "Q2": "𠮷"
+     },
+     "v1": {
+      "Q0": "判断できない",
+      "Q1": "𠮷",
+      "Q2": "吉"
+     },
+     "v2": {
+      "Q0": "判断できない",
+      "Q1": "判断できない",
+      "Q2": "吉"
+     },
+     "v3": {
+      "Q0": "𠮷",
+      "Q1": "𠮷",
+      "Q2": "𠮷"
+     }
+    },
+    "options": [
+     "𠮷",
+     "吉",
+     "x"
+    ]
+   },
+   "expected": {
+    "voters": 4,
+    "questions": 3,
+    "effective_voters": "2.560",
+    "mean_pairwise_agreement": "0.361",
+    "shuffle_baseline": {
+     "mean": "2.669",
+     "p2_5": "2.065",
+     "p97_5": "3.048",
+     "draws": 2000
+    },
+    "reading": "2.560 of 4 voters are independent. The shuffle baseline is 2.669 (95% range 2.065 to 3.048); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "𠮷": 2,
+       "abstain": 2
+      },
+      "outcome": "split"
+     },
+     "Q1": {
+      "counts": {
+       "吉": 1,
+       "𠮷": 2,
+       "abstain": 1
+      },
+      "outcome": "𠮷"
+     },
+     "Q2": {
+      "counts": {
+       "吉": 2,
+       "𠮷": 2
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "yoriai-mcp|1637f5e2758641d91e474178dc0c3e0e308b74155efb5e4e83a151bf87465d9d",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "問00": "判断できない",
+      "問01": "賛成",
+      "問02": "賛成",
+      "問03": "判断できない",
+      "問04": "判断できない",
+      "問05": "反対",
+      "問06": "賛成"
+     },
+     "v1": {
+      "問00": "賛成",
+      "問01": "反対",
+      "問02": "判断できない",
+      "問03": "賛成",
+      "問04": "賛成",
+      "問05": "賛成",
+      "問06": "賛成"
+     }
+    }
+   },
+   "expected": {
+    "voters": 2,
+    "questions": 7,
+    "effective_voters": "1.920",
+    "mean_pairwise_agreement": "0.333",
+    "shuffle_baseline": {
+     "mean": "1.788",
+     "p2_5": "1.200",
+     "p97_5": "2.000",
+     "draws": 2000
+    },
+    "reading": "1.920 of 2 voters are independent. The shuffle baseline is 1.788 (95% range 1.200 to 2.000); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "賛成": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "問01": {
+      "counts": {
+       "反対": 1,
+       "賛成": 1
+      },
+      "outcome": "split"
+     },
+     "問02": {
+      "counts": {
+       "賛成": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "問03": {
+      "counts": {
+       "賛成": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "問04": {
+      "counts": {
+       "賛成": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "問05": {
+      "counts": {
+       "反対": 1,
+       "賛成": 1
+      },
+      "outcome": "split"
+     },
+     "問06": {
+      "counts": {
+       "賛成": 2
+      },
+      "outcome": "賛成"
+     }
+    },
+    "seed": "yoriai-mcp|3e3d9952d6450cd0f1bd974a2352494c42d22e3d695f4a9e1a4871b052de3680",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "投票者0": {
+      "Q0": null,
+      "Q1": "A",
+      "Q2": "B",
+      "Q3": "B"
+     },
+     "投票者1": {
+      "Q0": "B",
+      "Q1": "A",
+      "Q2": "B",
+      "Q3": "A"
+     },
+     "投票者2": {
+      "Q0": "A",
+      "Q1": "A",
+      "Q2": "B",
+      "Q3": "A"
+     }
+    }
+   },
+   "expected": {
+    "voters": 3,
+    "questions": 4,
+    "effective_voters": "2.348",
+    "mean_pairwise_agreement": "0.694",
+    "shuffle_baseline": {
+     "mean": "2.018",
+     "p2_5": "1.385",
+     "p97_5": "2.348",
+     "draws": 2000
+    },
+    "reading": "2.348 of 3 voters are independent. The shuffle baseline is 2.018 (95% range 1.385 to 2.348); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "A": 1,
+       "B": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "Q1": {
+      "counts": {
+       "A": 3
+      },
+      "outcome": "A"
+     },
+     "Q2": {
+      "counts": {
+       "B": 3
+      },
+      "outcome": "B"
+     },
+     "Q3": {
+      "counts": {
+       "A": 2,
+       "B": 1
+      },
+      "outcome": "A"
+     }
+    },
+    "seed": "yoriai-mcp|5e75e1dfa047494e21fcfd19589fed4b04723d4f3a4833ca3b177190087c078f",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "問00": "賛成",
+      "問01": "反対",
+      "問02": "賛成",
+      "問03": "反対",
+      "問04": "賛成",
+      "問05": "賛成",
+      "問06": "反対",
+      "問07": "賛成"
+     },
+     "v1": {
+      "問00": "判断できない",
+      "問01": "賛成",
+      "問02": "賛成",
+      "問03": "賛成",
+      "問04": "賛成",
+      "問05": "賛成",
+      "問06": "賛成",
+      "問07": "判断できない"
+     },
+     "v2": {
+      "問00": "賛成",
+      "問01": "賛成",
+      "問02": null,
+      "問03": "反対",
+      "問04": "反対",
+      "問05": "判断できない",
+      "問06": "賛成",
+      "問07": "賛成"
+     },
+     "v3": {
+      "問00": "賛成",
+      "問01": null,
+      "問02": "賛成",
+      "問03": "反対",
+      "問04": "賛成",
+      "問05": "賛成",
+      "問06": "賛成",
+      "問07": "賛成"
+     },
+     "v4": {
+      "問00": "反対",
+      "問01": "賛成",
+      "問02": null,
+      "問03": "賛成",
+      "問04": "賛成",
+      "問05": "賛成",
+      "問06": "賛成",
+      "問07": "賛成"
+     },
+     "v5": {
+      "問00": "反対",
+      "問01": "賛成",
+      "問02": "賛成",
+      "問03": "賛成",
+      "問04": null,
+      "問05": "賛成",
+      "問06": "賛成",
+      "問07": null
+     }
+    },
+    "seed": "vector-seed-55"
+   },
+   "expected": {
+    "voters": 6,
+    "questions": 8,
+    "effective_voters": "3.017",
+    "mean_pairwise_agreement": "0.666",
+    "shuffle_baseline": {
+     "mean": "3.282",
+     "p2_5": "2.531",
+     "p97_5": "3.925",
+     "draws": 2000
+    },
+    "reading": "3.017 of 6 voters are independent. The shuffle baseline is 3.282 (95% range 2.531 to 3.925); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "反対": 2,
+       "賛成": 3,
+       "abstain": 1
+      },
+      "outcome": "賛成"
+     },
+     "問01": {
+      "counts": {
+       "反対": 1,
+       "賛成": 4,
+       "abstain": 1
+      },
+      "outcome": "賛成"
+     },
+     "問02": {
+      "counts": {
+       "賛成": 4,
+       "abstain": 2
+      },
+      "outcome": "賛成"
+     },
+     "問03": {
+      "counts": {
+       "反対": 3,
+       "賛成": 3
+      },
+      "outcome": "split"
+     },
+     "問04": {
+      "counts": {
+       "反対": 1,
+       "賛成": 4,
+       "abstain": 1
+      },
+      "outcome": "賛成"
+     },
+     "問05": {
+      "counts": {
+       "賛成": 5,
+       "abstain": 1
+      },
+      "outcome": "賛成"
+     },
+     "問06": {
+      "counts": {
+       "反対": 1,
+       "賛成": 5
+      },
+      "outcome": "賛成"
+     },
+     "問07": {
+      "counts": {
+       "賛成": 4,
+       "abstain": 2
+      },
+      "outcome": "賛成"
+     }
+    },
+    "seed": "vector-seed-55",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "判断できない",
+      "Q1": "A",
+      "Q2": "A",
+      "Q3": "A",
+      "Q4": "B",
+      "Q5": "B",
+      "Q6": "B",
+      "Q7": "判断できない",
+      "Q8": "A"
+     },
+     "v1": {
+      "Q0": null,
+      "Q1": "A",
+      "Q2": "B",
+      "Q3": "A",
+      "Q4": "A",
+      "Q5": "B",
+      "Q6": "B",
+      "Q7": "B",
+      "Q8": "A"
+     },
+     "v2": {
+      "Q0": "判断できない",
+      "Q1": "A",
+      "Q2": null,
+      "Q3": "B",
+      "Q4": "A",
+      "Q5": "A",
+      "Q6": "判断できない",
+      "Q7": "C",
+      "Q8": "A"
+     }
+    },
+    "options": [
+     "A",
+     "B",
+     "C"
+    ],
+    "abstain_labels": [
+     "n/a",
+     "skip"
+    ]
+   },
+   "expected": {
+    "error": "votes use choices that are not in options: 判断できない"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "投票者0": {
+      "問00": "yes",
+      "問01": "yes",
+      "問02": "yes",
+      "問03": "yes",
+      "問04": "no",
+      "問05": null,
+      "問06": "yes",
+      "問07": "no",
+      "問08": "yes",
+      "問09": "yes"
+     },
+     "投票者1": {
+      "問00": "yes",
+      "問01": "yes",
+      "問02": "yes",
+      "問03": "yes",
+      "問04": "yes",
+      "問05": "yes",
+      "問06": "yes",
+      "問07": null,
+      "問08": "yes",
+      "問09": "no"
+     },
+     "投票者2": {
+      "問00": "yes",
+      "問01": "判断できない",
+      "問02": "yes",
+      "問03": "no",
+      "問04": "no",
+      "問05": "yes",
+      "問06": "yes",
+      "問07": "yes",
+      "問08": null,
+      "問09": "yes"
+     },
+     "投票者3": {
+      "問00": "判断できない",
+      "問01": "yes",
+      "問02": "yes",
+      "問03": null,
+      "問04": "no",
+      "問05": "yes",
+      "問06": "判断できない",
+      "問07": "yes",
+      "問08": "yes",
+      "問09": "yes"
+     }
+    }
+   },
+   "expected": {
+    "voters": 4,
+    "questions": 10,
+    "effective_voters": "2.580",
+    "mean_pairwise_agreement": "0.756",
+    "shuffle_baseline": {
+     "mean": "2.765",
+     "p2_5": "2.038",
+     "p97_5": "3.423",
+     "draws": 2000
+    },
+    "reading": "2.580 of 4 voters are independent. The shuffle baseline is 2.765 (95% range 2.038 to 3.423); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "yes": 3,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "問01": {
+      "counts": {
+       "yes": 3,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "問02": {
+      "counts": {
+       "yes": 4
+      },
+      "outcome": "yes"
+     },
+     "問03": {
+      "counts": {
+       "no": 1,
+       "yes": 2,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "問04": {
+      "counts": {
+       "no": 3,
+       "yes": 1
+      },
+      "outcome": "no"
+     },
+     "問05": {
+      "counts": {
+       "yes": 3,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "問06": {
+      "counts": {
+       "yes": 3,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "問07": {
+      "counts": {
+       "no": 1,
+       "yes": 2,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "問08": {
+      "counts": {
+       "yes": 3,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "問09": {
+      "counts": {
+       "no": 1,
+       "yes": 3
+      },
+      "outcome": "yes"
+     }
+    },
+    "seed": "yoriai-mcp|e10ec49e0446c419222a0b3bd8ef56ceae886cf0d7beaa6714fa537f169e70e7",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "判断できない",
+      "Q1": "賛成",
+      "Q2": "賛成",
+      "Q3": "賛成"
+     },
+     "v1": {
+      "Q0": "反対",
+      "Q1": "賛成",
+      "Q2": "賛成",
+      "Q3": "反対"
+     },
+     "v2": {
+      "Q0": "賛成",
+      "Q1": "賛成",
+      "Q2": "賛成",
+      "Q3": "賛成"
+     },
+     "v3": {
+      "Q0": "反対",
+      "Q1": "反対",
+      "Q2": "賛成",
+      "Q3": "賛成"
+     },
+     "v4": {
+      "Q0": "賛成",
+      "Q1": "反対",
+      "Q2": "判断できない",
+      "Q3": "判断できない"
+     }
+    }
+   },
+   "expected": {
+    "voters": 5,
+    "questions": 4,
+    "effective_voters": "3.061",
+    "mean_pairwise_agreement": "0.483",
+    "shuffle_baseline": {
+     "mean": "2.827",
+     "p2_5": "2.239",
+     "p97_5": "3.191",
+     "draws": 2000
+    },
+    "reading": "3.061 of 5 voters are independent. The shuffle baseline is 2.827 (95% range 2.239 to 3.191); within what unrelated voters would show.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "反対": 2,
+       "賛成": 2,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "Q1": {
+      "counts": {
+       "反対": 2,
+       "賛成": 3
+      },
+      "outcome": "賛成"
+     },
+     "Q2": {
+      "counts": {
+       "賛成": 4,
+       "abstain": 1
+      },
+      "outcome": "賛成"
+     },
+     "Q3": {
+      "counts": {
+       "反対": 1,
+       "賛成": 3,
+       "abstain": 1
+      },
+      "outcome": "賛成"
+     }
+    },
+    "seed": "yoriai-mcp|e859cb31d62ff0b08bcc5416be6ca65954578d30b884d48942de17e0dcb9646d",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "問00": "mid",
+      "問01": null,
+      "問02": "判断できない",
+      "問03": "low",
+      "問04": "low",
+      "問05": "判断できない",
+      "問06": null,
+      "問07": "mid",
+      "問08": "mid"
+     },
+     "v1": {
+      "問00": "high",
+      "問01": "low",
+      "問02": "low",
+      "問03": "low",
+      "問04": "mid",
+      "問05": "mid",
+      "問06": "low",
+      "問07": "low",
+      "問08": "n/a"
+     },
+     "v2": {
+      "問00": "n/a",
+      "問01": "low",
+      "問02": "low",
+      "問03": "low",
+      "問04": "mid",
+      "問05": "mid",
+      "問06": "low",
+      "問07": "mid",
+      "問08": "low"
+     }
+    }
+   },
+   "expected": {
+    "voters": 3,
+    "questions": 9,
+    "effective_voters": "2.246",
+    "mean_pairwise_agreement": "0.536",
+    "shuffle_baseline": {
+     "mean": "2.608",
+     "p2_5": "2.087",
+     "p97_5": "2.945",
+     "draws": 2000
+    },
+    "reading": "2.246 of 3 voters are independent. The shuffle baseline is 2.608 (95% range 2.087 to 2.945); within what unrelated voters would show.",
+    "tally": {
+     "問00": {
+      "counts": {
+       "high": 1,
+       "mid": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "問01": {
+      "counts": {
+       "low": 2,
+       "abstain": 1
+      },
+      "outcome": "low"
+     },
+     "問02": {
+      "counts": {
+       "low": 2,
+       "abstain": 1
+      },
+      "outcome": "low"
+     },
+     "問03": {
+      "counts": {
+       "low": 3
+      },
+      "outcome": "low"
+     },
+     "問04": {
+      "counts": {
+       "low": 1,
+       "mid": 2
+      },
+      "outcome": "mid"
+     },
+     "問05": {
+      "counts": {
+       "mid": 2,
+       "abstain": 1
+      },
+      "outcome": "mid"
+     },
+     "問06": {
+      "counts": {
+       "low": 2,
+       "abstain": 1
+      },
+      "outcome": "low"
+     },
+     "問07": {
+      "counts": {
+       "low": 1,
+       "mid": 2
+      },
+      "outcome": "mid"
+     },
+     "問08": {
+      "counts": {
+       "low": 1,
+       "mid": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "yoriai-mcp|a0095b1f5fc6e8d89a6f015d07c8cdf4e9a08845607ce6f060bd383295881627",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "a": {
+      "q1": "yes",
+      "q2": "no"
+     },
+     "b": {
+      "q1": "yes",
+      "q2": "no"
+     }
+    }
+   },
+   "expected": {
+    "voters": 2,
+    "questions": 2,
+    "effective_voters": "1.000",
+    "mean_pairwise_agreement": "1.000",
+    "shuffle_baseline": {
+     "mean": "1.000",
+     "p2_5": "1.000",
+     "p97_5": "1.000",
+     "draws": 2000
+    },
+    "reading": "1.000 of 2 voters are independent. The shuffle baseline is 1.000 (95% range 1.000 to 1.000); within what unrelated voters would show.",
+    "tally": {
+     "q1": {
+      "counts": {
+       "yes": 2
+      },
+      "outcome": "yes"
+     },
+     "q2": {
+      "counts": {
+       "no": 2
+      },
+      "outcome": "no"
+     }
+    },
+    "seed": "yoriai-mcp|16927239239beb9e319d8e40aba75f4926cd99729660b59a083dc3df29ea7355",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "a": {
+      "q1": "yes",
+      "q2": "no",
+      "q3": "yes"
+     },
+     "b": {
+      "q1": "no",
+      "q2": "yes",
+      "q3": "no"
+     }
+    }
+   },
+   "expected": {
+    "voters": 2,
+    "questions": 3,
+    "effective_voters": "1.000",
+    "mean_pairwise_agreement": "0.000",
+    "shuffle_baseline": {
+     "mean": "1.543",
+     "p2_5": "1.000",
+     "p97_5": "1.800",
+     "draws": 2000
+    },
+    "reading": "1.000 of 2 voters are independent. The shuffle baseline is 1.543 (95% range 1.000 to 1.800); within what unrelated voters would show.",
+    "tally": {
+     "q1": {
+      "counts": {
+       "no": 1,
+       "yes": 1
+      },
+      "outcome": "split"
+     },
+     "q2": {
+      "counts": {
+       "no": 1,
+       "yes": 1
+      },
+      "outcome": "split"
+     },
+     "q3": {
+      "counts": {
+       "no": 1,
+       "yes": 1
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "yoriai-mcp|a4044779749f7445bd1ba04b336a38374e3c0e31ca6f3e6071c1b0e286d107fe",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "a": {
+      "x": "1"
+     },
+     "b": {
+      "x": "2"
+     }
+    }
+   },
+   "expected": {
+    "error": "effective voters needs two or more questions; with one question only the tally is meaningful"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "a": {
+      "x": "判断できない",
+      "z": null
+     },
+     "b": {
+      "x": "abstain",
+      "z": "unknown"
+     }
+    }
+   },
+   "expected": {
+    "error": "every vote is an abstention"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "only": {
+      "q1": "yes",
+      "q2": "no"
+     }
+    }
+   },
+   "expected": {
+    "error": "votes needs two or more voters"
+   }
+  }
+ ]
+}
