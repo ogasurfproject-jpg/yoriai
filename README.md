@@ -1,0 +1,108 @@
+# YORIAI (寄合)
+
+**How many independent judgements does your AI panel really hold?**
+
+Teams now ask several AI models the same question and trust the answer when they agree. YORIAI measures whether that agreement is worth anything: it turns the votes of any panel (AI models, judges, reviewers) into **effective voters**, the number of independent judgements the panel actually holds, and compares it with what the same voters would score if their choices were unrelated.
+
+Identical voters count as 1. Fully independent voters count as N.
+
+> **Issue 1 of the AI Independence Index (2026-12):** 8 models from Anthropic, OpenAI, Google and xAI answered the same 24 questions, 3 rounds each, without seeing each other. They held **1.73** independent judgements. Answering on their own, the same voters would hold about **6.18**. Two models from the same company agreed on 93% of the questions they both answered; two from different companies, on 89%.
+>
+> [yoriai-ai.com/index/2026-12](https://yoriai-ai.com/index/2026-12) · the full signed record is in [`index/2026-12/`](index/2026-12/)
+
+## Use it
+
+**MCP** (any MCP client, Streamable HTTP, no key):
+
+```
+https://yoriai-ai.com/mcp        tool: measure_effective_voters
+```
+
+Official MCP registry name: `com.yoriai-ai/yoriai`.
+
+**HTTP**:
+
+```bash
+curl -s https://yoriai-ai.com/measure -H 'content-type: application/json' -d '{
+  "votes": {
+    "model-a": {"q1": "yes", "q2": "no",  "q3": "yes"},
+    "model-b": {"q1": "yes", "q2": "no",  "q3": "yes"},
+    "model-c": {"q1": "no",  "q2": "yes", "q3": "no"}
+  }
+}'
+```
+
+**Offline**, Python 3.9+ standard library only:
+
+```bash
+python3 python/yoriai_measure.py votes.json
+```
+
+**JavaScript** (Node 18+, browsers, Workers, no dependencies):
+
+```js
+import { measure } from "./js/measure.js";
+measure({ votes: { a: { q1: "yes", q2: "no" }, b: { q1: "yes", q2: "no" }, c: { q1: "no", q2: "no" } } });
+```
+
+Nothing is stored. Every request is computed and forgotten.
+
+## Recompute Issue 1 yourself
+
+Two files, Python 3, no network after the download:
+
+```bash
+cd index/2026-12
+python3 ../../python/yoriai_index.py verify bundle.json index.json
+```
+
+It checks every signature, re-reads every vote from the raw model replies, recomputes every number, and compares the result with the published index. It ends with `INDEX_VERIFIED`. The same command runs against the live site:
+
+```bash
+python3 python/yoriai_index.py check-live https://yoriai-ai.com/index/2026-12
+```
+
+## Implement it
+
+[`SPEC.md`](SPEC.md) fixes the computation (`yoriai-measure-v2`) so every language gets the same digits: left-to-right sums, a SHA-256 counter-mode random stream for the baseline, and exact three-decimal formatting. [`vectors/measure-v2.json`](vectors/measure-v2.json) holds 65 conformance vectors.
+
+```bash
+python3 vectors/check_python.py     # VECTORS_PASS
+node vectors/check_js.mjs           # VECTORS_PASS
+```
+
+If you write an implementation in another language and it passes the vectors, open an issue and we will list it.
+
+## What is in this repository
+
+| Path | What |
+|---|---|
+| `SPEC.md` | the measurement and the record format |
+| `python/yoriai_measure.py` | reference implementation (Python) |
+| `js/measure.js` | reference implementation (JavaScript), the one that serves yoriai-ai.com |
+| `python/yoriai_verify.py` and its core | the verifier for signed council records |
+| `python/yoriai_index.py` | verify an index issue from its two files, or against the live site |
+| `vectors/` | conformance vectors and the two checkers |
+| `index/2026-12/` | Issue 1: `index.json` (the numbers) and `bundle.json` (the whole signed record) |
+
+The service that runs councils (choosing the models, putting the questions, collecting and signing the replies) is operated by Yakumo Co., Ltd. and is not part of this repository. Everything needed to check its output is.
+
+## What it does not claim
+
+- Effective voters measures independence, not correctness.
+- Model providers do not sign their replies, so a record cannot prove which model produced a reply.
+- The number depends on the questions, so each record fixes its questions.
+
+## 日本語
+
+寄合(YORIAI)は、AI を何台か並べて同じ問いを聞いたとき、その合議が本当は何人分の独立した判断を持っているか(実効票数)を測り、署名つきの記録として残す仕組みです。全員が同じなら 1 人分、全員が独立なら N 人分になります。
+
+AI 独立性指数の第 1 号では、4 社 8 体の AI が持っていた判断は 1.73 人分でした。それぞれが自分で考えていたら約 6.18 人分になるはずの数です。記録と計算のコードはこのリポジトリにあり、誰でも手元で計算し直せます。
+
+測る口: `https://yoriai-ai.com/mcp`(MCP)、`https://yoriai-ai.com/measure`(HTTP)。測っているのは独立性で、答えの正しさではありません。
+
+## License
+
+Apache License 2.0. © 2026 Yakumo Co., Ltd. (株式会社八工門)
+
+Cite as: Yakumo Co., Ltd., *YORIAI AI Independence Index, Issue 1 (2026-12)*, https://yoriai-ai.com/index/2026-12. See [`CITATION.cff`](CITATION.cff).
