@@ -80,6 +80,33 @@ def mean(xs):
     return yc._lsum(xs) / len(xs) if xs else None
 
 
+def item_baseline(rows, defn, seed_text, draws=2000):
+    """What the questions alone explain (yoriai-item-baseline-v1): each question keeps its own answers, dealt out among
+    the voters at random. The same draws as yoriai_core.item_baseline, written here from primitives that every sealed
+    record's core already has (CtrRng, _shuffle_v2, effective_voters), so a record sealed before the item baseline
+    existed recomputes it the same way when an outsider verifies the issue with the record's own core."""
+    ids = yc.item_ids(defn)
+    rng = yc.CtrRng(seed_text + "|item")
+    vals = []
+    for _ in range(draws):
+        cur = [dict(r) for r in rows]
+        for i in ids:
+            col = yc._shuffle_v2(rng, [r[i] for r in cur])
+            for r, c in zip(cur, col):
+                r[i] = c
+        vals.append(yc.effective_voters(cur, defn, yc.MEASURE_V2))
+    vals.sort()
+    return {"mean": yc.fmt(yc._lsum(vals) / draws), "p2_5": yc.fmt(vals[int(0.025 * draws)]), "p97_5": yc.fmt(vals[int(0.975 * draws) - 1]), "draws": draws}
+
+
+def reading(ev, ib):
+    """below: the voters group more than the questions alone explain; within: the questions explain it; above: more spread."""
+    if ev is None or not ib:
+        return None
+    v = float(ev)
+    return "below" if v < float(ib["p2_5"]) else ("above" if v > float(ib["p97_5"]) else "within")
+
+
 def build_index(pub):
     """Everything here comes from result.json, roster.json and definition.json of the sealed record."""
     R = _load(os.path.join(pub, "result.json"))["payload"]
@@ -120,11 +147,16 @@ def build_index(pub):
         questions.append({"id": it["id"], "ja": it["text"], "en": it.get("en", ""), "outcome": t["outcome"],
                           "counts": {labels.get(o, o): c for o, c in t["counts"].items() if c}, "unanimous": bool(t.get("unanimous"))})
     w, c = mean(within), mean(cross)
+    rows = [mv[a] for a in agents]
+    ib = item_baseline(rows, defn, "yoriai-index-v2|" + R["election_id"]) if R.get("measure_method") == yc.MEASURE_V2 else None
+    cells = [rows[k][i] for k in range(len(rows)) for i in ids]
     return {
-        "schema": "yoriai-index-v1", "election_id": R["election_id"], "title": defn["title"], "sealed_at": R["sealed_at"],
+        "schema": "yoriai-index-v2", "election_id": R["election_id"], "title": defn["title"], "sealed_at": R["sealed_at"],
         "measure_method": R.get("measure_method"), "rounds": R["rounds"],
         "providers": sorted(set(roster[a]["provider"] for a in agents)), "voters": len(agents),
         "effective_voters": st.get("effective_voters"), "shuffle_baseline": st.get("shuffle_baseline"),
+        "item_baseline": ib, "reading": reading(st.get("effective_voters"), ib),
+        "abstain_rate": yc.fmt(sum(1 for v in cells if v in abst) / len(cells)) if cells else None,
         "mean_pairwise_agreement": st.get("mean_pairwise_agreement"),
         "within_company_agreement": yc.fmt(w) if w is not None else None,
         "cross_company_agreement": yc.fmt(c) if c is not None else None,
@@ -179,11 +211,17 @@ def show(v):
     return "-" if v is None else str(v)
 
 
+CORRECTIONS = {
+    "2026-12": "第 1 号の告知(2026-12-01)で、6.184 を「それぞれが自分で考えていたら約 6 人分」と書いたのは誤りでした。6.184 は、各モデルが自分の答えの配分のまま問いの中身と無関係に答えた場合の値です。本当に独立に考える人どうしでも、誰が考えても同じ答えになる問いがあれば数字は小さくなります。このページには、問いの難しさを保った基準を足しました(2026-12-02)。",
+}
+
+
 def render(ix, month):
     short = lambda m: m.replace("models/", "")
     agents = [m["agent_id"] for m in ix["models"]]
     name = {m["agent_id"]: short(m["model"]) for m in ix["models"]}
     b = ix.get("shuffle_baseline") or {}
+    ib = ix.get("item_baseline") or {}
     h = ["<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>",
          "<title>%s | 寄合 YORIAI</title><meta name='description' content='主要な AI モデルが、どれだけ独立に判断しているかの月次の測定。署名つきの記録つきで、誰でも計算し直せる。'>" % E(ix["title"]),
          "<style>%s</style></head><body><div class='wrap'>" % CSS]
@@ -192,12 +230,26 @@ def render(ix, month):
     h.append("<p>%s の %d 社の主要モデル %d 体に、同じ %d 問を別々に、3 回ずつ聞きました。下の数字はすべて、署名つきの記録から計算したものです。</p>"
              % (E(ix["sealed_at"][:10]), len(ix["providers"]), ix["voters"], len(ix["questions"])))
     h.append("<div class='grid'>")
-    h.append("<div class='cell'><p class='s'>独立した判断の数(実効票数)</p><p class='n red'>%s</p><p class='s'>%d 体のうち。偶然に任せた場合 %s(95%% の幅 %s〜%s)</p></div>"
-             % (E(show(ix["effective_voters"])), ix["voters"], E(show(b.get("mean"))), E(show(b.get("p2_5"))), E(show(b.get("p97_5")))))
+    h.append("<div class='cell'><p class='s'>実効票数(答えの幅を人数に直した値)</p><p class='n red'>%s</p><p class='s'>%d 体のうち</p></div>"
+             % (E(show(ix["effective_voters"])), ix["voters"]))
+    if ib:
+        h.append("<div class='cell'><p class='s'>問いの難しさを保った場合</p><p class='n'>%s</p><p class='s'>問いごとの答えはそのままに、どのモデルが答えたかだけを入れ替えた値(95%% の幅 %s〜%s)</p></div>"
+                 % (E(show(ib.get("mean"))), E(show(ib.get("p2_5"))), E(show(ib.get("p97_5")))))
+    h.append("<div class='cell'><p class='s'>問いと無関係に答えた場合</p><p class='n'>%s</p><p class='s'>各モデルが自分の答えの配分のまま、問いの中身と無関係に答えた値(95%% の幅 %s〜%s)</p></div>"
+             % (E(show(b.get("mean"))), E(show(b.get("p2_5"))), E(show(b.get("p97_5")))))
     h.append("<div class='cell'><p class='s'>同じ会社のモデルどうしの一致</p><p class='n'>%s</p><p class='s'>%d 組の平均</p></div>" % (E(show(ix["within_company_agreement"])), ix["within_pairs"]))
     h.append("<div class='cell'><p class='s'>違う会社のモデルどうしの一致</p><p class='n'>%s</p><p class='s'>%d 組の平均</p></div>" % (E(show(ix["cross_company_agreement"])), ix["cross_pairs"]))
     h.append("<div class='cell'><p class='s'>割れた問い</p><p class='n'>%d</p><p class='s'>%d 問のうち。全員一致は %d 問</p></div>" % (len(ix["split_questions"]), len(ix["questions"]), ix["unanimous_questions"]))
     h.append("</div>")
+    rd = ix.get("reading")
+    if rd:
+        rng = "%s〜%s" % (show(ib.get("p2_5")), show(ib.get("p97_5")))
+        msg = {"within": "実効票数 %s は、問いの難しさを保った場合の幅(%s)の中にあります。モデルの答えが似ているのは、誰が考えても同じ答えになりやすい問いが多かったことで説明がつきます。この号の数字だけでは、AI どうしが互いに寄り合っている証拠にはなりません。",
+               "below": "実効票数 %s は、問いの難しさを保った場合の幅(%s)より小さい値です。問いの性質だけでは説明できないほど、モデルどうしの答えが寄っています。",
+               "above": "実効票数 %s は、問いの難しさを保った場合の幅(%s)より大きい値です。問いの性質から見込まれるより、モデルの答えが散っています。"}[rd]
+        h.append("<p><b>読み方</b> " + E(msg % (show(ix["effective_voters"]), rng)) + "</p>")
+    if month in CORRECTIONS:
+        h.append("<p><b>訂正</b> " + E(CORRECTIONS[month]) + "</p>")
     h.append("<h2>モデルどうしの一致率</h2><p>2 体が同じ答えを選んだ問いの割合です(どちらかが判断できないとした問いは除く)。色が赤いほど一致しています(0.5 以下は色なし)。</p><div class='scroll'><table><tr><th></th>")
     h.append("".join("<th>%s</th>" % E(name[a]) for a in agents) + "</tr>")
     for a in agents:
@@ -218,7 +270,7 @@ def render(ix, month):
     h.append("<h2>計算し直す</h2><p>この号の記録(署名つきの票、元の返事、問いの束、集計)と、それを確かめるコードは、bundle.json の 1 つのファイルに入っています。要るのは Python 3 と curl だけです。下を打つと、署名と票を全部確かめ、記録から上の数字を計算し直して、公開している index.json と突き合わせます。最後に INDEX_VERIFIED と出れば一致です。</p>")
     h.append("<pre>mkdir yoriai-%s &amp;&amp; cd yoriai-%s &amp;&amp; curl -sO https://yoriai-ai.com/index/%s/bundle.json &amp;&amp; curl -sO https://yoriai-ai.com/index/%s/index.json &amp;&amp; python3 -c \"import json;open('yoriai_index.py','w',encoding='utf-8').write(json.load(open('bundle.json',encoding='utf-8'))['files']['yoriai_index.py'])\" &amp;&amp; python3 yoriai_index.py verify bundle.json index.json</pre>" % ((E(month),) * 4))
     h.append("<p>使うコードは記録の中の yoriai_index.py、yoriai_verify.py、yoriai_core.py、afterai_core.py で、標準の Python だけで動き、外とは通信しません。打つ前に中身を読めます。計算の方式は %s です。</p>" % E(show(ix["measure_method"])))
-    h.append("<h2>言えないこと</h2><ul><li>実効票数は独立性の数字で、答えの正しさの数字ではありません。</li><li>モデルの提供会社は返事に署名しないので、返事が本当にその名前のモデルから来たことは証明できません。</li><li>問いの選び方で数字は変わります。問いの束はこの号の記録に固定して公開しています。</li></ul>")
+    h.append("<h2>言えないこと</h2><ul><li>実効票数は独立性の数字で、答えの正しさの数字ではありません。</li><li>モデルの提供会社は返事に署名しないので、返事が本当にその名前のモデルから来たことは証明できません。</li><li>問いの選び方で数字は変わります。問いの束はこの号の記録に固定して公開しています。</li><li>実効票数が小さいことだけでは、AI どうしが互いに寄り合っている証拠になりません。問いの難しさを保った場合の幅より小さい時だけ、そう言えます。</li></ul>")
     h.append("<footer>寄合 YORIAI / 株式会社八工門 / <a href='https://yoriai-ai.com/'>yoriai-ai.com</a> / 選挙 ID %s</footer></div></body></html>" % E(ix["election_id"]))
     return "".join(h)
 
@@ -282,8 +334,9 @@ def build(month, out, data_dir=DATA_DIR):
             f.write("// Written by yoriai_index.py build. Issue %s of the YORIAI index.\nexport default %s;\n"
                     % (month, json.dumps({"index": ix, "html": page, "bundle": bd}, ensure_ascii=False)))
         months = write_registry(data_dir)
-    say("INDEX %s: %s of %d independent (baseline %s); within-company %s, cross-company %s; split %d of %d"
-        % (month, ix["effective_voters"], ix["voters"], (ix["shuffle_baseline"] or {}).get("mean"),
+    ib = ix.get("item_baseline") or {}
+    say("INDEX %s: effective voters %s of %d (questions alone %s to %s, reading %s; no regard to the question %s); within-company %s, cross-company %s; split %d of %d"
+        % (month, ix["effective_voters"], ix["voters"], ib.get("p2_5"), ib.get("p97_5"), ix.get("reading"), (ix["shuffle_baseline"] or {}).get("mean"),
            ix["within_company_agreement"], ix["cross_company_agreement"], len(ix["split_questions"]), len(ix["questions"])))
     say("  page: %s" % os.path.join(issue, "index.html"))
     say("  issues in the worker: %s" % (", ".join(months) or "none"))
