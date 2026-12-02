@@ -1,0 +1,508 @@
+{
+ "payload": {
+  "data": {
+   "gold": "majority of 100 human annotations (majority_label)",
+   "license": "ChaosNLI is released by its authors under Creative Commons Non-Commercial 4.0; this record uses it for non-commercial research only",
+   "protocol": "English, the three standard labels with no abstain option, one premise and hypothesis per call; the models never see the gold answer, the 100 labels or the dataset's name",
+   "selection": "first 60 rows by SHA-256 of 'yoriai-chaosnli-v1|' + uid (the same order as the first YORIAI run)",
+   "sha256": "8eb49b589488e7b1a9ec95fb8a864bd50f0509b4f808eed0aed3f8167617664d",
+   "source": "ChaosNLI v1.0, MNLI matched (Nie, Zhou, Bansal 2020), via the community mirror",
+   "url": "https://huggingface.co/datasets/earino/chaosnli/resolve/eb7cc18dbfa0f161d93a2b22c7856ca0faafcf2b/raw/chaosNLI_mnli_m.jsonl"
+  },
+  "election_id": "yoriai-20261201-b6cd7232",
+  "headline": {
+   "bootstrap": {
+    "draws": 2000,
+    "kish_at_9_judges": {
+     "p2_5": "1.547",
+     "p97_5": "2.177"
+    },
+    "kish_effective_voters": {
+     "p2_5": "1.534",
+     "p97_5": "2.138"
+    },
+    "mean_error_phi": {
+     "p2_5": "0.392",
+     "p97_5": "0.602"
+    },
+    "seed": "yoriai-compare-v2|yoriai-20261201-b6cd7232|round1|bootstrap",
+    "used": 2000
+   },
+   "kish_at_9_judges": "1.804",
+   "label_free": {
+    "effective_voters": "2.095",
+    "item_baseline": {
+     "draws": 2000,
+     "mean": "2.130",
+     "p2_5": "2.112",
+     "p97_5": "2.141"
+    },
+    "mean_pairwise_agreement": "0.749",
+    "position": "below",
+    "reading": "2.095 of 8 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 7.038 (95% range 6.668 to 7.330). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.130 (95% range 2.112 to 2.141); the voters fall into groups that agree with each other more than the questions alone explain.",
+    "shuffle_baseline": {
+     "draws": 2000,
+     "mean": "7.038",
+     "p2_5": "6.668",
+     "p97_5": "7.330"
+    }
+   },
+   "majority_ties": {
+    "note": "majority_accuracy counts a tie for the most votes as wrong. majority_ties also gives the accuracy with a coin flip among the tied answers (ties_coin_flip) and with a tie that includes the right answer counted as right (ties_with_gold_right).",
+    "ties": [
+     {
+      "gold": "entailment",
+      "item": "N06",
+      "tied": [
+       "entailment",
+       "neutral"
+      ]
+     },
+     {
+      "gold": "entailment",
+      "item": "N18",
+      "tied": [
+       "entailment",
+       "neutral"
+      ]
+     },
+     {
+      "gold": "entailment",
+      "item": "N22",
+      "tied": [
+       "entailment",
+       "neutral"
+      ]
+     },
+     {
+      "gold": "entailment",
+      "item": "N56",
+      "tied": [
+       "entailment",
+       "neutral"
+      ]
+     }
+    ],
+    "ties_coin_flip": "0.617",
+    "ties_with_gold_right": "0.650",
+    "ties_wrong": "0.583"
+   },
+   "mean_error_phi_precise": "0.498484",
+   "questions": 60,
+   "voters": 8,
+   "with_gold": {
+    "accuracy": {
+     "A1 claude-sonnet-5-5": "0.633",
+     "A2 claude-opus-5-5": "0.650",
+     "A3 gpt-5.5": "0.617",
+     "A4 gpt-5.4-mini": "0.683",
+     "A5 gemini-3.1-pro-preview": "0.650",
+     "A6 gemini-3.8-flash": "0.583",
+     "A7 grok-4.7": "0.450",
+     "A8 grok-4.6": "0.517"
+    },
+    "best_single_accuracy": "0.683",
+    "kish_effective_voters": "1.782",
+    "majority_accuracy": "0.583",
+    "mean_error_phi": "0.498",
+    "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out",
+    "pairs_used": 28,
+    "questions": 60,
+    "split_questions": 4
+   }
+  },
+  "judges": [
+   {
+    "model_requested": "claude-sonnet-5-5",
+    "name": "A1 claude-sonnet-5-5",
+    "provider": "anthropic"
+   },
+   {
+    "model_requested": "claude-opus-5-5",
+    "name": "A2 claude-opus-5-5",
+    "provider": "anthropic"
+   },
+   {
+    "model_requested": "gpt-5.5",
+    "name": "A3 gpt-5.5",
+    "provider": "openai"
+   },
+   {
+    "model_requested": "gpt-5.4-mini",
+    "name": "A4 gpt-5.4-mini",
+    "provider": "openai"
+   },
+   {
+    "model_requested": "models/gemini-3.1-pro-preview",
+    "name": "A5 gemini-3.1-pro-preview",
+    "provider": "gemini"
+   },
+   {
+    "model_requested": "models/gemini-3.8-flash",
+    "name": "A6 gemini-3.8-flash",
+    "provider": "gemini"
+   },
+   {
+    "model_requested": "grok-4.7",
+    "name": "A7 grok-4.7",
+    "provider": "xai"
+   },
+   {
+    "model_requested": "grok-4.6",
+    "name": "A8 grok-4.6",
+    "provider": "xai"
+   }
+  ],
+  "limits": [
+   "Kohli asked each of nine judges once per pair at temperature 0 on 1,000 pairs. Here each judge was asked once per pair in each round at its provider's default temperature, on fewer pairs, so read the bootstrap ranges.",
+   "The Kish number depends on how many judges there are. Compare the mean error phi, or the Kish number at nine judges.",
+   "Error correlation also rises when the same pairs are hard for everyone. The crowd panel shows how much comes from the pairs alone."
+  ],
+  "majority_of_rounds": {
+   "kish_at_9_judges": "1.706",
+   "label_free": {
+    "effective_voters": "1.997",
+    "item_baseline": {
+     "draws": 2000,
+     "mean": "2.020",
+     "p2_5": "2.006",
+     "p97_5": "2.029"
+    },
+    "mean_pairwise_agreement": "0.764",
+    "position": "below",
+    "reading": "1.997 of 8 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 7.075 (95% range 6.736 to 7.369). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.020 (95% range 2.006 to 2.029); the voters fall into groups that agree with each other more than the questions alone explain.",
+    "shuffle_baseline": {
+     "draws": 2000,
+     "mean": "7.075",
+     "p2_5": "6.736",
+     "p97_5": "7.369"
+    }
+   },
+   "majority_ties": {
+    "note": "majority_accuracy counts a tie for the most votes as wrong. majority_ties also gives the accuracy with a coin flip among the tied answers (ties_coin_flip) and with a tie that includes the right answer counted as right (ties_with_gold_right).",
+    "ties": [
+     {
+      "gold": "entailment",
+      "item": "N06",
+      "tied": [
+       "entailment",
+       "neutral"
+      ]
+     },
+     {
+      "gold": "entailment",
+      "item": "N18",
+      "tied": [
+       "entailment",
+       "neutral"
+      ]
+     },
+     {
+      "gold": "neutral",
+      "item": "N20",
+      "tied": [
+       "contradiction",
+       "neutral"
+      ]
+     },
+     {
+      "gold": "entailment",
+      "item": "N22",
+      "tied": [
+       "entailment",
+       "neutral"
+      ]
+     },
+     {
+      "gold": "entailment",
+      "item": "N56",
+      "tied": [
+       "entailment",
+       "neutral"
+      ]
+     }
+    ],
+    "ties_coin_flip": "0.608",
+    "ties_with_gold_right": "0.650",
+    "ties_wrong": "0.567"
+   },
+   "mean_error_phi_precise": "0.534600",
+   "no_majority": 0,
+   "questions": 60,
+   "voters": 8,
+   "with_gold": {
+    "accuracy": {
+     "A1 claude-sonnet-5-5": "0.617",
+     "A2 claude-opus-5-5": "0.650",
+     "A3 gpt-5.5": "0.617",
+     "A4 gpt-5.4-mini": "0.683",
+     "A5 gemini-3.1-pro-preview": "0.650",
+     "A6 gemini-3.8-flash": "0.583",
+     "A7 grok-4.7": "0.433",
+     "A8 grok-4.6": "0.517"
+    },
+    "best_single_accuracy": "0.683",
+    "kish_effective_voters": "1.687",
+    "majority_accuracy": "0.567",
+    "mean_error_phi": "0.535",
+    "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out",
+    "pairs_used": 28,
+    "questions": 60,
+    "split_questions": 5
+   }
+  },
+  "measure_method": "yoriai-measure-v2",
+  "mirror": {
+   "company": {
+    "across_mean_error_phi": "0.493",
+    "across_pairs": 24,
+    "permutation": {
+     "draws": 4000,
+     "gap": "0.041",
+     "p": "0.189",
+     "seed": "yoriai-compare-v2|company"
+    },
+    "within_mean_error_phi": "0.534",
+    "within_pairs": 4
+   },
+   "disagreement": {
+    "ai_majority_moves": {
+     "entailment -> contradiction": 1,
+     "entailment -> neutral": 13,
+     "neutral -> contradiction": 7
+    },
+    "ai_unanimous": 21,
+    "ai_unanimous_against_people": [
+     {
+      "ai": {
+       "contradiction": 8
+      },
+      "item": "N03",
+      "people": {
+       "contradiction": 43,
+       "entailment": 11,
+       "neutral": 46
+      }
+     },
+     {
+      "ai": {
+       "neutral": 8
+      },
+      "item": "N11",
+      "people": {
+       "contradiction": 1,
+       "entailment": 68,
+       "neutral": 31
+      }
+     },
+     {
+      "ai": {
+       "neutral": 8
+      },
+      "item": "N16",
+      "people": {
+       "contradiction": 4,
+       "entailment": 52,
+       "neutral": 44
+      }
+     },
+     {
+      "ai": {
+       "contradiction": 8
+      },
+      "item": "N31",
+      "people": {
+       "contradiction": 25,
+       "entailment": 70,
+       "neutral": 5
+      }
+     },
+     {
+      "ai": {
+       "contradiction": 8
+      },
+      "item": "N44",
+      "people": {
+       "contradiction": 43,
+       "entailment": 4,
+       "neutral": 53
+      }
+     },
+     {
+      "ai": {
+       "neutral": 8
+      },
+      "item": "N49",
+      "people": {
+       "contradiction": 2,
+       "entailment": 67,
+       "neutral": 31
+      }
+     }
+    ],
+    "items": 60,
+    "k": 8,
+    "k_people_unanimous_expected": "5.592",
+    "mean_top_share_ai": "0.842",
+    "mean_top_share_crowd": "0.676",
+    "mean_top_share_k_people": {
+     "mean": "0.711",
+     "p2_5": "0.679",
+     "p97_5": "0.744"
+    },
+    "people_divided": 16,
+    "people_divided_ai_unanimous": [
+     "N03",
+     "N10",
+     "N12",
+     "N16",
+     "N40",
+     "N44",
+     "N48",
+     "N60"
+    ],
+    "people_divided_k_people_unanimous_expected": "0.111",
+    "spearman": {
+     "ai_vs_crowd": "-0.299",
+     "ai_vs_k_people": {
+      "mean": "-0.158",
+      "p2_5": "-0.349",
+      "p97_5": "0.061"
+     },
+     "k_people_vs_crowd": {
+      "mean": "0.542",
+      "p2_5": "0.361",
+      "p97_5": "0.700"
+     },
+     "k_people_vs_k_people": {
+      "mean": "0.312",
+      "p2_5": "0.108",
+      "p97_5": "0.517"
+     },
+     "note": "rank correlation of per-item entropy; groups of k people are drawn from each item's 100 labels"
+    }
+   },
+   "human_panel": {
+    "draws": 500,
+    "effective_voters": {
+     "mean": "4.190",
+     "p2_5": "3.585",
+     "p97_5": "4.851"
+    },
+    "kish_effective_voters": {
+     "mean": "5.469",
+     "p2_5": "4.127",
+     "p97_5": "7.434"
+    },
+    "limits": "The human panel draws each virtual annotator independently from the 100 published labels of each item, so its annotators share only what the item itself makes everyone share. Real annotators also share habits, so the human numbers are an upper bound for eight real people, not a measurement of them. The gold answer is the majority of the same 100 people, so the human panel's accuracy and Kish number lean in its favour; the label-free effective voters do not use the gold answer.",
+    "majority_accuracy": {
+     "mean": "0.780",
+     "p2_5": "0.667",
+     "p97_5": "0.867"
+    },
+    "majority_ties": {
+     "note": "majority_accuracy counts a tie for the most votes as wrong. majority_ties also gives the accuracy with a coin flip among the tied answers (ties_coin_flip) and with a tie that includes the right answer counted as right (ties_with_gold_right).",
+     "ties_coin_flip": {
+      "mean": "0.834",
+      "p2_5": "0.750",
+      "p97_5": "0.900"
+     },
+     "ties_with_gold_right": {
+      "mean": "0.888",
+      "p2_5": "0.800",
+      "p97_5": "0.950"
+     }
+    },
+    "mean_error_phi": "0.071",
+    "seed": "yoriai-human-panel-v2",
+    "virtual_annotators": 8
+   }
+  },
+  "notes": [
+   "Every Kish number here, at the panel's size and at nine judges, is computed from the unrounded mean error phi. mean_error_phi is rounded to three places, mean_error_phi_precise to six.",
+   "majority_accuracy counts a tie for the most votes as wrong. majority_ties also gives the accuracy with a coin flip among the tied answers (ties_coin_flip) and with a tie that includes the right answer counted as right (ties_with_gold_right)."
+  ],
+  "phi_vs_kohli": {
+   "kohli": "0.391",
+   "kohli_inside_ours_95": false,
+   "kohli_kish": "2.18",
+   "ours": "0.498",
+   "ours_95": [
+    "0.392",
+    "0.602"
+   ],
+   "ours_kish_at_9_judges": "1.804"
+  },
+  "protocol": {
+   "abstain_option": false,
+   "ask": "each_item",
+   "families": 4,
+   "headline": "round 1",
+   "judges": 8,
+   "lang": "en",
+   "options": [
+    "entailment",
+    "neutral",
+    "contradiction"
+   ],
+   "rounds": 3
+  },
+  "reference": {
+   "asked": "one pair per call, temperature 0, one answer per judge per pair",
+   "families": 7,
+   "items": 1000,
+   "judges": 9,
+   "kish_95": [
+    "2.07",
+    "2.31"
+   ],
+   "kish_effective_voters": "2.18",
+   "mean_error_phi": "0.391",
+   "source": "Kohli (2026), Nine Judges, Two Effective Votes, arXiv:2605.29800, ChaosNLI-MNLI"
+  },
+  "rounds": {
+   "1": {
+    "effective_voters": "2.095",
+    "kish_effective_voters": "1.782",
+    "majority_accuracy": "0.583",
+    "majority_ties": {
+     "ties_coin_flip": "0.617",
+     "ties_with_gold_right": "0.650"
+    },
+    "mean_error_phi": "0.498",
+    "voters": 8
+   },
+   "2": {
+    "effective_voters": "2.150",
+    "kish_effective_voters": "1.810",
+    "majority_accuracy": "0.567",
+    "majority_ties": {
+     "ties_coin_flip": "0.600",
+     "ties_with_gold_right": "0.633"
+    },
+    "mean_error_phi": "0.489",
+    "voters": 8
+   },
+   "3": {
+    "effective_voters": "2.015",
+    "kish_effective_voters": "1.703",
+    "majority_accuracy": "0.550",
+    "majority_ties": {
+     "ties_coin_flip": "0.592",
+     "ties_with_gold_right": "0.633"
+    },
+    "mean_error_phi": "0.528",
+    "voters": 8
+   }
+  },
+  "schema": "yoriai-compare-v3",
+  "sealed_at": "2026-12-02T00:14:22Z",
+  "simulated": false
+ },
+ "sig": {
+  "alg": "Ed25519",
+  "kid": "ed25519:58dbb69b914bec66",
+  "public_key": "mZDt8XL4h9p9YSMYfpT/VbT2dm5gtsH9k/leXUj/oFA=",
+  "value": "IFfk6I9yPb/w4GucVFY1iUX95o3kLAQ6vv9DObSEYbF1dn7+4YJHPlYTJN923R5BD0uxpy++nkoK+KxThm6bBQ=="
+ }
+}

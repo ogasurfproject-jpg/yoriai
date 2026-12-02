@@ -57,7 +57,7 @@ Both Kish numbers come from the same unrounded mean error phi, 0.498484 (`mean_e
 | `publish/votes.csv`, `report.html`, `badge.svg`, `SHA256SUMS` | the votes as a table, a readable report, the badge, the file hashes |
 | `publish/yoriai_verify.py` and its core | the verifier that sealed this record |
 
-The record's `keys.json`, `definition.json`, `result.json` and `compare.json` are also timestamped in Bitcoin with OpenTimestamps in [`../../anchors/`](../../anchors/), so the officer key is fixed outside the record as well. The `compare.json` reissued on 2026-12-02 is stamped too, and its proof joins `anchors/` once Bitcoin confirms it.
+The record's `keys.json`, `definition.json`, `result.json` and `compare.json` are also timestamped in Bitcoin with OpenTimestamps in [`../../anchors/`](../../anchors/), so the officer key is fixed outside the record as well. The `compare.json` reissued on 2026-12-02 is stamped too, in [`../../anchors/chaosnli-std-60_compare_c69c5514baac.json`](../../anchors/chaosnli-std-60_compare_c69c5514baac.json), first in Bitcoin block 978480.
 
 ## Corrections
 
