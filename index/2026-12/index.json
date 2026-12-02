@@ -1,5 +1,11 @@
 {
   "abstain_rate": "0.193",
+  "company_test": {
+    "deals": 40320,
+    "gap": "0.046",
+    "method": "exact",
+    "p": "0.019"
+  },
   "cross_company_agreement": "0.885",
   "cross_pairs": 24,
   "effective_voters": "1.730",
@@ -167,6 +173,12 @@
     "openai",
     "xai"
   ],
+  "question_bootstrap": {
+    "draws": 1000,
+    "mean": "1.725",
+    "p2_5": "1.292",
+    "p97_5": "2.346"
+  },
   "questions": [
     {
       "counts": {
@@ -425,7 +437,7 @@
   ],
   "reading": "within",
   "rounds": 3,
-  "schema": "yoriai-index-v2",
+  "schema": "yoriai-index-v3",
   "sealed_at": "2026-12-01T06:40:13Z",
   "shuffle_baseline": {
     "draws": 2000,

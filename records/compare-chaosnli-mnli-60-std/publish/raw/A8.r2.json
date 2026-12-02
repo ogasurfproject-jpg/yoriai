@@ -1,0 +1,1039 @@
+{
+  "agent_id": "A8",
+  "ask": "each_item",
+  "attempts": [],
+  "final_text": "{\"note\": \"\", \"reasons\": {\"N01\": \"Premise only covers appearance, not when it was built.\", \"N02\": \"Premise: Tommy used treaty as bait. Hypothesis: Tommy fell for it. Opposite.\", \"N03\": \"Premise implies special rules if no enforcement, so enforcement status matters.\", \"N04\": \"Overlap on predictable/nowhere; loud/stridently not given so not definite.\", \"N05\": \"No late-night action implies the area is not operating or lively 24/7.\", \"N06\": \"Premise mentions kids doing yard later, not that as the reason to have them.\", \"N07\": \"Kidder not writing it does not mean no book about him exists.\", \"N08\": \"Premise notes exposing politician COIs but not quantity or how long it has run.\", \"N09\": \"Quality unspecified; hire vs rent similar; extra Akko listing is same place.\", \"N10\": \"Extra 'out of protest' is not given or ruled out by the premise.\", \"N11\": \"NPRM publication may inform public but does not prove intent to inform everyone.\", \"N12\": \"Both are closings but wording differs; hyp. neither follows nor is ruled out.\", \"N13\": \"Premise is volume diverted to e-pay, not physical loss; hyp independent.\", \"N14\": \"Scary does not imply or deny predictability; no info given.\", \"N15\": \"Hypothesis paraphrases amazement others can miss days while speaker cannot miss even one.\", \"N16\": \"No lifespan comparison is stated; no cancer/toxicity does not entail equal longevity.\", \"N17\": \"Always league bowling present does not entail exclusively leagues only.\", \"N18\": \"Finance-org preeminence in industry does not entail broader world standing.\", \"N19\": \"inside vs outside are opposites for the same piece\", \"N20\": \"Question presupposes a change occurred, so 'nothing changed' is false.\", \"N21\": \"Larger resorts at 90 min can coexist with a still larger one at 100.\", \"N22\": \"Premise 'it' unspecified as new computer; extra info in hyp not definite.\", \"N23\": \"Premise notes limited exceptions exist; no info on intent to eliminate all.\", \"N24\": \"Premise: planting at warmer onset wouldn't matter. That neither proves nor disproves the hypothesis.\", \"N25\": \"Books with servicepersons' names entail books with those persons' names.\", \"N26\": \"Paraphrases good profit-sharing plan but no profit as sharing money with none.\", \"N27\": \"Premise discusses loans to governments, not amount; hyp neither follows nor is denied.\", \"N28\": \"Premise is about office closures from $36M; hypothesis on LSC 80% cut is neither confirmed nor denied.\", \"N29\": \"Tried to help does not confirm or deny the unrelated conditional.\", \"N30\": \"Possibility of regulation is supported, but lawmakers changing opinions is not mentioned.\", \"N31\": \"He argued for most good with least harm, so he did not dispute it.\", \"N32\": \"Premise says it wouldn't be perfect; hyp claims it would be, plus war.\", \"N33\": \"Same content: his guilt-belief plus your unawareness of it.\", \"N34\": \"Premise states necessary alignment for goals; success-if is not entailed.\", \"N35\": \"Formulaic/stale fits cliches; macho jokes ≠ buddy humor; boring not stated.\", \"N36\": \"Iolani vs Lolani mismatch; next-year building does not prove duration of only 1 year.\", \"N37\": \"Sobered can mean grew serious, not only from drink, so drunk is possible not certain.\", \"N38\": \"A page-boy waiting at her door on return is something she found waiting.\", \"N39\": \"Not uniformly valued means they are not always valued.\", \"N40\": \"Effective audit-committee ties may imply collaboration but do not entail less confrontational auditing.\", \"N41\": \"Question presupposes the man had knowledge of something.\", \"N42\": \"Garbled incomplete premise neither confirms nor rules out doing a bunch.\", \"N43\": \"Villas/great house are not condos; types conflict.\", \"N44\": \"Premise: later stab is in the throat. Hyp: later stab is in the chest.\", \"N45\": \"Challenges to restore imply difficulty reestablishing confidence.\", \"N46\": \"Premise notes one spokesman invoked party-line; motive/constituents not given.\", \"N47\": \"Similar terms but not equivalent; hypothesis possible, not definite.\", \"N48\": \"Comparison to Liberace is not a claim that Leonardo was based on him.\", \"N49\": \"Doing that spectacularly does not entail it is the only way to describe past work impact.\", \"N50\": \"Premise dates founding at 322 BC but says nothing of the wars, so hyp. may or may not hold.\", \"N51\": \"Map is French 1778 US-UK war, not Spanish 1776 War of the Roses.\", \"N52\": \"Annette is not a dog; different speaker makes H false.\", \"N53\": \"Present 'has' a kit vs past 'had' kits; possible but not definite.\", \"N54\": \"Premise says the venue hosts some concerts, not that most concerts occur there.\", \"N55\": \"Earlier peoples used it as fortress with masonry layers, so not built by medieval French.\", \"N56\": \"Premise describes exec process; hyp is a should-claim not forced by it.\", \"N57\": \"Then often means after that; hypothesis restates the same question.\", \"N58\": \"Premise omits any disease or purpose; hypothesis adds that unstated goal.\", \"N59\": \"Premise says shock from recovering memory; hyp. says she never did.\", \"N60\": \"Allenby accepted Ottoman surrender; he did not surrender the city.\"}, \"votes\": {\"N01\": \"neutral\", \"N02\": \"contradiction\", \"N03\": \"contradiction\", \"N04\": \"neutral\", \"N05\": \"contradiction\", \"N06\": \"neutral\", \"N07\": \"neutral\", \"N08\": \"neutral\", \"N09\": \"neutral\", \"N10\": \"neutral\", \"N11\": \"neutral\", \"N12\": \"neutral\", \"N13\": \"neutral\", \"N14\": \"neutral\", \"N15\": \"entailment\", \"N16\": \"neutral\", \"N17\": \"neutral\", \"N18\": \"neutral\", \"N19\": \"contradiction\", \"N20\": \"contradiction\", \"N21\": \"neutral\", \"N22\": \"neutral\", \"N23\": \"neutral\", \"N24\": \"neutral\", \"N25\": \"entailment\", \"N26\": \"entailment\", \"N27\": \"neutral\", \"N28\": \"neutral\", \"N29\": \"neutral\", \"N30\": \"neutral\", \"N31\": \"contradiction\", \"N32\": \"contradiction\", \"N33\": \"entailment\", \"N34\": \"neutral\", \"N35\": \"neutral\", \"N36\": \"neutral\", \"N37\": \"neutral\", \"N38\": \"entailment\", \"N39\": \"contradiction\", \"N40\": \"neutral\", \"N41\": \"entailment\", \"N42\": \"neutral\", \"N43\": \"contradiction\", \"N44\": \"contradiction\", \"N45\": \"entailment\", \"N46\": \"neutral\", \"N47\": \"neutral\", \"N48\": \"neutral\", \"N49\": \"neutral\", \"N50\": \"neutral\", \"N51\": \"contradiction\", \"N52\": \"contradiction\", \"N53\": \"neutral\", \"N54\": \"neutral\", \"N55\": \"contradiction\", \"N56\": \"neutral\", \"N57\": \"entailment\", \"N58\": \"neutral\", \"N59\": \"contradiction\", \"N60\": \"contradiction\"}}",
+  "finished_at": "2026-12-02T00:11:51Z",
+  "item_calls": [
+    {
+      "attempts": [
+        {
+          "at": "2026-12-01T23:56:01Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "668b3b16535a2977c08e4b20acdccc0093a99683190a8f4b30d8440c57d765d0"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N01\": \"neutral\"}, \"reasons\": {\"N01\": \"Premise only covers appearance, not when it was built.\"}}",
+      "finished_at": "2026-12-01T23:56:01Z",
+      "item": "N01",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-01T23:55:47Z",
+      "user_prompt_sha256": "e2aa715682dc831e4653d795699859766bd8a6dafd529533c13f57f145d1cc42"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-01T23:56:09Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "baeec9e17f442ba4a9dbebd02cdc55b48be2f96622e19d8da355333c25e5f640"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N02\": \"contradiction\"}, \"reasons\": {\"N02\": \"Premise: Tommy used treaty as bait. Hypothesis: Tommy fell for it. Opposite.\"}}",
+      "finished_at": "2026-12-01T23:56:09Z",
+      "item": "N02",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-01T23:56:01Z",
+      "user_prompt_sha256": "dab1d2f19e9096afe209e514b49d1e27c2445597905c9a44f7aebdf2d27f58db"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-01T23:56:15Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "64d3d837ea2430ed9ffa084482f3907b9896125e7987bed6faa02a2a15dc1ba4"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N03\": \"contradiction\"}, \"reasons\": {\"N03\": \"Premise implies special rules if no enforcement, so enforcement status matters.\"}}",
+      "finished_at": "2026-12-01T23:56:15Z",
+      "item": "N03",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-01T23:56:09Z",
+      "user_prompt_sha256": "985d28dbe5d629c2e18cdfe62370934145585de65c356eb7c516781cc2e1cdad"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-01T23:56:31Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d7b8f786471431201b46cd4a2992dfaf4922b788941c368befea5b1a7317292a"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N04\": \"neutral\"}, \"reasons\": {\"N04\": \"Overlap on predictable/nowhere; loud/stridently not given so not definite.\"}}",
+      "finished_at": "2026-12-01T23:56:31Z",
+      "item": "N04",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-01T23:56:15Z",
+      "user_prompt_sha256": "7bcdef9fb50707d2ddf4bc1de01bf236c3fafd5311c1e2179e6d5d8636e68f73"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-01T23:56:56Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b7ca493ff086d164311e8021bf97ffba83963dcdade86892361213a62f3a836d"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N05\": \"contradiction\"}, \"reasons\": {\"N05\": \"No late-night action implies the area is not operating or lively 24/7.\"}}",
+      "finished_at": "2026-12-01T23:56:56Z",
+      "item": "N05",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-01T23:56:31Z",
+      "user_prompt_sha256": "8f34f1a7ab3c1a10d65ad5108e014ec78aba2df22dc6dcfa3603b0a74cd938a4"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-01T23:57:14Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "91c3daa68a15c4016d6a236bdeda39856767943b8d8035e9952bffc7bb67073c"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N06\": \"neutral\"}, \"reasons\": {\"N06\": \"Premise mentions kids doing yard later, not that as the reason to have them.\"}}",
+      "finished_at": "2026-12-01T23:57:14Z",
+      "item": "N06",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-01T23:56:56Z",
+      "user_prompt_sha256": "b39fa541f4a9dc5be4e2bb90eb2c45e3ec5bf4ec5dc0b988c126644af6d5aa91"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-01T23:57:23Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "4edf26fa015f69c99dba6f45fdac151c038fdcc841651bc8c3707e9d1b81862f"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N07\": \"neutral\"}, \"reasons\": {\"N07\": \"Kidder not writing it does not mean no book about him exists.\"}}",
+      "finished_at": "2026-12-01T23:57:23Z",
+      "item": "N07",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-01T23:57:14Z",
+      "user_prompt_sha256": "7edf4170fc02d06c4922369b62050612b1227c49c437450c5603013c0448c6dd"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-01T23:57:39Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "557362fa45c28c52893ea2b53238d582c36f670d7a5642a7e3078ddef7aed5e4"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N08\": \"neutral\"}, \"reasons\": {\"N08\": \"Premise notes exposing politician COIs but not quantity or how long it has run.\"}}",
+      "finished_at": "2026-12-01T23:57:39Z",
+      "item": "N08",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-01T23:57:23Z",
+      "user_prompt_sha256": "caa6306e9320b5923a2aa5295e91bf33f76100c0ffd3eec98ba96d99ceee3367"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-01T23:57:46Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "e4bd676b516fd60d450f6c53aeb24db940635cf9f863d2dea8da152db5a2d06d"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N09\": \"neutral\"}, \"reasons\": {\"N09\": \"Quality unspecified; hire vs rent similar; extra Akko listing is same place.\"}}",
+      "finished_at": "2026-12-01T23:57:46Z",
+      "item": "N09",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-01T23:57:39Z",
+      "user_prompt_sha256": "cad90e9adde1593803a9d5f0e1ad7a14b2ec5c0c61dae87e04aed1967b3c864f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-01T23:57:52Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "3b114da3cfe17a29cbe771e57afc31304c380b570ba6b675adee1e5e490163bd"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N10\": \"neutral\"}, \"reasons\": {\"N10\": \"Extra 'out of protest' is not given or ruled out by the premise.\"}}",
+      "finished_at": "2026-12-01T23:57:52Z",
+      "item": "N10",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-01T23:57:46Z",
+      "user_prompt_sha256": "04d3b3d2cd8478b849ea6c0f30560572012d0dab2d2fb17a908173d196cdca6d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-01T23:58:12Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "49e659a9030aea1d260e186002d2206e692d1d7163cd18f502b472faffae2d59"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N11\": \"neutral\"}, \"reasons\": {\"N11\": \"NPRM publication may inform public but does not prove intent to inform everyone.\"}}",
+      "finished_at": "2026-12-01T23:58:12Z",
+      "item": "N11",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-01T23:57:52Z",
+      "user_prompt_sha256": "3ab485a3db4ffa36143137a72b0b942d68b270603c72c56953b0c27f710ed01e"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-01T23:58:26Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "23f7405b40825de11b311a468ab1373f3efc89c9639974f00b8af105263f06fc"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N12\": \"neutral\"}, \"reasons\": {\"N12\": \"Both are closings but wording differs; hyp. neither follows nor is ruled out.\"}}",
+      "finished_at": "2026-12-01T23:58:26Z",
+      "item": "N12",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-01T23:58:12Z",
+      "user_prompt_sha256": "580a857c6896aaf56e0e178c66c43e29a990df3d248a214a484d272e23ebbb9e"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-01T23:58:50Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "643e0832e111b006c92cb054c5fc7b9157635ad88370ec84104f6b3aad271827"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N13\": \"neutral\"}, \"reasons\": {\"N13\": \"Premise is volume diverted to e-pay, not physical loss; hyp independent.\"}}",
+      "finished_at": "2026-12-01T23:58:50Z",
+      "item": "N13",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-01T23:58:26Z",
+      "user_prompt_sha256": "c92a4bd10b6a6234a7a7dd9c2d885f691942c264a80fc1f16af7c0f5691f0654"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-01T23:58:55Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "5dcc580123b080fe4cbed31737e6e01d41dc15bbac12a25760cbd59254514b84"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N14\": \"neutral\"}, \"reasons\": {\"N14\": \"Scary does not imply or deny predictability; no info given.\"}}",
+      "finished_at": "2026-12-01T23:58:55Z",
+      "item": "N14",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-01T23:58:50Z",
+      "user_prompt_sha256": "f04c6f36352fc87906e9afc8fa46af4f9ef1d6527be204b46333471797044827"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-01T23:59:10Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "f908232022b3534bfbaff6c8a8531b51186b15fe03d346362e15e064bd9618a1"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N15\": \"entailment\"}, \"reasons\": {\"N15\": \"Hypothesis paraphrases amazement others can miss days while speaker cannot miss even one.\"}}",
+      "finished_at": "2026-12-01T23:59:10Z",
+      "item": "N15",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-01T23:58:55Z",
+      "user_prompt_sha256": "bbd4f38c5b8a5e9f74c299dbe40882b77a712d525c95e29a61a13d03001be0ab"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-01T23:59:18Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "17738d2f24b9d7da9911827d09ba3ae97fce5e587be54069bc3467de25f17b42"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N16\": \"neutral\"}, \"reasons\": {\"N16\": \"No lifespan comparison is stated; no cancer/toxicity does not entail equal longevity.\"}}",
+      "finished_at": "2026-12-01T23:59:18Z",
+      "item": "N16",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-01T23:59:10Z",
+      "user_prompt_sha256": "f8140c9e61d0ce4dd251a0e20d5b198ab26e461348f8a13784f3fb91361e51fb"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-01T23:59:47Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "ddd039e8bdac8eb0a73818767a06d19f4cac2620ac94e7a8cca02d1d61969fc3"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N17\": \"neutral\"}, \"reasons\": {\"N17\": \"Always league bowling present does not entail exclusively leagues only.\"}}",
+      "finished_at": "2026-12-01T23:59:47Z",
+      "item": "N17",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-01T23:59:18Z",
+      "user_prompt_sha256": "429caf189eb6094f14ae588e1f26c85442e1bf02696ef8baf86540580ea0f12f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-01T23:59:57Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a9b1eca5eddff4baf236ffa6f3af3c5acf37e25f1fff0ee2d03c29b6bee947d4"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N18\": \"neutral\"}, \"reasons\": {\"N18\": \"Finance-org preeminence in industry does not entail broader world standing.\"}}",
+      "finished_at": "2026-12-01T23:59:57Z",
+      "item": "N18",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-01T23:59:47Z",
+      "user_prompt_sha256": "7f59581180ea28ca3c639a3b2d30337ee3b57d7a4da85a019ec176e4e2558742"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:00:29Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "e3a7802cf2546eb6851f7ec2b50aada958248e40cddab74767771d78c7c337d3"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N19\": \"contradiction\"}, \"reasons\": {\"N19\": \"inside vs outside are opposites for the same piece\"}}",
+      "finished_at": "2026-12-02T00:00:29Z",
+      "item": "N19",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-01T23:59:57Z",
+      "user_prompt_sha256": "cdaab1f4fa242fbdce4f41e1babf9916d742040adcd27e9564297be7b5268814"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:00:39Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "7317362f1dc92ad14c76a139978095919958f1a40e34aedb7788ff4f84c4704e"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N20\": \"contradiction\"}, \"reasons\": {\"N20\": \"Question presupposes a change occurred, so 'nothing changed' is false.\"}}",
+      "finished_at": "2026-12-02T00:00:39Z",
+      "item": "N20",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:00:29Z",
+      "user_prompt_sha256": "5ddd7f1b162e6f9807aeefd50144bf7f73976226918c3c85c04bb29f967f191b"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:01:05Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "ed885936aeb9f74df3854f69eeec2e4304abf5762eee3a81c8472386604d9305"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N21\": \"neutral\"}, \"reasons\": {\"N21\": \"Larger resorts at 90 min can coexist with a still larger one at 100.\"}}",
+      "finished_at": "2026-12-02T00:01:05Z",
+      "item": "N21",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:00:39Z",
+      "user_prompt_sha256": "b78f68dd886ece29bf6d08b863eea4bbf38d55956faa3db65fbf14b1db02807f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:01:24Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "48dd0fec019ca1cc08e0a16b6606b6aa6f9ef4a75b4c826c9f3cacee6158bc14"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N22\": \"neutral\"}, \"reasons\": {\"N22\": \"Premise 'it' unspecified as new computer; extra info in hyp not definite.\"}}",
+      "finished_at": "2026-12-02T00:01:24Z",
+      "item": "N22",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:01:05Z",
+      "user_prompt_sha256": "c44f40ca24d5f6327b9869e047b67a702dd1a2d43e16b40c13dd1519b9281259"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:01:36Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "9fe81e0a26591c70df4d0590bcba4576e2000ad3752df8f0a6c9cc7a4e72a7ca"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N23\": \"neutral\"}, \"reasons\": {\"N23\": \"Premise notes limited exceptions exist; no info on intent to eliminate all.\"}}",
+      "finished_at": "2026-12-02T00:01:36Z",
+      "item": "N23",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:01:24Z",
+      "user_prompt_sha256": "136841bf04b486124d8e4993572dad5b799ad0d0282b71fa1dfbc7d8116f6bab"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:02:10Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "97b650063d19a8f9b2b083fbccc6432270738103485e4948cbe11c7fcf9fe18c"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N24\": \"neutral\"}, \"reasons\": {\"N24\": \"Premise: planting at warmer onset wouldn't matter. That neither proves nor disproves the hypothesis.\"}}",
+      "finished_at": "2026-12-02T00:02:10Z",
+      "item": "N24",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:01:36Z",
+      "user_prompt_sha256": "d5ad1cc853c02f504ead7a4894b0c38045fcbc8a52f45b252a43c4a40f7b7939"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:02:37Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "e347cbf94e93587f0b8f4805fc3570bbd83914760933908c067473b263099e58"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N25\": \"entailment\"}, \"reasons\": {\"N25\": \"Books with servicepersons' names entail books with those persons' names.\"}}",
+      "finished_at": "2026-12-02T00:02:37Z",
+      "item": "N25",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:02:10Z",
+      "user_prompt_sha256": "82050fe3e0b063f1e1dbdff2643f58febc3e834c3cbf7b42d55db059a36f0280"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:03:05Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "aa1c5fb7d3aa121bfd6787a492cc28debf0703285cefe59ba3239ad5667b503f"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N26\": \"entailment\"}, \"reasons\": {\"N26\": \"Paraphrases good profit-sharing plan but no profit as sharing money with none.\"}}",
+      "finished_at": "2026-12-02T00:03:05Z",
+      "item": "N26",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:02:37Z",
+      "user_prompt_sha256": "f66ce8fe7bfc309190af3d97a22ff5d2ac7204bf64311e6ee2a2fb0478f7fb1a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:03:21Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "672f6436aaab1a857e8b7b29d86d54411c2d238f411a2e16b8798810bdd848c3"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N27\": \"neutral\"}, \"reasons\": {\"N27\": \"Premise discusses loans to governments, not amount; hyp neither follows nor is denied.\"}}",
+      "finished_at": "2026-12-02T00:03:21Z",
+      "item": "N27",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:03:05Z",
+      "user_prompt_sha256": "800a57100f7cdd22e3391500448c56fcbcd370b535eb8bd3459db6e368507dae"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:03:29Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "e828d220d9050453ec1fa75d5850d672dc8411d1d87a91cd90d049f696aa9120"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N28\": \"neutral\"}, \"reasons\": {\"N28\": \"Premise is about office closures from $36M; hypothesis on LSC 80% cut is neither confirmed nor denied.\"}}",
+      "finished_at": "2026-12-02T00:03:29Z",
+      "item": "N28",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:03:21Z",
+      "user_prompt_sha256": "2e481cbaa5ea2a12d552f1c5bff57dbf4c432970f620099116cf0a8546a68816"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:03:38Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "f11f419f224cb0f4b760d60f7f387b74195ddccfd272d2a70dd0e269fae6b661"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N29\": \"neutral\"}, \"reasons\": {\"N29\": \"Tried to help does not confirm or deny the unrelated conditional.\"}}",
+      "finished_at": "2026-12-02T00:03:38Z",
+      "item": "N29",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:03:29Z",
+      "user_prompt_sha256": "842f13749e1a60584dc4dec4aaccbda952039472afbfe9d2279d0ad641b08031"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:03:54Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "df22df3ced712cc7b3e5806182de0482efd4e59db6cffe016609539194ba24d1"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N30\": \"neutral\"}, \"reasons\": {\"N30\": \"Possibility of regulation is supported, but lawmakers changing opinions is not mentioned.\"}}",
+      "finished_at": "2026-12-02T00:03:54Z",
+      "item": "N30",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:03:38Z",
+      "user_prompt_sha256": "ba16c0ba4d0d6b3ce8bfe784673cc87fb10c0e8644b6732a26cfd4befedb1d05"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:04:03Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "3bd602df55f9b59ebaae9a4a753b7f4dcb3a9a5ebfe9a6bdd0596868d9fa3813"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N31\": \"contradiction\"}, \"reasons\": {\"N31\": \"He argued for most good with least harm, so he did not dispute it.\"}}",
+      "finished_at": "2026-12-02T00:04:03Z",
+      "item": "N31",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:03:54Z",
+      "user_prompt_sha256": "07efb62954744e9200bef0bec098b1e994cab3d5b172c662e954e97b1e46911a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:04:12Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "16ec6ae0f8a342b4e14340bd9578c7fbca4128508225d27b4753fa0d11dd7a04"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N32\": \"contradiction\"}, \"reasons\": {\"N32\": \"Premise says it wouldn't be perfect; hyp claims it would be, plus war.\"}}",
+      "finished_at": "2026-12-02T00:04:12Z",
+      "item": "N32",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:04:03Z",
+      "user_prompt_sha256": "80f4aa6674fdb5bbf47ef17b3e7bcd6689be26edb7e2a72a1f1ab5c60bdffd1f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:04:38Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "fceb7be43292e5003bb14e6a86b9c3303f0614c22f5e7ff6ebc59d4f75e8a380"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N33\": \"entailment\"}, \"reasons\": {\"N33\": \"Same content: his guilt-belief plus your unawareness of it.\"}}",
+      "finished_at": "2026-12-02T00:04:38Z",
+      "item": "N33",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:04:12Z",
+      "user_prompt_sha256": "feebd381efb9f6fbe58b10985480a6af7329d2008091780a5c750610823a1138"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:04:49Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "dba82b4f5f01c84f4f9ff9c600a6085d897a5a7e9069dee9d2069d01c7550c49"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N34\": \"neutral\"}, \"reasons\": {\"N34\": \"Premise states necessary alignment for goals; success-if is not entailed.\"}}",
+      "finished_at": "2026-12-02T00:04:49Z",
+      "item": "N34",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:04:38Z",
+      "user_prompt_sha256": "133181858c955bb471e2cddc2736b8d0fd59a017412add0c7779b692a1b7a8bb"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:05:12Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "76cc6af734ff614454594c6d115920857c768d258b682fb0d0d8e81e0a428b5e"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N35\": \"neutral\"}, \"reasons\": {\"N35\": \"Formulaic/stale fits cliches; macho jokes \\u2260 buddy humor; boring not stated.\"}}",
+      "finished_at": "2026-12-02T00:05:12Z",
+      "item": "N35",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:04:49Z",
+      "user_prompt_sha256": "df18c38c1240a3d31306c3109b22eb35156e8d4556d6e7b01f2d23bbcca14aed"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:05:33Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "29bc2bd79e7f78bc22a564821d03ed882b153776415925ea039680734a57b19d"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N36\": \"neutral\"}, \"reasons\": {\"N36\": \"Iolani vs Lolani mismatch; next-year building does not prove duration of only 1 year.\"}}",
+      "finished_at": "2026-12-02T00:05:33Z",
+      "item": "N36",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:05:12Z",
+      "user_prompt_sha256": "181fa653dfe165ea360b29c7b42391f903497ac852678aa0a9ba551cb74b97dd"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:05:46Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "5c7a70e55a40911b3bb7bab0cb761e0aaf170ee073c75fd24f51495476f911c4"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N37\": \"neutral\"}, \"reasons\": {\"N37\": \"Sobered can mean grew serious, not only from drink, so drunk is possible not certain.\"}}",
+      "finished_at": "2026-12-02T00:05:46Z",
+      "item": "N37",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:05:33Z",
+      "user_prompt_sha256": "c99aaf9d8276136df61811147d7e405a248b8c3d1cfb0e8eecc8f08ebeb963bd"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:06:06Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "90efae958fc2068d192224b549b8ded6db50608ebeeb183cfd2754c5ff8bd6c9"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N38\": \"entailment\"}, \"reasons\": {\"N38\": \"A page-boy waiting at her door on return is something she found waiting.\"}}",
+      "finished_at": "2026-12-02T00:06:06Z",
+      "item": "N38",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:05:46Z",
+      "user_prompt_sha256": "7083031770a2337c830f140268c3b0d45dee9a37c4a0a8f9727e7d08e0757f5a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:06:21Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "2cf5a59defba0e5dabaa49509ed4b1b3bdf288bf78e5806c10da847022cae82a"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N39\": \"contradiction\"}, \"reasons\": {\"N39\": \"Not uniformly valued means they are not always valued.\"}}",
+      "finished_at": "2026-12-02T00:06:21Z",
+      "item": "N39",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:06:06Z",
+      "user_prompt_sha256": "45ce59d526d2f6bb003cc9874503922f7c9d481a387ad926340b791440e2e822"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:06:27Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "925c90e4c83ee3d64b50e6982dbac83dcede5dc4adc76fc95a095f7228c9872f"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N40\": \"neutral\"}, \"reasons\": {\"N40\": \"Effective audit-committee ties may imply collaboration but do not entail less confrontational auditing.\"}}",
+      "finished_at": "2026-12-02T00:06:27Z",
+      "item": "N40",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:06:21Z",
+      "user_prompt_sha256": "483293824bebf87a1f8bad6272259852c549c7382e6235e05df4da625d0690c8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:06:39Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d4e2b7d78a50261a1b26317e01031aeeebb7be1d9819afcdbc11451a19e371ff"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N41\": \"entailment\"}, \"reasons\": {\"N41\": \"Question presupposes the man had knowledge of something.\"}}",
+      "finished_at": "2026-12-02T00:06:39Z",
+      "item": "N41",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:06:27Z",
+      "user_prompt_sha256": "c57851410d6a4fbd067823c3036c03a1f880305bb1ddbce7ec26ca73303ad72a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:07:00Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "42718b5646de1dff9ad6974fa4761f34b2ab27fc47ebd42a65e8bffb054f01ae"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N42\": \"neutral\"}, \"reasons\": {\"N42\": \"Garbled incomplete premise neither confirms nor rules out doing a bunch.\"}}",
+      "finished_at": "2026-12-02T00:07:00Z",
+      "item": "N42",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:06:39Z",
+      "user_prompt_sha256": "a4e19f8528db47ed69e8914542dcd5f5c71bdcdf4e807072eab9f537dc9dddba"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:07:34Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "e4730cca5e40b36f7446e71d9116ee74f6ef9dccc8a7439a2dec9081e2e85764"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N43\": \"contradiction\"}, \"reasons\": {\"N43\": \"Villas/great house are not condos; types conflict.\"}}",
+      "finished_at": "2026-12-02T00:07:34Z",
+      "item": "N43",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:07:00Z",
+      "user_prompt_sha256": "b64ed4fd07ea31f2f540111adee7f751e425678c48f9a77acb45c8982e8e07e3"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:07:58Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "6dc6af9eccd71520e61c93a358e9c9a038c1eedb1adc9ed0fd13314a37c82b41"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N44\": \"contradiction\"}, \"reasons\": {\"N44\": \"Premise: later stab is in the throat. Hyp: later stab is in the chest.\"}}",
+      "finished_at": "2026-12-02T00:07:58Z",
+      "item": "N44",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:07:34Z",
+      "user_prompt_sha256": "d1401ac3ba261f5a602756e0b3e7234b0813a3d008c09ef9fe88b570432b997f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:08:07Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "30de44f42e93f4121d00119d807a875a539c1b4a0d1f9e76645d512caac9faf4"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N45\": \"entailment\"}, \"reasons\": {\"N45\": \"Challenges to restore imply difficulty reestablishing confidence.\"}}",
+      "finished_at": "2026-12-02T00:08:07Z",
+      "item": "N45",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:07:58Z",
+      "user_prompt_sha256": "b98e2e6bd15efbeba839a740f533db135363936c573976011c6bf7c93c95ad62"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:08:12Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "9106655ca3530eba4875638148bf68ee834ffdfeea8451b3144b25acd09300dd"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N46\": \"neutral\"}, \"reasons\": {\"N46\": \"Premise notes one spokesman invoked party-line; motive/constituents not given.\"}}",
+      "finished_at": "2026-12-02T00:08:12Z",
+      "item": "N46",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:08:07Z",
+      "user_prompt_sha256": "52cf793ff0b359ffc4d3b0d93c53aac2a46316910690a96c1960d9f42c95d09b"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:08:36Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a76d7c92db286256fa06680c2485cc23b8ca78fa69a8f5e7510dd1830858a0a3"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N47\": \"neutral\"}, \"reasons\": {\"N47\": \"Similar terms but not equivalent; hypothesis possible, not definite.\"}}",
+      "finished_at": "2026-12-02T00:08:36Z",
+      "item": "N47",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:08:12Z",
+      "user_prompt_sha256": "ad837c9a6e6b8957f8aaeef2cf3c1aabf177d34338a24edda5dcaf7b82c6ca14"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:08:43Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "daaa93ff010ebfd07a061b55f4af16073a6fa35793be3d71c130fd0429f8ce18"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N48\": \"neutral\"}, \"reasons\": {\"N48\": \"Comparison to Liberace is not a claim that Leonardo was based on him.\"}}",
+      "finished_at": "2026-12-02T00:08:43Z",
+      "item": "N48",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:08:36Z",
+      "user_prompt_sha256": "5636c51fe82331b75052cda45903967c98a70a16e8edc85bc97feccdcb850c4e"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:08:58Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b2f921a191c9c5f2a2d04a1c0385525c7062824d9b24995aa9a64e27ef166a05"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N49\": \"neutral\"}, \"reasons\": {\"N49\": \"Doing that spectacularly does not entail it is the only way to describe past work impact.\"}}",
+      "finished_at": "2026-12-02T00:08:58Z",
+      "item": "N49",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:08:43Z",
+      "user_prompt_sha256": "d0a5a153e3faeedbfb97ffb10eff5607f1cb95210c55f608c83680cd3c6275dc"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:09:48Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "98cb8d85afa0450a0a106551bf21dd2c058412ce1efcd8fa952183c6a4e3a75f"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N50\": \"neutral\"}, \"reasons\": {\"N50\": \"Premise dates founding at 322 BC but says nothing of the wars, so hyp. may or may not hold.\"}}",
+      "finished_at": "2026-12-02T00:09:48Z",
+      "item": "N50",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:08:58Z",
+      "user_prompt_sha256": "8b7a60f0eaf89e614aa4915e1c74dc7390d162249e2e4a24a58d5510b3a5e7d7"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:10:14Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "6756473ecfab99140f83722255b9ecbce5da5604f082bd60e312de6d0edfa7d3"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N51\": \"contradiction\"}, \"reasons\": {\"N51\": \"Map is French 1778 US-UK war, not Spanish 1776 War of the Roses.\"}}",
+      "finished_at": "2026-12-02T00:10:14Z",
+      "item": "N51",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:09:48Z",
+      "user_prompt_sha256": "c1419574f404f2aa4c16437d9d69b5795b79c81027385ea48c995a20aacf6fda"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:10:23Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "c8b1d0b9a2fbab0ed9c163e07d69ac562bc038cdc16e13fa09495ed6697521a3"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N52\": \"contradiction\"}, \"reasons\": {\"N52\": \"Annette is not a dog; different speaker makes H false.\"}}",
+      "finished_at": "2026-12-02T00:10:23Z",
+      "item": "N52",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:10:14Z",
+      "user_prompt_sha256": "620522ef153d3067da2e60aaf5a8503f7449401a2104dcebdde392205cb04f61"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:10:36Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "876ca072d84f886688bc66339c4b23f11d237b5121ede0321b03c6dada3c2349"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N53\": \"neutral\"}, \"reasons\": {\"N53\": \"Present 'has' a kit vs past 'had' kits; possible but not definite.\"}}",
+      "finished_at": "2026-12-02T00:10:36Z",
+      "item": "N53",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:10:23Z",
+      "user_prompt_sha256": "ef42aef16b3137920253fad3de8ddf1965a32e63b33ae5be1d040466503a4ca7"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:10:41Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "3c8aac8e17e9ea61ca382119a5e0333e79e7c3e79e3ec50694bb78f7b4bc7f4d"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N54\": \"neutral\"}, \"reasons\": {\"N54\": \"Premise says the venue hosts some concerts, not that most concerts occur there.\"}}",
+      "finished_at": "2026-12-02T00:10:41Z",
+      "item": "N54",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:10:36Z",
+      "user_prompt_sha256": "5ffaad1880b58cc98d79d295519eab187d4afec59c8d6e62593bbdb5c8ff1204"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:10:53Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "0aec9f7ce5acc048b52866fe9daff9d178f21cd1480ba09ba5f33e919c114004"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N55\": \"contradiction\"}, \"reasons\": {\"N55\": \"Earlier peoples used it as fortress with masonry layers, so not built by medieval French.\"}}",
+      "finished_at": "2026-12-02T00:10:53Z",
+      "item": "N55",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:10:41Z",
+      "user_prompt_sha256": "56ae1d18ce88119adfc17c2c711b43841bce8c8363843f0e03f8e06ad3c793bb"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:11:05Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "9c2c46557f363e460c54b4522d70a3ef0a72c66f02fda4e68ce70a1ee619dd80"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N56\": \"neutral\"}, \"reasons\": {\"N56\": \"Premise describes exec process; hyp is a should-claim not forced by it.\"}}",
+      "finished_at": "2026-12-02T00:11:05Z",
+      "item": "N56",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:10:53Z",
+      "user_prompt_sha256": "8f87faa4cd60bbf996469f86aedd00cd7500b48ecb300b27a197141cd4675e4e"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:11:32Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "6d9c69851ff23177911cd93d27eb0b841da12d6a6173cf4a1d4b40de4c8ea711"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N57\": \"entailment\"}, \"reasons\": {\"N57\": \"Then often means after that; hypothesis restates the same question.\"}}",
+      "finished_at": "2026-12-02T00:11:32Z",
+      "item": "N57",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:11:05Z",
+      "user_prompt_sha256": "42a8278cf2b8ebe5d7053121bfac279c71810c74a827d7472ef2041453a2ec2b"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:11:42Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "e53951950ecb16d2c6d5cc177ab3ee41538408f8d66c54707d16630fc8a46af1"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N58\": \"neutral\"}, \"reasons\": {\"N58\": \"Premise omits any disease or purpose; hypothesis adds that unstated goal.\"}}",
+      "finished_at": "2026-12-02T00:11:42Z",
+      "item": "N58",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:11:32Z",
+      "user_prompt_sha256": "85a3a2b83babff15cfa9c11d0deee5fde5885c3049620cf46a06fef729e9f640"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:11:46Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "4aeff720910940716a98250ce3dd849c09c9663ca90f8e0ddf61a290408e9a96"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N59\": \"contradiction\"}, \"reasons\": {\"N59\": \"Premise says shock from recovering memory; hyp. says she never did.\"}}",
+      "finished_at": "2026-12-02T00:11:46Z",
+      "item": "N59",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:11:42Z",
+      "user_prompt_sha256": "768c7afb6c83aecfa32017ca93fd2033af7ad6c7ab5d84c8806572365972a316"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-02T00:11:51Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "c55a2a1a2d8081be33c21ab01ba41f9ff726d67954ad1879ed9fe01210516210"
+        }
+      ],
+      "final_text": "{\"votes\": {\"N60\": \"contradiction\"}, \"reasons\": {\"N60\": \"Allenby accepted Ottoman surrender; he did not surrender the city.\"}}",
+      "finished_at": "2026-12-02T00:11:51Z",
+      "item": "N60",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-02T00:11:46Z",
+      "user_prompt_sha256": "09ca5c56e7d218f7201bf704c2c12e204e9fb4afa16bd57da03d43fb14b52c23"
+    }
+  ],
+  "model_reported": "grok-4.6",
+  "model_requested": "grok-4.6",
+  "panel": "panel",
+  "parse_error": null,
+  "provider": "xai",
+  "round": 2,
+  "simulated": false,
+  "started_at": "2026-12-01T23:55:47Z",
+  "system_prompt": "You are an independent judge of natural language inference.\nYou are one member of a council. You cannot see the other members' votes. Choose exactly one of the options for every pair. There is no option to abstain.",
+  "user_prompt_sha256": "735493e415ce1a983eaa6a4fbe81fcf934263d26a70e9d1c29afbbc28ae3096d"
+}

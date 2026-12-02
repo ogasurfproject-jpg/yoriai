@@ -22,3 +22,7 @@ jobs:
       - name: Issue 1 recomputes from its signed record
         working-directory: index/2026-12
         run: python3 ../../python/yoriai_index.py verify bundle.json index.json
+      - name: The ChaosNLI comparison recomputes and its signature checks
+        run: python3 python/yoriai_compare.py check --out records/compare-chaosnli-mnli-60-std
+      - name: The questions of every issue keep their preregistered SHA-256
+        run: python3 index/check_prereg.py

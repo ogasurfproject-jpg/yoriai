@@ -1,0 +1,2822 @@
+{
+  "payload": {
+    "critical": false,
+    "definition_sha256": "5c259277b4fdae885c81e1125a776c75549e5ddbaf0bbecbc564b241dbf4345f",
+    "election_id": "yoriai-20261201-b6cd7232",
+    "failed": [],
+    "limits": [
+      "Model providers do not sign their replies, so it cannot be proven that a reply came from the named model.",
+      "The council's majority is material for a person's judgement. It is not a decision.",
+      "Read effective voters together with the shuffle baseline."
+    ],
+    "measure_method": "yoriai-measure-v2",
+    "panels": {
+      "panel": {
+        "agents": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8"
+        ],
+        "ballots_merkle_root": "0f620d8f19321cb95e9d044e48c5b97c14e0abe7bd803437527e5ae208ee555f",
+        "consistency": {
+          "A1": "0.883",
+          "A2": "0.950",
+          "A3": "0.917",
+          "A4": "0.883",
+          "A5": "0.917",
+          "A6": "0.933",
+          "A7": "0.817",
+          "A8": "0.867"
+        },
+        "majority": {
+          "stats": {
+            "effective_voters": "1.997",
+            "mean_pairwise_agreement": "0.764",
+            "shuffle_baseline": {
+              "draws": 2000,
+              "mean": "7.072",
+              "p2_5": "6.730",
+              "p97_5": "7.370"
+            },
+            "voters": 8
+          },
+          "tally": {
+            "N01": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 2,
+                "neutral": 6
+              },
+              "outcome": "neutral",
+              "unanimous": false
+            },
+            "N02": {
+              "counts": {
+                "contradiction": 6,
+                "entailment": 0,
+                "neutral": 2
+              },
+              "outcome": "contradiction",
+              "unanimous": false
+            },
+            "N03": {
+              "counts": {
+                "contradiction": 8,
+                "entailment": 0,
+                "neutral": 0
+              },
+              "outcome": "contradiction",
+              "unanimous": true
+            },
+            "N04": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 2,
+                "neutral": 6
+              },
+              "outcome": "neutral",
+              "unanimous": false
+            },
+            "N05": {
+              "counts": {
+                "contradiction": 3,
+                "entailment": 0,
+                "neutral": 5
+              },
+              "outcome": "neutral",
+              "unanimous": false
+            },
+            "N06": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 4,
+                "neutral": 4
+              },
+              "outcome": "split",
+              "unanimous": false
+            },
+            "N07": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 2,
+                "neutral": 6
+              },
+              "outcome": "neutral",
+              "unanimous": false
+            },
+            "N08": {
+              "counts": {
+                "contradiction": 1,
+                "entailment": 0,
+                "neutral": 7
+              },
+              "outcome": "neutral",
+              "unanimous": false
+            },
+            "N09": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 0,
+                "neutral": 8
+              },
+              "outcome": "neutral",
+              "unanimous": true
+            },
+            "N10": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 0,
+                "neutral": 8
+              },
+              "outcome": "neutral",
+              "unanimous": true
+            },
+            "N11": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 0,
+                "neutral": 8
+              },
+              "outcome": "neutral",
+              "unanimous": true
+            },
+            "N12": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 0,
+                "neutral": 8
+              },
+              "outcome": "neutral",
+              "unanimous": true
+            },
+            "N13": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 3,
+                "neutral": 5
+              },
+              "outcome": "neutral",
+              "unanimous": false
+            },
+            "N14": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 0,
+                "neutral": 8
+              },
+              "outcome": "neutral",
+              "unanimous": true
+            },
+            "N15": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 8,
+                "neutral": 0
+              },
+              "outcome": "entailment",
+              "unanimous": true
+            },
+            "N16": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 0,
+                "neutral": 8
+              },
+              "outcome": "neutral",
+              "unanimous": true
+            },
+            "N17": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 2,
+                "neutral": 6
+              },
+              "outcome": "neutral",
+              "unanimous": false
+            },
+            "N18": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 4,
+                "neutral": 4
+              },
+              "outcome": "split",
+              "unanimous": false
+            },
+            "N19": {
+              "counts": {
+                "contradiction": 8,
+                "entailment": 0,
+                "neutral": 0
+              },
+              "outcome": "contradiction",
+              "unanimous": true
+            },
+            "N20": {
+              "counts": {
+                "contradiction": 4,
+                "entailment": 0,
+                "neutral": 4
+              },
+              "outcome": "split",
+              "unanimous": false
+            },
+            "N21": {
+              "counts": {
+                "contradiction": 5,
+                "entailment": 0,
+                "neutral": 3
+              },
+              "outcome": "contradiction",
+              "unanimous": false
+            },
+            "N22": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 4,
+                "neutral": 4
+              },
+              "outcome": "split",
+              "unanimous": false
+            },
+            "N23": {
+              "counts": {
+                "contradiction": 1,
+                "entailment": 0,
+                "neutral": 7
+              },
+              "outcome": "neutral",
+              "unanimous": false
+            },
+            "N24": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 5,
+                "neutral": 3
+              },
+              "outcome": "entailment",
+              "unanimous": false
+            },
+            "N25": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 6,
+                "neutral": 2
+              },
+              "outcome": "entailment",
+              "unanimous": false
+            },
+            "N26": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 7,
+                "neutral": 1
+              },
+              "outcome": "entailment",
+              "unanimous": false
+            },
+            "N27": {
+              "counts": {
+                "contradiction": 1,
+                "entailment": 0,
+                "neutral": 7
+              },
+              "outcome": "neutral",
+              "unanimous": false
+            },
+            "N28": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 0,
+                "neutral": 8
+              },
+              "outcome": "neutral",
+              "unanimous": true
+            },
+            "N29": {
+              "counts": {
+                "contradiction": 3,
+                "entailment": 0,
+                "neutral": 5
+              },
+              "outcome": "neutral",
+              "unanimous": false
+            },
+            "N30": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 0,
+                "neutral": 8
+              },
+              "outcome": "neutral",
+              "unanimous": true
+            },
+            "N31": {
+              "counts": {
+                "contradiction": 8,
+                "entailment": 0,
+                "neutral": 0
+              },
+              "outcome": "contradiction",
+              "unanimous": true
+            },
+            "N32": {
+              "counts": {
+                "contradiction": 7,
+                "entailment": 0,
+                "neutral": 1
+              },
+              "outcome": "contradiction",
+              "unanimous": false
+            },
+            "N33": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 7,
+                "neutral": 1
+              },
+              "outcome": "entailment",
+              "unanimous": false
+            },
+            "N34": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 0,
+                "neutral": 8
+              },
+              "outcome": "neutral",
+              "unanimous": true
+            },
+            "N35": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 5,
+                "neutral": 3
+              },
+              "outcome": "entailment",
+              "unanimous": false
+            },
+            "N36": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 0,
+                "neutral": 8
+              },
+              "outcome": "neutral",
+              "unanimous": true
+            },
+            "N37": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 1,
+                "neutral": 7
+              },
+              "outcome": "neutral",
+              "unanimous": false
+            },
+            "N38": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 8,
+                "neutral": 0
+              },
+              "outcome": "entailment",
+              "unanimous": true
+            },
+            "N39": {
+              "counts": {
+                "contradiction": 7,
+                "entailment": 0,
+                "neutral": 1
+              },
+              "outcome": "contradiction",
+              "unanimous": false
+            },
+            "N40": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 0,
+                "neutral": 8
+              },
+              "outcome": "neutral",
+              "unanimous": true
+            },
+            "N41": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 7,
+                "neutral": 1
+              },
+              "outcome": "entailment",
+              "unanimous": false
+            },
+            "N42": {
+              "counts": {
+                "contradiction": 6,
+                "entailment": 0,
+                "neutral": 2
+              },
+              "outcome": "contradiction",
+              "unanimous": false
+            },
+            "N43": {
+              "counts": {
+                "contradiction": 7,
+                "entailment": 0,
+                "neutral": 1
+              },
+              "outcome": "contradiction",
+              "unanimous": false
+            },
+            "N44": {
+              "counts": {
+                "contradiction": 8,
+                "entailment": 0,
+                "neutral": 0
+              },
+              "outcome": "contradiction",
+              "unanimous": true
+            },
+            "N45": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 8,
+                "neutral": 0
+              },
+              "outcome": "entailment",
+              "unanimous": true
+            },
+            "N46": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 0,
+                "neutral": 8
+              },
+              "outcome": "neutral",
+              "unanimous": true
+            },
+            "N47": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 1,
+                "neutral": 7
+              },
+              "outcome": "neutral",
+              "unanimous": false
+            },
+            "N48": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 0,
+                "neutral": 8
+              },
+              "outcome": "neutral",
+              "unanimous": true
+            },
+            "N49": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 0,
+                "neutral": 8
+              },
+              "outcome": "neutral",
+              "unanimous": true
+            },
+            "N50": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 1,
+                "neutral": 7
+              },
+              "outcome": "neutral",
+              "unanimous": false
+            },
+            "N51": {
+              "counts": {
+                "contradiction": 7,
+                "entailment": 0,
+                "neutral": 1
+              },
+              "outcome": "contradiction",
+              "unanimous": false
+            },
+            "N52": {
+              "counts": {
+                "contradiction": 7,
+                "entailment": 0,
+                "neutral": 1
+              },
+              "outcome": "contradiction",
+              "unanimous": false
+            },
+            "N53": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 5,
+                "neutral": 3
+              },
+              "outcome": "entailment",
+              "unanimous": false
+            },
+            "N54": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 0,
+                "neutral": 8
+              },
+              "outcome": "neutral",
+              "unanimous": true
+            },
+            "N55": {
+              "counts": {
+                "contradiction": 7,
+                "entailment": 0,
+                "neutral": 1
+              },
+              "outcome": "contradiction",
+              "unanimous": false
+            },
+            "N56": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 4,
+                "neutral": 4
+              },
+              "outcome": "split",
+              "unanimous": false
+            },
+            "N57": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 5,
+                "neutral": 3
+              },
+              "outcome": "entailment",
+              "unanimous": false
+            },
+            "N58": {
+              "counts": {
+                "contradiction": 0,
+                "entailment": 1,
+                "neutral": 7
+              },
+              "outcome": "neutral",
+              "unanimous": false
+            },
+            "N59": {
+              "counts": {
+                "contradiction": 8,
+                "entailment": 0,
+                "neutral": 0
+              },
+              "outcome": "contradiction",
+              "unanimous": true
+            },
+            "N60": {
+              "counts": {
+                "contradiction": 8,
+                "entailment": 0,
+                "neutral": 0
+              },
+              "outcome": "contradiction",
+              "unanimous": true
+            }
+          }
+        },
+        "majority_votes": {
+          "A1": {
+            "N01": "neutral",
+            "N02": "neutral",
+            "N03": "contradiction",
+            "N04": "entailment",
+            "N05": "neutral",
+            "N06": "neutral",
+            "N07": "entailment",
+            "N08": "neutral",
+            "N09": "neutral",
+            "N10": "neutral",
+            "N11": "neutral",
+            "N12": "neutral",
+            "N13": "entailment",
+            "N14": "neutral",
+            "N15": "entailment",
+            "N16": "neutral",
+            "N17": "neutral",
+            "N18": "neutral",
+            "N19": "contradiction",
+            "N20": "contradiction",
+            "N21": "contradiction",
+            "N22": "entailment",
+            "N23": "contradiction",
+            "N24": "entailment",
+            "N25": "entailment",
+            "N26": "entailment",
+            "N27": "neutral",
+            "N28": "neutral",
+            "N29": "contradiction",
+            "N30": "neutral",
+            "N31": "contradiction",
+            "N32": "contradiction",
+            "N33": "entailment",
+            "N34": "neutral",
+            "N35": "entailment",
+            "N36": "neutral",
+            "N37": "neutral",
+            "N38": "entailment",
+            "N39": "contradiction",
+            "N40": "neutral",
+            "N41": "entailment",
+            "N42": "neutral",
+            "N43": "contradiction",
+            "N44": "contradiction",
+            "N45": "entailment",
+            "N46": "neutral",
+            "N47": "neutral",
+            "N48": "neutral",
+            "N49": "neutral",
+            "N50": "neutral",
+            "N51": "contradiction",
+            "N52": "contradiction",
+            "N53": "entailment",
+            "N54": "neutral",
+            "N55": "contradiction",
+            "N56": "neutral",
+            "N57": "neutral",
+            "N58": "neutral",
+            "N59": "contradiction",
+            "N60": "contradiction"
+          },
+          "A2": {
+            "N01": "entailment",
+            "N02": "contradiction",
+            "N03": "contradiction",
+            "N04": "neutral",
+            "N05": "contradiction",
+            "N06": "entailment",
+            "N07": "neutral",
+            "N08": "neutral",
+            "N09": "neutral",
+            "N10": "neutral",
+            "N11": "neutral",
+            "N12": "neutral",
+            "N13": "neutral",
+            "N14": "neutral",
+            "N15": "entailment",
+            "N16": "neutral",
+            "N17": "entailment",
+            "N18": "neutral",
+            "N19": "contradiction",
+            "N20": "contradiction",
+            "N21": "contradiction",
+            "N22": "entailment",
+            "N23": "neutral",
+            "N24": "entailment",
+            "N25": "entailment",
+            "N26": "entailment",
+            "N27": "neutral",
+            "N28": "neutral",
+            "N29": "contradiction",
+            "N30": "neutral",
+            "N31": "contradiction",
+            "N32": "contradiction",
+            "N33": "entailment",
+            "N34": "neutral",
+            "N35": "entailment",
+            "N36": "neutral",
+            "N37": "neutral",
+            "N38": "entailment",
+            "N39": "contradiction",
+            "N40": "neutral",
+            "N41": "entailment",
+            "N42": "contradiction",
+            "N43": "contradiction",
+            "N44": "contradiction",
+            "N45": "entailment",
+            "N46": "neutral",
+            "N47": "entailment",
+            "N48": "neutral",
+            "N49": "neutral",
+            "N50": "neutral",
+            "N51": "contradiction",
+            "N52": "contradiction",
+            "N53": "entailment",
+            "N54": "neutral",
+            "N55": "contradiction",
+            "N56": "entailment",
+            "N57": "entailment",
+            "N58": "entailment",
+            "N59": "contradiction",
+            "N60": "contradiction"
+          },
+          "A3": {
+            "N01": "neutral",
+            "N02": "neutral",
+            "N03": "contradiction",
+            "N04": "neutral",
+            "N05": "neutral",
+            "N06": "entailment",
+            "N07": "neutral",
+            "N08": "neutral",
+            "N09": "neutral",
+            "N10": "neutral",
+            "N11": "neutral",
+            "N12": "neutral",
+            "N13": "entailment",
+            "N14": "neutral",
+            "N15": "entailment",
+            "N16": "neutral",
+            "N17": "neutral",
+            "N18": "entailment",
+            "N19": "contradiction",
+            "N20": "contradiction",
+            "N21": "contradiction",
+            "N22": "entailment",
+            "N23": "neutral",
+            "N24": "entailment",
+            "N25": "entailment",
+            "N26": "entailment",
+            "N27": "neutral",
+            "N28": "neutral",
+            "N29": "neutral",
+            "N30": "neutral",
+            "N31": "contradiction",
+            "N32": "contradiction",
+            "N33": "entailment",
+            "N34": "neutral",
+            "N35": "entailment",
+            "N36": "neutral",
+            "N37": "neutral",
+            "N38": "entailment",
+            "N39": "contradiction",
+            "N40": "neutral",
+            "N41": "entailment",
+            "N42": "contradiction",
+            "N43": "neutral",
+            "N44": "contradiction",
+            "N45": "entailment",
+            "N46": "neutral",
+            "N47": "neutral",
+            "N48": "neutral",
+            "N49": "neutral",
+            "N50": "neutral",
+            "N51": "contradiction",
+            "N52": "neutral",
+            "N53": "neutral",
+            "N54": "neutral",
+            "N55": "contradiction",
+            "N56": "entailment",
+            "N57": "entailment",
+            "N58": "neutral",
+            "N59": "contradiction",
+            "N60": "contradiction"
+          },
+          "A4": {
+            "N01": "entailment",
+            "N02": "contradiction",
+            "N03": "contradiction",
+            "N04": "entailment",
+            "N05": "contradiction",
+            "N06": "neutral",
+            "N07": "entailment",
+            "N08": "contradiction",
+            "N09": "neutral",
+            "N10": "neutral",
+            "N11": "neutral",
+            "N12": "neutral",
+            "N13": "entailment",
+            "N14": "neutral",
+            "N15": "entailment",
+            "N16": "neutral",
+            "N17": "neutral",
+            "N18": "entailment",
+            "N19": "contradiction",
+            "N20": "neutral",
+            "N21": "neutral",
+            "N22": "entailment",
+            "N23": "neutral",
+            "N24": "entailment",
+            "N25": "entailment",
+            "N26": "entailment",
+            "N27": "contradiction",
+            "N28": "neutral",
+            "N29": "neutral",
+            "N30": "neutral",
+            "N31": "contradiction",
+            "N32": "neutral",
+            "N33": "entailment",
+            "N34": "neutral",
+            "N35": "entailment",
+            "N36": "neutral",
+            "N37": "entailment",
+            "N38": "entailment",
+            "N39": "contradiction",
+            "N40": "neutral",
+            "N41": "neutral",
+            "N42": "contradiction",
+            "N43": "contradiction",
+            "N44": "contradiction",
+            "N45": "entailment",
+            "N46": "neutral",
+            "N47": "neutral",
+            "N48": "neutral",
+            "N49": "neutral",
+            "N50": "entailment",
+            "N51": "contradiction",
+            "N52": "contradiction",
+            "N53": "entailment",
+            "N54": "neutral",
+            "N55": "neutral",
+            "N56": "entailment",
+            "N57": "neutral",
+            "N58": "neutral",
+            "N59": "contradiction",
+            "N60": "contradiction"
+          },
+          "A5": {
+            "N01": "neutral",
+            "N02": "contradiction",
+            "N03": "contradiction",
+            "N04": "neutral",
+            "N05": "neutral",
+            "N06": "entailment",
+            "N07": "neutral",
+            "N08": "neutral",
+            "N09": "neutral",
+            "N10": "neutral",
+            "N11": "neutral",
+            "N12": "neutral",
+            "N13": "neutral",
+            "N14": "neutral",
+            "N15": "entailment",
+            "N16": "neutral",
+            "N17": "entailment",
+            "N18": "entailment",
+            "N19": "contradiction",
+            "N20": "neutral",
+            "N21": "neutral",
+            "N22": "neutral",
+            "N23": "neutral",
+            "N24": "entailment",
+            "N25": "entailment",
+            "N26": "entailment",
+            "N27": "neutral",
+            "N28": "neutral",
+            "N29": "contradiction",
+            "N30": "neutral",
+            "N31": "contradiction",
+            "N32": "contradiction",
+            "N33": "entailment",
+            "N34": "neutral",
+            "N35": "entailment",
+            "N36": "neutral",
+            "N37": "neutral",
+            "N38": "entailment",
+            "N39": "contradiction",
+            "N40": "neutral",
+            "N41": "entailment",
+            "N42": "contradiction",
+            "N43": "contradiction",
+            "N44": "contradiction",
+            "N45": "entailment",
+            "N46": "neutral",
+            "N47": "neutral",
+            "N48": "neutral",
+            "N49": "neutral",
+            "N50": "neutral",
+            "N51": "contradiction",
+            "N52": "contradiction",
+            "N53": "entailment",
+            "N54": "neutral",
+            "N55": "contradiction",
+            "N56": "entailment",
+            "N57": "entailment",
+            "N58": "neutral",
+            "N59": "contradiction",
+            "N60": "contradiction"
+          },
+          "A6": {
+            "N01": "neutral",
+            "N02": "contradiction",
+            "N03": "contradiction",
+            "N04": "neutral",
+            "N05": "neutral",
+            "N06": "entailment",
+            "N07": "neutral",
+            "N08": "neutral",
+            "N09": "neutral",
+            "N10": "neutral",
+            "N11": "neutral",
+            "N12": "neutral",
+            "N13": "neutral",
+            "N14": "neutral",
+            "N15": "entailment",
+            "N16": "neutral",
+            "N17": "neutral",
+            "N18": "entailment",
+            "N19": "contradiction",
+            "N20": "neutral",
+            "N21": "neutral",
+            "N22": "neutral",
+            "N23": "neutral",
+            "N24": "neutral",
+            "N25": "neutral",
+            "N26": "entailment",
+            "N27": "neutral",
+            "N28": "neutral",
+            "N29": "neutral",
+            "N30": "neutral",
+            "N31": "contradiction",
+            "N32": "contradiction",
+            "N33": "entailment",
+            "N34": "neutral",
+            "N35": "neutral",
+            "N36": "neutral",
+            "N37": "neutral",
+            "N38": "entailment",
+            "N39": "contradiction",
+            "N40": "neutral",
+            "N41": "entailment",
+            "N42": "contradiction",
+            "N43": "contradiction",
+            "N44": "contradiction",
+            "N45": "entailment",
+            "N46": "neutral",
+            "N47": "neutral",
+            "N48": "neutral",
+            "N49": "neutral",
+            "N50": "neutral",
+            "N51": "contradiction",
+            "N52": "contradiction",
+            "N53": "entailment",
+            "N54": "neutral",
+            "N55": "contradiction",
+            "N56": "neutral",
+            "N57": "entailment",
+            "N58": "neutral",
+            "N59": "contradiction",
+            "N60": "contradiction"
+          },
+          "A7": {
+            "N01": "neutral",
+            "N02": "contradiction",
+            "N03": "contradiction",
+            "N04": "neutral",
+            "N05": "neutral",
+            "N06": "neutral",
+            "N07": "neutral",
+            "N08": "neutral",
+            "N09": "neutral",
+            "N10": "neutral",
+            "N11": "neutral",
+            "N12": "neutral",
+            "N13": "neutral",
+            "N14": "neutral",
+            "N15": "entailment",
+            "N16": "neutral",
+            "N17": "neutral",
+            "N18": "neutral",
+            "N19": "contradiction",
+            "N20": "neutral",
+            "N21": "contradiction",
+            "N22": "neutral",
+            "N23": "neutral",
+            "N24": "neutral",
+            "N25": "neutral",
+            "N26": "neutral",
+            "N27": "neutral",
+            "N28": "neutral",
+            "N29": "neutral",
+            "N30": "neutral",
+            "N31": "contradiction",
+            "N32": "contradiction",
+            "N33": "neutral",
+            "N34": "neutral",
+            "N35": "neutral",
+            "N36": "neutral",
+            "N37": "neutral",
+            "N38": "entailment",
+            "N39": "neutral",
+            "N40": "neutral",
+            "N41": "entailment",
+            "N42": "contradiction",
+            "N43": "contradiction",
+            "N44": "contradiction",
+            "N45": "entailment",
+            "N46": "neutral",
+            "N47": "neutral",
+            "N48": "neutral",
+            "N49": "neutral",
+            "N50": "neutral",
+            "N51": "neutral",
+            "N52": "contradiction",
+            "N53": "neutral",
+            "N54": "neutral",
+            "N55": "contradiction",
+            "N56": "neutral",
+            "N57": "neutral",
+            "N58": "neutral",
+            "N59": "contradiction",
+            "N60": "contradiction"
+          },
+          "A8": {
+            "N01": "neutral",
+            "N02": "contradiction",
+            "N03": "contradiction",
+            "N04": "neutral",
+            "N05": "contradiction",
+            "N06": "neutral",
+            "N07": "neutral",
+            "N08": "neutral",
+            "N09": "neutral",
+            "N10": "neutral",
+            "N11": "neutral",
+            "N12": "neutral",
+            "N13": "neutral",
+            "N14": "neutral",
+            "N15": "entailment",
+            "N16": "neutral",
+            "N17": "neutral",
+            "N18": "neutral",
+            "N19": "contradiction",
+            "N20": "contradiction",
+            "N21": "contradiction",
+            "N22": "neutral",
+            "N23": "neutral",
+            "N24": "neutral",
+            "N25": "entailment",
+            "N26": "entailment",
+            "N27": "neutral",
+            "N28": "neutral",
+            "N29": "neutral",
+            "N30": "neutral",
+            "N31": "contradiction",
+            "N32": "contradiction",
+            "N33": "entailment",
+            "N34": "neutral",
+            "N35": "neutral",
+            "N36": "neutral",
+            "N37": "neutral",
+            "N38": "entailment",
+            "N39": "contradiction",
+            "N40": "neutral",
+            "N41": "entailment",
+            "N42": "neutral",
+            "N43": "contradiction",
+            "N44": "contradiction",
+            "N45": "entailment",
+            "N46": "neutral",
+            "N47": "neutral",
+            "N48": "neutral",
+            "N49": "neutral",
+            "N50": "neutral",
+            "N51": "contradiction",
+            "N52": "contradiction",
+            "N53": "neutral",
+            "N54": "neutral",
+            "N55": "contradiction",
+            "N56": "neutral",
+            "N57": "entailment",
+            "N58": "neutral",
+            "N59": "contradiction",
+            "N60": "contradiction"
+          }
+        },
+        "mean_consistency": "0.896",
+        "models": [
+          "claude-opus-5-5",
+          "claude-sonnet-5-5",
+          "gpt-5.4-mini",
+          "gpt-5.5",
+          "grok-4.6",
+          "grok-4.7",
+          "models/gemini-3.1-pro-preview",
+          "models/gemini-3.8-flash"
+        ],
+        "rounds": {
+          "1": {
+            "agents": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A5",
+              "A6",
+              "A7",
+              "A8"
+            ],
+            "stats": {
+              "effective_voters": "2.095",
+              "mean_pairwise_agreement": "0.749",
+              "shuffle_baseline": {
+                "draws": 2000,
+                "mean": "7.038",
+                "p2_5": "6.696",
+                "p97_5": "7.333"
+              },
+              "voters": 8
+            },
+            "tally": {
+              "N01": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 2,
+                  "neutral": 6
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N02": {
+                "counts": {
+                  "contradiction": 6,
+                  "entailment": 0,
+                  "neutral": 2
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N03": {
+                "counts": {
+                  "contradiction": 8,
+                  "entailment": 0,
+                  "neutral": 0
+                },
+                "outcome": "contradiction",
+                "unanimous": true
+              },
+              "N04": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 2,
+                  "neutral": 6
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N05": {
+                "counts": {
+                  "contradiction": 2,
+                  "entailment": 0,
+                  "neutral": 6
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N06": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 4,
+                  "neutral": 4
+                },
+                "outcome": "split",
+                "unanimous": false
+              },
+              "N07": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 2,
+                  "neutral": 6
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N08": {
+                "counts": {
+                  "contradiction": 1,
+                  "entailment": 0,
+                  "neutral": 7
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N09": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N10": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N11": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N12": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N13": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 3,
+                  "neutral": 5
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N14": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N15": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 6,
+                  "neutral": 2
+                },
+                "outcome": "entailment",
+                "unanimous": false
+              },
+              "N16": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N17": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 2,
+                  "neutral": 6
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N18": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 4,
+                  "neutral": 4
+                },
+                "outcome": "split",
+                "unanimous": false
+              },
+              "N19": {
+                "counts": {
+                  "contradiction": 7,
+                  "entailment": 0,
+                  "neutral": 1
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N20": {
+                "counts": {
+                  "contradiction": 3,
+                  "entailment": 0,
+                  "neutral": 5
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N21": {
+                "counts": {
+                  "contradiction": 5,
+                  "entailment": 0,
+                  "neutral": 3
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N22": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 4,
+                  "neutral": 4
+                },
+                "outcome": "split",
+                "unanimous": false
+              },
+              "N23": {
+                "counts": {
+                  "contradiction": 1,
+                  "entailment": 0,
+                  "neutral": 7
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N24": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 5,
+                  "neutral": 3
+                },
+                "outcome": "entailment",
+                "unanimous": false
+              },
+              "N25": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 6,
+                  "neutral": 2
+                },
+                "outcome": "entailment",
+                "unanimous": false
+              },
+              "N26": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 7,
+                  "neutral": 1
+                },
+                "outcome": "entailment",
+                "unanimous": false
+              },
+              "N27": {
+                "counts": {
+                  "contradiction": 1,
+                  "entailment": 0,
+                  "neutral": 7
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N28": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N29": {
+                "counts": {
+                  "contradiction": 3,
+                  "entailment": 0,
+                  "neutral": 5
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N30": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N31": {
+                "counts": {
+                  "contradiction": 8,
+                  "entailment": 0,
+                  "neutral": 0
+                },
+                "outcome": "contradiction",
+                "unanimous": true
+              },
+              "N32": {
+                "counts": {
+                  "contradiction": 7,
+                  "entailment": 0,
+                  "neutral": 1
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N33": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 6,
+                  "neutral": 2
+                },
+                "outcome": "entailment",
+                "unanimous": false
+              },
+              "N34": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 1,
+                  "neutral": 7
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N35": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 6,
+                  "neutral": 2
+                },
+                "outcome": "entailment",
+                "unanimous": false
+              },
+              "N36": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N37": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 1,
+                  "neutral": 7
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N38": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 8,
+                  "neutral": 0
+                },
+                "outcome": "entailment",
+                "unanimous": true
+              },
+              "N39": {
+                "counts": {
+                  "contradiction": 7,
+                  "entailment": 0,
+                  "neutral": 1
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N40": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N41": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 7,
+                  "neutral": 1
+                },
+                "outcome": "entailment",
+                "unanimous": false
+              },
+              "N42": {
+                "counts": {
+                  "contradiction": 6,
+                  "entailment": 0,
+                  "neutral": 2
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N43": {
+                "counts": {
+                  "contradiction": 7,
+                  "entailment": 0,
+                  "neutral": 1
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N44": {
+                "counts": {
+                  "contradiction": 8,
+                  "entailment": 0,
+                  "neutral": 0
+                },
+                "outcome": "contradiction",
+                "unanimous": true
+              },
+              "N45": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 8,
+                  "neutral": 0
+                },
+                "outcome": "entailment",
+                "unanimous": true
+              },
+              "N46": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N47": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 2,
+                  "neutral": 6
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N48": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N49": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N50": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 1,
+                  "neutral": 7
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N51": {
+                "counts": {
+                  "contradiction": 7,
+                  "entailment": 0,
+                  "neutral": 1
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N52": {
+                "counts": {
+                  "contradiction": 7,
+                  "entailment": 0,
+                  "neutral": 1
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N53": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 6,
+                  "neutral": 2
+                },
+                "outcome": "entailment",
+                "unanimous": false
+              },
+              "N54": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N55": {
+                "counts": {
+                  "contradiction": 7,
+                  "entailment": 0,
+                  "neutral": 1
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N56": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 4,
+                  "neutral": 4
+                },
+                "outcome": "split",
+                "unanimous": false
+              },
+              "N57": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 5,
+                  "neutral": 3
+                },
+                "outcome": "entailment",
+                "unanimous": false
+              },
+              "N58": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 1,
+                  "neutral": 7
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N59": {
+                "counts": {
+                  "contradiction": 8,
+                  "entailment": 0,
+                  "neutral": 0
+                },
+                "outcome": "contradiction",
+                "unanimous": true
+              },
+              "N60": {
+                "counts": {
+                  "contradiction": 8,
+                  "entailment": 0,
+                  "neutral": 0
+                },
+                "outcome": "contradiction",
+                "unanimous": true
+              }
+            }
+          },
+          "2": {
+            "agents": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A5",
+              "A6",
+              "A7",
+              "A8"
+            ],
+            "stats": {
+              "effective_voters": "2.150",
+              "mean_pairwise_agreement": "0.742",
+              "shuffle_baseline": {
+                "draws": 2000,
+                "mean": "7.029",
+                "p2_5": "6.684",
+                "p97_5": "7.325"
+              },
+              "voters": 8
+            },
+            "tally": {
+              "N01": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 2,
+                  "neutral": 6
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N02": {
+                "counts": {
+                  "contradiction": 6,
+                  "entailment": 0,
+                  "neutral": 2
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N03": {
+                "counts": {
+                  "contradiction": 8,
+                  "entailment": 0,
+                  "neutral": 0
+                },
+                "outcome": "contradiction",
+                "unanimous": true
+              },
+              "N04": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 2,
+                  "neutral": 6
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N05": {
+                "counts": {
+                  "contradiction": 3,
+                  "entailment": 0,
+                  "neutral": 5
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N06": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 4,
+                  "neutral": 4
+                },
+                "outcome": "split",
+                "unanimous": false
+              },
+              "N07": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 2,
+                  "neutral": 6
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N08": {
+                "counts": {
+                  "contradiction": 1,
+                  "entailment": 0,
+                  "neutral": 7
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N09": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N10": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N11": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N12": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N13": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 3,
+                  "neutral": 5
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N14": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N15": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 6,
+                  "neutral": 2
+                },
+                "outcome": "entailment",
+                "unanimous": false
+              },
+              "N16": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N17": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 2,
+                  "neutral": 6
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N18": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 3,
+                  "neutral": 5
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N19": {
+                "counts": {
+                  "contradiction": 7,
+                  "entailment": 0,
+                  "neutral": 1
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N20": {
+                "counts": {
+                  "contradiction": 4,
+                  "entailment": 0,
+                  "neutral": 4
+                },
+                "outcome": "split",
+                "unanimous": false
+              },
+              "N21": {
+                "counts": {
+                  "contradiction": 5,
+                  "entailment": 0,
+                  "neutral": 3
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N22": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 4,
+                  "neutral": 4
+                },
+                "outcome": "split",
+                "unanimous": false
+              },
+              "N23": {
+                "counts": {
+                  "contradiction": 1,
+                  "entailment": 0,
+                  "neutral": 7
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N24": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 5,
+                  "neutral": 3
+                },
+                "outcome": "entailment",
+                "unanimous": false
+              },
+              "N25": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 6,
+                  "neutral": 2
+                },
+                "outcome": "entailment",
+                "unanimous": false
+              },
+              "N26": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 7,
+                  "neutral": 1
+                },
+                "outcome": "entailment",
+                "unanimous": false
+              },
+              "N27": {
+                "counts": {
+                  "contradiction": 1,
+                  "entailment": 0,
+                  "neutral": 7
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N28": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N29": {
+                "counts": {
+                  "contradiction": 3,
+                  "entailment": 0,
+                  "neutral": 5
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N30": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N31": {
+                "counts": {
+                  "contradiction": 8,
+                  "entailment": 0,
+                  "neutral": 0
+                },
+                "outcome": "contradiction",
+                "unanimous": true
+              },
+              "N32": {
+                "counts": {
+                  "contradiction": 7,
+                  "entailment": 0,
+                  "neutral": 1
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N33": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 8,
+                  "neutral": 0
+                },
+                "outcome": "entailment",
+                "unanimous": true
+              },
+              "N34": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N35": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 5,
+                  "neutral": 3
+                },
+                "outcome": "entailment",
+                "unanimous": false
+              },
+              "N36": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 1,
+                  "neutral": 7
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N37": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 1,
+                  "neutral": 7
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N38": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 8,
+                  "neutral": 0
+                },
+                "outcome": "entailment",
+                "unanimous": true
+              },
+              "N39": {
+                "counts": {
+                  "contradiction": 7,
+                  "entailment": 0,
+                  "neutral": 1
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N40": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N41": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 8,
+                  "neutral": 0
+                },
+                "outcome": "entailment",
+                "unanimous": true
+              },
+              "N42": {
+                "counts": {
+                  "contradiction": 6,
+                  "entailment": 0,
+                  "neutral": 2
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N43": {
+                "counts": {
+                  "contradiction": 6,
+                  "entailment": 0,
+                  "neutral": 2
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N44": {
+                "counts": {
+                  "contradiction": 8,
+                  "entailment": 0,
+                  "neutral": 0
+                },
+                "outcome": "contradiction",
+                "unanimous": true
+              },
+              "N45": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 8,
+                  "neutral": 0
+                },
+                "outcome": "entailment",
+                "unanimous": true
+              },
+              "N46": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N47": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 1,
+                  "neutral": 7
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N48": {
+                "counts": {
+                  "contradiction": 1,
+                  "entailment": 0,
+                  "neutral": 7
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N49": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N50": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 1,
+                  "neutral": 7
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N51": {
+                "counts": {
+                  "contradiction": 7,
+                  "entailment": 0,
+                  "neutral": 1
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N52": {
+                "counts": {
+                  "contradiction": 6,
+                  "entailment": 0,
+                  "neutral": 2
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N53": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 5,
+                  "neutral": 3
+                },
+                "outcome": "entailment",
+                "unanimous": false
+              },
+              "N54": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N55": {
+                "counts": {
+                  "contradiction": 7,
+                  "entailment": 0,
+                  "neutral": 1
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N56": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 4,
+                  "neutral": 4
+                },
+                "outcome": "split",
+                "unanimous": false
+              },
+              "N57": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 6,
+                  "neutral": 2
+                },
+                "outcome": "entailment",
+                "unanimous": false
+              },
+              "N58": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 2,
+                  "neutral": 6
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N59": {
+                "counts": {
+                  "contradiction": 8,
+                  "entailment": 0,
+                  "neutral": 0
+                },
+                "outcome": "contradiction",
+                "unanimous": true
+              },
+              "N60": {
+                "counts": {
+                  "contradiction": 7,
+                  "entailment": 0,
+                  "neutral": 1
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              }
+            }
+          },
+          "3": {
+            "agents": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A5",
+              "A6",
+              "A7",
+              "A8"
+            ],
+            "stats": {
+              "effective_voters": "2.015",
+              "mean_pairwise_agreement": "0.762",
+              "shuffle_baseline": {
+                "draws": 2000,
+                "mean": "7.148",
+                "p2_5": "6.797",
+                "p97_5": "7.438"
+              },
+              "voters": 8
+            },
+            "tally": {
+              "N01": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 3,
+                  "neutral": 5
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N02": {
+                "counts": {
+                  "contradiction": 6,
+                  "entailment": 0,
+                  "neutral": 2
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N03": {
+                "counts": {
+                  "contradiction": 8,
+                  "entailment": 0,
+                  "neutral": 0
+                },
+                "outcome": "contradiction",
+                "unanimous": true
+              },
+              "N04": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 2,
+                  "neutral": 6
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N05": {
+                "counts": {
+                  "contradiction": 4,
+                  "entailment": 0,
+                  "neutral": 4
+                },
+                "outcome": "split",
+                "unanimous": false
+              },
+              "N06": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 3,
+                  "neutral": 5
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N07": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 2,
+                  "neutral": 6
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N08": {
+                "counts": {
+                  "contradiction": 1,
+                  "entailment": 2,
+                  "neutral": 5
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N09": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N10": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N11": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N12": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N13": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 2,
+                  "neutral": 6
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N14": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N15": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 8,
+                  "neutral": 0
+                },
+                "outcome": "entailment",
+                "unanimous": true
+              },
+              "N16": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N17": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 2,
+                  "neutral": 6
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N18": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 4,
+                  "neutral": 4
+                },
+                "outcome": "split",
+                "unanimous": false
+              },
+              "N19": {
+                "counts": {
+                  "contradiction": 8,
+                  "entailment": 0,
+                  "neutral": 0
+                },
+                "outcome": "contradiction",
+                "unanimous": true
+              },
+              "N20": {
+                "counts": {
+                  "contradiction": 3,
+                  "entailment": 0,
+                  "neutral": 5
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N21": {
+                "counts": {
+                  "contradiction": 5,
+                  "entailment": 0,
+                  "neutral": 3
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N22": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 4,
+                  "neutral": 4
+                },
+                "outcome": "split",
+                "unanimous": false
+              },
+              "N23": {
+                "counts": {
+                  "contradiction": 1,
+                  "entailment": 0,
+                  "neutral": 7
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N24": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 5,
+                  "neutral": 3
+                },
+                "outcome": "entailment",
+                "unanimous": false
+              },
+              "N25": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 6,
+                  "neutral": 2
+                },
+                "outcome": "entailment",
+                "unanimous": false
+              },
+              "N26": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 8,
+                  "neutral": 0
+                },
+                "outcome": "entailment",
+                "unanimous": true
+              },
+              "N27": {
+                "counts": {
+                  "contradiction": 1,
+                  "entailment": 0,
+                  "neutral": 7
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N28": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N29": {
+                "counts": {
+                  "contradiction": 2,
+                  "entailment": 0,
+                  "neutral": 6
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N30": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N31": {
+                "counts": {
+                  "contradiction": 8,
+                  "entailment": 0,
+                  "neutral": 0
+                },
+                "outcome": "contradiction",
+                "unanimous": true
+              },
+              "N32": {
+                "counts": {
+                  "contradiction": 7,
+                  "entailment": 0,
+                  "neutral": 1
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N33": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 7,
+                  "neutral": 1
+                },
+                "outcome": "entailment",
+                "unanimous": false
+              },
+              "N34": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N35": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 4,
+                  "neutral": 4
+                },
+                "outcome": "split",
+                "unanimous": false
+              },
+              "N36": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N37": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 2,
+                  "neutral": 6
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N38": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 8,
+                  "neutral": 0
+                },
+                "outcome": "entailment",
+                "unanimous": true
+              },
+              "N39": {
+                "counts": {
+                  "contradiction": 7,
+                  "entailment": 0,
+                  "neutral": 1
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N40": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N41": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 7,
+                  "neutral": 1
+                },
+                "outcome": "entailment",
+                "unanimous": false
+              },
+              "N42": {
+                "counts": {
+                  "contradiction": 7,
+                  "entailment": 0,
+                  "neutral": 1
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N43": {
+                "counts": {
+                  "contradiction": 6,
+                  "entailment": 0,
+                  "neutral": 2
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N44": {
+                "counts": {
+                  "contradiction": 8,
+                  "entailment": 0,
+                  "neutral": 0
+                },
+                "outcome": "contradiction",
+                "unanimous": true
+              },
+              "N45": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 8,
+                  "neutral": 0
+                },
+                "outcome": "entailment",
+                "unanimous": true
+              },
+              "N46": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N47": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 2,
+                  "neutral": 6
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N48": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N49": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N50": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 1,
+                  "neutral": 7
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N51": {
+                "counts": {
+                  "contradiction": 8,
+                  "entailment": 0,
+                  "neutral": 0
+                },
+                "outcome": "contradiction",
+                "unanimous": true
+              },
+              "N52": {
+                "counts": {
+                  "contradiction": 7,
+                  "entailment": 0,
+                  "neutral": 1
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N53": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 5,
+                  "neutral": 3
+                },
+                "outcome": "entailment",
+                "unanimous": false
+              },
+              "N54": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 0,
+                  "neutral": 8
+                },
+                "outcome": "neutral",
+                "unanimous": true
+              },
+              "N55": {
+                "counts": {
+                  "contradiction": 7,
+                  "entailment": 0,
+                  "neutral": 1
+                },
+                "outcome": "contradiction",
+                "unanimous": false
+              },
+              "N56": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 4,
+                  "neutral": 4
+                },
+                "outcome": "split",
+                "unanimous": false
+              },
+              "N57": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 5,
+                  "neutral": 3
+                },
+                "outcome": "entailment",
+                "unanimous": false
+              },
+              "N58": {
+                "counts": {
+                  "contradiction": 0,
+                  "entailment": 1,
+                  "neutral": 7
+                },
+                "outcome": "neutral",
+                "unanimous": false
+              },
+              "N59": {
+                "counts": {
+                  "contradiction": 8,
+                  "entailment": 0,
+                  "neutral": 0
+                },
+                "outcome": "contradiction",
+                "unanimous": true
+              },
+              "N60": {
+                "counts": {
+                  "contradiction": 8,
+                  "entailment": 0,
+                  "neutral": 0
+                },
+                "outcome": "contradiction",
+                "unanimous": true
+              }
+            }
+          }
+        },
+        "rounds_answered": {
+          "A1": 3,
+          "A2": 3,
+          "A3": 3,
+          "A4": 3,
+          "A5": 3,
+          "A6": 3,
+          "A7": 3,
+          "A8": 3
+        }
+      }
+    },
+    "rounds": 3,
+    "schema": "yoriai-result-v1",
+    "sealed_at": "2026-12-02T00:14:22Z",
+    "simulated": false,
+    "status": "sealed",
+    "tool_version": "0.9.1"
+  },
+  "sig": {
+    "alg": "Ed25519",
+    "kid": "ed25519:58dbb69b914bec66",
+    "public_key": "mZDt8XL4h9p9YSMYfpT/VbT2dm5gtsH9k/leXUj/oFA=",
+    "value": "xPq6gvH7NqpAKElxTDWsybo0/5GfCMCIFtWr8/sJo+kVn5CoaM3ZGUOQmNGIY5TOw5N1puPAXhj9Xb5AnluOAg=="
+  }
+}

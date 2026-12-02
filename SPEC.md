@@ -8,6 +8,8 @@ Words: MUST and MUST NOT are normative. "Sorted" always means sorted by Unicode 
 
 Revision of 2026-12-02 (YORIAI 0.9.0): sections 5a and 5b and the outputs `item_baseline`, `effective_voters_answered` and `abstain_rate` are added. No earlier output changes.
 
+Second revision of 2026-12-02: section 9 now covers records that put one question per call and records whose definition has no abstain option; sections 9a (the index of an issue, `yoriai-index-v3`) and 9b (comparisons with known answers) are added. No output of sections 1 to 8 changes.
+
 ## 1. Input
 
 ```json
@@ -155,7 +157,26 @@ A YORIAI council record is a folder that anyone can recompute. It holds:
 
 Envelopes are `{"payload": ..., "sig": {"alg": "Ed25519", "kid": "ed25519:<first 16 hex of SHA-256(public key)>", "public_key": "<base64>", "value": "<base64>"}}`. The signature covers the canonical bytes of the payload: JSON with sorted keys, no spaces, UTF-8, ASCII keys (an RFC 8785 subset). Ballots are committed with a Merkle root: leaves are the sorted SHA-256 hex of each canonical ballot, leaf = H(0x00 || leaf), node = H(0x01 || left || right), an odd node is promoted.
 
+Within a record, questions are taken in the order of `definition.json`, labels in the order of its options (abstain options left out), and voters in sorted order.
+
+A definition MAY set `ask` to `each_item`: each question is then put to each voter in its own call. `raw/` holds every call's reply (`item_calls`), and the verifier reads each question's vote and reason again from that question's own reply.
+
+A definition MAY have no abstain option, as in a benchmark with fixed labels. A voter's majority over the rounds (`majority_votes`) is then `null` on a question where no option won more than half of the rounds. `null` is no answer everywhere: k zeros in section 2, no label in the tally, and left out of every agreement.
+
 `python/yoriai_verify.py <folder>` checks all of it and prints `VERIFY_ALL_PASS`.
+
+## 9a. The index of an issue (yoriai-index-v3)
+
+The `index.json` of an issue is computed from the sealed record alone (`result.json`, `roster.json`, `definition.json`), so `python/yoriai_index.py verify` and `check-live` recompute every value. Besides the sealed numbers (`effective_voters`, `shuffle_baseline`, `mean_pairwise_agreement`) it holds:
+
+- `item_baseline`: section 5a on the record's `majority_votes`, with the seed text `yoriai-index-v2|<election id>` (so the random stream starts from `yoriai-index-v2|<election id>|item`). `reading` is `below`, `within` or `above` its 95% range.
+- `question_bootstrap` (yoriai-question-bootstrap-v1): how far the number moves with the choice of questions. With n questions and one random stream as in section 5 from the seed text `yoriai-index-v3|<election id>|questions`, one draw takes `below(n)` n times and picks those questions (a question picked twice counts twice), then computes effective voters (section 3) of the majority votes on the picked questions. Run 1000 draws and sort the values ascending: `mean` is their left-to-right sum / 1000, `p2_5` the value at index 25, `p97_5` the value at index 974, and `draws` is 1000.
+- `within_company_agreement`, `cross_company_agreement`, `matrix`: for each pair of voters, the share of the questions both answered (neither abstains nor is `null`) on which their majority votes are the same. The first two are the left-to-right means over the pairs (a < b) from one company and from different companies.
+- `company_test` (yoriai-company-permutation-v1): do models of one company agree more than chance? The gap is `within_company_agreement` minus `cross_company_agreement`. The company labels of the voters (in sorted voter order) are dealt out again: all n! orderings of the label list when n!, for n voters, is at most 50,000 (`method` `exact`), otherwise 20,000 shuffles of the original list with the Fisher-Yates of section 5, one random stream from the seed text `yoriai-index-v3|<election id>|company` (`method` `random`). A deal that leaves no pair within a company or no pair across companies is skipped. `p` is the share of the remaining deals (`deals`) whose gap is at least the real gap minus 10^-12. There is no `company_test` when the real labels give no pair within a company or no pair across companies.
+
+## 9b. Comparisons with known answers (yoriai-compare-v2)
+
+A comparison is computed from a sealed record whose questions carry known answers, and is signed by the record's officer key (`compare.json`, an envelope as in section 9). `python/yoriai_compare.py check --out <folder>` runs the record's own verifier, recomputes the comparison from the signed ballots, and checks the signature. Each round's block, and the block of the majority over the rounds, is the measurement of sections 1 to 6a with the judges' labels as `votes` and the known answers as `gold`, with the seed text `yoriai-compare-v2|<election id>|round<r>` for round r and `yoriai-compare-v2|<election id>|majority` for the majority. The bootstraps, the company permutation of error correlations and the comparison with a crowd of annotators are fixed by `python/yoriai_compare.py`, not by this document. Every sum there also runs left to right. [`records/compare-chaosnli-mnli-60-std/`](records/compare-chaosnli-mnli-60-std/) is the first one.
 
 ## 10. What it does not claim
 

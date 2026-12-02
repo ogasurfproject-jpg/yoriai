@@ -141,7 +141,7 @@ def vote_vector(votes, defn):
     vec = []
     for i in item_ids(defn):
         v = votes[i]
-        if v in abst or k < 2:
+        if v in abst or k < 2 or v not in real:
             vec.extend([0.0] * k)
         else:
             vec.extend([(1.0 - 1.0 / k) if o == v else (-1.0 / k) for o in real])
@@ -186,60 +186,66 @@ def shuffle_baseline(votes_list, defn, seed_text, draws=ac.BASELINE_DRAWS, metho
 
 
 def item_baseline(votes_list, defn, seed_text, draws=ac.BASELINE_DRAWS):
-    """Each question keeps its own answers; which voter gave which of them is dealt out at random.
-    This is what the questions alone explain. The random stream is seeded with seed_text + "|item"
-    (yoriai-measure-v2, section 5a). The record of a council does not hold this number; measure() adds it."""
+    """yoriai-item-baseline-v1: each question keeps its own answers, which are dealt out among the voters at random
+    (Fisher-Yates per question, questions in order, voters in order, one CtrRng seeded with seed + "|item").
+    Questions that everyone answers alike stay alike, so this is what the questions alone explain."""
     ids = item_ids(defn)
     rng = CtrRng(seed_text + "|item")
-    n = len(votes_list)
     vals = []
     for _ in range(draws):
-        cols = [_shuffle_v2(rng, [v[i] for v in votes_list]) for i in ids]
-        dealt = [{i: cols[t][k] for t, i in enumerate(ids)} for k in range(n)]
-        vals.append(effective_voters(dealt, defn, MEASURE_V2))
+        rows = [dict(v) for v in votes_list]
+        for i in ids:
+            col = _shuffle_v2(rng, [r[i] for r in rows])
+            for r, c in zip(rows, col):
+                r[i] = c
+        vals.append(effective_voters(rows, defn, MEASURE_V2))
     vals.sort()
-    return {"mean": fmt(_lsum(vals) / draws), "p2_5": fmt(vals[int(0.025 * draws)]),
-            "p97_5": fmt(vals[int(0.975 * draws) - 1]), "draws": draws}
+    return {"mean": fmt(_lsum(vals) / draws), "p2_5": fmt(vals[int(0.025 * draws)]), "p97_5": fmt(vals[int(0.975 * draws) - 1]), "draws": draws}
 
 
 def effective_voters_answered(votes_list, defn):
-    """Effective voters with each pair of voters compared only on the questions both answered
-    (yoriai-measure-v2, section 5b). Abstentions take no part instead of counting as zero vectors.
-    Voters who answered nothing are left out; a pair with no question in common counts as 0."""
+    """Effective voters with each pair compared only on the questions both answered (abstentions do not count as a
+    difference). Pairs with no question in common count as unrelated (0)."""
+    opts = option_ids(defn)
     abst = set(abstain_ids(defn))
-    real = [o for o in option_ids(defn) if o not in abst]
+    real = [o for o in opts if o not in abst]
     k = len(real)
     ids = item_ids(defn)
-    rows = []
-    for v in votes_list:
-        blocks = [None if (v[i] in abst or k < 2) else [(1.0 - 1.0 / k) if o == v[i] else (-1.0 / k) for o in real] for i in ids]
-        if any(b is not None for b in blocks):
-            rows.append(blocks)
+
+    def block(v):
+        if v in abst or k < 2 or v not in real:
+            return None
+        return [(1.0 - 1.0 / k) if o == v else (-1.0 / k) for o in real]
+
+    rows = [[block(v[i]) for i in ids] for v in votes_list]
+    rows = [r for r in rows if any(b is not None for b in r)]
     n = len(rows)
     if n == 0:
         return 0.0
     tot = 0.0
     for a in range(n):
         for b in range(n):
-            dot = na = nb = 0.0
+            dot = 0.0
+            na = 0.0
+            nb = 0.0
             for x, y in zip(rows[a], rows[b]):
                 if x is None or y is None:
                     continue
-                for p, q in zip(x, y):
-                    dot = dot + p * q
-                    na = na + p * p
-                    nb = nb + q * q
+                for u in range(k):
+                    dot = dot + x[u] * y[u]
+                    na = na + x[u] * x[u]
+                    nb = nb + y[u] * y[u]
             c = dot / (math.sqrt(na) * math.sqrt(nb)) if na > 0 and nb > 0 else 0.0
             tot = tot + c * c
     return (n * n) / tot
 
 
 def abstain_rate(votes_list, defn):
-    """Share of (voter, question) cells that are abstentions (a missing vote counts as one)."""
     abst = set(abstain_ids(defn))
     ids = item_ids(defn)
-    cells = len(votes_list) * len(ids)
-    return sum(1 for v in votes_list for i in ids if v[i] in abst) / cells if cells else 0.0
+    if not votes_list or not ids:
+        return 0.0
+    return sum(1 for v in votes_list for i in ids if v[i] in abst) / (len(votes_list) * len(ids))
 
 
 def panel_stats(votes_list, defn, seed_text, method=None):
@@ -275,7 +281,8 @@ def tally(votes_list, defn):
 
 
 def majority_vote(round_votes, defn):
-    """Per item: the option chosen in more than half of the rounds; otherwise the abstain option."""
+    """Per item: the option chosen in more than half of the rounds; otherwise the abstain option, or None (no majority)
+    when the definition has no abstain option. A None vote counts as no answer in every measure."""
     abst = abstain_ids(defn)
     fallback = abst[0] if abst else None
     out = {}
@@ -336,6 +343,8 @@ def check_definition(defn):
     it = [i.get("id") for i in defn.get("items", [])]
     if not it or len(set(it)) != len(it):
         p.append("items need unique ids")
+    if defn.get("ask") not in (None, "batch", "each_item"):
+        p.append("ask must be batch or each_item")
     if defn.get("critical"):
         banned = ("合格", "不合格", "採用", "不採用", "可", "否", "承認", "却下", "accept", "reject", "approve", "deny")
         for o in defn.get("options", []):

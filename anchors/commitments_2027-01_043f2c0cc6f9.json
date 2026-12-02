@@ -1,0 +1,17 @@
+{
+  "note": "Merkle root of the sorted code hashes (leaf = H(0x00||x), node = H(0x01||l||r)). The hashes themselves are published after the close.",
+  "panel": "2027-01",
+  "schema": "yoriai-human-commitments-v1",
+  "streams": {
+    "invite": {
+      "ballots_allowed": 30,
+      "codes": 30,
+      "merkle_root": "384bdba3c3eb6a90e52d196e3009e4f4c1186e57fd31558d97dede679d4d8952"
+    },
+    "public": {
+      "ballots_allowed": 30,
+      "codes": 30,
+      "merkle_root": "68fce562b9ae41a202b359e2eb920b1d69bfb84925ea976346cd6c7d7f9a05ac"
+    }
+  }
+}
