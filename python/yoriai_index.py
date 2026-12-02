@@ -16,6 +16,7 @@ Standard library only.
 import argparse
 import html as H
 import json
+import math
 import os
 import re
 import shutil
@@ -76,6 +77,12 @@ def _load(p):
         return json.load(f)
 
 
+def _answered(v, abst):
+    """A vote is an answer unless it abstains or is missing. A missing vote (None) is a model's majority over the
+    rounds when no option won more than half of them in a definition without an abstain option."""
+    return v is not None and v not in abst
+
+
 def mean(xs):
     return yc._lsum(xs) / len(xs) if xs else None
 
@@ -99,6 +106,62 @@ def item_baseline(rows, defn, seed_text, draws=2000):
     return {"mean": yc.fmt(yc._lsum(vals) / draws), "p2_5": yc.fmt(vals[int(0.025 * draws)]), "p97_5": yc.fmt(vals[int(0.975 * draws) - 1]), "draws": draws}
 
 
+def question_bootstrap(rows, defn, seed_text, draws=1000):
+    """How far the number moves with the choice of questions (yoriai-question-bootstrap-v1): the same number of questions
+    is drawn again with replacement, and the effective voters computed on every draw. Written from primitives every
+    sealed record's core already has (CtrRng, effective_voters), so an older record recomputes it the same way."""
+    ids = yc.item_ids(defn)
+    n = len(ids)
+    rng = yc.CtrRng(seed_text + "|questions")
+    d = dict(defn)
+    d["items"] = [{"id": "B%03d" % k} for k in range(n)]
+    vals = []
+    for _ in range(draws):
+        pick = [ids[rng.below(n)] for _ in range(n)]
+        vals.append(yc.effective_voters([{"B%03d" % k: r[q] for k, q in enumerate(pick)} for r in rows], d, yc.MEASURE_V2))
+    vals.sort()
+    return {"mean": yc.fmt(yc._lsum(vals) / draws), "p2_5": yc.fmt(vals[int(0.025 * draws)]), "p97_5": yc.fmt(vals[int(0.975 * draws) - 1]), "draws": draws}
+
+
+def company_test(mv, roster, defn, seed_text, max_exact=50000, draws=20000):
+    """Do models of one company agree more than chance? The company labels are dealt out again over the models, every
+    way when there are few models and at random otherwise; p is the share of deals whose same-company minus
+    other-company agreement is at least the real one (yoriai-company-permutation-v1)."""
+    import itertools
+    abst = set(yc.abstain_ids(defn))
+    ids = yc.item_ids(defn)
+    agents = sorted(mv)
+    ag = []
+    for x in range(len(agents)):
+        for y in range(x + 1, len(agents)):
+            both = [i for i in ids if _answered(mv[agents[x]].get(i), abst) and _answered(mv[agents[y]].get(i), abst)]
+            if both:
+                ag.append((x, y, sum(1 for i in both if mv[agents[x]][i] == mv[agents[y]][i]) / len(both)))
+    lab = [roster[a]["provider"] for a in agents]
+
+    def gap(lb):
+        w = [v for x, y, v in ag if lb[x] == lb[y]]
+        c = [v for x, y, v in ag if lb[x] != lb[y]]
+        return yc._lsum(w) / len(w) - yc._lsum(c) / len(c) if w and c else None
+    g0 = gap(lab)
+    if g0 is None:
+        return None
+    if math.factorial(len(lab)) <= max_exact:
+        deals, method = itertools.permutations(lab), "exact"
+    else:
+        rng = yc.CtrRng(seed_text + "|company")
+        deals, method = (yc._shuffle_v2(rng, lab) for _ in range(draws)), "random"
+    tot = hit = 0
+    for lb in deals:
+        h = gap(list(lb))
+        if h is None:
+            continue
+        tot += 1
+        if h >= g0 - 1e-12:
+            hit += 1
+    return {"gap": yc.fmt(g0), "p": yc.fmt(hit / tot), "method": method, "deals": tot}
+
+
 def reading(ev, ib):
     """below: the voters group more than the questions alone explain; within: the questions explain it; above: more spread."""
     if ev is None or not ib:
@@ -120,7 +183,7 @@ def build_index(pub):
     tally = P["majority"]["tally"]
 
     def agree(a, b):
-        both = [i for i in ids if mv[a].get(i) not in abst and mv[b].get(i) not in abst]
+        both = [i for i in ids if _answered(mv[a].get(i), abst) and _answered(mv[b].get(i), abst)]
         return (sum(1 for i in both if mv[a][i] == mv[b][i]) / len(both)) if both else None
 
     matrix, within, cross = {}, [], []
@@ -133,10 +196,10 @@ def build_index(pub):
                 (within if roster[a]["provider"] == roster[b]["provider"] else cross).append(v)
     per_model = []
     for a in agents:
-        decided = [i for i in ids if tally[i]["outcome"] not in abst and tally[i]["outcome"] != "split" and mv[a].get(i) not in abst]
+        decided = [i for i in ids if tally[i]["outcome"] not in abst and tally[i]["outcome"] not in ("split", "none") and _answered(mv[a].get(i), abst)]
         with_major = (sum(1 for i in decided if mv[a][i] == tally[i]["outcome"]) / len(decided)) if decided else None
         per_model.append({"agent_id": a, "provider": roster[a]["provider"], "model": roster[a]["model_requested"],
-                          "abstained": sum(1 for i in ids if mv[a].get(i) in abst),
+                          "abstained": sum(1 for i in ids if not _answered(mv[a].get(i), abst)),
                           "agrees_with_majority": yc.fmt(with_major) if with_major is not None else None,
                           "same_vote_every_round": P["consistency"].get(a)})
     st = P["majority"].get("stats") or {}
@@ -148,15 +211,18 @@ def build_index(pub):
                           "counts": {labels.get(o, o): c for o, c in t["counts"].items() if c}, "unanimous": bool(t.get("unanimous"))})
     w, c = mean(within), mean(cross)
     rows = [mv[a] for a in agents]
-    ib = item_baseline(rows, defn, "yoriai-index-v2|" + R["election_id"]) if R.get("measure_method") == yc.MEASURE_V2 else None
+    v2 = R.get("measure_method") == yc.MEASURE_V2
+    ib = item_baseline(rows, defn, "yoriai-index-v2|" + R["election_id"]) if v2 else None
+    qb = question_bootstrap(rows, defn, "yoriai-index-v3|" + R["election_id"]) if v2 else None
     cells = [rows[k][i] for k in range(len(rows)) for i in ids]
     return {
-        "schema": "yoriai-index-v2", "election_id": R["election_id"], "title": defn["title"], "sealed_at": R["sealed_at"],
+        "schema": "yoriai-index-v3", "election_id": R["election_id"], "title": defn["title"], "sealed_at": R["sealed_at"],
         "measure_method": R.get("measure_method"), "rounds": R["rounds"],
         "providers": sorted(set(roster[a]["provider"] for a in agents)), "voters": len(agents),
         "effective_voters": st.get("effective_voters"), "shuffle_baseline": st.get("shuffle_baseline"),
-        "item_baseline": ib, "reading": reading(st.get("effective_voters"), ib),
-        "abstain_rate": yc.fmt(sum(1 for v in cells if v in abst) / len(cells)) if cells else None,
+        "item_baseline": ib, "reading": reading(st.get("effective_voters"), ib), "question_bootstrap": qb,
+        "company_test": company_test(mv, roster, defn, "yoriai-index-v3|" + R["election_id"]),
+        "abstain_rate": yc.fmt(sum(1 for v in cells if not _answered(v, abst)) / len(cells)) if cells else None,
         "mean_pairwise_agreement": st.get("mean_pairwise_agreement"),
         "within_company_agreement": yc.fmt(w) if w is not None else None,
         "cross_company_agreement": yc.fmt(c) if c is not None else None,
@@ -212,7 +278,7 @@ def show(v):
 
 
 CORRECTIONS = {
-    "2026-12": "第 1 号の告知(2026-12-01)で、6.184 を「それぞれが自分で考えていたら約 6 人分」と書いたのは誤りでした。6.184 は、各モデルが自分の答えの配分のまま問いの中身と無関係に答えた場合の値です。本当に独立に考える人どうしでも、誰が考えても同じ答えになる問いがあれば数字は小さくなります。このページには、問いの難しさを保った基準を足しました(2026-12-02)。",
+    "2026-12": "第 1 号の告知(2026-12-01)で、6.184 を「それぞれが自分で考えていたら約 6 人分」と書いたのは誤りでした。6.184 は、各モデルが自分の答えの配分のまま問いの中身と無関係に答えた場合の値です。本当に独立に考える人どうしでも、誰が考えても同じ答えになる問いがあれば数字は小さくなります。このページには、問いの難しさを保った基準を足しました(2026-12-02)。同じ日に、問いを引き直した時の幅と、会社の札を配り直して比べる検定も足しました。",
 }
 
 
@@ -230,8 +296,10 @@ def render(ix, month):
     h.append("<p>%s の %d 社の主要モデル %d 体に、同じ %d 問を別々に、3 回ずつ聞きました。下の数字はすべて、署名つきの記録から計算したものです。</p>"
              % (E(ix["sealed_at"][:10]), len(ix["providers"]), ix["voters"], len(ix["questions"])))
     h.append("<div class='grid'>")
-    h.append("<div class='cell'><p class='s'>実効票数(答えの幅を人数に直した値)</p><p class='n red'>%s</p><p class='s'>%d 体のうち</p></div>"
-             % (E(show(ix["effective_voters"])), ix["voters"]))
+    qb = ix.get("question_bootstrap") or {}
+    qtxt = "。問いを引き直すと 95%% の幅 %s〜%s" % (show(qb.get("p2_5")), show(qb.get("p97_5"))) if qb else ""
+    h.append("<div class='cell'><p class='s'>実効票数(答えの幅を人数に直した値)</p><p class='n red'>%s</p><p class='s'>%s</p></div>"
+             % (E(show(ix["effective_voters"])), E("%d 体のうち%s" % (ix["voters"], qtxt))))
     if ib:
         h.append("<div class='cell'><p class='s'>問いの難しさを保った場合</p><p class='n'>%s</p><p class='s'>問いごとの答えはそのままに、どのモデルが答えたかだけを入れ替えた値(95%% の幅 %s〜%s)</p></div>"
                  % (E(show(ib.get("mean"))), E(show(ib.get("p2_5"))), E(show(ib.get("p97_5")))))
@@ -248,6 +316,16 @@ def render(ix, month):
                "below": "実効票数 %s は、問いの難しさを保った場合の幅(%s)より小さい値です。問いの性質だけでは説明できないほど、モデルどうしの答えが寄っています。",
                "above": "実効票数 %s は、問いの難しさを保った場合の幅(%s)より大きい値です。問いの性質から見込まれるより、モデルの答えが散っています。"}[rd]
         h.append("<p><b>読み方</b> " + E(msg % (show(ix["effective_voters"]), rng)) + "</p>")
+    ct = ix.get("company_test")
+    if ct:
+        how = "%d 体に会社の札を配り直す全ての組み合わせ" % ix["voters"] if ct["method"] == "exact" else "会社の札を無作為に配り直した %d 通り" % ct["deals"]
+        verdict = "偶然でも普通に出る差で、同じ会社だから答えが寄るとは言えません。"
+        if float(ct["p"]) < 0.05:
+            verdict = "偶然とは言いにくい差で、同じ会社のモデルどうしは答えが寄っています。"
+            if ix.get("reading") == "within":
+                verdict += "ただ、全体の実効票数を問いの難しさの幅の外へ動かす程の大きさではありません。"
+        h.append("<p><b>会社</b> " + E("同じ会社のモデルどうしの一致(%s)と、違う会社どうしの一致(%s)の差は %s です。%sで比べると、この差以上になるのは %s の割合でした。%s" % (
+            show(ix["within_company_agreement"]), show(ix["cross_company_agreement"]), ct["gap"], how, ct["p"], verdict)) + "</p>")
     if month in CORRECTIONS:
         h.append("<p><b>訂正</b> " + E(CORRECTIONS[month]) + "</p>")
     h.append("<h2>モデルどうしの一致率</h2><p>2 体が同じ答えを選んだ問いの割合です(どちらかが判断できないとした問いは除く)。色が赤いほど一致しています(0.5 以下は色なし)。</p><div class='scroll'><table><tr><th></th>")
@@ -270,7 +348,7 @@ def render(ix, month):
     h.append("<h2>計算し直す</h2><p>この号の記録(署名つきの票、元の返事、問いの束、集計)と、それを確かめるコードは、bundle.json の 1 つのファイルに入っています。要るのは Python 3 と curl だけです。下を打つと、署名と票を全部確かめ、記録から上の数字を計算し直して、公開している index.json と突き合わせます。最後に INDEX_VERIFIED と出れば一致です。</p>")
     h.append("<pre>mkdir yoriai-%s &amp;&amp; cd yoriai-%s &amp;&amp; curl -sO https://yoriai-ai.com/index/%s/bundle.json &amp;&amp; curl -sO https://yoriai-ai.com/index/%s/index.json &amp;&amp; python3 -c \"import json;open('yoriai_index.py','w',encoding='utf-8').write(json.load(open('bundle.json',encoding='utf-8'))['files']['yoriai_index.py'])\" &amp;&amp; python3 yoriai_index.py verify bundle.json index.json</pre>" % ((E(month),) * 4))
     h.append("<p>使うコードは記録の中の yoriai_index.py、yoriai_verify.py、yoriai_core.py、afterai_core.py で、標準の Python だけで動き、外とは通信しません。打つ前に中身を読めます。計算の方式は %s です。</p>" % E(show(ix["measure_method"])))
-    h.append("<h2>言えないこと</h2><ul><li>実効票数は独立性の数字で、答えの正しさの数字ではありません。</li><li>モデルの提供会社は返事に署名しないので、返事が本当にその名前のモデルから来たことは証明できません。</li><li>問いの選び方で数字は変わります。問いの束はこの号の記録に固定して公開しています。</li><li>実効票数が小さいことだけでは、AI どうしが互いに寄り合っている証拠になりません。問いの難しさを保った場合の幅より小さい時だけ、そう言えます。</li></ul>")
+    h.append("<h2>言えないこと</h2><ul><li>実効票数は独立性の数字で、答えの正しさの数字ではありません。</li><li>モデルの提供会社は返事に署名しないので、返事が本当にその名前のモデルから来たことは証明できません。</li><li>問いの選び方で数字は変わります。問いの束はこの号の記録に固定して公開しています。</li><li>実効票数が小さいことだけでは、AI どうしが互いに寄り合っている証拠になりません。問いの難しさを保った場合の幅より小さい時だけ、そう言えます。</li><li>問いの数が少ないので、実効票数は問いの選び方でも動きます。上の「問いを引き直すと」の幅が、その揺れの大きさです。</li></ul>")
     h.append("<footer>寄合 YORIAI / 株式会社八工門 / <a href='https://yoriai-ai.com/'>yoriai-ai.com</a> / 選挙 ID %s</footer></div></body></html>" % E(ix["election_id"]))
     return "".join(h)
 

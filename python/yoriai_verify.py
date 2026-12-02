@@ -78,6 +78,17 @@ def verify_dir(pub, quiet=False):
             parsed, perr = yc.parse_choice_text(txt, defn, rc)
             check("%s votes re-read from the raw reply" % jid, parsed is not None and parsed["votes"] == b.get("votes")
                   and parsed["reasons"] == b.get("reasons") and parsed["note"] == b.get("note"), perr or "")
+            if defn.get("ask") == "each_item":
+                calls = {c.get("item"): c for c in raw.get("item_calls") or []}
+                good = parsed is not None and sorted(calls) == sorted(yc.item_ids(defn))
+                for it in defn["items"] if good else []:
+                    c = calls[it["id"]]
+                    one = dict(defn)
+                    one["items"] = [it]
+                    cp, ce = yc.parse_choice_text(c.get("final_text") or "", one, rc)
+                    good = good and ce is None and cp["votes"][it["id"]] == b["votes"].get(it["id"]) and cp["reasons"][it["id"]] == b["reasons"].get(it["id"])
+                    good = good and ac.sha256_hex((c.get("final_text") or "").encode("utf-8")) == (c.get("attempts") or [{}])[-1].get("text_sha256")
+                check("%s each item's own reply gives the ballot's vote and reason" % jid, good)
             bal_all.append(bal)
             counted.add((aid, rnd))
     check("every attested agent and round is either counted or listed as failed, and nothing else",
