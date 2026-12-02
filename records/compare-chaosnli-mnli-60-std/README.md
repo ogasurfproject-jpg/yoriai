@@ -1,0 +1,71 @@
+# ChaosNLI-MNLI, side by side with Kohli (2026)
+
+Eight AI judges from four companies (Anthropic, OpenAI, Google, xAI) labelled the same 60 premise and hypothesis pairs of ChaosNLI-MNLI as entailment, neutral or contradiction. Each pair was put to each judge in its own call, in English, with the three standard labels and no abstain option, three rounds each. The judges did not see each other, the gold answer, the 100 human labels or the dataset's name.
+
+The same signed ballots give both numbers: the label-free **effective voters** of YORIAI and the label-based **Kish effective voters** of Kohli, *Nine Judges, Two Effective Votes* ([arXiv:2605.29800](https://arxiv.org/abs/2605.29800)), from the correlation of the judges' errors against the majority of 100 human annotators.
+
+## Check it yourself
+
+From the root of this repository, Python 3.9 or later, standard library only, no network:
+
+```bash
+python3 python/yoriai_compare.py check --out records/compare-chaosnli-mnli-60-std
+```
+
+It runs the record's own verifier (`publish/yoriai_verify.py`: every signature, every vote read again from the raw replies, every number), recomputes the whole comparison from the signed ballots, and checks that `compare.json` is signed by the record's officer key. It ends with `COMPARE_VERIFIED` (about 30 seconds).
+
+## Results
+
+Round 1 is the headline: one answer per judge per pair, like one human label. The ranges are 95% bootstrap ranges over the 60 pairs (2,000 draws).
+
+| | This record | Kohli (2026) |
+|---|---|---|
+| Judges, families, pairs | 8, 4, 60 | 9, 7, 1,000 |
+| Mean error phi | **0.498** (0.392 to 0.602) | 0.391 |
+| Kish effective voters | 1.782 of 8 (1.534 to 2.138) | 2.18 of 9 (2.07 to 2.31) |
+| Kish at nine judges | 1.806 (1.547 to 2.177) | 2.18 |
+| Label-free effective voters | 2.095 of 8 | not reported |
+| Majority accuracy | 0.583 (best single judge 0.683) | |
+
+**Wrong together.** The judges' errors correlate at 0.498. Kohli's 0.391 lies just below the range of this record, and at nine judges this panel would hold 1.806 independent votes against Kohli's 2.18. On these 60 pairs the panel is wrong together at least as much as Kohli's. Sixty pairs give wide ranges, so this is a direction, not a precise gap.
+
+**Moving together, without labels.** The label-free number is 2.095 of 8. If each pair kept its own answers and they were dealt out among the judges at random, it would be about 2.130 (95% range 2.112 to 2.141). The panel is below that range: the judges fall into groups that agree with each other more than the pairs alone explain. If each judge kept its own mix of labels but answered without regard to the pair, it would be about 7.038.
+
+**The majority did not help.** The majority of the eight judges was right on 58.3% of the pairs, below the best single judge (68.3%). Correlated errors outvote the judge that is right.
+
+**Rounds.** Rounds 2 and 3 give the same picture: effective voters 2.150 and 2.015, Kish 1.810 and 1.703. The majority over the three rounds gives 1.997 and 1.687.
+
+**Companies.** Errors of two judges from the same company correlate at 0.534 (4 pairs of judges), from different companies at 0.493 (24 pairs). Dealing the company labels out again 4,000 times, a gap this large comes up with p = 0.189. On these 60 pairs, the shared errors are not explained by company.
+
+**People on the same pairs.** Eight virtual annotators drawn from each pair's 100 published human labels hold 4.190 label-free effective voters (95% range 3.585 to 4.851) and 5.469 Kish effective voters (4.127 to 7.434), and their majority is right on 78.0% of the pairs. The AI judges were unanimous on 21 pairs, where eight people would be on about 5.6, and on 6 of those 21 they were unanimous against the human majority. On the 16 pairs where people were divided (the most common of the 100 labels had less than 60%), the AI judges were unanimous on 8, where eight people would be on about 0.1. The judges' most common label differed from the human majority on 21 pairs: entailment became neutral 13 times, neutral became contradiction 7 times, entailment became contradiction once. Where people disagree is not where the AI judges disagree: the rank correlation of per-pair disagreement (entropy) is -0.299 between the AI judges and the 100 people, and 0.542 between groups of eight people and the 100.
+
+## What is in this folder
+
+| Path | What |
+|---|---|
+| `compare.json` | the comparison (`yoriai-compare-v2`), signed by the record's officer key |
+| `publish/definition.json` | the 60 pairs, the labels and the protocol; `ask` is `each_item` (one call per pair) |
+| `publish/keys.json` | the public keys of the record's owner and officer |
+| `publish/roster.json` | one attestation per judge: its key, provider and requested model |
+| `publish/ballots/` | one signed ballot per judge and round: the 60 labels and a short reason for each |
+| `publish/raw/` | every call's reply (`item_calls`); the verifier reads each label and reason again from its own reply |
+| `publish/result.json` | the tally and the statistics, signed by the officer key |
+| `publish/prompts.txt` | the exact prompts |
+| `publish/votes.csv`, `report.html`, `badge.svg`, `SHA256SUMS` | the votes as a table, a readable report, the badge, the file hashes |
+| `publish/yoriai_verify.py` and its core | the verifier that sealed this record |
+
+The record's `keys.json`, `definition.json`, `result.json` and `compare.json` are also timestamped in Bitcoin with OpenTimestamps in [`../../anchors/`](../../anchors/), so the officer key is fixed outside the record as well.
+
+## Limits
+
+- Kohli asked each of nine judges once per pair at temperature 0 on 1,000 pairs. Here each judge was asked once per pair in each round at its provider's default temperature, on 60 pairs. Read the ranges.
+- The Kish number depends on how many judges there are. Compare the mean error phi, or the Kish number at nine judges.
+- Errors also correlate when the same pairs are hard for everyone. The people above show how much of that comes from the pairs alone.
+- The virtual annotators are drawn independently from the 100 labels of each pair, so they share only what the pair makes everyone share. Real annotators also share habits, so their numbers are an upper bound for eight real people, not a measurement of them. The gold answer is the majority of the same 100 people, so their accuracy and Kish number lean in their favour; the label-free numbers do not use the gold answer.
+- Model providers do not sign their replies, so the record cannot prove which model produced a reply. It proves what was recorded, by whom, and that the numbers follow from it.
+
+## Data and license
+
+ChaosNLI v1.0, MNLI matched (Nie, Zhou and Bansal, 2020), read from the community mirror at a fixed revision and checked against SHA-256 `8eb49b589488e7b1a9ec95fb8a864bd50f0509b4f808eed0aed3f8167617664d` before use. The 60 pairs are the first 60 rows by SHA-256 of `yoriai-chaosnli-v1|` followed by the row's uid.
+
+ChaosNLI is released by its authors under Creative Commons Attribution-NonCommercial 4.0 (CC BY-NC 4.0). The premises, hypotheses and labels in this folder come from it and are used here for non-commercial research. They are not covered by the Apache license of this repository.
