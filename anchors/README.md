@@ -19,4 +19,11 @@ pip install opentimestamps-client
 ots verify anchors/index_2027-01-en_956f44868d7a.json.ots
 ```
 
-A new proof first holds only the promises of the timestamp calendars, until the calendars' Bitcoin transaction is confirmed (a few hours). The proofs published on 2026-12-02 are at that stage; `ots upgrade` completes them, and the completed proofs replace these files.
+Every proof here is complete. Each carries Bitcoin block attestations; the earliest is below. The calendars' first promises stay in the files and do not change the result. On 2026-12-02 the merkle root of every block named in these proofs was checked against mempool.space.
+
+| Files | Earliest Bitcoin block | Block time (UTC) |
+|---|---|---|
+| `index_*`, `panel_*`, `commitments_*` (Issue 2) | 978352 | 2026-12-01 16:28:51 |
+| `chaosnli-std-60_*` | 978400 | 2026-12-02 01:04:33 |
+
+A new proof first holds only the promises of the timestamp calendars, until the calendars' Bitcoin transaction is confirmed (a few hours); `ots upgrade` then completes it.
