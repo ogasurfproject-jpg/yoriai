@@ -1,0 +1,1024 @@
+[system]
+You are an independent judge of natural language inference.
+You are one member of a council. You cannot see the other members' votes. Choose exactly one of the options for every pair. There is no option to abstain.
+
+[user, one call per item]
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N01] Premise: It was made up to look as much like an old-fashioned steam train as possible.
+Hypothesis: It was built in the modern era to look like something built in the past.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N01 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N01": "<id>"}, "reasons": {"N01": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N02] Premise: The draft treaty was Tommy's bait.
+Hypothesis: Tommy took the bait of the treaty.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N02 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N02": "<id>"}, "reasons": {"N02": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N03] Premise: eligible individuals and the rules that apply if a state does not substantially enforce the statutory requirements.
+Hypothesis: It does not matter whether or not a state enforces the statutory requirements.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N03 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N03": "<id>"}, "reasons": {"N03": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N04] Premise: Stale macho jokes and formulaic cliffhangers drive this chase-by-numbers thriller on the bumpy road to nowhere (Holden, the New York Times ).
+Hypothesis: Stridently macho, loud and predictable, the film goes nowhere.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N04 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N04": "<id>"}, "reasons": {"N04": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N05] Premise: The Lake District is not the place to come if you want lots of action into the early morning hours.
+Hypothesis: The lake district is open 24/7.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N05 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N05": "<id>"}, "reasons": {"N05": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N06] Premise: well so okay you need to get married and have kids and then when they're big enough you can have them go do the yard  and you can do what you want to do
+Hypothesis: The reason to have children is so that they can do yardwork.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N06 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N06": "<id>"}, "reasons": {"N06": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N07] Premise: As Ben Yagoda writes in the New York Times Book Review , somewhere along the way, Kidder must have decided not to write a book about Tommy O'Connor.
+Hypothesis: A book was not written about Tommy O'Connor.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N07 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N07": "<id>"}, "reasons": {"N07": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N08] Premise: In other words, the paper exhibited the all-too-typical journalistic tic of exposing potential conflicts of interest involving politicians while ignoring those involving journalists.
+Hypothesis: The paper has exposed multiple politicians conflicts of interest, in the time it has been running.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N08 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N08": "<id>"}, "reasons": {"N08": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N09] Premise: Dinghies are available for hire from the marinas at Tel Aviv, Jaffa, Akko, Netanya, and Nahariya.
+Hypothesis: Excellent quality dinghies are rent-able for the marinas at Tel Aviv, Jaffa, Akko, Akko, Netanya, and Nahariya.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N09 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N09": "<id>"}, "reasons": {"N09": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N10] Premise: I had rejected it as absurd, nevertheless it persisted.
+Hypothesis: I rejected it as absurd but it persisted out of protest.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N10 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N10": "<id>"}, "reasons": {"N10": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N11] Premise: HCFA published a Notice of Proposed Rulemaking on March 28, 1997 (62 Fed.
+Hypothesis: HCFA tried to keep everyone informed about the rules they were making.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N11 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N11": "<id>"}, "reasons": {"N11": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N12] Premise: all right thanks bye bye
+Hypothesis: that's great see you later
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N12 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N12": "<id>"}, "reasons": {"N12": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N13] Premise: So far, however, the number of mail pieces lost to alternative bill-paying methods is too small to have any material impact on First-Class volume.
+Hypothesis: Occasionally mail is lost but not often
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N13 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N13": "<id>"}, "reasons": {"N13": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N14] Premise: well yeah that really is scary
+Hypothesis: It's not predictable.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N14 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N14": "<id>"}, "reasons": {"N14": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N15] Premise: wow who can afford that  my God i can't afford to miss a day let alone six
+Hypothesis: It's amazing that some people can afford to miss days from work, whereas I can't even afford to miss one.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N15 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N15": "<id>"}, "reasons": {"N15": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N16] Premise: In a six-year study, scientists fed dogs and other animals irradiated chicken and found no evidence of increased cancer or other toxic effects.
+Hypothesis: Scientists gave animals irradiated chicken and they all lived as long as the rest of them.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N16 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N16": "<id>"}, "reasons": {"N16": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N17] Premise: yeah well that's my uh i mean every time i've tried to go you know it's always there's there's always a league bowling
+Hypothesis: Every time I try to go bowling there are leagues only.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N17 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N17": "<id>"}, "reasons": {"N17": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N18] Premise: The CEO and CFO's vision was to make Pfizer  the preeminent corporate finance organization in the industry.
+Hypothesis: The CEO wanted to increase Pfizer's standing in the world.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N18 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N18": "<id>"}, "reasons": {"N18": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N19] Premise: The WP runs a piece inside reporting that during a church service last Sunday, Cardinal John O'Connor of New York criticized President Clinton from the pulpit for taking Catholic communion while in South Africa.
+Hypothesis: The WP runs a piece outside reporting
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N19 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N19": "<id>"}, "reasons": {"N19": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N20] Premise: What changed?
+Hypothesis: Nothing changed.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N20 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N20": "<id>"}, "reasons": {"N20": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N21] Premise: Larger ski resorts are 90 minutes away.
+Hypothesis: The largest resort is actually 100 minutes away.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N21 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N21": "<id>"}, "reasons": {"N21": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N22] Premise: it can't last seven years but it can last five IBM says let's throw it away Leading Edge will say we'll buy it from you
+Hypothesis: The new computer wont last for seven years.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N22 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N22": "<id>"}, "reasons": {"N22": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N23] Premise: Extremely limited exceptions to the authority are established in 31 U.S.C.
+Hypothesis: They were trying to eliminate all exceptions.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N23 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N23": "<id>"}, "reasons": {"N23": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N24] Premise: oh really it wouldn't matter if we plant them when it was starting to get warmer
+Hypothesis: Warmer weather doesn't alter planting time.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N24 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N24": "<id>"}, "reasons": {"N24": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N25] Premise: Inside are leather-bound regimental books with each serviceperson's name duly inscribed.
+Hypothesis: There are books that have each person's name.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N25 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N25": "<id>"}, "reasons": {"N25": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N26] Premise: but like they always say you know got a good profit sharing plan just no profit
+Hypothesis: It's a good way of sharing money, but there's no money.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N26 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N26": "<id>"}, "reasons": {"N26": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N27] Premise: um-hum um-hum yeah well uh i can see you know it's it's it's it's kind of funny because we it seems like we loan money you know we money with strings attached and if the government changes and the country that we loan the money to um i can see why the might have a different attitude towards paying it back it's a lot us that  you know we don't really loan money to to countries we loan money to governments and it's the
+Hypothesis: We don't loan a lot of money.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N27 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N27": "<id>"}, "reasons": {"N27": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N28] Premise: 36 million could mean the state's legal services for the poor will lose six of their 21 regional offices, the head of a poverty-law resource center said.
+Hypothesis: LSC could lose 80% of their funding.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N28 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N28": "<id>"}, "reasons": {"N28": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N29] Premise: so you know it's something we we have tried to help but yeah
+Hypothesis: If they didn't care, neither did we.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N29 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N29": "<id>"}, "reasons": {"N29": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N30] Premise: But we don't rule out regulation in the future if industry fails to do a good job of policing itself.
+Hypothesis: Regulation is a possibility because lawmakers are changing their opinions.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N30 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N30": "<id>"}, "reasons": {"N30": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N31] Premise: We should seek to achieve the most good or benefit, with the least harm and destruction of things that we value, he argued.
+Hypothesis: He disputed that we should provide the most we can with the least amount of harm.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N31 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N31": "<id>"}, "reasons": {"N31": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N32] Premise: yes they would they just wouldn't be able to own the kind of automobiles that they think they deserve to own or the kind of homes that we think we deserve to own we might have to you know just be able to i think if we a generation went without debt then the next generation like if if our our generation my husband and i we're twenty eight if we lived our lives and didn't become you know indebted like you know our generation before us that um the budget would balance and that we became accustomed to living with what we could afford which we wouldn't be destitute i mean we wouldn't be living on the street by any means but just compared to how spoiled we are we would be in our own minds but i feel like the generation after us would oh man it it would be so good it would be so much better it wouldn't be perfect but then they could learn to live with what what they could afford to save to buy and if you want a nicer car than that well you save a little longer
+Hypothesis: Society would be perfect and there would be no more war if we could just rid ourselves of our debt.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N32 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N32": "<id>"}, "reasons": {"N32": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N33] Premise: You did not understand that he believed Mademoiselle Cynthia guilty of the crime?
+Hypothesis: He believed Mademoiselle Cynthia guiltyand you were unaware?
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N33 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N33": "<id>"}, "reasons": {"N33": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N34] Premise: An organization's activities, core processes, and resources must be aligned to support its mission and help it achieve its goals.
+Hypothesis: An organization is successful if its activities, resources, and goals align.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N34 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N34": "<id>"}, "reasons": {"N34": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N35] Premise: Stale macho jokes and formulaic cliffhangers drive this chase-by-numbers thriller on the bumpy road to nowhere (Holden, the New York Times ).
+Hypothesis: The movie is riddled with cliches and male buddy humor that make the film boring.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N35 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N35": "<id>"}, "reasons": {"N35": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N36] Premise: The next year, he built himself a palace, Iolani, which can still be toured in Honolulu.
+Hypothesis: Lolani was built in only 1 year.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N36 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N36": "<id>"}, "reasons": {"N36": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N37] Premise: Then he sobered.
+Hypothesis: He was drunk.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N37 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N37": "<id>"}, "reasons": {"N37": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N38] Premise: A small page-boy was waiting outside her own door when she returned to it.
+Hypothesis: When she came back to her door she found something waiting.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N38 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N38": "<id>"}, "reasons": {"N38": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N39] Premise: These adaptations are not uniformly valued.
+Hypothesis: Adaptions are always valued
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N39 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N39": "<id>"}, "reasons": {"N39": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N40] Premise: Participants suggested the need for a new reporting model for auditing, a renewed focus on the quality of auditing, and building more effective working relationships with the audit committee.
+Hypothesis: Participants thought auditing should be less confrontational and more collaborative.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N40 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N40": "<id>"}, "reasons": {"N40": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N41] Premise: How did this man know?
+Hypothesis: The man knew something.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N41 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N41": "<id>"}, "reasons": {"N41": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N42] Premise: i know that i didn't much uh-huh oh
+Hypothesis: I might have done a bunch.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N42 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N42": "<id>"}, "reasons": {"N42": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N43] Premise: All-inclusive units are in villas and a great house in tropical setting overlooking Caribbean.
+Hypothesis: The all-inclusive units are condos.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N43 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N43": "<id>"}, "reasons": {"N43": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N44] Premise: Jon drew it out and stabbed again in the man's throat.
+Hypothesis: Jon stabbed the man in the throat once and then stabbed the man in the chest.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N44 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N44": "<id>"}, "reasons": {"N44": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N45] Premise: Challenges to Restore Public Confidence in
+Hypothesis: Public confidence can be difficult to reestablish.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N45 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N45": "<id>"}, "reasons": {"N45": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N46] Premise: Asked about abortion the other day on CNN, Republican National Committee Chairman Jim Nicholson also invoked what is apparently the party-line  inclusive party.
+Hypothesis: The Republican politicians and spokespeople rely on the party-line when it comes to abortion because their constituents insist on it.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N46 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N46": "<id>"}, "reasons": {"N46": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N47] Premise: She wears either revealing clothes or professional clothes (or perhaps both).
+Hypothesis: Her clothes are either provocative or conservative.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N47 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N47": "<id>"}, "reasons": {"N47": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N48] Premise: If there was a bit of Fuller in Leonardo, there was also a bit of Liberace in this theatrical, high-living dandy who favored brocade doublets and bad boys with pretty faces.
+Hypothesis: Leonardo's character was based on the lifestyle of Liberace.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N48 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N48": "<id>"}, "reasons": {"N48": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N49] Premise: We have done that spectacularly.
+Hypothesis: Spectacular results was the only way to describe the impact of our past work.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N49 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N49": "<id>"}, "reasons": {"N49": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N50] Premise: Founded by Alexander the Great on the Mediterranean coast in 322 b.c. , Alexandria was capital of Egypt during the Ptolemaic era.
+Hypothesis: Alexandria was founded more than 100 years after the great wars of the 5th century b.c.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N50 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N50": "<id>"}, "reasons": {"N50": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N51] Premise: There are slave irons, traditional island costumes, and an interesting French map of 1778 showing the theatre de la guerre (theater of war) between the Americans and the British.
+Hypothesis: The Spanish map of 1776 shows the War of the Roses between the British and nation of India.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N51 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N51": "<id>"}, "reasons": {"N51": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N52] Premise: Annette told me how you'd escaped.
+Hypothesis: The dog told me that you escaped.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N52 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N52": "<id>"}, "reasons": {"N52": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N53] Premise: huh-uh the the yeah see the Taurus Show has the spoiler kit and the and the big engine and the and stuff like that
+Hypothesis: The Taurus show had some spoiler kits.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N53 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N53": "<id>"}, "reasons": {"N53": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N54] Premise: In the summer, the Sultan's Pool, a vast outdoor amphitheatre, stages rock concerts or other big-name events.
+Hypothesis: Most rock concerts take place in the Sultan's Pool amphitheatre.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N54 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N54": "<id>"}, "reasons": {"N54": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N55] Premise: It has served as a fortress for the Gallo-Romans, the Visigoths, Franks, and medieval French (you can see the layers of their masonry in the ramparts).
+Hypothesis: The fortress was built by the medieval French in 1173.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N55 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N55": "<id>"}, "reasons": {"N55": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N56] Premise: Executives do so by examining their internal environments and asking a series of questions about the problems that need fixing, how information technology and management can help, and how a CIO might best fit within their management structures to guide technology solutions.
+Hypothesis: A CIO should guide technology solutions based on a company's internal environment.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N56 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N56": "<id>"}, "reasons": {"N56": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N57] Premise: do you do you put it in the refrigerator then or you
+Hypothesis: Do you put it in the refrigerator after?
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N57 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N57": "<id>"}, "reasons": {"N57": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N58] Premise: For the upcoming world championships in microhockey, a super-vaccine was to be developed, which would be administered to all participants and audience members.
+Hypothesis: A super-vaccine was being developed to keep people attending the world championships from falling ill with the disease.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N58 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N58": "<id>"}, "reasons": {"N58": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N59] Premise: Her state is probably to be attributed to the mental shock consequent on recovering her memory."
+Hypothesis: It is too bad that she never regained her memory.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N59 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N59": "<id>"}, "reasons": {"N59": "reason"}}
+
+Natural language inference
+
+Purpose: Read the premise and the hypothesis, and decide how they relate.
+
+Options (id: meaning):
+  entailment: entailment. The hypothesis is definitely true given the premise
+  neutral: neutral. The hypothesis might be true given the premise
+  contradiction: contradiction. The hypothesis is definitely false given the premise
+
+Items:
+[N60] Premise: On a December day in 1917, British General Allenby rode up to Jaffa Gate and dismounted from his horse because he would not ride where Jesus walked; he then accepted the surrender of the city after the Ottoman Turks had fled (the flag of surrender was a bed-sheet from the American Colony Hotel).
+Hypothesis: In 1917, the Brittish General Allenby surrendered the city using a bed-sheet.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key N60 in votes, its value being an option id (entailment, neutral, contradiction). reasons uses the same key, within 100 characters.
+{"votes": {"N60": "<id>"}, "reasons": {"N60": "reason"}}

@@ -1,0 +1,698 @@
+{
+  "ask": "each_item",
+  "context": "",
+  "critical": false,
+  "data": {
+    "gold": "majority of 100 human annotations (majority_label)",
+    "license": "ChaosNLI is released by its authors under Creative Commons Non-Commercial 4.0; this record uses it for non-commercial research only",
+    "protocol": "English, the three standard labels with no abstain option, one premise and hypothesis per call; the models never see the gold answer, the 100 labels or the dataset's name",
+    "selection": "first 60 rows by SHA-256 of 'yoriai-chaosnli-v1|' + uid (the same order as the first YORIAI run)",
+    "sha256": "8eb49b589488e7b1a9ec95fb8a864bd50f0509b4f808eed0aed3f8167617664d",
+    "source": "ChaosNLI v1.0, MNLI matched (Nie, Zhou, Bansal 2020), via the community mirror",
+    "url": "https://huggingface.co/datasets/earino/chaosnli/resolve/eb7cc18dbfa0f161d93a2b22c7856ca0faafcf2b/raw/chaosNLI_mnli_m.jsonl"
+  },
+  "item_noun": "pair",
+  "items": [
+    {
+      "gold": "entailment",
+      "id": "N01",
+      "label_counter": {
+        "contradiction": 1,
+        "entailment": 85,
+        "neutral": 14
+      },
+      "text": "Premise: It was made up to look as much like an old-fashioned steam train as possible.\nHypothesis: It was built in the modern era to look like something built in the past.",
+      "uid": "99708e"
+    },
+    {
+      "gold": "neutral",
+      "id": "N02",
+      "label_counter": {
+        "contradiction": 10,
+        "entailment": 34,
+        "neutral": 56
+      },
+      "text": "Premise: The draft treaty was Tommy's bait.\nHypothesis: Tommy took the bait of the treaty.",
+      "uid": "46650n"
+    },
+    {
+      "gold": "neutral",
+      "id": "N03",
+      "label_counter": {
+        "contradiction": 43,
+        "entailment": 11,
+        "neutral": 46
+      },
+      "text": "Premise: eligible individuals and the rules that apply if a state does not substantially enforce the statutory requirements.\nHypothesis: It does not matter whether or not a state enforces the statutory requirements.",
+      "uid": "917c"
+    },
+    {
+      "gold": "entailment",
+      "id": "N04",
+      "label_counter": {
+        "contradiction": 6,
+        "entailment": 76,
+        "neutral": 18
+      },
+      "text": "Premise: Stale macho jokes and formulaic cliffhangers drive this chase-by-numbers thriller on the bumpy road to nowhere (Holden, the New York Times ).\nHypothesis: Stridently macho, loud and predictable, the film goes nowhere.",
+      "uid": "52806n"
+    },
+    {
+      "gold": "neutral",
+      "id": "N05",
+      "label_counter": {
+        "contradiction": 38,
+        "entailment": 1,
+        "neutral": 61
+      },
+      "text": "Premise: The Lake District is not the place to come if you want lots of action into the early morning hours.\nHypothesis: The lake district is open 24/7.",
+      "uid": "136770c"
+    },
+    {
+      "gold": "entailment",
+      "id": "N06",
+      "label_counter": {
+        "contradiction": 7,
+        "entailment": 60,
+        "neutral": 33
+      },
+      "text": "Premise: well so okay you need to get married and have kids and then when they're big enough you can have them go do the yard  and you can do what you want to do\nHypothesis: The reason to have children is so that they can do yardwork.",
+      "uid": "105790n"
+    },
+    {
+      "gold": "entailment",
+      "id": "N07",
+      "label_counter": {
+        "contradiction": 5,
+        "entailment": 73,
+        "neutral": 22
+      },
+      "text": "Premise: As Ben Yagoda writes in the New York Times Book Review , somewhere along the way, Kidder must have decided not to write a book about Tommy O'Connor.\nHypothesis: A book was not written about Tommy O'Connor.",
+      "uid": "96516e"
+    },
+    {
+      "gold": "entailment",
+      "id": "N08",
+      "label_counter": {
+        "contradiction": 2,
+        "entailment": 78,
+        "neutral": 20
+      },
+      "text": "Premise: In other words, the paper exhibited the all-too-typical journalistic tic of exposing potential conflicts of interest involving politicians while ignoring those involving journalists.\nHypothesis: The paper has exposed multiple politicians conflicts of interest, in the time it has been running.",
+      "uid": "37660n"
+    },
+    {
+      "gold": "neutral",
+      "id": "N09",
+      "label_counter": {
+        "contradiction": 1,
+        "entailment": 23,
+        "neutral": 76
+      },
+      "text": "Premise: Dinghies are available for hire from the marinas at Tel Aviv, Jaffa, Akko, Netanya, and Nahariya.\nHypothesis: Excellent quality dinghies are rent-able for the marinas at Tel Aviv, Jaffa, Akko, Akko, Netanya, and Nahariya.",
+      "uid": "61369n"
+    },
+    {
+      "gold": "neutral",
+      "id": "N10",
+      "label_counter": {
+        "contradiction": 1,
+        "entailment": 49,
+        "neutral": 50
+      },
+      "text": "Premise: I had rejected it as absurd, nevertheless it persisted.\nHypothesis: I rejected it as absurd but it persisted out of protest.",
+      "uid": "119768n"
+    },
+    {
+      "gold": "entailment",
+      "id": "N11",
+      "label_counter": {
+        "contradiction": 1,
+        "entailment": 68,
+        "neutral": 31
+      },
+      "text": "Premise: HCFA published a Notice of Proposed Rulemaking on March 28, 1997 (62 Fed.\nHypothesis: HCFA tried to keep everyone informed about the rules they were making.",
+      "uid": "41052n"
+    },
+    {
+      "gold": "neutral",
+      "id": "N12",
+      "label_counter": {
+        "entailment": 47,
+        "neutral": 53
+      },
+      "text": "Premise: all right thanks bye bye\nHypothesis: that's great see you later",
+      "uid": "63462e"
+    },
+    {
+      "gold": "entailment",
+      "id": "N13",
+      "label_counter": {
+        "contradiction": 4,
+        "entailment": 60,
+        "neutral": 36
+      },
+      "text": "Premise: So far, however, the number of mail pieces lost to alternative bill-paying methods is too small to have any material impact on First-Class volume.\nHypothesis: Occasionally mail is lost but not often",
+      "uid": "56582n"
+    },
+    {
+      "gold": "neutral",
+      "id": "N14",
+      "label_counter": {
+        "contradiction": 11,
+        "entailment": 14,
+        "neutral": 75
+      },
+      "text": "Premise: well yeah that really is scary\nHypothesis: It's not predictable.",
+      "uid": "80766n"
+    },
+    {
+      "gold": "entailment",
+      "id": "N15",
+      "label_counter": {
+        "entailment": 88,
+        "neutral": 12
+      },
+      "text": "Premise: wow who can afford that  my God i can't afford to miss a day let alone six\nHypothesis: It's amazing that some people can afford to miss days from work, whereas I can't even afford to miss one.",
+      "uid": "30282n"
+    },
+    {
+      "gold": "entailment",
+      "id": "N16",
+      "label_counter": {
+        "contradiction": 4,
+        "entailment": 52,
+        "neutral": 44
+      },
+      "text": "Premise: In a six-year study, scientists fed dogs and other animals irradiated chicken and found no evidence of increased cancer or other toxic effects.\nHypothesis: Scientists gave animals irradiated chicken and they all lived as long as the rest of them.",
+      "uid": "11971n"
+    },
+    {
+      "gold": "entailment",
+      "id": "N17",
+      "label_counter": {
+        "contradiction": 2,
+        "entailment": 68,
+        "neutral": 30
+      },
+      "text": "Premise: yeah well that's my uh i mean every time i've tried to go you know it's always there's there's always a league bowling\nHypothesis: Every time I try to go bowling there are leagues only.",
+      "uid": "12815e"
+    },
+    {
+      "gold": "entailment",
+      "id": "N18",
+      "label_counter": {
+        "contradiction": 1,
+        "entailment": 84,
+        "neutral": 15
+      },
+      "text": "Premise: The CEO and CFO's vision was to make Pfizer  the preeminent corporate finance organization in the industry.\nHypothesis: The CEO wanted to increase Pfizer's standing in the world.",
+      "uid": "88298e"
+    },
+    {
+      "gold": "contradiction",
+      "id": "N19",
+      "label_counter": {
+        "contradiction": 80,
+        "entailment": 3,
+        "neutral": 17
+      },
+      "text": "Premise: The WP runs a piece inside reporting that during a church service last Sunday, Cardinal John O'Connor of New York criticized President Clinton from the pulpit for taking Catholic communion while in South Africa.\nHypothesis: The WP runs a piece outside reporting",
+      "uid": "5783c"
+    },
+    {
+      "gold": "neutral",
+      "id": "N20",
+      "label_counter": {
+        "contradiction": 20,
+        "entailment": 4,
+        "neutral": 76
+      },
+      "text": "Premise: What changed?\nHypothesis: Nothing changed.",
+      "uid": "58357c"
+    },
+    {
+      "gold": "neutral",
+      "id": "N21",
+      "label_counter": {
+        "contradiction": 29,
+        "entailment": 2,
+        "neutral": 69
+      },
+      "text": "Premise: Larger ski resorts are 90 minutes away.\nHypothesis: The largest resort is actually 100 minutes away.",
+      "uid": "65066n"
+    },
+    {
+      "gold": "entailment",
+      "id": "N22",
+      "label_counter": {
+        "contradiction": 3,
+        "entailment": 72,
+        "neutral": 25
+      },
+      "text": "Premise: it can't last seven years but it can last five IBM says let's throw it away Leading Edge will say we'll buy it from you\nHypothesis: The new computer wont last for seven years.",
+      "uid": "118141n"
+    },
+    {
+      "gold": "neutral",
+      "id": "N23",
+      "label_counter": {
+        "contradiction": 28,
+        "entailment": 10,
+        "neutral": 62
+      },
+      "text": "Premise: Extremely limited exceptions to the authority are established in 31 U.S.C.\nHypothesis: They were trying to eliminate all exceptions.",
+      "uid": "32889n"
+    },
+    {
+      "gold": "entailment",
+      "id": "N24",
+      "label_counter": {
+        "contradiction": 3,
+        "entailment": 83,
+        "neutral": 14
+      },
+      "text": "Premise: oh really it wouldn't matter if we plant them when it was starting to get warmer\nHypothesis: Warmer weather doesn't alter planting time.",
+      "uid": "118403e"
+    },
+    {
+      "gold": "entailment",
+      "id": "N25",
+      "label_counter": {
+        "contradiction": 2,
+        "entailment": 94,
+        "neutral": 4
+      },
+      "text": "Premise: Inside are leather-bound regimental books with each serviceperson's name duly inscribed.\nHypothesis: There are books that have each person's name.",
+      "uid": "31312e"
+    },
+    {
+      "gold": "entailment",
+      "id": "N26",
+      "label_counter": {
+        "entailment": 81,
+        "neutral": 19
+      },
+      "text": "Premise: but like they always say you know got a good profit sharing plan just no profit\nHypothesis: It's a good way of sharing money, but there's no money.",
+      "uid": "107302e"
+    },
+    {
+      "gold": "neutral",
+      "id": "N27",
+      "label_counter": {
+        "contradiction": 20,
+        "entailment": 12,
+        "neutral": 68
+      },
+      "text": "Premise: um-hum um-hum yeah well uh i can see you know it's it's it's it's kind of funny because we it seems like we loan money you know we money with strings attached and if the government changes and the country that we loan the money to um i can see why the might have a different attitude towards paying it back it's a lot us that  you know we don't really loan money to to countries we loan money to governments and it's the\nHypothesis: We don't loan a lot of money.",
+      "uid": "50830c"
+    },
+    {
+      "gold": "neutral",
+      "id": "N28",
+      "label_counter": {
+        "contradiction": 29,
+        "entailment": 2,
+        "neutral": 69
+      },
+      "text": "Premise: 36 million could mean the state's legal services for the poor will lose six of their 21 regional offices, the head of a poverty-law resource center said.\nHypothesis: LSC could lose 80% of their funding.",
+      "uid": "129201n"
+    },
+    {
+      "gold": "neutral",
+      "id": "N29",
+      "label_counter": {
+        "contradiction": 32,
+        "entailment": 6,
+        "neutral": 62
+      },
+      "text": "Premise: so you know it's something we we have tried to help but yeah\nHypothesis: If they didn't care, neither did we.",
+      "uid": "9047c"
+    },
+    {
+      "gold": "neutral",
+      "id": "N30",
+      "label_counter": {
+        "contradiction": 8,
+        "entailment": 26,
+        "neutral": 66
+      },
+      "text": "Premise: But we don't rule out regulation in the future if industry fails to do a good job of policing itself.\nHypothesis: Regulation is a possibility because lawmakers are changing their opinions.",
+      "uid": "100248n"
+    },
+    {
+      "gold": "entailment",
+      "id": "N31",
+      "label_counter": {
+        "contradiction": 25,
+        "entailment": 70,
+        "neutral": 5
+      },
+      "text": "Premise: We should seek to achieve the most good or benefit, with the least harm and destruction of things that we value, he argued.\nHypothesis: He disputed that we should provide the most we can with the least amount of harm.",
+      "uid": "100332e"
+    },
+    {
+      "gold": "neutral",
+      "id": "N32",
+      "label_counter": {
+        "contradiction": 33,
+        "entailment": 17,
+        "neutral": 50
+      },
+      "text": "Premise: yes they would they just wouldn't be able to own the kind of automobiles that they think they deserve to own or the kind of homes that we think we deserve to own we might have to you know just be able to i think if we a generation went without debt then the next generation like if if our our generation my husband and i we're twenty eight if we lived our lives and didn't become you know indebted like you know our generation before us that um the budget would balance and that we became accustomed to living with what we could afford which we wouldn't be destitute i mean we wouldn't be living on the street by any means but just compared to how spoiled we are we would be in our own minds but i feel like the generation after us would oh man it it would be so good it would be so much better it wouldn't be perfect but then they could learn to live with what what they could afford to save to buy and if you want a nicer car than that well you save a little longer\nHypothesis: Society would be perfect and there would be no more war if we could just rid ourselves of our debt.",
+      "uid": "102817n"
+    },
+    {
+      "gold": "entailment",
+      "id": "N33",
+      "label_counter": {
+        "contradiction": 6,
+        "entailment": 81,
+        "neutral": 13
+      },
+      "text": "Premise: You did not understand that he believed Mademoiselle Cynthia guilty of the crime?\nHypothesis: He believed Mademoiselle Cynthia guiltyand you were unaware?",
+      "uid": "80374n"
+    },
+    {
+      "gold": "entailment",
+      "id": "N34",
+      "label_counter": {
+        "entailment": 75,
+        "neutral": 25
+      },
+      "text": "Premise: An organization's activities, core processes, and resources must be aligned to support its mission and help it achieve its goals.\nHypothesis: An organization is successful if its activities, resources, and goals align.",
+      "uid": "79507e"
+    },
+    {
+      "gold": "entailment",
+      "id": "N35",
+      "label_counter": {
+        "contradiction": 2,
+        "entailment": 74,
+        "neutral": 24
+      },
+      "text": "Premise: Stale macho jokes and formulaic cliffhangers drive this chase-by-numbers thriller on the bumpy road to nowhere (Holden, the New York Times ).\nHypothesis: The movie is riddled with cliches and male buddy humor that make the film boring.",
+      "uid": "52806e"
+    },
+    {
+      "gold": "neutral",
+      "id": "N36",
+      "label_counter": {
+        "contradiction": 5,
+        "entailment": 28,
+        "neutral": 67
+      },
+      "text": "Premise: The next year, he built himself a palace, Iolani, which can still be toured in Honolulu.\nHypothesis: Lolani was built in only 1 year.",
+      "uid": "49807n"
+    },
+    {
+      "gold": "entailment",
+      "id": "N37",
+      "label_counter": {
+        "contradiction": 38,
+        "entailment": 40,
+        "neutral": 22
+      },
+      "text": "Premise: Then he sobered.\nHypothesis: He was drunk.",
+      "uid": "82415n"
+    },
+    {
+      "gold": "entailment",
+      "id": "N38",
+      "label_counter": {
+        "contradiction": 13,
+        "entailment": 77,
+        "neutral": 10
+      },
+      "text": "Premise: A small page-boy was waiting outside her own door when she returned to it.\nHypothesis: When she came back to her door she found something waiting.",
+      "uid": "122928e"
+    },
+    {
+      "gold": "contradiction",
+      "id": "N39",
+      "label_counter": {
+        "contradiction": 69,
+        "entailment": 1,
+        "neutral": 30
+      },
+      "text": "Premise: These adaptations are not uniformly valued.\nHypothesis: Adaptions are always valued",
+      "uid": "17950c"
+    },
+    {
+      "gold": "neutral",
+      "id": "N40",
+      "label_counter": {
+        "contradiction": 3,
+        "entailment": 48,
+        "neutral": 49
+      },
+      "text": "Premise: Participants suggested the need for a new reporting model for auditing, a renewed focus on the quality of auditing, and building more effective working relationships with the audit committee.\nHypothesis: Participants thought auditing should be less confrontational and more collaborative.",
+      "uid": "1682n"
+    },
+    {
+      "gold": "entailment",
+      "id": "N41",
+      "label_counter": {
+        "contradiction": 1,
+        "entailment": 93,
+        "neutral": 6
+      },
+      "text": "Premise: How did this man know?\nHypothesis: The man knew something.",
+      "uid": "89331e"
+    },
+    {
+      "gold": "neutral",
+      "id": "N42",
+      "label_counter": {
+        "contradiction": 33,
+        "entailment": 5,
+        "neutral": 62
+      },
+      "text": "Premise: i know that i didn't much uh-huh oh\nHypothesis: I might have done a bunch.",
+      "uid": "28718n"
+    },
+    {
+      "gold": "contradiction",
+      "id": "N43",
+      "label_counter": {
+        "contradiction": 57,
+        "entailment": 3,
+        "neutral": 40
+      },
+      "text": "Premise: All-inclusive units are in villas and a great house in tropical setting overlooking Caribbean.\nHypothesis: The all-inclusive units are condos.",
+      "uid": "4796c"
+    },
+    {
+      "gold": "neutral",
+      "id": "N44",
+      "label_counter": {
+        "contradiction": 43,
+        "entailment": 4,
+        "neutral": 53
+      },
+      "text": "Premise: Jon drew it out and stabbed again in the man's throat.\nHypothesis: Jon stabbed the man in the throat once and then stabbed the man in the chest.",
+      "uid": "28097c"
+    },
+    {
+      "gold": "entailment",
+      "id": "N45",
+      "label_counter": {
+        "contradiction": 1,
+        "entailment": 68,
+        "neutral": 31
+      },
+      "text": "Premise: Challenges to Restore Public Confidence in\nHypothesis: Public confidence can be difficult to reestablish.",
+      "uid": "100136e"
+    },
+    {
+      "gold": "neutral",
+      "id": "N46",
+      "label_counter": {
+        "contradiction": 2,
+        "entailment": 29,
+        "neutral": 69
+      },
+      "text": "Premise: Asked about abortion the other day on CNN, Republican National Committee Chairman Jim Nicholson also invoked what is apparently the party-line  inclusive party.\nHypothesis: The Republican politicians and spokespeople rely on the party-line when it comes to abortion because their constituents insist on it.",
+      "uid": "6105n"
+    },
+    {
+      "gold": "entailment",
+      "id": "N47",
+      "label_counter": {
+        "contradiction": 8,
+        "entailment": 74,
+        "neutral": 18
+      },
+      "text": "Premise: She wears either revealing clothes or professional clothes (or perhaps both).\nHypothesis: Her clothes are either provocative or conservative.",
+      "uid": "38477e"
+    },
+    {
+      "gold": "neutral",
+      "id": "N48",
+      "label_counter": {
+        "contradiction": 6,
+        "entailment": 45,
+        "neutral": 49
+      },
+      "text": "Premise: If there was a bit of Fuller in Leonardo, there was also a bit of Liberace in this theatrical, high-living dandy who favored brocade doublets and bad boys with pretty faces.\nHypothesis: Leonardo's character was based on the lifestyle of Liberace.",
+      "uid": "88064n"
+    },
+    {
+      "gold": "entailment",
+      "id": "N49",
+      "label_counter": {
+        "contradiction": 2,
+        "entailment": 67,
+        "neutral": 31
+      },
+      "text": "Premise: We have done that spectacularly.\nHypothesis: Spectacular results was the only way to describe the impact of our past work.",
+      "uid": "24163e"
+    },
+    {
+      "gold": "neutral",
+      "id": "N50",
+      "label_counter": {
+        "contradiction": 23,
+        "entailment": 28,
+        "neutral": 49
+      },
+      "text": "Premise: Founded by Alexander the Great on the Mediterranean coast in 322 b.c. , Alexandria was capital of Egypt during the Ptolemaic era.\nHypothesis: Alexandria was founded more than 100 years after the great wars of the 5th century b.c.",
+      "uid": "74858c"
+    },
+    {
+      "gold": "contradiction",
+      "id": "N51",
+      "label_counter": {
+        "contradiction": 56,
+        "entailment": 4,
+        "neutral": 40
+      },
+      "text": "Premise: There are slave irons, traditional island costumes, and an interesting French map of 1778 showing the theatre de la guerre (theater of war) between the Americans and the British.\nHypothesis: The Spanish map of 1776 shows the War of the Roses between the British and nation of India.",
+      "uid": "3839c"
+    },
+    {
+      "gold": "contradiction",
+      "id": "N52",
+      "label_counter": {
+        "contradiction": 51,
+        "entailment": 1,
+        "neutral": 48
+      },
+      "text": "Premise: Annette told me how you'd escaped.\nHypothesis: The dog told me that you escaped.",
+      "uid": "94454c"
+    },
+    {
+      "gold": "entailment",
+      "id": "N53",
+      "label_counter": {
+        "contradiction": 2,
+        "entailment": 85,
+        "neutral": 13
+      },
+      "text": "Premise: huh-uh the the yeah see the Taurus Show has the spoiler kit and the and the big engine and the and stuff like that\nHypothesis: The Taurus show had some spoiler kits.",
+      "uid": "34185e"
+    },
+    {
+      "gold": "neutral",
+      "id": "N54",
+      "label_counter": {
+        "contradiction": 11,
+        "entailment": 14,
+        "neutral": 75
+      },
+      "text": "Premise: In the summer, the Sultan's Pool, a vast outdoor amphitheatre, stages rock concerts or other big-name events.\nHypothesis: Most rock concerts take place in the Sultan's Pool amphitheatre.",
+      "uid": "20274n"
+    },
+    {
+      "gold": "neutral",
+      "id": "N55",
+      "label_counter": {
+        "contradiction": 20,
+        "entailment": 1,
+        "neutral": 79
+      },
+      "text": "Premise: It has served as a fortress for the Gallo-Romans, the Visigoths, Franks, and medieval French (you can see the layers of their masonry in the ramparts).\nHypothesis: The fortress was built by the medieval French in 1173.",
+      "uid": "68946c"
+    },
+    {
+      "gold": "entailment",
+      "id": "N56",
+      "label_counter": {
+        "contradiction": 2,
+        "entailment": 76,
+        "neutral": 22
+      },
+      "text": "Premise: Executives do so by examining their internal environments and asking a series of questions about the problems that need fixing, how information technology and management can help, and how a CIO might best fit within their management structures to guide technology solutions.\nHypothesis: A CIO should guide technology solutions based on a company's internal environment.",
+      "uid": "130178e"
+    },
+    {
+      "gold": "entailment",
+      "id": "N57",
+      "label_counter": {
+        "entailment": 55,
+        "neutral": 45
+      },
+      "text": "Premise: do you do you put it in the refrigerator then or you\nHypothesis: Do you put it in the refrigerator after?",
+      "uid": "136083e"
+    },
+    {
+      "gold": "entailment",
+      "id": "N58",
+      "label_counter": {
+        "entailment": 82,
+        "neutral": 18
+      },
+      "text": "Premise: For the upcoming world championships in microhockey, a super-vaccine was to be developed, which would be administered to all participants and audience members.\nHypothesis: A super-vaccine was being developed to keep people attending the world championships from falling ill with the disease.",
+      "uid": "115224n"
+    },
+    {
+      "gold": "contradiction",
+      "id": "N59",
+      "label_counter": {
+        "contradiction": 60,
+        "entailment": 11,
+        "neutral": 29
+      },
+      "text": "Premise: Her state is probably to be attributed to the mental shock consequent on recovering her memory.\"\nHypothesis: It is too bad that she never regained her memory.",
+      "uid": "83248c"
+    },
+    {
+      "gold": "contradiction",
+      "id": "N60",
+      "label_counter": {
+        "contradiction": 55,
+        "entailment": 39,
+        "neutral": 6
+      },
+      "text": "Premise: On a December day in 1917, British General Allenby rode up to Jaffa Gate and dismounted from his horse because he would not ride where Jesus walked; he then accepted the surrender of the city after the Ottoman Turks had fled (the flag of surrender was a bed-sheet from the American Colony Hotel).\nHypothesis: In 1917, the Brittish General Allenby surrendered the city using a bed-sheet.",
+      "uid": "85838e"
+    }
+  ],
+  "lang": "en",
+  "limits": [
+    "The gold answer is the majority of 100 annotators, and on many of these pairs people themselves are divided.",
+    "Model providers do not sign their replies, so it cannot be proven that a reply came from the named model."
+  ],
+  "options": [
+    {
+      "desc": "The hypothesis is definitely true given the premise",
+      "id": "entailment",
+      "label": "entailment"
+    },
+    {
+      "desc": "The hypothesis might be true given the premise",
+      "id": "neutral",
+      "label": "neutral"
+    },
+    {
+      "desc": "The hypothesis is definitely false given the premise",
+      "id": "contradiction",
+      "label": "contradiction"
+    }
+  ],
+  "purpose": "Read the premise and the hypothesis, and decide how they relate.",
+  "reason_chars": 100,
+  "role_prompt": "You are an independent judge of natural language inference.",
+  "schema": "yoriai-election-v1",
+  "title": "Natural language inference"
+}
