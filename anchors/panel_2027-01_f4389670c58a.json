@@ -1,0 +1,71 @@
+{
+  "schema": "yoriai-human-panel-v1",
+  "panel": "2027-01",
+  "title": "寄合 人の票 第 2 号(2027 年 1 月)",
+  "title_en": "YORIAI people's ballot, issue 2 (January 2027)",
+  "definition": "elections/index_2027-01.json",
+  "definition_sha256": "e982157a00d6dbdd461d8c3aba921fa6fb7a22438bc92e19e5401a8568dcaee9",
+  "opens_at": "2026-12-01T00:00:00+09:00",
+  "closes_at": "2027-01-04T09:59:59+09:00",
+  "min_publish": 10,
+  "code_scheme": "yoriai-human-code-v1: 10 characters of Crockford base32 (50 bits), shown as XXXXX-XXXXX. The server keeps only sha256('yoriai-human-code-v1|' + panel + '|' + code) and a used mark.",
+  "ballot_scheme": "yoriai-human-ballot-v1: every question is answered agree, disagree or unknown. leaf = sha256 of the canonical JSON of {schema, panel, ballot_id, nonce, answers}. The Merkle root of the sorted leaves uses leaf = H(0x00||x), node = H(0x01||l||r), odd node promoted.",
+  "analysis": [
+    "1. Effective voters of the people (yoriai-measure-v2) with two baselines: the shuffle baseline (each person keeps their own mix of answers but answers without regard to the question) and the item baseline (each question keeps its own answers, dealt out among the people at random: what the questions alone explain). 2000 draws each, 200 when more than 30 people. Also the number counted only on questions both people answered, and the share of \"can't tell\".",
+    "2. Eight people drawn at a time (500 deterministic draws): mean and 95% range of effective voters and of the answered-only number.",
+    "3. The AI council's numbers for the same questions, computed the same way. The headline uses each model's answers in its first round (one answer per model, like a person); the three-round majority is shown beside it as secondary. This choice is fixed before any ballot is counted.",
+    "4. Rank correlation between how much the people split on each question and how much the AI council splits, for the first round (headline) and the majority.",
+    "5. Questions where the people are divided (largest share under 0.6) but the AI council is unanimous, and questions where the two majorities point opposite ways.",
+    "6. The same numbers for each way of recruiting (invitation, open call, paid panels), only for a group of ten or more. Ballots from a paid panel count only when their ballot number was handed in on that panel by a paid participant, once per participant.",
+    "7. The ballot closes before the AI result of the same issue is published, so no answer is given after seeing the AI answers.",
+    "8. Limits stated in advance: the people who answer are not a random sample of any population; the AI council reads the Japanese text with a description of \"can't tell\", while people see the Japanese and English text without it; a model's \"can't tell\" in the majority also covers \"no majority across rounds\"; a low effective-voters number alone does not show dependence, only a number below the item baseline does."
+  ],
+  "privacy": [
+    "名前とメールアドレスは保存しません。IP アドレスは、送信の回数を制限するためにその場で数えるだけで、残しません。",
+    "コードには使用済みの印だけを付け、回答とは結び付けて保存しません。ただしデータベースには書き込んだ順番が残るので、運営(株式会社八工門)は技術的には、コードを使った順と票の順を突き合わせられます。運営はそれをしません。コードを渡した人に分かるのは、そのコードが使われたかどうかだけです。",
+    "回答と一緒に残すのは、集め方(招待、公開の呼びかけ、調査の依頼)の印だけです。集め方ごとの人数と集計は、その集め方で 10 人以上の時だけ出します。",
+    "調査の依頼(謝礼つき)で答えた人の票は、謝礼の確認のため、票の番号で依頼先の作業と照合します。そのため依頼先の記録とは結び付きます。",
+    "個人の回答は公開しません。公開するのは問いごとの集計、人の実効票数、全回答の指紋(Merkle root)です。回答が 10 人分に届くまで集計は公開しません。",
+    "受け取りの控えで、自分の回答が数に入ったことを誰でも確かめられます。",
+    "回答は研究と公開の集計のために使います。18 歳以上の方にお願いしています。"
+  ],
+  "privacy_en": [
+    "No names or email addresses are stored. Your IP address is only counted in passing to limit repeated submissions, and is not kept.",
+    "An invitation code only gets a used mark and is not stored with the answers. The database does keep the order rows were written in, so the operator (Yakumo Co., Ltd.) could technically line up code uses with ballots; the operator does not. Whoever gave you the code can see whether it was used, not what you answered.",
+    "The only thing stored with your answers is how you were recruited (invitation, open call or paid panel). Per-group counts and numbers are shown only for groups of ten or more.",
+    "Ballots given on a paid panel are matched to the panel's task by their ballot number, to confirm payment, so they are linked to the panel's records.",
+    "Individual answers are not published: only per-question counts, the effective number of voters, and the fingerprint (Merkle root) of all ballots. Nothing is published until ten people have answered.",
+    "Your receipt lets you check that your ballot was counted.",
+    "Answers are used for research and published totals. Please answer only if you are 18 or older."
+  ],
+  "streams": {
+    "invite": {
+      "label": "招待",
+      "label_en": "Invitation",
+      "paid": false,
+      "note": "知り合いに 1 人 1 コードで渡す"
+    },
+    "public": {
+      "label": "公開の呼びかけ",
+      "label_en": "Open call",
+      "paid": false,
+      "note": "SNS などの呼びかけに応えた人に 1 人 1 コードで渡す"
+    },
+    "crowd-jp": {
+      "label": "調査の依頼(日本)",
+      "label_en": "Paid panel, Japan",
+      "paid": true,
+      "note": "共有のコード。依頼先の作業画面に貼られた票の番号と照合できた票だけを数える"
+    },
+    "crowd-intl": {
+      "label": "調査の依頼(海外)",
+      "label_en": "Paid panel, international",
+      "paid": true,
+      "note": "共有のコード。依頼先の作業画面に貼られた票の番号と照合できた票だけを数える"
+    }
+  },
+  "amendments": [
+    "2026-12-01: added streams (how each ballot was recruited), the per-group analysis (6) and its privacy line. Questions, window and the ballot and leaf format are unchanged.",
+    "2026-12-01 (after an independent review, before any code was handed out): the analysis plan now names the first-round AI answers as the headline, adds the item baseline, the answered-only number and the share of can't tell, and states its limits; the privacy text says what the operator could technically link, what a paid panel links, the age and the research use; per-group counts on the public list are hidden under ten; a commitment to the codes per way of recruiting is published before codes go out. Questions, window and the ballot and leaf format are unchanged."
+  ]
+}
