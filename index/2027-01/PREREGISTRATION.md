@@ -15,3 +15,5 @@ python3 -c "import sys,json; sys.path.insert(0,'python'); import afterai_core as
 ```
 
 20 questions are new and chosen to divide opinion. A1 to A4 repeat Issue 1 (Q06, Q11, Q17, Q24) to show change over time.
+
+The file as stored is timestamped in Bitcoin with OpenTimestamps: [`../../anchors/index_2027-01_3f30ba662035.json.ots`](../../anchors/).
