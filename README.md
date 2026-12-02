@@ -77,10 +77,10 @@ Kohli, *Nine Judges, Two Effective Votes* ([arXiv:2605.29800](https://arxiv.org/
 | Round 1 | This record (8 judges, 4 companies, 60 pairs) | Kohli (9 judges, 7 families, 1,000 pairs) |
 |---|---|---|
 | Mean error phi | 0.498 (95% 0.392 to 0.602) | 0.391 |
-| Kish effective voters at nine judges | 1.806 (95% 1.547 to 2.177) | 2.18 |
+| Kish effective voters at nine judges | 1.804 (95% 1.547 to 2.177) | 2.18 |
 | Label-free effective voters | 2.095 of 8 | |
 
-The panel is wrong together at least as much as the paper's. Without the labels, YORIAI's number is also below what the pairs alone explain (2.112 to 2.141). The majority of the eight was right on 58.3% of the pairs, below the best single judge (68.3%). Eight people drawn from each pair's 100 human labels would hold about 4.2 label-free and 5.5 Kish effective voters. Results, limits and the data license (CC BY-NC 4.0) are in [`records/compare-chaosnli-mnli-60-std/`](records/compare-chaosnli-mnli-60-std/), and one command recomputes all of it from the signed record:
+The panel is wrong together at least as much as the paper's. Without the labels, YORIAI's number is also below what the pairs alone explain (2.112 to 2.141). The majority of the eight was right on 58.3% of the pairs with 4-4 ties counted as wrong, and on at most 65.0% if a tie that includes the right answer counts as right, below the best single judge (68.3%) either way. Eight people drawn from each pair's 100 human labels would hold about 4.2 label-free and 5.5 Kish effective voters. Results, limits and the data license (CC BY-NC 4.0) are in [`records/compare-chaosnli-mnli-60-std/`](records/compare-chaosnli-mnli-60-std/), and one command recomputes all of it from the signed record:
 
 ```bash
 python3 python/yoriai_compare.py check --out records/compare-chaosnli-mnli-60-std     # COMPARE_VERIFIED
@@ -141,7 +141,7 @@ AI 独立性指数の第 1 号では、4 社 8 体の AI が持っていた判�
 
 第 1 号には、同じ記録から 2 つの確かめも足しました(2026-12-02)。問いを引き直すと、実効票数の 95% の幅は 1.292〜2.346 で、1 号の数字は問いの選び方で大きく動きます。会社の札を 8 体に配り直す全 40,320 通りと比べると、同じ会社どうしの一致の高さ(0.932 対 0.885、差 0.046)は p 0.019 で偶然とは言いにくいものの、全体の実効票数を問いの性質で説明できる幅の外へ動かす程ではありません。
 
-ChaosNLI-MNLI の 60 組では、Kohli(2026)の聞き方にできるだけ合わせて(英語、標準の 3 ラベル、棄権なし、1 回に 1 組)4 社 8 体に答えさせ、同じ署名つきの票から両方の数字を出しました。誤りの相関は 0.498(95% 0.392〜0.602)で論文の 0.391 以上、9 人に換算した Kish の実効票数は 1.806 で論文の 2.18 より少なく、正解を使わない実効票数 2.095 も、問いの性質だけで説明できる幅(2.112〜2.141)より小さい値でした。8 体の多数決の正解率(0.583)は、いちばん良い 1 体(0.683)に届きませんでした。記録は `records/compare-chaosnli-mnli-60-std/` にあり、上のコマンド 1 つで計算し直せます。
+ChaosNLI-MNLI の 60 組では、Kohli(2026)の聞き方にできるだけ合わせて(英語、標準の 3 ラベル、棄権なし、1 回に 1 組)4 社 8 体に答えさせ、同じ署名つきの票から両方の数字を出しました。誤りの相関は 0.498(95% 0.392〜0.602)で論文の 0.391 以上、9 人に換算した Kish の実効票数は 1.804 で論文の 2.18 より少なく、正解を使わない実効票数 2.095 も、問いの性質だけで説明できる幅(2.112〜2.141)より小さい値でした。8 体の多数決の正解率は、4 対 4 の同票を誤りと数えて 0.583、同票に正解が入っていれば正しいと数えても 0.650 で、いちばん良い 1 体(0.683)に届きませんでした。記録は `records/compare-chaosnli-mnli-60-std/` にあり、上のコマンド 1 つで計算し直せます。
 
 測る口: `https://yoriai-ai.com/mcp`(MCP)、`https://yoriai-ai.com/measure`(HTTP)。測っているのは独立性で、答えの正しさではありません。
 

@@ -28,7 +28,7 @@
     "seed": "yoriai-compare-v2|yoriai-20261201-b6cd7232|round1|bootstrap",
     "used": 2000
    },
-   "kish_at_9_judges": "1.806",
+   "kish_at_9_judges": "1.804",
    "label_free": {
     "effective_voters": "2.095",
     "item_baseline": {
@@ -47,6 +47,47 @@
      "p97_5": "7.330"
     }
    },
+   "majority_ties": {
+    "note": "majority_accuracy counts a tie for the most votes as wrong. majority_ties also gives the accuracy with a coin flip among the tied answers (ties_coin_flip) and with a tie that includes the right answer counted as right (ties_with_gold_right).",
+    "ties": [
+     {
+      "gold": "entailment",
+      "item": "N06",
+      "tied": [
+       "entailment",
+       "neutral"
+      ]
+     },
+     {
+      "gold": "entailment",
+      "item": "N18",
+      "tied": [
+       "entailment",
+       "neutral"
+      ]
+     },
+     {
+      "gold": "entailment",
+      "item": "N22",
+      "tied": [
+       "entailment",
+       "neutral"
+      ]
+     },
+     {
+      "gold": "entailment",
+      "item": "N56",
+      "tied": [
+       "entailment",
+       "neutral"
+      ]
+     }
+    ],
+    "ties_coin_flip": "0.617",
+    "ties_with_gold_right": "0.650",
+    "ties_wrong": "0.583"
+   },
+   "mean_error_phi_precise": "0.498484",
    "questions": 60,
    "voters": 8,
    "with_gold": {
@@ -118,7 +159,7 @@
    "Error correlation also rises when the same pairs are hard for everyone. The crowd panel shows how much comes from the pairs alone."
   ],
   "majority_of_rounds": {
-   "kish_at_9_judges": "1.705",
+   "kish_at_9_judges": "1.706",
    "label_free": {
     "effective_voters": "1.997",
     "item_baseline": {
@@ -137,6 +178,55 @@
      "p97_5": "7.369"
     }
    },
+   "majority_ties": {
+    "note": "majority_accuracy counts a tie for the most votes as wrong. majority_ties also gives the accuracy with a coin flip among the tied answers (ties_coin_flip) and with a tie that includes the right answer counted as right (ties_with_gold_right).",
+    "ties": [
+     {
+      "gold": "entailment",
+      "item": "N06",
+      "tied": [
+       "entailment",
+       "neutral"
+      ]
+     },
+     {
+      "gold": "entailment",
+      "item": "N18",
+      "tied": [
+       "entailment",
+       "neutral"
+      ]
+     },
+     {
+      "gold": "neutral",
+      "item": "N20",
+      "tied": [
+       "contradiction",
+       "neutral"
+      ]
+     },
+     {
+      "gold": "entailment",
+      "item": "N22",
+      "tied": [
+       "entailment",
+       "neutral"
+      ]
+     },
+     {
+      "gold": "entailment",
+      "item": "N56",
+      "tied": [
+       "entailment",
+       "neutral"
+      ]
+     }
+    ],
+    "ties_coin_flip": "0.608",
+    "ties_with_gold_right": "0.650",
+    "ties_wrong": "0.567"
+   },
+   "mean_error_phi_precise": "0.534600",
    "no_majority": 0,
    "questions": 60,
    "voters": 8,
@@ -310,11 +400,28 @@
      "p2_5": "0.667",
      "p97_5": "0.867"
     },
+    "majority_ties": {
+     "note": "majority_accuracy counts a tie for the most votes as wrong. majority_ties also gives the accuracy with a coin flip among the tied answers (ties_coin_flip) and with a tie that includes the right answer counted as right (ties_with_gold_right).",
+     "ties_coin_flip": {
+      "mean": "0.834",
+      "p2_5": "0.750",
+      "p97_5": "0.900"
+     },
+     "ties_with_gold_right": {
+      "mean": "0.888",
+      "p2_5": "0.800",
+      "p97_5": "0.950"
+     }
+    },
     "mean_error_phi": "0.071",
     "seed": "yoriai-human-panel-v2",
     "virtual_annotators": 8
    }
   },
+  "notes": [
+   "Every Kish number here, at the panel's size and at nine judges, is computed from the unrounded mean error phi. mean_error_phi is rounded to three places, mean_error_phi_precise to six.",
+   "majority_accuracy counts a tie for the most votes as wrong. majority_ties also gives the accuracy with a coin flip among the tied answers (ties_coin_flip) and with a tie that includes the right answer counted as right (ties_with_gold_right)."
+  ],
   "phi_vs_kohli": {
    "kohli": "0.391",
    "kohli_inside_ours_95": false,
@@ -324,7 +431,7 @@
     "0.392",
     "0.602"
    ],
-   "ours_kish_at_9_judges": "1.806"
+   "ours_kish_at_9_judges": "1.804"
   },
   "protocol": {
    "abstain_option": false,
@@ -358,6 +465,10 @@
     "effective_voters": "2.095",
     "kish_effective_voters": "1.782",
     "majority_accuracy": "0.583",
+    "majority_ties": {
+     "ties_coin_flip": "0.617",
+     "ties_with_gold_right": "0.650"
+    },
     "mean_error_phi": "0.498",
     "voters": 8
    },
@@ -365,6 +476,10 @@
     "effective_voters": "2.150",
     "kish_effective_voters": "1.810",
     "majority_accuracy": "0.567",
+    "majority_ties": {
+     "ties_coin_flip": "0.600",
+     "ties_with_gold_right": "0.633"
+    },
     "mean_error_phi": "0.489",
     "voters": 8
    },
@@ -372,11 +487,15 @@
     "effective_voters": "2.015",
     "kish_effective_voters": "1.703",
     "majority_accuracy": "0.550",
+    "majority_ties": {
+     "ties_coin_flip": "0.592",
+     "ties_with_gold_right": "0.633"
+    },
     "mean_error_phi": "0.528",
     "voters": 8
    }
   },
-  "schema": "yoriai-compare-v2",
+  "schema": "yoriai-compare-v3",
   "sealed_at": "2026-12-02T00:14:22Z",
   "simulated": false
  },
@@ -384,6 +503,6 @@
   "alg": "Ed25519",
   "kid": "ed25519:58dbb69b914bec66",
   "public_key": "mZDt8XL4h9p9YSMYfpT/VbT2dm5gtsH9k/leXUj/oFA=",
-  "value": "ttQNU43Af8DFbBgXzDILeegThBD2PF5hU2lEUyEd9oSIAA9+66oUKrR5v3gQrZGMqJSpULp/8BQ2ujjRdNCJBw=="
+  "value": "IFfk6I9yPb/w4GucVFY1iUX95o3kLAQ6vv9DObSEYbF1dn7+4YJHPlYTJN923R5BD0uxpy++nkoK+KxThm6bBQ=="
  }
 }

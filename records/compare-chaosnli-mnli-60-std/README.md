@@ -23,27 +23,30 @@ Round 1 is the headline: one answer per judge per pair, like one human label. Th
 | Judges, families, pairs | 8, 4, 60 | 9, 7, 1,000 |
 | Mean error phi | **0.498** (0.392 to 0.602) | 0.391 |
 | Kish effective voters | 1.782 of 8 (1.534 to 2.138) | 2.18 of 9 (2.07 to 2.31) |
-| Kish at nine judges | 1.806 (1.547 to 2.177) | 2.18 |
+| Kish at nine judges | 1.804 (1.547 to 2.177) | 2.18 |
 | Label-free effective voters | 2.095 of 8 | not reported |
-| Majority accuracy | 0.583 (best single judge 0.683) | |
+| Majority accuracy, a tie counts as wrong | 0.583 (best single judge 0.683) | |
+| Majority accuracy, other tie rules | 0.617 with a coin flip, 0.650 with a tie that includes the right answer counted as right | |
 
-**Wrong together.** The judges' errors correlate at 0.498. Kohli's 0.391 lies just below the range of this record, and at nine judges this panel would hold 1.806 independent votes against Kohli's 2.18. On these 60 pairs the panel is wrong together at least as much as Kohli's. Sixty pairs give wide ranges, so this is a direction, not a precise gap.
+Both Kish numbers come from the same unrounded mean error phi, 0.498484 (`mean_error_phi_precise`); the table rounds it to 0.498.
+
+**Wrong together.** The judges' errors correlate at 0.498. Kohli's 0.391 lies just below the range of this record, and at nine judges this panel would hold 1.804 independent votes against Kohli's 2.18. On these 60 pairs the panel is wrong together at least as much as Kohli's. Sixty pairs give wide ranges, so this is a direction, not a precise gap.
 
 **Moving together, without labels.** The label-free number is 2.095 of 8. If each pair kept its own answers and they were dealt out among the judges at random, it would be about 2.130 (95% range 2.112 to 2.141). The panel is below that range: the judges fall into groups that agree with each other more than the pairs alone explain. If each judge kept its own mix of labels but answered without regard to the pair, it would be about 7.038.
 
-**The majority did not help.** The majority of the eight judges was right on 58.3% of the pairs, below the best single judge (68.3%). Correlated errors outvote the judge that is right.
+**The majority did not help.** The majority of the eight judges was right on 58.3% of the pairs, below the best single judge (68.3%). This counts a tie for the most votes as wrong. Four pairs (N06, N18, N22 and N56) were 4-4 ties between entailment and neutral, and the right answer, entailment, was in each tie. With a coin flip for each tie the majority would be right on 61.7% of the pairs, and counting every tie that includes the right answer as right, on 65.0%. Under all three rules it stays below the best single judge. Correlated errors outvote the judge that is right.
 
 **Rounds.** Rounds 2 and 3 give the same picture: effective voters 2.150 and 2.015, Kish 1.810 and 1.703. The majority over the three rounds gives 1.997 and 1.687.
 
 **Companies.** Errors of two judges from the same company correlate at 0.534 (4 pairs of judges), from different companies at 0.493 (24 pairs). Dealing the company labels out again 4,000 times, a gap this large comes up with p = 0.189. On these 60 pairs, the shared errors are not explained by company.
 
-**People on the same pairs.** Eight virtual annotators drawn from each pair's 100 published human labels hold 4.190 label-free effective voters (95% range 3.585 to 4.851) and 5.469 Kish effective voters (4.127 to 7.434), and their majority is right on 78.0% of the pairs. The AI judges were unanimous on 21 pairs, where eight people would be on about 5.6, and on 6 of those 21 they were unanimous against the human majority. On the 16 pairs where people were divided (the most common of the 100 labels had less than 60%), the AI judges were unanimous on 8, where eight people would be on about 0.1. The judges' most common label differed from the human majority on 21 pairs: entailment became neutral 13 times, neutral became contradiction 7 times, entailment became contradiction once. Where people disagree is not where the AI judges disagree: the rank correlation of per-pair disagreement (entropy) is -0.299 between the AI judges and the 100 people, and 0.542 between groups of eight people and the 100.
+**People on the same pairs.** Eight virtual annotators drawn from each pair's 100 published human labels hold 4.190 label-free effective voters (95% range 3.585 to 4.851) and 5.469 Kish effective voters (4.127 to 7.434), and their majority is right on 78.0% of the pairs under the same tie rule (83.4% with a coin flip, 88.8% counting a tie that includes the right answer as right). The AI judges were unanimous on 21 pairs, where eight people would be on about 5.6, and on 6 of those 21 they were unanimous against the human majority. On the 16 pairs where people were divided (the most common of the 100 labels had less than 60%), the AI judges were unanimous on 8, where eight people would be on about 0.1. The judges' most common label differed from the human majority on 21 pairs: entailment became neutral 13 times, neutral became contradiction 7 times, entailment became contradiction once. Where people disagree is not where the AI judges disagree: the rank correlation of per-pair disagreement (entropy) is -0.299 between the AI judges and the 100 people, and 0.542 between groups of eight people and the 100.
 
 ## What is in this folder
 
 | Path | What |
 |---|---|
-| `compare.json` | the comparison (`yoriai-compare-v2`), signed by the record's officer key |
+| `compare.json` | the comparison (`yoriai-compare-v3`), signed by the record's officer key |
 | `publish/definition.json` | the 60 pairs, the labels and the protocol; `ask` is `each_item` (one call per pair) |
 | `publish/keys.json` | the public keys of the record's owner and officer |
 | `publish/roster.json` | one attestation per judge: its key, provider and requested model |
@@ -54,7 +57,16 @@ Round 1 is the headline: one answer per judge per pair, like one human label. Th
 | `publish/votes.csv`, `report.html`, `badge.svg`, `SHA256SUMS` | the votes as a table, a readable report, the badge, the file hashes |
 | `publish/yoriai_verify.py` and its core | the verifier that sealed this record |
 
-The record's `keys.json`, `definition.json`, `result.json` and `compare.json` are also timestamped in Bitcoin with OpenTimestamps in [`../../anchors/`](../../anchors/), so the officer key is fixed outside the record as well.
+The record's `keys.json`, `definition.json`, `result.json` and `compare.json` are also timestamped in Bitcoin with OpenTimestamps in [`../../anchors/`](../../anchors/), so the officer key is fixed outside the record as well. The `compare.json` reissued on 2026-12-02 is stamped too, and its proof joins `anchors/` once Bitcoin confirms it.
+
+## Corrections
+
+**2026-12-02: `compare.json` reissued as `yoriai-compare-v3`.** Federico Blanco Sánchez-Llanos found two points, and we thank him for both.
+
+1. The Kish number at nine judges was computed from the mean error phi rounded to three places (0.498), which gave 1.806, while the Kish number at eight judges used the unrounded phi. Both now come from the same unrounded phi, 0.498484: 1.782 at eight judges and 1.804 at nine. The same fix moves the nine-judge value of the majority over the rounds from 1.705 to 1.706.
+2. The majority accuracy did not say how ties were counted. It counts a tie for the most votes as wrong. `majority_ties` now lists the ties and gives the accuracy with a coin flip among the tied answers and with a tie that includes the right answer counted as right, for round 1, each round, the majority over the rounds and the people.
+
+The ballots, the sealed result and every other number are unchanged. The first `compare.json` (SHA-256 `315c026d28b5…`) stays in [`../../anchors/chaosnli-std-60_compare_315c026d28b5.json`](../../anchors/chaosnli-std-60_compare_315c026d28b5.json) with its Bitcoin timestamp.
 
 ## Limits
 

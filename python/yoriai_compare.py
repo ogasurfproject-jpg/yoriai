@@ -38,6 +38,14 @@ COMPARE_LIMITS = [
     "The Kish number depends on how many judges there are. Compare the mean error phi, or the Kish number at nine judges.",
     "Error correlation also rises when the same pairs are hard for everyone. The crowd panel shows how much comes from the pairs alone.",
 ]
+TIES_NOTE = ("majority_accuracy counts a tie for the most votes as wrong. majority_ties also gives the accuracy with a coin flip "
+             "among the tied answers (ties_coin_flip) and with a tie that includes the right answer counted as right "
+             "(ties_with_gold_right).")
+COMPARE_NOTES = [
+    "Every Kish number here, at the panel's size and at nine judges, is computed from the unrounded mean error phi. "
+    "mean_error_phi is rounded to three places, mean_error_phi_precise to six.",
+    TIES_NOTE,
+]
 
 
 def say(m):
@@ -247,6 +255,42 @@ def _kish(k, phi):
     return k / (1 + (k - 1) * phi) if phi is not None and 1 + (k - 1) * phi > 0 else None
 
 
+def _tie_rules(votes, gold, opts):
+    """The panel's majority as the measure counts it (yoriai_core.tally: a tie for the most votes is a split, and a split
+    is wrong), with the two other common rules for a tie: a coin flip among the tied answers, and a tie that includes the
+    right answer counted as right. Exact fractions, so the three values differ only by the ties."""
+    from fractions import Fraction
+    import yoriai_core as yc
+    qids = sorted(q for q in gold if isinstance(gold[q], str))
+    defn = {"options": [{"id": o, "label": o} for o in opts] + [{"id": "abstain", "label": "abstain", "abstain": True}],
+            "items": [{"id": q, "text": q} for q in qids]}
+    vl = [{q: (votes[v].get(q) if votes[v].get(q) in opts else "abstain") for q in qids} for v in sorted(votes)]
+    tl = yc.tally(vl, defn)
+    wrong, coin, right, tied = Fraction(0), Fraction(0), Fraction(0), []
+    for q in qids:
+        t = tl[q]
+        if t["outcome"] != "split":
+            ok = 1 if t["outcome"] == gold[q] else 0
+            wrong, coin, right = wrong + ok, coin + ok, right + ok
+            continue
+        c = t["counts"]
+        top = max(c[o] for o in opts)
+        lead = sorted(o for o in opts if c[o] == top and c[o] > 0)
+        cand = lead + (["abstain"] if c.get("abstain", 0) == top else [])
+        tied.append({"item": q, "tied": cand, "gold": gold[q]})
+        if gold[q] in lead:
+            coin, right = coin + Fraction(1, len(cand)), right + 1
+    n = len(qids)
+    return tied, wrong / n, coin / n, right / n
+
+
+def _majority_ties(votes, gold, opts):
+    import afterai_core as ac
+    tied, wrong, coin, right = _tie_rules(votes, gold, opts)
+    return {"ties": tied, "ties_wrong": ac.fmt(float(wrong)), "ties_coin_flip": ac.fmt(float(coin)),
+            "ties_with_gold_right": ac.fmt(float(right)), "note": TIES_NOTE}
+
+
 def bootstrap(votes, gold, opts, seed, draws=BOOT_DRAWS):
     """Items resampled with replacement: the 95% range of the mean error phi, the Kish number and the Kish number at nine judges."""
     import afterai_core as ac
@@ -326,12 +370,18 @@ def mirror(defn, ai_votes, providers, draws=HUMAN_DRAWS):
     ai_ent = [_entropy(av[j]) for j in keep]
     rng = _u01(HUMAN_SEED)
     evs, kish, maj, phi, r_ai_k, r_k_k, r_k_crowd, top_k = [], [], [], [], [], [], [], []
+    mt_coin, mt_right = [], []
     for _ in range(draws):
         A = [[_draw(rng, lc, opts) for lc in lcs] for _a in range(k)]
         B = [[_draw(rng, lc, opts) for lc in lcs] for _a in range(k)]
         hv = {"H%d" % (a + 1): {q: A[a][j] for j, q in enumerate(qs)} for a in range(k)}
         ev, g = _quick(hv, gold, opts)
         evs.append(ev)
+        _t, tw, tc, tr = _tie_rules(hv, gold, opts)
+        if ac.fmt(float(tw)) != g["majority_accuracy"]:
+            raise SystemExit("STOP: the tie rules do not give the measure's majority accuracy for a drawn panel")
+        mt_coin.append(float(tc))
+        mt_right.append(float(tr))
         if g.get("kish_effective_voters") is not None:
             kish.append(float(g["kish_effective_voters"]))
             phi.append(float(g["mean_error_phi"]))
@@ -346,7 +396,9 @@ def mirror(defn, ai_votes, providers, draws=HUMAN_DRAWS):
     f = ac.fmt
     human = {"virtual_annotators": k, "draws": draws, "seed": HUMAN_SEED, "effective_voters": _range(evs),
              "kish_effective_voters": _range(kish), "mean_error_phi": f(_lsum(phi) / len(phi)) if phi else None,
-             "majority_accuracy": _range(maj), "limits": MIRROR_LIMITS}
+             "majority_accuracy": _range(maj),
+             "majority_ties": {"ties_coin_flip": _range(mt_coin), "ties_with_gold_right": _range(mt_right), "note": TIES_NOTE},
+             "limits": MIRROR_LIMITS}
     hs, as_, divided_ai_unanimous, ai_unanimous_against, direction = [], [], [], [], {}
     exp_unan, exp_unan_divided = 0.0, 0.0
     for j in keep:
@@ -407,8 +459,19 @@ def _block(votes, opts, gold, seed, boot):
         lf["position"] = "below" if v < float(ib["p2_5"]) else ("above" if v > float(ib["p97_5"]) else "within")
     out = {"voters": m.get("voters"), "questions": m.get("questions"), "label_free": lf, "with_gold": g}
     import afterai_core as ac
-    phi = float(g["mean_error_phi"]) if g.get("mean_error_phi") is not None else None
-    out["kish_at_9_judges"] = ac.fmt(_kish(9, phi)) if _kish(9, phi) is not None else None
+    if "error" not in g:
+        names, E = _errors(votes, gold, opts)
+        phi = _mean_phi(E, list(range(len(gold))))
+        kp = _kish(len(names), phi)
+        if g.get("mean_error_phi") != (ac.fmt(phi) if phi is not None else None) or \
+                g.get("kish_effective_voters") != (ac.fmt(kp) if kp is not None else None):
+            raise SystemExit("STOP: the unrounded error correlation does not give the measure's rounded one, so no Kish number at nine judges")
+        out["mean_error_phi_precise"] = "%.6f" % phi if phi is not None else None
+        out["kish_at_9_judges"] = ac.fmt(_kish(9, phi)) if _kish(9, phi) is not None else None
+        mt = _majority_ties(votes, gold, opts)
+        if mt["ties_wrong"] != g.get("majority_accuracy"):
+            raise SystemExit("STOP: the tie rules do not give the measure's majority accuracy")
+        out["majority_ties"] = mt
     if boot:
         out["bootstrap"] = bootstrap(votes, gold, opts, seed + "|bootstrap")
     return out
@@ -435,7 +498,8 @@ def compare(pub):
             b = _block(named(byr[r]), opts, gold, "yoriai-compare-v2|%s|round%d" % (eid, r), False)
             rounds[str(r)] = {"voters": b.get("voters"), "effective_voters": b["label_free"]["effective_voters"],
                               "mean_error_phi": b["with_gold"].get("mean_error_phi"), "kish_effective_voters": b["with_gold"].get("kish_effective_voters"),
-                              "majority_accuracy": b["with_gold"].get("majority_accuracy")}
+                              "majority_accuracy": b["with_gold"].get("majority_accuracy"),
+                              "majority_ties": {k: (b.get("majority_ties") or {}).get(k) for k in ("ties_coin_flip", "ties_with_gold_right")}}
     mv = named(R["panels"]["panel"]["majority_votes"])
     majority = _block(mv, opts, gold, "yoriai-compare-v2|%s|majority" % eid, False) if len(mv) >= 2 else None
     if majority:
@@ -447,7 +511,7 @@ def compare(pub):
         phi_cmp = {"ours": head["with_gold"]["mean_error_phi"], "ours_95": [bt.get("p2_5"), bt.get("p97_5")],
                    "ours_kish_at_9_judges": head["kish_at_9_judges"], "kohli": ref["mean_error_phi"], "kohli_kish": ref["kish_effective_voters"],
                    "kohli_inside_ours_95": bool(bt) and float(bt["p2_5"]) <= float(ref["mean_error_phi"]) <= float(bt["p97_5"])}
-    return {"schema": "yoriai-compare-v2", "election_id": eid, "sealed_at": R["sealed_at"], "simulated": bool(R.get("simulated")),
+    return {"schema": "yoriai-compare-v3", "election_id": eid, "sealed_at": R["sealed_at"], "simulated": bool(R.get("simulated")),
             "data": defn.get("data"), "measure_method": R.get("measure_method"),
             "protocol": {"ask": defn.get("ask") or "batch", "lang": defn.get("lang") or "ja", "options": opts,
                          "abstain_option": any(o.get("abstain") for o in defn["options"]), "rounds": R["rounds"],
@@ -455,7 +519,7 @@ def compare(pub):
             "judges": [{"name": name[a], "provider": roster[a]["provider"], "model_requested": roster[a]["model_requested"]} for a in sorted(roster)],
             "headline": head, "rounds": rounds, "majority_of_rounds": majority,
             "mirror": mirror(defn, first, providers) if len(first) >= 2 else None,
-            "phi_vs_kohli": phi_cmp, "reference": ref, "limits": COMPARE_LIMITS}
+            "phi_vs_kohli": phi_cmp, "reference": ref, "limits": COMPARE_LIMITS, "notes": COMPARE_NOTES}
 
 
 def _sealed(out_dir):
@@ -498,11 +562,14 @@ def show(c):
         say("  label-free effective voters %s of %d (pairs alone %s to %s: %s; no regard to the pair %s)" % (
             lf["effective_voters"], h["voters"], ib.get("p2_5"), ib.get("p97_5"), lf.get("position"), (lf.get("shuffle_baseline") or {}).get("mean")))
         bt = h["bootstrap"]
-        say("  with gold: mean error phi %s (95%% %s to %s), Kish %s (95%% %s to %s), Kish at nine judges %s" % (
-            g.get("mean_error_phi"), (bt["mean_error_phi"] or {}).get("p2_5"), (bt["mean_error_phi"] or {}).get("p97_5"),
+        say("  with gold: mean error phi %s (%s; 95%% %s to %s), Kish %s (95%% %s to %s), Kish at nine judges %s" % (
+            g.get("mean_error_phi"), h.get("mean_error_phi_precise"), (bt["mean_error_phi"] or {}).get("p2_5"), (bt["mean_error_phi"] or {}).get("p97_5"),
             g.get("kish_effective_voters"), (bt["kish_effective_voters"] or {}).get("p2_5"), (bt["kish_effective_voters"] or {}).get("p97_5"),
             h.get("kish_at_9_judges")))
-        say("  accuracy: majority %s, best single judge %s, split pairs %s" % (g.get("majority_accuracy"), g.get("best_single_accuracy"), g.get("split_questions")))
+        mt = h.get("majority_ties") or {}
+        say("  accuracy: majority %s (a tie counts as wrong; coin flip %s; a tie with the right answer counted right %s; %d ties), best single judge %s, split pairs %s" % (
+            g.get("majority_accuracy"), mt.get("ties_coin_flip"), mt.get("ties_with_gold_right"), len(mt.get("ties") or []),
+            g.get("best_single_accuracy"), g.get("split_questions")))
     pk = c.get("phi_vs_kohli")
     if pk:
         say("  Kohli (9 judges, temperature 0, 1,000 pairs): mean error phi %s, Kish %s; inside our 95%% range: %s" % (pk["kohli"], pk["kohli_kish"], "yes" if pk["kohli_inside_ours_95"] else "no"))
@@ -516,9 +583,11 @@ def show(c):
         hp, d, co = mi["human_panel"], mi["disagreement"], mi["company"]
         sp = d["spearman"]
         say("MIRROR (the same pairs against the 100-person crowd; %d people at a time)" % d["k"])
-        say("  %d people drawn from the crowd: effective voters %s (95%% %s to %s), Kish %s, majority accuracy %s" % (
+        hmt = hp.get("majority_ties") or {}
+        say("  %d people drawn from the crowd: effective voters %s (95%% %s to %s), Kish %s, majority accuracy %s (coin flip %s, a tie with the right answer counted right %s)" % (
             hp["virtual_annotators"], hp["effective_voters"]["mean"], hp["effective_voters"]["p2_5"], hp["effective_voters"]["p97_5"],
-            (hp["kish_effective_voters"] or {}).get("mean"), hp["majority_accuracy"]["mean"]))
+            (hp["kish_effective_voters"] or {}).get("mean"), hp["majority_accuracy"]["mean"],
+            (hmt.get("ties_coin_flip") or {}).get("mean"), (hmt.get("ties_with_gold_right") or {}).get("mean")))
         say("  where the AIs split vs where people split (Spearman): AIs vs %d people %s (95%% %s to %s); two groups of %d people %s (95%% %s to %s)" % (
             d["k"], (sp["ai_vs_k_people"] or {}).get("mean"), (sp["ai_vs_k_people"] or {}).get("p2_5"), (sp["ai_vs_k_people"] or {}).get("p97_5"),
             d["k"], (sp["k_people_vs_k_people"] or {}).get("mean"), (sp["k_people_vs_k_people"] or {}).get("p2_5"), (sp["k_people_vs_k_people"] or {}).get("p97_5")))
