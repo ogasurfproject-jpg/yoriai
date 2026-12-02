@@ -1,0 +1,82 @@
+{
+  "schema": "yoriai-human-panel-v1",
+  "panel": "2027-01-en",
+  "lang": "en",
+  "title": "YORIAI people's ballot, issue 2 (January 2027), in English",
+  "title_en": "YORIAI people's ballot, issue 2 (January 2027), in English",
+  "definition": "elections/index_2027-01-en.json",
+  "definition_sha256": "98b7693ee406ddecc50aefbdd3a9e4bf75b339feedb54ae6dfbbb56280994e75",
+  "opens_at": "2026-12-02T00:00:00+09:00",
+  "closes_at": "2027-01-04T09:59:59+09:00",
+  "min_publish": 10,
+  "headline_stream": "prolific-us",
+  "code_scheme": "yoriai-human-code-v1: 10 characters of Crockford base32 (50 bits), shown as XXXXX-XXXXX. The server keeps only sha256('yoriai-human-code-v1|' + panel + '|' + code) and a used mark.",
+  "ballot_scheme": "yoriai-human-ballot-v1: every question is answered agree, disagree or unknown. leaf = sha256 of the canonical JSON of {schema, panel, ballot_id, nonce, answers}. The Merkle root of the sorted leaves uses leaf = H(0x00||x), node = H(0x01||l||r), odd node promoted. The attention check's answer is part of answers.",
+  "pid_scheme": "yoriai-human-pid-v1: a Prolific ID (24 hex characters) is kept only as sha256('yoriai-human-pid-v1|' + panel + '|' + lower-case ID), in a table apart from the ballots, with the ballot number it belongs to. One ballot per ID.",
+  "streams": {
+    "prolific-us": {
+      "label": "調査の依頼(Prolific、米国の国勢調査に合わせた組)",
+      "label_en": "Prolific, United States sample matched to the census",
+      "paid": true,
+      "pid": true,
+      "note": "One shared code in the study link. Prolific adds the participant's ID to the link; only its hash is kept, apart from the answers. One ballot per Prolific ID."
+    },
+    "invite": {
+      "label": "招待(AI の仕組みを作っている人)",
+      "label_en": "Invitation (people who build AI systems)",
+      "paid": false,
+      "note": "One code per person, given directly."
+    },
+    "public": {
+      "label": "公開の呼びかけ(英語)",
+      "label_en": "Open call in English",
+      "paid": false,
+      "note": "One code per person who answers an open call in English."
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "after": "Q12",
+      "expect": "disagree",
+      "text": "To show that you are reading carefully, please choose Disagree for this item."
+    }
+  ],
+  "prolific": {
+    "completion_code": "COEZPVX8",
+    "study_id": "6b0fbdf47909676bc96b9b82"
+  },
+  "analysis": [
+    "1. The headline group is the Prolific sample of the United States matched to the census (stream prolific-us). A ballot of this group counts only when its Prolific ID, matched by its hash, belongs to a submission that is approved or awaiting review in the study's export; one ballot per participant. Ballots of returned or timed-out submissions, of IDs not in the export, and ballots that miss the attention check are not used.",
+    "2. Effective voters of the people (yoriai-measure-v2) with two baselines: the shuffle baseline (each person keeps their own mix of answers but answers without regard to the question) and the item baseline (each question keeps its own answers, dealt out among the people at random: what the questions alone explain). 2000 draws each, 200 when more than 30 people. Also the number counted only on questions both people answered, and the share of can't tell.",
+    "3. Eight people drawn at a time (500 deterministic draws): mean and 95% range of effective voters and of the answered-only number.",
+    "4. The AI council's numbers for the same English questions, asked in English to the same models as the Japanese run of issue 2, computed the same way. The headline uses each model's answers in its first round (one answer per model, like a person); the three-round majority is shown beside it as secondary. This choice is fixed before any ballot is counted.",
+    "5. Rank correlation between how much the people split on each question and how much the AI council splits, for the first round (headline) and the majority. Questions where the people are divided (largest share under 0.6) but the AI council is unanimous, and questions where the two majorities point opposite ways.",
+    "6. The invitation group and the open-call group are computed the same way, each only when it has ten or more people. They are never pooled with the Prolific group or with each other in the headline.",
+    "7. The ballot closes before the AI result of the same issue is published, so no answer is given after seeing the AI answers.",
+    "8. Limits stated in advance: the Prolific group is matched to the census on age, sex and ethnicity, not drawn at random, and people who take paid online studies differ from others in ways the match does not cover; the invitation and open-call groups choose themselves; the AI council reads a description of can't tell that people do not see; a low effective-voters number alone does not show dependence, only a number below the item baseline does; the attention check is a single item."
+  ],
+  "privacy": [
+    "名前とメールアドレスは聞かず、保存もしません。IP アドレスは、送信の回数を制限するためにその場で数えるだけで、残しません。",
+    "コードには使った回数だけを付け、回答とは結び付けて保存しません。ただしデータベースには書き込んだ順番が残るので、運営(株式会社八工門)は技術的には、コードを使った順と票の順を突き合わせられます。運営はそれをしません。",
+    "Prolific から答えた人の Prolific ID は、一方向の指紋(ハッシュ)だけを、回答とは別の表に残します。1 人 1 票にするためと、謝礼の確認のためです。Prolific は ID を知っているので、運営はあなたの票を Prolific の提出と結び付けられます。これは謝礼の承認にだけ使い、公開しません。",
+    "回答と一緒に残すのは、集め方(Prolific、招待、公開の呼びかけ)の印だけです。集め方ごとの数字は、その集め方で 10 人以上の時だけ出します。",
+    "個人の回答は公開しません。公開するのは問いごとの集計、人の実効票数、全回答の指紋(Merkle root)です。回答が 10 人分に届くまで何も公開しません。",
+    "1 問は、問いを読んでいるかの確認です。外した票も残しますが、分析には使いません。Prolific の謝礼はどちらでも払います。",
+    "受け取りの控えで、自分の回答が数に入ったことを誰でも確かめられます。",
+    "回答は研究と公開の集計のために使います。18 歳以上の方にお願いしています。質問は Prolific のメッセージか、コードを渡した人へ。送ると、この使い方に同意したことになります。"
+  ],
+  "privacy_en": [
+    "We do not ask for your name or email address, and none is stored. Your IP address is only counted in passing to limit repeated submissions, and is not kept.",
+    "Codes get only a use count and are not stored with your answers. The database keeps the order rows were written in, so the operator (Yakumo Co., Ltd., Japan) could technically line up code uses with ballots; the operator does not.",
+    "If you take part through Prolific, your Prolific ID is kept only as a one-way hash, in a table apart from your answers, to allow one ballot per participant and to confirm payment. Because Prolific knows your ID, the operator can link your ballot to your Prolific submission; this is used only to approve payment and is never published.",
+    "The only thing stored with your answers is how you were recruited (Prolific, invitation or open call). Numbers per group are shown only for groups of ten or more.",
+    "Individual answers are not published: only per-question counts, the effective number of voters, and the fingerprint (Merkle root) of all ballots. Nothing is published until ten people have answered.",
+    "One item checks that you are reading. Ballots that miss it are kept but not used in the analysis. Prolific participants are paid either way.",
+    "Your receipt lets you check that your ballot was counted.",
+    "Answers are used for research and published totals. Please answer only if you are 18 or older. Questions: message the researcher on Prolific, or the person who gave you your code. By submitting, you agree to this use of your answers."
+  ],
+  "amendments": [
+    "2026-12-02 (before the Prolific study was published and before any ballot): prolific.completion_code and prolific.study_id set from the saved Prolific draft, so the page can send participants back to Prolific and accepts only this study's link. Questions, window, streams, codes, privacy text, analysis plan and the ballot and leaf format are unchanged."
+  ]
+}
