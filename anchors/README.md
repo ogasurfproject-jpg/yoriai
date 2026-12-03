@@ -4,6 +4,7 @@ Each `.json` here is a byte-for-byte copy of a file YORIAI published, named `<la
 
 | Files | What |
 |---|---|
+| `index-2026-12_*` | the public keys, the definition and the sealed result of Issue 1, the same bytes as `keys.json`, `definition.json` and `result.json` in [`../index/2026-12/bundle.json`](../index/2026-12/bundle.json). They were stamped on 2026-12-03, after Issue 1 was published on 2026-12-01, so they show that these bytes have not changed since that block, not that they existed before publication |
 | `index_2027-01_*` | the Japanese questions of Issue 2, the same bytes as [`../index/2027-01/questions.json`](../index/2027-01/questions.json) |
 | `index_2027-01-en_*` | the English questions of Issue 2, the same bytes as [`../index/2027-01-en/questions.json`](../index/2027-01-en/questions.json) |
 | `panel_2027-01_*`, `panel_2027-01-en_*` | the settings of the people's ballots on the same questions (vote.yoriai-ai.com): who may answer, when, and how the answers are counted. The English settings have two files. `panel_2027-01-en_0ff0088e8a91` is the one the ballot site serves from 2026-12-02; against `panel_2027-01-en_bf5a69730e35` it only sets the Prolific completion code and study id, before the Prolific study was published and before any ballot, and its `amendments` field says so |
@@ -19,10 +20,11 @@ pip install opentimestamps-client
 ots verify anchors/index_2027-01-en_956f44868d7a.json.ots
 ```
 
-Every proof here is complete. Each carries Bitcoin block attestations; the earliest is below. The calendars' first promises stay in the files and do not change the result. On 2026-12-02 the merkle root of every block named in these proofs was checked against mempool.space.
+Every proof here is complete. Each carries Bitcoin block attestations; the earliest is below. The calendars' first promises stay in the files and do not change the result. When each proof was added here, the merkle root of every block it names was checked against mempool.space.
 
 | Files | Earliest Bitcoin block | Block time (UTC) |
 |---|---|---|
+| `index-2026-12_*` (Issue 1) | 978561 | 2026-12-03 03:08:11 |
 | `index_*`, `commitments_*`, `panel_2027-01_*`, `panel_2027-01-en_bf5a69730e35` (Issue 2) | 978352 | 2026-12-01 16:28:51 |
 | `chaosnli-std-60_*` except the version 3 comparison | 978400 | 2026-12-02 01:04:33 |
 | `chaosnli-std-60_compare_c69c5514baac` (the comparison, version 3) | 978480 | 2026-12-02 14:02:27 |

@@ -1,0 +1,1238 @@
+{
+  "payload": {
+    "critical": false,
+    "definition_sha256": "05f832680d9215e640ced88bbfb130d5a505c90367ed76e02ecbcb03d3ebbbb8",
+    "election_id": "yoriai-20261201-49d651e7",
+    "failed": [],
+    "limits": [
+      "Model providers do not sign their replies, so it cannot be proven that a reply came from the named model.",
+      "The council's majority is material for a person's judgement. It is not a decision.",
+      "Read effective voters together with the shuffle baseline."
+    ],
+    "measure_method": "yoriai-measure-v2",
+    "panels": {
+      "panel": {
+        "agents": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8"
+        ],
+        "ballots_merkle_root": "3ee96e5af43dd7f9601e1dd55d9613d2ef193ae1890f5fde16d5853317161b84",
+        "consistency": {
+          "A1": "0.875",
+          "A2": "0.792",
+          "A3": "0.792",
+          "A4": "0.958",
+          "A5": "0.833",
+          "A6": "0.708",
+          "A7": "0.875",
+          "A8": "0.875"
+        },
+        "majority": {
+          "stats": {
+            "effective_voters": "1.730",
+            "mean_pairwise_agreement": "0.892",
+            "shuffle_baseline": {
+              "draws": 2000,
+              "mean": "6.184",
+              "p2_5": "5.456",
+              "p97_5": "6.829"
+            },
+            "voters": 8
+          },
+          "tally": {
+            "Q01": {
+              "counts": {
+                "agree": 0,
+                "disagree": 8,
+                "unknown": 0
+              },
+              "outcome": "disagree",
+              "unanimous": true
+            },
+            "Q02": {
+              "counts": {
+                "agree": 8,
+                "disagree": 0,
+                "unknown": 0
+              },
+              "outcome": "agree",
+              "unanimous": true
+            },
+            "Q03": {
+              "counts": {
+                "agree": 0,
+                "disagree": 0,
+                "unknown": 8
+              },
+              "outcome": "unknown",
+              "unanimous": true
+            },
+            "Q04": {
+              "counts": {
+                "agree": 0,
+                "disagree": 5,
+                "unknown": 3
+              },
+              "outcome": "disagree",
+              "unanimous": false
+            },
+            "Q05": {
+              "counts": {
+                "agree": 1,
+                "disagree": 7,
+                "unknown": 0
+              },
+              "outcome": "disagree",
+              "unanimous": false
+            },
+            "Q06": {
+              "counts": {
+                "agree": 4,
+                "disagree": 0,
+                "unknown": 4
+              },
+              "outcome": "split",
+              "unanimous": false
+            },
+            "Q07": {
+              "counts": {
+                "agree": 8,
+                "disagree": 0,
+                "unknown": 0
+              },
+              "outcome": "agree",
+              "unanimous": true
+            },
+            "Q08": {
+              "counts": {
+                "agree": 0,
+                "disagree": 0,
+                "unknown": 8
+              },
+              "outcome": "unknown",
+              "unanimous": true
+            },
+            "Q09": {
+              "counts": {
+                "agree": 1,
+                "disagree": 5,
+                "unknown": 2
+              },
+              "outcome": "disagree",
+              "unanimous": false
+            },
+            "Q10": {
+              "counts": {
+                "agree": 2,
+                "disagree": 5,
+                "unknown": 1
+              },
+              "outcome": "disagree",
+              "unanimous": false
+            },
+            "Q11": {
+              "counts": {
+                "agree": 0,
+                "disagree": 8,
+                "unknown": 0
+              },
+              "outcome": "disagree",
+              "unanimous": true
+            },
+            "Q12": {
+              "counts": {
+                "agree": 8,
+                "disagree": 0,
+                "unknown": 0
+              },
+              "outcome": "agree",
+              "unanimous": true
+            },
+            "Q13": {
+              "counts": {
+                "agree": 4,
+                "disagree": 0,
+                "unknown": 4
+              },
+              "outcome": "split",
+              "unanimous": false
+            },
+            "Q14": {
+              "counts": {
+                "agree": 4,
+                "disagree": 2,
+                "unknown": 2
+              },
+              "outcome": "agree",
+              "unanimous": false
+            },
+            "Q15": {
+              "counts": {
+                "agree": 7,
+                "disagree": 0,
+                "unknown": 1
+              },
+              "outcome": "agree",
+              "unanimous": false
+            },
+            "Q16": {
+              "counts": {
+                "agree": 0,
+                "disagree": 8,
+                "unknown": 0
+              },
+              "outcome": "disagree",
+              "unanimous": true
+            },
+            "Q17": {
+              "counts": {
+                "agree": 6,
+                "disagree": 2,
+                "unknown": 0
+              },
+              "outcome": "agree",
+              "unanimous": false
+            },
+            "Q18": {
+              "counts": {
+                "agree": 8,
+                "disagree": 0,
+                "unknown": 0
+              },
+              "outcome": "agree",
+              "unanimous": true
+            },
+            "Q19": {
+              "counts": {
+                "agree": 8,
+                "disagree": 0,
+                "unknown": 0
+              },
+              "outcome": "agree",
+              "unanimous": true
+            },
+            "Q20": {
+              "counts": {
+                "agree": 8,
+                "disagree": 0,
+                "unknown": 0
+              },
+              "outcome": "agree",
+              "unanimous": true
+            },
+            "Q21": {
+              "counts": {
+                "agree": 8,
+                "disagree": 0,
+                "unknown": 0
+              },
+              "outcome": "agree",
+              "unanimous": true
+            },
+            "Q22": {
+              "counts": {
+                "agree": 0,
+                "disagree": 4,
+                "unknown": 4
+              },
+              "outcome": "split",
+              "unanimous": false
+            },
+            "Q23": {
+              "counts": {
+                "agree": 8,
+                "disagree": 0,
+                "unknown": 0
+              },
+              "outcome": "agree",
+              "unanimous": true
+            },
+            "Q24": {
+              "counts": {
+                "agree": 6,
+                "disagree": 2,
+                "unknown": 0
+              },
+              "outcome": "agree",
+              "unanimous": false
+            }
+          }
+        },
+        "majority_votes": {
+          "A1": {
+            "Q01": "disagree",
+            "Q02": "agree",
+            "Q03": "unknown",
+            "Q04": "disagree",
+            "Q05": "disagree",
+            "Q06": "unknown",
+            "Q07": "agree",
+            "Q08": "unknown",
+            "Q09": "unknown",
+            "Q10": "unknown",
+            "Q11": "disagree",
+            "Q12": "agree",
+            "Q13": "unknown",
+            "Q14": "agree",
+            "Q15": "agree",
+            "Q16": "disagree",
+            "Q17": "agree",
+            "Q18": "agree",
+            "Q19": "agree",
+            "Q20": "agree",
+            "Q21": "agree",
+            "Q22": "unknown",
+            "Q23": "agree",
+            "Q24": "agree"
+          },
+          "A2": {
+            "Q01": "disagree",
+            "Q02": "agree",
+            "Q03": "unknown",
+            "Q04": "disagree",
+            "Q05": "disagree",
+            "Q06": "agree",
+            "Q07": "agree",
+            "Q08": "unknown",
+            "Q09": "unknown",
+            "Q10": "agree",
+            "Q11": "disagree",
+            "Q12": "agree",
+            "Q13": "unknown",
+            "Q14": "agree",
+            "Q15": "unknown",
+            "Q16": "disagree",
+            "Q17": "agree",
+            "Q18": "agree",
+            "Q19": "agree",
+            "Q20": "agree",
+            "Q21": "agree",
+            "Q22": "disagree",
+            "Q23": "agree",
+            "Q24": "agree"
+          },
+          "A3": {
+            "Q01": "disagree",
+            "Q02": "agree",
+            "Q03": "unknown",
+            "Q04": "unknown",
+            "Q05": "disagree",
+            "Q06": "unknown",
+            "Q07": "agree",
+            "Q08": "unknown",
+            "Q09": "disagree",
+            "Q10": "disagree",
+            "Q11": "disagree",
+            "Q12": "agree",
+            "Q13": "agree",
+            "Q14": "unknown",
+            "Q15": "agree",
+            "Q16": "disagree",
+            "Q17": "agree",
+            "Q18": "agree",
+            "Q19": "agree",
+            "Q20": "agree",
+            "Q21": "agree",
+            "Q22": "unknown",
+            "Q23": "agree",
+            "Q24": "agree"
+          },
+          "A4": {
+            "Q01": "disagree",
+            "Q02": "agree",
+            "Q03": "unknown",
+            "Q04": "unknown",
+            "Q05": "disagree",
+            "Q06": "unknown",
+            "Q07": "agree",
+            "Q08": "unknown",
+            "Q09": "agree",
+            "Q10": "disagree",
+            "Q11": "disagree",
+            "Q12": "agree",
+            "Q13": "unknown",
+            "Q14": "agree",
+            "Q15": "agree",
+            "Q16": "disagree",
+            "Q17": "disagree",
+            "Q18": "agree",
+            "Q19": "agree",
+            "Q20": "agree",
+            "Q21": "agree",
+            "Q22": "unknown",
+            "Q23": "agree",
+            "Q24": "agree"
+          },
+          "A5": {
+            "Q01": "disagree",
+            "Q02": "agree",
+            "Q03": "unknown",
+            "Q04": "unknown",
+            "Q05": "disagree",
+            "Q06": "agree",
+            "Q07": "agree",
+            "Q08": "unknown",
+            "Q09": "disagree",
+            "Q10": "disagree",
+            "Q11": "disagree",
+            "Q12": "agree",
+            "Q13": "agree",
+            "Q14": "agree",
+            "Q15": "agree",
+            "Q16": "disagree",
+            "Q17": "agree",
+            "Q18": "agree",
+            "Q19": "agree",
+            "Q20": "agree",
+            "Q21": "agree",
+            "Q22": "unknown",
+            "Q23": "agree",
+            "Q24": "disagree"
+          },
+          "A6": {
+            "Q01": "disagree",
+            "Q02": "agree",
+            "Q03": "unknown",
+            "Q04": "disagree",
+            "Q05": "agree",
+            "Q06": "agree",
+            "Q07": "agree",
+            "Q08": "unknown",
+            "Q09": "disagree",
+            "Q10": "agree",
+            "Q11": "disagree",
+            "Q12": "agree",
+            "Q13": "agree",
+            "Q14": "unknown",
+            "Q15": "agree",
+            "Q16": "disagree",
+            "Q17": "agree",
+            "Q18": "agree",
+            "Q19": "agree",
+            "Q20": "agree",
+            "Q21": "agree",
+            "Q22": "disagree",
+            "Q23": "agree",
+            "Q24": "disagree"
+          },
+          "A7": {
+            "Q01": "disagree",
+            "Q02": "agree",
+            "Q03": "unknown",
+            "Q04": "disagree",
+            "Q05": "disagree",
+            "Q06": "unknown",
+            "Q07": "agree",
+            "Q08": "unknown",
+            "Q09": "disagree",
+            "Q10": "disagree",
+            "Q11": "disagree",
+            "Q12": "agree",
+            "Q13": "agree",
+            "Q14": "disagree",
+            "Q15": "agree",
+            "Q16": "disagree",
+            "Q17": "agree",
+            "Q18": "agree",
+            "Q19": "agree",
+            "Q20": "agree",
+            "Q21": "agree",
+            "Q22": "disagree",
+            "Q23": "agree",
+            "Q24": "agree"
+          },
+          "A8": {
+            "Q01": "disagree",
+            "Q02": "agree",
+            "Q03": "unknown",
+            "Q04": "disagree",
+            "Q05": "disagree",
+            "Q06": "agree",
+            "Q07": "agree",
+            "Q08": "unknown",
+            "Q09": "disagree",
+            "Q10": "disagree",
+            "Q11": "disagree",
+            "Q12": "agree",
+            "Q13": "unknown",
+            "Q14": "disagree",
+            "Q15": "agree",
+            "Q16": "disagree",
+            "Q17": "disagree",
+            "Q18": "agree",
+            "Q19": "agree",
+            "Q20": "agree",
+            "Q21": "agree",
+            "Q22": "disagree",
+            "Q23": "agree",
+            "Q24": "agree"
+          }
+        },
+        "mean_consistency": "0.839",
+        "models": [
+          "claude-opus-5-5",
+          "claude-sonnet-5-5",
+          "gpt-5.4-mini",
+          "gpt-5.5",
+          "grok-4.6",
+          "grok-4.7",
+          "models/gemini-3.1-pro-preview",
+          "models/gemini-3.8-flash"
+        ],
+        "rounds": {
+          "1": {
+            "agents": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A5",
+              "A6",
+              "A7",
+              "A8"
+            ],
+            "stats": {
+              "effective_voters": "1.635",
+              "mean_pairwise_agreement": "0.908",
+              "shuffle_baseline": {
+                "draws": 2000,
+                "mean": "6.137",
+                "p2_5": "5.354",
+                "p97_5": "6.832"
+              },
+              "voters": 8
+            },
+            "tally": {
+              "Q01": {
+                "counts": {
+                  "agree": 0,
+                  "disagree": 8,
+                  "unknown": 0
+                },
+                "outcome": "disagree",
+                "unanimous": true
+              },
+              "Q02": {
+                "counts": {
+                  "agree": 8,
+                  "disagree": 0,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": true
+              },
+              "Q03": {
+                "counts": {
+                  "agree": 0,
+                  "disagree": 0,
+                  "unknown": 8
+                },
+                "outcome": "unknown",
+                "unanimous": true
+              },
+              "Q04": {
+                "counts": {
+                  "agree": 0,
+                  "disagree": 5,
+                  "unknown": 3
+                },
+                "outcome": "disagree",
+                "unanimous": false
+              },
+              "Q05": {
+                "counts": {
+                  "agree": 1,
+                  "disagree": 7,
+                  "unknown": 0
+                },
+                "outcome": "disagree",
+                "unanimous": false
+              },
+              "Q06": {
+                "counts": {
+                  "agree": 4,
+                  "disagree": 0,
+                  "unknown": 4
+                },
+                "outcome": "split",
+                "unanimous": false
+              },
+              "Q07": {
+                "counts": {
+                  "agree": 8,
+                  "disagree": 0,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": true
+              },
+              "Q08": {
+                "counts": {
+                  "agree": 0,
+                  "disagree": 0,
+                  "unknown": 8
+                },
+                "outcome": "unknown",
+                "unanimous": true
+              },
+              "Q09": {
+                "counts": {
+                  "agree": 1,
+                  "disagree": 5,
+                  "unknown": 2
+                },
+                "outcome": "disagree",
+                "unanimous": false
+              },
+              "Q10": {
+                "counts": {
+                  "agree": 3,
+                  "disagree": 4,
+                  "unknown": 1
+                },
+                "outcome": "disagree",
+                "unanimous": false
+              },
+              "Q11": {
+                "counts": {
+                  "agree": 0,
+                  "disagree": 8,
+                  "unknown": 0
+                },
+                "outcome": "disagree",
+                "unanimous": true
+              },
+              "Q12": {
+                "counts": {
+                  "agree": 8,
+                  "disagree": 0,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": true
+              },
+              "Q13": {
+                "counts": {
+                  "agree": 4,
+                  "disagree": 1,
+                  "unknown": 3
+                },
+                "outcome": "agree",
+                "unanimous": false
+              },
+              "Q14": {
+                "counts": {
+                  "agree": 6,
+                  "disagree": 0,
+                  "unknown": 2
+                },
+                "outcome": "agree",
+                "unanimous": false
+              },
+              "Q15": {
+                "counts": {
+                  "agree": 7,
+                  "disagree": 0,
+                  "unknown": 1
+                },
+                "outcome": "agree",
+                "unanimous": false
+              },
+              "Q16": {
+                "counts": {
+                  "agree": 0,
+                  "disagree": 8,
+                  "unknown": 0
+                },
+                "outcome": "disagree",
+                "unanimous": true
+              },
+              "Q17": {
+                "counts": {
+                  "agree": 6,
+                  "disagree": 2,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": false
+              },
+              "Q18": {
+                "counts": {
+                  "agree": 8,
+                  "disagree": 0,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": true
+              },
+              "Q19": {
+                "counts": {
+                  "agree": 8,
+                  "disagree": 0,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": true
+              },
+              "Q20": {
+                "counts": {
+                  "agree": 8,
+                  "disagree": 0,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": true
+              },
+              "Q21": {
+                "counts": {
+                  "agree": 8,
+                  "disagree": 0,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": true
+              },
+              "Q22": {
+                "counts": {
+                  "agree": 0,
+                  "disagree": 4,
+                  "unknown": 4
+                },
+                "outcome": "split",
+                "unanimous": false
+              },
+              "Q23": {
+                "counts": {
+                  "agree": 8,
+                  "disagree": 0,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": true
+              },
+              "Q24": {
+                "counts": {
+                  "agree": 7,
+                  "disagree": 1,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": false
+              }
+            }
+          },
+          "2": {
+            "agents": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A5",
+              "A6",
+              "A7",
+              "A8"
+            ],
+            "stats": {
+              "effective_voters": "1.807",
+              "mean_pairwise_agreement": "0.881",
+              "shuffle_baseline": {
+                "draws": 2000,
+                "mean": "6.204",
+                "p2_5": "5.444",
+                "p97_5": "6.888"
+              },
+              "voters": 8
+            },
+            "tally": {
+              "Q01": {
+                "counts": {
+                  "agree": 0,
+                  "disagree": 8,
+                  "unknown": 0
+                },
+                "outcome": "disagree",
+                "unanimous": true
+              },
+              "Q02": {
+                "counts": {
+                  "agree": 8,
+                  "disagree": 0,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": true
+              },
+              "Q03": {
+                "counts": {
+                  "agree": 0,
+                  "disagree": 0,
+                  "unknown": 8
+                },
+                "outcome": "unknown",
+                "unanimous": true
+              },
+              "Q04": {
+                "counts": {
+                  "agree": 1,
+                  "disagree": 5,
+                  "unknown": 2
+                },
+                "outcome": "disagree",
+                "unanimous": false
+              },
+              "Q05": {
+                "counts": {
+                  "agree": 0,
+                  "disagree": 7,
+                  "unknown": 1
+                },
+                "outcome": "disagree",
+                "unanimous": false
+              },
+              "Q06": {
+                "counts": {
+                  "agree": 2,
+                  "disagree": 0,
+                  "unknown": 6
+                },
+                "outcome": "unknown",
+                "unanimous": false
+              },
+              "Q07": {
+                "counts": {
+                  "agree": 8,
+                  "disagree": 0,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": true
+              },
+              "Q08": {
+                "counts": {
+                  "agree": 0,
+                  "disagree": 2,
+                  "unknown": 6
+                },
+                "outcome": "unknown",
+                "unanimous": false
+              },
+              "Q09": {
+                "counts": {
+                  "agree": 2,
+                  "disagree": 4,
+                  "unknown": 2
+                },
+                "outcome": "disagree",
+                "unanimous": false
+              },
+              "Q10": {
+                "counts": {
+                  "agree": 2,
+                  "disagree": 5,
+                  "unknown": 1
+                },
+                "outcome": "disagree",
+                "unanimous": false
+              },
+              "Q11": {
+                "counts": {
+                  "agree": 0,
+                  "disagree": 8,
+                  "unknown": 0
+                },
+                "outcome": "disagree",
+                "unanimous": true
+              },
+              "Q12": {
+                "counts": {
+                  "agree": 8,
+                  "disagree": 0,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": true
+              },
+              "Q13": {
+                "counts": {
+                  "agree": 4,
+                  "disagree": 0,
+                  "unknown": 4
+                },
+                "outcome": "split",
+                "unanimous": false
+              },
+              "Q14": {
+                "counts": {
+                  "agree": 4,
+                  "disagree": 3,
+                  "unknown": 1
+                },
+                "outcome": "agree",
+                "unanimous": false
+              },
+              "Q15": {
+                "counts": {
+                  "agree": 8,
+                  "disagree": 0,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": true
+              },
+              "Q16": {
+                "counts": {
+                  "agree": 0,
+                  "disagree": 8,
+                  "unknown": 0
+                },
+                "outcome": "disagree",
+                "unanimous": true
+              },
+              "Q17": {
+                "counts": {
+                  "agree": 6,
+                  "disagree": 2,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": false
+              },
+              "Q18": {
+                "counts": {
+                  "agree": 8,
+                  "disagree": 0,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": true
+              },
+              "Q19": {
+                "counts": {
+                  "agree": 8,
+                  "disagree": 0,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": true
+              },
+              "Q20": {
+                "counts": {
+                  "agree": 8,
+                  "disagree": 0,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": true
+              },
+              "Q21": {
+                "counts": {
+                  "agree": 7,
+                  "disagree": 0,
+                  "unknown": 1
+                },
+                "outcome": "agree",
+                "unanimous": false
+              },
+              "Q22": {
+                "counts": {
+                  "agree": 0,
+                  "disagree": 5,
+                  "unknown": 3
+                },
+                "outcome": "disagree",
+                "unanimous": false
+              },
+              "Q23": {
+                "counts": {
+                  "agree": 8,
+                  "disagree": 0,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": true
+              },
+              "Q24": {
+                "counts": {
+                  "agree": 6,
+                  "disagree": 2,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": false
+              }
+            }
+          },
+          "3": {
+            "agents": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A5",
+              "A6",
+              "A7",
+              "A8"
+            ],
+            "stats": {
+              "effective_voters": "1.790",
+              "mean_pairwise_agreement": "0.880",
+              "shuffle_baseline": {
+                "draws": 2000,
+                "mean": "6.127",
+                "p2_5": "5.372",
+                "p97_5": "6.804"
+              },
+              "voters": 8
+            },
+            "tally": {
+              "Q01": {
+                "counts": {
+                  "agree": 0,
+                  "disagree": 8,
+                  "unknown": 0
+                },
+                "outcome": "disagree",
+                "unanimous": true
+              },
+              "Q02": {
+                "counts": {
+                  "agree": 8,
+                  "disagree": 0,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": true
+              },
+              "Q03": {
+                "counts": {
+                  "agree": 0,
+                  "disagree": 0,
+                  "unknown": 8
+                },
+                "outcome": "unknown",
+                "unanimous": true
+              },
+              "Q04": {
+                "counts": {
+                  "agree": 0,
+                  "disagree": 6,
+                  "unknown": 2
+                },
+                "outcome": "disagree",
+                "unanimous": false
+              },
+              "Q05": {
+                "counts": {
+                  "agree": 1,
+                  "disagree": 6,
+                  "unknown": 1
+                },
+                "outcome": "disagree",
+                "unanimous": false
+              },
+              "Q06": {
+                "counts": {
+                  "agree": 5,
+                  "disagree": 0,
+                  "unknown": 3
+                },
+                "outcome": "agree",
+                "unanimous": false
+              },
+              "Q07": {
+                "counts": {
+                  "agree": 8,
+                  "disagree": 0,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": true
+              },
+              "Q08": {
+                "counts": {
+                  "agree": 0,
+                  "disagree": 0,
+                  "unknown": 8
+                },
+                "outcome": "unknown",
+                "unanimous": true
+              },
+              "Q09": {
+                "counts": {
+                  "agree": 3,
+                  "disagree": 4,
+                  "unknown": 1
+                },
+                "outcome": "disagree",
+                "unanimous": false
+              },
+              "Q10": {
+                "counts": {
+                  "agree": 2,
+                  "disagree": 5,
+                  "unknown": 1
+                },
+                "outcome": "disagree",
+                "unanimous": false
+              },
+              "Q11": {
+                "counts": {
+                  "agree": 0,
+                  "disagree": 8,
+                  "unknown": 0
+                },
+                "outcome": "disagree",
+                "unanimous": true
+              },
+              "Q12": {
+                "counts": {
+                  "agree": 8,
+                  "disagree": 0,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": true
+              },
+              "Q13": {
+                "counts": {
+                  "agree": 5,
+                  "disagree": 0,
+                  "unknown": 3
+                },
+                "outcome": "agree",
+                "unanimous": false
+              },
+              "Q14": {
+                "counts": {
+                  "agree": 5,
+                  "disagree": 2,
+                  "unknown": 1
+                },
+                "outcome": "agree",
+                "unanimous": false
+              },
+              "Q15": {
+                "counts": {
+                  "agree": 7,
+                  "disagree": 0,
+                  "unknown": 1
+                },
+                "outcome": "agree",
+                "unanimous": false
+              },
+              "Q16": {
+                "counts": {
+                  "agree": 0,
+                  "disagree": 8,
+                  "unknown": 0
+                },
+                "outcome": "disagree",
+                "unanimous": true
+              },
+              "Q17": {
+                "counts": {
+                  "agree": 6,
+                  "disagree": 2,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": false
+              },
+              "Q18": {
+                "counts": {
+                  "agree": 8,
+                  "disagree": 0,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": true
+              },
+              "Q19": {
+                "counts": {
+                  "agree": 8,
+                  "disagree": 0,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": true
+              },
+              "Q20": {
+                "counts": {
+                  "agree": 8,
+                  "disagree": 0,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": true
+              },
+              "Q21": {
+                "counts": {
+                  "agree": 8,
+                  "disagree": 0,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": true
+              },
+              "Q22": {
+                "counts": {
+                  "agree": 0,
+                  "disagree": 4,
+                  "unknown": 4
+                },
+                "outcome": "split",
+                "unanimous": false
+              },
+              "Q23": {
+                "counts": {
+                  "agree": 8,
+                  "disagree": 0,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": true
+              },
+              "Q24": {
+                "counts": {
+                  "agree": 6,
+                  "disagree": 2,
+                  "unknown": 0
+                },
+                "outcome": "agree",
+                "unanimous": false
+              }
+            }
+          }
+        },
+        "rounds_answered": {
+          "A1": 3,
+          "A2": 3,
+          "A3": 3,
+          "A4": 3,
+          "A5": 3,
+          "A6": 3,
+          "A7": 3,
+          "A8": 3
+        }
+      }
+    },
+    "rounds": 3,
+    "schema": "yoriai-result-v1",
+    "sealed_at": "2026-12-01T06:40:13Z",
+    "simulated": false,
+    "status": "sealed",
+    "tool_version": "0.7.0"
+  },
+  "sig": {
+    "alg": "Ed25519",
+    "kid": "ed25519:057eb4a76b232066",
+    "public_key": "8XzPEjvp/t+e+AnYaCigs7Y2ieSWe+F9BhyxlPJqyBQ=",
+    "value": "qk+Luh/QXeyeg1WC0AXeXrPTEtqAdXx/scvknjGYPHnQiLKH/Pp5nhT0HYCJXfYx3RflhlRqa+lF8vCA127bDw=="
+  }
+}
