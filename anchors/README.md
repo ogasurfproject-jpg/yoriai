@@ -10,6 +10,7 @@ Each `.json` here is a byte-for-byte copy of a file YORIAI published, named `<la
 | `panel_2027-01_*`, `panel_2027-01-en_*` | the settings of the people's ballots on the same questions (vote.yoriai-ai.com): who may answer, when, and how the answers are counted. The English settings have two files. `panel_2027-01-en_0ff0088e8a91` is the one the ballot site serves from 2026-12-02; against `panel_2027-01-en_bf5a69730e35` it only sets the Prolific completion code and study id, before the Prolific study was published and before any ballot, and its `amendments` field says so |
 | `commitments_2027-01_*`, `commitments_2027-01-en_*` | the Merkle roots of the hashed ballot codes of each way people are recruited, fixed before any ballot; `_served` is the same as the ballot site serves it. The code hashes are published after the close |
 | `chaosnli-std-60_*` | the public keys, the definition, the sealed result and the signed comparison of [`../records/compare-chaosnli-mnli-60-std/`](../records/compare-chaosnli-mnli-60-std/), the same bytes as there. The comparison has two files. `chaosnli-std-60_compare_c69c5514baac` is the one the record holds from 2026-12-02 (version 3); `chaosnli-std-60_compare_315c026d28b5` is the first one (version 2), which it replaced after the two corrections in the record's Corrections section |
+| `forecast-2027-01-en_*` | the models' sealed forecast of the people's answers for Issue 2: its definition, the same bytes as [`../index/2027-01-en-forecast/questions.json`](../index/2027-01-en-forecast/questions.json), and its commitment, the same bytes as [`../index/2027-01-en-forecast/commitment.json`](../index/2027-01-en-forecast/commitment.json), which holds the two hashes the sealed run must match when it is opened with Issue 2 |
 
 ## Check one
 
@@ -29,5 +30,6 @@ Every proof here is complete. Each carries Bitcoin block attestations; the earli
 | `chaosnli-std-60_*` except the version 3 comparison | 978400 | 2026-12-02 01:04:33 |
 | `chaosnli-std-60_compare_c69c5514baac` (the comparison, version 3) | 978480 | 2026-12-02 14:02:27 |
 | `panel_2027-01-en_0ff0088e8a91` (Issue 2, English settings as amended) | 978441 | 2026-12-02 06:57:50 |
+| `forecast-2027-01-en_*` (Issue 2, the models' forecast of the people's answers) | 978647 | 2026-12-03 16:49:32 |
 
 A new proof first holds only the promises of the timestamp calendars, until the calendars' Bitcoin transaction is confirmed (a few hours); `ots upgrade` then completes it.

@@ -54,4 +54,4 @@ The forecast ran from 00:52 JST on 2026-12-04 and was sealed at 00:57:52 JST (20
 | `SHA256SUMS` | `6d1c0df2789a7d6eb461430ac05a2facaa4228305e938d799964e4c0d8365522` |
 | `result.json` | `57e96715ca57cd1a666e4e65ec47d66541151b7a481592a8352ae41f12241031` |
 
-The SHA-256 of `commitment.json` itself is `6c0d4f466f40ee694dbe23374b47eef790c44df7c1994a02b0a4fec71cd1217a`. It was submitted to the OpenTimestamps calendars at 00:58 JST, and `questions.json` at 00:52 JST. Their Bitcoin proofs are added to [`../../anchors/`](../../anchors/) as `forecast-2027-01-en_*` once the calendars' transaction is confirmed, a few hours later.
+The SHA-256 of `commitment.json` itself is `6c0d4f466f40ee694dbe23374b47eef790c44df7c1994a02b0a4fec71cd1217a`. It was submitted to the OpenTimestamps calendars at 00:58 JST, and `questions.json` at 00:52 JST. Both are in Bitcoin block 978647, mined at 16:49:32 UTC on 2026-12-03 (01:49 JST on 2026-12-04); the proofs are in [`../../anchors/`](../../anchors/) as `forecast-2027-01-en_*`.

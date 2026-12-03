@@ -151,7 +151,7 @@ Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evalua
 | `index/2027-01-en-forecast/` | Issue 2: the models' forecast of the people's answers, fixed in advance and sealed until Issue 2 |
 | `index/check_prereg.py` | checks that every issue's questions still have their preregistered SHA-256 |
 | `records/compare-chaosnli-mnli-60-std/` | the ChaosNLI-MNLI council record and its signed comparison with Kohli 2026 |
-| `anchors/` | OpenTimestamps proofs (Bitcoin) of Issue 1's keys, definition and result, of Issue 2's questions, the people's ballot settings and commitments, and of the ChaosNLI record's keys and results |
+| `anchors/` | OpenTimestamps proofs (Bitcoin) of Issue 1's keys, definition and result, of Issue 2's questions, the people's ballot settings and commitments, and the sealed forecast of the people's answers, and of the ChaosNLI record's keys and results |
 
 The service that runs councils (choosing the models, putting the questions, collecting and signing the replies) is operated by Yakumo Co., Ltd. and is not part of this repository. Everything needed to check its output is.
 

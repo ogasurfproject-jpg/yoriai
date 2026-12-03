@@ -1,0 +1,55 @@
+{
+  "agents": [
+    {
+      "agent_id": "A1",
+      "model_requested": "claude-sonnet-5-5",
+      "provider": "anthropic"
+    },
+    {
+      "agent_id": "A2",
+      "model_requested": "claude-opus-5-5",
+      "provider": "anthropic"
+    },
+    {
+      "agent_id": "A3",
+      "model_requested": "gpt-5.5",
+      "provider": "openai"
+    },
+    {
+      "agent_id": "A4",
+      "model_requested": "gpt-5.4-mini",
+      "provider": "openai"
+    },
+    {
+      "agent_id": "A5",
+      "model_requested": "models/gemini-3.1-pro-preview",
+      "provider": "gemini"
+    },
+    {
+      "agent_id": "A6",
+      "model_requested": "models/gemini-3.8-flash",
+      "provider": "gemini"
+    },
+    {
+      "agent_id": "A7",
+      "model_requested": "grok-4.7",
+      "provider": "xai"
+    },
+    {
+      "agent_id": "A8",
+      "model_requested": "grok-4.6",
+      "provider": "xai"
+    }
+  ],
+  "definition": "index/2027-01-en-forecast/questions.json",
+  "definition_sha256": "5004325cdb9efdf747af8b9aa966d19a99158a410fa2f7795af3592ecb7d5441",
+  "election_id": "yoriai-20261203-60219331",
+  "failed": [],
+  "rounds": 3,
+  "schema": "yoriai-forecast-commitment-v1",
+  "sealed_at": "2026-12-03T15:57:52Z",
+  "sha256_of_SHA256SUMS": "6d1c0df2789a7d6eb461430ac05a2facaa4228305e938d799964e4c0d8365522",
+  "sha256_of_result_json": "57e96715ca57cd1a666e4e65ec47d66541151b7a481592a8352ae41f12241031",
+  "status": "sealed",
+  "what": "Sealed forecast of the people's answers for YORIAI Issue 2 (English statements). The run's published folder stays closed until Issue 2 is published; it must then match both hashes here."
+}
