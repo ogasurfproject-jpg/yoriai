@@ -22,11 +22,12 @@ Identical voters count as 1. Fully independent voters count as N.
 https://yoriai-ai.com/mcp
 ```
 
-Three tools, all read-only:
+Four tools, all read-only:
 
 - `measure_effective_voters`: one panel. The same numbers as `POST /measure` below.
 - `compare_panels`: two to five panels side by side, for example the same questions put to two sets of AI judges, or one set before and after a change of prompt. `panels` maps each panel's name to the arguments of `measure_effective_voters`. Each panel gets its own baselines and its position against its item baseline (below, within or above).
 - `get_ai_independence_index`: the published monthly index, with the links to its signed record and the command that checks it. Leave out `issue` for the latest one.
+- `verify_index_record`: rechecks a published issue against its signed record on YORIAI's server: the SHA-256 of every file, every Ed25519 signature, each ballot against the hash of the model's raw reply, and the effective voters, mean agreement and baselines recomputed from the signed ballots. It shows the record is consistent with itself and with the published numbers, not that the server is honest; for that, run the Python command it returns on your own machine.
 
 Official MCP registry name: `com.yoriai-ai/yoriai`.
 
@@ -166,7 +167,7 @@ AI 独立性指数の第 1 号では、4 社 8 体の AI が持っていた判�
 
 ChaosNLI-MNLI の 60 組では、Kohli(2026)の聞き方にできるだけ合わせて(英語、標準の 3 ラベル、棄権なし、1 回に 1 組)4 社 8 体に答えさせ、同じ署名つきの票から両方の数字を出しました。誤りの相関は 0.498(95% 0.392〜0.602)で論文の 0.391 以上、9 人に換算した Kish の実効票数は 1.804 で論文の 2.18 より少なく、正解を使わない実効票数 2.095 も、問いの性質だけで説明できる幅(2.112〜2.141)より小さい値でした。8 体の多数決の正解率は、4 対 4 の同票を誤りと数えて 0.583、同票に正解が入っていれば正しいと数えても 0.650 で、いちばん良い 1 体(0.683)に届きませんでした。記録は `records/compare-chaosnli-mnli-60-std/` にあり、上のコマンド 1 つで計算し直せます。
 
-測る口: `https://yoriai-ai.com/mcp`(MCP)、`https://yoriai-ai.com/measure`(HTTP)。MCP の道具は 3 つで、1 組を測る `measure_effective_voters`、2 から 5 組を同じ物差しで並べる `compare_panels`、毎月の指数を署名つきの記録の住所と一緒に引く `get_ai_independence_index` です。測っているのは独立性で、答えの正しさではありません。
+測る口: `https://yoriai-ai.com/mcp`(MCP)、`https://yoriai-ai.com/measure`(HTTP)。MCP の道具は 4 つで、1 組を測る `measure_effective_voters`、2 から 5 組を同じ物差しで並べる `compare_panels`、毎月の指数を署名つきの記録の住所と一緒に引く `get_ai_independence_index`、その号の署名つきの記録をこのサーバーで確かめ直す `verify_index_record` です。測っているのは独立性で、答えの正しさではありません。
 
 ## License
 
