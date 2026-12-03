@@ -39,8 +39,19 @@ Fixed now, before any answer is counted.
 5. **Shared blind spots.** Statements where every model's forecast is on the same side of 50 percent while the Wilson 95% interval of `y` lies wholly on the other side.
 6. **Do the models expect people to side with them?** Each model's own first-round vote on the same statement comes from the English run of Issue 2 (2027-01-04). Only models whose requested model name is the same in both runs are used. For each statement on which at least one of them voted Agree and one voted Disagree, take the mean forecast of the Agree voters minus that of the Disagree voters, then average over those statements. Permutation test: the votes are shuffled within each statement, 20,000 draws, seed `yoriai-forecast|2027-01-en|own-side`. A positive gap means the models expect more people to share their own side.
 
-**Limits, stated in advance.** One sample of about 300 people; near 50 percent the share has a sampling error of about 6 points either way. The bins are ten points wide. The models were told that the people's page says eight AI models answer the same questions, because it does. Model providers do not sign their replies. Item 6 uses fewer than eight models if a provider retires a model before 2027-01-04. The scoring program will be added to `python/`, and its SHA-256 recorded here, before the people's ballot closes (2027-01-04 09:59:59 JST).
+**Limits, stated in advance.** One sample of about 300 people; near 50 percent the share has a sampling error of about 6 points either way. The bins are ten points wide. The models were told that the people's page says eight AI models answer the same questions, because it does. Model providers do not sign their replies. Item 6 uses fewer than eight models if a provider retires a model before 2027-01-04.
+
+**Scoring program.** [`python/yoriai_forecast.py`](../../python/yoriai_forecast.py), added on 2026-12-04, before the close, with SHA-256 `d82620adf61b62c8fe465287a5d2081b5823695e419c436067965410314c09eb`. It checks both run folders with their own verifiers, and the forecast folder against the commitment below, before it scores anything. `python3 python/yoriai_forecast.py selftest` checks its arithmetic.
 
 ## Commitment
 
-Added after the run.
+The forecast ran from 00:52 JST on 2026-12-04 and was sealed at 00:57:52 JST (2026-12-03T15:57:52Z, the operator's clock) as election `yoriai-20261203-60219331`. Eight models from four companies, three rounds each, all 24 calls answered: Anthropic `claude-sonnet-5-5` and `claude-opus-5-5`, OpenAI `gpt-5.5` and `gpt-5.4-mini`, Google `gemini-3.1-pro-preview` and `gemini-3.8-flash`, xAI `grok-4.7` and `grok-4.6`. A minute after the seal, at 00:58 JST, the ballot database held 268 ballots of the headline group.
+
+[`commitment.json`](commitment.json) holds the two hashes that the opened folder must match:
+
+| File of the sealed run | SHA-256 |
+|---|---|
+| `SHA256SUMS` | `6d1c0df2789a7d6eb461430ac05a2facaa4228305e938d799964e4c0d8365522` |
+| `result.json` | `57e96715ca57cd1a666e4e65ec47d66541151b7a481592a8352ae41f12241031` |
+
+The SHA-256 of `commitment.json` itself is `6c0d4f466f40ee694dbe23374b47eef790c44df7c1994a02b0a4fec71cd1217a`. It was submitted to the OpenTimestamps calendars at 00:58 JST, and `questions.json` at 00:52 JST. Their Bitcoin proofs are added to [`../../anchors/`](../../anchors/) as `forecast-2027-01-en_*` once the calendars' transaction is confirmed, a few hours later.

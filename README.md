@@ -127,7 +127,7 @@ The 24 questions of Issue 2 (2027-01) are in [`index/2027-01/`](index/2027-01/) 
 
 Issue 2 also runs in English on the same day. Its questions, each the English line already fixed in the Japanese set, are in [`index/2027-01-en/`](index/2027-01-en/), fixed on 2026-12-02. `python3 index/check_prereg.py` checks both hashes, and both files are timestamped in Bitcoin with OpenTimestamps in [`anchors/`](anchors/).
 
-Before the people's ballot is counted, the same models also forecast how people will answer each English statement. [`index/2027-01-en-forecast/`](index/2027-01-en-forecast/) fixes the forecast's definition and how it will be scored: how close the models come, whether they miss together, and whether they expect people to side with them. The forecasts stay sealed until Issue 2; until then only their hashes are published, with a Bitcoin timestamp.
+Before the people's ballot is counted, the same models also forecast how people will answer each English statement. [`index/2027-01-en-forecast/`](index/2027-01-en-forecast/) fixes the forecast's definition and how it will be scored: how close the models come, whether they miss together, and whether they expect people to side with them. The forecast ran and was sealed on 2026-12-04. It stays sealed until Issue 2; until then only its hashes are published, with a Bitcoin timestamp, and the scoring program is already here.
 
 ## Related work
 
@@ -143,6 +143,7 @@ Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evalua
 | `python/yoriai_verify.py` and its core | the verifier for signed council records |
 | `python/yoriai_index.py` | verify an index issue from its two files, or against the live site |
 | `python/yoriai_compare.py` | recompute and check a comparison with known answers |
+| `python/yoriai_forecast.py` | score a sealed forecast of the people's answers, as its preregistration fixes |
 | `vectors/` | conformance vectors and the two checkers |
 | `index/2026-12/` | Issue 1: `index.json` (the numbers) and `bundle.json` (the whole signed record) |
 | `index/2027-01/` | Issue 2, fixed in advance: the questions and their SHA-256 |
@@ -170,7 +171,7 @@ AI 独立性指数の第 1 号では、4 社 8 体の AI が持っていた判�
 
 ChaosNLI-MNLI の 60 組では、Kohli(2026)の聞き方にできるだけ合わせて(英語、標準の 3 ラベル、棄権なし、1 回に 1 組)4 社 8 体に答えさせ、同じ署名つきの票から両方の数字を出しました。誤りの相関は 0.498(95% 0.392〜0.602)で論文の 0.391 以上、9 人に換算した Kish の実効票数は 1.804 で論文の 2.18 より少なく、正解を使わない実効票数 2.095 も、問いの性質だけで説明できる幅(2.112〜2.141)より小さい値でした。8 体の多数決の正解率は、4 対 4 の同票を誤りと数えて 0.583、同票に正解が入っていれば正しいと数えても 0.650 で、いちばん良い 1 体(0.683)に届きませんでした。記録は `records/compare-chaosnli-mnli-60-std/` にあり、上のコマンド 1 つで計算し直せます。
 
-第 2 号では、人の票(Prolific の米国の組)が数えられる前に、同じ AI に「人がどう答えるか」を問いごとに予想させます。予想の定義と採点の決め方(どれだけ当たるか、外れ方が揃うか、人も自分と同じ側だと思い込むか)は `index/2027-01-en-forecast/` に先に固定しました。予想の中身は第 2 号の公開まで封をして、指紋(SHA-256)と Bitcoin の時刻の証明だけを出します。
+第 2 号では、人の票(Prolific の米国の組)が数えられる前に、同じ AI に「人がどう答えるか」を問いごとに予想させ、2026-12-04 に封をしました。予想の定義と採点の決め方(どれだけ当たるか、外れ方がそろうか、人も自分と同じ側だと見込むか)は `index/2027-01-en-forecast/` に先に固定し、採点の台本も `python/yoriai_forecast.py` に置きました。予想の中身は第 2 号の公開まで封をして、指紋(SHA-256)と Bitcoin の時刻の証明だけを出します。
 
 測る口: `https://yoriai-ai.com/mcp`(MCP)、`https://yoriai-ai.com/measure`(HTTP)。MCP の道具は 4 つで、1 組を測る `measure_effective_voters`、2 から 5 組を同じ物差しで並べる `compare_panels`、毎月の指数を署名つきの記録の住所と一緒に引く `get_ai_independence_index`、その号の署名つきの記録をこのサーバーで確かめ直す `verify_index_record` です。測っているのは独立性で、答えの正しさではありません。
 
