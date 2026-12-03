@@ -53,6 +53,23 @@ Nothing is stored. Every request is computed and forgotten.
 
 **With known answers.** Add `"gold": {"q1": "yes", ...}` and the same call also returns each voter's accuracy, the majority's accuracy, and the Kish effective number of voters from correlated errors, the estimate used in [Kohli 2026](https://arxiv.org/abs/2605.29800). The label-free numbers do not change. One number tells you how much the panel moves together; the other, how much it is wrong together.
 
+**From a table of labels.** Judge outputs usually arrive one row per judgement. Fold the rows into `votes` (from the repository root):
+
+```python
+import sys; sys.path.insert(0, "python")
+from yoriai_measure import measure
+
+rows = [("judge-a", "i1", "yes"), ("judge-a", "i2", "no"), ("judge-a", "i3", "yes"),
+        ("judge-b", "i1", "yes"), ("judge-b", "i2", "no"), ("judge-b", "i3", "no"),
+        ("judge-c", "i1", "no"),  ("judge-c", "i2", "no")]
+votes = {}
+for judge, item, label in rows:
+    votes.setdefault(judge, {})[item] = label
+print(measure({"votes": votes})["reading"])
+```
+
+With pandas, loop over `df[["judge", "item", "label"]].itertuples(index=False)` instead. A judge with no row for an item counts as an abstention on that item.
+
 ## Recompute Issue 1 yourself
 
 Two files, Python 3, no network after the download:
