@@ -1,6 +1,11 @@
 """YORIAI verifier. Recomputes every claim in result.json from the published folder only.
-  python3 yoriai_verify.py <publish folder>
+  python3 yoriai_verify.py <publish folder> [--attestors witness/attestors.json]
 Standard library only. Exits 0 only when every check passes.
+
+A witnessed run (result "witness": "yoriai-witness-v1", see WITNESS.md) also has every counted reply checked
+against the attestor's signed record of the provider's own TLS answer. The attestors accepted are read from
+--attestors, else from witness/attestors.json beside this file's folder (the public repository's pinned list),
+else from the run's own witness/attestors.json, which then should be compared with the public list.
 """
 import csv
 import io
@@ -18,7 +23,65 @@ def _load(p):
         return json.load(f)
 
 
-def verify_dir(pub, quiet=False):
+# the notes yoriai.py adds to the question when it asks again after a reply that did not parse
+RETRY_NOTES = ("\n\n注意: 前の返事は形式に合いませんでした。JSON だけを、すべての議題の票を入れて返してください。",
+               "\n\nNote: your previous reply did not match the format. Reply with the JSON only, with a vote for every key.")
+
+
+def _attestors(pub, given=None):
+    """(addresses, the file they came from)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    for path in ([given] if given else []) + [os.path.join(here, "..", "witness", "attestors.json"), os.path.join(pub, "witness", "attestors.json")]:
+        if path and os.path.exists(path):
+            return [a["address"].lower() for a in _load(path)["attestors"]], os.path.abspath(path)
+    return [], None
+
+
+def check_witnesses(pub, jid, raw, check, attestors):
+    """Checks every attempt that names a witness record. Returns True when the reply each call ended with,
+    the one the ballot counts, is witnessed and holds."""
+    import yoriai_witness as yw
+    calls = [(None, raw)] if not raw.get("item_calls") else [(c.get("item"), c) for c in raw["item_calls"]]
+    all_final = True
+    for item, c in calls:
+        label = jid if item is None else "%s item %s" % (jid, item)
+        base_sha = raw.get("user_prompt_sha256") if item is None else c.get("user_prompt_sha256")
+        attempts = c.get("attempts") or []
+        if not attempts or not attempts[-1].get("witness"):
+            all_final = False
+        for k, a in enumerate(attempts):
+            if not a.get("witness"):
+                continue
+            name = "%s attempt %d witness" % (label, k + 1)
+            try:
+                w = _load(os.path.join(pub, "witness", os.path.basename(a["witness"])))
+            except Exception as e:
+                check(name + " is published", False, repr(e)[:80])
+                all_final = False
+                continue
+            r = yw.check_witness(w, attestors, {"provider": raw.get("provider"), "model": raw.get("model_requested"), "system": raw.get("system_prompt")})
+            bad = [n for n, ok, _ in r["checks"] if not ok]
+            u = (r["request"] or {}).get("user") or ""
+            ush = ac.sha256_hex(u.encode("utf-8"))
+            if k == 0:
+                same_q = ush == base_sha
+            else:
+                same_q = any(u.endswith(n) and ac.sha256_hex(u[:-len(n)].encode("utf-8")) == base_sha for n in RETRY_NOTES)
+            if ush != a.get("user_sha256") or not same_q:
+                bad.append("the question")
+            reply = r["reply"] or {}
+            if ac.sha256_hex((reply.get("text") or "").encode("utf-8")) != a.get("text_sha256"):
+                bad.append("the reply's hash")
+            if k == len(attempts) - 1 and c.get("final_text") is not None:
+                if reply.get("text") != c.get("final_text") or reply.get("model") != c.get("model_reported"):
+                    bad.append("the reply counted")
+            check(name, not bad, "; ".join(bad))
+            if bad and k == len(attempts) - 1:
+                all_final = False
+    return all_final
+
+
+def verify_dir(pub, quiet=False, attestors_file=None):
     res = []
 
     def check(name, ok, detail=""):
@@ -50,6 +113,12 @@ def verify_dir(pub, quiet=False):
             check("attestation %s is not duplicated" % p.get("agent_id"), False)
         agents[p["agent_id"]] = p
     failed = set((f["agent_id"], f["round"]) for f in R.get("failed", []))
+    witnessed = R.get("witness") == "yoriai-witness-v1"
+    attestors, att_src = _attestors(pub, attestors_file)
+    if witnessed:
+        check("the run is witnessed, and the attestors to accept are known", bool(attestors), "no attestors.json found")
+        if not quiet and att_src:
+            print("attestors accepted: %s (from %s)" % (", ".join(attestors), att_src))
     bal_all, counted = [], set()
     rc = defn.get("reason_chars", 60) * 2
     for aid, att in sorted(agents.items()):
@@ -89,6 +158,10 @@ def verify_dir(pub, quiet=False):
                     good = good and ce is None and cp["votes"][it["id"]] == b["votes"].get(it["id"]) and cp["reasons"][it["id"]] == b["reasons"].get(it["id"])
                     good = good and ac.sha256_hex((c.get("final_text") or "").encode("utf-8")) == (c.get("attempts") or [{}])[-1].get("text_sha256")
                 check("%s each item's own reply gives the ballot's vote and reason" % jid, good)
+            if witnessed or any(a.get("witness") for c in [raw] + list(raw.get("item_calls") or []) for a in c.get("attempts") or []):
+                held = check_witnesses(pub, jid, raw, check, attestors)
+                if witnessed:
+                    check("%s counted reply is witnessed" % jid, held)
             bal_all.append(bal)
             counted.add((aid, rnd))
     check("every attested agent and round is either counted or listed as failed, and nothing else",
@@ -152,5 +225,11 @@ def _finish(res, quiet):
 
 
 if __name__ == "__main__":
-    d = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
-    sys.exit(0 if verify_dir(d) else 1)
+    args = sys.argv[1:]
+    att = None
+    if "--attestors" in args:
+        i = args.index("--attestors")
+        att = args[i + 1]
+        args = args[:i] + args[i + 2:]
+    d = args[0] if args else os.path.dirname(os.path.abspath(__file__))
+    sys.exit(0 if verify_dir(d, attestors_file=att) else 1)

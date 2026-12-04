@@ -99,7 +99,7 @@ python3 python/yoriai_witness.py check witness/first-run/witness_anthropic.json 
 # WITNESS_VERIFIED anthropic said model claude-haiku-5-5 (reply msg_011ChgSAVuvqUEHBTczFBnjm)
 ```
 
-The first three records, from Anthropic, OpenAI and xAI on 2026-12-04, are in [`witness/first-run/`](witness/first-run/). They were signed by Reclaim Protocol's public attestor, whose address is pinned in [`witness/attestors.json`](witness/attestors.json), and Reclaim's own code agrees on every signature. What remains to be trusted is that the attestor does not side with YORIAI, and the provider's own word for which model it ran; section 8 of WITNESS.md lists everything a witness rests on.
+The first three records, from Anthropic, OpenAI and xAI on 2026-12-04, are in [`witness/first-run/`](witness/first-run/). They were signed by Reclaim Protocol's public attestor, whose address is pinned in [`witness/attestors.json`](witness/attestors.json), and Reclaim's own code agrees on every signature. What remains to be trusted is that the attestor does not side with YORIAI, and the provider's own word for which model it ran; section 8 of WITNESS.md lists everything a witness rests on. A council can be run with every call witnessed; its signed record then says so, and `python/yoriai_verify.py` checks every counted reply against its witness (WITNESS.md, section 9).
 
 ## Recompute Issue 1 yourself
 

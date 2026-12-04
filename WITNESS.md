@@ -133,3 +133,16 @@ It rests on these, and on nothing YORIAI says:
 - **The time.** `timestampS` is set by the caller, and the attestor only refuses one more than ten minutes ahead of its own clock; it is not evidence of when the call was made. OpenAI and xAI write their own `created` time inside the signed body. For a time anyone can check, put a fresh Bitcoin block hash in the request (the call came after it) and the record's hash in YORIAI's log, whose heads are anchored in Bitcoin (it existed before that anchor); see [`LOG.md`](LOG.md).
 - **What the attestor sees.** It reads the question and the whole answer, never the key. A question that must stay sealed MUST NOT go through an attestor before it may be read.
 - **One answer each.** A record covers one request and its one response. A retry is another record.
+
+## 9. Witnessed councils
+
+A council run with every call witnessed says so in its signed result (`"witness": "yoriai-witness-v1"`) and in its limits, and its published folder holds the records in `witness/`. In each raw reply record, every attempt that went through the attestor names its witness record (`witness`) and the SHA-256 of the exact question sent (`user_sha256`); a call that was asked again after a reply that did not parse has one record per attempt. Calls are made at most three at a time.
+
+`python/yoriai_verify.py` checks, beside everything it checked before, every attempt that names a witness:
+
+- the record passes the checks of section 3 against the attestors of `witness/attestors.json` (or `--attestors`), with the provider, the model asked for and the system text of the raw record;
+- the signed question is the one in the record: its SHA-256 is the attempt's `user_sha256` and, for the first attempt, the record's `user_prompt_sha256`; a later attempt is that question followed by the council's fixed note asking for the format again;
+- the signed reply has the attempt's `text_sha256`, and for the last attempt it is the reply the ballot counts, with the same reported model;
+- in a witnessed run, every counted reply ends with a witnessed attempt that holds.
+
+A folder checked with its own copy of the verifier uses the run's `witness/attestors.json` and names it; compare it with this repository's list, or pass `--attestors`.
