@@ -13,5 +13,8 @@ doc.cases.forEach((c, k) => {
   if (canon(got) !== canon(want)) bad.push(k);
 });
 console.log(`javascript: ${doc.cases.length - bad.length} of ${doc.cases.length} vectors match`);
-console.log(bad.length ? "VECTORS_FAIL " + bad.slice(0, 10).join(" ") : "VECTORS_PASS");
-process.exit(bad.length ? 1 : 0);
+const { run } = await import("./check_log_js.mjs"); // the measurement log (yoriai-log-v1)
+const [logTotal, logBad] = await run();
+console.log(`javascript log: ${logTotal - logBad.length} of ${logTotal} vectors match`);
+console.log(bad.length || logBad.length ? "VECTORS_FAIL " + [...bad.slice(0, 10), ...logBad.slice(0, 10)].join(" ") : "VECTORS_PASS");
+process.exit(bad.length || logBad.length ? 1 : 0);

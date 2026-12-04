@@ -22,9 +22,10 @@ Identical voters count as 1. Fully independent voters count as N.
 https://yoriai-ai.com/mcp
 ```
 
-Four tools, all read-only:
+Five tools, all read-only but `measure_with_receipt`:
 
 - `measure_effective_voters`: one panel. The same numbers as `POST /measure` below.
+- `measure_with_receipt`: the same measurement, also written to YORIAI's public measurement log, with a signed receipt (below).
 - `compare_panels`: two to five panels side by side, for example the same questions put to two sets of AI judges, or one set before and after a change of prompt. `panels` maps each panel's name to the arguments of `measure_effective_voters`. Each panel gets its own baselines and its position against its item baseline (below, within or above).
 - `get_ai_independence_index`: the published monthly index, with the links to its signed record and the command that checks it. Leave out `issue` for the latest one.
 - `verify_index_record`: rechecks a published issue against its signed record on YORIAI's server: the SHA-256 of every file, every Ed25519 signature, each ballot against the hash of the model's raw reply, and the effective voters, mean agreement and baselines recomputed from the signed ballots. It shows the record is consistent with itself and with the published numbers, not that the server is honest; for that, run the Python command it returns on your own machine.
@@ -56,13 +57,21 @@ import { measure } from "./js/measure.js";
 measure({ votes: { a: { q1: "yes", q2: "no" }, b: { q1: "yes", q2: "no" }, c: { q1: "no", q2: "no" } } });
 ```
 
-Nothing is stored. Every request is computed and forgotten.
+Nothing is stored unless you ask for a receipt. Every request is computed and forgotten.
 
 **With known answers.** Add `"gold": {"q1": "yes", ...}` and the same call also returns each voter's accuracy, the majority's accuracy, and the Kish effective number of voters from correlated errors, the estimate used in [Kohli 2026](https://arxiv.org/abs/2605.29800). The label-free numbers do not change. One number tells you how much the panel moves together; the other, how much it is wrong together.
 
 It also returns `joint_errors`: on how many questions every voter was wrong, and how many voter pairs the error correlation could actually use. Where the voters are wrong on nearly every question, a voter that is always wrong drops out of the correlation, and the Kish number can even come out above the number of voters; `all_wrong` shows that case plainly. To find a blind spot of this kind, measure each category of question as its own panel with `compare_panels` ([spec, section 6b](SPEC.md#6b-joint-errors-with-gold)).
 
 **Against people.** A high error correlation can mean judges that copy each other, or only questions that are hard for everyone; the judges' votes alone cannot tell which. Add `"reference": {"q1": {"yes": 61, "no": 39}, ...}`, how many people gave each answer, and the call also returns `reference`: how many independent persons drawn from those people the panel is worth (`people_equivalent`), and with `gold`, how much of the panel's shared error the difficulty of each question for people explains (`beyond_difficulty`: each judge's errors are shuffled among questions about as hard for people) and whether people also give the panel's wrong answers (`human_support`). On ChaosNLI the eight judges are worth about 2.5 persons, and the difficulty for people explains a mean error correlation of about 0.02 of the observed 0.498 ([spec, section 6c](SPEC.md#6c-against-people-optional-reference)).
+
+**With a receipt.** Add `"receipt": true` (or call `measure_with_receipt`) when a measurement will be cited, audited or compared later. The numbers are the same; the answer also carries a receipt signed by YORIAI's measurement log: the log entry, its position, and the proof that the entry is in a signed head of the log, a Merkle tree as in Certificate Transparency (RFC 9162). The log keeps only salted SHA-256 commitments to your request and to the answer, the method, the version and the time: never the votes or the numbers, and the salt is only in your receipt. Keep the answer and what you sent, and anyone can check, without trusting YORIAI, that this exact measurement was made by YORIAI at that time and that the log has only grown since:
+
+```bash
+python3 python/yoriai_log.py verify answer.json --request request.json --live https://yoriai-ai.com   # RECEIPT_VERIFIED
+```
+
+The log is at [yoriai-ai.com/log](https://yoriai-ai.com/log), its key is pinned in [`log/key.json`](log/key.json), and [`LOG.md`](LOG.md) specifies it (`yoriai-log-v1`). Its first entry is the receipt in [`log/first-receipt/`](log/first-receipt/), taken by the deploy's own check on 2026-12-04; the command above, with `log/first-receipt/answer.json` and `log/first-receipt/request.json`, checks it against the live log.
 
 **From a table of labels.** Judge outputs usually arrive one row per judgement. Fold the rows into `votes` (from the repository root):
 
@@ -116,12 +125,14 @@ python3 python/yoriai_compare.py check --out records/compare-chaosnli-mnli-60-st
 
 ## Implement it
 
-[`SPEC.md`](SPEC.md) fixes the computation (`yoriai-measure-v2`) so every language gets the same digits: left-to-right sums, a SHA-256 counter-mode random stream for the two baselines, and exact three-decimal formatting. [`vectors/measure-v2.json`](vectors/measure-v2.json) holds 109 conformance vectors, 41 with known answers and 16 with a reference group. On 2026-12-04 both reference implementations gave the same output as the live service (YORIAI 0.13.0) on all 109, the reading included; the six inputs the service refuses come back as HTTP 400 with the same error.
+[`SPEC.md`](SPEC.md) fixes the computation (`yoriai-measure-v2`) so every language gets the same digits: left-to-right sums, a SHA-256 counter-mode random stream for the two baselines, and exact three-decimal formatting. [`vectors/measure-v2.json`](vectors/measure-v2.json) holds 109 conformance vectors, 41 with known answers and 16 with a reference group. On 2026-12-04 both reference implementations gave the same output as the live service on all 109 (YORIAI 0.13.0, and again after 0.14.0), the reading included; the six inputs the service refuses come back as HTTP 400 with the same error.
 
 ```bash
 python3 vectors/check_python.py     # VECTORS_PASS
 node vectors/check_js.mjs           # VECTORS_PASS
 ```
+
+[`LOG.md`](LOG.md) fixes the receipts and the measurement log (`yoriai-log-v1`) the same way. [`vectors/log-v1.json`](vectors/log-v1.json) holds its 415 checks, and the same two commands run them: canonical bytes, commitments, every tree, inclusion and consistency proof up to 13 entries, and 13 receipts, valid and altered, with the verdict of each check.
 
 If you write an implementation in another language and it passes the vectors, open an issue and we will list it. Sections 9a and 9b of the spec describe the index of an issue and the comparisons with known answers.
 
@@ -142,8 +153,12 @@ Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evalua
 | Path | What |
 |---|---|
 | `SPEC.md` | the measurement and the record format |
+| `LOG.md` | receipts and the measurement log (`yoriai-log-v1`) |
 | `python/yoriai_measure.py` | reference implementation (Python) |
 | `js/measure.js` | reference implementation (JavaScript), the one that serves yoriai-ai.com |
+| `python/yoriai_log.py`, `js/log.js` | receipts: check a receipt, its inclusion and the log's consistency (Python); the log as yoriai-ai.com keeps it (JavaScript) |
+| `log/key.json` | the measurement log's public key |
+| `log/first-receipt/` | the log's first entry: the request, and the answer with its receipt |
 | `python/yoriai_verify.py` and its core | the verifier for signed council records |
 | `python/yoriai_index.py` | verify an index issue from its two files, or against the live site |
 | `python/yoriai_compare.py` | recompute and check a comparison with known answers |
@@ -164,6 +179,7 @@ The service that runs councils (choosing the models, putting the questions, coll
 - Effective voters measures independence, not correctness.
 - Model providers do not sign their replies, so a record cannot prove which model produced a reply.
 - The number depends on the questions, so each record fixes its questions.
+- A receipt shows which measurement YORIAI made and when it says it made it, not that the measurement is right; recompute it from the request for that.
 
 ## 日本語
 
@@ -177,7 +193,9 @@ ChaosNLI-MNLI の 60 組では、Kohli(2026)の聞き方にできるだけ合わ
 
 第 2 号では、人の票(Prolific の米国の組)が数えられる前に、同じ AI に「人がどう答えるか」を問いごとに予想させ、2026-12-04 に封をしました。予想の定義と採点の決め方(どれだけ当たるか、外れ方がそろうか、人も自分と同じ側だと見込むか)は `index/2027-01-en-forecast/` に先に固定し、採点の台本も `python/yoriai_forecast.py` に置きました。予想の中身は第 2 号の公開まで封をして、指紋(SHA-256)と Bitcoin の時刻の証明だけを出します。
 
-測る口: `https://yoriai-ai.com/mcp`(MCP)、`https://yoriai-ai.com/measure`(HTTP)。MCP の道具は 4 つで、1 組を測る `measure_effective_voters`、2 から 5 組を同じ物差しで並べる `compare_panels`、毎月の指数を署名つきの記録の住所と一緒に引く `get_ai_independence_index`、その号の署名つきの記録をこのサーバーで確かめ直す `verify_index_record` です。測っているのは独立性で、答えの正しさではありません。
+測る口: `https://yoriai-ai.com/mcp`(MCP)、`https://yoriai-ai.com/measure`(HTTP)。MCP の道具は 5 つで、1 組を測る `measure_effective_voters`、同じく測って署名つきの受領証を台帳に残す `measure_with_receipt`、2 から 5 組を同じ物差しで並べる `compare_panels`、毎月の指数を署名つきの記録の住所と一緒に引く `get_ai_independence_index`、その号の署名つきの記録をこのサーバーで確かめ直す `verify_index_record` です。測っているのは独立性で、答えの正しさではありません。
+
+`"receipt": true` を付けて測ると(MCP では `measure_with_receipt`)、答えに受領証が付き、測った記録が公開の測定台帳([yoriai-ai.com/log](https://yoriai-ai.com/log)、`yoriai-log-v1`)に 1 件として載ります。台帳に残るのは、送った内容と答えの塩つきハッシュ、方式、版、時刻だけで、票も数字も残りません。受領証には、その 1 件が台帳の署名つきの頭(Certificate Transparency と同じ Merkle 木)に入っている証明が付きます。送った内容と答えと受領証があれば、誰でも、寄合を信じなくても、その測定がその時に寄合で行われ、その後台帳が書き換えられていないことを `python/yoriai_log.py` で確かめられます。決め方は [`LOG.md`](LOG.md)、台帳の公開鍵は [`log/key.json`](log/key.json) にあります。
 
 ## License
 

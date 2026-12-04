@@ -4,6 +4,8 @@ How many independent judgements does a panel of voters really hold?
 
 This document fixes the computation so that any language reproduces every digit. Two reference implementations follow it: `python/yoriai_measure.py` and `js/measure.js`. The file `vectors/measure-v2.json` holds 109 inputs with their expected outputs, 41 of them with known answers and 16 with a reference group. An implementation conforms when it returns the same values for every vector.
 
+Receipts for measurements and the public measurement log they go into are fixed separately, in [`LOG.md`](LOG.md) (`yoriai-log-v1`).
+
 Words: MUST and MUST NOT are normative. "Sorted" always means sorted by Unicode code point (not UTF-16 code units, not locale).
 
 Revision of 2026-12-02 (YORIAI 0.9.0): sections 5a and 5b and the outputs `item_baseline`, `effective_voters_answered` and `abstain_rate` are added. No earlier output changes.

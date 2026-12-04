@@ -2,6 +2,7 @@
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "python"))
+sys.path.insert(0, HERE)
 import yoriai_measure as ym  # noqa: E402
 
 doc = json.load(open(os.path.join(HERE, "measure-v2.json"), encoding="utf-8"))
@@ -15,5 +16,8 @@ for k, c in enumerate(doc["cases"]):
     if got != want:
         bad.append(k)
 print("python: %d of %d vectors match" % (len(doc["cases"]) - len(bad), len(doc["cases"])))
-print("VECTORS_PASS" if not bad else "VECTORS_FAIL %s" % bad[:10])
-sys.exit(1 if bad else 0)
+import check_log_python  # noqa: E402  the measurement log (yoriai-log-v1)
+log_total, log_bad = check_log_python.run()
+print("python log: %d of %d vectors match" % (log_total - len(log_bad), log_total))
+print("VECTORS_PASS" if not bad and not log_bad else "VECTORS_FAIL %s %s" % (bad[:10], log_bad[:10]))
+sys.exit(1 if bad or log_bad else 0)

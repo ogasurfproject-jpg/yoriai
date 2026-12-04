@@ -17,7 +17,7 @@ sys.path.insert(0, HERE)
 import afterai_core as ac  # noqa: E402
 import yoriai_core as yc  # noqa: E402
 
-VERSION = "0.13.0"
+VERSION = "0.14.0"
 ABSTAIN_WORDS = {"", "abstain", "unknown", "判断できない", "棄権", "わからない", "分からない", "n/a", "none"}
 
 

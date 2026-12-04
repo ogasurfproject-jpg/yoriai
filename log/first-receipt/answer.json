@@ -1,0 +1,86 @@
+{
+ "voters": 3,
+ "questions": 3,
+ "effective_voters": "1.653",
+ "mean_pairwise_agreement": "0.778",
+ "shuffle_baseline": {
+  "mean": "1.765",
+  "p2_5": "1.000",
+  "p97_5": "2.455",
+  "draws": 2000
+ },
+ "item_baseline": {
+  "mean": "1.653",
+  "p2_5": "1.653",
+  "p97_5": "1.653",
+  "draws": 2000
+ },
+ "effective_voters_answered": "1.653",
+ "abstain_rate": "0.000",
+ "reading": "1.653 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.765 (95% range 1.000 to 2.455). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.653 (95% range 1.653 to 1.653); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+ "tally": {
+  "q1": {
+   "counts": {
+    "no": 1,
+    "yes": 2
+   },
+   "outcome": "yes"
+  },
+  "q2": {
+   "counts": {
+    "no": 3
+   },
+   "outcome": "no"
+  },
+  "q3": {
+   "counts": {
+    "yes": 3
+   },
+   "outcome": "yes"
+  }
+ },
+ "seed": "yoriai-mcp|38faf1eb4daacd3747ab8828b6bcbb0a23589826cdf874a8c44071c39742d03b",
+ "measure_method": "yoriai-measure-v2",
+ "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+ "tool": "YORIAI 0.14.0 (株式会社八工門)",
+ "receipt": {
+  "log": "yoriai-log-v1",
+  "index": 0,
+  "body": {
+   "log": "yoriai-log-v1",
+   "issued_at": "2026-12-04T08:09:16Z",
+   "input_commitment": "9a215875e0a54365369cf86c0a5658f14ba13838cbd1ef71dcb553ec47bc2c88",
+   "output_commitment": "d6a49d9cc4781e7192b278b263e4a02280dfa8cf713bb0a9fee3ddf4e31ea336",
+   "measure_method": "yoriai-measure-v2",
+   "version": "0.14.0"
+  },
+  "leaf_hash": "f64f375e4be341535276fea81017403002601db10e2943b614fb3fa8dd167814",
+  "sig": {
+   "alg": "Ed25519",
+   "kid": "ed25519:f1a206c92f5c0b64",
+   "public_key": "7EHsrPGA5MbFbHzJ//Xqjrfizo6x7+QOy/offbDvntc=",
+   "value": "6G/dobRcCDi8wySGgojr4m1N/3lQXNBtSkas5BYfJgu/okEWravL6fnltbEyvOQLAc9pGQphXjaUqTYOfOtUBQ=="
+  },
+  "salt": "28e6f0690c810f7d3f3d67a220e617d4",
+  "inclusion": {
+   "size": 1,
+   "path": [],
+   "head": {
+    "log": "yoriai-log-v1",
+    "size": 1,
+    "root": "f64f375e4be341535276fea81017403002601db10e2943b614fb3fa8dd167814",
+    "issued_at": "2026-12-04T08:09:16Z",
+    "sig": {
+     "alg": "Ed25519",
+     "kid": "ed25519:f1a206c92f5c0b64",
+     "public_key": "7EHsrPGA5MbFbHzJ//Xqjrfizo6x7+QOy/offbDvntc=",
+     "value": "BeVuDaJrGnjPi7hH5MNfa3t+n2pcra+V94MHCTrYkg0hxN1Y72boPnSIY7PLPAwPJxMcOTPhy8CDnslXoG5uCA=="
+    }
+   }
+  },
+  "check": {
+   "verify": "Keep this whole answer as answer.json and what you sent as request.json, then: python3 python/yoriai_log.py verify answer.json --request request.json --live https://yoriai-ai.com (code: https://github.com/ogasurfproject-jpg/yoriai)",
+   "note": "The log keeps only salted hashes of the request and the answer. The salt is here and nowhere else, so keep this receipt."
+  }
+ }
+}
