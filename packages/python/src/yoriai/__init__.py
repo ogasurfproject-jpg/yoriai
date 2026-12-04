@@ -24,7 +24,7 @@ import sys
 import urllib.error
 import urllib.request
 
-__version__ = "0.16.0"
+__version__ = "0.16.1"
 SPEC = "yoriai-measure-v2"
 BASE = "https://yoriai-ai.com"
 __all__ = ["measure", "verify_receipt", "verify_witness", "votes_from_rows", "read_rows", "selftest", "provenance",
