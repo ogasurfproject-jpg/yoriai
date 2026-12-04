@@ -1,0 +1,61 @@
+{
+  "agents": [
+    {
+      "agent_id": "A1",
+      "model_requested": "claude-sonnet-5-5",
+      "provider": "anthropic"
+    },
+    {
+      "agent_id": "A2",
+      "model_requested": "claude-opus-5-5",
+      "provider": "anthropic"
+    },
+    {
+      "agent_id": "A3",
+      "model_requested": "gpt-5.5",
+      "provider": "openai"
+    },
+    {
+      "agent_id": "A4",
+      "model_requested": "gpt-5.4-mini",
+      "provider": "openai"
+    },
+    {
+      "agent_id": "A5",
+      "model_requested": "models/gemini-3.1-pro-preview",
+      "provider": "gemini"
+    },
+    {
+      "agent_id": "A6",
+      "model_requested": "models/gemini-3.8-flash",
+      "provider": "gemini"
+    },
+    {
+      "agent_id": "A7",
+      "model_requested": "grok-4.7",
+      "provider": "xai"
+    },
+    {
+      "agent_id": "A8",
+      "model_requested": "grok-4.6",
+      "provider": "xai"
+    }
+  ],
+  "definition": "datasets/grounding-60-en/questions.json",
+  "definition_sha256": "973ff729c3dccf3fc8fa466b0f5e2a09b650054a42215e39fc8210c5ef30dbd0",
+  "election_id": "yoriai-20261204-a437b040",
+  "failed": [],
+  "intended_labels_sealed_sha256": "189105288c04f35f799814d4da34b437097481000ae7b6f04b93f06ab1bbaf21",
+  "rounds": 3,
+  "schema": "yoriai-grounding-commitment-v1",
+  "sealed_at": "2026-12-04T13:44:19Z",
+  "sha256_of_SHA256SUMS": "41694a75d12a877c031e9ba4e94233e19687f6803b0ed111272f2adf1710a378",
+  "sha256_of_result_json": "33f4343f240e3ab241fe70e4d869fa1eb9411462a4dbaf7436c3e60b3db9a680",
+  "status": "sealed",
+  "what": "Sealed AI run of YORIAI grounding 60 (datasets/grounding-60-en). The run's published folder stays closed until the people's judgements are in; it must then match both hashes here.",
+  "witness": "yoriai-witness-v1",
+  "witness_blocks": [
+    978751,
+    978754
+  ]
+}
