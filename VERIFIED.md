@@ -30,7 +30,7 @@ Going further:
 
 ## How to report
 
-Open an issue in this repository with the commit you checked out, your operating system, Python and Node versions, and the last lines each command printed. A failed check is as welcome as a passing one. With your permission we add a row below and keep your report linked.
+Reply on [issue #4](https://github.com/ogasurfproject-jpg/yoriai/issues/4), or open a new issue in this repository, with the commit you checked out, your operating system, Python and Node versions, and the last lines each command printed. A failed check is as welcome as a passing one. With your permission we add a row below and keep your report linked.
 
 ## Checks so far
 
