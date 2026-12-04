@@ -42,11 +42,27 @@ Both Kish numbers come from the same unrounded mean error phi, 0.498484 (`mean_e
 
 **People on the same pairs.** Eight virtual annotators drawn from each pair's 100 published human labels hold 4.190 label-free effective voters (95% range 3.585 to 4.851) and 5.469 Kish effective voters (4.127 to 7.434), and their majority is right on 78.0% of the pairs under the same tie rule (83.4% with a coin flip, 88.8% counting a tie that includes the right answer as right). The AI judges were unanimous on 21 pairs, where eight people would be on about 5.6, and on 6 of those 21 they were unanimous against the human majority. On the 16 pairs where people were divided (the most common of the 100 labels had less than 60%), the AI judges were unanimous on 8, where eight people would be on about 0.1. The judges' most common label differed from the human majority on 21 pairs: entailment became neutral 13 times, neutral became contradiction 7 times, entailment became contradiction once. Where people disagree is not where the AI judges disagree: the rank correlation of per-pair disagreement (entropy) is -0.299 between the AI judges and the 100 people, and 0.542 between groups of eight people and the 100.
 
+**By the people's answer.** Split by the human majority label, the same round-1 ballots show where the judges are wrong together. Each group is measured as its own panel, with `joint_errors` (YORIAI 0.12.0): the pairs on which all eight judges were wrong, and the judge pairs the error correlation could use. A tie for the most votes counts as wrong, as above.
+
+| Human majority | Pairs | Judges' majority right | Mean error phi | All eight judges wrong | Eight people, expected |
+|---|---|---|---|---|---|
+| entailment | 29 | 0.379 | 0.383 | 5 | 0.02 |
+| neutral | 24 | 0.708 | 0.598 | 2 | 0.04 |
+| contradiction | 7 | 1.000 | not read: 3 of 28 judge pairs usable | 0 | 0.01 |
+| all | 60 | 0.583 | 0.498 | 7 | 0.07 |
+
+On the 29 pairs where most people said entailment, the judges' majority was right on 11. Of the other 18, 13 moved to neutral, 1 to contradiction, and 4 are the 4-4 ties above. On 5 of the 29, all eight judges were wrong together; eight people drawn independently from each pair's 100 labels would all be wrong on about 0.02 of these pairs. One overall accuracy, 0.583, averages this group with the contradiction pairs, which the majority got right every time. On those 7 pairs most judges made no error at all, so only 3 of the 28 judge pairs had errors to correlate, and their mean error phi is not read. Rounds 2 and 3 give the same counts of pairs with all eight wrong: 6 and 5 of the entailment pairs, 2 and 2 of the neutral pairs, none of the contradiction pairs. The people column is the same independent draw as above, so it is a floor for real annotators, not a measurement of them. To recompute every number in this table from the signed ballots:
+
+```bash
+python3 records/compare-chaosnli-mnli-60-std/by_category.py     # BY_CATEGORY_VERIFIED
+```
+
 ## What is in this folder
 
 | Path | What |
 |---|---|
 | `compare.json` | the comparison (`yoriai-compare-v3`), signed by the record's officer key |
+| `by_category.py` | the split by the human majority label (added 2026-12-04, after the record was sealed; it only reads the ballots) |
 | `publish/definition.json` | the 60 pairs, the labels and the protocol; `ask` is `each_item` (one call per pair) |
 | `publish/keys.json` | the public keys of the record's owner and officer |
 | `publish/roster.json` | one attestation per judge: its key, provider and requested model |
