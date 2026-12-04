@@ -3,7 +3,7 @@
 // rounded to 3 decimals exactly like Python "%.3f" (round half to even on the exact binary value).
 // No dependencies. Works in Cloudflare Workers, Node 18+ and browsers.
 
-export const VERSION = "0.12.0";
+export const VERSION = "0.13.0";
 export const MEASURE_V2 = "yoriai-measure-v2";
 const ABSTAIN_WORDS = new Set(["", "abstain", "unknown", "判断できない", "棄権", "わからない", "分からない", "n/a", "none"]);
 const DRAWS = 2000;
@@ -349,6 +349,251 @@ export function measure(args) {
     out.gold = g;
     out.joint_errors = jointBlock(votes, voters, qids, args.gold, abstW, g);
   }
+  if (args.reference !== undefined && args.reference !== null) {
+    const r = referenceBlock(args, votes, voters, qids, labels, lid, qmap, real, rows, abstW, abstIds, seed);
+    if (r.error) return r;
+    out.reference = r;
+  }
+  return out;
+}
+
+// Section 6c (Python: yoriai_measure.reference_block): the voters against a reference group, usually people.
+const PEOPLE_DRAWS = 500, DIFFICULTY_DRAWS = 2000, REFERENCE_MAX_COUNT = 1000000;
+const REFERENCE_METHOD = "people: virtual persons each draw every answer independently from the reference counts of the question; " +
+  "effective voters of the first m persons of each draw, for m from 2 to the persons drawn; people_equivalent " +
+  "is the m at which their mean reaches the voters' effective voters on the same questions, linear between whole " +
+  "m. beyond_difficulty (with gold): the questions are put in strata by the share of the reference that " +
+  "disagrees with gold (tenths), each voter's errors are shuffled within each stratum, and the error statistics " +
+  "of the voters are compared with those draws; what the draws reach is what the difficulty for people " +
+  "explains. human_support (with gold): for each wrong answer of a voter, the share of the reference that gave " +
+  "that same answer";
+
+const wholeCount = (c) => (typeof c === "number" && Number.isInteger(c) && c >= 0 && c <= REFERENCE_MAX_COUNT ? c : null);
+const pct = (vals, n) => [vals[Math.floor((25 * n) / 1000)], vals[Math.floor((975 * n) / 1000) - 1]];
+
+function errorStats(E, k) { // the error phi of 6a, all_wrong of 6b and the Kish number
+  const phis = [];
+  for (let a = 0; a < k; a++) for (let b = a + 1; b < k; b++) {
+    let n11 = 0, n10 = 0, n01 = 0, n00 = 0;
+    for (let t = 0; t < E[a].length; t++) {
+      const x = E[a][t], y = E[b][t];
+      if (x === null || y === null) continue;
+      if (x && y) n11++; else if (x) n10++; else if (y) n01++; else n00++;
+    }
+    const den = (n11 + n10) * (n01 + n00) * (n11 + n01) * (n10 + n00);
+    if (den === 0) continue;
+    phis.push((n11 * n00 - n10 * n01) / Math.sqrt(den));
+  }
+  const mphi = phis.length ? lsum(phis) / phis.length : null;
+  let wrong = 0;
+  const n = E.length ? E[0].length : 0;
+  for (let t = 0; t < n; t++) {
+    const col = E.map((r) => r[t]).filter((x) => x !== null);
+    if (col.length >= 2 && col.every((x) => x === 1)) wrong++;
+  }
+  const kish = mphi !== null && 1 + (k - 1) * mphi > 0 ? k / (1 + (k - 1) * mphi) : null;
+  return [mphi, wrong, kish];
+}
+
+function ranks(keys) { // 1-based ranks, ties averaged; keys are exact fractions [numerator, denominator]
+  const n = keys.length;
+  const order = [...Array(n).keys()].sort((s, t) => keys[s][0] * keys[t][1] - keys[t][0] * keys[s][1]);
+  const r = new Array(n).fill(0);
+  let a = 0;
+  while (a < n) {
+    let b = a;
+    while (b + 1 < n && keys[order[b + 1]][0] * keys[order[a]][1] === keys[order[a]][0] * keys[order[b + 1]][1]) b++;
+    for (let t = a; t <= b; t++) r[order[t]] = (a + b) / 2 + 1;
+    a = b + 1;
+  }
+  return r;
+}
+
+function rankCorrelation(xs, ys) {
+  const n = xs.length;
+  if (n < 2) return null;
+  const rx = ranks(xs), ry = ranks(ys);
+  const mx = lsum(rx) / n, my = lsum(ry) / n;
+  const cov = lsum(rx.map((a, t) => (a - mx) * (ry[t] - my)));
+  const vx = lsum(rx.map((a) => (a - mx) * (a - mx)));
+  const vy = lsum(ry.map((b) => (b - my) * (b - my)));
+  if (vx === 0 || vy === 0) return null;
+  return cov / Math.sqrt(vx * vy);
+}
+
+function referenceBlock(args, votes, voters, qids, labels, lid, qmap, real, rows, abstW, abstIds, seed) {
+  const ref = args.reference;
+  if (typeof ref !== "object" || Array.isArray(ref)) return { error: "reference must be an object of question -> {label: count}" };
+  const qset = new Set(qids);
+  const unknown = Object.keys(ref).filter((q) => !qset.has(q)).sort(cpCmp);
+  if (unknown.length) return { error: "reference names questions that have no votes: " + unknown.slice(0, 5).join(", ") };
+  const R = qids.filter((q) => Object.prototype.hasOwnProperty.call(ref, q));
+  for (const q of R) if (!ref[q] || typeof ref[q] !== "object" || Array.isArray(ref[q])) return { error: "each reference entry must be an object of label -> count" };
+  const order = [...(labels.length === 1 ? ["(other)"] : []), ...labels];
+  const allowed = new Set(order);
+  const bad = [...new Set(R.flatMap((q) => Object.keys(ref[q]).filter((lb) => !allowed.has(lb))))].sort(cpCmp);
+  if (bad.length) return { error: "reference uses labels that are neither votes nor options: " + bad.slice(0, 5).join(", ") };
+  const refc = new Map(), tot = new Map();
+  for (const q of R) {
+    const m = new Map();
+    for (const lb of Object.keys(ref[q]).sort(cpCmp)) {
+      const c = wholeCount(ref[q][lb]);
+      if (c === null) return { error: "reference counts must be whole numbers from 0 to " + REFERENCE_MAX_COUNT };
+      m.set(lb, c);
+    }
+    refc.set(q, m);
+    let t = 0;
+    for (const c of m.values()) t += c;
+    tot.set(q, t);
+    if (t === 0) return { error: "every question in reference needs at least one count: " + q };
+  }
+  if (R.length < 2) return { error: "reference needs two or more questions" };
+  const cnt = (q, lb) => refc.get(q).get(lb) || 0;
+  const idof = new Map(order.map((lb) => [lb, lb === "(other)" ? "c_other" : lid.get(lb)]));
+  const itemsR = R.map((q) => qmap.get(q));
+  const evAi = effectiveVoters(rows.map((r) => voteVector(r, itemsR, real, abstIds)));
+
+  const k = voters.length;
+  const persons = Math.max(k, Math.min(30, Math.max(10, 2 * k)));
+  let rng = new CtrRng(seed + "|people");
+  const perM = Array.from({ length: persons + 1 }, () => []);
+  for (let d = 0; d < PEOPLE_DRAWS; d++) {
+    const vecs = [];
+    for (let p = 0; p < persons; p++) {
+      const row = {};
+      for (const q of R) {
+        const r = rng.below(tot.get(q));
+        let cum = 0;
+        for (const lb of order) { cum += cnt(q, lb); if (r < cum) { row[qmap.get(q)] = idof.get(lb); break; } }
+      }
+      vecs.push(voteVector(row, itemsR, real, abstIds));
+    }
+    const dim = vecs[0].length;
+    const norms = vecs.map((v) => { let t = 0.0; for (let x = 0; x < dim; x++) t = t + v[x] * v[x]; return Math.sqrt(t); });
+    const C = Array.from({ length: persons }, () => new Float64Array(persons));
+    for (let i = 0; i < persons; i++) for (let j = i; j < persons; j++) {
+      const a = vecs[i], b = vecs[j];
+      let dot = 0.0;
+      for (let x = 0; x < dim; x++) dot = dot + a[x] * b[x];
+      const c = dot / (norms[i] * norms[j]);
+      C[i][j] = c; C[j][i] = c;
+    }
+    for (let m = 2; m <= persons; m++) {
+      let s = 0.0;
+      for (let i = 0; i < m; i++) for (let j = 0; j < m; j++) s = s + C[i][j] * C[i][j];
+      perM[m].push((m * m) / s);
+    }
+  }
+  const means = [0, 1.0];
+  for (let m = 2; m <= persons; m++) { perM[m].sort((a, b) => a - b); means[m] = lsum(perM[m]) / PEOPLE_DRAWS; }
+  const [lo, hi] = pct(perM[k], PEOPLE_DRAWS);
+  let eq = null, above = false;
+  if (evAi > 0) {
+    if (evAi <= 1.0) eq = 1.0;
+    else {
+      for (let m = 2; m <= persons; m++) {
+        if (means[m] >= evAi) { eq = (m - 1) + (evAi - means[m - 1]) / (means[m] - means[m - 1]); break; }
+      }
+      above = eq === null;
+    }
+  }
+  let reading;
+  if (evAi === 0) reading = "Every voter abstained on the questions with a reference.";
+  else if (above) reading = `The ${k} voters hold more independent judgement (${fmt(evAi)}) than ${persons} persons drawn from the reference (${fmt(means[persons])}).`;
+  else reading = `The ${k} voters hold as much independent judgement as about ${fmt(eq)} persons drawn from the reference. ${k} such ` +
+    `persons would hold ${fmt(means[k])} (95% range ${fmt(lo)} to ${fmt(hi)}); the voters hold ${fmt(evAi)} on the same questions.`;
+  const totals = R.map((q) => tot.get(q));
+  const out = {
+    questions: R.length, people_per_question: { min: Math.min(...totals), max: Math.max(...totals) },
+    effective_voters: fmt(evAi),
+    people: {
+      persons, draws: PEOPLE_DRAWS,
+      same_size: { persons: k, mean: fmt(means[k]), p2_5: fmt(lo), p97_5: fmt(hi) },
+      curve: Array.from({ length: persons - 1 }, (_, t) => ({ persons: t + 2, mean: fmt(means[t + 2]) })),
+      people_equivalent: eq !== null ? fmt(eq) : null, above_all_persons: above, reading,
+    },
+    method: REFERENCE_METHOD,
+  };
+
+  const gold = args.gold;
+  if (gold === undefined || gold === null) return out;
+  const GR = R.filter((q) => typeof gold[q] === "string" && !abstW.has(gold[q].trim().toLowerCase()));
+  const answer = (vid, q) => {
+    const c = (votes[vid] || {})[q];
+    if (c === undefined || isAbst(c, abstW)) return null;
+    return String(c);
+  };
+  const A = voters.map((v) => GR.map((q) => answer(v, q)));
+  const E = A.map((row) => row.map((a, t) => (a === null ? null : a === gold[GR[t]] ? 0 : 1)));
+  const shares = [], bands = [0, 0, 0];
+  A.forEach((vrow, v) => GR.forEach((q, t) => {
+    if (E[v][t] === 1) {
+      const c = cnt(q, vrow[t]), T = tot.get(q);
+      shares.push(c / T);
+      bands[10 * c < T ? 0 : 10 * c < 3 * T ? 1 : 2]++;
+    }
+  }));
+  let lock = 0, lockAlien = 0;
+  GR.forEach((q, t) => {
+    const col = [];
+    for (let v = 0; v < k; v++) if (E[v][t] !== null) col.push([A[v][t], E[v][t]]);
+    if (col.length >= 2 && col.every(([, e]) => e === 1) && new Set(col.map(([a]) => a)).size === 1) {
+      lock++;
+      if (10 * cnt(q, col[0][0]) < tot.get(q)) lockAlien++;
+    }
+  });
+  out.human_support = {
+    errors: shares.length, mean_share: shares.length ? fmt(lsum(shares) / shares.length) : null,
+    share_under_0_1: bands[0], share_0_1_to_0_3: bands[1], share_0_3_or_more: bands[2],
+    lockstep_questions: lock, lockstep_share_under_0_1: lockAlien,
+  };
+  if (GR.length < 2) { out.beyond_difficulty = null; return out; }
+
+  const stratum = GR.map((q) => Math.min(9, Math.floor((10 * (tot.get(q) - cnt(q, gold[q]))) / tot.get(q))));
+  const strata = [...new Set(stratum)].sort((a, b) => a - b);
+  const pos = E.map((erow) => strata.map((s) => GR.map((_, t) => t).filter((t) => stratum[t] === s && erow[t] !== null)));
+  const [obsPhi, obsWrong, obsKish] = errorStats(E, k);
+  rng = new CtrRng(seed + "|difficulty");
+  const phis = [], wrongs = [], kishes = [];
+  for (let d = 0; d < DIFFICULTY_DRAWS; d++) {
+    const F = [];
+    for (let v = 0; v < k; v++) {
+      const row = E[v].slice();
+      for (const p of pos[v]) {
+        const vals = shuffle(rng, p.map((t) => E[v][t]));
+        p.forEach((t, x) => { row[t] = vals[x]; });
+      }
+      F.push(row);
+    }
+    const [mphi, wrong, kish] = errorStats(F, k);
+    if (mphi !== null) phis.push(mphi);
+    wrongs.push(wrong);
+    if (kish !== null) kishes.push(kish);
+  }
+  phis.sort((a, b) => a - b); wrongs.sort((a, b) => a - b); kishes.sort((a, b) => a - b);
+  const dist = (vals, obs, upper, asInt) => { // upper: a larger value means the voters are wrong together more (phi, all_wrong)
+    const n = vals.length;
+    const shown = asInt ? obs : (obs !== null ? fmt(obs) : null);
+    if (n === 0) return { observed: shown, mean: null, p2_5: null, p97_5: null, as_extreme: null, draws_with_value: 0 };
+    const [l, h] = pct(vals, n);
+    let ext = null;
+    if (obs !== null) ext = vals.filter((x) => (upper ? x >= obs : x <= obs)).length;
+    return { observed: shown, mean: fmt(lsum(vals) / n), p2_5: asInt ? l : fmt(l), p97_5: asInt ? h : fmt(h), as_extreme: ext, draws_with_value: n };
+  };
+  const xs = [], ys = [];
+  GR.forEach((q, t) => {
+    const col = [];
+    for (let v = 0; v < k; v++) if (E[v][t] !== null) col.push(E[v][t]);
+    if (col.length) { xs.push([tot.get(q) - cnt(q, gold[q]), tot.get(q)]); ys.push([col.reduce((s, x) => s + x, 0), col.length]); }
+  });
+  const rho = rankCorrelation(xs, ys);
+  out.beyond_difficulty = {
+    questions: GR.length, draws: DIFFICULTY_DRAWS,
+    strata: strata.map((s) => ({ from: fmt(s / 10), to: fmt((s + 1) / 10), questions: stratum.filter((x) => x === s).length })),
+    mean_error_phi: dist(phis, obsPhi, true, false), all_wrong: dist(wrongs, obsWrong, true, true),
+    kish_effective_voters: dist(kishes, obsKish, false, false),
+    rank_correlation: rho !== null ? fmt(rho) : null,
+  };
   return out;
 }
 

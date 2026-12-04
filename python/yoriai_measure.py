@@ -10,13 +10,14 @@ import json
 import math
 import os
 import sys
+from fractions import Fraction
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import afterai_core as ac  # noqa: E402
 import yoriai_core as yc  # noqa: E402
 
-VERSION = "0.12.0"
+VERSION = "0.13.0"
 ABSTAIN_WORDS = {"", "abstain", "unknown", "判断できない", "棄権", "わからない", "分からない", "n/a", "none"}
 
 
@@ -95,6 +96,285 @@ def measure(args):
             return g
         out["gold"] = g
         out["joint_errors"] = joint_block(votes, voters, qids, args.get("gold"), abst, g)
+    if args.get("reference") is not None:
+        r = reference_block(args, votes, voters, qids, labels, lid, qmap, defn, vl, abst, seed)
+        if "error" in r:
+            return r
+        out["reference"] = r
+    return out
+
+
+# Section 6c: the voters against a reference group, usually people, who answered the same questions.
+PEOPLE_DRAWS = 500
+DIFFICULTY_DRAWS = 2000
+REFERENCE_MAX_COUNT = 1000000
+REFERENCE_METHOD = ("people: virtual persons each draw every answer independently from the reference counts of the question; "
+                    "effective voters of the first m persons of each draw, for m from 2 to the persons drawn; people_equivalent "
+                    "is the m at which their mean reaches the voters' effective voters on the same questions, linear between whole "
+                    "m. beyond_difficulty (with gold): the questions are put in strata by the share of the reference that "
+                    "disagrees with gold (tenths), each voter's errors are shuffled within each stratum, and the error statistics "
+                    "of the voters are compared with those draws; what the draws reach is what the difficulty for people "
+                    "explains. human_support (with gold): for each wrong answer of a voter, the share of the reference that gave "
+                    "that same answer")
+
+
+def _whole_count(c):
+    if isinstance(c, bool) or not isinstance(c, (int, float)):
+        return None
+    if isinstance(c, float) and not c.is_integer():
+        return None
+    c = int(c)
+    return c if 0 <= c <= REFERENCE_MAX_COUNT else None
+
+
+def _pct(sorted_vals, n):
+    return sorted_vals[(25 * n) // 1000], sorted_vals[(975 * n) // 1000 - 1]
+
+
+def _error_stats(E, k):
+    """The error phi of 6a, all_wrong of 6b and the Kish number, for error rows E (one per voter, None = missing)."""
+    phis = []
+    for a in range(k):
+        for b in range(a + 1, k):
+            n11 = n10 = n01 = n00 = 0
+            for x, y in zip(E[a], E[b]):
+                if x is None or y is None:
+                    continue
+                if x and y:
+                    n11 += 1
+                elif x:
+                    n10 += 1
+                elif y:
+                    n01 += 1
+                else:
+                    n00 += 1
+            den = (n11 + n10) * (n01 + n00) * (n11 + n01) * (n10 + n00)
+            if den == 0:
+                continue
+            phis.append((n11 * n00 - n10 * n01) / math.sqrt(den))
+    mphi = yc._lsum(phis) / len(phis) if phis else None
+    wrong = 0
+    for t in range(len(E[0]) if E else 0):
+        col = [row[t] for row in E if row[t] is not None]
+        if len(col) >= 2 and all(x == 1 for x in col):
+            wrong += 1
+    kish = k / (1 + (k - 1) * mphi) if mphi is not None and 1 + (k - 1) * mphi > 0 else None
+    return mphi, wrong, kish
+
+
+def _ranks(keys):
+    """1-based ranks with ties averaged; keys are exact fractions (numerator, denominator), denominators above 0."""
+    n = len(keys)
+    order = sorted(range(n), key=lambda t: Fraction(keys[t][0], keys[t][1]))
+    r = [0.0] * n
+    a = 0
+    while a < n:
+        b = a
+        while b + 1 < n and keys[order[b + 1]][0] * keys[order[a]][1] == keys[order[a]][0] * keys[order[b + 1]][1]:
+            b += 1
+        for t in range(a, b + 1):
+            r[order[t]] = (a + b) / 2 + 1
+        a = b + 1
+    return r
+
+
+def _rank_correlation(xs, ys):
+    n = len(xs)
+    if n < 2:
+        return None
+    rx, ry = _ranks(xs), _ranks(ys)
+    mx, my = yc._lsum(rx) / n, yc._lsum(ry) / n
+    cov = yc._lsum([(a - mx) * (b - my) for a, b in zip(rx, ry)])
+    vx = yc._lsum([(a - mx) * (a - mx) for a in rx])
+    vy = yc._lsum([(b - my) * (b - my) for b in ry])
+    if vx == 0 or vy == 0:
+        return None
+    return cov / math.sqrt(vx * vy)
+
+
+def reference_block(args, votes, voters, qids, labels, lid, qmap, defn, vl, abst, seed):
+    ref = args.get("reference")
+    if not isinstance(ref, dict):
+        return {"error": "reference must be an object of question -> {label: count}"}
+    qset = set(qids)
+    unknown = sorted(q for q in ref if q not in qset)
+    if unknown:
+        return {"error": "reference names questions that have no votes: " + ", ".join(unknown[:5])}
+    R = [q for q in qids if q in ref]
+    for q in R:
+        if not isinstance(ref[q], dict):
+            return {"error": "each reference entry must be an object of label -> count"}
+    order = (["(other)"] if len(labels) == 1 else []) + list(labels)
+    allowed = set(order)
+    bad = sorted(set(lb for q in R for lb in ref[q] if lb not in allowed))
+    if bad:
+        return {"error": "reference uses labels that are neither votes nor options: " + ", ".join(bad[:5])}
+    refc, tot = {}, {}
+    for q in R:
+        refc[q] = {}
+        for lb in sorted(ref[q]):
+            c = _whole_count(ref[q][lb])
+            if c is None:
+                return {"error": "reference counts must be whole numbers from 0 to %d" % REFERENCE_MAX_COUNT}
+            refc[q][lb] = c
+        tot[q] = sum(refc[q].values())
+        if tot[q] == 0:
+            return {"error": "every question in reference needs at least one count: " + q}
+    if len(R) < 2:
+        return {"error": "reference needs two or more questions"}
+    idof = {lb: ("c_other" if lb == "(other)" else lid[lb]) for lb in order}
+    defn_r = {"options": defn["options"], "items": [{"id": qmap[q], "text": q} for q in R]}
+    ev_ai = yc.effective_voters([{qmap[q]: row[qmap[q]] for q in R} for row in vl], defn_r, yc.MEASURE_V2)
+
+    k = len(voters)
+    persons = max(k, min(30, max(10, 2 * k)))
+    rng = yc.CtrRng(seed + "|people")
+    per_m = [[] for _ in range(persons + 1)]
+    for _ in range(PEOPLE_DRAWS):
+        vecs = []
+        for _p in range(persons):
+            row = {}
+            for q in R:
+                r = rng.below(tot[q])
+                cum = 0
+                for lb in order:
+                    cum += refc[q].get(lb, 0)
+                    if r < cum:
+                        row[qmap[q]] = idof[lb]
+                        break
+            vecs.append(yc.vote_vector(row, defn_r))
+        norms = [math.sqrt(yc._lsum([x * x for x in v])) for v in vecs]
+        C = [[0.0] * persons for _ in range(persons)]
+        for i in range(persons):
+            for j in range(i, persons):
+                c = yc._lsum([a * b for a, b in zip(vecs[i], vecs[j])]) / (norms[i] * norms[j])
+                C[i][j] = c
+                C[j][i] = c
+        for m in range(2, persons + 1):
+            s = 0.0
+            for i in range(m):
+                for j in range(m):
+                    s = s + C[i][j] * C[i][j]
+            per_m[m].append((m * m) / s)
+    means = {1: 1.0}
+    for m in range(2, persons + 1):
+        per_m[m].sort()
+        means[m] = yc._lsum(per_m[m]) / PEOPLE_DRAWS
+    lo, hi = _pct(per_m[k], PEOPLE_DRAWS)
+    eq, above = None, False
+    if ev_ai > 0:
+        if ev_ai <= 1.0:
+            eq = 1.0
+        else:
+            for m in range(2, persons + 1):
+                if means[m] >= ev_ai:
+                    eq = (m - 1) + (ev_ai - means[m - 1]) / (means[m] - means[m - 1])
+                    break
+            above = eq is None
+    if ev_ai == 0:
+        reading = "Every voter abstained on the questions with a reference."
+    elif above:
+        reading = "The %d voters hold more independent judgement (%s) than %d persons drawn from the reference (%s)." % (
+            k, ac.fmt(ev_ai), persons, ac.fmt(means[persons]))
+    else:
+        reading = ("The %d voters hold as much independent judgement as about %s persons drawn from the reference. %d such "
+                   "persons would hold %s (95%% range %s to %s); the voters hold %s on the same questions." % (
+                       k, ac.fmt(eq), k, ac.fmt(means[k]), ac.fmt(lo), ac.fmt(hi), ac.fmt(ev_ai)))
+    out = {"questions": len(R), "people_per_question": {"min": min(tot.values()), "max": max(tot.values())},
+           "effective_voters": ac.fmt(ev_ai),
+           "people": {"persons": persons, "draws": PEOPLE_DRAWS,
+                      "same_size": {"persons": k, "mean": ac.fmt(means[k]), "p2_5": ac.fmt(lo), "p97_5": ac.fmt(hi)},
+                      "curve": [{"persons": m, "mean": ac.fmt(means[m])} for m in range(2, persons + 1)],
+                      "people_equivalent": ac.fmt(eq) if eq is not None else None, "above_all_persons": above,
+                      "reading": reading},
+           "method": REFERENCE_METHOD}
+
+    gold = args.get("gold")
+    if gold is None:
+        return out
+    GR = [q for q in R if isinstance(gold.get(q), str) and gold[q].strip().lower() not in abst]
+
+    def answer(vid, q):
+        c = (votes[vid] or {}).get(q)
+        if c is None or str(c).strip().lower() in abst:
+            return None
+        return str(c)
+
+    A = [[answer(v, q) for q in GR] for v in voters]
+    E = [[None if a is None else (0 if a == gold[q] else 1) for a, q in zip(row, GR)] for row in A]
+
+    shares, bands = [], [0, 0, 0]
+    for vrow, erow in zip(A, E):
+        for t, q in enumerate(GR):
+            if erow[t] == 1:
+                c = refc[q].get(vrow[t], 0)
+                shares.append(c / tot[q])
+                bands[0 if 10 * c < tot[q] else 1 if 10 * c < 3 * tot[q] else 2] += 1
+    lock = lock_alien = 0
+    for t, q in enumerate(GR):
+        col = [(A[v][t], E[v][t]) for v in range(k) if E[v][t] is not None]
+        if len(col) >= 2 and all(e == 1 for _, e in col) and len(set(a for a, _ in col)) == 1:
+            lock += 1
+            if 10 * refc[q].get(col[0][0], 0) < tot[q]:
+                lock_alien += 1
+    out["human_support"] = {"errors": len(shares), "mean_share": ac.fmt(yc._lsum(shares) / len(shares)) if shares else None,
+                            "share_under_0_1": bands[0], "share_0_1_to_0_3": bands[1], "share_0_3_or_more": bands[2],
+                            "lockstep_questions": lock, "lockstep_share_under_0_1": lock_alien}
+    if len(GR) < 2:
+        out["beyond_difficulty"] = None
+        return out
+
+    stratum = [min(9, (10 * (tot[q] - refc[q].get(gold[q], 0))) // tot[q]) for q in GR]
+    strata = sorted(set(stratum))
+    pos = [[[t for t in range(len(GR)) if stratum[t] == s and E[v][t] is not None] for s in strata] for v in range(k)]
+    obs_phi, obs_wrong, obs_kish = _error_stats(E, k)
+    rng = yc.CtrRng(seed + "|difficulty")
+    phis, wrongs, kishes = [], [], []
+    for _ in range(DIFFICULTY_DRAWS):
+        F = []
+        for v in range(k):
+            row = list(E[v])
+            for p in pos[v]:
+                vals = yc._shuffle_v2(rng, [E[v][t] for t in p])
+                for t, x in zip(p, vals):
+                    row[t] = x
+            F.append(row)
+        mphi, wrong, kish = _error_stats(F, k)
+        if mphi is not None:
+            phis.append(mphi)
+        wrongs.append(wrong)
+        if kish is not None:
+            kishes.append(kish)
+    phis.sort()
+    wrongs.sort()
+    kishes.sort()
+
+    def dist(vals, obs, upper, as_int=False):
+        """upper: a larger value means the voters are wrong together more (phi, all_wrong); else a smaller one does (Kish)."""
+        n = len(vals)
+        shown = obs if as_int else (ac.fmt(obs) if obs is not None else None)
+        if n == 0:
+            return {"observed": shown, "mean": None, "p2_5": None, "p97_5": None, "as_extreme": None, "draws_with_value": 0}
+        lo, hi = _pct(vals, n)
+        ext = None
+        if obs is not None:
+            ext = sum(1 for x in vals if x >= obs) if upper else sum(1 for x in vals if x <= obs)
+        return {"observed": shown, "mean": ac.fmt(yc._lsum(vals) / n), "p2_5": lo if as_int else ac.fmt(lo),
+                "p97_5": hi if as_int else ac.fmt(hi), "as_extreme": ext, "draws_with_value": n}
+
+    xs, ys = [], []
+    for t, q in enumerate(GR):
+        col = [E[v][t] for v in range(k) if E[v][t] is not None]
+        if col:
+            xs.append((tot[q] - refc[q].get(gold[q], 0), tot[q]))
+            ys.append((sum(col), len(col)))
+    rho = _rank_correlation(xs, ys)
+    out["beyond_difficulty"] = {
+        "questions": len(GR), "draws": DIFFICULTY_DRAWS,
+        "strata": [{"from": ac.fmt(s / 10), "to": ac.fmt((s + 1) / 10), "questions": stratum.count(s)} for s in strata],
+        "mean_error_phi": dist(phis, obs_phi, True), "all_wrong": dist(wrongs, obs_wrong, True, as_int=True),
+        "kish_effective_voters": dist(kishes, obs_kish, False),
+        "rank_correlation": ac.fmt(rho) if rho is not None else None}
     return out
 
 

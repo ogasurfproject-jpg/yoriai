@@ -57,12 +57,29 @@ On the 29 pairs where most people said entailment, the judges' majority was righ
 python3 records/compare-chaosnli-mnli-60-std/by_category.py     # BY_CATEGORY_VERIFIED
 ```
 
+**Against the 100 people (YORIAI 0.13.0).** The same ballots, measured against the 100 human labels of each pair with `reference` (spec section 6c), with each round's own seed text:
+
+| | Round 1 | Round 2 | Round 3 |
+|---|---|---|---|
+| The eight judges are worth, in persons drawn from each pair's 100 labels | 2.528 | 2.598 | 2.412 |
+| Mean error phi | 0.498 | 0.489 | 0.528 |
+| Mean error phi that the difficulty for people explains (95% up to) | 0.019 (0.071) | 0.025 (0.076) | 0.012 (0.064) |
+| Pairs on which all eight judges are wrong | 7 | 8 | 7 |
+| The same, explained by the difficulty for people | 0.029 | 0.052 | 0.029 |
+
+Eight persons who each draw every answer from a pair's 100 labels hold 4.203 label-free effective voters; the eight judges hold as much as about 2.5 of them. To ask whether the judges are wrong together because the pairs are hard, each judge's errors are shuffled 2,000 times among pairs that are about as hard for people (tenths of the share of the 100 who disagree with the majority). That keeps each judge's accuracy at every level of difficulty and changes only which pairs it fails on. The draws put the mean error correlation near 0.02 and never reach 0.498, and they put the pairs on which all eight are wrong near 0.03, not 7. How hard a pair is for people hardly tells where the judges fail: the rank correlation between the share of people who disagree with the majority and the share of judges who are wrong is -0.054 in round 1. The judges' wrong answers are mostly ones a minority of people also gave (on average 26.4% of the 100; only 4 of 193 were given by fewer than 10%), and on 6 pairs all eight gave the same wrong answer. Read together: the judges are not stumbling on hard pairs; they take the same minority reading together. The persons are drawn independently, as in the people panel above, so they are an upper bound for real annotators. To recompute every number in this table from the signed ballots:
+
+```bash
+python3 records/compare-chaosnli-mnli-60-std/with_people.py     # WITH_PEOPLE_VERIFIED
+```
+
 ## What is in this folder
 
 | Path | What |
 |---|---|
 | `compare.json` | the comparison (`yoriai-compare-v3`), signed by the record's officer key |
 | `by_category.py` | the split by the human majority label (added 2026-12-04, after the record was sealed; it only reads the ballots) |
+| `with_people.py` | the judges against the 100 people of each pair (added 2026-12-04, after the record was sealed; it only reads the ballots) |
 | `publish/definition.json` | the 60 pairs, the labels and the protocol; `ask` is `each_item` (one call per pair) |
 | `publish/keys.json` | the public keys of the record's owner and officer |
 | `publish/roster.json` | one attestation per judge: its key, provider and requested model |

@@ -2,7 +2,7 @@
 
 How many independent judgements does a panel of voters really hold?
 
-This document fixes the computation so that any language reproduces every digit. Two reference implementations follow it: `python/yoriai_measure.py` and `js/measure.js`. The file `vectors/measure-v2.json` holds 93 inputs with their expected outputs, 28 of them with known answers. An implementation conforms when it returns the same values for every vector.
+This document fixes the computation so that any language reproduces every digit. Two reference implementations follow it: `python/yoriai_measure.py` and `js/measure.js`. The file `vectors/measure-v2.json` holds 109 inputs with their expected outputs, 41 of them with known answers and 16 with a reference group. An implementation conforms when it returns the same values for every vector.
 
 Words: MUST and MUST NOT are normative. "Sorted" always means sorted by Unicode code point (not UTF-16 code units, not locale).
 
@@ -12,6 +12,8 @@ Second revision of 2026-12-02: section 9 now covers records that put one questio
 
 Revision of 2026-12-04 (YORIAI 0.12.0): section 6b adds the output `joint_errors`, which appears beside `gold`. `gold` itself and every earlier output are unchanged, so records sealed before this revision still recompute. Two vectors with known answers are added.
 
+Second revision of 2026-12-04 (YORIAI 0.13.0): section 6c adds the input `reference`, how a reference group (usually people) answered the same questions, and the output `reference`: how many independent persons of that group the voters are worth and, with `gold`, how much of the voters' shared error the difficulty of each question for that group explains. Every earlier output is unchanged. Sixteen vectors are added.
+
 ## 1. Input
 
 ```json
@@ -20,7 +22,8 @@ Revision of 2026-12-04 (YORIAI 0.12.0): section 6b adds the output `joint_errors
   "options": ["<every choice a voter could pick>"],
   "abstain_labels": ["<labels that mean abstain>"],
   "seed": "<text that fixes both baselines>",
-  "gold": { "<question>": "<correct choice or null>" }
+  "gold": { "<question>": "<correct choice or null>" },
+  "reference": { "<question>": { "<choice>": "<how many of the reference group gave it, a whole number>" } }
 }
 ```
 
@@ -129,6 +132,29 @@ The error correlation of 6a needs voters who are sometimes right and sometimes w
 
 When `pairs_used` is below `pairs_possible`, or `kish_above_voters` is true, read `all_wrong` and the accuracies before the Kish number. To see this per category of question, measure each category on its own (with `compare_panels` on yoriai-ai.com, up to five categories in one call).
 
+## 6c. Against people (optional `reference`)
+
+A low error correlation can mean independent voters, and a high one can mean voters that copy each other, or only questions that are hard for everyone. Kohli's estimate (6a) cannot tell these apart, because it sees only the voters. `reference` adds how a reference group, usually people, answered the same questions: for each question, how many members of the group gave each answer. The output `reference` measures the voters against that group. Nothing in sections 2 to 6b changes when `reference` is given.
+
+Input. `reference` MUST be an object whose keys are questions that appear in `votes`; each value MUST be an object of label to count. The labels MUST be real labels (section 1), or `(other)` when that label was added. The counts MUST be whole numbers from 0 to 1,000,000 (a JSON number without a fraction; `true` and `false` are not numbers). Every question in `reference` MUST have a total above 0. R, the questions in `reference` in sorted order, MUST have two or more. The checks run in this order, and the error texts are those of the reference implementations: not an object; questions without votes (sorted, the first five); an entry that is not an object (R in order); labels that are neither votes nor options (sorted, the first five); counts (R in order, labels sorted); a question whose total is 0; fewer than two questions.
+
+`reference.questions` is the size of R, `people_per_question` the smallest and largest total, and `effective_voters` the voters' effective voters (section 3) with the vectors of section 2 built over R only. Below, e is that number unrounded, and k is the number of voters.
+
+**`people`.** Persons P = max(k, min(30, max(10, 2k))). Random words as in section 5, from the seed text followed by `|people`. One draw: for each person 1 to P in order, for each question of R in order, take r = `below(total)` and walk the labels in option order (`(other)` first when it was added, then the real labels sorted), adding each label's count (0 when it has none); the person answers the first label at which the running sum is above r. Build the vectors of section 2 over R for the P persons. For every ordered pair (i, j), S_ij is the dot product divided by the product of the norms, as in section 3. For each m from 2 to P, the effective voters of the first m persons are m² / Σ S_ij² over i and j from 1 to m, summed with i outer and j inner, left to right; this is section 3 applied to the first m persons. Run 500 draws with one random stream. For each m, sort the 500 values ascending and take `mean` = left-to-right sum / 500.
+
+- `same_size`: m = k, with `mean`, `p2_5` (index 12) and `p97_5` (index 486).
+- `curve`: `{"persons": m, "mean": ...}` for m from 2 to P.
+- `people_equivalent`: let f(1) = 1 and f(m) the unrounded means. When e is 0 it is null. When e is at most 1 it is 1. Otherwise take the first m with f(m) ≥ e; it is (m - 1) + (e - f(m - 1)) / (f(m) - f(m - 1)). When no m up to P reaches e, it is null and `above_all_persons` is true.
+
+The persons draw every answer independently, so they share only what the questions make everyone share. Real people also share habits, so `people_equivalent` compares the voters with independent members of the group, an upper bound for a real panel of them.
+
+**With `gold`.** GR is the questions in both G (section 6a) and R, in sorted order, and the errors are those of 6a.
+
+- `human_support`: for each voter in sorted order and each question of GR in order where the error is 1, let c be the reference count of the voter's answer (0 when it has none) and t the question's total. `errors` counts these; `mean_share` is the left-to-right sum of c / t divided by `errors` (null when there are none). With exact integers, 10c < t counts in `share_under_0_1`, otherwise 10c < 3t in `share_0_1_to_0_3`, otherwise in `share_0_3_or_more`. `lockstep_questions` counts the questions of GR on which two or more voters are not missing, all of them are wrong, and all gave the same answer; `lockstep_share_under_0_1` counts those whose answer has 10c < t. A wrong answer that a third of the group also gives is a minority reading; one that almost nobody gives is a blind spot of the voters alone.
+- `beyond_difficulty` is null when GR has fewer than two questions. Otherwise each question of GR gets the stratum min(9, floor(10 (t - g) / t)), with g the reference count of the gold answer, in exact integers: the tenth of the group that disagrees with gold. The observed `mean_error_phi` (6a), `all_wrong` (6b) and `kish_effective_voters` (6a) are computed over GR alone, with k the number of voters. Random words as in section 5, from the seed text followed by `|difficulty`. One draw: for each voter in sorted order, for each stratum in ascending order, take the voter's errors that are not missing at the stratum's questions (in GR order), shuffle them with the Fisher-Yates of section 5, and put them back in the same positions; then compute the three numbers. Run 2000 draws with one random stream. For each number, keep the draws where it is not null and sort them ascending (n of them, `draws_with_value`): `mean` = left-to-right sum / n, `p2_5` = the value at index floor(25n / 1000), `p97_5` = the value at index floor(975n / 1000) - 1, all null when n is 0. `as_extreme` counts the draws at least as far toward being wrong together as the observed value: a phi or an `all_wrong` at least the observed one, a Kish number at most the observed one (null when the observed value is null). `all_wrong` stays a whole number. `strata` lists each stratum that has questions, in ascending order, as `{"from": s / 10, "to": (s + 1) / 10, "questions": ...}`. `rank_correlation`: over the questions of GR on which at least one voter is not missing, x = (t - g) / t and y = wrong / not missing, both compared as exact fractions; rank each from 1 in ascending order, ties sharing the mean of their ranks; it is the sum of (rank x - mean) (rank y - mean) divided by the square root of the product of the two sums of squared deviations, all sums left to right, or null with fewer than two questions or a zero sum of squares.
+
+The draws keep each voter's accuracy at each level of difficulty and change only which questions it fails on. They show how much being wrong together the difficulty for the group explains: a voter that fails only where the group finds a question hard stays inside them. An observed phi above their range means the voters fail on the same questions beyond that. Differences of difficulty inside one tenth count as none, so the draws can explain slightly less than the difficulty does.
+
 ## 7. Numbers
 
 Every number in the output is a string with exactly three decimals: the decimal closest to the exact value of the double, with exact ties going to the even last digit. This is Python's `"%.3f" % x`. In JavaScript, `toFixed(3)` is not the same; `js/measure.js` shows one correct way.
@@ -151,12 +177,22 @@ Every number in the output is a string with exactly three decimals: the decimal 
             "split_questions": 1, "mean_error_phi": "0.391", "pairs_used": 28, "kish_effective_voters": "2.180", "method": "..." },
   "joint_errors": { "questions": 60, "all_wrong": 4, "all_wrong_share": "0.067", "pairs_possible": 28, "pairs_used": 28,
                     "kish_above_voters": false, "method": "..." },
+  "reference": { "questions": 60, "people_per_question": { "min": 100, "max": 100 }, "effective_voters": "2.095",
+                 "people": { "persons": 16, "draws": 500, "same_size": { "persons": 8, "mean": "4.203", "p2_5": "...", "p97_5": "..." },
+                             "curve": [ { "persons": 2, "mean": "..." } ], "people_equivalent": "2.528", "above_all_persons": false, "reading": "..." },
+                 "human_support": { "errors": 193, "mean_share": "0.264", "share_under_0_1": 4, "share_0_1_to_0_3": 109,
+                                    "share_0_3_or_more": 80, "lockstep_questions": 6, "lockstep_share_under_0_1": 0 },
+                 "beyond_difficulty": { "questions": 60, "draws": 2000, "strata": [ { "from": "0.000", "to": "0.100", "questions": 2 } ],
+                                        "mean_error_phi": { "observed": "0.498", "mean": "0.019", "p2_5": "...", "p97_5": "0.071", "as_extreme": 0, "draws_with_value": 2000 },
+                                        "all_wrong": { "observed": 7, "mean": "0.029", "p2_5": 0, "p97_5": 1, "as_extreme": 0, "draws_with_value": 2000 },
+                                        "kish_effective_voters": { "observed": "1.782", "mean": "7.206", "...": "..." }, "rank_correlation": "-0.054" },
+                 "method": "..." },
   "reading": "...",
   "method": "..."
 }
 ```
 
-`reading` and the `method` texts are for people; `reading` compares effective voters with both baselines. `gold` and `joint_errors` appear only when `gold` was given. Apart from those two, the numbers above are Issue 1's majority votes with the record's seed (section 9); the `gold` and `joint_errors` values only show the shape. `counts` lists only labels with at least one vote, plus `abstain` when anyone abstained.
+`reading` and the `method` texts are for people; `reading` compares effective voters with both baselines. `gold` and `joint_errors` appear only when `gold` was given, `reference` only when `reference` was given, and its `human_support` and `beyond_difficulty` only when both were. The `reference` values are those of the ChaosNLI record's round 1 with the record's seed text (`records/compare-chaosnli-mnli-60-std/with_people.py`); the `...` only shorten the shape. Apart from those two, the numbers above are Issue 1's majority votes with the record's seed (section 9); the `gold` and `joint_errors` values only show the shape. `counts` lists only labels with at least one vote, plus `abstain` when anyone abstained.
 
 ## 9. Signed council records
 
@@ -200,3 +236,4 @@ Version 3 (2026-12-02) computes `kish_at_9_judges` from the unrounded mean error
 - Effective voters measures independence, not correctness. A panel can be independent and wrong, or unanimous and right.
 - Model providers do not sign their replies, so a record cannot prove which model produced a reply. It proves what was recorded, by whom, and that the numbers follow from it.
 - The number depends on the questions. A record fixes its questions so the number can be checked against them.
+- A reference group is only as good as the way it was drawn. `people_equivalent` and `beyond_difficulty` compare the voters with that group, not with people in general.

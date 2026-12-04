@@ -2,10 +2,11 @@
  "name": "yoriai-measure-v2 conformance vectors",
  "method": "yoriai-measure-v2",
  "generated_by": "python/yoriai_measure.py",
- "count": 93,
- "with_gold": 28,
- "live_check": "2026-12-04: every case also equals POST https://yoriai-ai.com/measure (YORIAI 0.12.0), with tool left out; a case whose expected output is an error comes back as HTTP 400 with that error",
- "compare": "compare as JSON values (key order does not matter); every key of expected except 'reading' must be equal; numbers are strings with exactly three decimals",
+ "count": 109,
+ "with_gold": 41,
+ "with_reference": 16,
+ "live_check": "2026-12-04: every case also equals POST https://yoriai-ai.com/measure (YORIAI 0.13.0), with tool left out; a case whose expected output is an error comes back as HTTP 400 with that error",
+ "compare": "compare as JSON values (key order does not matter); every key of expected except the top-level 'reading' must be equal; numbers are strings with exactly three decimals",
  "cases": [
   {
    "input": {
@@ -11602,6 +11603,2938 @@
      "kish_above_voters": false,
      "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "j1": {
+      "c1": "supported",
+      "c2": "supported",
+      "c3": "supported",
+      "c4": "supported",
+      "c5": "supported",
+      "c6": "unsupported",
+      "c7": "supported",
+      "c8": "supported"
+     },
+     "j2": {
+      "c1": "supported",
+      "c2": "supported",
+      "c3": "supported",
+      "c4": "supported",
+      "c5": "unsupported",
+      "c6": "unsupported",
+      "c7": "unsupported",
+      "c8": "supported"
+     },
+     "j3": {
+      "c1": "supported",
+      "c2": "supported",
+      "c3": "unsupported",
+      "c4": "supported",
+      "c5": "supported",
+      "c6": "unsupported",
+      "c7": "supported",
+      "c8": "supported"
+     },
+     "j4": {
+      "c1": "supported",
+      "c2": "supported",
+      "c3": "supported",
+      "c4": "supported",
+      "c5": "supported",
+      "c6": "supported",
+      "c7": "unsupported",
+      "c8": "supported"
+     }
+    },
+    "options": [
+     "supported",
+     "unsupported"
+    ],
+    "gold": {
+     "c1": "supported",
+     "c2": "unsupported",
+     "c3": "supported",
+     "c4": "unsupported",
+     "c5": "supported",
+     "c6": "unsupported",
+     "c7": "unsupported",
+     "c8": "supported"
+    },
+    "reference": {
+     "c1": {
+      "supported": 18,
+      "unsupported": 2
+     },
+     "c2": {
+      "supported": 3,
+      "unsupported": 17
+     },
+     "c3": {
+      "supported": 15,
+      "unsupported": 5
+     },
+     "c4": {
+      "supported": 4,
+      "unsupported": 16
+     },
+     "c5": {
+      "supported": 11,
+      "unsupported": 9
+     },
+     "c6": {
+      "supported": 2,
+      "unsupported": 18
+     },
+     "c7": {
+      "supported": 9,
+      "unsupported": 11
+     },
+     "c8": {
+      "supported": 17,
+      "unsupported": 3
+     }
+    }
+   },
+   "expected": {
+    "voters": 4,
+    "questions": 8,
+    "effective_voters": "2.327",
+    "mean_pairwise_agreement": "0.729",
+    "shuffle_baseline": {
+     "mean": "2.699",
+     "p2_5": "1.910",
+     "p97_5": "3.282",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "2.216",
+     "p2_5": "1.910",
+     "p97_5": "2.327",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.327",
+    "abstain_rate": "0.000",
+    "reading": "2.327 of 4 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.699 (95% range 1.910 to 3.282). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.216 (95% range 1.910 to 2.327); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "c1": {
+      "counts": {
+       "supported": 4
+      },
+      "outcome": "supported"
+     },
+     "c2": {
+      "counts": {
+       "supported": 4
+      },
+      "outcome": "supported"
+     },
+     "c3": {
+      "counts": {
+       "supported": 3,
+       "unsupported": 1
+      },
+      "outcome": "supported"
+     },
+     "c4": {
+      "counts": {
+       "supported": 4
+      },
+      "outcome": "supported"
+     },
+     "c5": {
+      "counts": {
+       "supported": 3,
+       "unsupported": 1
+      },
+      "outcome": "supported"
+     },
+     "c6": {
+      "counts": {
+       "supported": 1,
+       "unsupported": 3
+      },
+      "outcome": "unsupported"
+     },
+     "c7": {
+      "counts": {
+       "supported": 2,
+       "unsupported": 2
+      },
+      "outcome": "split"
+     },
+     "c8": {
+      "counts": {
+       "supported": 4
+      },
+      "outcome": "supported"
+     }
+    },
+    "seed": "yoriai-mcp|1e06fce9c6227ab746c371f8772a715a62a5a681edbe1662b48cc573f4b0ddc7",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 8,
+     "accuracy": {
+      "j1": "0.625",
+      "j2": "0.625",
+      "j3": "0.500",
+      "j4": "0.625"
+     },
+     "best_single_accuracy": "0.625",
+     "majority_accuracy": "0.625",
+     "split_questions": 1,
+     "mean_error_phi": "0.448",
+     "pairs_used": 6,
+     "kish_effective_voters": "1.705",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 8,
+     "all_wrong": 2,
+     "all_wrong_share": "0.250",
+     "pairs_possible": 6,
+     "pairs_used": 6,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+    },
+    "reference": {
+     "questions": 8,
+     "people_per_question": {
+      "min": 20,
+      "max": 20
+     },
+     "effective_voters": "2.327",
+     "people": {
+      "persons": 10,
+      "draws": 500,
+      "same_size": {
+       "persons": 4,
+       "mean": "2.438",
+       "p2_5": "1.542",
+       "p97_5": "3.282"
+      },
+      "curve": [
+       {
+        "persons": 2,
+        "mean": "1.660"
+       },
+       {
+        "persons": 3,
+        "mean": "2.118"
+       },
+       {
+        "persons": 4,
+        "mean": "2.438"
+       },
+       {
+        "persons": 5,
+        "mean": "2.674"
+       },
+       {
+        "persons": 6,
+        "mean": "2.865"
+       },
+       {
+        "persons": 7,
+        "mean": "3.012"
+       },
+       {
+        "persons": 8,
+        "mean": "3.123"
+       },
+       {
+        "persons": 9,
+        "mean": "3.220"
+       },
+       {
+        "persons": 10,
+        "mean": "3.312"
+       }
+      ],
+      "people_equivalent": "3.654",
+      "above_all_persons": false,
+      "reading": "The 4 voters hold as much independent judgement as about 3.654 persons drawn from the reference. 4 such persons would hold 2.438 (95% range 1.542 to 3.282); the voters hold 2.327 on the same questions."
+     },
+     "method": "people: virtual persons each draw every answer independently from the reference counts of the question; effective voters of the first m persons of each draw, for m from 2 to the persons drawn; people_equivalent is the m at which their mean reaches the voters' effective voters on the same questions, linear between whole m. beyond_difficulty (with gold): the questions are put in strata by the share of the reference that disagrees with gold (tenths), each voter's errors are shuffled within each stratum, and the error statistics of the voters are compared with those draws; what the draws reach is what the difficulty for people explains. human_support (with gold): for each wrong answer of a voter, the share of the reference that gave that same answer",
+     "human_support": {
+      "errors": 13,
+      "mean_share": "0.238",
+      "share_under_0_1": 0,
+      "share_0_1_to_0_3": 10,
+      "share_0_3_or_more": 3,
+      "lockstep_questions": 2,
+      "lockstep_share_under_0_1": 0
+     },
+     "beyond_difficulty": {
+      "questions": 8,
+      "draws": 2000,
+      "strata": [
+       {
+        "from": "0.100",
+        "to": "0.200",
+        "questions": 4
+       },
+       {
+        "from": "0.200",
+        "to": "0.300",
+        "questions": 2
+       },
+       {
+        "from": "0.400",
+        "to": "0.500",
+        "questions": 2
+       }
+      ],
+      "mean_error_phi": {
+       "observed": "0.448",
+       "mean": "0.038",
+       "p2_5": "-0.168",
+       "p97_5": "0.365",
+       "as_extreme": 33,
+       "draws_with_value": 2000
+      },
+      "all_wrong": {
+       "observed": 2,
+       "mean": "0.289",
+       "p2_5": 0,
+       "p97_5": 1,
+       "as_extreme": 19,
+       "draws_with_value": 2000
+      },
+      "kish_effective_voters": {
+       "observed": "1.705",
+       "mean": "4.245",
+       "p2_5": "1.909",
+       "p97_5": "8.068",
+       "as_extreme": 33,
+       "draws_with_value": 2000
+      },
+      "rank_correlation": "0.359"
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "どちらとも",
+      "Q2": "反対",
+      "Q3": "賛成",
+      "Q4": "賛成",
+      "Q5": "どちらとも",
+      "Q6": "どちらとも",
+      "Q7": "どちらとも",
+      "Q8": "賛成"
+     },
+     "v1": {
+      "Q0": "abstain",
+      "Q1": "賛成",
+      "Q2": null,
+      "Q4": "賛成",
+      "Q5": "反対",
+      "Q6": "賛成",
+      "Q7": "賛成",
+      "Q8": "賛成"
+     },
+     "v2": {
+      "Q0": "反対",
+      "Q2": "賛成",
+      "Q3": "どちらとも",
+      "Q4": "どちらとも",
+      "Q5": "どちらとも",
+      "Q6": "賛成",
+      "Q8": "賛成"
+     },
+     "v3": {
+      "Q0": "反対",
+      "Q1": "賛成",
+      "Q2": null,
+      "Q3": "どちらとも",
+      "Q4": "賛成",
+      "Q5": "どちらとも",
+      "Q6": "賛成",
+      "Q7": "賛成",
+      "Q8": "どちらとも"
+     },
+     "v4": {
+      "Q0": "賛成",
+      "Q1": "賛成",
+      "Q2": "賛成",
+      "Q3": "どちらとも",
+      "Q4": "反対",
+      "Q5": "どちらとも",
+      "Q6": "反対",
+      "Q7": "反対",
+      "Q8": "反対"
+     },
+     "v5": {
+      "Q0": "どちらとも",
+      "Q1": "反対",
+      "Q3": "どちらとも",
+      "Q4": "賛成",
+      "Q5": "賛成",
+      "Q6": null,
+      "Q7": "賛成",
+      "Q8": "反対"
+     }
+    },
+    "gold": {
+     "Q0": "反対",
+     "Q1": "賛成",
+     "Q2": "どちらとも",
+     "Q3": "賛成",
+     "Q4": "どちらとも",
+     "Q6": "反対",
+     "Q7": "賛成",
+     "Q8": "どちらとも"
+    },
+    "reference": {
+     "Q1": {
+      "反対": 7,
+      "どちらとも": 1
+     },
+     "Q2": {
+      "賛成": 10,
+      "反対": 4,
+      "どちらとも": 12
+     },
+     "Q3": {
+      "賛成": 6,
+      "どちらとも": 9
+     },
+     "Q4": {
+      "賛成": 1,
+      "反対": 5,
+      "どちらとも": 1
+     },
+     "Q8": {
+      "賛成": 2,
+      "反対": 11,
+      "どちらとも": 2
+     }
+    }
+   },
+   "expected": {
+    "voters": 6,
+    "questions": 9,
+    "effective_voters": "5.026",
+    "mean_pairwise_agreement": "0.370",
+    "shuffle_baseline": {
+     "mean": "4.763",
+     "p2_5": "4.042",
+     "p97_5": "5.340",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "4.697",
+     "p2_5": "3.910",
+     "p97_5": "5.343",
+     "draws": 2000
+    },
+    "effective_voters_answered": "4.684",
+    "abstain_rate": "0.167",
+    "reading": "5.026 of 6 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 4.763 (95% range 4.042 to 5.340). If each question kept its own answers but they were dealt out among the voters at random, it would be about 4.697 (95% range 3.910 to 5.343); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "どちらとも": 2,
+       "反対": 2,
+       "賛成": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "Q1": {
+      "counts": {
+       "反対": 1,
+       "賛成": 3,
+       "abstain": 2
+      },
+      "outcome": "賛成"
+     },
+     "Q2": {
+      "counts": {
+       "反対": 1,
+       "賛成": 2,
+       "abstain": 3
+      },
+      "outcome": "abstain"
+     },
+     "Q3": {
+      "counts": {
+       "どちらとも": 4,
+       "賛成": 1,
+       "abstain": 1
+      },
+      "outcome": "どちらとも"
+     },
+     "Q4": {
+      "counts": {
+       "どちらとも": 1,
+       "反対": 1,
+       "賛成": 4
+      },
+      "outcome": "賛成"
+     },
+     "Q5": {
+      "counts": {
+       "どちらとも": 4,
+       "反対": 1,
+       "賛成": 1
+      },
+      "outcome": "どちらとも"
+     },
+     "Q6": {
+      "counts": {
+       "どちらとも": 1,
+       "反対": 1,
+       "賛成": 3,
+       "abstain": 1
+      },
+      "outcome": "賛成"
+     },
+     "Q7": {
+      "counts": {
+       "どちらとも": 1,
+       "反対": 1,
+       "賛成": 3,
+       "abstain": 1
+      },
+      "outcome": "賛成"
+     },
+     "Q8": {
+      "counts": {
+       "どちらとも": 1,
+       "反対": 2,
+       "賛成": 3
+      },
+      "outcome": "賛成"
+     }
+    },
+    "seed": "yoriai-mcp|8089171b5f6012fffe205d0cbb0159988a87dc3e528ea0032deb2d998648fc01",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 8,
+     "accuracy": {
+      "v0": "0.143",
+      "v1": "0.400",
+      "v2": "0.333",
+      "v3": "0.571",
+      "v4": "0.250",
+      "v5": "0.167"
+     },
+     "best_single_accuracy": "0.571",
+     "majority_accuracy": "0.250",
+     "split_questions": 1,
+     "mean_error_phi": "0.009",
+     "pairs_used": 12,
+     "kish_effective_voters": "5.746",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 8,
+     "all_wrong": 1,
+     "all_wrong_share": "0.125",
+     "pairs_possible": 15,
+     "pairs_used": 12,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+    },
+    "reference": {
+     "questions": 5,
+     "people_per_question": {
+      "min": 7,
+      "max": 26
+     },
+     "effective_voters": "4.534",
+     "people": {
+      "persons": 12,
+      "draws": 500,
+      "same_size": {
+       "persons": 6,
+       "mean": "2.966",
+       "p2_5": "1.852",
+       "p97_5": "4.138"
+      },
+      "curve": [
+       {
+        "persons": 2,
+        "mean": "1.712"
+       },
+       {
+        "persons": 3,
+        "mean": "2.185"
+       },
+       {
+        "persons": 4,
+        "mean": "2.527"
+       },
+       {
+        "persons": 5,
+        "mean": "2.784"
+       },
+       {
+        "persons": 6,
+        "mean": "2.966"
+       },
+       {
+        "persons": 7,
+        "mean": "3.136"
+       },
+       {
+        "persons": 8,
+        "mean": "3.247"
+       },
+       {
+        "persons": 9,
+        "mean": "3.357"
+       },
+       {
+        "persons": 10,
+        "mean": "3.444"
+       },
+       {
+        "persons": 11,
+        "mean": "3.527"
+       },
+       {
+        "persons": 12,
+        "mean": "3.579"
+       }
+      ],
+      "people_equivalent": null,
+      "above_all_persons": true,
+      "reading": "The 6 voters hold more independent judgement (4.534) than 12 persons drawn from the reference (3.579)."
+     },
+     "method": "people: virtual persons each draw every answer independently from the reference counts of the question; effective voters of the first m persons of each draw, for m from 2 to the persons drawn; people_equivalent is the m at which their mean reaches the voters' effective voters on the same questions, linear between whole m. beyond_difficulty (with gold): the questions are put in strata by the share of the reference that disagrees with gold (tenths), each voter's errors are shuffled within each stratum, and the error statistics of the voters are compared with those draws; what the draws reach is what the difficulty for people explains. human_support (with gold): for each wrong answer of a voter, the share of the reference that gave that same answer",
+     "human_support": {
+      "errors": 18,
+      "mean_share": "0.408",
+      "share_under_0_1": 0,
+      "share_0_1_to_0_3": 8,
+      "share_0_3_or_more": 10,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0
+     },
+     "beyond_difficulty": {
+      "questions": 5,
+      "draws": 2000,
+      "strata": [
+       {
+        "from": "0.500",
+        "to": "0.600",
+        "questions": 1
+       },
+       {
+        "from": "0.600",
+        "to": "0.700",
+        "questions": 1
+       },
+       {
+        "from": "0.800",
+        "to": "0.900",
+        "questions": 2
+       },
+       {
+        "from": "0.900",
+        "to": "1.000",
+        "questions": 1
+       }
+      ],
+      "mean_error_phi": {
+       "observed": "0.124",
+       "mean": "0.251",
+       "p2_5": "0.124",
+       "p97_5": "0.374",
+       "as_extreme": 2000,
+       "draws_with_value": 2000
+      },
+      "all_wrong": {
+       "observed": 1,
+       "mean": "1.510",
+       "p2_5": 1,
+       "p97_5": 2,
+       "as_extreme": 2000,
+       "draws_with_value": 2000
+      },
+      "kish_effective_voters": {
+       "observed": "3.704",
+       "mean": "2.882",
+       "p2_5": "2.091",
+       "p97_5": "3.704",
+       "as_extreme": 2000,
+       "draws_with_value": 2000
+      },
+      "rank_correlation": "-0.667"
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q1": "B",
+      "Q2": "C",
+      "Q3": "A",
+      "Q6": "C",
+      "Q7": "A",
+      "Q8": "B"
+     },
+     "v1": {
+      "Q0": "A",
+      "Q1": "B",
+      "Q2": "A",
+      "Q3": "A",
+      "Q4": "B",
+      "Q5": "A",
+      "Q6": "C",
+      "Q7": "C",
+      "Q8": "A"
+     }
+    },
+    "gold": {
+     "Q0": "A",
+     "Q1": "A",
+     "Q2": "A",
+     "Q3": "A",
+     "Q4": "B",
+     "Q5": "A",
+     "Q6": "C",
+     "Q7": null,
+     "Q8": "B"
+    },
+    "reference": {
+     "Q0": {
+      "A": 6,
+      "C": 3
+     },
+     "Q1": {
+      "A": 9,
+      "B": 11,
+      "C": 5
+     },
+     "Q2": {
+      "A": 11,
+      "B": 5,
+      "C": 11
+     },
+     "Q4": {
+      "A": 10,
+      "B": 9,
+      "C": 10
+     },
+     "Q5": {
+      "A": 4
+     },
+     "Q6": {
+      "A": 11,
+      "B": 5
+     },
+     "Q7": {
+      "A": 4,
+      "B": 6
+     },
+     "Q8": {
+      "A": 8,
+      "B": 6,
+      "C": 11
+     }
+    }
+   },
+   "expected": {
+    "voters": 2,
+    "questions": 9,
+    "effective_voters": "1.920",
+    "mean_pairwise_agreement": "0.500",
+    "shuffle_baseline": {
+     "mean": "1.901",
+     "p2_5": "1.714",
+     "p97_5": "2.000",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "1.922",
+     "p2_5": "1.920",
+     "p97_5": "1.923",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.882",
+    "abstain_rate": "0.167",
+    "reading": "1.920 of 2 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.901 (95% range 1.714 to 2.000). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.922 (95% range 1.920 to 1.923); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "A": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "Q1": {
+      "counts": {
+       "B": 2
+      },
+      "outcome": "B"
+     },
+     "Q2": {
+      "counts": {
+       "A": 1,
+       "C": 1
+      },
+      "outcome": "split"
+     },
+     "Q3": {
+      "counts": {
+       "A": 2
+      },
+      "outcome": "A"
+     },
+     "Q4": {
+      "counts": {
+       "B": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "Q5": {
+      "counts": {
+       "A": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "Q6": {
+      "counts": {
+       "C": 2
+      },
+      "outcome": "C"
+     },
+     "Q7": {
+      "counts": {
+       "A": 1,
+       "C": 1
+      },
+      "outcome": "split"
+     },
+     "Q8": {
+      "counts": {
+       "A": 1,
+       "B": 1
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "yoriai-mcp|3c40267d208b454d0dae08e53ceb2b8945f1f30666db3ad66bbb9d3bc4d5e47d",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 8,
+     "accuracy": {
+      "v0": "0.600",
+      "v1": "0.750"
+     },
+     "best_single_accuracy": "0.750",
+     "majority_accuracy": "0.250",
+     "split_questions": 5,
+     "mean_error_phi": "0.167",
+     "pairs_used": 1,
+     "kish_effective_voters": "1.714",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 5,
+     "all_wrong": 1,
+     "all_wrong_share": "0.200",
+     "pairs_possible": 1,
+     "pairs_used": 1,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+    },
+    "reference": {
+     "questions": 8,
+     "people_per_question": {
+      "min": 4,
+      "max": 29
+     },
+     "effective_voters": "1.988",
+     "people": {
+      "persons": 10,
+      "draws": 500,
+      "same_size": {
+       "persons": 2,
+       "mean": "1.826",
+       "p2_5": "1.438",
+       "p97_5": "1.992"
+      },
+      "curve": [
+       {
+        "persons": 2,
+        "mean": "1.826"
+       },
+       {
+        "persons": 3,
+        "mean": "2.482"
+       },
+       {
+        "persons": 4,
+        "mean": "2.992"
+       },
+       {
+        "persons": 5,
+        "mean": "3.419"
+       },
+       {
+        "persons": 6,
+        "mean": "3.747"
+       },
+       {
+        "persons": 7,
+        "mean": "4.032"
+       },
+       {
+        "persons": 8,
+        "mean": "4.290"
+       },
+       {
+        "persons": 9,
+        "mean": "4.531"
+       },
+       {
+        "persons": 10,
+        "mean": "4.729"
+       }
+      ],
+      "people_equivalent": "2.246",
+      "above_all_persons": false,
+      "reading": "The 2 voters hold as much independent judgement as about 2.246 persons drawn from the reference. 2 such persons would hold 1.826 (95% range 1.438 to 1.992); the voters hold 1.988 on the same questions."
+     },
+     "method": "people: virtual persons each draw every answer independently from the reference counts of the question; effective voters of the first m persons of each draw, for m from 2 to the persons drawn; people_equivalent is the m at which their mean reaches the voters' effective voters on the same questions, linear between whole m. beyond_difficulty (with gold): the questions are put in strata by the share of the reference that disagrees with gold (tenths), each voter's errors are shuffled within each stratum, and the error statistics of the voters are compared with those draws; what the draws reach is what the difficulty for people explains. human_support (with gold): for each wrong answer of a voter, the share of the reference that gave that same answer",
+     "human_support": {
+      "errors": 4,
+      "mean_share": "0.402",
+      "share_under_0_1": 0,
+      "share_0_1_to_0_3": 0,
+      "share_0_3_or_more": 4,
+      "lockstep_questions": 1,
+      "lockstep_share_under_0_1": 0
+     },
+     "beyond_difficulty": {
+      "questions": 7,
+      "draws": 2000,
+      "strata": [
+       {
+        "from": "0.000",
+        "to": "0.100",
+        "questions": 1
+       },
+       {
+        "from": "0.300",
+        "to": "0.400",
+        "questions": 1
+       },
+       {
+        "from": "0.500",
+        "to": "0.600",
+        "questions": 1
+       },
+       {
+        "from": "0.600",
+        "to": "0.700",
+        "questions": 2
+       },
+       {
+        "from": "0.700",
+        "to": "0.800",
+        "questions": 1
+       },
+       {
+        "from": "0.900",
+        "to": "1.000",
+        "questions": 1
+       }
+      ],
+      "mean_error_phi": {
+       "observed": "0.000",
+       "mean": "-0.285",
+       "p2_5": "-0.577",
+       "p97_5": "0.000",
+       "as_extreme": 1013,
+       "draws_with_value": 2000
+      },
+      "all_wrong": {
+       "observed": 1,
+       "mean": "0.506",
+       "p2_5": 0,
+       "p97_5": 1,
+       "as_extreme": 1013,
+       "draws_with_value": 2000
+      },
+      "kish_effective_voters": {
+       "observed": "2.000",
+       "mean": "3.348",
+       "p2_5": "2.000",
+       "p97_5": "4.732",
+       "as_extreme": 1013,
+       "draws_with_value": 2000
+      },
+      "rank_correlation": "0.120"
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "C",
+      "Q1": "C",
+      "Q2": "A",
+      "Q3": "B",
+      "Q4": "C",
+      "Q5": "B",
+      "Q6": "A"
+     },
+     "v1": {
+      "Q0": "C",
+      "Q1": "A",
+      "Q2": "A",
+      "Q3": "C",
+      "Q4": "C",
+      "Q5": "A",
+      "Q6": "C"
+     },
+     "v2": {
+      "Q0": "A",
+      "Q1": "A",
+      "Q2": "C",
+      "Q4": "C",
+      "Q5": "C",
+      "Q6": "A"
+     }
+    },
+    "gold": {
+     "Q0": "B",
+     "Q1": "B",
+     "Q2": "B",
+     "Q3": "C",
+     "Q4": "C",
+     "Q5": "B",
+     "Q6": "B"
+    },
+    "reference": {
+     "Q0": {
+      "A": 7,
+      "B": 10,
+      "C": 5
+     },
+     "Q1": {
+      "A": 9,
+      "B": 1,
+      "C": 5
+     },
+     "Q2": {
+      "C": 4
+     },
+     "Q3": {
+      "A": 5,
+      "B": 1
+     },
+     "Q5": {
+      "B": 5,
+      "C": 9
+     },
+     "Q6": {
+      "A": 9,
+      "C": 9
+     }
+    }
+   },
+   "expected": {
+    "voters": 3,
+    "questions": 7,
+    "effective_voters": "2.960",
+    "mean_pairwise_agreement": "0.365",
+    "shuffle_baseline": {
+     "mean": "2.558",
+     "p2_5": "1.863",
+     "p97_5": "2.960",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "2.753",
+     "p2_5": "2.327",
+     "p97_5": "2.960",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.960",
+    "abstain_rate": "0.048",
+    "reading": "2.960 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.558 (95% range 1.863 to 2.960). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.753 (95% range 2.327 to 2.960); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "A": 1,
+       "C": 2
+      },
+      "outcome": "C"
+     },
+     "Q1": {
+      "counts": {
+       "A": 2,
+       "C": 1
+      },
+      "outcome": "A"
+     },
+     "Q2": {
+      "counts": {
+       "A": 2,
+       "C": 1
+      },
+      "outcome": "A"
+     },
+     "Q3": {
+      "counts": {
+       "B": 1,
+       "C": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "Q4": {
+      "counts": {
+       "C": 3
+      },
+      "outcome": "C"
+     },
+     "Q5": {
+      "counts": {
+       "A": 1,
+       "B": 1,
+       "C": 1
+      },
+      "outcome": "split"
+     },
+     "Q6": {
+      "counts": {
+       "A": 2,
+       "C": 1
+      },
+      "outcome": "A"
+     }
+    },
+    "seed": "yoriai-mcp|8b554975e4a4316c2a75817b1df47d0a27e2069cb27a31d7492609a106eefd9b",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 7,
+     "accuracy": {
+      "v0": "0.286",
+      "v1": "0.286",
+      "v2": "0.167"
+     },
+     "best_single_accuracy": "0.286",
+     "majority_accuracy": "0.143",
+     "split_questions": 2,
+     "mean_error_phi": "0.644",
+     "pairs_used": 3,
+     "kish_effective_voters": "1.311",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 7,
+     "all_wrong": 4,
+     "all_wrong_share": "0.571",
+     "pairs_possible": 3,
+     "pairs_used": 3,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+    },
+    "reference": {
+     "questions": 6,
+     "people_per_question": {
+      "min": 4,
+      "max": 22
+     },
+     "effective_voters": "2.872",
+     "people": {
+      "persons": 10,
+      "draws": 500,
+      "same_size": {
+       "persons": 3,
+       "mean": "2.119",
+       "p2_5": "1.500",
+       "p97_5": "2.769"
+      },
+      "curve": [
+       {
+        "persons": 2,
+        "mean": "1.670"
+       },
+       {
+        "persons": 3,
+        "mean": "2.119"
+       },
+       {
+        "persons": 4,
+        "mean": "2.450"
+       },
+       {
+        "persons": 5,
+        "mean": "2.690"
+       },
+       {
+        "persons": 6,
+        "mean": "2.872"
+       },
+       {
+        "persons": 7,
+        "mean": "3.020"
+       },
+       {
+        "persons": 8,
+        "mean": "3.138"
+       },
+       {
+        "persons": 9,
+        "mean": "3.238"
+       },
+       {
+        "persons": 10,
+        "mean": "3.313"
+       }
+      ],
+      "people_equivalent": "6.002",
+      "above_all_persons": false,
+      "reading": "The 3 voters hold as much independent judgement as about 6.002 persons drawn from the reference. 3 such persons would hold 2.119 (95% range 1.500 to 2.769); the voters hold 2.872 on the same questions."
+     },
+     "method": "people: virtual persons each draw every answer independently from the reference counts of the question; effective voters of the first m persons of each draw, for m from 2 to the persons drawn; people_equivalent is the m at which their mean reaches the voters' effective voters on the same questions, linear between whole m. beyond_difficulty (with gold): the questions are put in strata by the share of the reference that disagrees with gold (tenths), each voter's errors are shuffled within each stratum, and the error statistics of the voters are compared with those draws; what the draws reach is what the difficulty for people explains. human_support (with gold): for each wrong answer of a voter, the share of the reference that gave that same answer",
+     "human_support": {
+      "errors": 15,
+      "mean_share": "0.374",
+      "share_under_0_1": 3,
+      "share_0_1_to_0_3": 3,
+      "share_0_3_or_more": 9,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0
+     },
+     "beyond_difficulty": {
+      "questions": 6,
+      "draws": 2000,
+      "strata": [
+       {
+        "from": "0.500",
+        "to": "0.600",
+        "questions": 1
+       },
+       {
+        "from": "0.600",
+        "to": "0.700",
+        "questions": 1
+       },
+       {
+        "from": "0.900",
+        "to": "1.000",
+        "questions": 4
+       }
+      ],
+      "mean_error_phi": {
+       "observed": "-0.200",
+       "mean": "-0.200",
+       "p2_5": "-0.200",
+       "p97_5": "-0.200",
+       "as_extreme": 2000,
+       "draws_with_value": 2000
+      },
+      "all_wrong": {
+       "observed": 4,
+       "mean": "4.000",
+       "p2_5": 4,
+       "p97_5": 4,
+       "as_extreme": 2000,
+       "draws_with_value": 2000
+      },
+      "kish_effective_voters": {
+       "observed": "5.000",
+       "mean": "5.000",
+       "p2_5": "5.000",
+       "p97_5": "5.000",
+       "as_extreme": 2000,
+       "draws_with_value": 2000
+      },
+      "rank_correlation": "-0.108"
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "no",
+      "Q1": "yes",
+      "Q2": "no",
+      "Q3": "no",
+      "Q4": "yes",
+      "Q6": "yes",
+      "Q7": "no",
+      "Q8": "yes"
+     },
+     "v1": {
+      "Q0": "no",
+      "Q1": "yes",
+      "Q2": "no",
+      "Q3": "yes",
+      "Q4": "no",
+      "Q5": "yes",
+      "Q6": "yes",
+      "Q7": "yes",
+      "Q8": "yes"
+     },
+     "v2": {
+      "Q0": "no",
+      "Q1": "no",
+      "Q2": "yes",
+      "Q3": "yes",
+      "Q4": "yes",
+      "Q6": "yes",
+      "Q7": "abstain",
+      "Q8": "yes"
+     }
+    },
+    "options": [
+     "yes",
+     "no"
+    ],
+    "gold": {
+     "Q0": "yes",
+     "Q1": null,
+     "Q2": "no",
+     "Q3": "yes",
+     "Q4": "no",
+     "Q5": "yes",
+     "Q7": "no",
+     "Q8": "yes"
+    },
+    "reference": {
+     "Q0": {
+      "yes": 3,
+      "no": 11
+     },
+     "Q1": {
+      "yes": 5,
+      "no": 7
+     },
+     "Q2": {
+      "yes": 8,
+      "no": 8
+     },
+     "Q3": {
+      "yes": 10,
+      "no": 3
+     },
+     "Q4": {
+      "yes": 5,
+      "no": 0
+     },
+     "Q5": {
+      "yes": 4,
+      "no": 6
+     },
+     "Q6": {
+      "no": 5
+     },
+     "Q7": {
+      "no": 2
+     },
+     "Q8": {
+      "yes": 12,
+      "no": 8
+     }
+    }
+   },
+   "expected": {
+    "voters": 3,
+    "questions": 9,
+    "effective_voters": "2.831",
+    "mean_pairwise_agreement": "0.589",
+    "shuffle_baseline": {
+     "mean": "2.501",
+     "p2_5": "1.853",
+     "p97_5": "2.969",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "2.561",
+     "p2_5": "1.920",
+     "p97_5": "2.831",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.807",
+    "abstain_rate": "0.111",
+    "reading": "2.831 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.501 (95% range 1.853 to 2.969). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.561 (95% range 1.920 to 2.831); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "no": 3
+      },
+      "outcome": "no"
+     },
+     "Q1": {
+      "counts": {
+       "no": 1,
+       "yes": 2
+      },
+      "outcome": "yes"
+     },
+     "Q2": {
+      "counts": {
+       "no": 2,
+       "yes": 1
+      },
+      "outcome": "no"
+     },
+     "Q3": {
+      "counts": {
+       "no": 1,
+       "yes": 2
+      },
+      "outcome": "yes"
+     },
+     "Q4": {
+      "counts": {
+       "no": 1,
+       "yes": 2
+      },
+      "outcome": "yes"
+     },
+     "Q5": {
+      "counts": {
+       "yes": 1,
+       "abstain": 2
+      },
+      "outcome": "abstain"
+     },
+     "Q6": {
+      "counts": {
+       "yes": 3
+      },
+      "outcome": "yes"
+     },
+     "Q7": {
+      "counts": {
+       "no": 1,
+       "yes": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "Q8": {
+      "counts": {
+       "yes": 3
+      },
+      "outcome": "yes"
+     }
+    },
+    "seed": "yoriai-mcp|e47036a8551296405421e95f19980a05bdfd7a048816b44009b50f67cb2dcc37",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 7,
+     "accuracy": {
+      "v0": "0.500",
+      "v1": "0.714",
+      "v2": "0.400"
+     },
+     "best_single_accuracy": "0.714",
+     "majority_accuracy": "0.429",
+     "split_questions": 1,
+     "mean_error_phi": "0.192",
+     "pairs_used": 3,
+     "kish_effective_voters": "2.169",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 6,
+     "all_wrong": 1,
+     "all_wrong_share": "0.167",
+     "pairs_possible": 3,
+     "pairs_used": 3,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+    },
+    "reference": {
+     "questions": 9,
+     "people_per_question": {
+      "min": 2,
+      "max": 20
+     },
+     "effective_voters": "2.831",
+     "people": {
+      "persons": 10,
+      "draws": 500,
+      "same_size": {
+       "persons": 3,
+       "mean": "2.081",
+       "p2_5": "1.444",
+       "p97_5": "2.751"
+      },
+      "curve": [
+       {
+        "persons": 2,
+        "mean": "1.674"
+       },
+       {
+        "persons": 3,
+        "mean": "2.081"
+       },
+       {
+        "persons": 4,
+        "mean": "2.378"
+       },
+       {
+        "persons": 5,
+        "mean": "2.583"
+       },
+       {
+        "persons": 6,
+        "mean": "2.768"
+       },
+       {
+        "persons": 7,
+        "mean": "2.908"
+       },
+       {
+        "persons": 8,
+        "mean": "3.009"
+       },
+       {
+        "persons": 9,
+        "mean": "3.089"
+       },
+       {
+        "persons": 10,
+        "mean": "3.166"
+       }
+      ],
+      "people_equivalent": "6.454",
+      "above_all_persons": false,
+      "reading": "The 3 voters hold as much independent judgement as about 6.454 persons drawn from the reference. 3 such persons would hold 2.081 (95% range 1.444 to 2.751); the voters hold 2.831 on the same questions."
+     },
+     "method": "people: virtual persons each draw every answer independently from the reference counts of the question; effective voters of the first m persons of each draw, for m from 2 to the persons drawn; people_equivalent is the m at which their mean reaches the voters' effective voters on the same questions, linear between whole m. beyond_difficulty (with gold): the questions are put in strata by the share of the reference that disagrees with gold (tenths), each voter's errors are shuffled within each stratum, and the error statistics of the voters are compared with those draws; what the draws reach is what the difficulty for people explains. human_support (with gold): for each wrong answer of a voter, the share of the reference that gave that same answer",
+     "human_support": {
+      "errors": 8,
+      "mean_share": "0.636",
+      "share_under_0_1": 1,
+      "share_0_1_to_0_3": 1,
+      "share_0_3_or_more": 6,
+      "lockstep_questions": 1,
+      "lockstep_share_under_0_1": 0
+     },
+     "beyond_difficulty": {
+      "questions": 7,
+      "draws": 2000,
+      "strata": [
+       {
+        "from": "0.000",
+        "to": "0.100",
+        "questions": 1
+       },
+       {
+        "from": "0.200",
+        "to": "0.300",
+        "questions": 1
+       },
+       {
+        "from": "0.400",
+        "to": "0.500",
+        "questions": 1
+       },
+       {
+        "from": "0.500",
+        "to": "0.600",
+        "questions": 1
+       },
+       {
+        "from": "0.600",
+        "to": "0.700",
+        "questions": 1
+       },
+       {
+        "from": "0.700",
+        "to": "0.800",
+        "questions": 1
+       },
+       {
+        "from": "0.900",
+        "to": "1.000",
+        "questions": 1
+       }
+      ],
+      "mean_error_phi": {
+       "observed": "0.192",
+       "mean": "0.192",
+       "p2_5": "0.192",
+       "p97_5": "0.192",
+       "as_extreme": 2000,
+       "draws_with_value": 2000
+      },
+      "all_wrong": {
+       "observed": 1,
+       "mean": "1.000",
+       "p2_5": 1,
+       "p97_5": 1,
+       "as_extreme": 2000,
+       "draws_with_value": 2000
+      },
+      "kish_effective_voters": {
+       "observed": "2.169",
+       "mean": "2.169",
+       "p2_5": "2.169",
+       "p97_5": "2.169",
+       "as_extreme": 2000,
+       "draws_with_value": 2000
+      },
+      "rank_correlation": "0.364"
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q1": "x",
+      "Q2": "x"
+     },
+     "v1": {
+      "Q0": "abstain",
+      "Q1": "x",
+      "Q2": "x"
+     },
+     "v2": {
+      "Q0": "x",
+      "Q1": "x",
+      "Q2": "x"
+     },
+     "v3": {
+      "Q0": "x",
+      "Q2": "x"
+     }
+    },
+    "options": [
+     "x"
+    ],
+    "gold": {
+     "Q0": "x",
+     "Q1": "x"
+    },
+    "reference": {
+     "Q0": {
+      "x": 5,
+      "(other)": 12
+     },
+     "Q1": {
+      "(other)": 12
+     },
+     "Q2": {
+      "x": 1,
+      "(other)": 0
+     }
+    }
+   },
+   "expected": {
+    "voters": 4,
+    "questions": 3,
+    "effective_voters": "1.455",
+    "mean_pairwise_agreement": "1.000",
+    "shuffle_baseline": {
+     "mean": "1.476",
+     "p2_5": "1.143",
+     "p97_5": "1.684",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "1.455",
+     "p2_5": "1.455",
+     "p97_5": "1.455",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.000",
+    "abstain_rate": "0.250",
+    "reading": "1.455 of 4 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.476 (95% range 1.143 to 1.684). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.455 (95% range 1.455 to 1.455); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "x": 2,
+       "abstain": 2
+      },
+      "outcome": "split"
+     },
+     "Q1": {
+      "counts": {
+       "x": 3,
+       "abstain": 1
+      },
+      "outcome": "x"
+     },
+     "Q2": {
+      "counts": {
+       "x": 4
+      },
+      "outcome": "x"
+     }
+    },
+    "seed": "yoriai-mcp|32534a9875e56da0f6a1218a5ff97bea5a7fd9ad4ce0fdc1516d31c9b798ce24",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 2,
+     "accuracy": {
+      "v0": "1.000",
+      "v1": "1.000",
+      "v2": "1.000",
+      "v3": "1.000"
+     },
+     "best_single_accuracy": "1.000",
+     "majority_accuracy": "0.500",
+     "split_questions": 1,
+     "mean_error_phi": null,
+     "pairs_used": 0,
+     "kish_effective_voters": null,
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 2,
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "pairs_possible": 4,
+     "pairs_used": 0,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+    },
+    "reference": {
+     "questions": 3,
+     "people_per_question": {
+      "min": 1,
+      "max": 17
+     },
+     "effective_voters": "1.455",
+     "people": {
+      "persons": 10,
+      "draws": 500,
+      "same_size": {
+       "persons": 4,
+       "mean": "1.446",
+       "p2_5": "1.000",
+       "p97_5": "1.800"
+      },
+      "curve": [
+       {
+        "persons": 2,
+        "mean": "1.318"
+       },
+       {
+        "persons": 3,
+        "mean": "1.391"
+       },
+       {
+        "persons": 4,
+        "mean": "1.446"
+       },
+       {
+        "persons": 5,
+        "mean": "1.476"
+       },
+       {
+        "persons": 6,
+        "mean": "1.492"
+       },
+       {
+        "persons": 7,
+        "mean": "1.505"
+       },
+       {
+        "persons": 8,
+        "mean": "1.508"
+       },
+       {
+        "persons": 9,
+        "mean": "1.518"
+       },
+       {
+        "persons": 10,
+        "mean": "1.523"
+       }
+      ],
+      "people_equivalent": "4.274",
+      "above_all_persons": false,
+      "reading": "The 4 voters hold as much independent judgement as about 4.274 persons drawn from the reference. 4 such persons would hold 1.446 (95% range 1.000 to 1.800); the voters hold 1.455 on the same questions."
+     },
+     "method": "people: virtual persons each draw every answer independently from the reference counts of the question; effective voters of the first m persons of each draw, for m from 2 to the persons drawn; people_equivalent is the m at which their mean reaches the voters' effective voters on the same questions, linear between whole m. beyond_difficulty (with gold): the questions are put in strata by the share of the reference that disagrees with gold (tenths), each voter's errors are shuffled within each stratum, and the error statistics of the voters are compared with those draws; what the draws reach is what the difficulty for people explains. human_support (with gold): for each wrong answer of a voter, the share of the reference that gave that same answer",
+     "human_support": {
+      "errors": 0,
+      "mean_share": null,
+      "share_under_0_1": 0,
+      "share_0_1_to_0_3": 0,
+      "share_0_3_or_more": 0,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0
+     },
+     "beyond_difficulty": {
+      "questions": 2,
+      "draws": 2000,
+      "strata": [
+       {
+        "from": "0.700",
+        "to": "0.800",
+        "questions": 1
+       },
+       {
+        "from": "0.900",
+        "to": "1.000",
+        "questions": 1
+       }
+      ],
+      "mean_error_phi": {
+       "observed": null,
+       "mean": null,
+       "p2_5": null,
+       "p97_5": null,
+       "as_extreme": null,
+       "draws_with_value": 0
+      },
+      "all_wrong": {
+       "observed": 0,
+       "mean": "0.000",
+       "p2_5": 0,
+       "p97_5": 0,
+       "as_extreme": 2000,
+       "draws_with_value": 2000
+      },
+      "kish_effective_voters": {
+       "observed": null,
+       "mean": null,
+       "p2_5": null,
+       "p97_5": null,
+       "as_extreme": null,
+       "draws_with_value": 0
+      },
+      "rank_correlation": null
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": null,
+      "Q1": "entailment",
+      "Q2": "contradiction",
+      "Q3": "entailment",
+      "Q4": "neutral",
+      "Q5": "neutral",
+      "Q6": "contradiction"
+     },
+     "v1": {
+      "Q0": "entailment",
+      "Q1": "neutral",
+      "Q2": "neutral",
+      "Q3": "neutral",
+      "Q4": "contradiction",
+      "Q5": "neutral",
+      "Q6": "neutral"
+     }
+    },
+    "options": [
+     "entailment",
+     "neutral",
+     "contradiction"
+    ],
+    "reference": {
+     "Q0": {
+      "entailment": 12,
+      "neutral": 0,
+      "contradiction": 1
+     },
+     "Q1": {
+      "entailment": 3,
+      "neutral": 10,
+      "contradiction": 7
+     },
+     "Q2": {
+      "entailment": 12,
+      "neutral": 11,
+      "contradiction": 5
+     },
+     "Q4": {
+      "entailment": 8,
+      "neutral": 2,
+      "contradiction": 1
+     },
+     "Q5": {
+      "entailment": 9,
+      "neutral": 10
+     },
+     "Q6": {
+      "entailment": 10,
+      "neutral": 0,
+      "contradiction": 11
+     }
+    }
+   },
+   "expected": {
+    "voters": 2,
+    "questions": 7,
+    "effective_voters": "1.898",
+    "mean_pairwise_agreement": "0.167",
+    "shuffle_baseline": {
+     "mean": "1.900",
+     "p2_5": "1.647",
+     "p97_5": "2.000",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "1.898",
+     "p2_5": "1.898",
+     "p97_5": "1.898",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.882",
+    "abstain_rate": "0.071",
+    "reading": "1.898 of 2 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.900 (95% range 1.647 to 2.000). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.898 (95% range 1.898 to 1.898); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "entailment": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "Q1": {
+      "counts": {
+       "entailment": 1,
+       "neutral": 1
+      },
+      "outcome": "split"
+     },
+     "Q2": {
+      "counts": {
+       "contradiction": 1,
+       "neutral": 1
+      },
+      "outcome": "split"
+     },
+     "Q3": {
+      "counts": {
+       "entailment": 1,
+       "neutral": 1
+      },
+      "outcome": "split"
+     },
+     "Q4": {
+      "counts": {
+       "contradiction": 1,
+       "neutral": 1
+      },
+      "outcome": "split"
+     },
+     "Q5": {
+      "counts": {
+       "neutral": 2
+      },
+      "outcome": "neutral"
+     },
+     "Q6": {
+      "counts": {
+       "contradiction": 1,
+       "neutral": 1
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "yoriai-mcp|cb6b724c85afaeb8ff647ea692507f8d20f08a5f5ade6a9d1f3acfe8fdc6885f",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "reference": {
+     "questions": 6,
+     "people_per_question": {
+      "min": 11,
+      "max": 28
+     },
+     "effective_voters": "1.935",
+     "people": {
+      "persons": 10,
+      "draws": 500,
+      "same_size": {
+       "persons": 2,
+       "mean": "1.749",
+       "p2_5": "1.280",
+       "p97_5": "2.000"
+      },
+      "curve": [
+       {
+        "persons": 2,
+        "mean": "1.749"
+       },
+       {
+        "persons": 3,
+        "mean": "2.290"
+       },
+       {
+        "persons": 4,
+        "mean": "2.711"
+       },
+       {
+        "persons": 5,
+        "mean": "3.031"
+       },
+       {
+        "persons": 6,
+        "mean": "3.314"
+       },
+       {
+        "persons": 7,
+        "mean": "3.512"
+       },
+       {
+        "persons": 8,
+        "mean": "3.711"
+       },
+       {
+        "persons": 9,
+        "mean": "3.880"
+       },
+       {
+        "persons": 10,
+        "mean": "3.993"
+       }
+      ],
+      "people_equivalent": "2.344",
+      "above_all_persons": false,
+      "reading": "The 2 voters hold as much independent judgement as about 2.344 persons drawn from the reference. 2 such persons would hold 1.749 (95% range 1.280 to 2.000); the voters hold 1.935 on the same questions."
+     },
+     "method": "people: virtual persons each draw every answer independently from the reference counts of the question; effective voters of the first m persons of each draw, for m from 2 to the persons drawn; people_equivalent is the m at which their mean reaches the voters' effective voters on the same questions, linear between whole m. beyond_difficulty (with gold): the questions are put in strata by the share of the reference that disagrees with gold (tenths), each voter's errors are shuffled within each stratum, and the error statistics of the voters are compared with those draws; what the draws reach is what the difficulty for people explains. human_support (with gold): for each wrong answer of a voter, the share of the reference that gave that same answer"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q1": "x",
+      "Q2": "x",
+      "Q3": "x",
+      "Q4": "x"
+     },
+     "v1": {
+      "Q1": null,
+      "Q2": "x",
+      "Q3": "x",
+      "Q4": "x"
+     },
+     "v2": {
+      "Q0": "x",
+      "Q1": "x",
+      "Q2": "x",
+      "Q3": "x",
+      "Q4": "x"
+     },
+     "v3": {
+      "Q0": "x",
+      "Q1": "x",
+      "Q2": "x",
+      "Q3": "x",
+      "Q4": "x"
+     },
+     "v4": {
+      "Q0": "x",
+      "Q1": "x",
+      "Q2": "x",
+      "Q3": "x",
+      "Q4": "x"
+     },
+     "v5": {
+      "Q0": "x",
+      "Q1": "x",
+      "Q2": "x",
+      "Q3": "x",
+      "Q4": "x"
+     }
+    },
+    "reference": {
+     "Q0": {
+      "x": 0,
+      "(other)": 3
+     },
+     "Q1": {
+      "x": 0,
+      "(other)": 3
+     },
+     "Q2": {
+      "x": 11,
+      "(other)": 11
+     },
+     "Q4": {
+      "x": 4,
+      "(other)": 0
+     }
+    }
+   },
+   "expected": {
+    "voters": 6,
+    "questions": 5,
+    "effective_voters": "1.173",
+    "mean_pairwise_agreement": "1.000",
+    "shuffle_baseline": {
+     "mean": "1.192",
+     "p2_5": "1.173",
+     "p97_5": "1.205",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "1.174",
+     "p2_5": "1.173",
+     "p97_5": "1.175",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.000",
+    "abstain_rate": "0.100",
+    "reading": "1.173 of 6 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.192 (95% range 1.173 to 1.205). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.174 (95% range 1.173 to 1.175); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "x": 4,
+       "abstain": 2
+      },
+      "outcome": "x"
+     },
+     "Q1": {
+      "counts": {
+       "x": 5,
+       "abstain": 1
+      },
+      "outcome": "x"
+     },
+     "Q2": {
+      "counts": {
+       "x": 6
+      },
+      "outcome": "x"
+     },
+     "Q3": {
+      "counts": {
+       "x": 6
+      },
+      "outcome": "x"
+     },
+     "Q4": {
+      "counts": {
+       "x": 6
+      },
+      "outcome": "x"
+     }
+    },
+    "seed": "yoriai-mcp|2bf7e9758877a15b8be0c8046d8c38c3e4004810f552674cbe93592d9ff306fb",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "reference": {
+     "questions": 4,
+     "people_per_question": {
+      "min": 3,
+      "max": 22
+     },
+     "effective_voters": "1.227",
+     "people": {
+      "persons": 12,
+      "draws": 500,
+      "same_size": {
+       "persons": 6,
+       "mean": "1.470",
+       "p2_5": "1.000",
+       "p97_5": "1.600"
+      },
+      "curve": [
+       {
+        "persons": 2,
+        "mean": "1.282"
+       },
+       {
+        "persons": 3,
+        "mean": "1.372"
+       },
+       {
+        "persons": 4,
+        "mean": "1.429"
+       },
+       {
+        "persons": 5,
+        "mean": "1.448"
+       },
+       {
+        "persons": 6,
+        "mean": "1.470"
+       },
+       {
+        "persons": 7,
+        "mean": "1.488"
+       },
+       {
+        "persons": 8,
+        "mean": "1.501"
+       },
+       {
+        "persons": 9,
+        "mean": "1.513"
+       },
+       {
+        "persons": 10,
+        "mean": "1.525"
+       },
+       {
+        "persons": 11,
+        "mean": "1.533"
+       },
+       {
+        "persons": 12,
+        "mean": "1.537"
+       }
+      ],
+      "people_equivalent": "1.806",
+      "above_all_persons": false,
+      "reading": "The 6 voters hold as much independent judgement as about 1.806 persons drawn from the reference. 6 such persons would hold 1.470 (95% range 1.000 to 1.600); the voters hold 1.227 on the same questions."
+     },
+     "method": "people: virtual persons each draw every answer independently from the reference counts of the question; effective voters of the first m persons of each draw, for m from 2 to the persons drawn; people_equivalent is the m at which their mean reaches the voters' effective voters on the same questions, linear between whole m. beyond_difficulty (with gold): the questions are put in strata by the share of the reference that disagrees with gold (tenths), each voter's errors are shuffled within each stratum, and the error statistics of the voters are compared with those draws; what the draws reach is what the difficulty for people explains. human_support (with gold): for each wrong answer of a voter, the share of the reference that gave that same answer"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q1": "contradiction",
+      "Q2": "neutral",
+      "Q3": "entailment",
+      "Q4": "entailment"
+     },
+     "v1": {
+      "Q0": "neutral",
+      "Q2": "neutral",
+      "Q3": "neutral"
+     },
+     "v2": {
+      "Q0": "contradiction",
+      "Q2": "contradiction",
+      "Q4": "neutral"
+     },
+     "v3": {
+      "Q0": "entailment",
+      "Q1": "entailment",
+      "Q2": "contradiction",
+      "Q3": "neutral",
+      "Q4": "entailment"
+     },
+     "v4": {
+      "Q0": "neutral",
+      "Q1": "contradiction",
+      "Q2": "neutral",
+      "Q3": null
+     },
+     "v5": {
+      "Q0": "contradiction",
+      "Q1": "entailment",
+      "Q2": "neutral",
+      "Q3": "entailment",
+      "Q4": "entailment"
+     }
+    },
+    "options": [
+     "entailment",
+     "neutral",
+     "contradiction"
+    ],
+    "gold": {
+     "Q0": null,
+     "Q2": null,
+     "Q4": "contradiction"
+    },
+    "reference": {
+     "Q0": {
+      "entailment": 2,
+      "contradiction": 6
+     },
+     "Q2": {
+      "entailment": 2,
+      "neutral": 3,
+      "contradiction": 4
+     },
+     "Q3": {
+      "neutral": 3,
+      "contradiction": 3
+     },
+     "Q4": {
+      "entailment": 10,
+      "neutral": 7,
+      "contradiction": 1
+     }
+    }
+   },
+   "expected": {
+    "voters": 6,
+    "questions": 5,
+    "effective_voters": "3.922",
+    "mean_pairwise_agreement": "0.371",
+    "shuffle_baseline": {
+     "mean": "4.149",
+     "p2_5": "3.317",
+     "p97_5": "4.866",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "3.990",
+     "p2_5": "3.191",
+     "p97_5": "4.750",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.778",
+    "abstain_rate": "0.233",
+    "reading": "3.922 of 6 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 4.149 (95% range 3.317 to 4.866). If each question kept its own answers but they were dealt out among the voters at random, it would be about 3.990 (95% range 3.191 to 4.750); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "Q0": {
+      "counts": {
+       "contradiction": 2,
+       "entailment": 1,
+       "neutral": 2,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "Q1": {
+      "counts": {
+       "contradiction": 2,
+       "entailment": 2,
+       "abstain": 2
+      },
+      "outcome": "split"
+     },
+     "Q2": {
+      "counts": {
+       "contradiction": 2,
+       "neutral": 4
+      },
+      "outcome": "neutral"
+     },
+     "Q3": {
+      "counts": {
+       "entailment": 2,
+       "neutral": 2,
+       "abstain": 2
+      },
+      "outcome": "split"
+     },
+     "Q4": {
+      "counts": {
+       "entailment": 3,
+       "neutral": 1,
+       "abstain": 2
+      },
+      "outcome": "entailment"
+     }
+    },
+    "seed": "yoriai-mcp|e56c7cada4efdaf04b8eeb5adef1bd0a40645615cf57c4c7e84524fe47706f17",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 1,
+     "accuracy": {
+      "v0": "0.000",
+      "v1": null,
+      "v2": "0.000",
+      "v3": "0.000",
+      "v4": null,
+      "v5": "0.000"
+     },
+     "best_single_accuracy": "0.000",
+     "majority_accuracy": "0.000",
+     "split_questions": 0,
+     "mean_error_phi": null,
+     "pairs_used": 0,
+     "kish_effective_voters": null,
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 1,
+     "all_wrong": 1,
+     "all_wrong_share": "1.000",
+     "pairs_possible": 6,
+     "pairs_used": 0,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+    },
+    "reference": {
+     "questions": 4,
+     "people_per_question": {
+      "min": 6,
+      "max": 18
+     },
+     "effective_voters": "3.480",
+     "people": {
+      "persons": 12,
+      "draws": 500,
+      "same_size": {
+       "persons": 6,
+       "mean": "3.191",
+       "p2_5": "2.053",
+       "p97_5": "4.174"
+      },
+      "curve": [
+       {
+        "persons": 2,
+        "mean": "1.737"
+       },
+       {
+        "persons": 3,
+        "mean": "2.244"
+       },
+       {
+        "persons": 4,
+        "mean": "2.637"
+       },
+       {
+        "persons": 5,
+        "mean": "2.938"
+       },
+       {
+        "persons": 6,
+        "mean": "3.191"
+       },
+       {
+        "persons": 7,
+        "mean": "3.382"
+       },
+       {
+        "persons": 8,
+        "mean": "3.542"
+       },
+       {
+        "persons": 9,
+        "mean": "3.665"
+       },
+       {
+        "persons": 10,
+        "mean": "3.763"
+       },
+       {
+        "persons": 11,
+        "mean": "3.875"
+       },
+       {
+        "persons": 12,
+        "mean": "3.969"
+       }
+      ],
+      "people_equivalent": "7.614",
+      "above_all_persons": false,
+      "reading": "The 6 voters hold as much independent judgement as about 7.614 persons drawn from the reference. 6 such persons would hold 3.191 (95% range 2.053 to 4.174); the voters hold 3.480 on the same questions."
+     },
+     "method": "people: virtual persons each draw every answer independently from the reference counts of the question; effective voters of the first m persons of each draw, for m from 2 to the persons drawn; people_equivalent is the m at which their mean reaches the voters' effective voters on the same questions, linear between whole m. beyond_difficulty (with gold): the questions are put in strata by the share of the reference that disagrees with gold (tenths), each voter's errors are shuffled within each stratum, and the error statistics of the voters are compared with those draws; what the draws reach is what the difficulty for people explains. human_support (with gold): for each wrong answer of a voter, the share of the reference that gave that same answer",
+     "human_support": {
+      "errors": 4,
+      "mean_share": "0.514",
+      "share_under_0_1": 0,
+      "share_0_1_to_0_3": 0,
+      "share_0_3_or_more": 4,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0
+     },
+     "beyond_difficulty": null
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "反対",
+      "Q1": "賛成",
+      "Q2": "どちらとも",
+      "Q3": "賛成",
+      "Q4": "どちらとも",
+      "Q5": "abstain",
+      "Q6": "賛成",
+      "Q7": "どちらとも"
+     },
+     "v1": {
+      "Q0": "反対",
+      "Q1": "反対",
+      "Q2": "どちらとも",
+      "Q4": "abstain",
+      "Q5": "どちらとも",
+      "Q6": "賛成",
+      "Q7": "abstain"
+     },
+     "v2": {
+      "Q0": "どちらとも",
+      "Q1": "どちらとも",
+      "Q2": "反対",
+      "Q3": "どちらとも",
+      "Q4": "反対",
+      "Q5": "反対",
+      "Q6": "反対"
+     },
+     "v3": {
+      "Q0": "どちらとも",
+      "Q1": "賛成",
+      "Q2": "どちらとも",
+      "Q3": "反対",
+      "Q4": "反対",
+      "Q5": "反対",
+      "Q6": "賛成",
+      "Q7": "賛成"
+     },
+     "v4": {
+      "Q0": "どちらとも",
+      "Q1": "abstain",
+      "Q2": "賛成",
+      "Q3": "どちらとも",
+      "Q4": "反対",
+      "Q5": "賛成",
+      "Q7": "賛成"
+     },
+     "v5": {
+      "Q0": "賛成",
+      "Q2": "反対",
+      "Q3": "どちらとも",
+      "Q4": "反対",
+      "Q5": "どちらとも",
+      "Q7": "反対"
+     }
+    },
+    "gold": {
+     "Q0": "反対",
+     "Q1": null,
+     "Q2": "賛成",
+     "Q3": "反対",
+     "Q4": "賛成",
+     "Q5": "反対",
+     "Q6": "反対",
+     "Q7": "賛成"
+    },
+    "reference": [
+     1,
+     2
+    ]
+   },
+   "expected": {
+    "error": "reference must be an object of question -> {label: count}"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": null,
+      "Q1": "yes",
+      "Q2": "no",
+      "Q3": "yes",
+      "Q4": null,
+      "Q5": "yes"
+     },
+     "v1": {
+      "Q0": "no",
+      "Q1": "no",
+      "Q2": "no",
+      "Q3": "no",
+      "Q4": "yes",
+      "Q5": "yes"
+     },
+     "v2": {
+      "Q0": null,
+      "Q1": "no",
+      "Q3": "yes",
+      "Q4": "no",
+      "Q5": "no"
+     },
+     "v3": {
+      "Q0": "no",
+      "Q1": "yes",
+      "Q2": "no",
+      "Q3": "yes",
+      "Q4": "no",
+      "Q5": "no"
+     },
+     "v4": {
+      "Q0": "yes",
+      "Q2": "no",
+      "Q3": "no",
+      "Q5": null
+     },
+     "v5": {
+      "Q0": "no",
+      "Q2": "no",
+      "Q3": "no",
+      "Q4": "yes"
+     }
+    },
+    "options": [
+     "yes",
+     "no"
+    ],
+    "gold": {
+     "Q0": "yes",
+     "Q1": "yes",
+     "Q2": "yes",
+     "Q4": "no",
+     "Q5": "no"
+    },
+    "reference": {
+     "Q0": [
+      1
+     ],
+     "Q1": {
+      "yes": 3,
+      "no": 3
+     },
+     "Q2": {
+      "yes": 11,
+      "no": 3
+     },
+     "Q3": {
+      "yes": 6,
+      "no": 7
+     },
+     "Q4": {
+      "no": 6
+     },
+     "Q5": {
+      "no": 11
+     }
+    }
+   },
+   "expected": {
+    "error": "each reference entry must be an object of label -> count"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "entailment",
+      "Q1": "contradiction",
+      "Q2": "contradiction",
+      "Q3": "neutral",
+      "Q4": "entailment",
+      "Q5": "neutral"
+     },
+     "v1": {
+      "Q0": "neutral",
+      "Q1": "entailment",
+      "Q2": "entailment",
+      "Q3": "entailment",
+      "Q4": "neutral",
+      "Q5": "neutral"
+     },
+     "v2": {
+      "Q0": "neutral",
+      "Q1": "neutral",
+      "Q2": "abstain",
+      "Q3": "entailment",
+      "Q4": "entailment",
+      "Q5": "contradiction"
+     }
+    },
+    "reference": {
+     "nope": {
+      "entailment": 1
+     },
+     "Q0": {
+      "entailment": 4,
+      "neutral": 6,
+      "contradiction": 10
+     },
+     "Q1": {
+      "neutral": 8,
+      "contradiction": 7
+     },
+     "Q2": {
+      "entailment": 1,
+      "neutral": 12
+     },
+     "Q3": {
+      "entailment": 3,
+      "neutral": 2,
+      "contradiction": 4
+     },
+     "Q4": {
+      "entailment": 4,
+      "contradiction": 11
+     },
+     "Q5": {
+      "entailment": 6,
+      "contradiction": 3
+     }
+    }
+   },
+   "expected": {
+    "error": "reference names questions that have no votes: nope"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "C",
+      "Q1": "C",
+      "Q2": "B"
+     },
+     "v1": {
+      "Q0": "B",
+      "Q1": "B",
+      "Q2": "C"
+     },
+     "v2": {
+      "Q0": "B",
+      "Q1": null,
+      "Q2": "B"
+     }
+    },
+    "options": [
+     "A",
+     "B",
+     "C"
+    ],
+    "gold": {
+     "Q0": "A",
+     "Q1": "A",
+     "Q2": "C"
+    },
+    "reference": {
+     "Q0": {
+      "ZZZ": 1
+     },
+     "Q1": {
+      "A": 10,
+      "C": 6
+     },
+     "Q2": {
+      "A": 1,
+      "C": 7
+     }
+    }
+   },
+   "expected": {
+    "error": "reference uses labels that are neither votes nor options: ZZZ"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": null,
+      "Q1": "B",
+      "Q3": "A",
+      "Q4": "B",
+      "Q5": null,
+      "Q6": "B",
+      "Q7": "C",
+      "Q8": "B"
+     },
+     "v1": {
+      "Q0": "A",
+      "Q1": "B",
+      "Q2": "A",
+      "Q3": "A",
+      "Q4": "A",
+      "Q5": "C",
+      "Q6": "C",
+      "Q7": "A",
+      "Q8": "A"
+     },
+     "v2": {
+      "Q0": "C",
+      "Q1": "C",
+      "Q4": "A",
+      "Q5": "B",
+      "Q6": "A",
+      "Q7": "A",
+      "Q8": null
+     },
+     "v3": {
+      "Q0": "C",
+      "Q1": "B",
+      "Q2": "C",
+      "Q3": "B",
+      "Q4": "C",
+      "Q5": "C",
+      "Q6": "C",
+      "Q7": "A",
+      "Q8": "abstain"
+     }
+    },
+    "options": [
+     "A",
+     "B",
+     "C"
+    ],
+    "gold": {
+     "Q1": "A",
+     "Q2": "A",
+     "Q3": "C",
+     "Q4": "C",
+     "Q5": "C",
+     "Q6": "A",
+     "Q7": "C",
+     "Q8": "C"
+    },
+    "reference": {
+     "Q0": {
+      "A": -1
+     },
+     "Q1": {
+      "B": 4,
+      "C": 0
+     },
+     "Q2": {
+      "B": 10,
+      "C": 4
+     },
+     "Q6": {
+      "A": 2,
+      "B": 6,
+      "C": 4
+     },
+     "Q7": {
+      "A": 2,
+      "B": 3,
+      "C": 3
+     }
+    }
+   },
+   "expected": {
+    "error": "reference counts must be whole numbers from 0 to 1000000"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "B",
+      "Q1": "C",
+      "Q2": "A",
+      "Q3": "A",
+      "Q4": "A",
+      "Q5": "C",
+      "Q6": "C"
+     },
+     "v1": {
+      "Q0": "C",
+      "Q1": "B",
+      "Q2": null,
+      "Q3": null,
+      "Q4": "A",
+      "Q5": "A",
+      "Q6": "B"
+     },
+     "v2": {
+      "Q0": "C",
+      "Q1": "A",
+      "Q2": "B",
+      "Q3": "C",
+      "Q4": "C",
+      "Q5": "C",
+      "Q6": "C"
+     }
+    },
+    "options": [
+     "A",
+     "B",
+     "C"
+    ],
+    "gold": {
+     "Q0": "A",
+     "Q1": "B",
+     "Q2": "A",
+     "Q3": "C",
+     "Q4": "B",
+     "Q5": "C"
+    },
+    "reference": {
+     "Q0": {
+      "A": 0
+     },
+     "Q1": {
+      "A": 1,
+      "B": 1,
+      "C": 1
+     },
+     "Q2": {
+      "A": 1,
+      "C": 5
+     },
+     "Q3": {
+      "A": 11,
+      "C": 7
+     },
+     "Q4": {
+      "A": 10,
+      "B": 12,
+      "C": 11
+     },
+     "Q5": {
+      "A": 2,
+      "B": 10,
+      "C": 6
+     },
+     "Q6": {
+      "A": 6,
+      "B": 4,
+      "C": 5
+     }
+    }
+   },
+   "expected": {
+    "error": "every question in reference needs at least one count: Q0"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "v0": {
+      "Q0": "no",
+      "Q1": "yes",
+      "Q2": "no",
+      "Q3": "yes"
+     },
+     "v1": {
+      "Q0": "abstain",
+      "Q1": "yes",
+      "Q2": "no",
+      "Q3": "no"
+     },
+     "v2": {
+      "Q1": "yes",
+      "Q2": null,
+      "Q3": "no"
+     }
+    },
+    "gold": {
+     "Q0": null,
+     "Q1": "yes",
+     "Q2": "no",
+     "Q3": null
+    },
+    "reference": {
+     "Q0": {
+      "yes": 3
+     }
+    }
+   },
+   "expected": {
+    "error": "reference needs two or more questions"
    }
   }
  ]
