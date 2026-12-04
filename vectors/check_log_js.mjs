@@ -44,7 +44,10 @@ export async function run() {
   for (const c of t.consistency) { total++; if (JSON.stringify(L.consistencyProofAt(c.first, c.second, get).map(L.hex)) !== JSON.stringify(c.proof)) bad.push(`nodes consistency ${c.first}/${c.second}`); }
   for (const c of doc.receipts) {
     total++;
-    const got = (await L.checkReceipt(c.receipt, { key: c.key, request: c.request, answer: c.answer })).map(([n, ok]) => [n, ok]);
+    const attestors = c.attestors === "real"
+      ? JSON.parse(readFileSync(new URL("../witness/attestors.json", import.meta.url), "utf8")).attestors.map((a) => a.address)
+      : (c.attestors ?? null);
+    const got = (await L.checkReceipt(c.receipt, { key: c.key, request: c.request, answer: c.answer, attestors })).map(([n, ok]) => [n, ok]);
     if (JSON.stringify(got) !== JSON.stringify(c.expect)) bad.push("receipt: " + c.name);
   }
   // OpenTimestamps: real proofs read and written again, calendars' answers joined, a proof completed by the calendars

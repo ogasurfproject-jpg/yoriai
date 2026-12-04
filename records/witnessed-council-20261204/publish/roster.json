@@ -1,0 +1,82 @@
+[
+  {
+    "payload": {
+      "agent_id": "A1",
+      "agent_public_key": "pYQDEHgc9moxwZPgadMbXRgAH6D72ZGr2qhEUgLWQpY=",
+      "election_id": "yoriai-20261204-3a3faa00",
+      "model_history": [],
+      "model_requested": "claude-sonnet-5-5",
+      "owner": "株式会社八工門",
+      "panel": "panel",
+      "provider": "anthropic",
+      "rounds": 1,
+      "schema": "yoriai-attestation-v1"
+    },
+    "sig": {
+      "alg": "Ed25519",
+      "kid": "ed25519:78b32a1e04fa1739",
+      "public_key": "916WDGLEB8pk/86YpMAZQWAYm3mng5+yD3DDmhpOZwM=",
+      "value": "5B7dgtnjgOuutP54B+xZCADLdMRzI4uVSDSJ3rgbB/SLFgpVvxLGw9NRWVSw8BpMUxpogpoJ7odOuPg2oXSsAA=="
+    }
+  },
+  {
+    "payload": {
+      "agent_id": "A2",
+      "agent_public_key": "EzOCRnl41Re6dDzAwCnDZq7yoVgbr1FDkNS3tg2WhLY=",
+      "election_id": "yoriai-20261204-3a3faa00",
+      "model_history": [],
+      "model_requested": "gpt-5.5",
+      "owner": "株式会社八工門",
+      "panel": "panel",
+      "provider": "openai",
+      "rounds": 1,
+      "schema": "yoriai-attestation-v1"
+    },
+    "sig": {
+      "alg": "Ed25519",
+      "kid": "ed25519:78b32a1e04fa1739",
+      "public_key": "916WDGLEB8pk/86YpMAZQWAYm3mng5+yD3DDmhpOZwM=",
+      "value": "n52i/ltYLEzUUw6B2TuMIARAqizyQbWGnus4WeYvOG/lDFhUI1uAJ/mvMhULnhkZsU022LcKCZXhc7bVegz/Bw=="
+    }
+  },
+  {
+    "payload": {
+      "agent_id": "A3",
+      "agent_public_key": "2W76QmL0hcayxMryQI64YzBv3jiXeOWU6IyAbQa+5KA=",
+      "election_id": "yoriai-20261204-3a3faa00",
+      "model_history": [],
+      "model_requested": "models/gemini-3.1-pro-preview",
+      "owner": "株式会社八工門",
+      "panel": "panel",
+      "provider": "gemini",
+      "rounds": 1,
+      "schema": "yoriai-attestation-v1"
+    },
+    "sig": {
+      "alg": "Ed25519",
+      "kid": "ed25519:78b32a1e04fa1739",
+      "public_key": "916WDGLEB8pk/86YpMAZQWAYm3mng5+yD3DDmhpOZwM=",
+      "value": "4Dfhnx4g8+aIZ+D0i1/HV9qpEHXRV+0AdKrEzt6RBPQw2NA6dA6cJ2WruNZEbBz8twdvCWuSxIXfGoYbNPw2Ag=="
+    }
+  },
+  {
+    "payload": {
+      "agent_id": "A4",
+      "agent_public_key": "TLhpcWI3mrUYX5SnxB7onAN5TwaYqtoPdyavbVINfjA=",
+      "election_id": "yoriai-20261204-3a3faa00",
+      "model_history": [],
+      "model_requested": "grok-4.7",
+      "owner": "株式会社八工門",
+      "panel": "panel",
+      "provider": "xai",
+      "rounds": 1,
+      "schema": "yoriai-attestation-v1"
+    },
+    "sig": {
+      "alg": "Ed25519",
+      "kid": "ed25519:78b32a1e04fa1739",
+      "public_key": "916WDGLEB8pk/86YpMAZQWAYm3mng5+yD3DDmhpOZwM=",
+      "value": "nRROZhjrBei+dnw5YtLrhTSzT2FBugBTC2F7uQjDhzZ2sdKQDfGwtexwFwIsfQ6lQ/Cwmb6/XAy7wFSnSiI8Dg=="
+    }
+  }
+]

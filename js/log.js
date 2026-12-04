@@ -1,6 +1,7 @@
 // YORIAI measurement log (yoriai-log-v1): canonical bytes, commitments, leaf hashes, the Merkle tree of RFC 9162 with its
 // inclusion and consistency proofs, and Ed25519 signatures. Python: python/yoriai_log.py. Apache-2.0, Yakumo Co., Ltd.
 import { sha256, cpCmp, measure as referenceMeasure } from "./measure.js";
+import { witnessReport } from "./witness.js";
 
 export const LOG = "yoriai-log-v1";
 const enc = new TextEncoder();
@@ -32,7 +33,7 @@ function canon(obj) {
 // What a receipt commits to: the arguments the measurement reads, as sent; reference counts as whole numbers.
 export function normalizedInput(args) {
   const out = { votes: args.votes };
-  for (const key of ["options", "abstain_labels", "seed", "gold"]) if (args[key] !== undefined && args[key] !== null) out[key] = args[key];
+  for (const key of ["options", "abstain_labels", "seed", "gold", "witnesses"]) if (args[key] !== undefined && args[key] !== null) out[key] = args[key];
   if (args.reference !== undefined && args.reference !== null) {
     out.reference = {};
     for (const [q, row] of Object.entries(args.reference)) { out.reference[q] = {}; for (const [lb, c] of Object.entries(row)) out.reference[q][lb] = Math.trunc(c); }
@@ -41,6 +42,8 @@ export function normalizedInput(args) {
 }
 export const commitment = (saltHex, obj) => hex(sha256(cat(unhex(saltHex), canonical(obj))));
 export const outputForCommitment = (out) => Object.fromEntries(Object.entries(out).filter(([k]) => k !== "tool" && k !== "receipt"));
+// what measure() itself gives: the answer without the service's report on witness records (WITNESS.md, section 10)
+const measured = (out) => Object.fromEntries(Object.entries(outputForCommitment(out)).filter(([k]) => k !== "witness"));
 export const leafHash = (body) => sha256(cat(Uint8Array.of(0), canonical(body)));
 
 // Merkle tree (RFC 9162, section 2.1). Leaves are leaf hashes (Uint8Array).
@@ -283,7 +286,7 @@ export const headPayload = (h) => ({ log: h.log, size: h.size, root: h.root, iss
 // insist on. Returns [name, ok, why] for each check, in the order of python/yoriai_log.py check_receipt.
 const HASH = /^[0-9a-f]{64}$/;
 const isObj = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
-export async function checkReceipt(rec, { key = null, request = null, answer = null, measure = referenceMeasure } = {}) {
+export async function checkReceipt(rec, { key = null, request = null, answer = null, measure = referenceMeasure, attestors = null } = {}) {
   const out = [];
   const add = (name, ok, why) => out.push([name, !!ok, why || (ok ? "ok" : "differs")]);
   const r = isObj(rec) ? rec : {}, body = isObj(r.body) ? r.body : {}, inc = isObj(r.inclusion) ? r.inclusion : {}, h = isObj(inc.head) ? inc.head : {};
@@ -312,8 +315,13 @@ export async function checkReceipt(rec, { key = null, request = null, answer = n
   }
   if (request !== null && answer !== null) {
     let same = false;
-    try { same = hex(canonical(outputForCommitment(measure(request)))) === hex(canonical(outputForCommitment(answer))); } catch (e) { /* not canonical */ }
+    try { same = hex(canonical(measured(measure(request)))) === hex(canonical(measured(answer))); } catch (e) { /* not canonical */ }
     add("answer recomputed", same);
+    if (isObj(request.witnesses) && Array.isArray(attestors)) {
+      let again = false;
+      try { again = hex(canonical(witnessReport(request.witnesses, request.votes, attestors))) === hex(canonical(answer.witness)); } catch (e) { /* not canonical */ }
+      add("witness recomputed", again);
+    }
   }
   return out;
 }

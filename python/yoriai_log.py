@@ -86,7 +86,7 @@ def sha256(b):
 def normalized_input(args):
     """What a receipt commits to: the arguments the measurement reads, as sent; reference counts as whole numbers."""
     out = {"votes": args["votes"]}
-    for key in ("options", "abstain_labels", "seed", "gold"):
+    for key in ("options", "abstain_labels", "seed", "gold", "witnesses"):
         if args.get(key) is not None:
             out[key] = args[key]
     if args.get("reference") is not None:
@@ -100,6 +100,11 @@ def commitment(salt_hex, obj):
 
 def output_for_commitment(out):
     return {k: v for k, v in out.items() if k not in ("tool", "receipt")}
+
+
+def measured(out):
+    """What measure() itself gives: the answer without the service's report on witness records (WITNESS.md, section 10)."""
+    return {k: v for k, v in output_for_commitment(out).items() if k != "witness"}
 
 
 def leaf_hash(body):
@@ -599,7 +604,15 @@ def _reference_measure():
         return None
 
 
-def check_receipt(rec, key=None, request=None, answer=None, measure=None):
+def _reference_witness():
+    try:
+        import yoriai_witness
+        return yoriai_witness
+    except ImportError:
+        return None
+
+
+def check_receipt(rec, key=None, request=None, answer=None, measure=None, attestors=None):
     """Checks a receipt on its own: its signature, its leaf, and that the leaf is in the signed head the receipt carries;
     with the request and the answer, also that they are the ones it committed to, and that the answer is what the
     measurement's specification gives for the request (computed again with python/yoriai_measure.py, or the function
@@ -657,10 +670,17 @@ def check_receipt(rec, key=None, request=None, answer=None, measure=None):
         measure = measure or _reference_measure()
         if measure is not None:
             try:
-                again = canonical(output_for_commitment(measure(request)))
-                add("answer recomputed", again == canonical(output_for_commitment(answer)))
+                again = canonical(measured(measure(request)))
+                add("answer recomputed", again == canonical(measured(answer)))
             except (ValueError, TypeError, KeyError, AttributeError):
                 add("answer recomputed", False)
+        yw = _reference_witness()
+        if isinstance(request.get("witnesses"), dict) and attestors is not None and yw is not None:
+            try:
+                same = canonical(yw.witness_report(request["witnesses"], request.get("votes"), attestors)) == canonical(answer.get("witness"))
+            except (ValueError, TypeError, KeyError, AttributeError):
+                same = False
+            add("witness recomputed", same)
     return out
 
 
@@ -809,10 +829,21 @@ def cmd_verify(argv):
         answer = _load(opts["--answer"])
     fails = []
     measure = _reference_measure()
-    for name, ok, why in check_receipt(rec, key, request, answer, measure):
+    attestors = None
+    yw = _reference_witness()
+    if isinstance(request, dict) and isinstance(request.get("witnesses"), dict) and yw is not None:
+        path = opts.get("--attestors") or yw.ATTESTORS_FILE
+        try:
+            attestors = yw.load_attestors(path)
+        except (OSError, ValueError, KeyError, TypeError):
+            print("witness recomputed: not checked (no attestors at %s; give --attestors)" % path)
+    for name, ok, why in check_receipt(rec, key, request, answer, measure, attestors):
         note = "" if key or "signature" not in name else " (no pinned key: this only shows the receipt is signed by the key it names)"
         if name == "answer recomputed" and ok:
             why = "the same as python/yoriai_measure.py gives for the request (yoriai-measure-v2)"
+        if name == "witness recomputed":
+            why = ("the service's report on the witness records is the one python/yoriai_witness.py gives with the attestors pinned in %s" % os.path.relpath(path)) if ok \
+                else "the service's report on the witness records differs from the one these attestors give"
         print("%s: %s%s" % (name, why, note))
         if not ok:
             fails.append(name)

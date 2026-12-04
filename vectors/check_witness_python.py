@@ -37,6 +37,15 @@ def run():
         res = yw.check_witness(c["record"], att, c["expect"], c["endpoints"])
         if [[n, ok] for n, ok, _ in res["checks"]] != c["checks"]:
             bad.append("case %d" % k)
+    for k, c in enumerate(doc.get("reports", [])):
+        total += 1
+        att = [doc["test_attestor"]] if c["attestors"] == "test" else (real if c["attestors"] == "real" else c["attestors"])
+        if c["attestors"] == "real" and att is None:
+            att = real = yw.load_attestors(os.path.join(HERE, "..", doc["real_attestors_file"]))
+        wit = {v: [doc["cases"][r["case"]]["record"] if isinstance(r, dict) and "case" in r else r for r in lst] if isinstance(lst, list) else lst
+               for v, lst in c["witnesses"].items()}
+        if json.dumps(yw.witness_report(wit, c["votes"], att, c["endpoints"]), sort_keys=True) != json.dumps(c["expected"], sort_keys=True):
+            bad.append("report %d" % k)
     return total, bad
 
 

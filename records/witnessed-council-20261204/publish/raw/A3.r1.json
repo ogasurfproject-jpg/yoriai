@@ -1,0 +1,43 @@
+{
+  "agent_id": "A3",
+  "attempts": [
+    {
+      "at": "2026-12-04T10:10:56Z",
+      "error": null,
+      "http_status": 200,
+      "text_sha256": "7544708651fc5ef3c3f9ab1d3e164466ed19f966b318e37e7e08196cdf7b3419",
+      "usage": {
+        "input": 263,
+        "output": 113,
+        "provider": {
+          "candidatesTokenCount": 113,
+          "promptTokenCount": 263,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 263
+            }
+          ],
+          "serviceTier": "standard",
+          "thoughtsTokenCount": 228,
+          "totalTokenCount": 604
+        },
+        "reasoning": 228
+      },
+      "user_sha256": "4f94d9e8345b1b7cdca07995b899c03cf3445ddd9b20a02c0a662d1692d5a017",
+      "witness": "A3.r1.a1.a8b8cc.json"
+    }
+  ],
+  "final_text": "{\n  \"votes\": {\n    \"q1\": \"yes\",\n    \"q2\": \"no\",\n    \"q3\": \"yes\"\n  },\n  \"reasons\": {\n    \"q1\": \"Water's chemical formula is H2O.\",\n    \"q2\": \"The Earth is significantly larger than the Moon.\",\n    \"q3\": \"Paris is the official capital city of France.\"\n  },\n  \"note\": \"All questions answered based on established general knowledge.\"\n}",
+  "finished_at": "2026-12-04T10:10:56Z",
+  "model_reported": "gemini-3.1-pro-preview",
+  "model_requested": "models/gemini-3.1-pro-preview",
+  "panel": "panel",
+  "parse_error": null,
+  "provider": "gemini",
+  "round": 1,
+  "simulated": false,
+  "started_at": "2026-12-04T10:10:49Z",
+  "system_prompt": "You are an independent judge. Answer from your own knowledge.\nYou are one member of a council. You cannot see the other members' votes. Choose exactly one of the options for every question. There is no option to abstain.",
+  "user_prompt_sha256": "4f94d9e8345b1b7cdca07995b899c03cf3445ddd9b20a02c0a662d1692d5a017"
+}

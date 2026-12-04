@@ -1,0 +1,165 @@
+{
+  "payload": {
+    "critical": false,
+    "definition_sha256": "1b3c71040651f6c7f2bb0719f65ecbc26b23d467b8f47eab3efdc01fe7fd5f83",
+    "election_id": "yoriai-20261204-3a3faa00",
+    "failed": [],
+    "limits": [
+      "Every counted reply was asked through an attestor inside the TLS connection (yoriai-witness-v1), which signed the provider's own answer, model name included. That the provider ran that model is the provider's statement.",
+      "The council's majority is material for a person's judgement. It is not a decision.",
+      "Read effective voters together with the shuffle baseline."
+    ],
+    "measure_method": "yoriai-measure-v2",
+    "panels": {
+      "panel": {
+        "agents": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "ballots_merkle_root": "93ab52e85f71809170cdf803b36e082a0cb3d345010afa2a70599ef4f160d7a6",
+        "consistency": {
+          "A1": null,
+          "A2": null,
+          "A3": null,
+          "A4": null
+        },
+        "majority": {
+          "stats": {
+            "effective_voters": "1.000",
+            "mean_pairwise_agreement": "1.000",
+            "shuffle_baseline": {
+              "draws": 2000,
+              "mean": "1.873",
+              "p2_5": "1.000",
+              "p97_5": "2.250"
+            },
+            "voters": 4
+          },
+          "tally": {
+            "q1": {
+              "counts": {
+                "no": 0,
+                "yes": 4
+              },
+              "outcome": "yes",
+              "unanimous": true
+            },
+            "q2": {
+              "counts": {
+                "no": 4,
+                "yes": 0
+              },
+              "outcome": "no",
+              "unanimous": true
+            },
+            "q3": {
+              "counts": {
+                "no": 0,
+                "yes": 4
+              },
+              "outcome": "yes",
+              "unanimous": true
+            }
+          }
+        },
+        "majority_votes": {
+          "A1": {
+            "q1": "yes",
+            "q2": "no",
+            "q3": "yes"
+          },
+          "A2": {
+            "q1": "yes",
+            "q2": "no",
+            "q3": "yes"
+          },
+          "A3": {
+            "q1": "yes",
+            "q2": "no",
+            "q3": "yes"
+          },
+          "A4": {
+            "q1": "yes",
+            "q2": "no",
+            "q3": "yes"
+          }
+        },
+        "mean_consistency": null,
+        "models": [
+          "claude-sonnet-5-5",
+          "gpt-5.5",
+          "grok-4.7",
+          "models/gemini-3.1-pro-preview"
+        ],
+        "rounds": {
+          "1": {
+            "agents": [
+              "A1",
+              "A2",
+              "A3",
+              "A4"
+            ],
+            "stats": {
+              "effective_voters": "1.000",
+              "mean_pairwise_agreement": "1.000",
+              "shuffle_baseline": {
+                "draws": 2000,
+                "mean": "1.883",
+                "p2_5": "1.000",
+                "p97_5": "2.250"
+              },
+              "voters": 4
+            },
+            "tally": {
+              "q1": {
+                "counts": {
+                  "no": 0,
+                  "yes": 4
+                },
+                "outcome": "yes",
+                "unanimous": true
+              },
+              "q2": {
+                "counts": {
+                  "no": 4,
+                  "yes": 0
+                },
+                "outcome": "no",
+                "unanimous": true
+              },
+              "q3": {
+                "counts": {
+                  "no": 0,
+                  "yes": 4
+                },
+                "outcome": "yes",
+                "unanimous": true
+              }
+            }
+          }
+        },
+        "rounds_answered": {
+          "A1": 1,
+          "A2": 1,
+          "A3": 1,
+          "A4": 1
+        }
+      }
+    },
+    "rounds": 1,
+    "schema": "yoriai-result-v1",
+    "sealed_at": "2026-12-04T10:10:59Z",
+    "simulated": false,
+    "status": "sealed",
+    "tool_version": "0.9.2",
+    "witness": "yoriai-witness-v1"
+  },
+  "sig": {
+    "alg": "Ed25519",
+    "kid": "ed25519:95826e51650e24cd",
+    "public_key": "Sf3lrHK4CggXYWhOR2+1JqLaYTtehLQpTC40dkpjjjY=",
+    "value": "dVfyo9I6EpYO4zDIkeeNviuPjCX/oTWY3fbSzyOw9RBlPPNbolb9yyElxsk5Qvx0+OzBO+lDg1q6GN2IE97SAQ=="
+  }
+}

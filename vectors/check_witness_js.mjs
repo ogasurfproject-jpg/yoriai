@@ -25,6 +25,14 @@ export async function run() {
     const res = W.checkWitness(c.record, { attestors: att, expect: c.expect, endpoints: c.endpoints });
     if (JSON.stringify(res.checks.map(([n, ok]) => [n, ok])) !== JSON.stringify(c.checks)) bad.push("case " + k);
   });
+  (doc.reports || []).forEach((c, k) => {
+    total++;
+    let att = c.attestors;
+    if (att === "test") att = [doc.test_attestor];
+    else if (att === "real") att = real ??= JSON.parse(readFileSync(new URL("../" + doc.real_attestors_file, import.meta.url), "utf8")).attestors.map((a) => a.address.toLowerCase());
+    const wit = Object.fromEntries(Object.entries(c.witnesses).map(([v, lst]) => [v, Array.isArray(lst) ? lst.map((r) => (r && typeof r === "object" && "case" in r ? doc.cases[r.case].record : r)) : lst]));
+    if (W.jcs(W.witnessReport(wit, c.votes, att, c.endpoints)) !== W.jcs(c.expected)) bad.push("report " + k);
+  });
   return [total, bad];
 }
 

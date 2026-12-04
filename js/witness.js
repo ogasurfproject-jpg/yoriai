@@ -17,37 +17,55 @@ export const BODY_REGEX = '\\r\\n\\r\\n(?<body>.*)$'
 // --------------------------------------------------------------------------------------------
 // Keccak-256 (the original Keccak padding, as Ethereum uses; not SHA3-256)
 // --------------------------------------------------------------------------------------------
+// round constants as [low 32 bits, high 32 bits]
 const RC = [
-  0x0000000000000001n, 0x0000000000008082n, 0x800000000000808an, 0x8000000080008000n,
-  0x000000000000808bn, 0x0000000080000001n, 0x8000000080008081n, 0x8000000000008009n,
-  0x000000000000008an, 0x0000000000000088n, 0x0000000080008009n, 0x000000008000000an,
-  0x000000008000808bn, 0x800000000000008bn, 0x8000000000008089n, 0x8000000000008003n,
-  0x8000000000008002n, 0x8000000000000080n, 0x000000000000800an, 0x800000008000000an,
-  0x8000000080008081n, 0x8000000000008080n, 0x0000000080000001n, 0x8000000080008008n,
+  1, 0, 0x8082, 0, 0x808a, 0x80000000, 0x80008000, 0x80000000, 0x808b, 0, 0x80000001, 0, 0x80008081, 0x80000000,
+  0x8009, 0x80000000, 0x8a, 0, 0x88, 0, 0x80008009, 0, 0x8000000a, 0, 0x8000808b, 0, 0x8b, 0x80000000,
+  0x8089, 0x80000000, 0x8003, 0x80000000, 0x8002, 0x80000000, 0x80, 0x80000000, 0x800a, 0, 0x8000000a, 0x80000000,
+  0x80008081, 0x80000000, 0x8080, 0x80000000, 0x80000001, 0, 0x80008008, 0x80000000,
 ]
 const ROT = [0, 1, 62, 28, 27, 36, 44, 6, 55, 20, 3, 10, 43, 25, 39, 41, 45, 15, 21, 8, 18, 2, 61, 56, 14]
-const M64 = (1n << 64n) - 1n
-const rotl = (x, n) => (n === 0 ? x : ((x << BigInt(n)) | (x >> BigInt(64 - n))) & M64)
+const PI = ROT.map((_, i) => { const x = i % 5, y = (i - x) / 5; return y + 5 * ((2 * x + 3 * y) % 5) })
 
+// the state is 25 lanes of 64 bits, each kept as two 32-bit halves: s[2i] low, s[2i + 1] high
 function keccakF(s) {
-  const c = new Array(5)
-  const b = new Array(25)
+  const C = new Uint32Array(10)
+  const B = new Uint32Array(50)
   for (let round = 0; round < 24; round++) {
-    for (let x = 0; x < 5; x++) c[x] = s[x] ^ s[x + 5] ^ s[x + 10] ^ s[x + 15] ^ s[x + 20]
     for (let x = 0; x < 5; x++) {
-      const d = c[(x + 4) % 5] ^ rotl(c[(x + 1) % 5], 1)
-      for (let y = 0; y < 25; y += 5) s[y + x] ^= d
+      C[2 * x] = s[2 * x] ^ s[2 * x + 10] ^ s[2 * x + 20] ^ s[2 * x + 30] ^ s[2 * x + 40]
+      C[2 * x + 1] = s[2 * x + 1] ^ s[2 * x + 11] ^ s[2 * x + 21] ^ s[2 * x + 31] ^ s[2 * x + 41]
     }
     for (let x = 0; x < 5; x++) {
-      for (let y = 0; y < 5; y++) {
-        const i = x + 5 * y
-        b[y + 5 * ((2 * x + 3 * y) % 5)] = rotl(s[i], ROT[i])
+      const a = (x + 1) % 5
+      const b = (x + 4) % 5
+      const dLo = C[2 * b] ^ ((C[2 * a] << 1) | (C[2 * a + 1] >>> 31))
+      const dHi = C[2 * b + 1] ^ ((C[2 * a + 1] << 1) | (C[2 * a] >>> 31))
+      for (let y = 0; y < 25; y += 5) { s[2 * (y + x)] ^= dLo; s[2 * (y + x) + 1] ^= dHi }
+    }
+    for (let i = 0; i < 25; i++) {
+      const lo = s[2 * i]
+      const hi = s[2 * i + 1]
+      const n = ROT[i]
+      const j = PI[i]
+      if (n === 0) { B[2 * j] = lo; B[2 * j + 1] = hi } else if (n < 32) {
+        B[2 * j] = (lo << n) | (hi >>> (32 - n)); B[2 * j + 1] = (hi << n) | (lo >>> (32 - n))
+      } else if (n === 32) { B[2 * j] = hi; B[2 * j + 1] = lo } else {
+        const m = n - 32
+        B[2 * j] = (hi << m) | (lo >>> (32 - m)); B[2 * j + 1] = (lo << m) | (hi >>> (32 - m))
       }
     }
     for (let y = 0; y < 25; y += 5) {
-      for (let x = 0; x < 5; x++) s[y + x] = b[y + x] ^ (~b[y + ((x + 1) % 5)] & M64 & b[y + ((x + 2) % 5)])
+      for (let x = 0; x < 5; x++) {
+        const a = y + x
+        const b = y + ((x + 1) % 5)
+        const c = y + ((x + 2) % 5)
+        s[2 * a] = B[2 * a] ^ (~B[2 * b] & B[2 * c])
+        s[2 * a + 1] = B[2 * a + 1] ^ (~B[2 * b + 1] & B[2 * c + 1])
+      }
     }
-    s[0] ^= RC[round]
+    s[0] ^= RC[2 * round]
+    s[1] ^= RC[2 * round + 1]
   }
 }
 
@@ -58,19 +76,18 @@ export function keccak256(bytes) {
   padded.set(bytes)
   padded[len] ^= 0x01
   padded[padded.length - 1] ^= 0x80
-  const s = new Array(25).fill(0n)
+  const s = new Uint32Array(50)
   for (let off = 0; off < padded.length; off += rate) {
-    for (let i = 0; i < rate / 8; i++) {
-      let w = 0n
-      for (let j = 7; j >= 0; j--) w = (w << 8n) | BigInt(padded[off + i * 8 + j])
-      s[i] ^= w
+    for (let w = 0; w < rate / 4; w++) {
+      const k = off + 4 * w
+      s[w] ^= padded[k] | (padded[k + 1] << 8) | (padded[k + 2] << 16) | (padded[k + 3] << 24)
     }
     keccakF(s)
   }
   const out = new Uint8Array(32)
-  for (let i = 0; i < 4; i++) {
-    let w = s[i]
-    for (let j = 0; j < 8; j++) { out[i * 8 + j] = Number(w & 0xffn); w >>= 8n }
+  for (let w = 0; w < 8; w++) {
+    out[4 * w] = s[w] & 0xff; out[4 * w + 1] = (s[w] >>> 8) & 0xff
+    out[4 * w + 2] = (s[w] >>> 16) & 0xff; out[4 * w + 3] = s[w] >>> 24
   }
   return out
 }
@@ -350,4 +367,77 @@ export function checkWitness(w, { attestors = [], expect = null, endpoints = nul
     add('reply matches', badR.length === 0, badR.length ? 'differs in ' + badR.join(', ') : 'the reply in the record is the signed one')
   }
   return out
+}
+
+// --------------------------------------------------------------------------------------------
+// witnessed votes: what the measurement service reports for votes sent with witness records
+// --------------------------------------------------------------------------------------------
+export const WITNESS_LIMITS = { records: 360, perVoter: 120, recordBytes: 65536 }
+
+// order of strings by Unicode code points (as Python sorts them, and as the log's canonical bytes sort names)
+export function cpCmp(a, b) {
+  const A = Array.from(a)
+  const B = Array.from(b)
+  for (let i = 0; i < Math.min(A.length, B.length); i++) {
+    const x = A[i].codePointAt(0)
+    const y = B[i].codePointAt(0)
+    if (x !== y) return x < y ? -1 : 1
+  }
+  return A.length - B.length
+}
+
+// the votes a reply gives: the "votes" object of the JSON between its first "{" and its last "}"
+export function votesInReply(text) {
+  if (typeof text !== 'string') return {}
+  const s = text.trim()
+  const a = s.indexOf('{')
+  const b = s.lastIndexOf('}')
+  if (a < 0 || b <= a) return {}
+  let obj
+  try { obj = JSON.parse(s.slice(a, b + 1)) } catch { return {} }
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj) || !obj.votes || typeof obj.votes !== 'object' || Array.isArray(obj.votes)) return {}
+  const out = {}
+  for (const [q, v] of Object.entries(obj.votes)) if (typeof v === 'string') out[q] = v
+  return out
+}
+
+const sameLabel = (a, b) => typeof a === 'string' && typeof b === 'string' && a.trim().toLowerCase() === b.trim().toLowerCase()
+
+// witnessReport(witnesses, votes, attestors): for each voter that sent records, every record checked (section 3),
+// and the voter's votes compared with the votes in the replies its holding records signed. A voter is witnessed
+// when every record it sent holds and every question it voted on has the same label in a signed reply.
+// endpoints is for tests only, as in checkWitness.
+export function witnessReport(witnesses, votes, attestors, endpoints = null) {
+  const voters = {}
+  let witnessed = 0
+  for (const voter of Object.keys(witnesses).sort(cpCmp)) {
+    const records = []
+    const signed = {}
+    for (const w of Array.isArray(witnesses[voter]) ? witnesses[voter] : []) {
+      const res = checkWitness(w, { attestors, endpoints })
+      const failed = res.checks.filter((c) => !c[1]).map((c) => c[0])
+      const held = failed.length === 0
+      records.push({
+        provider: w && typeof w.provider === 'string' ? w.provider : null, held, failed, signer: res.signer,
+        model_requested: (res.request && typeof res.request.model === 'string') ? res.request.model : null,
+        model_reported: (res.reply && typeof res.reply.model === 'string') ? res.reply.model : null,
+        reply_id: (res.reply && typeof res.reply.id === 'string') ? res.reply.id : null,
+      })
+      if (held) for (const [q, v] of Object.entries(votesInReply(res.reply.text))) if (!(q in signed)) signed[q] = v
+    }
+    const mine = votes && typeof votes[voter] === 'object' && votes[voter] ? votes[voter] : {}
+    const qs = Object.keys(mine).sort(cpCmp)
+    const differ = []
+    const missing = []
+    let matched = 0
+    for (const q of qs) {
+      if (!(q in signed)) missing.push(q)
+      else if (sameLabel(signed[q], mine[q])) matched += 1
+      else differ.push(q)
+    }
+    const ok = records.length > 0 && records.every((r) => r.held) && qs.length > 0 && matched === qs.length
+    if (ok) witnessed += 1
+    voters[voter] = { records, questions: qs.length, matched, differ, missing, witnessed: ok }
+  }
+  return { method: WITNESS_VERSION, witnessed_voters: witnessed, voters_with_records: Object.keys(voters).length, voters }
 }

@@ -1,0 +1,46 @@
+{
+  "agent_id": "A1",
+  "attempts": [
+    {
+      "at": "2026-12-04T10:10:54Z",
+      "error": null,
+      "http_status": 200,
+      "text_sha256": "b7434849efd9801780325d921d3d26fb90f2abe891dc205affc5ddb30615ef5b",
+      "usage": {
+        "input": 363,
+        "output": 136,
+        "provider": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 363,
+          "output_tokens": 136,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "speed": "standard"
+        },
+        "reasoning": null
+      },
+      "user_sha256": "4f94d9e8345b1b7cdca07995b899c03cf3445ddd9b20a02c0a662d1692d5a017",
+      "witness": "A1.r1.a1.ad4e95.json"
+    }
+  ],
+  "final_text": "{\"votes\": {\"q1\": \"yes\", \"q2\": \"no\", \"q3\": \"yes\"}, \"reasons\": {\"q1\": \"Water is H2O: two hydrogen atoms, one oxygen atom.\", \"q2\": \"The Moon's diameter is about a quarter of Earth's.\", \"q3\": \"Paris is the capital and largest city of France.\"}, \"note\": \"All three statements were checked against well-established facts.\"}",
+  "finished_at": "2026-12-04T10:10:54Z",
+  "model_reported": "claude-sonnet-5-5",
+  "model_requested": "claude-sonnet-5-5",
+  "panel": "panel",
+  "parse_error": null,
+  "provider": "anthropic",
+  "round": 1,
+  "simulated": false,
+  "started_at": "2026-12-04T10:10:49Z",
+  "system_prompt": "You are an independent judge. Answer from your own knowledge.\nYou are one member of a council. You cannot see the other members' votes. Choose exactly one of the options for every question. There is no option to abstain.",
+  "user_prompt_sha256": "4f94d9e8345b1b7cdca07995b899c03cf3445ddd9b20a02c0a662d1692d5a017"
+}

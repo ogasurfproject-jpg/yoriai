@@ -385,6 +385,67 @@ def check_witness(w, attestors=(), expect=None, endpoints=None):
     return out
 
 
+# ---------------------------------------------------------------------------------------------
+# witnessed votes: what the measurement service reports for votes sent with witness records
+# ---------------------------------------------------------------------------------------------
+WITNESS_LIMITS = {"records": 360, "perVoter": 120, "recordBytes": 65536}
+
+
+def votes_in_reply(text):
+    """The votes a reply gives: the "votes" object of the JSON between its first "{" and its last "}"."""
+    if not isinstance(text, str):
+        return {}
+    s = text.strip()
+    a, b = s.find("{"), s.rfind("}")
+    if a < 0 or b <= a:
+        return {}
+    try:
+        obj = json.loads(s[a:b + 1])
+    except ValueError:
+        return {}
+    if not isinstance(obj, dict) or not isinstance(obj.get("votes"), dict):
+        return {}
+    return {q: v for q, v in obj["votes"].items() if isinstance(v, str)}
+
+
+def witness_report(witnesses, votes, attestors, endpoints=None):
+    """For each voter that sent records: every record checked (section 3), and the voter's votes compared with
+    the votes in the replies its holding records signed. A voter is witnessed when every record it sent holds
+    and every question it voted on has the same label (trimmed, lower case) in a signed reply."""
+    voters, witnessed = {}, 0
+    for voter in sorted(witnesses):
+        records, signed = [], {}
+        for w in witnesses[voter] if isinstance(witnesses[voter], list) else []:
+            res = check_witness(w, attestors, None, endpoints)
+            failed = [n for n, ok, _ in res["checks"] if not ok]
+            held = not failed
+            req, rep = res["request"] or {}, res["reply"] or {}
+            records.append({
+                "provider": w.get("provider") if isinstance(w, dict) and isinstance(w.get("provider"), str) else None,
+                "held": held, "failed": failed, "signer": res["signer"],
+                "model_requested": req.get("model") if isinstance(req.get("model"), str) else None,
+                "model_reported": rep.get("model") if isinstance(rep.get("model"), str) else None,
+                "reply_id": rep.get("id") if isinstance(rep.get("id"), str) else None,
+            })
+            if held:
+                for q, v in votes_in_reply(rep.get("text")).items():
+                    signed.setdefault(q, v)
+        mine = votes.get(voter) if isinstance(votes, dict) and isinstance(votes.get(voter), dict) else {}
+        qs = sorted(mine)
+        differ, missing, matched = [], [], 0
+        for q in qs:
+            if q not in signed:
+                missing.append(q)
+            elif isinstance(mine[q], str) and signed[q].strip().lower() == mine[q].strip().lower():
+                matched += 1
+            else:
+                differ.append(q)
+        ok = bool(records) and all(r["held"] for r in records) and len(qs) > 0 and matched == len(qs)
+        witnessed += 1 if ok else 0
+        voters[voter] = {"records": records, "questions": len(qs), "matched": matched, "differ": differ, "missing": missing, "witnessed": ok}
+    return {"method": WITNESS_VERSION, "witnessed_voters": witnessed, "voters_with_records": len(voters), "voters": voters}
+
+
 def load_attestors(path=ATTESTORS_FILE):
     with open(path, "r", encoding="utf-8") as f:
         return [a["address"].lower() for a in json.load(f)["attestors"]]

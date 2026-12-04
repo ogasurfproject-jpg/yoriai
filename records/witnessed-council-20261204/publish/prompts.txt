@@ -1,0 +1,21 @@
+[system]
+You are an independent judge. Answer from your own knowledge.
+You are one member of a council. You cannot see the other members' votes. Choose exactly one of the options for every question. There is no option to abstain.
+
+[user]
+Witnessed council sample
+
+Purpose: Show a council whose every reply is witnessed: answer each question with yes or no.
+
+Options (id: meaning):
+  yes: yes. The statement is true
+  no: no. The statement is false
+
+Items:
+[q1] Water is made of hydrogen and oxygen.
+[q2] The Moon is larger than the Earth.
+[q3] Paris is the capital of France.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put all 3 keys (q1, q2, q3) in votes, each value being an option id (yes, no). reasons uses the same keys, each within 60 characters.
+{"votes": {"q1": "<id>", "q2": "<id>", "q3": "<id>"}, "reasons": {"q1": "reason", "...": "..."}, "note": "one remark on the whole (optional, within 200 characters)"}

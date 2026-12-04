@@ -11,7 +11,7 @@ A measurement asked with `"receipt": true` (`POST /measure`, or the MCP tool `me
 
 The entry holds no request and no answer, only salted commitments to them. The tree and its proofs are those of Certificate Transparency ([RFC 9162](https://www.rfc-editor.org/rfc/rfc9162), section 2.1); the anchors are OpenTimestamps proofs ([opentimestamps.org](https://opentimestamps.org)).
 
-Two reference implementations follow this document: `python/yoriai_log.py` and `js/log.js`. The file `vectors/log-v1.json` holds 421 checks: canonical bytes, a commitment, the roots of the trees of every size from 0 to 13 with every inclusion and consistency proof in them, the same tree built from stored subtrees as the service keeps it, two signatures, 15 receipts (valid ones and altered ones) with the verdict of each check, and OpenTimestamps proofs: two real ones from `anchors/`, the calendars' answers joined into one proof, and a proof completed with a calendar's answer. An implementation conforms when it gives the same bytes, hashes and verdicts for all of them. `vectors/check_python.py` and `vectors/check_js.mjs` run them.
+Two reference implementations follow this document: `python/yoriai_log.py` and `js/log.js`. The file `vectors/log-v1.json` holds 424 checks: canonical bytes, a commitment, the roots of the trees of every size from 0 to 13 with every inclusion and consistency proof in them, the same tree built from stored subtrees as the service keeps it, two signatures, 18 receipts (valid ones and altered ones, three of them with witness records) with the verdict of each check, and OpenTimestamps proofs: two real ones from `anchors/`, the calendars' answers joined into one proof, and a proof completed with a calendar's answer. An implementation conforms when it gives the same bytes, hashes and verdicts for all of them. `vectors/check_python.py` and `vectors/check_js.mjs` run them.
 
 Words: MUST and MUST NOT are normative. Hashes are SHA-256, written as 64 lowercase hex digits. `‖` joins bytes.
 
@@ -42,8 +42,8 @@ An entry is the object
 - `issued_at` is the service's UTC clock, to the second. Section 7 bounds it with Bitcoin.
 - `after_block`, when present, is the newest Bitcoin block the service saw when it made the entry. A block hash cannot be known before the block is mined, so the entry was made after that block. Entries made when no explorer answered have no `after_block`.
 - The salt is 16 bytes the service draws at random for each entry. It is written only into the receipt (as 32 lowercase hex digits), so the log cannot be searched for a known request or answer.
-- `input_commitment` = SHA-256(salt ‖ canonical(normalized request)). The normalized request holds `votes`, and `options`, `abstain_labels`, `seed` and `gold` as sent when they are present and not `null`, and `reference` with each count cut to its whole part. Other members (`receipt` among them) are left out.
-- `output_commitment` = SHA-256(salt ‖ canonical(answer)), where the answer is the measurement's answer without its members `tool` and `receipt`.
+- `input_commitment` = SHA-256(salt ‖ canonical(normalized request)). The normalized request holds `votes`, and `options`, `abstain_labels`, `seed`, `gold` and `witnesses` as sent when they are present and not `null`, and `reference` with each count cut to its whole part. Other members (`receipt` among them) are left out.
+- `output_commitment` = SHA-256(salt ‖ canonical(answer)), where the answer is the measurement's answer without its members `tool` and `receipt`. With witness records, the answer includes the service's report on them, `witness` ([WITNESS.md](WITNESS.md), section 10).
 
 The leaf hash of an entry is SHA-256(0x00 ‖ canonical(entry)).
 
@@ -82,7 +82,8 @@ The service signs the receipt and the head of the log as it stands just after th
 6. **anchor**, when the receipt has one: `anchor.digest` is the anchor digest of `inclusion.head` (section 6), `anchor.ots` is an OpenTimestamps proof for that digest, and it holds at least one attestation.
 7. **input commitment**, when the request is at hand: section 2's `input_commitment` from the request and `salt` equals `body.input_commitment`.
 8. **output commitment**, when the answer is at hand: likewise for `output_commitment`.
-9. **answer recomputed**, when both are at hand: the measurement computed again from the request by an implementation of [SPEC.md](SPEC.md) (`python/yoriai_measure.py`, `js/measure.js`) equals the answer, member for member, `tool` and `receipt` left out. The specification fixes every digit, so this shows the answer is the right one for the request.
+9. **answer recomputed**, when both are at hand: the measurement computed again from the request by an implementation of [SPEC.md](SPEC.md) (`python/yoriai_measure.py`, `js/measure.js`) equals the answer, member for member, `tool`, `receipt` and `witness` left out. The specification fixes every digit, so this shows the answer is the right one for the request.
+10. **witness recomputed**, when both are at hand and the request has `witnesses`: the report computed again from the request's `witnesses` and `votes` with the attestors the checker pins (`witness/attestors.json`, or `--attestors`), by an implementation of WITNESS.md section 10 (`python/yoriai_witness.py`, `js/witness.js`), equals the answer's `witness`. A checker that pins other attestors sees this check fail where its attestors and the service's differ.
 
 A receipt is valid when every check made passes. Without a pinned key, checks 2 and 4 only show that the receipt is signed by the key it names.
 

@@ -1,0 +1,45 @@
+{
+  "agent_id": "A2",
+  "attempts": [
+    {
+      "at": "2026-12-04T10:10:55Z",
+      "error": null,
+      "http_status": 200,
+      "text_sha256": "f2c731e39305a0986916bab49433c9e94c5568a232da69b7421472cb4a281830",
+      "usage": {
+        "input": 259,
+        "output": 102,
+        "provider": {
+          "completion_tokens": 102,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 16,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens": 259,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 361
+        },
+        "reasoning": 16
+      },
+      "user_sha256": "4f94d9e8345b1b7cdca07995b899c03cf3445ddd9b20a02c0a662d1692d5a017",
+      "witness": "A2.r1.a1.7fef35.json"
+    }
+  ],
+  "final_text": "{\"votes\":{\"q1\":\"yes\",\"q2\":\"no\",\"q3\":\"yes\"},\"reasons\":{\"q1\":\"Water is H2O: hydrogen and oxygen.\",\"q2\":\"Earth's diameter is much larger than the Moon's.\",\"q3\":\"Paris is France's capital city.\"},\"note\":\"All answers are based on standard scientific and geographic facts.\"}",
+  "finished_at": "2026-12-04T10:10:55Z",
+  "model_reported": "gpt-5.5-2026-04-23",
+  "model_requested": "gpt-5.5",
+  "panel": "panel",
+  "parse_error": null,
+  "provider": "openai",
+  "round": 1,
+  "simulated": false,
+  "started_at": "2026-12-04T10:10:49Z",
+  "system_prompt": "You are an independent judge. Answer from your own knowledge.\nYou are one member of a council. You cannot see the other members' votes. Choose exactly one of the options for every question. There is no option to abstain.",
+  "user_prompt_sha256": "4f94d9e8345b1b7cdca07995b899c03cf3445ddd9b20a02c0a662d1692d5a017"
+}

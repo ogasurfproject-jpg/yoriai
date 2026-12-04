@@ -5,7 +5,7 @@
  "count": 111,
  "with_gold": 41,
  "with_reference": 16,
- "live_check": "2026-12-04: every case also equals POST https://yoriai-ai.com/measure (YORIAI 0.15.0), with tool left out; a case whose expected output is an error comes back as HTTP 400 with that error",
+ "live_check": "2026-12-04: every case also equals POST https://yoriai-ai.com/measure (YORIAI 0.15.0, and again 0.16.0), with tool left out; a case whose expected output is an error comes back as HTTP 400 with that error",
  "compare": "compare as JSON values (key order does not matter); every key of expected except the top-level 'reading' must be equal; numbers are strings with exactly three decimals",
  "cases": [
   {

@@ -4543,6 +4543,764 @@
      true
     ]
    ]
+  },
+  {
+   "name": "valid, with witness records: the service's report computed again",
+   "receipt": {
+    "log": "yoriai-log-v1",
+    "index": 3,
+    "body": {
+     "log": "yoriai-log-v1",
+     "issued_at": "2026-12-05T00:00:03Z",
+     "input_commitment": "82dee77712a8655afb11682f762cac654bb2e45a3aaf30403c70bd00b7f51d51",
+     "output_commitment": "f34083e1e9600aa50271618b20483d86643348dcc46e340db6ce88a4bc95fc83",
+     "measure_method": "yoriai-measure-v2",
+     "version": "0.14.0"
+    },
+    "leaf_hash": "19def47a59dece3aaa0dc6e1f178eeee28598b4c676e75fa4568e5d56c795c94",
+    "sig": {
+     "alg": "Ed25519",
+     "kid": "ed25519:56475aa75463474c",
+     "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+     "value": "34k7yl+BfIrF5mCjYOYXX7Ahnyq7dquAvLwR0cUm676U70eqwPmNfYZ1elmGn0VggOUWX6zcx4mNVsrHj8pBCw=="
+    },
+    "salt": "4889bc1ca2cf418acece37cccb12bde3",
+    "inclusion": {
+     "size": 4,
+     "path": [
+      "ff2b0bc0c240abd6f8318b13c0045498562804837d6363dfffd1af93ee2e9457",
+      "aae05c311b92a38232efa4929c5066fef5fc169d1d23c846e3e0e866d51a4e6d"
+     ],
+     "head": {
+      "log": "yoriai-log-v1",
+      "size": 4,
+      "root": "a0f67d38b8fe5a88cec1cb66b79970ce888d444971e6316c9044fb1fcf786375",
+      "issued_at": "2026-12-05T00:00:03Z",
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:56475aa75463474c",
+       "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+       "value": "J5Bka9K4/o7T2A5wRKmqlSn1wN3qe4sKIKxN2aGsw4PNI7QaSy425sQGNVaYhkT/fJjQzWTsOWheY4mMpCDTBw=="
+      }
+     }
+    }
+   },
+   "request": {
+    "votes": {
+     "claude": {
+      "q1": "yes",
+      "q2": "no"
+     },
+     "gpt": {
+      "q1": "yes",
+      "q2": "yes"
+     },
+     "grok": {
+      "q1": "no",
+      "q2": "no"
+     }
+    },
+    "witnesses": {
+     "claude": [
+      {
+       "witness": "yoriai-witness-v1",
+       "provider": "anthropic",
+       "attestor": "wss://attestor.reclaimprotocol.org/ws",
+       "claim": {
+        "provider": "http",
+        "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-haiku-5-5\\\",\\\"max_tokens\\\":300,\\\"system\\\":\\\"You answer with JSON only.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Is 7 a prime number? Reply with JSON only: {\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"} or {\\\\\\\"answer\\\\\\\": \\\\\\\"no\\\\\\\"}.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://api.anthropic.com/v1/messages\"}",
+        "owner": "0x7242ac5cac3822f22e7d435288d59b99b63fcaad",
+        "timestampS": 1796375851,
+        "context": "{\"extractedParameters\":{\"body\":\"{\\\"model\\\":\\\"claude-haiku-5-5\\\",\\\"id\\\":\\\"msg_011ChgSAVuvqUEHBTczFBnjm\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"}\\\"}],\\\"container\\\":null,\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"stop_details\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":58,\\\"cache_creation_input_tokens\\\":0,\\\"cache_read_input_tokens\\\":0,\\\"cache_creation\\\":{\\\"ephemeral_5m_input_tokens\\\":0,\\\"ephemeral_1h_input_tokens\\\":0},\\\"output_tokens\\\":12,\\\"output_tokens_details\\\":{\\\"thinking_tokens\\\":0},\\\"service_tier\\\":\\\"standard\\\",\\\"inference_geo\\\":\\\"global\\\",\\\"speed\\\":\\\"standard\\\"},\\\"diagnostics\\\":null}\"},\"providerHash\":\"0x3a98be5c1d8fad37140d5315c85c81a6af8be07640468ed415d6bb02580a77bb\"}",
+        "identifier": "0x666f9c5cf6b1fb8361153df9856090f81f66e61d2e71735d092aa00f11eb548d",
+        "epoch": 1
+       },
+       "signature": "0x5c82cc119a84d75af5542286fda327bddf2222ba3953e54f5d416000d973c02a1026216ae535312d38ae3a9b58627faa6c929d265c4c91eba7158a9ae291bac31b",
+       "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072"
+      }
+     ],
+     "gpt": [
+      {
+       "witness": "yoriai-witness-v1",
+       "provider": "openai",
+       "attestor": "wss://attestor.reclaimprotocol.org/ws",
+       "claim": {
+        "provider": "http",
+        "parameters": "{\"body\":\"{\\\"model\\\":\\\"gpt-5.4-mini\\\",\\\"messages\\\":[{\\\"role\\\":\\\"system\\\",\\\"content\\\":\\\"You answer with JSON only.\\\"},{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Is 7 a prime number? Reply with JSON only: {\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"} or {\\\\\\\"answer\\\\\\\": \\\\\\\"no\\\\\\\"}.\\\"}],\\\"response_format\\\":{\\\"type\\\":\\\"json_object\\\"},\\\"max_completion_tokens\\\":2000}\",\"headers\":{\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://api.openai.com/v1/chat/completions\"}",
+        "owner": "0x7242ac5cac3822f22e7d435288d59b99b63fcaad",
+        "timestampS": 1796375856,
+        "context": "{\"extractedParameters\":{\"body\":\"{\\n  \\\"id\\\": \\\"chatcmpl-ErJi3gYSxZ9P3Z1EgRDeqWWE7lbQN\\\",\\n  \\\"object\\\": \\\"chat.completion\\\",\\n  \\\"created\\\": 1796375855,\\n  \\\"model\\\": \\\"gpt-5.4-mini-2026-03-17\\\",\\n  \\\"choices\\\": [\\n    {\\n      \\\"index\\\": 0,\\n      \\\"message\\\": {\\n        \\\"role\\\": \\\"assistant\\\",\\n        \\\"content\\\": \\\"{\\\\\\\"answer\\\\\\\":\\\\\\\"yes\\\\\\\"}\\\",\\n        \\\"refusal\\\": null,\\n        \\\"annotations\\\": []\\n      },\\n      \\\"finish_reason\\\": \\\"stop\\\"\\n    }\\n  ],\\n  \\\"usage\\\": {\\n    \\\"prompt_tokens\\\": 42,\\n    \\\"completion_tokens\\\": 11,\\n    \\\"total_tokens\\\": 53,\\n    \\\"prompt_tokens_details\\\": {\\n      \\\"cached_tokens\\\": 0,\\n      \\\"audio_tokens\\\": 0\\n    },\\n    \\\"completion_tokens_details\\\": {\\n      \\\"reasoning_tokens\\\": 0,\\n      \\\"audio_tokens\\\": 0,\\n      \\\"accepted_prediction_tokens\\\": 0,\\n      \\\"rejected_prediction_tokens\\\": 0\\n    }\\n  },\\n  \\\"service_tier\\\": \\\"default\\\",\\n  \\\"system_fingerprint\\\": null\\n}\\n\"},\"providerHash\":\"0x7259e722f4f605dd0a446e4aa3b0dde5f604a18231ba107d3b2c45edd87ecad2\"}",
+        "identifier": "0xd263598924144243a6388b0dbaa7d27d145db20f526a4cfd7ff332cd60de94e7",
+        "epoch": 1
+       },
+       "signature": "0x8a259ad3725029a158d70d1dad1c76bcf93aecb83ab11f4baad64b3f65b49a0611ed740e6aac8865bb1ea224b700fe34a110206af5691e985b8dc5c69a6b549f1c",
+       "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072"
+      },
+      {
+       "witness": "yoriai-witness-v1",
+       "provider": "xai",
+       "attestor": "wss://attestor.reclaimprotocol.org/ws",
+       "claim": {
+        "provider": "http",
+        "parameters": "{\"body\":\"{\\\"model\\\":\\\"grok-4.7\\\",\\\"messages\\\":[{\\\"role\\\":\\\"system\\\",\\\"content\\\":\\\"You answer with JSON only.\\\"},{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Is 7 a prime number? Reply with JSON only: {\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"} or {\\\\\\\"answer\\\\\\\": \\\\\\\"no\\\\\\\"}.\\\"}],\\\"response_format\\\":{\\\"type\\\":\\\"json_object\\\"},\\\"max_tokens\\\":2000}\",\"headers\":{\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://api.x.ai/v1/chat/completions\"}",
+        "owner": "0x7242ac5cac3822f22e7d435288d59b99b63fcaad",
+        "timestampS": 1796375862,
+        "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"1029b2bc-8396-91d3-9efd-61e38e910ce4\\\",\\\"object\\\":\\\"chat.completion\\\",\\\"created\\\":1796375861,\\\"model\\\":\\\"grok-4.7\\\",\\\"choices\\\":[{\\\"index\\\":0,\\\"message\\\":{\\\"role\\\":\\\"assistant\\\",\\\"content\\\":\\\"{\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"}\\\",\\\"refusal\\\":null},\\\"finish_reason\\\":\\\"stop\\\"}],\\\"usage\\\":{\\\"prompt_tokens\\\":1270,\\\"completion_tokens\\\":6,\\\"total_tokens\\\":1381,\\\"prompt_tokens_details\\\":{\\\"text_tokens\\\":1270,\\\"audio_tokens\\\":0,\\\"image_tokens\\\":0,\\\"cached_tokens\\\":1152},\\\"completion_tokens_details\\\":{\\\"reasoning_tokens\\\":105,\\\"audio_tokens\\\":0,\\\"accepted_prediction_tokens\\\":0,\\\"rejected_prediction_tokens\\\":0},\\\"num_sources_used\\\":0,\\\"cost_in_usd_ticks\\\":14780000},\\\"system_fingerprint\\\":\\\"fp_b507827d1c19f448\\\",\\\"service_tier\\\":\\\"default\\\"}\"},\"providerHash\":\"0xb5276292ed5c75a7326f28eb9a53a9f9ebb13076acf030f3c4686639b064be5c\"}",
+        "identifier": "0x1a17a8175fbcb5e3483e07363732422642a2259fce75feb5e6f354d8aa8de5fb",
+        "epoch": 1
+       },
+       "signature": "0x54642ec1c6153b9b9b97cb8904a7eab00e74112348ab78915358183980b0e01d3276111af41164d010e920a681cb5335dbe3328fb41c16b271e479bdd4d568911b",
+       "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072"
+      }
+     ]
+    },
+    "receipt": true
+   },
+   "answer": {
+    "voters": 3,
+    "questions": 2,
+    "effective_voters": "1.800",
+    "mean_pairwise_agreement": "0.333",
+    "shuffle_baseline": {
+     "mean": "1.800",
+     "p2_5": "1.800",
+     "p97_5": "1.800",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "1.530",
+     "p2_5": "1.000",
+     "p97_5": "1.800",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.800",
+    "abstain_rate": "0.000",
+    "reading": "1.800 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.800 (95% range 1.800 to 1.800). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.530 (95% range 1.000 to 1.800); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "q1": {
+      "counts": {
+       "no": 1,
+       "yes": 2
+      },
+      "outcome": "yes"
+     },
+     "q2": {
+      "counts": {
+       "no": 2,
+       "yes": 1
+      },
+      "outcome": "no"
+     }
+    },
+    "seed": "yoriai-mcp|a291ced9ec256f196242a8ad3ab579155555b1d08d099ae116e4373181573c60",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "tool": "YORIAI 0.14.0 (株式会社八工門)",
+    "witness": {
+     "method": "yoriai-witness-v1",
+     "witnessed_voters": 0,
+     "voters_with_records": 2,
+     "voters": {
+      "claude": {
+       "records": [
+        {
+         "provider": "anthropic",
+         "held": true,
+         "failed": [],
+         "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072",
+         "model_requested": "claude-haiku-5-5",
+         "model_reported": "claude-haiku-5-5",
+         "reply_id": "msg_011ChgSAVuvqUEHBTczFBnjm"
+        }
+       ],
+       "questions": 2,
+       "matched": 0,
+       "differ": [],
+       "missing": [
+        "q1",
+        "q2"
+       ],
+       "witnessed": false
+      },
+      "gpt": {
+       "records": [
+        {
+         "provider": "openai",
+         "held": true,
+         "failed": [],
+         "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072",
+         "model_requested": "gpt-5.4-mini",
+         "model_reported": "gpt-5.4-mini-2026-03-17",
+         "reply_id": "chatcmpl-ErJi3gYSxZ9P3Z1EgRDeqWWE7lbQN"
+        },
+        {
+         "provider": "xai",
+         "held": true,
+         "failed": [],
+         "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072",
+         "model_requested": "grok-4.7",
+         "model_reported": "grok-4.7",
+         "reply_id": "1029b2bc-8396-91d3-9efd-61e38e910ce4"
+        }
+       ],
+       "questions": 2,
+       "matched": 0,
+       "differ": [],
+       "missing": [
+        "q1",
+        "q2"
+       ],
+       "witnessed": false
+      }
+     }
+    }
+   },
+   "key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+   "expect": [
+    [
+     "format",
+     true
+    ],
+    [
+     "receipt signature",
+     true
+    ],
+    [
+     "leaf hash",
+     true
+    ],
+    [
+     "head signature",
+     true
+    ],
+    [
+     "inclusion",
+     true
+    ],
+    [
+     "input commitment",
+     true
+    ],
+    [
+     "output commitment",
+     true
+    ],
+    [
+     "answer recomputed",
+     true
+    ],
+    [
+     "witness recomputed",
+     true
+    ]
+   ],
+   "attestors": "real"
+  },
+  {
+   "name": "the witness report changed",
+   "receipt": {
+    "log": "yoriai-log-v1",
+    "index": 3,
+    "body": {
+     "log": "yoriai-log-v1",
+     "issued_at": "2026-12-05T00:00:03Z",
+     "input_commitment": "82dee77712a8655afb11682f762cac654bb2e45a3aaf30403c70bd00b7f51d51",
+     "output_commitment": "f34083e1e9600aa50271618b20483d86643348dcc46e340db6ce88a4bc95fc83",
+     "measure_method": "yoriai-measure-v2",
+     "version": "0.14.0"
+    },
+    "leaf_hash": "19def47a59dece3aaa0dc6e1f178eeee28598b4c676e75fa4568e5d56c795c94",
+    "sig": {
+     "alg": "Ed25519",
+     "kid": "ed25519:56475aa75463474c",
+     "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+     "value": "34k7yl+BfIrF5mCjYOYXX7Ahnyq7dquAvLwR0cUm676U70eqwPmNfYZ1elmGn0VggOUWX6zcx4mNVsrHj8pBCw=="
+    },
+    "salt": "4889bc1ca2cf418acece37cccb12bde3",
+    "inclusion": {
+     "size": 4,
+     "path": [
+      "ff2b0bc0c240abd6f8318b13c0045498562804837d6363dfffd1af93ee2e9457",
+      "aae05c311b92a38232efa4929c5066fef5fc169d1d23c846e3e0e866d51a4e6d"
+     ],
+     "head": {
+      "log": "yoriai-log-v1",
+      "size": 4,
+      "root": "a0f67d38b8fe5a88cec1cb66b79970ce888d444971e6316c9044fb1fcf786375",
+      "issued_at": "2026-12-05T00:00:03Z",
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:56475aa75463474c",
+       "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+       "value": "J5Bka9K4/o7T2A5wRKmqlSn1wN3qe4sKIKxN2aGsw4PNI7QaSy425sQGNVaYhkT/fJjQzWTsOWheY4mMpCDTBw=="
+      }
+     }
+    }
+   },
+   "request": {
+    "votes": {
+     "claude": {
+      "q1": "yes",
+      "q2": "no"
+     },
+     "gpt": {
+      "q1": "yes",
+      "q2": "yes"
+     },
+     "grok": {
+      "q1": "no",
+      "q2": "no"
+     }
+    },
+    "witnesses": {
+     "claude": [
+      {
+       "witness": "yoriai-witness-v1",
+       "provider": "anthropic",
+       "attestor": "wss://attestor.reclaimprotocol.org/ws",
+       "claim": {
+        "provider": "http",
+        "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-haiku-5-5\\\",\\\"max_tokens\\\":300,\\\"system\\\":\\\"You answer with JSON only.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Is 7 a prime number? Reply with JSON only: {\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"} or {\\\\\\\"answer\\\\\\\": \\\\\\\"no\\\\\\\"}.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://api.anthropic.com/v1/messages\"}",
+        "owner": "0x7242ac5cac3822f22e7d435288d59b99b63fcaad",
+        "timestampS": 1796375851,
+        "context": "{\"extractedParameters\":{\"body\":\"{\\\"model\\\":\\\"claude-haiku-5-5\\\",\\\"id\\\":\\\"msg_011ChgSAVuvqUEHBTczFBnjm\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"}\\\"}],\\\"container\\\":null,\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"stop_details\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":58,\\\"cache_creation_input_tokens\\\":0,\\\"cache_read_input_tokens\\\":0,\\\"cache_creation\\\":{\\\"ephemeral_5m_input_tokens\\\":0,\\\"ephemeral_1h_input_tokens\\\":0},\\\"output_tokens\\\":12,\\\"output_tokens_details\\\":{\\\"thinking_tokens\\\":0},\\\"service_tier\\\":\\\"standard\\\",\\\"inference_geo\\\":\\\"global\\\",\\\"speed\\\":\\\"standard\\\"},\\\"diagnostics\\\":null}\"},\"providerHash\":\"0x3a98be5c1d8fad37140d5315c85c81a6af8be07640468ed415d6bb02580a77bb\"}",
+        "identifier": "0x666f9c5cf6b1fb8361153df9856090f81f66e61d2e71735d092aa00f11eb548d",
+        "epoch": 1
+       },
+       "signature": "0x5c82cc119a84d75af5542286fda327bddf2222ba3953e54f5d416000d973c02a1026216ae535312d38ae3a9b58627faa6c929d265c4c91eba7158a9ae291bac31b",
+       "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072"
+      }
+     ],
+     "gpt": [
+      {
+       "witness": "yoriai-witness-v1",
+       "provider": "openai",
+       "attestor": "wss://attestor.reclaimprotocol.org/ws",
+       "claim": {
+        "provider": "http",
+        "parameters": "{\"body\":\"{\\\"model\\\":\\\"gpt-5.4-mini\\\",\\\"messages\\\":[{\\\"role\\\":\\\"system\\\",\\\"content\\\":\\\"You answer with JSON only.\\\"},{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Is 7 a prime number? Reply with JSON only: {\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"} or {\\\\\\\"answer\\\\\\\": \\\\\\\"no\\\\\\\"}.\\\"}],\\\"response_format\\\":{\\\"type\\\":\\\"json_object\\\"},\\\"max_completion_tokens\\\":2000}\",\"headers\":{\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://api.openai.com/v1/chat/completions\"}",
+        "owner": "0x7242ac5cac3822f22e7d435288d59b99b63fcaad",
+        "timestampS": 1796375856,
+        "context": "{\"extractedParameters\":{\"body\":\"{\\n  \\\"id\\\": \\\"chatcmpl-ErJi3gYSxZ9P3Z1EgRDeqWWE7lbQN\\\",\\n  \\\"object\\\": \\\"chat.completion\\\",\\n  \\\"created\\\": 1796375855,\\n  \\\"model\\\": \\\"gpt-5.4-mini-2026-03-17\\\",\\n  \\\"choices\\\": [\\n    {\\n      \\\"index\\\": 0,\\n      \\\"message\\\": {\\n        \\\"role\\\": \\\"assistant\\\",\\n        \\\"content\\\": \\\"{\\\\\\\"answer\\\\\\\":\\\\\\\"yes\\\\\\\"}\\\",\\n        \\\"refusal\\\": null,\\n        \\\"annotations\\\": []\\n      },\\n      \\\"finish_reason\\\": \\\"stop\\\"\\n    }\\n  ],\\n  \\\"usage\\\": {\\n    \\\"prompt_tokens\\\": 42,\\n    \\\"completion_tokens\\\": 11,\\n    \\\"total_tokens\\\": 53,\\n    \\\"prompt_tokens_details\\\": {\\n      \\\"cached_tokens\\\": 0,\\n      \\\"audio_tokens\\\": 0\\n    },\\n    \\\"completion_tokens_details\\\": {\\n      \\\"reasoning_tokens\\\": 0,\\n      \\\"audio_tokens\\\": 0,\\n      \\\"accepted_prediction_tokens\\\": 0,\\n      \\\"rejected_prediction_tokens\\\": 0\\n    }\\n  },\\n  \\\"service_tier\\\": \\\"default\\\",\\n  \\\"system_fingerprint\\\": null\\n}\\n\"},\"providerHash\":\"0x7259e722f4f605dd0a446e4aa3b0dde5f604a18231ba107d3b2c45edd87ecad2\"}",
+        "identifier": "0xd263598924144243a6388b0dbaa7d27d145db20f526a4cfd7ff332cd60de94e7",
+        "epoch": 1
+       },
+       "signature": "0x8a259ad3725029a158d70d1dad1c76bcf93aecb83ab11f4baad64b3f65b49a0611ed740e6aac8865bb1ea224b700fe34a110206af5691e985b8dc5c69a6b549f1c",
+       "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072"
+      },
+      {
+       "witness": "yoriai-witness-v1",
+       "provider": "xai",
+       "attestor": "wss://attestor.reclaimprotocol.org/ws",
+       "claim": {
+        "provider": "http",
+        "parameters": "{\"body\":\"{\\\"model\\\":\\\"grok-4.7\\\",\\\"messages\\\":[{\\\"role\\\":\\\"system\\\",\\\"content\\\":\\\"You answer with JSON only.\\\"},{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Is 7 a prime number? Reply with JSON only: {\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"} or {\\\\\\\"answer\\\\\\\": \\\\\\\"no\\\\\\\"}.\\\"}],\\\"response_format\\\":{\\\"type\\\":\\\"json_object\\\"},\\\"max_tokens\\\":2000}\",\"headers\":{\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://api.x.ai/v1/chat/completions\"}",
+        "owner": "0x7242ac5cac3822f22e7d435288d59b99b63fcaad",
+        "timestampS": 1796375862,
+        "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"1029b2bc-8396-91d3-9efd-61e38e910ce4\\\",\\\"object\\\":\\\"chat.completion\\\",\\\"created\\\":1796375861,\\\"model\\\":\\\"grok-4.7\\\",\\\"choices\\\":[{\\\"index\\\":0,\\\"message\\\":{\\\"role\\\":\\\"assistant\\\",\\\"content\\\":\\\"{\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"}\\\",\\\"refusal\\\":null},\\\"finish_reason\\\":\\\"stop\\\"}],\\\"usage\\\":{\\\"prompt_tokens\\\":1270,\\\"completion_tokens\\\":6,\\\"total_tokens\\\":1381,\\\"prompt_tokens_details\\\":{\\\"text_tokens\\\":1270,\\\"audio_tokens\\\":0,\\\"image_tokens\\\":0,\\\"cached_tokens\\\":1152},\\\"completion_tokens_details\\\":{\\\"reasoning_tokens\\\":105,\\\"audio_tokens\\\":0,\\\"accepted_prediction_tokens\\\":0,\\\"rejected_prediction_tokens\\\":0},\\\"num_sources_used\\\":0,\\\"cost_in_usd_ticks\\\":14780000},\\\"system_fingerprint\\\":\\\"fp_b507827d1c19f448\\\",\\\"service_tier\\\":\\\"default\\\"}\"},\"providerHash\":\"0xb5276292ed5c75a7326f28eb9a53a9f9ebb13076acf030f3c4686639b064be5c\"}",
+        "identifier": "0x1a17a8175fbcb5e3483e07363732422642a2259fce75feb5e6f354d8aa8de5fb",
+        "epoch": 1
+       },
+       "signature": "0x54642ec1c6153b9b9b97cb8904a7eab00e74112348ab78915358183980b0e01d3276111af41164d010e920a681cb5335dbe3328fb41c16b271e479bdd4d568911b",
+       "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072"
+      }
+     ]
+    },
+    "receipt": true
+   },
+   "answer": {
+    "voters": 3,
+    "questions": 2,
+    "effective_voters": "1.800",
+    "mean_pairwise_agreement": "0.333",
+    "shuffle_baseline": {
+     "mean": "1.800",
+     "p2_5": "1.800",
+     "p97_5": "1.800",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "1.530",
+     "p2_5": "1.000",
+     "p97_5": "1.800",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.800",
+    "abstain_rate": "0.000",
+    "reading": "1.800 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.800 (95% range 1.800 to 1.800). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.530 (95% range 1.000 to 1.800); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "q1": {
+      "counts": {
+       "no": 1,
+       "yes": 2
+      },
+      "outcome": "yes"
+     },
+     "q2": {
+      "counts": {
+       "no": 2,
+       "yes": 1
+      },
+      "outcome": "no"
+     }
+    },
+    "seed": "yoriai-mcp|a291ced9ec256f196242a8ad3ab579155555b1d08d099ae116e4373181573c60",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "tool": "YORIAI 0.14.0 (株式会社八工門)",
+    "witness": {
+     "method": "yoriai-witness-v1",
+     "witnessed_voters": 1,
+     "voters_with_records": 2,
+     "voters": {
+      "claude": {
+       "records": [
+        {
+         "provider": "anthropic",
+         "held": true,
+         "failed": [],
+         "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072",
+         "model_requested": "claude-haiku-5-5",
+         "model_reported": "claude-haiku-5-5",
+         "reply_id": "msg_011ChgSAVuvqUEHBTczFBnjm"
+        }
+       ],
+       "questions": 2,
+       "matched": 0,
+       "differ": [],
+       "missing": [
+        "q1",
+        "q2"
+       ],
+       "witnessed": false
+      },
+      "gpt": {
+       "records": [
+        {
+         "provider": "openai",
+         "held": true,
+         "failed": [],
+         "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072",
+         "model_requested": "gpt-5.4-mini",
+         "model_reported": "gpt-5.4-mini-2026-03-17",
+         "reply_id": "chatcmpl-ErJi3gYSxZ9P3Z1EgRDeqWWE7lbQN"
+        },
+        {
+         "provider": "xai",
+         "held": true,
+         "failed": [],
+         "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072",
+         "model_requested": "grok-4.7",
+         "model_reported": "grok-4.7",
+         "reply_id": "1029b2bc-8396-91d3-9efd-61e38e910ce4"
+        }
+       ],
+       "questions": 2,
+       "matched": 0,
+       "differ": [],
+       "missing": [
+        "q1",
+        "q2"
+       ],
+       "witnessed": false
+      }
+     }
+    }
+   },
+   "key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+   "expect": [
+    [
+     "format",
+     true
+    ],
+    [
+     "receipt signature",
+     true
+    ],
+    [
+     "leaf hash",
+     true
+    ],
+    [
+     "head signature",
+     true
+    ],
+    [
+     "inclusion",
+     true
+    ],
+    [
+     "input commitment",
+     true
+    ],
+    [
+     "output commitment",
+     false
+    ],
+    [
+     "answer recomputed",
+     true
+    ],
+    [
+     "witness recomputed",
+     false
+    ]
+   ],
+   "attestors": "real"
+  },
+  {
+   "name": "witness records checked with other attestors pinned",
+   "receipt": {
+    "log": "yoriai-log-v1",
+    "index": 3,
+    "body": {
+     "log": "yoriai-log-v1",
+     "issued_at": "2026-12-05T00:00:03Z",
+     "input_commitment": "82dee77712a8655afb11682f762cac654bb2e45a3aaf30403c70bd00b7f51d51",
+     "output_commitment": "f34083e1e9600aa50271618b20483d86643348dcc46e340db6ce88a4bc95fc83",
+     "measure_method": "yoriai-measure-v2",
+     "version": "0.14.0"
+    },
+    "leaf_hash": "19def47a59dece3aaa0dc6e1f178eeee28598b4c676e75fa4568e5d56c795c94",
+    "sig": {
+     "alg": "Ed25519",
+     "kid": "ed25519:56475aa75463474c",
+     "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+     "value": "34k7yl+BfIrF5mCjYOYXX7Ahnyq7dquAvLwR0cUm676U70eqwPmNfYZ1elmGn0VggOUWX6zcx4mNVsrHj8pBCw=="
+    },
+    "salt": "4889bc1ca2cf418acece37cccb12bde3",
+    "inclusion": {
+     "size": 4,
+     "path": [
+      "ff2b0bc0c240abd6f8318b13c0045498562804837d6363dfffd1af93ee2e9457",
+      "aae05c311b92a38232efa4929c5066fef5fc169d1d23c846e3e0e866d51a4e6d"
+     ],
+     "head": {
+      "log": "yoriai-log-v1",
+      "size": 4,
+      "root": "a0f67d38b8fe5a88cec1cb66b79970ce888d444971e6316c9044fb1fcf786375",
+      "issued_at": "2026-12-05T00:00:03Z",
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:56475aa75463474c",
+       "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+       "value": "J5Bka9K4/o7T2A5wRKmqlSn1wN3qe4sKIKxN2aGsw4PNI7QaSy425sQGNVaYhkT/fJjQzWTsOWheY4mMpCDTBw=="
+      }
+     }
+    }
+   },
+   "request": {
+    "votes": {
+     "claude": {
+      "q1": "yes",
+      "q2": "no"
+     },
+     "gpt": {
+      "q1": "yes",
+      "q2": "yes"
+     },
+     "grok": {
+      "q1": "no",
+      "q2": "no"
+     }
+    },
+    "witnesses": {
+     "claude": [
+      {
+       "witness": "yoriai-witness-v1",
+       "provider": "anthropic",
+       "attestor": "wss://attestor.reclaimprotocol.org/ws",
+       "claim": {
+        "provider": "http",
+        "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-haiku-5-5\\\",\\\"max_tokens\\\":300,\\\"system\\\":\\\"You answer with JSON only.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Is 7 a prime number? Reply with JSON only: {\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"} or {\\\\\\\"answer\\\\\\\": \\\\\\\"no\\\\\\\"}.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://api.anthropic.com/v1/messages\"}",
+        "owner": "0x7242ac5cac3822f22e7d435288d59b99b63fcaad",
+        "timestampS": 1796375851,
+        "context": "{\"extractedParameters\":{\"body\":\"{\\\"model\\\":\\\"claude-haiku-5-5\\\",\\\"id\\\":\\\"msg_011ChgSAVuvqUEHBTczFBnjm\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"}\\\"}],\\\"container\\\":null,\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"stop_details\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":58,\\\"cache_creation_input_tokens\\\":0,\\\"cache_read_input_tokens\\\":0,\\\"cache_creation\\\":{\\\"ephemeral_5m_input_tokens\\\":0,\\\"ephemeral_1h_input_tokens\\\":0},\\\"output_tokens\\\":12,\\\"output_tokens_details\\\":{\\\"thinking_tokens\\\":0},\\\"service_tier\\\":\\\"standard\\\",\\\"inference_geo\\\":\\\"global\\\",\\\"speed\\\":\\\"standard\\\"},\\\"diagnostics\\\":null}\"},\"providerHash\":\"0x3a98be5c1d8fad37140d5315c85c81a6af8be07640468ed415d6bb02580a77bb\"}",
+        "identifier": "0x666f9c5cf6b1fb8361153df9856090f81f66e61d2e71735d092aa00f11eb548d",
+        "epoch": 1
+       },
+       "signature": "0x5c82cc119a84d75af5542286fda327bddf2222ba3953e54f5d416000d973c02a1026216ae535312d38ae3a9b58627faa6c929d265c4c91eba7158a9ae291bac31b",
+       "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072"
+      }
+     ],
+     "gpt": [
+      {
+       "witness": "yoriai-witness-v1",
+       "provider": "openai",
+       "attestor": "wss://attestor.reclaimprotocol.org/ws",
+       "claim": {
+        "provider": "http",
+        "parameters": "{\"body\":\"{\\\"model\\\":\\\"gpt-5.4-mini\\\",\\\"messages\\\":[{\\\"role\\\":\\\"system\\\",\\\"content\\\":\\\"You answer with JSON only.\\\"},{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Is 7 a prime number? Reply with JSON only: {\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"} or {\\\\\\\"answer\\\\\\\": \\\\\\\"no\\\\\\\"}.\\\"}],\\\"response_format\\\":{\\\"type\\\":\\\"json_object\\\"},\\\"max_completion_tokens\\\":2000}\",\"headers\":{\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://api.openai.com/v1/chat/completions\"}",
+        "owner": "0x7242ac5cac3822f22e7d435288d59b99b63fcaad",
+        "timestampS": 1796375856,
+        "context": "{\"extractedParameters\":{\"body\":\"{\\n  \\\"id\\\": \\\"chatcmpl-ErJi3gYSxZ9P3Z1EgRDeqWWE7lbQN\\\",\\n  \\\"object\\\": \\\"chat.completion\\\",\\n  \\\"created\\\": 1796375855,\\n  \\\"model\\\": \\\"gpt-5.4-mini-2026-03-17\\\",\\n  \\\"choices\\\": [\\n    {\\n      \\\"index\\\": 0,\\n      \\\"message\\\": {\\n        \\\"role\\\": \\\"assistant\\\",\\n        \\\"content\\\": \\\"{\\\\\\\"answer\\\\\\\":\\\\\\\"yes\\\\\\\"}\\\",\\n        \\\"refusal\\\": null,\\n        \\\"annotations\\\": []\\n      },\\n      \\\"finish_reason\\\": \\\"stop\\\"\\n    }\\n  ],\\n  \\\"usage\\\": {\\n    \\\"prompt_tokens\\\": 42,\\n    \\\"completion_tokens\\\": 11,\\n    \\\"total_tokens\\\": 53,\\n    \\\"prompt_tokens_details\\\": {\\n      \\\"cached_tokens\\\": 0,\\n      \\\"audio_tokens\\\": 0\\n    },\\n    \\\"completion_tokens_details\\\": {\\n      \\\"reasoning_tokens\\\": 0,\\n      \\\"audio_tokens\\\": 0,\\n      \\\"accepted_prediction_tokens\\\": 0,\\n      \\\"rejected_prediction_tokens\\\": 0\\n    }\\n  },\\n  \\\"service_tier\\\": \\\"default\\\",\\n  \\\"system_fingerprint\\\": null\\n}\\n\"},\"providerHash\":\"0x7259e722f4f605dd0a446e4aa3b0dde5f604a18231ba107d3b2c45edd87ecad2\"}",
+        "identifier": "0xd263598924144243a6388b0dbaa7d27d145db20f526a4cfd7ff332cd60de94e7",
+        "epoch": 1
+       },
+       "signature": "0x8a259ad3725029a158d70d1dad1c76bcf93aecb83ab11f4baad64b3f65b49a0611ed740e6aac8865bb1ea224b700fe34a110206af5691e985b8dc5c69a6b549f1c",
+       "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072"
+      },
+      {
+       "witness": "yoriai-witness-v1",
+       "provider": "xai",
+       "attestor": "wss://attestor.reclaimprotocol.org/ws",
+       "claim": {
+        "provider": "http",
+        "parameters": "{\"body\":\"{\\\"model\\\":\\\"grok-4.7\\\",\\\"messages\\\":[{\\\"role\\\":\\\"system\\\",\\\"content\\\":\\\"You answer with JSON only.\\\"},{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Is 7 a prime number? Reply with JSON only: {\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"} or {\\\\\\\"answer\\\\\\\": \\\\\\\"no\\\\\\\"}.\\\"}],\\\"response_format\\\":{\\\"type\\\":\\\"json_object\\\"},\\\"max_tokens\\\":2000}\",\"headers\":{\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://api.x.ai/v1/chat/completions\"}",
+        "owner": "0x7242ac5cac3822f22e7d435288d59b99b63fcaad",
+        "timestampS": 1796375862,
+        "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"1029b2bc-8396-91d3-9efd-61e38e910ce4\\\",\\\"object\\\":\\\"chat.completion\\\",\\\"created\\\":1796375861,\\\"model\\\":\\\"grok-4.7\\\",\\\"choices\\\":[{\\\"index\\\":0,\\\"message\\\":{\\\"role\\\":\\\"assistant\\\",\\\"content\\\":\\\"{\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"}\\\",\\\"refusal\\\":null},\\\"finish_reason\\\":\\\"stop\\\"}],\\\"usage\\\":{\\\"prompt_tokens\\\":1270,\\\"completion_tokens\\\":6,\\\"total_tokens\\\":1381,\\\"prompt_tokens_details\\\":{\\\"text_tokens\\\":1270,\\\"audio_tokens\\\":0,\\\"image_tokens\\\":0,\\\"cached_tokens\\\":1152},\\\"completion_tokens_details\\\":{\\\"reasoning_tokens\\\":105,\\\"audio_tokens\\\":0,\\\"accepted_prediction_tokens\\\":0,\\\"rejected_prediction_tokens\\\":0},\\\"num_sources_used\\\":0,\\\"cost_in_usd_ticks\\\":14780000},\\\"system_fingerprint\\\":\\\"fp_b507827d1c19f448\\\",\\\"service_tier\\\":\\\"default\\\"}\"},\"providerHash\":\"0xb5276292ed5c75a7326f28eb9a53a9f9ebb13076acf030f3c4686639b064be5c\"}",
+        "identifier": "0x1a17a8175fbcb5e3483e07363732422642a2259fce75feb5e6f354d8aa8de5fb",
+        "epoch": 1
+       },
+       "signature": "0x54642ec1c6153b9b9b97cb8904a7eab00e74112348ab78915358183980b0e01d3276111af41164d010e920a681cb5335dbe3328fb41c16b271e479bdd4d568911b",
+       "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072"
+      }
+     ]
+    },
+    "receipt": true
+   },
+   "answer": {
+    "voters": 3,
+    "questions": 2,
+    "effective_voters": "1.800",
+    "mean_pairwise_agreement": "0.333",
+    "shuffle_baseline": {
+     "mean": "1.800",
+     "p2_5": "1.800",
+     "p97_5": "1.800",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "1.530",
+     "p2_5": "1.000",
+     "p97_5": "1.800",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.800",
+    "abstain_rate": "0.000",
+    "reading": "1.800 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.800 (95% range 1.800 to 1.800). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.530 (95% range 1.000 to 1.800); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "q1": {
+      "counts": {
+       "no": 1,
+       "yes": 2
+      },
+      "outcome": "yes"
+     },
+     "q2": {
+      "counts": {
+       "no": 2,
+       "yes": 1
+      },
+      "outcome": "no"
+     }
+    },
+    "seed": "yoriai-mcp|a291ced9ec256f196242a8ad3ab579155555b1d08d099ae116e4373181573c60",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "tool": "YORIAI 0.14.0 (株式会社八工門)",
+    "witness": {
+     "method": "yoriai-witness-v1",
+     "witnessed_voters": 0,
+     "voters_with_records": 2,
+     "voters": {
+      "claude": {
+       "records": [
+        {
+         "provider": "anthropic",
+         "held": true,
+         "failed": [],
+         "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072",
+         "model_requested": "claude-haiku-5-5",
+         "model_reported": "claude-haiku-5-5",
+         "reply_id": "msg_011ChgSAVuvqUEHBTczFBnjm"
+        }
+       ],
+       "questions": 2,
+       "matched": 0,
+       "differ": [],
+       "missing": [
+        "q1",
+        "q2"
+       ],
+       "witnessed": false
+      },
+      "gpt": {
+       "records": [
+        {
+         "provider": "openai",
+         "held": true,
+         "failed": [],
+         "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072",
+         "model_requested": "gpt-5.4-mini",
+         "model_reported": "gpt-5.4-mini-2026-03-17",
+         "reply_id": "chatcmpl-ErJi3gYSxZ9P3Z1EgRDeqWWE7lbQN"
+        },
+        {
+         "provider": "xai",
+         "held": true,
+         "failed": [],
+         "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072",
+         "model_requested": "grok-4.7",
+         "model_reported": "grok-4.7",
+         "reply_id": "1029b2bc-8396-91d3-9efd-61e38e910ce4"
+        }
+       ],
+       "questions": 2,
+       "matched": 0,
+       "differ": [],
+       "missing": [
+        "q1",
+        "q2"
+       ],
+       "witnessed": false
+      }
+     }
+    }
+   },
+   "key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+   "expect": [
+    [
+     "format",
+     true
+    ],
+    [
+     "receipt signature",
+     true
+    ],
+    [
+     "leaf hash",
+     true
+    ],
+    [
+     "head signature",
+     true
+    ],
+    [
+     "inclusion",
+     true
+    ],
+    [
+     "input commitment",
+     true
+    ],
+    [
+     "output commitment",
+     true
+    ],
+    [
+     "answer recomputed",
+     true
+    ],
+    [
+     "witness recomputed",
+     false
+    ]
+   ],
+   "attestors": [
+    "0x1111111111111111111111111111111111111111"
+   ]
   }
  ],
  "ots": {

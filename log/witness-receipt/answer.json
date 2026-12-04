@@ -1,0 +1,180 @@
+{
+ "voters": 4,
+ "questions": 3,
+ "effective_voters": "1.000",
+ "mean_pairwise_agreement": "1.000",
+ "shuffle_baseline": {
+  "mean": "1.875",
+  "p2_5": "1.000",
+  "p97_5": "2.250",
+  "draws": 2000
+ },
+ "item_baseline": {
+  "mean": "1.000",
+  "p2_5": "1.000",
+  "p97_5": "1.000",
+  "draws": 2000
+ },
+ "effective_voters_answered": "1.000",
+ "abstain_rate": "0.000",
+ "reading": "1.000 of 4 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.875 (95% range 1.000 to 2.250). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.000 (95% range 1.000 to 1.000); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+ "tally": {
+  "q1": {
+   "counts": {
+    "yes": 4
+   },
+   "outcome": "yes"
+  },
+  "q2": {
+   "counts": {
+    "no": 4
+   },
+   "outcome": "no"
+  },
+  "q3": {
+   "counts": {
+    "yes": 4
+   },
+   "outcome": "yes"
+  }
+ },
+ "seed": "yoriai-mcp|5818a103d1e2297ca4d390b468e7e93f011c536ce89d083bd2dc82b4f4b63085",
+ "measure_method": "yoriai-measure-v2",
+ "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+ "tool": "YORIAI 0.16.0 (株式会社八工門)",
+ "witness": {
+  "method": "yoriai-witness-v1",
+  "witnessed_voters": 4,
+  "voters_with_records": 4,
+  "voters": {
+   "A1.r1": {
+    "records": [
+     {
+      "provider": "anthropic",
+      "held": true,
+      "failed": [],
+      "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072",
+      "model_requested": "claude-sonnet-5-5",
+      "model_reported": "claude-sonnet-5-5",
+      "reply_id": "msg_011ChgWETrEpkSsYXJboh4i2"
+     }
+    ],
+    "questions": 3,
+    "matched": 3,
+    "differ": [],
+    "missing": [],
+    "witnessed": true
+   },
+   "A2.r1": {
+    "records": [
+     {
+      "provider": "openai",
+      "held": true,
+      "failed": [],
+      "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072",
+      "model_requested": "gpt-5.5",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "reply_id": "chatcmpl-ErKXcqgjgzXhcbpRqYNalTCE98kvF"
+     }
+    ],
+    "questions": 3,
+    "matched": 3,
+    "differ": [],
+    "missing": [],
+    "witnessed": true
+   },
+   "A3.r1": {
+    "records": [
+     {
+      "provider": "gemini",
+      "held": true,
+      "failed": [],
+      "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072",
+      "model_requested": "models/gemini-3.1-pro-preview",
+      "model_reported": "gemini-3.1-pro-preview",
+      "reply_id": "q5ESa6bvGN3M694PpILckQI"
+     }
+    ],
+    "questions": 3,
+    "matched": 3,
+    "differ": [],
+    "missing": [],
+    "witnessed": true
+   },
+   "A4.r1": {
+    "records": [
+     {
+      "provider": "xai",
+      "held": true,
+      "failed": [],
+      "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072",
+      "model_requested": "grok-4.7",
+      "model_reported": "grok-4.7",
+      "reply_id": "121c1784-bdf8-4ccd-9111-6c94e92fe06c"
+     }
+    ],
+    "questions": 3,
+    "matched": 3,
+    "differ": [],
+    "missing": [],
+    "witnessed": true
+   }
+  }
+ },
+ "receipt": {
+  "log": "yoriai-log-v1",
+  "index": 2,
+  "body": {
+   "log": "yoriai-log-v1",
+   "issued_at": "2026-12-04T10:11:31Z",
+   "input_commitment": "0b5c01a1546edc96f51beaf75ee81f1139e84bd1c103625e705e8fa139aa41d2",
+   "output_commitment": "db9398276341c5cc384d9da1b9772899b982c9e6c37d0dcc6b6395621dccb44a",
+   "measure_method": "yoriai-measure-v2",
+   "version": "0.16.0",
+   "after_block": {
+    "height": 978738,
+    "hash": "00000000000000000000e8833ea7db0d5a6ebbc0f7b133096904e16f6f9ca326"
+   }
+  },
+  "leaf_hash": "8922cf8a8b2bf9b35f2ebd46df5792b966df572ed00224611c19105ff91e4492",
+  "sig": {
+   "alg": "Ed25519",
+   "kid": "ed25519:f1a206c92f5c0b64",
+   "public_key": "7EHsrPGA5MbFbHzJ//Xqjrfizo6x7+QOy/offbDvntc=",
+   "value": "/kZiRC9kVoLxRixe/FhV5cGv4JF6wD01QNuzmpE+hiAny8N0s7aYZE6Igc01kLtwVjY35deh6Hiw/y/VgYBaCA=="
+  },
+  "salt": "e9db758a94f54cfcd0a51aba0087583b",
+  "inclusion": {
+   "size": 3,
+   "path": [
+    "1daff88bc6325746a582eebd73bcd5de13bbf131cc037bdc16827f79de089045"
+   ],
+   "head": {
+    "log": "yoriai-log-v1",
+    "size": 3,
+    "root": "8f2c12e262c0ad60713115d17b04892e7d24b4a19d2174f0554912895a02105a",
+    "issued_at": "2026-12-04T10:11:31Z",
+    "sig": {
+     "alg": "Ed25519",
+     "kid": "ed25519:f1a206c92f5c0b64",
+     "public_key": "7EHsrPGA5MbFbHzJ//Xqjrfizo6x7+QOy/offbDvntc=",
+     "value": "Py/KSFT8wp6n73QjYT+YSPja+r3rQ9q6kJccsGxQMoiq6USGbchyCZhdxTAfWRA87xZbcaXkidif7xG5F58SCQ=="
+    }
+   }
+  },
+  "anchor": {
+   "digest": "c5abc8b86e611343aad362fee00b1e226f0864ee87b7d84fd59150d8a6f00a5c",
+   "ots": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIxavIuG5hE0Oq02L+4AseIm8IZO6Ht9hP1ZFQ2KbwClz/8Ahi6FON3PpJ+QjwIGlt2g20/PNRLRyFFT3U2K3GRTExfG3UvTVJNSGKcc0qCPAQ8z3OLTMb/zqVqOFjVN/RuQjxIKEkytGDJvzDq0U/y4LSzcZeRqWKcnuRjsfRfvzaAdVJCPEEaxKR1fAIvPxZQ2cNViYAg9/jDS75DI4sK2h0dHBzOi8vYm9iLmJ0Yy5jYWxlbmRhci5vcGVudGltZXN0YW1wcy5vcmf/8BCIiaYwZgE0JN4qxoc7Zjv5CPAgslgAmEvlgWWvWKDBdg6FbwB3DlWnZbHeuJiFUYyxsTsI8SC40TQEznNuKAcWgzPbqefiYadHJKzKu9KM0N1q75u7oQjxIMft3cPkeX4jbpHiLb39BjI92ywpSV1JqOHU0uAlqpqtCPEgpqxkNVbQral4M1UtLE9tm37Xzg8ZqxznJQ1Y05tJFh4I8CCUbt5dqcYvYqxcsLmCbcuIg28d8c6pUBerJ46n8/eyaQjxBGsSkdbwCKFKDEGYX1MYAIPf4w0u+QyOIyJodHRwczovL2J0Yy5jYWxlbmRhci5jYXRhbGxheHkuY29t//AIwG4aWM7DeWQI8SAIxyIafIAnBCMQVXo0qUvyr7qzf5JOpYpGxSyO0FENrgjwEPN57ogw+NkO7zExggJYUyMI8SC1SdHlz99nPSceMY7nv+3obbpotZMMDFwAUp4wuDVPeAjwINVWqfzC4QQG20AEh91fV6AVhH0mu40y9wOq+IVSnw8SCPEEaxKR1fAIs44mYmIzGgQAg9/jDS75DI4uLWh0dHBzOi8vYWxpY2UuYnRjLmNhbGVuZGFyLm9wZW50aW1lc3RhbXBzLm9yZ/AQy9pSdRZuLvqyN0/eLqmX6AjwIG2/aD40P6oZTz+MIQhxfEXRsqiXvjGa5VIfj8TGpTqDCPAgEHvIMNzHMkQQSBwuVoncPRYaS0qHXP1MYWb9vJ7NWtYI8SDhfuMN1Cp3doCP3VR5j0XLcFBpPtzzXg+qQcHIDzjiDAjwIE6eTEO/xdgxCQzh1m5OBaHsvzPUJbxsze9Mpt1+TzPdCPEEaxKR1vAIVpEbdQW3Ue8Ag9/jDS75DI4pKGh0dHBzOi8vZmlubmV5LmNhbGVuZGFyLmV0ZXJuaXR5d2FsbC5jb20=",
+   "calendars": [
+    "a.pool.opentimestamps.org",
+    "b.pool.opentimestamps.org",
+    "a.pool.eternitywall.com",
+    "ots.btc.catallaxy.com"
+   ]
+  },
+  "check": {
+   "verify": "Keep this whole answer as answer.json and what you sent as request.json, then: python3 python/yoriai_log.py verify answer.json --request request.json --live https://yoriai-ai.com (code: https://github.com/ogasurfproject-jpg/yoriai). It checks the signatures, the commitments, the answer computed again from the request, that the log still holds the entry, the head's anchor in Bitcoin and the block the entry was made after.",
+   "note": "The log keeps only salted hashes of the request and the answer. The salt is here and nowhere else, so keep this receipt. The anchor is pending until the calendars put it in Bitcoin, within hours; the verifier completes it by asking them."
+  }
+ }
+}

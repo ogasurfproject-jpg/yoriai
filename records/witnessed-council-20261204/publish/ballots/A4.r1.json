@@ -1,0 +1,34 @@
+{
+  "payload": {
+    "agent_id": "A4",
+    "definition_sha256": "1b3c71040651f6c7f2bb0719f65ecbc26b23d467b8f47eab3efdc01fe7fd5f83",
+    "election_id": "yoriai-20261204-3a3faa00",
+    "issued_at": "2026-12-04T10:10:58Z",
+    "model_reported": "grok-4.7",
+    "model_requested": "grok-4.7",
+    "note": "Straightforward factual checks.",
+    "panel": "panel",
+    "provider": "xai",
+    "raw_response_sha256": "4357e3a179b1ef2a3e7b017077518b6573fb3fb87053399af8af933817bac502",
+    "reasons": {
+      "q1": "Water is H2O, hydrogen and oxygen.",
+      "q2": "Earth is larger than the Moon.",
+      "q3": "Paris is France's capital."
+    },
+    "round": 1,
+    "schema": "yoriai-ballot-v1",
+    "simulated": false,
+    "user_prompt_sha256": "4f94d9e8345b1b7cdca07995b899c03cf3445ddd9b20a02c0a662d1692d5a017",
+    "votes": {
+      "q1": "yes",
+      "q2": "no",
+      "q3": "yes"
+    }
+  },
+  "sig": {
+    "alg": "Ed25519",
+    "kid": "ed25519:651ddb44c0879290",
+    "public_key": "TLhpcWI3mrUYX5SnxB7onAN5TwaYqtoPdyavbVINfjA=",
+    "value": "6lbANRICdoPMQ7eRZ0HyjWhdqy2qyz9cdcBI78KalxmbDbVMQEZHgiwdKmnenGQXoeAz2Lqnal5fJg1ztn79Cw=="
+  }
+}

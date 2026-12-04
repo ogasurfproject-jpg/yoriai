@@ -73,6 +73,8 @@ python3 python/yoriai_log.py verify answer.json --request request.json --live ht
 
 The log is at [yoriai-ai.com/log](https://yoriai-ai.com/log), its key is pinned in [`log/key.json`](log/key.json), and [`LOG.md`](LOG.md) specifies it (`yoriai-log-v1`). Its first entry is the receipt in [`log/first-receipt/`](log/first-receipt/), taken by the deploy's own check on 2026-12-04; the command above, with `log/first-receipt/answer.json` and `log/first-receipt/request.json`, checks it against the live log.
 
+**With witness records.** Add `"witnesses": {"<voter>": [<record>, ...]}`, the records of the calls that gave the votes ([`WITNESS.md`](WITNESS.md)), and the answer also says, voter by voter, whether every record is a reply its provider sent, signed by a pinned attestor, and whether every vote is the one in that signed reply (`witness`). With a receipt, the records and that report are committed too. The receipt in [`log/witness-receipt/`](log/witness-receipt/) is the first: the four votes of a witnessed council of Anthropic, OpenAI, Google and xAI models, all four witnessed.
+
 **From a table of labels.** Judge outputs usually arrive one row per judgement. Fold the rows into `votes` (from the repository root):
 
 ```python
@@ -99,7 +101,7 @@ python3 python/yoriai_witness.py check witness/first-run/witness_anthropic.json 
 # WITNESS_VERIFIED anthropic said model claude-haiku-5-5 (reply msg_011ChgSAVuvqUEHBTczFBnjm)
 ```
 
-The first three records, from Anthropic, OpenAI and xAI on 2026-12-04, are in [`witness/first-run/`](witness/first-run/). They were signed by Reclaim Protocol's public attestor, whose address is pinned in [`witness/attestors.json`](witness/attestors.json), and Reclaim's own code agrees on every signature. What remains to be trusted is that the attestor does not side with YORIAI, and the provider's own word for which model it ran; section 8 of WITNESS.md lists everything a witness rests on. A council can be run with every call witnessed; its signed record then says so, and `python/yoriai_verify.py` checks every counted reply against its witness (WITNESS.md, section 9).
+The first three records, from Anthropic, OpenAI and xAI on 2026-12-04, are in [`witness/first-run/`](witness/first-run/). They were signed by Reclaim Protocol's public attestor, whose address is pinned in [`witness/attestors.json`](witness/attestors.json), and Reclaim's own code agrees on every signature. What remains to be trusted is that the attestor does not side with YORIAI, and the provider's own word for which model it ran; section 8 of WITNESS.md lists everything a witness rests on. A council can be run with every call witnessed; its signed record then says so, and `python/yoriai_verify.py` checks every counted reply against its witness (WITNESS.md, section 9). The first, with one model each from Anthropic, OpenAI, Google and xAI, is in [`records/witnessed-council-20261204/`](records/witnessed-council-20261204/). The measurement service takes the records with the votes, as `witnesses`, and reports for each voter whether every record holds and every vote is the one in a signed reply; with a receipt, that report is committed in the log and computed again by `python/yoriai_log.py` (WITNESS.md, section 10).
 
 ## Recompute Issue 1 yourself
 
@@ -136,16 +138,16 @@ python3 python/yoriai_compare.py check --out records/compare-chaosnli-mnli-60-st
 
 ## Implement it
 
-[`SPEC.md`](SPEC.md) fixes the computation (`yoriai-measure-v2`) so every language gets the same digits: left-to-right sums, a SHA-256 counter-mode random stream for the two baselines, and exact three-decimal formatting. [`vectors/measure-v2.json`](vectors/measure-v2.json) holds 111 conformance vectors, 41 with known answers, 16 with a reference group, and two that fix how choices with spaces compare (exactly as written). On 2026-12-04 both reference implementations gave the same output as the live service on all 111 (YORIAI 0.15.0, which runs `js/measure.js` itself), the reading included; the six inputs the service refuses come back as HTTP 400 with the same error.
+[`SPEC.md`](SPEC.md) fixes the computation (`yoriai-measure-v2`) so every language gets the same digits: left-to-right sums, a SHA-256 counter-mode random stream for the two baselines, and exact three-decimal formatting. [`vectors/measure-v2.json`](vectors/measure-v2.json) holds 111 conformance vectors, 41 with known answers, 16 with a reference group, and two that fix how choices with spaces compare (exactly as written). On 2026-12-04 both reference implementations gave the same output as the live service on all 111 (YORIAI 0.15.0, and again after YORIAI 0.16.0 went live; the service runs `js/measure.js` itself), the reading included; the six inputs the service refuses come back as HTTP 400 with the same error.
 
 ```bash
 python3 vectors/check_python.py     # VECTORS_PASS
 node vectors/check_js.mjs           # VECTORS_PASS
 ```
 
-[`LOG.md`](LOG.md) fixes the receipts and the measurement log (`yoriai-log-v1`) the same way. [`vectors/log-v1.json`](vectors/log-v1.json) holds its 421 checks, and the same two commands run them: canonical bytes, commitments, every tree, inclusion and consistency proof up to 13 entries, 15 receipts, valid and altered, with the verdict of each check, and OpenTimestamps proofs read, joined and completed.
+[`LOG.md`](LOG.md) fixes the receipts and the measurement log (`yoriai-log-v1`) the same way. [`vectors/log-v1.json`](vectors/log-v1.json) holds its 424 checks, and the same two commands run them: canonical bytes, commitments, every tree, inclusion and consistency proof up to 13 entries, 18 receipts, valid and altered, with the verdict of each check, and OpenTimestamps proofs read, joined and completed.
 
-[`WITNESS.md`](WITNESS.md) fixes the witness records (`yoriai-witness-v1`). [`vectors/witness-v1.json`](vectors/witness-v1.json) holds 49 checks, also run by the same two commands: Keccak-256, signer recovery and canonical JSON against outside oracles, and 31 records (three real ones signed by Reclaim's attestor, six made against a test attestor, twenty-two with one thing changed) with the verdict of every check.
+[`WITNESS.md`](WITNESS.md) fixes the witness records (`yoriai-witness-v1`). [`vectors/witness-v1.json`](vectors/witness-v1.json) holds 60 checks, also run by the same two commands: Keccak-256, signer recovery and canonical JSON against outside oracles, 35 records (seven real ones signed by Reclaim's attestor, six made against a test attestor, twenty-two with one thing changed) with the verdict of every check, and seven reports on witnessed votes. `vectors/check_python.py` also checks the witnessed council record of [`records/witnessed-council-20261204/`](records/witnessed-council-20261204/) from end to end.
 
 If you write an implementation in another language and it passes the vectors, open an issue and we will list it. Sections 9a and 9b of the spec describe the index of an issue and the comparisons with known answers.
 
@@ -172,6 +174,7 @@ Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evalua
 | `python/yoriai_log.py`, `js/log.js` | receipts: check a receipt, its inclusion, the log's consistency, its anchor in Bitcoin and the answer itself (Python); the log as yoriai-ai.com keeps it (JavaScript) |
 | `log/key.json` | the measurement log's public key |
 | `log/first-receipt/` | the log's first entry: the request, and the answer with its receipt |
+| `log/witness-receipt/` | a receipt for witnessed votes: the request with its witness records, and the answer with the service's report on them |
 | `WITNESS.md` | witness records: which model answered, checked against the provider's own TLS answer (`yoriai-witness-v1`) |
 | `python/yoriai_witness.py`, `js/witness.js` | check a witness record (Python standard library; JavaScript without dependencies) |
 | `witness/` | the caller that asks a model through the attestor (`yoriai_witness.mjs`), the pinned attestors, and the first records |
@@ -186,6 +189,7 @@ Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evalua
 | `index/2027-01-en-forecast/` | Issue 2: the models' forecast of the people's answers, fixed in advance and sealed until Issue 2 |
 | `index/check_prereg.py` | checks that every issue's questions still have their preregistered SHA-256 |
 | `records/compare-chaosnli-mnli-60-std/` | the ChaosNLI-MNLI council record and its signed comparison with Kohli 2026 |
+| `records/witnessed-council-20261204/` | the first witnessed council: four models from four companies, every counted reply checked against its provider's TLS answer |
 | `anchors/` | OpenTimestamps proofs (Bitcoin) of Issue 1's keys, definition and result, of Issue 2's questions, the people's ballot settings and commitments, and the sealed forecast of the people's answers, and of the ChaosNLI record's keys and results |
 
 The service that runs councils (choosing the models, putting the questions, collecting and signing the replies) is operated by Yakumo Co., Ltd. and is not part of this repository. Everything needed to check its output is.
@@ -212,7 +216,7 @@ ChaosNLI-MNLI の 60 組では、Kohli(2026)の聞き方にできるだけ合わ
 
 `"receipt": true` を付けて測ると(MCP では `measure_with_receipt`)、答えに受領証が付き、測った記録が公開の測定台帳([yoriai-ai.com/log](https://yoriai-ai.com/log)、`yoriai-log-v1`)に 1 件として載ります。台帳に残るのは、送った内容と答えの塩つきハッシュ、方式、版、時刻だけで、票も数字も残りません。受領証には、その 1 件が台帳の署名つきの頭(Certificate Transparency と同じ Merkle 木)に入っている証明と、その頭を Bitcoin に刻んだ錨(OpenTimestamps)が付きます。送った内容と答えと受領証があれば、誰でも、寄合を信じなくても、`python/yoriai_log.py` で次のことを確かめられます。その測定を寄合が行ったこと。答えが送った内容に対して仕様どおり 1 桁まで正しいこと(参照実装で計算し直します)。測ったのが、ある Bitcoin のブロックより後で、別のブロックより前であること。その後台帳が書き換えられていないこと。決め方は [`LOG.md`](LOG.md)、台帳の公開鍵は [`log/key.json`](log/key.json) にあります。
 
-「どの AI の返事か」も確かめられるようにしました(2026-12-04)。AI の提供会社は返事に署名しないので、これまでは合議の記録だけでは、どのモデルの返事かを証明できませんでした。寄合は、提供会社への問い合わせを、TLS の通信の中にいる第三者(attestor、今は Reclaim Protocol の公開のもの)を通して行えるようにしました。attestor は暗号化されたままの通信を中継して自分でも控え、相手が本物の提供会社であることを証明書で確かめ、問い(API の鍵は attestor にも見えません)と返事の全文に署名します。返事の中には、提供会社自身が書いた、答えたモデルの名前が入っています。記録があれば誰でも、寄合を信じなくても、`python/yoriai_witness.py` でその返事が提供会社の TLS の応答そのものであることを確かめられます。最初の 3 件(Anthropic、OpenAI、xAI)は `witness/first-run/` にあります。残る前提は、attestor が寄合の側に付かないことと、提供会社が名乗ったモデルを実際に動かしたこと(外からは確かめられません)で、[`WITNESS.md`](WITNESS.md) の 8 節に書きました。
+「どの AI の返事か」も確かめられるようにしました(2026-12-04)。AI の提供会社は返事に署名しないので、これまでは合議の記録だけでは、どのモデルの返事かを証明できませんでした。寄合は、提供会社への問い合わせを、TLS の通信の中にいる第三者(attestor、今は Reclaim Protocol の公開のもの)を通して行えるようにしました。attestor は暗号化されたままの通信を中継して自分でも控え、相手が本物の提供会社であることを証明書で確かめ、問い(API の鍵は attestor にも見えません)と返事の全文に署名します。返事の中には、提供会社自身が書いた、答えたモデルの名前が入っています。記録があれば誰でも、寄合を信じなくても、`python/yoriai_witness.py` でその返事が提供会社の TLS の応答そのものであることを確かめられます。最初の 3 件(Anthropic、OpenAI、xAI)は `witness/first-run/` にあります。同じ日に、4 社(Anthropic、OpenAI、Google、xAI)から 1 体ずつの合議を、数えた返事をすべて attestor を通して行い、その署名つきの記録を `records/witnessed-council-20261204/` に置きました(`python/yoriai_verify.py` で確かめられます)。測る口も 0.16.0 から、票と一緒にその記録(`witnesses`)を受け取り、記録が本物か、票が署名された返事の中の票と同じかを、票を出した AI ごとに返します。受領証を付けると、記録とその判定も台帳に約束されます。その受領証の例が `log/witness-receipt/` です。残る前提は、attestor が寄合の側に付かないことと、提供会社が名乗ったモデルを実際に動かしたこと(外からは確かめられません)で、[`WITNESS.md`](WITNESS.md) の 8 節に書きました。
 
 ## License
 

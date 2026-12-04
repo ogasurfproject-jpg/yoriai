@@ -56,7 +56,11 @@ def run():
             bad.append("nodes consistency %d/%d" % (c["first"], c["second"]))
     for c in doc["receipts"]:
         total += 1
-        got = [[n, ok] for n, ok, _ in yl.check_receipt(c["receipt"], c["key"], c["request"], c["answer"])]
+        att = c.get("attestors")
+        if att == "real":
+            import yoriai_witness as yw
+            att = yw.load_attestors(os.path.join(HERE, "..", "witness", "attestors.json"))
+        got = [[n, ok] for n, ok, _ in yl.check_receipt(c["receipt"], c["key"], c["request"], c["answer"], None, att)]
         if got != c["expect"]:
             bad.append("receipt: " + c["name"])
     # OpenTimestamps: real proofs read and written again, calendars' answers joined, a proof completed by the calendars

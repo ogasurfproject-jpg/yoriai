@@ -1,0 +1,49 @@
+{
+  "agent_id": "A4",
+  "attempts": [
+    {
+      "at": "2026-12-04T10:10:58Z",
+      "error": null,
+      "http_status": 200,
+      "text_sha256": "4357e3a179b1ef2a3e7b017077518b6573fb3fb87053399af8af933817bac502",
+      "usage": {
+        "input": 1489,
+        "output": 75,
+        "provider": {
+          "completion_tokens": 75,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 93,
+            "rejected_prediction_tokens": 0
+          },
+          "cost_in_usd_ticks": 22580000,
+          "num_sources_used": 0,
+          "prompt_tokens": 1489,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 1152,
+            "image_tokens": 0,
+            "text_tokens": 1489
+          },
+          "total_tokens": 1657
+        },
+        "reasoning": 93
+      },
+      "user_sha256": "4f94d9e8345b1b7cdca07995b899c03cf3445ddd9b20a02c0a662d1692d5a017",
+      "witness": "A4.r1.a1.bae16a.json"
+    }
+  ],
+  "final_text": "{\"votes\": {\"q1\": \"yes\", \"q2\": \"no\", \"q3\": \"yes\"}, \"reasons\": {\"q1\": \"Water is H2O, hydrogen and oxygen.\", \"q2\": \"Earth is larger than the Moon.\", \"q3\": \"Paris is France's capital.\"}, \"note\": \"Straightforward factual checks.\"}",
+  "finished_at": "2026-12-04T10:10:58Z",
+  "model_reported": "grok-4.7",
+  "model_requested": "grok-4.7",
+  "panel": "panel",
+  "parse_error": null,
+  "provider": "xai",
+  "round": 1,
+  "simulated": false,
+  "started_at": "2026-12-04T10:10:54Z",
+  "system_prompt": "You are an independent judge. Answer from your own knowledge.\nYou are one member of a council. You cannot see the other members' votes. Choose exactly one of the options for every question. There is no option to abstain.",
+  "user_prompt_sha256": "4f94d9e8345b1b7cdca07995b899c03cf3445ddd9b20a02c0a662d1692d5a017"
+}

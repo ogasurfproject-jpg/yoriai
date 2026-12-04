@@ -1,0 +1,40 @@
+{
+  "context": "",
+  "critical": false,
+  "item_noun": "question",
+  "items": [
+    {
+      "id": "q1",
+      "text": "Water is made of hydrogen and oxygen."
+    },
+    {
+      "id": "q2",
+      "text": "The Moon is larger than the Earth."
+    },
+    {
+      "id": "q3",
+      "text": "Paris is the capital of France."
+    }
+  ],
+  "lang": "en",
+  "limits": [
+    "Three easy questions, to show the witnessed record end to end; the numbers say nothing about the models."
+  ],
+  "options": [
+    {
+      "desc": "The statement is true",
+      "id": "yes",
+      "label": "yes"
+    },
+    {
+      "desc": "The statement is false",
+      "id": "no",
+      "label": "no"
+    }
+  ],
+  "purpose": "Show a council whose every reply is witnessed: answer each question with yes or no.",
+  "reason_chars": 60,
+  "role_prompt": "You are an independent judge. Answer from your own knowledge.",
+  "schema": "yoriai-election-v1",
+  "title": "Witnessed council sample"
+}

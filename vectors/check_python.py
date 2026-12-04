@@ -22,6 +22,10 @@ print("python log: %d of %d vectors match" % (log_total - len(log_bad), log_tota
 import check_witness_python  # noqa: E402  which model answered (yoriai-witness-v1)
 wit_total, wit_bad = check_witness_python.run()
 print("python witness: %d of %d vectors match" % (wit_total - len(wit_bad), wit_total))
-failed = bad or log_bad or wit_bad
-print("VECTORS_PASS" if not failed else "VECTORS_FAIL %s %s %s" % (bad[:10], log_bad[:10], wit_bad[:10]))
+import yoriai_verify  # noqa: E402  the witnessed council record, checked from end to end
+rec_ok = yoriai_verify.verify_dir(os.path.join(HERE, "..", "records", "witnessed-council-20261204", "publish"), quiet=True,
+                                  attestors_file=os.path.join(HERE, "..", "witness", "attestors.json"))
+print("python record: records/witnessed-council-20261204 %s" % ("verifies" if rec_ok else "DOES NOT VERIFY"))
+failed = bad or log_bad or wit_bad or not rec_ok
+print("VECTORS_PASS" if not failed else "VECTORS_FAIL %s %s %s %s" % (bad[:10], log_bad[:10], wit_bad[:10], "" if rec_ok else "record"))
 sys.exit(1 if failed else 0)

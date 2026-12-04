@@ -215,7 +215,8 @@ def build_index(pub):
     ib = item_baseline(rows, defn, "yoriai-index-v2|" + R["election_id"]) if v2 else None
     qb = question_bootstrap(rows, defn, "yoriai-index-v3|" + R["election_id"]) if v2 else None
     cells = [rows[k][i] for k in range(len(rows)) for i in ids]
-    return {
+    witnessed = {"witness": R["witness"]} if R.get("witness") else {}
+    return {**witnessed,
         "schema": "yoriai-index-v3", "election_id": R["election_id"], "title": defn["title"], "sealed_at": R["sealed_at"],
         "measure_method": R.get("measure_method"), "rounds": R["rounds"],
         "providers": sorted(set(roster[a]["provider"] for a in agents)), "voters": len(agents),
@@ -280,6 +281,11 @@ def show(v):
 CORRECTIONS = {
     "2026-12": "第 1 号の告知(2026-12-01)で、6.184 を「それぞれが自分で考えていたら約 6 人分」と書いたのは誤りでした。6.184 は、各モデルが自分の答えの配分のまま問いの中身と無関係に答えた場合の値です。本当に独立に考える人どうしでも、誰が考えても同じ答えになる問いがあれば数字は小さくなります。このページには、問いの難しさを保った基準を足しました(2026-12-02)。同じ日に、問いを引き直した時の幅と、会社の札を配り直して比べる検定も足しました。",
 }
+
+
+UNSIGNED_JA = "モデルの提供会社は返事に署名しないので、返事が本当にその名前のモデルから来たことは証明できません。"
+WITNESSED_JA = ("この号の返事はすべて、TLS の通信の中にいる第三者(attestor)を通して聞き、提供会社自身の応答(答えたモデルの名前を含む)に attestor の署名が付いています"
+                "(yoriai-witness-v1)。提供会社が名乗ったモデルを実際に動かしたことは、提供会社の言い分です。")
 
 
 def render(ix, month):
@@ -348,7 +354,7 @@ def render(ix, month):
     h.append("<h2>計算し直す</h2><p>この号の記録(署名つきの票、元の返事、問いの束、集計)と、それを確かめるコードは、bundle.json の 1 つのファイルに入っています。要るのは Python 3 と curl だけです。下を打つと、署名と票を全部確かめ、記録から上の数字を計算し直して、公開している index.json と突き合わせます。最後に INDEX_VERIFIED と出れば一致です。</p>")
     h.append("<pre>mkdir yoriai-%s &amp;&amp; cd yoriai-%s &amp;&amp; curl -sO https://yoriai-ai.com/index/%s/bundle.json &amp;&amp; curl -sO https://yoriai-ai.com/index/%s/index.json &amp;&amp; python3 -c \"import json;open('yoriai_index.py','w',encoding='utf-8').write(json.load(open('bundle.json',encoding='utf-8'))['files']['yoriai_index.py'])\" &amp;&amp; python3 yoriai_index.py verify bundle.json index.json</pre>" % ((E(month),) * 4))
     h.append("<p>使うコードは記録の中の yoriai_index.py、yoriai_verify.py、yoriai_core.py、afterai_core.py で、標準の Python だけで動き、外とは通信しません。打つ前に中身を読めます。計算の方式は %s です。</p>" % E(show(ix["measure_method"])))
-    h.append("<h2>言えないこと</h2><ul><li>実効票数は独立性の数字で、答えの正しさの数字ではありません。</li><li>モデルの提供会社は返事に署名しないので、返事が本当にその名前のモデルから来たことは証明できません。</li><li>問いの選び方で数字は変わります。問いの束はこの号の記録に固定して公開しています。</li><li>実効票数が小さいことだけでは、AI どうしが互いに寄り合っている証拠になりません。問いの難しさを保った場合の幅より小さい時だけ、そう言えます。</li><li>問いの数が少ないので、実効票数は問いの選び方でも動きます。上の「問いを引き直すと」の幅が、その揺れの大きさです。</li></ul>")
+    h.append("<h2>言えないこと</h2><ul><li>実効票数は独立性の数字で、答えの正しさの数字ではありません。</li><li>%s</li><li>問いの選び方で数字は変わります。問いの束はこの号の記録に固定して公開しています。</li><li>実効票数が小さいことだけでは、AI どうしが互いに寄り合っている証拠になりません。問いの難しさを保った場合の幅より小さい時だけ、そう言えます。</li><li>問いの数が少ないので、実効票数は問いの選び方でも動きます。上の「問いを引き直すと」の幅が、その揺れの大きさです。</li></ul>" % (WITNESSED_JA if ix.get("witness") else UNSIGNED_JA))
     h.append("<footer>寄合 YORIAI / 株式会社八工門 / <a href='https://yoriai-ai.com/'>yoriai-ai.com</a> / 選挙 ID %s</footer></div></body></html>" % E(ix["election_id"]))
     return "".join(h)
 
@@ -471,6 +477,7 @@ def main():
     ap.add_argument("--month", default="")
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--per-family", type=int, default=2, dest="per_family")
+    ap.add_argument("--witness", action="store_true", help="every call through the attestor (WITNESS.md)")
     ap.add_argument("--out", default="")
     a = ap.parse_args()
     if a.command == "verify":
@@ -491,7 +498,7 @@ def main():
             el.say("STOP: 問いの束 %s が無い" % d)
             return 2
         import yoriai  # noqa: E402
-        rc = yoriai.run(d, out, a.offline, 3, a.per_family, set())
+        rc = yoriai.run(d, out, a.offline, 3, a.per_family, set(), a.witness)
         if rc != 0:
             el.say("STOP: 合議の封か検証が通らなかったので、号は作らない")
             return rc

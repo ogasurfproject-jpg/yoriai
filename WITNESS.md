@@ -11,7 +11,7 @@ Model providers do not sign their replies. A record that says "this model answer
 
 The protocol is Reclaim Protocol's [attestor-core](https://github.com/reclaimprotocol/attestor-core), version 5.2.0, and the attestor is Reclaim's public one. The record, the checks and the two checkers are YORIAI's.
 
-Two reference checkers follow this document and share no code with the attestor or with each other: `python/yoriai_witness.py` (standard library only) and `js/witness.js` (no dependencies). Keccak-256, secp256k1 key recovery and canonical JSON are written out in both. `vectors/witness-v1.json` holds 49 checks: Keccak-256 hashes, signer recoveries and canonical JSON from outside oracles, and 31 records with the verdict of every check. Three are real records signed by Reclaim's attestor (section 7); six were made against a test machine running attestor-core from source; the other twenty-two each change one thing, so that one check at a time fails, or show a change that must not matter. `vectors/check_python.py` and `vectors/check_js.mjs` run them.
+Two reference checkers follow this document and share no code with the attestor or with each other: `python/yoriai_witness.py` (standard library only) and `js/witness.js` (no dependencies). Keccak-256, secp256k1 key recovery and canonical JSON are written out in both. `vectors/witness-v1.json` holds 60 checks: Keccak-256 hashes, signer recoveries and canonical JSON from outside oracles, 35 records with the verdict of every check, and seven reports on witnessed votes (section 10). Seven are real records signed by Reclaim's attestor: the first three (section 7) and the four replies counted by the first witnessed council (section 9). Six were made against a test machine running attestor-core from source; the other twenty-two each change one thing, so that one check at a time fails, or show a change that must not matter. `vectors/check_python.py` and `vectors/check_js.mjs` run them.
 
 Words: MUST and MUST NOT are normative. `keccak256` is Keccak-256 with the original Keccak padding (as Ethereum uses), not SHA3-256.
 
@@ -113,7 +113,7 @@ python3 ../python/yoriai_witness.py check witness.json --request request.json   
 | OpenAI | `gpt-5.4-mini` | `gpt-5.4-mini-2026-03-17` | `{"answer":"yes"}` |
 | xAI | `grok-4.7` | `grok-4.7` | `{"answer": "yes"}` |
 
-All three were signed by `0x244897572368eadf65bfbc5aec98d8e5443a9072`, no API key appears anywhere in them, and both checkers pass every check on each. Reclaim's own code (attestor-core's `assertValidClaimSignatures` and `getIdentifierFromClaimInfo`) agrees on all three signatures and identifiers. Google refused the Gemini request with HTTP 402 (payment required) before any reply, so Gemini has no record yet.
+All three were signed by `0x244897572368eadf65bfbc5aec98d8e5443a9072`, no API key appears anywhere in them, and both checkers pass every check on each. Reclaim's own code (attestor-core's `assertValidClaimSignatures` and `getIdentifierFromClaimInfo`) agrees on all three signatures and identifiers. Google refused the Gemini request with HTTP 402 (payment required) before any reply. Once the account was paid, the same day, Gemini answered through the attestor in the witnessed council of section 9.
 
 ```sh
 python3 python/yoriai_witness.py check witness/first-run/witness_anthropic.json --request witness/first-run/request_anthropic.json
@@ -146,3 +146,46 @@ A council run with every call witnessed says so in its signed result (`"witness"
 - in a witnessed run, every counted reply ends with a witnessed attempt that holds.
 
 A folder checked with its own copy of the verifier uses the run's `witness/attestors.json` and names it; compare it with this repository's list, or pass `--attestors`.
+
+The first witnessed council is in [`records/witnessed-council-20261204/`](records/witnessed-council-20261204/): four models, one each from Anthropic, OpenAI, Google and xAI, answered three easy questions on 2026-12-04, and each counted reply is a record signed by `0x244897572368eadf65bfbc5aec98d8e5443a9072`. Its four records are also among the vectors, with the reports on its votes.
+
+```sh
+python3 python/yoriai_verify.py records/witnessed-council-20261204/publish
+```
+
+## 10. Witnessed votes at the measurement service
+
+Since YORIAI 0.16.0, `POST https://yoriai-ai.com/measure`, and the MCP tools `measure_effective_voters` and `measure_with_receipt`, take the records with the votes: `"witnesses": {"<voter>": [<record>, ...]}`, at most 360 records, 120 per voter and 64 KB each, for voters that are in `votes`. The numbers of the measurement do not change. The answer adds `witness`, the report that `witnessReport` in `js/witness.js` (and `witness_report` in `python/yoriai_witness.py`) gives for the request's `witnesses` and `votes` and the attestors of `witness/attestors.json`:
+
+```json
+{
+  "method": "yoriai-witness-v1",
+  "witnessed_voters": 1,
+  "voters_with_records": 2,
+  "voters": {
+    "<voter>": {
+      "records": [{"provider": "anthropic", "held": true, "failed": [], "signer": "0x2448...",
+                   "model_requested": "claude-haiku-5-5", "model_reported": "claude-haiku-5-5", "reply_id": "msg_..."}],
+      "questions": 3, "matched": 3, "differ": [], "missing": [], "witnessed": true
+    }
+  }
+}
+```
+
+For each voter, in the order of the voters' names by Unicode code points:
+
+1. Each record is checked by checks 1 to 9 of section 3 (no record says what was asked, so checks 10 and 11 are not made). `held` is whether all passed, `failed` lists the ones that did not, and the models and the reply ID are read where the checks got that far.
+2. The votes in the replies of the records that hold are read: the `votes` object of the JSON between the first `{` and the last `}` of each reply text, string values only. A question takes the label from the first record that has it.
+3. Each question the voter voted on, in code point order, is `matched` when the signed label and the voter's label are both strings and the same after trimming white space and lower-casing, in `differ` when they are not, and in `missing` when no signed reply has it.
+4. The voter is `witnessed` when it has at least one record, every record holds, it voted on at least one question, and every question is matched.
+
+With `"receipt": true`, the records are part of the committed request and the report part of the committed answer ([LOG.md](LOG.md), section 2), and check 10 of LOG.md section 5 computes the report again with the attestors the checker pins. `compare_panels` does not take records; send each panel to `measure_effective_voters` instead.
+
+The votes of the witnessed council of section 9 were sent this way with its four records and a receipt, on the day YORIAI 0.16.0 went live: the service found all four voters witnessed, and the receipt, entry 2 of the log, is in [`log/witness-receipt/`](log/witness-receipt/).
+
+```sh
+python3 python/yoriai_log.py verify log/witness-receipt/answer.json --request log/witness-receipt/request.json
+```
+
+What the report shows rests on section 8, and also on this: a voter's labels are compared with the labels the model wrote, so a vote must be recorded as the model gave it (trimming and case aside), and a reply that gives its votes in another shape than a `votes` object leaves them missing.
+
