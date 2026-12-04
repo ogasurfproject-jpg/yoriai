@@ -2,13 +2,15 @@
 
 How many independent judgements does a panel of voters really hold?
 
-This document fixes the computation so that any language reproduces every digit. Two reference implementations follow it: `python/yoriai_measure.py` and `js/measure.js`. The file `vectors/measure-v2.json` holds 91 inputs with their expected outputs, 26 of them with known answers. An implementation conforms when it returns the same values for every vector.
+This document fixes the computation so that any language reproduces every digit. Two reference implementations follow it: `python/yoriai_measure.py` and `js/measure.js`. The file `vectors/measure-v2.json` holds 93 inputs with their expected outputs, 28 of them with known answers. An implementation conforms when it returns the same values for every vector.
 
 Words: MUST and MUST NOT are normative. "Sorted" always means sorted by Unicode code point (not UTF-16 code units, not locale).
 
 Revision of 2026-12-02 (YORIAI 0.9.0): sections 5a and 5b and the outputs `item_baseline`, `effective_voters_answered` and `abstain_rate` are added. No earlier output changes.
 
 Second revision of 2026-12-02: section 9 now covers records that put one question per call and records whose definition has no abstain option; sections 9a (the index of an issue, `yoriai-index-v3`) and 9b (comparisons with known answers) are added. No output of sections 1 to 8 changes.
+
+Revision of 2026-12-04 (YORIAI 0.12.0): section 6b adds the output `joint_errors`, which appears beside `gold`. `gold` itself and every earlier output are unchanged, so records sealed before this revision still recompute. Two vectors with known answers are added.
 
 ## 1. Input
 
@@ -116,6 +118,17 @@ When the correct choice is known for some questions, `gold` adds a second, label
 
 This is the estimate used by Kohli (arXiv:2605.29800). The label-free number asks how much the voters move together; the Kish number asks how much they are wrong together. On questions with a right answer, independent voters that are all right also agree, so the label-free number reads low there; the Kish number does not.
 
+## 6b. Joint errors (with `gold`)
+
+The error correlation of 6a needs voters who are sometimes right and sometimes wrong. A pair is skipped when one of the two is right on every question it shares with the other, or wrong on every one, and the pairs that remain can rest on a handful of questions. Then the Kish number can even exceed the number of voters exactly where the voters fail together. `joint_errors` reports what the correlation cannot. It is computed over G with the errors of 6a, and appears whenever `gold` does.
+
+- `questions` = the questions in G on which at least two voters are not missing.
+- `all_wrong` = those of them on which every voter that is not missing has error 1. `all_wrong_share` = all_wrong / questions, or null when questions is 0.
+- `pairs_possible` = the pairs of voters a < b that are both not missing on at least one question in G. `pairs_used` is the same number as in 6a.
+- `kish_above_voters` = true when `gold.kish_effective_voters` is not null and, read as a number, is above the number of voters; false otherwise.
+
+When `pairs_used` is below `pairs_possible`, or `kish_above_voters` is true, read `all_wrong` and the accuracies before the Kish number. To see this per category of question, measure each category on its own (with `compare_panels` on yoriai-ai.com, up to five categories in one call).
+
 ## 7. Numbers
 
 Every number in the output is a string with exactly three decimals: the decimal closest to the exact value of the double, with exact ties going to the even last digit. This is Python's `"%.3f" % x`. In JavaScript, `toFixed(3)` is not the same; `js/measure.js` shows one correct way.
@@ -136,12 +149,14 @@ Every number in the output is a string with exactly three decimals: the decimal 
   "measure_method": "yoriai-measure-v2",
   "gold": { "questions": 60, "accuracy": { "<voter>": "0.850" }, "best_single_accuracy": "0.883", "majority_accuracy": "0.867",
             "split_questions": 1, "mean_error_phi": "0.391", "pairs_used": 28, "kish_effective_voters": "2.180", "method": "..." },
+  "joint_errors": { "questions": 60, "all_wrong": 4, "all_wrong_share": "0.067", "pairs_possible": 28, "pairs_used": 28,
+                    "kish_above_voters": false, "method": "..." },
   "reading": "...",
   "method": "..."
 }
 ```
 
-`reading` and the `method` texts are for people; `reading` compares effective voters with both baselines. `gold` appears only when `gold` was given. Apart from `gold`, the numbers above are Issue 1's majority votes with the record's seed (section 9); the `gold` values only show the shape. `counts` lists only labels with at least one vote, plus `abstain` when anyone abstained.
+`reading` and the `method` texts are for people; `reading` compares effective voters with both baselines. `gold` and `joint_errors` appear only when `gold` was given. Apart from those two, the numbers above are Issue 1's majority votes with the record's seed (section 9); the `gold` and `joint_errors` values only show the shape. `counts` lists only labels with at least one vote, plus `abstain` when anyone abstained.
 
 ## 9. Signed council records
 

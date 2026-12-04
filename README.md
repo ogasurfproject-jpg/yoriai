@@ -60,6 +60,8 @@ Nothing is stored. Every request is computed and forgotten.
 
 **With known answers.** Add `"gold": {"q1": "yes", ...}` and the same call also returns each voter's accuracy, the majority's accuracy, and the Kish effective number of voters from correlated errors, the estimate used in [Kohli 2026](https://arxiv.org/abs/2605.29800). The label-free numbers do not change. One number tells you how much the panel moves together; the other, how much it is wrong together.
 
+It also returns `joint_errors`: on how many questions every voter was wrong, and how many voter pairs the error correlation could actually use. Where the voters are wrong on nearly every question, a voter that is always wrong drops out of the correlation, and the Kish number can even come out above the number of voters; `all_wrong` shows that case plainly. To find a blind spot of this kind, measure each category of question as its own panel with `compare_panels` ([spec, section 6b](SPEC.md#6b-joint-errors-with-gold)).
+
 **From a table of labels.** Judge outputs usually arrive one row per judgement. Fold the rows into `votes` (from the repository root):
 
 ```python
@@ -112,7 +114,7 @@ python3 python/yoriai_compare.py check --out records/compare-chaosnli-mnli-60-st
 
 ## Implement it
 
-[`SPEC.md`](SPEC.md) fixes the computation (`yoriai-measure-v2`) so every language gets the same digits: left-to-right sums, a SHA-256 counter-mode random stream for the two baselines, and exact three-decimal formatting. [`vectors/measure-v2.json`](vectors/measure-v2.json) holds 91 conformance vectors, 26 with known answers. On 2026-12-02 both reference implementations gave the same output as the live service (YORIAI 0.9.0) on every vector, the reading included.
+[`SPEC.md`](SPEC.md) fixes the computation (`yoriai-measure-v2`) so every language gets the same digits: left-to-right sums, a SHA-256 counter-mode random stream for the two baselines, and exact three-decimal formatting. [`vectors/measure-v2.json`](vectors/measure-v2.json) holds 93 conformance vectors, 28 with known answers. On 2026-12-04 both reference implementations gave the same output as the live service (YORIAI 0.12.0) on every vector, the reading included; the six inputs the service refuses come back as HTTP 400 with the same error.
 
 ```bash
 python3 vectors/check_python.py     # VECTORS_PASS

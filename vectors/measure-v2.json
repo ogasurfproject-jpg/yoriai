@@ -2,9 +2,9 @@
  "name": "yoriai-measure-v2 conformance vectors",
  "method": "yoriai-measure-v2",
  "generated_by": "python/yoriai_measure.py",
- "count": 91,
- "with_gold": 26,
- "live_check": "2026-12-02: every case also equals POST https://yoriai-ai.com/measure (YORIAI 0.9.0), with reading and tool left out",
+ "count": 93,
+ "with_gold": 28,
+ "live_check": "2026-12-04: every case also equals POST https://yoriai-ai.com/measure (YORIAI 0.12.0), with tool left out; a case whose expected output is an error comes back as HTTP 400 with that error",
  "compare": "compare as JSON values (key order does not matter); every key of expected except 'reading' must be equal; numbers are strings with exactly three decimals",
  "cases": [
   {
@@ -6898,6 +6898,15 @@
      "pairs_used": 6,
      "kish_effective_voters": "4.475",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 11,
+     "all_wrong": 2,
+     "all_wrong_share": "0.182",
+     "pairs_possible": 6,
+     "pairs_used": 6,
+     "kish_above_voters": true,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   },
@@ -7049,6 +7058,15 @@
      "pairs_used": 3,
      "kish_effective_voters": "3.213",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 7,
+     "all_wrong": 2,
+     "all_wrong_share": "0.286",
+     "pairs_possible": 3,
+     "pairs_used": 3,
+     "kish_above_voters": true,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   },
@@ -7260,6 +7278,15 @@
      "pairs_used": 6,
      "kish_effective_voters": "2.633",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 11,
+     "all_wrong": 2,
+     "all_wrong_share": "0.182",
+     "pairs_possible": 6,
+     "pairs_used": 6,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   },
@@ -7422,6 +7449,15 @@
      "pairs_used": 19,
      "kish_effective_voters": "5.517",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 6,
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "pairs_possible": 21,
+     "pairs_used": 19,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   },
@@ -7654,6 +7690,15 @@
      "pairs_used": 13,
      "kish_effective_voters": "7.514",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 7,
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "pairs_possible": 15,
+     "pairs_used": 13,
+     "kish_above_voters": true,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   },
@@ -7881,6 +7926,15 @@
      "pairs_used": 21,
      "kish_effective_voters": "4.702",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 10,
+     "all_wrong": 2,
+     "all_wrong_share": "0.200",
+     "pairs_possible": 21,
+     "pairs_used": 21,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   },
@@ -8172,6 +8226,15 @@
      "pairs_used": 21,
      "kish_effective_voters": "11.901",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 10,
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "pairs_possible": 21,
+     "pairs_used": 21,
+     "kish_above_voters": true,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   },
@@ -8304,6 +8367,15 @@
      "pairs_used": 10,
      "kish_effective_voters": "70.000",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 3,
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "pairs_possible": 21,
+     "pairs_used": 10,
+     "kish_above_voters": true,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   },
@@ -8399,6 +8471,15 @@
      "pairs_used": 1,
      "kish_effective_voters": "1.000",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 2,
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "pairs_possible": 3,
+     "pairs_used": 1,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   },
@@ -8503,6 +8584,15 @@
      "pairs_used": 2,
      "kish_effective_voters": "2.000",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 3,
+     "all_wrong": 1,
+     "all_wrong_share": "0.333",
+     "pairs_possible": 3,
+     "pairs_used": 2,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   },
@@ -8739,6 +8829,15 @@
      "pairs_used": 15,
      "kish_effective_voters": "4.150",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 10,
+     "all_wrong": 1,
+     "all_wrong_share": "0.100",
+     "pairs_possible": 15,
+     "pairs_used": 15,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   },
@@ -8932,6 +9031,15 @@
      "pairs_used": 3,
      "kish_effective_voters": "1.846",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 5,
+     "all_wrong": 2,
+     "all_wrong_share": "0.400",
+     "pairs_possible": 6,
+     "pairs_used": 3,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   },
@@ -9047,6 +9155,15 @@
      "pairs_used": 1,
      "kish_effective_voters": "4.000",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 3,
+     "all_wrong": 1,
+     "all_wrong_share": "0.333",
+     "pairs_possible": 1,
+     "pairs_used": 1,
+     "kish_above_voters": true,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   },
@@ -9179,6 +9296,15 @@
      "pairs_used": 3,
      "kish_effective_voters": "4.192",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 5,
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "pairs_possible": 6,
+     "pairs_used": 3,
+     "kish_above_voters": true,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   },
@@ -9352,6 +9478,15 @@
      "pairs_used": 3,
      "kish_effective_voters": "3.000",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 9,
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "pairs_possible": 3,
+     "pairs_used": 3,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   },
@@ -9549,6 +9684,15 @@
      "pairs_used": 10,
      "kish_effective_voters": "5.339",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 9,
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "pairs_possible": 10,
+     "pairs_used": 10,
+     "kish_above_voters": true,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   },
@@ -9689,6 +9833,15 @@
      "pairs_used": 10,
      "kish_effective_voters": "5.370",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 6,
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "pairs_possible": 10,
+     "pairs_used": 10,
+     "kish_above_voters": true,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   },
@@ -9807,6 +9960,15 @@
      "pairs_used": 1,
      "kish_effective_voters": "1.519",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 6,
+     "all_wrong": 2,
+     "all_wrong_share": "0.333",
+     "pairs_possible": 1,
+     "pairs_used": 1,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   },
@@ -9989,6 +10151,15 @@
      "pairs_used": 1,
      "kish_effective_voters": "2.466",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 9,
+     "all_wrong": 6,
+     "all_wrong_share": "0.667",
+     "pairs_possible": 1,
+     "pairs_used": 1,
+     "kish_above_voters": true,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   },
@@ -10256,6 +10427,15 @@
      "pairs_used": 15,
      "kish_effective_voters": "45.537",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 11,
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "pairs_possible": 15,
+     "pairs_used": 15,
+     "kish_above_voters": true,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   },
@@ -10418,6 +10598,15 @@
      "pairs_used": 15,
      "kish_effective_voters": "7.969",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 6,
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "pairs_possible": 15,
+     "pairs_used": 15,
+     "kish_above_voters": true,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   },
@@ -10579,6 +10768,15 @@
      "pairs_used": 1,
      "kish_effective_voters": "2.696",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 8,
+     "all_wrong": 1,
+     "all_wrong_share": "0.125",
+     "pairs_possible": 1,
+     "pairs_used": 1,
+     "kish_above_voters": true,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   },
@@ -10738,6 +10936,15 @@
      "pairs_used": 21,
      "kish_effective_voters": "9.486",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 6,
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "pairs_possible": 21,
+     "pairs_used": 21,
+     "kish_above_voters": true,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   },
@@ -10877,6 +11084,15 @@
      "pairs_used": 10,
      "kish_effective_voters": "34.269",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 5,
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "pairs_possible": 15,
+     "pairs_used": 10,
+     "kish_above_voters": true,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   },
@@ -11039,6 +11255,15 @@
      "pairs_used": 10,
      "kish_effective_voters": "5.854",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 6,
+     "all_wrong": 2,
+     "all_wrong_share": "0.333",
+     "pairs_possible": 10,
+     "pairs_used": 10,
+     "kish_above_voters": true,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   },
@@ -11134,6 +11359,248 @@
      "pairs_used": 3,
      "kish_effective_voters": "1.000",
      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 4,
+     "all_wrong": 2,
+     "all_wrong_share": "0.500",
+     "pairs_possible": 3,
+     "pairs_used": 3,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "judge-a": {
+      "x1": "pass",
+      "x2": "pass",
+      "x3": "pass",
+      "x4": "fail",
+      "x5": "pass",
+      "x6": "pass",
+      "x7": "pass"
+     },
+     "judge-b": {
+      "x1": "pass",
+      "x2": "pass",
+      "x3": "fail",
+      "x4": "pass",
+      "x5": "pass",
+      "x6": "pass",
+      "x7": "pass"
+     },
+     "judge-c": {
+      "x1": "pass",
+      "x2": "pass",
+      "x3": "pass",
+      "x4": "pass",
+      "x5": "pass",
+      "x6": "pass",
+      "x7": "pass"
+     }
+    },
+    "gold": {
+     "x1": "fail",
+     "x2": "fail",
+     "x3": "fail",
+     "x4": "fail",
+     "x5": "fail",
+     "x6": "fail",
+     "x7": "fail"
+    }
+   },
+   "expected": {
+    "voters": 3,
+    "questions": 7,
+    "effective_voters": "1.664",
+    "mean_pairwise_agreement": "0.810",
+    "shuffle_baseline": {
+     "mean": "1.607",
+     "p2_5": "1.278",
+     "p97_5": "1.664",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "1.632",
+     "p2_5": "1.569",
+     "p97_5": "1.664",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.664",
+    "abstain_rate": "0.000",
+    "reading": "1.664 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.607 (95% range 1.278 to 1.664). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.632 (95% range 1.569 to 1.664); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "x1": {
+      "counts": {
+       "pass": 3
+      },
+      "outcome": "pass"
+     },
+     "x2": {
+      "counts": {
+       "pass": 3
+      },
+      "outcome": "pass"
+     },
+     "x3": {
+      "counts": {
+       "fail": 1,
+       "pass": 2
+      },
+      "outcome": "pass"
+     },
+     "x4": {
+      "counts": {
+       "fail": 1,
+       "pass": 2
+      },
+      "outcome": "pass"
+     },
+     "x5": {
+      "counts": {
+       "pass": 3
+      },
+      "outcome": "pass"
+     },
+     "x6": {
+      "counts": {
+       "pass": 3
+      },
+      "outcome": "pass"
+     },
+     "x7": {
+      "counts": {
+       "pass": 3
+      },
+      "outcome": "pass"
+     }
+    },
+    "seed": "yoriai-mcp|cb7af867c1e6925c94f4ab62298610866f09ad390808a0508936b8e3d1b840b1",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 7,
+     "accuracy": {
+      "judge-a": "0.143",
+      "judge-b": "0.143",
+      "judge-c": "0.000"
+     },
+     "best_single_accuracy": "0.143",
+     "majority_accuracy": "0.000",
+     "split_questions": 0,
+     "mean_error_phi": "-0.167",
+     "pairs_used": 1,
+     "kish_effective_voters": "4.500",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 7,
+     "all_wrong": 5,
+     "all_wrong_share": "0.714",
+     "pairs_possible": 3,
+     "pairs_used": 1,
+     "kish_above_voters": true,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "p": {
+      "y1": "yes",
+      "y2": "no",
+      "y3": "yes"
+     },
+     "q": {
+      "y1": "yes",
+      "y2": null,
+      "y3": "no"
+     },
+     "r": {
+      "y1": "no",
+      "y2": null,
+      "y3": "yes"
+     }
+    },
+    "gold": {
+     "y1": "no",
+     "y2": "no",
+     "y3": "yes"
+    }
+   },
+   "expected": {
+    "voters": 3,
+    "questions": 3,
+    "effective_voters": "1.800",
+    "mean_pairwise_agreement": "0.333",
+    "shuffle_baseline": {
+     "mean": "1.612",
+     "p2_5": "1.174",
+     "p97_5": "1.862",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "1.722",
+     "p2_5": "1.174",
+     "p97_5": "2.077",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.800",
+    "abstain_rate": "0.222",
+    "reading": "1.800 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.612 (95% range 1.174 to 1.862). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.722 (95% range 1.174 to 2.077); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "y1": {
+      "counts": {
+       "no": 1,
+       "yes": 2
+      },
+      "outcome": "yes"
+     },
+     "y2": {
+      "counts": {
+       "no": 1,
+       "abstain": 2
+      },
+      "outcome": "abstain"
+     },
+     "y3": {
+      "counts": {
+       "no": 1,
+       "yes": 2
+      },
+      "outcome": "yes"
+     }
+    },
+    "seed": "yoriai-mcp|aaaaa656bbb55c9dc4cb657db9e2b0f6270ce56f922fc74306245b5176ed7f29",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 3,
+     "accuracy": {
+      "p": "0.667",
+      "q": "0.000",
+      "r": "1.000"
+     },
+     "best_single_accuracy": "1.000",
+     "majority_accuracy": "0.333",
+     "split_questions": 0,
+     "mean_error_phi": null,
+     "pairs_used": 0,
+     "kish_effective_voters": null,
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 2,
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "pairs_possible": 3,
+     "pairs_used": 0,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
    }
   }

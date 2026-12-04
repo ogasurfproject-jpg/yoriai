@@ -347,8 +347,39 @@ export function measure(args) {
     const g = goldBlock(votes, voters, qids, args.gold, abstW, tally);
     if (g.error) return g;
     out.gold = g;
+    out.joint_errors = jointBlock(votes, voters, qids, args.gold, abstW, g);
   }
   return out;
+}
+
+const JOINT_METHOD = "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered " +
+  "is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose " +
+  "error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question " +
+  "or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error " +
+  "correlation rests on few cases: read all_wrong and the accuracies first";
+
+// Section 6b (Python: yoriai_measure.joint_block): how often the voters are wrong together, which the error correlation
+// cannot show when a voter is right, or wrong, on every question it shares with another. The errors are those of goldBlock.
+function jointBlock(votes, voters, qids, gold, abstW, g) {
+  const G = qids.filter((q) => typeof gold[q] === "string" && !abstW.has(gold[q].trim().toLowerCase()));
+  const err = (vid, q) => {
+    const c = (votes[vid] || {})[q];
+    if (c === undefined || isAbst(c, abstW)) return null;
+    return String(c) === gold[q] ? 0 : 1;
+  };
+  const E = voters.map((v) => G.map((q) => err(v, q)));
+  let two = 0, wrong = 0;
+  for (let t = 0; t < G.length; t++) {
+    const col = E.map((r) => r[t]).filter((x) => x !== null);
+    if (col.length >= 2) { two++; if (col.every((x) => x === 1)) wrong++; }
+  }
+  let pairs = 0;
+  for (let a = 0; a < voters.length; a++) for (let b = a + 1; b < voters.length; b++) {
+    if (E[a].some((x, t) => x !== null && E[b][t] !== null)) pairs++;
+  }
+  const ks = g.kish_effective_voters;
+  return { questions: two, all_wrong: wrong, all_wrong_share: two ? fmt(wrong / two) : null, pairs_possible: pairs, pairs_used: g.pairs_used,
+    kish_above_voters: ks !== null && parseFloat(ks) > voters.length, method: JOINT_METHOD };
 }
 
 // With known correct answers: per-voter accuracy, majority accuracy, and the Kish effective number of voters from the

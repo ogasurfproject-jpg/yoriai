@@ -94,7 +94,45 @@ def measure(args):
         if "error" in g:
             return g
         out["gold"] = g
+        out["joint_errors"] = joint_block(votes, voters, qids, args.get("gold"), abst, g)
     return out
+
+
+JOINT_METHOD = ("questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered "
+                "is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose "
+                "error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question "
+                "or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error "
+                "correlation rests on few cases: read all_wrong and the accuracies first")
+
+
+def joint_block(votes, voters, qids, gold, abst, g):
+    """Section 6b: how often the voters are wrong together, which the error correlation cannot show when a voter is right,
+    or wrong, on every question it shares with another. The errors are exactly those of gold_block."""
+    G = [q for q in qids if isinstance(gold.get(q), str) and gold[q].strip().lower() not in abst]
+
+    def err(vid, q):
+        c = (votes[vid] or {}).get(q)
+        if c is None or str(c).strip().lower() in abst:
+            return None
+        return 0 if str(c) == gold[q] else 1
+
+    E = [[err(v, q) for q in G] for v in voters]
+    two = wrong = 0
+    for t in range(len(G)):
+        col = [row[t] for row in E if row[t] is not None]
+        if len(col) >= 2:
+            two += 1
+            if all(x == 1 for x in col):
+                wrong += 1
+    pairs = 0
+    for a in range(len(voters)):
+        for b in range(a + 1, len(voters)):
+            if any(x is not None and y is not None for x, y in zip(E[a], E[b])):
+                pairs += 1
+    ks = g.get("kish_effective_voters")
+    return {"questions": two, "all_wrong": wrong, "all_wrong_share": ac.fmt(wrong / two) if two else None,
+            "pairs_possible": pairs, "pairs_used": g["pairs_used"], "kish_above_voters": ks is not None and float(ks) > len(voters),
+            "method": JOINT_METHOD}
 
 
 def gold_block(votes, voters, qids, gold, abst, tally):
