@@ -1,0 +1,46 @@
+{
+  "name": "yoriai",
+  "version": "0.16.0",
+  "description": "How many independent judgements does a panel of AI judges hold? The YORIAI reference implementation, its conformance vectors, and checkers for its signed records.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./measure": "./ref/js/measure.js",
+    "./log": "./ref/js/log.js",
+    "./witness": "./ref/js/witness.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "yoriai": "cli.js"
+  },
+  "files": [
+    "index.js",
+    "cli.js",
+    "README.md",
+    "LICENSE",
+    "ref/"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "Apache-2.0",
+  "author": "Yakumo Co., Ltd.",
+  "homepage": "https://yoriai-ai.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ogasurfproject-jpg/yoriai.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ogasurfproject-jpg/yoriai/issues"
+  },
+  "keywords": [
+    "llm-as-a-judge",
+    "evaluation",
+    "ai-judges",
+    "effective-voters",
+    "inter-rater-reliability",
+    "transparency-log",
+    "conformance"
+  ]
+}

@@ -1,0 +1,48 @@
+# Publishes the yoriai package to npm with trusted publishing (OIDC, no token) and provenance.
+# npm trusts a workflow only for a package that already exists, so the first version is published by hand
+# (npm publish from a build of packages/build.py); after that, set this workflow as the package's trusted publisher
+# on npmjs.com (repository ogasurfproject-jpg/yoriai, workflow publish-npm.yml, environment npm).
+# Lives at .github/workflows/publish-npm.yml; the copy in packages/workflows/ is the reviewed source.
+name: publish-npm
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The version to publish; must equal packages/npm/package.json
+        required: true
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: The repository's own conformance checks
+        run: node vectors/check_js.mjs
+      - name: Build from the committed files, byte for byte
+        run: python3 packages/build.py --out build-out
+      - name: The version asked for is the version in the package
+        env:
+          WANT: ${{ inputs.version }}
+        run: |
+          got=$(node -p "require('./build-out/npm/package.json').version")
+          test "$got" = "$WANT" || { echo "::error::package.json says $got, asked for $WANT"; exit 1; }
+      - name: The packed tarball, installed alone, passes its own checks
+        run: |
+          cd build-out/npm && npm pack --pack-destination /tmp >/dev/null && cd /tmp
+          mkdir t && cd t && npm init -y >/dev/null && npm install /tmp/yoriai-*.tgz
+          npx yoriai provenance | tail -1 | grep -q '^PROVENANCE_OK'
+          npx yoriai selftest | tail -1 | grep -qx VECTORS_PASS
+      - name: Publish (npm 11.5.1 or later speaks OIDC)
+        working-directory: build-out/npm
+        run: |
+          npm install -g npm@11
+          npm publish --provenance --access public

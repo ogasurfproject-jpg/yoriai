@@ -1,0 +1,89 @@
+name: YORIAI effective judges
+description: How many independent judgements does your panel of AI judges hold? Measure it in CI with yoriai-measure-v2, and fail when it is too few.
+author: YORIAI (Yakumo Co., Ltd.)
+branding:
+  icon: users
+  color: blue
+inputs:
+  votes:
+    description: "The judgements: a JSON file in the yoriai-measure-v2 input format (SPEC.md), or a CSV or JSON Lines file with one judgement per row (columns voter, question, label)."
+    required: true
+  gold:
+    description: "Optional CSV or JSON Lines file with the right answers (columns question, label). Adds each judge's accuracy, the error correlation, Kish's effective number of judges and the questions all judges got wrong together."
+    required: false
+    default: ""
+  min-effective-voters:
+    description: "Fail when the effective number of judges (label-free) is below this number. Empty: never fail on it."
+    required: false
+    default: ""
+  min-kish-effective-voters:
+    description: "Fail when Kish's effective number of judges (needs gold) is below this number. Empty: never fail on it."
+    required: false
+    default: ""
+  receipt:
+    description: "true: measure at https://yoriai-ai.com, record the measurement in the public log (yoriai-log-v1) and check the signed receipt here. This sends the judgements to yoriai-ai.com; the log keeps only salted hashes of them."
+    required: false
+    default: "false"
+  out:
+    description: Where to write the answer (JSON).
+    required: false
+    default: yoriai-answer.json
+  voter-column:
+    description: Column of the voter (judge) in a CSV or JSON Lines file.
+    required: false
+    default: voter
+  question-column:
+    description: Column of the question in a CSV or JSON Lines file.
+    required: false
+    default: question
+  label-column:
+    description: Column of the label in a CSV or JSON Lines file.
+    required: false
+    default: label
+outputs:
+  effective-voters:
+    description: The effective number of judges, label-free (three decimals).
+    value: ${{ steps.measure.outputs.effective-voters }}
+  voters:
+    description: How many judges the panel has.
+    value: ${{ steps.measure.outputs.voters }}
+  kish-effective-voters:
+    description: Kish's effective number of judges against the gold answers (empty without gold).
+    value: ${{ steps.measure.outputs.kish-effective-voters }}
+  majority-accuracy:
+    description: The panel majority's accuracy against the gold answers (empty without gold).
+    value: ${{ steps.measure.outputs.majority-accuracy }}
+  answer:
+    description: Path of the answer file.
+    value: ${{ steps.measure.outputs.answer }}
+  receipt-index:
+    description: The measurement's position in the public log, when receipt is true.
+    value: ${{ steps.measure.outputs.receipt-index }}
+  passed:
+    description: "true when the input was measured and every threshold held."
+    value: ${{ steps.measure.outputs.passed }}
+runs:
+  using: composite
+  steps:
+    - id: measure
+      shell: bash
+      env:
+        YORIAI_VOTES: ${{ inputs.votes }}
+        YORIAI_GOLD: ${{ inputs.gold }}
+        YORIAI_MIN_EFFECTIVE_VOTERS: ${{ inputs.min-effective-voters }}
+        YORIAI_MIN_KISH: ${{ inputs.min-kish-effective-voters }}
+        YORIAI_RECEIPT: ${{ inputs.receipt }}
+        YORIAI_OUT: ${{ inputs.out }}
+        YORIAI_VOTER_COLUMN: ${{ inputs.voter-column }}
+        YORIAI_QUESTION_COLUMN: ${{ inputs.question-column }}
+        YORIAI_LABEL_COLUMN: ${{ inputs.label-column }}
+      run: |
+        PY="$(command -v python3 || command -v python)"
+        "$PY" "$GITHUB_ACTION_PATH/action/run.py"
+    - if: steps.measure.outputs.passed != 'true'
+      shell: bash
+      env:
+        YORIAI_WHY: ${{ steps.measure.outputs.why }}
+      run: |
+        echo "::error title=YORIAI::$YORIAI_WHY"
+        exit 1
