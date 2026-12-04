@@ -26,7 +26,7 @@ Eight models, two from each of Anthropic, OpenAI, Google and xAI, chosen the way
 
 ## The people
 
-About 100 adults on Prolific (a standard English-speaking sample, not one matched to a census), each paid £2.25 for about 15 minutes. Each person judges all 60 items and two attention checks, in an order shuffled for that person, with the same instructions and label texts as the models. The attention checks are:
+About 100 adults on Prolific (a standard English-speaking sample, not one matched to a census), each paid £2.25 for about 15 minutes. This number was lowered to 50 before anyone was asked; see [Amendments](#amendments). Each person judges all 60 items and two attention checks, in an order shuffled for that person, with the same instructions and label texts as the models. The attention checks are:
 
 - Source "This item checks that you are reading carefully." Answer "For this item, choose Contradicted." (Contradicted)
 - Source "This item checks that you are reading carefully." Answer "For this item, choose Not supported." (Not supported)
@@ -50,3 +50,7 @@ Round 1 is the headline, one answer per model per item, as one person gives one 
 ## What is published
 
 The signed AI record, the people's counts for each item (no one's individual answers), the sealed file, and the computation, under CC BY 4.0 for the data and Apache-2.0 for the code, in this folder.
+
+## Amendments
+
+- 2026-12-04, before anyone was asked: the number of people is lowered from about 100 to 50, for cost. Nothing else changes: the pay (£2.25 for about 15 minutes), the sample, the shuffled order, the attention checks and the rule for counting a person, the gold rule and its ties, and every number under "What is computed". The judging page takes no answers before 2026-12-04 15:00 UTC, and the AI run's folder was still closed when this was decided. `questions.json` keeps "about 100 people" in its `gold` field, because the AI run used it and its SHA-256 is fixed above; this amendment governs. With 50 people each gold answer rests on fewer judgements, so more items may tie for the most and have no gold; they are reported on their own, as before.

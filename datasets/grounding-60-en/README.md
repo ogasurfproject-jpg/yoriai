@@ -8,7 +8,7 @@ Sixty short pairs of a source and an answer, each judged as supported, not suppo
 |---|---|---|
 | Questions fixed | 2026-12-04 | [`questions.json`](questions.json), canonical SHA-256 `973ff729c3dc...`; the authors' intended labels sealed, SHA-256 `189105288c04...` |
 | AI run sealed | 2026-12-04 13:44:19 | [`commitment.json`](commitment.json), SHA-256 `83fba1601407c926e8b7d91d30d5eaba6e0d8346f7ebc2e2e999e901b5b9fe92` |
-| People's judgements | not open yet | |
+| People's judgements | not open yet | 50 people, lowered from about 100 on 2026-12-04 before anyone was asked ([amendment](PREREGISTRATION.md#amendments)) |
 | Seal opened, results computed | after the people's judgements are in | |
 
 The AI run asked eight models, two each from Anthropic, OpenAI, Google and xAI, each item in its own call, three rounds: 1,440 calls, all answered, every one through the attestor of [`WITNESS.md`](../../WITNESS.md), and every counted reply signed after one of Bitcoin blocks 978751 to 978754. `commitment.json` names the models, those blocks, and the SHA-256 of the run's `SHA256SUMS` and `result.json`.
