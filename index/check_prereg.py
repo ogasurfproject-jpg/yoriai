@@ -1,4 +1,4 @@
-"""Every issue's questions.json must still have the canonical SHA-256 that its PREREGISTRATION.md fixed.
+"""Every issue's and every dataset's questions.json must still have the canonical SHA-256 that its PREREGISTRATION.md fixed.
 
   python3 index/check_prereg.py        PREREGISTRATION_PASS
 
@@ -16,10 +16,12 @@ import afterai_core as ac  # noqa: E402
 
 def main():
     seen = bad = 0
-    base = os.path.join(ROOT, "index")
-    for d in sorted(os.listdir(base)):
-        pre = os.path.join(base, d, "PREREGISTRATION.md")
-        qs = os.path.join(base, d, "questions.json")
+    folders = [os.path.join(top, d) for top in (os.path.join(ROOT, "index"), os.path.join(ROOT, "datasets"))
+               if os.path.isdir(top) for d in sorted(os.listdir(top))]
+    for folder in folders:
+        d = os.path.relpath(folder, ROOT)
+        pre = os.path.join(folder, "PREREGISTRATION.md")
+        qs = os.path.join(folder, "questions.json")
         if not (os.path.isfile(pre) and os.path.isfile(qs)):
             continue
         seen += 1
