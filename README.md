@@ -161,6 +161,10 @@ Issue 2 also runs in English on the same day. Its questions, each the English li
 
 Before the people's ballot is counted, the same models also forecast how people will answer each English statement. [`index/2027-01-en-forecast/`](index/2027-01-en-forecast/) fixes the forecast's definition and how it will be scored: how close the models come, whether they miss together, and whether they expect people to side with them. The forecast ran and was sealed on 2026-12-04. It stays sealed until Issue 2; until then only its hashes are published, with a Bitcoin timestamp, and the scoring program is already here.
 
+## Checked by others
+
+[`VERIFIED.md`](VERIFIED.md) gives three checks that take about ten minutes and need no account or key, says how to report the result, and lists every independent check we know of. A failed check is as welcome as a passing one.
+
 ## For organizations
 
 The measurement service is free. For teams that rely on several AI judges, Yakumo Co., Ltd. offers a panel audit, the panel against people, and monthly monitoring, with prices, at [yoriai-ai.com/services](https://yoriai-ai.com/services). The first three organizations get the panel audit free.
@@ -189,6 +193,7 @@ Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evalua
 | `python/yoriai_compare.py` | recompute and check a comparison with known answers |
 | `python/yoriai_forecast.py` | score a sealed forecast of the people's answers, as its preregistration fixes |
 | `vectors/` | conformance vectors and the two checkers |
+| `VERIFIED.md` | three checks anyone can run, and the independent checks so far |
 | `index/2026-12/` | Issue 1: `index.json` (the numbers) and `bundle.json` (the whole signed record) |
 | `index/2027-01/` | Issue 2, fixed in advance: the questions and their SHA-256 |
 | `index/2027-01-en/` | Issue 2 in English, fixed in advance |
