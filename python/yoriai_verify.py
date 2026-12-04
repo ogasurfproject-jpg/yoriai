@@ -37,12 +37,15 @@ def _attestors(pub, given=None):
     return [], None
 
 
-def check_witnesses(pub, jid, raw, check, attestors):
+def check_witnesses(pub, jid, raw, check, attestors, times=None, ballot=None):
     """Checks every attempt that names a witness record. Returns True when the reply each call ended with,
-    the one the ballot counts, is witnessed and holds."""
+    the one the ballot counts, is witnessed and holds. times, when given, collects for the counted replies the
+    Bitcoin blocks their records name (WITNESS.md, section 11). A ballot that names witness_sha256 must name the
+    SHA-256 of the record of each call it counts, in the order of the calls."""
     import yoriai_witness as yw
     calls = [(None, raw)] if not raw.get("item_calls") else [(c.get("item"), c) for c in raw["item_calls"]]
     all_final = True
+    final_sha = []
     for item, c in calls:
         label = jid if item is None else "%s item %s" % (jid, item)
         base_sha = raw.get("user_prompt_sha256") if item is None else c.get("user_prompt_sha256")
@@ -54,13 +57,23 @@ def check_witnesses(pub, jid, raw, check, attestors):
                 continue
             name = "%s attempt %d witness" % (label, k + 1)
             try:
-                w = _load(os.path.join(pub, "witness", os.path.basename(a["witness"])))
+                with open(os.path.join(pub, "witness", os.path.basename(a["witness"])), "rb") as f:
+                    wb = f.read()
+                w = json.loads(wb.decode("utf-8"))
             except Exception as e:
                 check(name + " is published", False, repr(e)[:80])
                 all_final = False
                 continue
             r = yw.check_witness(w, attestors, {"provider": raw.get("provider"), "model": raw.get("model_requested"), "system": raw.get("system_prompt")})
             bad = [n for n, ok, _ in r["checks"] if not ok]
+            if k == len(attempts) - 1:
+                final_sha.append(ac.sha256_hex(wb))
+                if times is not None:
+                    ab = r.get("after_block")
+                    if isinstance(ab, dict):
+                        times["blocks"].append(ab["height"])
+                    else:
+                        times["unnamed"] += 1
             u = (r["request"] or {}).get("user") or ""
             ush = ac.sha256_hex(u.encode("utf-8"))
             if k == 0:
@@ -78,6 +91,14 @@ def check_witnesses(pub, jid, raw, check, attestors):
             check(name, not bad, "; ".join(bad))
             if bad and k == len(attempts) - 1:
                 all_final = False
+    named = (ballot or {}).get("witness_sha256")
+    if named is not None:
+        check("%s ballot names the SHA-256 of each counted witness record" % jid, named == final_sha,
+              "the ballot names %s, the records hash to %s" % (named, final_sha))
+        if times is not None:
+            times["bound"] += 1
+    elif times is not None:
+        times["unbound"] += 1
     return all_final
 
 
@@ -120,6 +141,7 @@ def verify_dir(pub, quiet=False, attestors_file=None):
         if not quiet and att_src:
             print("attestors accepted: %s (from %s)" % (", ".join(attestors), att_src))
     bal_all, counted = [], set()
+    times = {"blocks": [], "unnamed": 0, "bound": 0, "unbound": 0}
     rc = defn.get("reason_chars", 60) * 2
     for aid, att in sorted(agents.items()):
         for rnd in range(1, rounds + 1):
@@ -159,13 +181,27 @@ def verify_dir(pub, quiet=False, attestors_file=None):
                     good = good and ac.sha256_hex((c.get("final_text") or "").encode("utf-8")) == (c.get("attempts") or [{}])[-1].get("text_sha256")
                 check("%s each item's own reply gives the ballot's vote and reason" % jid, good)
             if witnessed or any(a.get("witness") for c in [raw] + list(raw.get("item_calls") or []) for a in c.get("attempts") or []):
-                held = check_witnesses(pub, jid, raw, check, attestors)
+                held = check_witnesses(pub, jid, raw, check, attestors, times, b)
                 if witnessed:
                     check("%s counted reply is witnessed" % jid, held)
             bal_all.append(bal)
             counted.add((aid, rnd))
     check("every attested agent and round is either counted or listed as failed, and nothing else",
           counted | failed == set((a, r) for a in agents for r in range(1, rounds + 1)) and not (counted & failed))
+    if R.get("witness_blocks") is not None:
+        wb = R["witness_blocks"]
+        check("the result's witness_blocks are the lowest and highest block the counted records name",
+              bool(times["blocks"]) and not times["unnamed"] and not times["unbound"] and wb == [min(times["blocks"]), max(times["blocks"])],
+              "the result says %s" % (wb,))
+    if not quiet and (times["blocks"] or times["unnamed"]):
+        n = len(times["blocks"]) + times["unnamed"]
+        if times["blocks"]:
+            print("witness time: %d of %d counted replies were signed after the Bitcoin block their record names (blocks %d to %d; "
+                  "yoriai_witness.py check --live asks the explorers)" % (len(times["blocks"]), n, min(times["blocks"]), max(times["blocks"])))
+        else:
+            print("witness time: no record names a Bitcoin block, so when each call was made is the caller's word")
+        if times["bound"] and not times["unbound"]:
+            print("witness binding: every ballot names the SHA-256 of the witness records it counts, so a Bitcoin timestamp of the signed result bounds the records from above")
     bl = sorted(bal_all, key=lambda x: (x["payload"]["agent_id"], x["payload"]["round"]))
     P = R["panels"]["panel"]
     method = R.get("measure_method")

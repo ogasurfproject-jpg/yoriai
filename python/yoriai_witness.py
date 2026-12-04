@@ -11,7 +11,10 @@ What a passing check means: an attestor whose address is pinned in witness/attes
 the provider's server answered this request with this body. It does not mean the provider ran the
 model it names; that is the provider's own statement, now carried with its own TLS answer. WITNESS.md.
 
-    python3 yoriai_witness.py check <witness.json> [--request request.json] [--attestors file]
+A record whose context names a Bitcoin block (WITNESS.md, section 11) was signed after that block was
+mined; --live asks two public block explorers whether the block at that height has that hash.
+
+    python3 yoriai_witness.py check <witness.json> [--request request.json] [--attestors file] [--live]
     python3 yoriai_witness.py selftest
 """
 
@@ -296,10 +299,31 @@ def _uint(x):
     return isinstance(x, int) and not isinstance(x, bool) and 0 <= x <= 2 ** 53 - 1
 
 
-def check_witness(w, attestors=(), expect=None, endpoints=None):
-    """Returns {"checks": [(name, ok, why)], "reply", "request", "signer"}; ok for all checks means it holds."""
+_NO_BLOCK = object()
+
+
+def after_block_of(w):
+    """The Bitcoin block a record says the attestor signed it after (WITNESS.md, section 11): _NO_BLOCK when the
+    context names none, None when it names one in the wrong shape, else {"height", "hash"}."""
+    try:
+        ctx = json.loads(w["claim"]["context"])
+    except Exception:
+        return _NO_BLOCK
+    if not isinstance(ctx, dict) or "yoriai" not in ctx:
+        return _NO_BLOCK
+    y = ctx["yoriai"]
+    ab = y.get("after_block") if isinstance(y, dict) else None
+    if (not isinstance(ab, dict) or not _uint(ab.get("height")) or not isinstance(ab.get("hash"), str)
+            or not re.fullmatch("[0-9a-f]{64}", ab["hash"])):
+        return None
+    return {"height": ab["height"], "hash": ab["hash"]}
+
+
+def check_witness(w, attestors=(), expect=None, endpoints=None, time=True):
+    """Returns {"checks": [(name, ok, why)], "reply", "request", "signer", "after_block"}; ok for all checks means
+    it holds. after_block is _NO_BLOCK when the record names no block, None when it names one in the wrong shape."""
     checks = []
-    out = {"checks": checks, "reply": None, "request": None, "signer": None}
+    out = {"checks": checks, "reply": None, "request": None, "signer": None, "after_block": _NO_BLOCK}
 
     def add(name, ok, why):
         checks.append((name, bool(ok), why))
@@ -382,6 +406,12 @@ def check_witness(w, attestors=(), expect=None, endpoints=None):
         if "reported_model" in expect and expect["reported_model"] != reply["model"]:
             bad_r.append("reported model")
         add("reply matches", not bad_r, "differs in " + ", ".join(bad_r) if bad_r else "the reply in the record is the signed one")
+    if time:
+        ab = after_block_of(w)
+        out["after_block"] = ab
+        if ab is not _NO_BLOCK:
+            add("after block", ab is not None, "signed after Bitcoin block %d (%s)" % (ab["height"], ab["hash"]) if ab
+                else "the context names a Bitcoin block in the wrong shape")
     return out
 
 
@@ -416,7 +446,7 @@ def witness_report(witnesses, votes, attestors, endpoints=None):
     for voter in sorted(witnesses):
         records, signed = [], {}
         for w in witnesses[voter] if isinstance(witnesses[voter], list) else []:
-            res = check_witness(w, attestors, None, endpoints)
+            res = check_witness(w, attestors, None, endpoints, time=False)
             failed = [n for n, ok, _ in res["checks"] if not ok]
             held = not failed
             req, rep = res["request"] or {}, res["reply"] or {}
@@ -454,6 +484,29 @@ def load_attestors(path=ATTESTORS_FILE):
 # ---------------------------------------------------------------------------------------------
 # command line
 # ---------------------------------------------------------------------------------------------
+def check_block_live(ab):
+    """Asks the public block explorers of yoriai_log.py for the block at that height. Returns False only when the
+    hash differs (or the explorers disagree); a block no explorer could be asked about is reported and passes."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    try:
+        import yoriai_log as yl  # noqa: E402  (imported here: yoriai_log imports this file)
+    except ImportError:
+        print("after block: not checked (--live needs yoriai_log.py beside this file, as in the repository's python/)")
+        return True
+    try:
+        blk = yl.bitcoin_block(ab["height"], yl._get_bytes)
+    except yl.OtsError as e:
+        print("after block: %s" % e)
+        return False
+    if blk is None:
+        print("after block: not checked (no explorer answered)")
+        return True
+    ok = blk[0] == ab["hash"]
+    print("after block: Bitcoin block %d (%s, %s) %s, so the attestor signed this record after it" % (
+        ab["height"], yl._utc(blk[2]), " and ".join(blk[3]), "has that hash" if ok else "has ANOTHER hash"))
+    return ok
+
+
 def selftest():
     assert keccak256(b"").hex() == "c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
     assert keccak256(b"abc").hex() == "4e03657aea45a94fc7d47ba826c8d667c0d1e6e33a64a036ec44f58fa12d6c45"
@@ -472,7 +525,10 @@ def main(argv):
     args, opts = [], {}
     i = 1
     while i < len(argv):
-        if argv[i].startswith("--"):
+        if argv[i] == "--live":
+            opts["live"] = True
+            i += 1
+        elif argv[i].startswith("--"):
             opts[argv[i][2:]] = argv[i + 1]
             i += 2
         else:
@@ -489,6 +545,11 @@ def main(argv):
     res = check_witness(w, attestors, expect)
     for name, ok, why in res["checks"]:
         print("%-19s %s  %s" % (name, "ok " if ok else "BAD", why))
+    ab = res["after_block"]
+    if opts.get("live") and isinstance(ab, dict):
+        res["checks"].append(("block live", check_block_live(ab), ""))
+    elif opts.get("live"):
+        print("after block: this record names no Bitcoin block, so its time is the caller's word (WITNESS.md, section 11)")
     if all(ok for _, ok, _ in res["checks"]):
         r = res["reply"]
         print("WITNESS_VERIFIED %s said model %s (reply %s)" % (w["provider"], r["model"], r["id"]))

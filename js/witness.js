@@ -300,10 +300,22 @@ const isUint = (x) => Number.isSafeInteger(x) && x >= 0
 //   attestors: list of pinned attestor addresses (lower case hex)
 //   expect:    optional {provider, model, system, user, text, reported_model}
 //   endpoints: optional test override, {provider: url}; never used for real records
-export function checkWitness(w, { attestors = [], expect = null, endpoints = null } = {}) {
+// the Bitcoin block a record says the attestor signed it after (WITNESS.md, section 11):
+// undefined when the context names none, null when it names one in the wrong shape, else {height, hash}
+export function afterBlockOf(w) {
+  let ctx
+  try { ctx = JSON.parse(w.claim.context) } catch { return undefined }
+  if (!ctx || typeof ctx !== 'object' || Array.isArray(ctx) || !Object.prototype.hasOwnProperty.call(ctx, 'yoriai')) return undefined
+  const y = ctx.yoriai
+  const ab = y && typeof y === 'object' && !Array.isArray(y) ? y.after_block : null
+  if (!ab || typeof ab !== 'object' || Array.isArray(ab) || !isUint(ab.height) || !isStr(ab.hash) || !/^[0-9a-f]{64}$/.test(ab.hash)) return null
+  return { height: ab.height, hash: ab.hash }
+}
+
+export function checkWitness(w, { attestors = [], expect = null, endpoints = null, time = true } = {}) {
   const checks = []
   const add = (name, ok, why) => { checks.push([name, !!ok, why]); return !!ok }
-  const out = { checks, reply: null, request: null, signer: null }
+  const out = { checks, reply: null, request: null, signer: null, afterBlock: undefined }
 
   const c = w && w.claim
   const okFormat = w && w.witness === WITNESS_VERSION && isStr(w.provider) && c && isStr(c.provider) &&
@@ -366,6 +378,13 @@ export function checkWitness(w, { attestors = [], expect = null, endpoints = nul
     if ('reported_model' in expect && expect.reported_model !== reply.model) badR.push('reported model')
     add('reply matches', badR.length === 0, badR.length ? 'differs in ' + badR.join(', ') : 'the reply in the record is the signed one')
   }
+  if (time) {
+    const ab = afterBlockOf(w)
+    out.afterBlock = ab
+    if (ab !== undefined) {
+      add('after block', ab !== null, ab ? 'signed after Bitcoin block ' + ab.height + ' (' + ab.hash + ')' : 'the context names a Bitcoin block in the wrong shape')
+    }
+  }
   return out
 }
 
@@ -414,7 +433,7 @@ export function witnessReport(witnesses, votes, attestors, endpoints = null) {
     const records = []
     const signed = {}
     for (const w of Array.isArray(witnesses[voter]) ? witnesses[voter] : []) {
-      const res = checkWitness(w, { attestors, endpoints })
+      const res = checkWitness(w, { attestors, endpoints, time: false })
       const failed = res.checks.filter((c) => !c[1]).map((c) => c[0])
       const held = failed.length === 0
       records.push({

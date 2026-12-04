@@ -11,7 +11,7 @@ Model providers do not sign their replies. A record that says "this model answer
 
 The protocol is Reclaim Protocol's [attestor-core](https://github.com/reclaimprotocol/attestor-core), version 5.2.0, and the attestor is Reclaim's public one. The record, the checks and the two checkers are YORIAI's.
 
-Two reference checkers follow this document and share no code with the attestor or with each other: `python/yoriai_witness.py` (standard library only) and `js/witness.js` (no dependencies). Keccak-256, secp256k1 key recovery and canonical JSON are written out in both. `vectors/witness-v1.json` holds 60 checks: Keccak-256 hashes, signer recoveries and canonical JSON from outside oracles, 35 records with the verdict of every check, and seven reports on witnessed votes (section 10). Seven are real records signed by Reclaim's attestor: the first three (section 7) and the four replies counted by the first witnessed council (section 9). Six were made against a test machine running attestor-core from source; the other twenty-two each change one thing, so that one check at a time fails, or show a change that must not matter. `vectors/check_python.py` and `vectors/check_js.mjs` run them.
+Two reference checkers follow this document and share no code with the attestor or with each other: `python/yoriai_witness.py` (standard library only) and `js/witness.js` (no dependencies). Keccak-256, secp256k1 key recovery and canonical JSON are written out in both. `vectors/witness-v1.json` holds 72 checks: Keccak-256 hashes, signer recoveries and canonical JSON from outside oracles, 46 records with the verdict of every check, and eight reports on witnessed votes (section 10). Eleven are real records signed by Reclaim's attestor: the first three (section 7), the four replies counted by the first witnessed council (section 9), and four from the full-size dry run of Issue 2's witnessed path, which name the Bitcoin block they were signed after (section 11). Nine were made against a test machine running attestor-core from source; the other twenty-six each change one thing, so that one check at a time fails, or show a change that must not matter. `vectors/check_python.py` and `vectors/check_js.mjs` run them.
 
 Words: MUST and MUST NOT are normative. `keccak256` is Keccak-256 with the original Keccak padding (as Ethereum uses), not SHA3-256.
 
@@ -72,6 +72,7 @@ A checker runs these checks in this order and reports each one. A record holds w
 9. **reply read**: the signed body is JSON in the provider's reply shape and names a model (section 4). If not, stop.
 10. **request matches**, only when checked against a record that says what was asked: the provider, the model asked for, the system text and the question are those of the signed request.
 11. **reply matches**, only when checked against a record that says what was answered: the reply text and the reported model are those read from the signed body.
+12. **after block**, only when the parsed context has a member `yoriai`: `yoriai.after_block` is an object whose `height` is a whole number from 0 to 2^53 - 1 and whose `hash` is 64 lowercase hex digits (section 11).
 
 ## 4. Providers
 
@@ -130,7 +131,7 @@ It rests on these, and on nothing YORIAI says:
 - **The path between the attestor and the provider.** The requester knows the session keys, so a requester who also controlled the network between the attestor and the provider could pass off its own bytes as the provider's. attestor-core watches public routing announcements (BGP) for this; the requester never chooses that path.
 - **What the attestor reads of the request.** It checks the request line, `Host`, `Connection: close` and the whole body; the hidden part holds the key header and is not read. The model asked for, the system text and the question are all in the body.
 - **The provider's word for the model.** The model that answered is the provider's statement, carried inside the provider's own TLS response, which the attestor signed. That the provider ran the weights it names cannot be shown from outside; it would take proofs of inference, or attested hardware, offered by the provider itself.
-- **The time.** `timestampS` is set by the caller, and the attestor only refuses one more than ten minutes ahead of its own clock; it is not evidence of when the call was made. OpenAI and xAI write their own `created` time inside the signed body. For a time anyone can check, put a fresh Bitcoin block hash in the request (the call came after it) and the record's hash in YORIAI's log, whose heads are anchored in Bitcoin (it existed before that anchor); see [`LOG.md`](LOG.md).
+- **The time.** `timestampS` is set by the caller, and the attestor only refuses one more than ten minutes ahead of its own clock; it is not evidence of when the call was made. OpenAI and xAI write their own `created` time inside the signed body. Section 11 gives a time anyone can check: after the Bitcoin block the record names, and before a Bitcoin timestamp of something that commits to the record.
 - **What the attestor sees.** It reads the question and the whole answer, never the key. A question that must stay sealed MUST NOT go through an attestor before it may be read.
 - **One answer each.** A record covers one request and its one response. A retry is another record.
 
@@ -189,3 +190,18 @@ python3 python/yoriai_log.py verify log/witness-receipt/answer.json --request lo
 
 What the report shows rests on section 8, and also on this: a voter's labels are compared with the labels the model wrote, so a vote must be recorded as the model gave it (trimming and case aside), and a reply that gives its votes in another shape than a `votes` object leaves them missing.
 
+## 11. When a witnessed call was made
+
+`timestampS` is the caller's word (section 8). Two Bitcoin blocks bound a record from outside.
+
+**After the block the record names.** Before each claim, the caller (`witness/yoriai_witness.mjs`) asks two public block explorers for the newest Bitcoin block, reads its height from the block whose hash it got, and gives the attestor this context:
+
+```json
+{"yoriai": {"after_block": {"height": 978738, "hash": "<64 lowercase hex digits>"}}}
+```
+
+The attestor keeps the member when it adds `extractedParameters` and `providerHash`, so the block is inside the context that the identifier hashes and the attestor signs (checks 2 and 3), and check 12 reads it. Nothing changes in the request the provider gets. A block's hash cannot be known before the block is mined, so the attestor signed the record after that block. A caller can name an older block, which only loosens the bound; it cannot name a later one. Check 12 does not ask whether the block exists, since anyone can look it up; `python3 python/yoriai_witness.py check <record> --live` asks two explorers whether the block at that height has that hash. A record with no `yoriai` member names no block, and its time stays the caller's word. The report of section 10 does not read the block: it stays with checks 1 to 9.
+
+**Before a timestamp of what commits to it.** In a witnessed council made since YORIAI's council 0.9.3, each ballot also names `witness_sha256`: the SHA-256 of the bytes of the witness record of each call it counts, in the order of the calls. The agent signed the ballot, the result the officer signed holds the Merkle root of the ballots, and `python/yoriai_verify.py` checks every hash against the published record. So a Bitcoin timestamp of the result (OpenTimestamps, as `anchors/` keeps for the issues) shows every counted record existed before that block. At the measurement service, a receipt commits to the records sent with the votes (LOG.md, section 2), and the log's heads are anchored in Bitcoin (LOG.md, section 7).
+
+A counted reply of a witnessed issue was therefore answered after the block its record names and before the block that holds the timestamp of the issue's result. `python/yoriai_verify.py` prints the blocks the counted replies name, and whether every ballot names its records' SHA-256.

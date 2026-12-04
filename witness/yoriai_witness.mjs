@@ -8,12 +8,18 @@
 //
 //   node yoriai_witness.mjs ask <request.json> <out.json>   ask once, write the witness record
 //   node yoriai_witness.mjs check <witness.json> [<request.json>]   check a record again
+//   node yoriai_witness.mjs ping                             one small witnessed call; keeps no record
 //   node yoriai_witness.mjs owner                            print the requester address
 //
 // request.json: {"provider":"anthropic","model":"...","system":"...","user":"...","max_tokens":1024}
 // options: --attestor <wss url>   default: Reclaim's public attestor
+//          --no-time   do not name the newest Bitcoin block in the claim (WITNESS.md, section 11)
 // test only (never for real records): --base <https url> --extra-ca <pem> --key-file <file>
-//                                     --attestors <file> --owner-key <file>
+//                                     --attestors <file> --owner-key <file> --after-block <height>:<hash>
+//
+// Before each claim the caller asks two public block explorers for the newest Bitcoin block and puts its
+// height and hash in the claim's context. The attestor signs the context, and a block's hash cannot be
+// known before the block is mined, so the record shows it was signed after that block.
 //
 // API keys are read the way election.py reads them (env, then ~/.hs_<name>_key and ~/.hs_keys/...)
 // and are passed only to the attestor client as hidden headers. Nothing here prints a key.
@@ -30,6 +36,8 @@ const W = await import(existsSync(join(HERE, 'witness.js')) ? join(HERE, 'witnes
 export const DEFAULT_ATTESTOR = 'wss://attestor.reclaimprotocol.org/ws'
 const UA = 'yoriai-witness/1 (+https://yoriai-ai.com)'
 const OFFICIAL_LIST = 'https://api.reclaimprotocol.org/api/attestors'
+const EXPLORERS = ['https://mempool.space/api', 'https://blockstream.info/api']
+const FLAGS = new Set(['no-time'])
 
 // ------------------------------------------------------------------------------------------
 // arguments
@@ -38,13 +46,19 @@ const argv = process.argv.slice(2)
 const opts = {}
 const pos = []
 for (let i = 0; i < argv.length; i++) {
-  if (argv[i].startsWith('--')) { opts[argv[i].slice(2)] = argv[i + 1]; i++ } else pos.push(argv[i])
+  if (FLAGS.has(argv[i].slice(2))) opts[argv[i].slice(2)] = true
+  else if (argv[i].startsWith('--')) { opts[argv[i].slice(2)] = argv[i + 1]; i++ } else pos.push(argv[i])
 }
 const TEST = !!(opts.base || opts['extra-ca'] || opts['key-file'])
 
 // fd writes are synchronous everywhere (a pipe on macOS is not, for console.log), so nothing is lost at exit
 const say = (text) => writeSync(1, text + '\n')
-function die(msg, code = 2) { writeSync(2, 'WITNESS_ERROR ' + msg + '\n'); process.exit(code) }
+let PING = false
+function die(msg, code = 2) {
+  writeSync(2, 'WITNESS_ERROR ' + msg + '\n')
+  if (PING) writeSync(1, 'WITNESS_PING_FAILED ' + msg + '\n')
+  process.exit(code)
+}
 
 // ------------------------------------------------------------------------------------------
 // keys: same places and order as election.py
@@ -144,6 +158,32 @@ export function bodyText(body) {
 }
 
 // ------------------------------------------------------------------------------------------
+// the newest Bitcoin block (WITNESS.md, section 11): its hash in the signed context shows the claim was
+// signed after the block was mined. The hash is read first and the height from that block, so they agree.
+// ------------------------------------------------------------------------------------------
+async function tipBlock() {
+  if (opts['after-block']) {
+    if (!TEST) die('--after-block is for tests only')
+    const [h, x] = String(opts['after-block']).split(':')
+    return { height: Number(h), hash: x }
+  }
+  if (TEST) return null // tests name a block with --after-block, or none
+  for (const base of EXPLORERS) {
+    try {
+      const r = await fetch(base + '/blocks/tip/hash', { signal: AbortSignal.timeout(8000) })
+      if (!r.ok) continue
+      const hash = (await r.text()).trim()
+      if (!/^[0-9a-f]{64}$/.test(hash)) continue
+      const b = await fetch(base + '/block/' + hash, { signal: AbortSignal.timeout(8000) })
+      if (!b.ok) continue
+      const js = await b.json()
+      if (js && js.id === hash && Number.isSafeInteger(js.height) && js.height >= 0) return { height: js.height, hash }
+    } catch { /* the next explorer */ }
+  }
+  return null
+}
+
+// ------------------------------------------------------------------------------------------
 // attestors
 // ------------------------------------------------------------------------------------------
 async function officialAttestors() {
@@ -194,6 +234,7 @@ async function ask(reqFile, outFile) {
   setCryptoImplementation(webcryptoCrypto)
   const { createClaimOnAttestor } = await import('@reclaimprotocol/attestor-core')
 
+  const block = opts['no-time'] ? null : await tipBlock()
   const tries = []
   let res = null
   let built = null
@@ -215,6 +256,7 @@ async function ask(reqFile, outFile) {
           ...(mode === 'zk' ? { writeRedactionMode: 'zk' } : {}),
         },
         secretParams: { headers: built.secret },
+        ...(block ? { context: { yoriai: { after_block: block } } } : {}),
         ownerPrivateKey: owner,
         client: { url: attestorUrl },
         zkEngine: 'stwo',
@@ -253,7 +295,11 @@ async function ask(reqFile, outFile) {
   mkdirSync(dirname(outFile) || '.', { recursive: true })
   writeFileSync(outFile + '.tmp', JSON.stringify(record, null, 1) + '\n')
   renameSync(outFile + '.tmp', outFile)
-  return report(record, r, { tries, seconds })
+  const kept = W.afterBlockOf(record)
+  const time = block
+    ? (kept && kept.height === block.height && kept.hash === block.hash ? 'signed after Bitcoin block ' + block.height : 'the attestor did not keep the block in the signed context')
+    : (opts['no-time'] ? 'no block named (--no-time)' : 'no explorer answered, so the record names no block')
+  return report(record, r, { tries, seconds, time })
 }
 
 // ------------------------------------------------------------------------------------------
@@ -279,6 +325,7 @@ async function report(record, r, extra = {}) {
     signer_in_official_list: official.ok ? official.list.includes(res.signer) : null,
     official_list: official.ok ? 'fetched' : 'not fetched: ' + official.why,
     time_utc: new Date(record.claim.timestampS * 1000).toISOString(),
+    after_block: res.afterBlock ?? null,
     checks: res.checks,
     ...extra,
     max_rss_mb: Math.round(process.resourceUsage().maxRSS / 1024),
@@ -297,10 +344,23 @@ if (cmd === 'ask') {
   const rec = JSON.parse(readFileSync(pos[1], 'utf8'))
   const r = pos[2] ? JSON.parse(readFileSync(pos[2], 'utf8')) : null
   await report(rec, r)
+} else if (cmd === 'ping') {
+  // the readiness check before a witnessed run: one small question to Anthropic through the attestor
+  PING = true
+  const { mkdtempSync, rmSync } = await import('node:fs')
+  const { tmpdir } = await import('node:os')
+  const dir = mkdtempSync(join(tmpdir(), 'yoriai-ping-'))
+  const req = join(dir, 'request.json')
+  writeFileSync(req, JSON.stringify({ provider: 'anthropic', model: opts.model || 'claude-haiku-5-5',
+    system: 'Reply with JSON only.', user: 'Is 7 a prime number? Reply {"answer": "yes"} or {"answer": "no"}.', max_tokens: 64 }))
+  const s = await ask(req, join(dir, 'witness.json'))
+  rmSync(dir, { recursive: true, force: true })
+  if (s.witness === 'ok') say('WITNESS_PING_OK ' + (opts.attestor || DEFAULT_ATTESTOR) + ' ' + s.reported_model + ' in ' + s.seconds + ' s, ' + s.time)
+  else say('WITNESS_PING_FAILED the record did not pass: ' + s.checks.filter((c) => !c[1]).map((c) => c[0]).join(', '))
 } else if (cmd === 'owner') {
   say(addressOf(ownerKey()))
 } else {
-  die('usage: ask | check | owner')
+  die('usage: ask | check | ping | owner')
 }
 // the attestor client keeps sockets open; the work is done, so leave now
 process.exit(process.exitCode ?? 0)

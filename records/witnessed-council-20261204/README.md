@@ -29,4 +29,4 @@ The four ballots' votes were sent with their witness records to `https://yoriai-
 python3 python/yoriai_log.py verify log/witness-receipt/answer.json --request log/witness-receipt/request.json
 ```
 
-It ends with `RECEIPT_VERIFIED`, after `answer recomputed` and `witness recomputed`: the report computed again with the attestors this repository pins.
+It ends with `RECEIPT_VERIFIED`, after `answer recomputed` and `witness recomputed`: the report computed again with the attestors this repository pins. With `--live https://yoriai-ai.com` it also finds the receipt's anchor in Bitcoin block 978741 (2026-12-04 10:53 UTC), so the log holding the entry existed by then; the completed OpenTimestamps proof is [`log/witness-receipt/proof.ots`](../../log/witness-receipt/proof.ots).
