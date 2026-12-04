@@ -1,0 +1,133 @@
+{
+ "voters": 3,
+ "questions": 4,
+ "effective_voters": "2.250",
+ "mean_pairwise_agreement": "0.667",
+ "shuffle_baseline": {
+  "mean": "2.064",
+  "p2_5": "1.500",
+  "p97_5": "2.250",
+  "draws": 2000
+ },
+ "item_baseline": {
+  "mean": "2.102",
+  "p2_5": "1.800",
+  "p97_5": "2.250",
+  "draws": 2000
+ },
+ "effective_voters_answered": "2.250",
+ "abstain_rate": "0.000",
+ "reading": "2.250 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.064 (95% range 1.500 to 2.250). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.102 (95% range 1.800 to 2.250); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+ "tally": {
+  "q1": {
+   "counts": {
+    "no": 1,
+    "yes": 2
+   },
+   "outcome": "yes"
+  },
+  "q2": {
+   "counts": {
+    "no": 3
+   },
+   "outcome": "no"
+  },
+  "q3": {
+   "counts": {
+    "yes": 3
+   },
+   "outcome": "yes"
+  },
+  "q4": {
+   "counts": {
+    "no": 2,
+    "yes": 1
+   },
+   "outcome": "no"
+  }
+ },
+ "seed": "yoriai-mcp|3da8d9d25b52e8b411cf894bd28a1758477aa6aec22fdd7ec35f880fd5b133c3",
+ "measure_method": "yoriai-measure-v2",
+ "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+ "tool": "YORIAI 0.15.0 (株式会社八工門)",
+ "gold": {
+  "questions": 4,
+  "accuracy": {
+   "model-a": "1.000",
+   "model-b": "0.750",
+   "model-c": "0.750"
+  },
+  "best_single_accuracy": "1.000",
+  "majority_accuracy": "1.000",
+  "split_questions": 0,
+  "mean_error_phi": "-0.333",
+  "pairs_used": 1,
+  "kish_effective_voters": "9.000",
+  "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+ },
+ "joint_errors": {
+  "questions": 4,
+  "all_wrong": 0,
+  "all_wrong_share": "0.000",
+  "pairs_possible": 3,
+  "pairs_used": 1,
+  "kish_above_voters": true,
+  "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+ },
+ "receipt": {
+  "log": "yoriai-log-v1",
+  "index": 1,
+  "body": {
+   "log": "yoriai-log-v1",
+   "issued_at": "2026-12-04T08:43:07Z",
+   "input_commitment": "43b1b2acf709ef0e4b26a2263f783de29f511ac6ac77f896a1d32ed663fda5a6",
+   "output_commitment": "6ae308a1b32940ba9d9419f524840f250b91519d7c7c50f5c047dc5c77d10417",
+   "measure_method": "yoriai-measure-v2",
+   "version": "0.15.0",
+   "after_block": {
+    "height": 978731,
+    "hash": "0000000000000000000083358dba187ee230a2803ae8c279d0e9fc426eeefa50"
+   }
+  },
+  "leaf_hash": "fb4b7410299480265ff87229f021255745ce6b8b6205edb3f3e33b9a1032f674",
+  "sig": {
+   "alg": "Ed25519",
+   "kid": "ed25519:f1a206c92f5c0b64",
+   "public_key": "7EHsrPGA5MbFbHzJ//Xqjrfizo6x7+QOy/offbDvntc=",
+   "value": "9KEMGbQwaJ6PHy/MFWZP+RLgdebvBjtR7lEA2oZ5gnGa0aahixcNnEiHGCcPV3iATe/F2ZclT4iMJ/TiX0AOCA=="
+  },
+  "salt": "6386fc7e242714ebe7dfbeeb15334438",
+  "inclusion": {
+   "size": 2,
+   "path": [
+    "f64f375e4be341535276fea81017403002601db10e2943b614fb3fa8dd167814"
+   ],
+   "head": {
+    "log": "yoriai-log-v1",
+    "size": 2,
+    "root": "1daff88bc6325746a582eebd73bcd5de13bbf131cc037bdc16827f79de089045",
+    "issued_at": "2026-12-04T08:43:07Z",
+    "sig": {
+     "alg": "Ed25519",
+     "kid": "ed25519:f1a206c92f5c0b64",
+     "public_key": "7EHsrPGA5MbFbHzJ//Xqjrfizo6x7+QOy/offbDvntc=",
+     "value": "Xlygn25EEIz+hjilj3o1KYU6cHt1r8w3a50YIKkPFToqfSsm4R76Ahd+kG7QbrZJheSUql6SVbk7a4+wSSviCA=="
+    }
+   }
+  },
+  "anchor": {
+   "digest": "0f5f22afcf45691cb6928b05c114077c2782dfa7c4989d21552157bdd3d73363",
+   "ots": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEID18ir89FaRy2kosFwRQHfCeC36fEmJ0hVSFXvdPXM2P/8BAC18U6/8MzHzRHmdZ/kXM8CPAgmUQSe9DEXrSHehLrPhCTOMPg7jtgSSc/ZNELeyME34MI8CB2rvpIYXMwH3gEjV7S+yaNJZTrdkpGdkDNvOBRgy9l1AjwIHG3vHf/qH98zh8PjfT/CgkI5aeNkXnd5OGbL4Oyj8iCCPAgm/mLTaBrllPqsQP0ig1d0j0eoStC92Zysrzihk3c694I8CAzJR4WsoY7BNGyf4tiHxvTEX7uXgfsXRDtLBW1ei7tNQjxBGsSfRzwCB9l54xGyFf1AIPf4w0u+QyOIyJodHRwczovL2J0Yy5jYWxlbmRhci5jYXRhbGxheHkuY29t//AIXkpwz9iGm/oI8BB6hFZkguP0ibJOgbbz3ZO2CPEgMNQ5Op5t6YY7UwxJvZ126Qle6i+SEE7jjEYxdLVRBoYI8SDDCJOHitzmZKVWmbrpUAt3V1k1eEIbRhlEYYH6sHc7QwjwIDj+z1rDatfcqUWaexLm+QyM+Zd7gL9Q+sARwLIWJtFlCPEEaxJ9HPAIC/9bxKQXot0Ag9/jDS75DI4sK2h0dHBzOi8vYm9iLmJ0Yy5jYWxlbmRhci5vcGVudGltZXN0YW1wcy5vcmf/8BBveb/hpnsjM07CoQ8sPUxFCPAgx4WQTzWHb+mBjqsEI6CK0k70E6Zwc0pxTzGpFOzlX2AI8SAUvJGd5JYXcJfLDzckkOq0esvbOUbnnljR1hi7MqPYkgjwIOo8gl3+glz9eSlFwL/wYkBuaD1Y1fwYCNvE7sinoQ8UCPEEaxJ9HfAI1w/iGpB/D2kAg9/jDS75DI4pKGh0dHBzOi8vZmlubmV5LmNhbGVuZGFyLmV0ZXJuaXR5d2FsbC5jb23wCIB+2i2XXJQgCPAgDL3fGXtDql+Wez2u8OcK2ej/H4EYyhhoSJqUnN9NwK8I8CDNkjXOM1jwF+wa3dgwoeyecG5DfBBA2hPRWZGvPvDy+QjwEHmmK12gwHjIWCpKpndMqrII8SAK8JmUNmv99qPYL6ER/zNkVi6Vi+9hPsHlrr23Bf4e2QjxBGsSfRzwCMeCpoCnrYf0AIPf4w0u+QyOLi1odHRwczovL2FsaWNlLmJ0Yy5jYWxlbmRhci5vcGVudGltZXN0YW1wcy5vcmc=",
+   "calendars": [
+    "a.pool.opentimestamps.org",
+    "b.pool.opentimestamps.org",
+    "a.pool.eternitywall.com",
+    "ots.btc.catallaxy.com"
+   ]
+  },
+  "check": {
+   "verify": "Keep this whole answer as answer.json and what you sent as request.json, then: python3 python/yoriai_log.py verify answer.json --request request.json --live https://yoriai-ai.com (code: https://github.com/ogasurfproject-jpg/yoriai). It checks the signatures, the commitments, the answer computed again from the request, that the log still holds the entry, the head's anchor in Bitcoin and the block the entry was made after.",
+   "note": "The log keeps only salted hashes of the request and the answer. The salt is here and nowhere else, so keep this receipt. The anchor is pending until the calendars put it in Bitcoin, within hours; the verifier completes it by asking them."
+  }
+ }
+}
