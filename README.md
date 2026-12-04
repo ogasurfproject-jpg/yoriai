@@ -161,6 +161,10 @@ Issue 2 also runs in English on the same day. Its questions, each the English li
 
 Before the people's ballot is counted, the same models also forecast how people will answer each English statement. [`index/2027-01-en-forecast/`](index/2027-01-en-forecast/) fixes the forecast's definition and how it will be scored: how close the models come, whether they miss together, and whether they expect people to side with them. The forecast ran and was sealed on 2026-12-04. It stays sealed until Issue 2; until then only its hashes are published, with a Bitcoin timestamp, and the scoring program is already here.
 
+## For organizations
+
+The measurement service is free. For teams that rely on several AI judges, Yakumo Co., Ltd. offers a panel audit, the panel against people, and monthly monitoring, with prices, at [yoriai-ai.com/services](https://yoriai-ai.com/services). The first three organizations get the panel audit free.
+
 ## Related work
 
 Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evaluation Panels* ([arXiv:2605.29800](https://arxiv.org/abs/2605.29800), 2026) found that 9 frontier judges held about 2 independent votes on ChaosNLI, using correlated errors against human labels. YORIAI reaches the same direction without labels, keeps signed records anyone can recompute, and publishes monthly. With `gold`, YORIAI also returns the label-based estimate, so both can be read from the same ballots, as in the [side-by-side run on ChaosNLI-MNLI](#side-by-side-with-kohli-2026-on-chaosnli) above.
