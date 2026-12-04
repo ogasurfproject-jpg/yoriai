@@ -2,7 +2,7 @@
 
 How many independent judgements does a panel of voters really hold?
 
-This document fixes the computation so that any language reproduces every digit. Two reference implementations follow it: `python/yoriai_measure.py` and `js/measure.js`. The file `vectors/measure-v2.json` holds 109 inputs with their expected outputs, 41 of them with known answers and 16 with a reference group. An implementation conforms when it returns the same values for every vector.
+This document fixes the computation so that any language reproduces every digit. Two reference implementations follow it: `python/yoriai_measure.py` and `js/measure.js`. The file `vectors/measure-v2.json` holds 111 inputs with their expected outputs, 41 of them with known answers and 16 with a reference group. An implementation conforms when it returns the same values for every vector.
 
 Receipts for measurements and the public measurement log they go into are fixed separately, in [`LOG.md`](LOG.md) (`yoriai-log-v1`).
 
@@ -13,6 +13,8 @@ Revision of 2026-12-02 (YORIAI 0.9.0): sections 5a and 5b and the outputs `item_
 Second revision of 2026-12-02: section 9 now covers records that put one question per call and records whose definition has no abstain option; sections 9a (the index of an issue, `yoriai-index-v3`) and 9b (comparisons with known answers) are added. No output of sections 1 to 8 changes.
 
 Revision of 2026-12-04 (YORIAI 0.12.0): section 6b adds the output `joint_errors`, which appears beside `gold`. `gold` itself and every earlier output are unchanged, so records sealed before this revision still recompute. Two vectors with known answers are added.
+
+Third revision of 2026-12-04 (YORIAI 0.15.0): section 1 now says in so many words that choices are compared exactly as written, spaces included, as the reference implementations always did. The service had removed leading and trailing spaces from choices; it now runs `js/measure.js` itself. Two vectors fix this. No output changes.
 
 Second revision of 2026-12-04 (YORIAI 0.13.0): section 6c adds the input `reference`, how a reference group (usually people) answered the same questions, and the output `reference`: how many independent persons of that group the voters are worth and, with `gold`, how much of the voters' shared error the difficulty of each question for that group explains. Every earlier output is unchanged. Sixteen vectors are added.
 
@@ -32,6 +34,7 @@ Second revision of 2026-12-04 (YORIAI 0.13.0): section 6c adds the input `refere
 - `votes` MUST hold two or more voters. Voter ids, question ids and choices MUST NOT contain a tab or a line break.
 - The questions are the union of the question ids of all voters. There MUST be two or more.
 - A choice abstains when it is `null`, missing for that voter, or when its trimmed, lower-cased text is in the abstain set. The abstain set is `abstain_labels` (lower-cased) when given, else: the empty string, `abstain`, `unknown`, `判断できない`, `棄権`, `わからない`, `分からない`, `n/a`, `none`.
+- Apart from that test, choices are compared exactly as written: `yes` and `yes ` are two labels, and an entry of `options` matches only a choice written the same way.
 - The real labels L are the sorted set of non-abstaining choices, joined with the non-abstaining entries of `options`. When `options` is given, a vote outside it is an error. When L is empty, the input is an error. When L has one label, an extra label `(other)` is added, so every question has at least two real choices.
 
 ## 2. Vote vectors

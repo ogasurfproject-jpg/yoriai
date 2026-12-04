@@ -65,7 +65,7 @@ It also returns `joint_errors`: on how many questions every voter was wrong, and
 
 **Against people.** A high error correlation can mean judges that copy each other, or only questions that are hard for everyone; the judges' votes alone cannot tell which. Add `"reference": {"q1": {"yes": 61, "no": 39}, ...}`, how many people gave each answer, and the call also returns `reference`: how many independent persons drawn from those people the panel is worth (`people_equivalent`), and with `gold`, how much of the panel's shared error the difficulty of each question for people explains (`beyond_difficulty`: each judge's errors are shuffled among questions about as hard for people) and whether people also give the panel's wrong answers (`human_support`). On ChaosNLI the eight judges are worth about 2.5 persons, and the difficulty for people explains a mean error correlation of about 0.02 of the observed 0.498 ([spec, section 6c](SPEC.md#6c-against-people-optional-reference)).
 
-**With a receipt.** Add `"receipt": true` (or call `measure_with_receipt`) when a measurement will be cited, audited or compared later. The numbers are the same; the answer also carries a receipt signed by YORIAI's measurement log: the log entry, its position, and the proof that the entry is in a signed head of the log, a Merkle tree as in Certificate Transparency (RFC 9162). The log keeps only salted SHA-256 commitments to your request and to the answer, the method, the version and the time: never the votes or the numbers, and the salt is only in your receipt. Keep the answer and what you sent, and anyone can check, without trusting YORIAI, that this exact measurement was made by YORIAI at that time and that the log has only grown since:
+**With a receipt.** Add `"receipt": true` (or call `measure_with_receipt`) when a measurement will be cited, audited or compared later. The numbers are the same; the answer also carries a receipt signed by YORIAI's measurement log: the log entry, its position, the proof that the entry is in a signed head of the log (a Merkle tree as in Certificate Transparency, RFC 9162), and that head's anchor in Bitcoin (OpenTimestamps). The log keeps only salted SHA-256 commitments to your request and to the answer, the method, the version and the time: never the votes or the numbers, and the salt is only in your receipt. Keep the answer and what you sent, and anyone can check, without trusting YORIAI: that this exact measurement was made by YORIAI; that the answer is the right one for the request, to the last digit (it is computed again with the reference implementation); that it was made after one Bitcoin block and before another; and that the log has only grown since:
 
 ```bash
 python3 python/yoriai_log.py verify answer.json --request request.json --live https://yoriai-ai.com   # RECEIPT_VERIFIED
@@ -125,14 +125,14 @@ python3 python/yoriai_compare.py check --out records/compare-chaosnli-mnli-60-st
 
 ## Implement it
 
-[`SPEC.md`](SPEC.md) fixes the computation (`yoriai-measure-v2`) so every language gets the same digits: left-to-right sums, a SHA-256 counter-mode random stream for the two baselines, and exact three-decimal formatting. [`vectors/measure-v2.json`](vectors/measure-v2.json) holds 109 conformance vectors, 41 with known answers and 16 with a reference group. On 2026-12-04 both reference implementations gave the same output as the live service on all 109 (YORIAI 0.13.0, and again after 0.14.0), the reading included; the six inputs the service refuses come back as HTTP 400 with the same error.
+[`SPEC.md`](SPEC.md) fixes the computation (`yoriai-measure-v2`) so every language gets the same digits: left-to-right sums, a SHA-256 counter-mode random stream for the two baselines, and exact three-decimal formatting. [`vectors/measure-v2.json`](vectors/measure-v2.json) holds 111 conformance vectors, 41 with known answers, 16 with a reference group, and two that fix how choices with spaces compare (exactly as written). On 2026-12-04 both reference implementations gave the same output as the live service on all 111 (YORIAI 0.15.0, which runs `js/measure.js` itself), the reading included; the six inputs the service refuses come back as HTTP 400 with the same error.
 
 ```bash
 python3 vectors/check_python.py     # VECTORS_PASS
 node vectors/check_js.mjs           # VECTORS_PASS
 ```
 
-[`LOG.md`](LOG.md) fixes the receipts and the measurement log (`yoriai-log-v1`) the same way. [`vectors/log-v1.json`](vectors/log-v1.json) holds its 415 checks, and the same two commands run them: canonical bytes, commitments, every tree, inclusion and consistency proof up to 13 entries, and 13 receipts, valid and altered, with the verdict of each check.
+[`LOG.md`](LOG.md) fixes the receipts and the measurement log (`yoriai-log-v1`) the same way. [`vectors/log-v1.json`](vectors/log-v1.json) holds its 421 checks, and the same two commands run them: canonical bytes, commitments, every tree, inclusion and consistency proof up to 13 entries, 15 receipts, valid and altered, with the verdict of each check, and OpenTimestamps proofs read, joined and completed.
 
 If you write an implementation in another language and it passes the vectors, open an issue and we will list it. Sections 9a and 9b of the spec describe the index of an issue and the comparisons with known answers.
 
@@ -155,8 +155,8 @@ Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evalua
 | `SPEC.md` | the measurement and the record format |
 | `LOG.md` | receipts and the measurement log (`yoriai-log-v1`) |
 | `python/yoriai_measure.py` | reference implementation (Python) |
-| `js/measure.js` | reference implementation (JavaScript), the one that serves yoriai-ai.com |
-| `python/yoriai_log.py`, `js/log.js` | receipts: check a receipt, its inclusion and the log's consistency (Python); the log as yoriai-ai.com keeps it (JavaScript) |
+| `js/measure.js` | reference implementation (JavaScript), the very file that serves yoriai-ai.com |
+| `python/yoriai_log.py`, `js/log.js` | receipts: check a receipt, its inclusion, the log's consistency, its anchor in Bitcoin and the answer itself (Python); the log as yoriai-ai.com keeps it (JavaScript) |
 | `log/key.json` | the measurement log's public key |
 | `log/first-receipt/` | the log's first entry: the request, and the answer with its receipt |
 | `python/yoriai_verify.py` and its core | the verifier for signed council records |
@@ -179,7 +179,6 @@ The service that runs councils (choosing the models, putting the questions, coll
 - Effective voters measures independence, not correctness.
 - Model providers do not sign their replies, so a record cannot prove which model produced a reply.
 - The number depends on the questions, so each record fixes its questions.
-- A receipt shows which measurement YORIAI made and when it says it made it, not that the measurement is right; recompute it from the request for that.
 
 ## 日本語
 
@@ -195,7 +194,7 @@ ChaosNLI-MNLI の 60 組では、Kohli(2026)の聞き方にできるだけ合わ
 
 測る口: `https://yoriai-ai.com/mcp`(MCP)、`https://yoriai-ai.com/measure`(HTTP)。MCP の道具は 5 つで、1 組を測る `measure_effective_voters`、同じく測って署名つきの受領証を台帳に残す `measure_with_receipt`、2 から 5 組を同じ物差しで並べる `compare_panels`、毎月の指数を署名つきの記録の住所と一緒に引く `get_ai_independence_index`、その号の署名つきの記録をこのサーバーで確かめ直す `verify_index_record` です。測っているのは独立性で、答えの正しさではありません。
 
-`"receipt": true` を付けて測ると(MCP では `measure_with_receipt`)、答えに受領証が付き、測った記録が公開の測定台帳([yoriai-ai.com/log](https://yoriai-ai.com/log)、`yoriai-log-v1`)に 1 件として載ります。台帳に残るのは、送った内容と答えの塩つきハッシュ、方式、版、時刻だけで、票も数字も残りません。受領証には、その 1 件が台帳の署名つきの頭(Certificate Transparency と同じ Merkle 木)に入っている証明が付きます。送った内容と答えと受領証があれば、誰でも、寄合を信じなくても、その測定がその時に寄合で行われ、その後台帳が書き換えられていないことを `python/yoriai_log.py` で確かめられます。決め方は [`LOG.md`](LOG.md)、台帳の公開鍵は [`log/key.json`](log/key.json) にあります。
+`"receipt": true` を付けて測ると(MCP では `measure_with_receipt`)、答えに受領証が付き、測った記録が公開の測定台帳([yoriai-ai.com/log](https://yoriai-ai.com/log)、`yoriai-log-v1`)に 1 件として載ります。台帳に残るのは、送った内容と答えの塩つきハッシュ、方式、版、時刻だけで、票も数字も残りません。受領証には、その 1 件が台帳の署名つきの頭(Certificate Transparency と同じ Merkle 木)に入っている証明と、その頭を Bitcoin に刻んだ錨(OpenTimestamps)が付きます。送った内容と答えと受領証があれば、誰でも、寄合を信じなくても、`python/yoriai_log.py` で次のことを確かめられます。その測定を寄合が行ったこと。答えが送った内容に対して仕様どおり 1 桁まで正しいこと(参照実装で計算し直します)。測ったのが、ある Bitcoin のブロックより後で、別のブロックより前であること。その後台帳が書き換えられていないこと。決め方は [`LOG.md`](LOG.md)、台帳の公開鍵は [`log/key.json`](log/key.json) にあります。
 
 ## License
 

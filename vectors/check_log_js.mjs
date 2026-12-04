@@ -47,6 +47,22 @@ export async function run() {
     const got = (await L.checkReceipt(c.receipt, { key: c.key, request: c.request, answer: c.answer })).map(([n, ok]) => [n, ok]);
     if (JSON.stringify(got) !== JSON.stringify(c.expect)) bad.push("receipt: " + c.name);
   }
+  // OpenTimestamps: real proofs read and written again, calendars' answers joined, a proof completed by the calendars
+  const o = doc.ots;
+  const walk = (n) => JSON.stringify(L.otsWalk(n).map(([k, w, m]) => [k, w, L.hex(m)]));
+  for (const c of o.real) {
+    total++;
+    const data = L.unb64(c.ots), [d, n] = L.otsParseFile(data);
+    if (L.hex(d) !== c.digest || walk(n) !== JSON.stringify(c.walk) || L.hex(L.otsFile(d, n)) !== L.hex(data)) bad.push("ots " + c.name);
+  }
+  total++;
+  const dig = L.unhex(o.calendar.digest), joined = L.otsNew(dig);
+  for (const a of o.calendar.answers) L.otsMerge(joined, L.otsCalendarAnswer(L.unb64(a.answer), dig));
+  if (L.b64(L.otsFile(dig, joined)) !== o.calendar.ots) bad.push("ots calendar answers joined");
+  total++;
+  const [ud, un] = L.otsParseFile(L.unb64(o.upgrade.pending));
+  await L.otsUpgrade(un, async (url) => (url in o.upgrade.calendars_answer ? L.unb64(o.upgrade.calendars_answer[url]) : null));
+  if (L.b64(L.otsFile(ud, un)) !== o.upgrade.ots || walk(un) !== JSON.stringify(o.upgrade.walk)) bad.push("ots upgrade");
   const s = doc.signatures;
   const seed = L.unhex(s.seed_hex), pub = L.unb64(s.public_key);
   total += 2;

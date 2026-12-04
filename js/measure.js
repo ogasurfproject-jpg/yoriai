@@ -3,9 +3,9 @@
 // rounded to 3 decimals exactly like Python "%.3f" (round half to even on the exact binary value).
 // No dependencies. Works in Cloudflare Workers, Node 18+ and browsers.
 
-export const VERSION = "0.14.0";
+export const VERSION = "0.15.0";
 export const MEASURE_V2 = "yoriai-measure-v2";
-const ABSTAIN_WORDS = new Set(["", "abstain", "unknown", "判断できない", "棄権", "わからない", "分からない", "n/a", "none"]);
+export const ABSTAIN_WORDS = new Set(["", "abstain", "unknown", "判断できない", "棄権", "わからない", "分からない", "n/a", "none"]);
 const DRAWS = 2000;
 
 // ---- SHA-256 (synchronous, so the baseline loop stays simple) ----
@@ -261,7 +261,7 @@ export function seedMaterial(votes) {
   return rows.map((r) => r.join("\t")).join("\n");
 }
 
-const isAbst = (c, abst) => c == null || abst.has(String(c).trim().toLowerCase());
+export const isAbst = (c, abst) => c == null || abst.has(String(c).trim().toLowerCase());
 
 export function measure(args) {
   const votes = args && args.votes;

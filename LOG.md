@@ -1,10 +1,17 @@
 # yoriai-log-v1
 
-Receipts for measurements, in a public append-only log.
+Receipts for measurements, in a public append-only log anchored in Bitcoin.
 
-A measurement asked with `"receipt": true` (`POST /measure`, or the MCP tool `measure_with_receipt`) is written to the measurement log of yoriai-ai.com. The answer then carries a receipt, signed with the log's key: the log entry, its position, and the proof that the entry is in a signed head of the log. The entry holds no request and no answer, only salted commitments to them, the method, the version and the time. Anyone holding the request, the answer and the receipt can show anyone else that this exact measurement was made by the service at that time, with that method and version, and that the log has only grown since: the service cannot remove, change or backdate the entry without the change showing against a receipt or a head someone kept. The tree and its proofs are those of Certificate Transparency ([RFC 9162](https://www.rfc-editor.org/rfc/rfc9162), section 2.1).
+A measurement asked with `"receipt": true` (`POST /measure`, or the MCP tool `measure_with_receipt`) is written to the measurement log of yoriai-ai.com. The answer then carries a receipt, signed with the log's key. With the request, the answer and the receipt, anyone can show anyone else, without trusting YORIAI:
 
-Two reference implementations follow this document: `python/yoriai_log.py` and `js/log.js`. The file `vectors/log-v1.json` holds 415 checks: canonical bytes, a commitment, the roots of the trees of every size from 0 to 13 with every inclusion and consistency proof in them, the same tree built from stored subtrees as the service keeps it, two signatures, and 13 receipts (valid ones and altered ones) with the verdict of each check. An implementation conforms when it gives the same bytes, hashes and verdicts for all of them. `vectors/check_python.py` and `vectors/check_js.mjs` run them.
+- that this exact measurement was made by the service, with that method and version, at that position in the log;
+- that the answer is what the specification gives for the request, to the last digit (it is computed again);
+- when it was made, from Bitcoin on both sides: after a block the entry names, and before the block that holds the anchor of its head;
+- that the log has only grown since, so the entry was not removed, changed or backdated.
+
+The entry holds no request and no answer, only salted commitments to them. The tree and its proofs are those of Certificate Transparency ([RFC 9162](https://www.rfc-editor.org/rfc/rfc9162), section 2.1); the anchors are OpenTimestamps proofs ([opentimestamps.org](https://opentimestamps.org)).
+
+Two reference implementations follow this document: `python/yoriai_log.py` and `js/log.js`. The file `vectors/log-v1.json` holds 421 checks: canonical bytes, a commitment, the roots of the trees of every size from 0 to 13 with every inclusion and consistency proof in them, the same tree built from stored subtrees as the service keeps it, two signatures, 15 receipts (valid ones and altered ones) with the verdict of each check, and OpenTimestamps proofs: two real ones from `anchors/`, the calendars' answers joined into one proof, and a proof completed with a calendar's answer. An implementation conforms when it gives the same bytes, hashes and verdicts for all of them. `vectors/check_python.py` and `vectors/check_js.mjs` run them.
 
 Words: MUST and MUST NOT are normative. Hashes are SHA-256, written as 64 lowercase hex digits. `‖` joins bytes.
 
@@ -27,11 +34,13 @@ An entry is the object
   "input_commitment": "<hex>",
   "output_commitment": "<hex>",
   "measure_method": "yoriai-measure-v2",
-  "version": "0.14.0"
+  "version": "0.15.0",
+  "after_block": { "height": 978700, "hash": "<hex>" }
 }
 ```
 
-- `issued_at` is the service's UTC clock, to the second.
+- `issued_at` is the service's UTC clock, to the second. Section 7 bounds it with Bitcoin.
+- `after_block`, when present, is the newest Bitcoin block the service saw when it made the entry. A block hash cannot be known before the block is mined, so the entry was made after that block. Entries made when no explorer answered have no `after_block`.
 - The salt is 16 bytes the service draws at random for each entry. It is written only into the receipt (as 32 lowercase hex digits), so the log cannot be searched for a known request or answer.
 - `input_commitment` = SHA-256(salt ‖ canonical(normalized request)). The normalized request holds `votes`, and `options`, `abstain_labels`, `seed` and `gold` as sent when they are present and not `null`, and `reference` with each count cut to its whole part. Other members (`receipt` among them) are left out.
 - `output_commitment` = SHA-256(salt ‖ canonical(answer)), where the answer is the measurement's answer without its members `tool` and `receipt`.
@@ -58,36 +67,65 @@ Signatures are Ed25519 over the canonical bytes of a payload, in the object used
   "log": "yoriai-log-v1", "index": 41, "body": { "...": "the entry" }, "leaf_hash": "<hex>", "sig": { "...": "over the receipt payload" },
   "salt": "<32 hex digits>",
   "inclusion": { "size": 42, "path": ["<hex>"], "head": { "log": "yoriai-log-v1", "size": 42, "root": "<hex>", "issued_at": "...", "sig": { "...": "..." } } },
+  "anchor": { "digest": "<hex>", "ots": "<base64 of an OpenTimestamps proof>", "calendars": ["a.pool.opentimestamps.org", "..."] },
   "check": { "...": "text for people; nothing checks it" }
 }
 ```
 
-The service signs the receipt and the head of the log as it stands just after the entry is in, so `inclusion.size` is at least `index + 1`. A receipt is checked in this order; the names are the ones both reference implementations print:
+The service signs the receipt and the head of the log as it stands just after the entry is in, so `inclusion.size` is at least `index + 1`, and anchors that head (section 6). A receipt is checked in this order; the names are the ones both reference implementations print:
 
 1. **format**: `log` and `body.log` and `inclusion.head.log` are `yoriai-log-v1`; `index` is a whole number from 0; `inclusion.size` equals `inclusion.head.size` and is larger than `index`; `leaf_hash`, the head's `root` and every element of `path` are 64 lowercase hex digits; `salt` is 32.
 2. **receipt signature**: the signature verifies over the receipt payload. With a pinned key, `sig.public_key` MUST be that key.
 3. **leaf hash**: SHA-256(0x00 ‖ canonical(`body`)) equals `leaf_hash`.
 4. **head signature**: the head's signature verifies over its payload, under the same rule for the key.
 5. **inclusion**: `path` proves `leaf_hash` at `index` in the tree of `inclusion.size` leaves with the head's `root` (RFC 9162, section 2.1.3.2).
-6. **input commitment**, when the request is at hand: section 2's `input_commitment` from the request and `salt` equals `body.input_commitment`.
-7. **output commitment**, when the answer is at hand: likewise for `output_commitment`.
+6. **anchor**, when the receipt has one: `anchor.digest` is the anchor digest of `inclusion.head` (section 6), `anchor.ots` is an OpenTimestamps proof for that digest, and it holds at least one attestation.
+7. **input commitment**, when the request is at hand: section 2's `input_commitment` from the request and `salt` equals `body.input_commitment`.
+8. **output commitment**, when the answer is at hand: likewise for `output_commitment`.
+9. **answer recomputed**, when both are at hand: the measurement computed again from the request by an implementation of [SPEC.md](SPEC.md) (`python/yoriai_measure.py`, `js/measure.js`) equals the answer, member for member, `tool` and `receipt` left out. The specification fixes every digit, so this shows the answer is the right one for the request.
 
 A receipt is valid when every check made passes. Without a pinned key, checks 2 and 4 only show that the receipt is signed by the key it names.
 
-A valid receipt shows the entry was in the log when the receipt was signed. To show it is still there, get a consistency proof from `inclusion.size` to the current size and verify it against the receipt's head and the current signed head (RFC 9162, section 2.1.4.2): an entry of the older tree is in every tree consistent with it. `python3 python/yoriai_log.py verify answer.json --request request.json --live https://yoriai-ai.com` does all of this.
+With the service reachable (`python3 python/yoriai_log.py verify answer.json --request request.json --live https://yoriai-ai.com`), three more checks follow:
 
-## 6. The service
+- **the log only grew**: a consistency proof from `inclusion.size` to the current size verifies against the receipt's head and the current signed head (RFC 9162, section 2.1.4.2). An entry of the older tree is in every tree consistent with it.
+- **time anchor**: section 6, completed by asking the calendars and checked against Bitcoin by two block explorers, never by the service.
+- **after block**: the block at `after_block.height` has `after_block.hash`.
+
+## 6. Anchors in Bitcoin
+
+The anchor digest of a head is SHA-256(canonical(head payload)). For every receipt, the service sends the anchor digest of the receipt's head to the public OpenTimestamps calendars (`a.pool.opentimestamps.org`, `b.pool.opentimestamps.org`, `a.pool.eternitywall.com`, `ots.btc.catallaxy.com`) and joins their answers into one OpenTimestamps proof for the digest, `anchor.ots`. Each calendar's answer leads from the digest to a pending attestation: the calendar's promise to put that commitment in a Bitcoin transaction, which it does within hours. The proof is written in the `.ots` format of opentimestamps.org, readable by its tools (`ots verify -d <digest> proof.ots`).
+
+To complete a pending proof, ask the calendar named in each pending attestation for `<calendar>/timestamp/<commitment in hex>` and join its answer at that commitment. A complete proof leads to a Bitcoin block attestation: the message reached there, byte-reversed, is the merkle root of the block at that height. Ask two block explorers (or your own Bitcoin node) for the block at that height and compare. Only operations SHA-256, append and prepend occur; a verifier MUST refuse others, and MUST ask only calendars under `calendar.opentimestamps.org`, `calendar.eternitywall.com` or `calendar.catallaxy.com`.
+
+The proof shows the head, and so every entry in it, existed before that block was mined. The calendars are only messengers: a wrong answer from one cannot lead to a merkle root the block has.
+
+A receipt made while no calendar answered has no `anchor`. Its entry is anchored by any later anchored head: `GET /log/anchor?from=<size>` gives the first anchored head of that size or more, and a consistency proof from the receipt's head to it shows the entry is in it. The verifier does this by itself.
+
+## 7. The time of a measurement
+
+- Not before: the entry names `after_block`, a block it could not know before the block was mined.
+- Not after: the anchor of the receipt's head, or of the first anchored head that contains the entry, is in a later block.
+
+Between the two, `issued_at` is the service's word; outside them, nothing depends on it. A calendar puts commitments in Bitcoin within hours, so the window is usually a few hours wide.
+
+## 8. The service
 
 - `POST /measure` with `"receipt": true`, or the MCP tool `measure_with_receipt` (the arguments of `measure_effective_voters`): the numbers are the same as without a receipt, and the answer gains `receipt`. A refused request gets no receipt. When the log cannot take the entry, the answer still carries the numbers, and `receipt` holds only `error`. `measure_effective_voters` never writes to the log.
 - `GET /log`: the size, the public key, a signed head of the current size, the heads kept (below), the limits and the endpoints.
 - `GET /log/head`; `GET /log/entry/<index>`; `GET /log/proof/<index>?size=<size>` (inclusion, with a signed head of that size); `GET /log/consistency?first=<size>&second=<size>` (with a signed head of `second`, by default the current size).
+- `GET /log/anchor/<size>`: the anchor of the head of that size as the calendars answered it; `GET /log/anchor?from=<size>`: the first anchored head of that size or more.
 - On each UTC day the log grows, its first receipt keeps a signed head of the log as it stood before (`kept_heads`, the last 30).
 - At most 5,000 receipts a day (UTC) and 500,000 entries in this log.
-- For each entry the service keeps the entry (section 2) and the tree's subtrees (section 3): no request, no answer, no salt, no address.
+- For each entry the service keeps the entry (section 2), the tree's subtrees (section 3) and the anchor of its head as the calendars answered it: no request, no answer, no salt, no address.
 
-## 7. What it does not claim
+## 9. What a valid receipt proves, and what it rests on
 
-- A receipt shows which measurement the service made and when it says it made it. It does not show the measurement is right; for that, recompute it from the request with [SPEC.md](SPEC.md).
-- `issued_at` is the service's own clock. Heads anchored outside the service (for example with OpenTimestamps) would bound it from above; heads of this log are not anchored yet.
-- Like every log of this kind, it shows a rewrite only to someone who kept an earlier receipt or head. Keep yours.
-- The service could refuse to log a measurement. It cannot log one and later drop, change or backdate it without the change showing against a receipt or a head that someone kept.
+| A valid receipt proves | It rests on |
+|---|---|
+| The service made this exact measurement (this request, this answer) | Ed25519 with the pinned key; SHA-256 |
+| The answer is right for the request | [SPEC.md](SPEC.md), which fixes every digit, and an implementation of it run by the person checking |
+| The entry is in the log at its position, and the log only grew since | RFC 9162 proofs against the live log |
+| It was made after Bitcoin block `after_block` and before the block of its anchor | Bitcoin's chain, read from two independent explorers or one's own node |
+
+A rewrite of the log shows against any receipt or head anyone kept, and every receipt carries its own anchor, so the person holding a receipt needs nothing else.

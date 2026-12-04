@@ -2,10 +2,10 @@
  "name": "yoriai-measure-v2 conformance vectors",
  "method": "yoriai-measure-v2",
  "generated_by": "python/yoriai_measure.py",
- "count": 109,
+ "count": 111,
  "with_gold": 41,
  "with_reference": 16,
- "live_check": "2026-12-04: every case also equals POST https://yoriai-ai.com/measure (YORIAI 0.13.0, and again 0.14.0), with tool left out; a case whose expected output is an error comes back as HTTP 400 with that error",
+ "live_check": "2026-12-04: every case also equals POST https://yoriai-ai.com/measure (YORIAI 0.15.0), with tool left out; a case whose expected output is an error comes back as HTTP 400 with that error",
  "compare": "compare as JSON values (key order does not matter); every key of expected except the top-level 'reading' must be equal; numbers are strings with exactly three decimals",
  "cases": [
   {
@@ -14535,6 +14535,135 @@
    },
    "expected": {
     "error": "reference needs two or more questions"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "a": {
+      "q1": "yes ",
+      "q2": "no"
+     },
+     "b": {
+      "q1": "yes",
+      "q2": "no"
+     },
+     "c": {
+      "q1": "no",
+      "q2": " no"
+     }
+    },
+    "seed": "vector-space-1"
+   },
+   "expected": {
+    "voters": 3,
+    "questions": 2,
+    "effective_voters": "2.455",
+    "mean_pairwise_agreement": "0.167",
+    "shuffle_baseline": {
+     "mean": "2.455",
+     "p2_5": "2.455",
+     "p97_5": "2.455",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "2.455",
+     "p2_5": "2.455",
+     "p97_5": "2.455",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.455",
+    "abstain_rate": "0.000",
+    "reading": "2.455 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.455 (95% range 2.455 to 2.455). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.455 (95% range 2.455 to 2.455); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "q1": {
+      "counts": {
+       "no": 1,
+       "yes": 1,
+       "yes ": 1
+      },
+      "outcome": "split"
+     },
+     "q2": {
+      "counts": {
+       " no": 1,
+       "no": 2
+      },
+      "outcome": "no"
+     }
+    },
+    "seed": "vector-space-1",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "a": {
+      "q1": "A",
+      "q2": " B"
+     },
+     "b": {
+      "q1": "A ",
+      "q2": "B"
+     },
+     "c": {
+      "q1": "skip ",
+      "q2": "B"
+     }
+    },
+    "options": [
+     "A",
+     "A ",
+     "B",
+     " B"
+    ],
+    "abstain_labels": [
+     "skip"
+    ],
+    "seed": "vector-space-2"
+   },
+   "expected": {
+    "voters": 3,
+    "questions": 2,
+    "effective_voters": "2.077",
+    "mean_pairwise_agreement": "0.333",
+    "shuffle_baseline": {
+     "mean": "2.343",
+     "p2_5": "2.077",
+     "p97_5": "2.613",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "2.250",
+     "p2_5": "2.077",
+     "p97_5": "2.613",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.653",
+    "abstain_rate": "0.167",
+    "reading": "2.077 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.343 (95% range 2.077 to 2.613). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.250 (95% range 2.077 to 2.613); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "q1": {
+      "counts": {
+       "A": 1,
+       "A ": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "q2": {
+      "counts": {
+       " B": 1,
+       "B": 2
+      },
+      "outcome": "B"
+     }
+    },
+    "seed": "vector-space-2",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
    }
   }
  ]

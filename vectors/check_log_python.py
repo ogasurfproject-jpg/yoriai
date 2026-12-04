@@ -59,6 +59,28 @@ def run():
         got = [[n, ok] for n, ok, _ in yl.check_receipt(c["receipt"], c["key"], c["request"], c["answer"])]
         if got != c["expect"]:
             bad.append("receipt: " + c["name"])
+    # OpenTimestamps: real proofs read and written again, calendars' answers joined, a proof completed by the calendars
+    o = doc["ots"]
+    for c in o["real"]:
+        total += 1
+        data = ac.unb64(c["ots"])
+        d, n = yl.ots_parse_file(data)
+        if d.hex() != c["digest"] or [[k, w, m.hex()] for k, w, m in yl.ots_walk(n)] != c["walk"] or yl.ots_file(d, n) != data:
+            bad.append("ots " + c["name"])
+    total += 1
+    cal = o["calendar"]
+    dig = bytes.fromhex(cal["digest"])
+    joined = yl.ots_new(dig)
+    for a in cal["answers"]:
+        yl.ots_merge(joined, yl.ots_calendar_answer(ac.unb64(a["answer"]), dig))
+    if ac.b64(yl.ots_file(dig, joined)) != cal["ots"]:
+        bad.append("ots calendar answers joined")
+    total += 1
+    up = o["upgrade"]
+    d, n = yl.ots_parse_file(ac.unb64(up["pending"]))
+    yl.ots_upgrade(n, lambda url: ac.unb64(up["calendars_answer"][url]) if url in up["calendars_answer"] else None)
+    if ac.b64(yl.ots_file(d, n)) != up["ots"] or [[k, w, m.hex()] for k, w, m in yl.ots_walk(n)] != up["walk"]:
+        bad.append("ots upgrade")
     s = doc["signatures"]
     seed = bytes.fromhex(s["seed_hex"])
     total += 2

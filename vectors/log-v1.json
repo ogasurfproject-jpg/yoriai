@@ -2111,6 +2111,406 @@
     [
      "output commitment",
      true
+    ],
+    [
+     "answer recomputed",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "valid, with an anchor in the calendars",
+   "receipt": {
+    "log": "yoriai-log-v1",
+    "index": 2,
+    "body": {
+     "log": "yoriai-log-v1",
+     "issued_at": "2026-12-05T00:00:02Z",
+     "input_commitment": "81c6c79b18ad4bb541e707cbbb79463900bebe08a20214cd416e8db961e8e278",
+     "output_commitment": "c314c4f7461923bf9bd5306511605368ed32a3b7a5c6b6d878520ae377f7df5e",
+     "measure_method": "yoriai-measure-v2",
+     "version": "0.14.0"
+    },
+    "leaf_hash": "ff2b0bc0c240abd6f8318b13c0045498562804837d6363dfffd1af93ee2e9457",
+    "sig": {
+     "alg": "Ed25519",
+     "kid": "ed25519:56475aa75463474c",
+     "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+     "value": "96M6augM+4zIeUOpIwT1HCEYcjR4BwcijrMbeAodEAQcL09KJj3RTtvHgWFDBBRH6THYKd2Zoasz3k53lhi7DQ=="
+    },
+    "salt": "6a17956265c1436577f1fed4298ca2f9",
+    "inclusion": {
+     "size": 3,
+     "path": [
+      "aae05c311b92a38232efa4929c5066fef5fc169d1d23c846e3e0e866d51a4e6d"
+     ],
+     "head": {
+      "log": "yoriai-log-v1",
+      "size": 3,
+      "root": "bf40260b85d98395af701d36372aa870995d0a977d2091f729caca17bd0b3d3a",
+      "issued_at": "2026-12-05T00:00:02Z",
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:56475aa75463474c",
+       "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+       "value": "J3mL3LTUm1aXGgyf8vD9+xmWZRPHm3JIKp2ewpEBf5A72ThkDd1VgrHr65LA5zT3drxLJ2yZBzjqabJXQwOKCg=="
+      }
+     }
+    },
+    "anchor": {
+     "digest": "f6aae84833479bb1d6a480fa1490c135dafb6277ef564112ce63491650113c1b",
+     "ots": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEI9qroSDNHm7HWpID6FJDBNdr7YnfvVkESzmNJFlARPBv/8BA4DMZVWbp3k00qDtAahO2pCPEEaw9jDvAIOAzGVVm6d5MAg9/jDS75DI4uLWh0dHBzOi8vYWxpY2UuYnRjLmNhbGVuZGFyLm9wZW50aW1lc3RhbXBzLm9yZ//wEEMUm2QPoJYZPTQ47McWmKQI8QRrD2MO8AhDFJtkD6CWGQCD3+MNLvkMjiwraHR0cHM6Ly9ib2IuYnRjLmNhbGVuZGFyLm9wZW50aW1lc3RhbXBzLm9yZ//wEFx99gY10uRBdptVM/rTxRAI8QRrD2MO8AhcffYGNdLkQQCD3+MNLvkMjikoaHR0cHM6Ly9maW5uZXkuY2FsZW5kYXIuZXRlcm5pdHl3YWxsLmNvbfAQ1P/whLQgIklUewt0UhcCTgjxBGsPYw7wCNT/8IS0ICJJAIPf4w0u+QyOIyJodHRwczovL2J0Yy5jYWxlbmRhci5jYXRhbGxheHkuY29t",
+     "calendars": [
+      "a.pool.opentimestamps.org",
+      "b.pool.opentimestamps.org",
+      "a.pool.eternitywall.com",
+      "ots.btc.catallaxy.com"
+     ]
+    }
+   },
+   "request": {
+    "votes": {
+     "m1": {
+      "q1": "A",
+      "q2": "B",
+      "q3": "A",
+      "q4": "C"
+     },
+     "m2": {
+      "q1": "A",
+      "q2": "B",
+      "q3": "B",
+      "q4": "C"
+     },
+     "m3": {
+      "q1": "B",
+      "q2": "B",
+      "q3": "A",
+      "q4": "A"
+     }
+    },
+    "gold": {
+     "q1": "A",
+     "q2": "B",
+     "q3": "A",
+     "q4": "C"
+    },
+    "seed": "vector",
+    "receipt": true
+   },
+   "answer": {
+    "voters": 3,
+    "questions": 4,
+    "effective_voters": "2.286",
+    "mean_pairwise_agreement": "0.500",
+    "shuffle_baseline": {
+     "mean": "2.402",
+     "p2_5": "1.882",
+     "p97_5": "2.909",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "2.310",
+     "p2_5": "1.778",
+     "p97_5": "2.667",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.286",
+    "abstain_rate": "0.000",
+    "reading": "2.286 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.402 (95% range 1.882 to 2.909). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.310 (95% range 1.778 to 2.667); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "q1": {
+      "counts": {
+       "A": 2,
+       "B": 1
+      },
+      "outcome": "A"
+     },
+     "q2": {
+      "counts": {
+       "B": 3
+      },
+      "outcome": "B"
+     },
+     "q3": {
+      "counts": {
+       "A": 2,
+       "B": 1
+      },
+      "outcome": "A"
+     },
+     "q4": {
+      "counts": {
+       "A": 1,
+       "C": 2
+      },
+      "outcome": "C"
+     }
+    },
+    "seed": "vector",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "tool": "YORIAI 0.14.0 (株式会社八工門)",
+    "gold": {
+     "questions": 4,
+     "accuracy": {
+      "m1": "1.000",
+      "m2": "0.750",
+      "m3": "0.500"
+     },
+     "best_single_accuracy": "1.000",
+     "majority_accuracy": "1.000",
+     "split_questions": 0,
+     "mean_error_phi": "-0.577",
+     "pairs_used": 1,
+     "kish_effective_voters": null,
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 4,
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "pairs_possible": 3,
+     "pairs_used": 1,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+    }
+   },
+   "key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+   "expect": [
+    [
+     "format",
+     true
+    ],
+    [
+     "receipt signature",
+     true
+    ],
+    [
+     "leaf hash",
+     true
+    ],
+    [
+     "head signature",
+     true
+    ],
+    [
+     "inclusion",
+     true
+    ],
+    [
+     "input commitment",
+     true
+    ],
+    [
+     "output commitment",
+     true
+    ],
+    [
+     "anchor",
+     true
+    ],
+    [
+     "answer recomputed",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "an anchor for another head",
+   "receipt": {
+    "log": "yoriai-log-v1",
+    "index": 2,
+    "body": {
+     "log": "yoriai-log-v1",
+     "issued_at": "2026-12-05T00:00:02Z",
+     "input_commitment": "81c6c79b18ad4bb541e707cbbb79463900bebe08a20214cd416e8db961e8e278",
+     "output_commitment": "c314c4f7461923bf9bd5306511605368ed32a3b7a5c6b6d878520ae377f7df5e",
+     "measure_method": "yoriai-measure-v2",
+     "version": "0.14.0"
+    },
+    "leaf_hash": "ff2b0bc0c240abd6f8318b13c0045498562804837d6363dfffd1af93ee2e9457",
+    "sig": {
+     "alg": "Ed25519",
+     "kid": "ed25519:56475aa75463474c",
+     "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+     "value": "96M6augM+4zIeUOpIwT1HCEYcjR4BwcijrMbeAodEAQcL09KJj3RTtvHgWFDBBRH6THYKd2Zoasz3k53lhi7DQ=="
+    },
+    "salt": "6a17956265c1436577f1fed4298ca2f9",
+    "inclusion": {
+     "size": 3,
+     "path": [
+      "aae05c311b92a38232efa4929c5066fef5fc169d1d23c846e3e0e866d51a4e6d"
+     ],
+     "head": {
+      "log": "yoriai-log-v1",
+      "size": 3,
+      "root": "bf40260b85d98395af701d36372aa870995d0a977d2091f729caca17bd0b3d3a",
+      "issued_at": "2026-12-05T00:00:02Z",
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:56475aa75463474c",
+       "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+       "value": "J3mL3LTUm1aXGgyf8vD9+xmWZRPHm3JIKp2ewpEBf5A72ThkDd1VgrHr65LA5zT3drxLJ2yZBzjqabJXQwOKCg=="
+      }
+     }
+    },
+    "anchor": {
+     "digest": "5370a8431bb494e02486519f5ca21676c9b85fe9ea21f2d22446970a723036d6",
+     "ots": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIU3CoQxu0lOAkhlGfXKIWdsm4X+nqIfLSJEaXCnIwNtb/8BA4DMZVWbp3k00qDtAahO2pCPEEaw9jDvAIOAzGVVm6d5MAg9/jDS75DI4uLWh0dHBzOi8vYWxpY2UuYnRjLmNhbGVuZGFyLm9wZW50aW1lc3RhbXBzLm9yZ//wEEMUm2QPoJYZPTQ47McWmKQI8QRrD2MO8AhDFJtkD6CWGQCD3+MNLvkMjiwraHR0cHM6Ly9ib2IuYnRjLmNhbGVuZGFyLm9wZW50aW1lc3RhbXBzLm9yZ//wEFx99gY10uRBdptVM/rTxRAI8QRrD2MO8AhcffYGNdLkQQCD3+MNLvkMjikoaHR0cHM6Ly9maW5uZXkuY2FsZW5kYXIuZXRlcm5pdHl3YWxsLmNvbfAQ1P/whLQgIklUewt0UhcCTgjxBGsPYw7wCNT/8IS0ICJJAIPf4w0u+QyOIyJodHRwczovL2J0Yy5jYWxlbmRhci5jYXRhbGxheHkuY29t",
+     "calendars": [
+      "a.pool.opentimestamps.org",
+      "b.pool.opentimestamps.org",
+      "a.pool.eternitywall.com",
+      "ots.btc.catallaxy.com"
+     ]
+    }
+   },
+   "request": {
+    "votes": {
+     "m1": {
+      "q1": "A",
+      "q2": "B",
+      "q3": "A",
+      "q4": "C"
+     },
+     "m2": {
+      "q1": "A",
+      "q2": "B",
+      "q3": "B",
+      "q4": "C"
+     },
+     "m3": {
+      "q1": "B",
+      "q2": "B",
+      "q3": "A",
+      "q4": "A"
+     }
+    },
+    "gold": {
+     "q1": "A",
+     "q2": "B",
+     "q3": "A",
+     "q4": "C"
+    },
+    "seed": "vector",
+    "receipt": true
+   },
+   "answer": {
+    "voters": 3,
+    "questions": 4,
+    "effective_voters": "2.286",
+    "mean_pairwise_agreement": "0.500",
+    "shuffle_baseline": {
+     "mean": "2.402",
+     "p2_5": "1.882",
+     "p97_5": "2.909",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "2.310",
+     "p2_5": "1.778",
+     "p97_5": "2.667",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.286",
+    "abstain_rate": "0.000",
+    "reading": "2.286 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.402 (95% range 1.882 to 2.909). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.310 (95% range 1.778 to 2.667); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "q1": {
+      "counts": {
+       "A": 2,
+       "B": 1
+      },
+      "outcome": "A"
+     },
+     "q2": {
+      "counts": {
+       "B": 3
+      },
+      "outcome": "B"
+     },
+     "q3": {
+      "counts": {
+       "A": 2,
+       "B": 1
+      },
+      "outcome": "A"
+     },
+     "q4": {
+      "counts": {
+       "A": 1,
+       "C": 2
+      },
+      "outcome": "C"
+     }
+    },
+    "seed": "vector",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "tool": "YORIAI 0.14.0 (株式会社八工門)",
+    "gold": {
+     "questions": 4,
+     "accuracy": {
+      "m1": "1.000",
+      "m2": "0.750",
+      "m3": "0.500"
+     },
+     "best_single_accuracy": "1.000",
+     "majority_accuracy": "1.000",
+     "split_questions": 0,
+     "mean_error_phi": "-0.577",
+     "pairs_used": 1,
+     "kish_effective_voters": null,
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 4,
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "pairs_possible": 3,
+     "pairs_used": 1,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+    }
+   },
+   "key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+   "expect": [
+    [
+     "format",
+     true
+    ],
+    [
+     "receipt signature",
+     true
+    ],
+    [
+     "leaf hash",
+     true
+    ],
+    [
+     "head signature",
+     true
+    ],
+    [
+     "inclusion",
+     true
+    ],
+    [
+     "input commitment",
+     true
+    ],
+    [
+     "output commitment",
+     true
+    ],
+    [
+     "anchor",
+     false
+    ],
+    [
+     "answer recomputed",
+     true
     ]
    ]
   },
@@ -2248,6 +2648,10 @@
     ],
     [
      "output commitment",
+     true
+    ],
+    [
+     "answer recomputed",
      true
     ]
    ]
@@ -2495,6 +2899,10 @@
     [
      "output commitment",
      false
+    ],
+    [
+     "answer recomputed",
+     false
     ]
    ]
   },
@@ -2675,6 +3083,10 @@
     [
      "output commitment",
      true
+    ],
+    [
+     "answer recomputed",
+     false
     ]
    ]
   },
@@ -2854,6 +3266,10 @@
     ],
     [
      "output commitment",
+     true
+    ],
+    [
+     "answer recomputed",
      true
     ]
    ]
@@ -3035,6 +3451,10 @@
     [
      "output commitment",
      true
+    ],
+    [
+     "answer recomputed",
+     true
     ]
    ]
   },
@@ -3214,6 +3634,10 @@
     ],
     [
      "output commitment",
+     true
+    ],
+    [
+     "answer recomputed",
      true
     ]
    ]
@@ -3395,6 +3819,10 @@
     [
      "output commitment",
      true
+    ],
+    [
+     "answer recomputed",
+     true
     ]
    ]
   },
@@ -3575,6 +4003,10 @@
     [
      "output commitment",
      false
+    ],
+    [
+     "answer recomputed",
+     true
     ]
    ]
   },
@@ -3754,6 +4186,10 @@
     ],
     [
      "output commitment",
+     true
+    ],
+    [
+     "answer recomputed",
      true
     ]
    ]
@@ -3935,6 +4371,10 @@
     [
      "output commitment",
      true
+    ],
+    [
+     "answer recomputed",
+     true
     ]
    ]
   },
@@ -4097,8 +4537,136 @@
     [
      "output commitment",
      true
+    ],
+    [
+     "answer recomputed",
+     true
     ]
    ]
   }
- ]
+ ],
+ "ots": {
+  "real": [
+   {
+    "name": "forecast-2027-01-en_definition_64c26134dd03.json.ots",
+    "ots": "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",
+    "digest": "64c26134dd03a9e0892ce64790a466952a3fdaca4771430604ef7f0b00f6a74a",
+    "walk": [
+     [
+      "pending",
+      "https://btc.calendar.catallaxy.com",
+      "6b119046380a2ca32a55d711ead1b25fee350fa1e07f6d9f2eaff262c8ac345f765dbbe52abab526d5e88c25"
+     ],
+     [
+      "pending",
+      "https://finney.calendar.eternitywall.com",
+      "6b11904607cacfa647b0d6d67095176664389ac8ee2497ff6cb170df30382fa775587ee08af554b9bd422a94"
+     ],
+     [
+      "bitcoin",
+      978647,
+      "5e327718d9bcbead4c46ac63de0c13039897355b1f0702d61d3868468f6c14e4"
+     ],
+     [
+      "pending",
+      "https://alice.btc.calendar.opentimestamps.org",
+      "6b119047986fa3feac52ebc15a76d96985672ad016bf298ee634e66dcaccf14deb618d3b46f424dcade54693"
+     ],
+     [
+      "pending",
+      "https://bob.btc.calendar.opentimestamps.org",
+      "6b119046770dbeacc1e067937efa4a236c113aa9af6b18c884a3c70fca8cadab0e77bf643a4b9082f1276b15"
+     ]
+    ]
+   },
+   {
+    "name": "index-2026-12_result_bf2e79387618.json.ots",
+    "ots": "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",
+    "digest": "bf2e79387618ff3757f6cdda5e6b78ab54470b0c9c9b77f6b7e8b5e1b45dc722",
+    "walk": [
+     [
+      "pending",
+      "https://btc.calendar.catallaxy.com",
+      "6b10ccffb777767dd59649b9ab865727a10dab22c288c1745711dafd3402f7dc332d9c8d7286656dc853425c"
+     ],
+     [
+      "pending",
+      "https://bob.btc.calendar.opentimestamps.org",
+      "6b10ccfe2aee0331036fc2b4f03fdbbe062ef69184eb3f160994ec5c4ab599253304e92abe6ed5afceb86b5f"
+     ],
+     [
+      "bitcoin",
+      978561,
+      "bb13a31711bc235ef51797006a30a57208d9df9ebf935607afadf4dfacf2bf9d"
+     ],
+     [
+      "pending",
+      "https://finney.calendar.eternitywall.com",
+      "6b10ccfff5e3e9fe3c59b6de39e623b051b77f6330966e56947249b4aa917993d9836b8c41551d75bd591f08"
+     ],
+     [
+      "pending",
+      "https://alice.btc.calendar.opentimestamps.org",
+      "6b10ccff6cd30a7cef115cceac0cd218e155555bc1f353f834fa3d62770843344581e6e0a0a0ef0ea643520e"
+     ]
+    ]
+   }
+  ],
+  "calendar": {
+   "digest": "87ad7de5efc619621a79de618d03c20421ac303856956898d1be57d738507cf7",
+   "answers": [
+    {
+     "host": "a.pool.opentimestamps.org",
+     "answer": "8BA4DMZVWbp3k00qDtAahO2pCPEEaw9jDvAIOAzGVVm6d5MAg9/jDS75DI4uLWh0dHBzOi8vYWxpY2UuYnRjLmNhbGVuZGFyLm9wZW50aW1lc3RhbXBzLm9yZw=="
+    },
+    {
+     "host": "b.pool.opentimestamps.org",
+     "answer": "8BBDFJtkD6CWGT00OOzHFpikCPEEaw9jDvAIQxSbZA+glhkAg9/jDS75DI4sK2h0dHBzOi8vYm9iLmJ0Yy5jYWxlbmRhci5vcGVudGltZXN0YW1wcy5vcmc="
+    },
+    {
+     "host": "a.pool.eternitywall.com",
+     "answer": "8BBcffYGNdLkQXabVTP608UQCPEEaw9jDvAIXH32BjXS5EEAg9/jDS75DI4pKGh0dHBzOi8vZmlubmV5LmNhbGVuZGFyLmV0ZXJuaXR5d2FsbC5jb20="
+    },
+    {
+     "host": "ots.btc.catallaxy.com",
+     "answer": "8BDU//CEtCAiSVR7C3RSFwJOCPEEaw9jDvAI1P/whLQgIkkAg9/jDS75DI4jImh0dHBzOi8vYnRjLmNhbGVuZGFyLmNhdGFsbGF4eS5jb20="
+    }
+   ],
+   "ots": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIh6195e/GGWIaed5hjQPCBCGsMDhWlWiY0b5X1zhQfPf/8BA4DMZVWbp3k00qDtAahO2pCPEEaw9jDvAIOAzGVVm6d5MAg9/jDS75DI4uLWh0dHBzOi8vYWxpY2UuYnRjLmNhbGVuZGFyLm9wZW50aW1lc3RhbXBzLm9yZ//wEEMUm2QPoJYZPTQ47McWmKQI8QRrD2MO8AhDFJtkD6CWGQCD3+MNLvkMjiwraHR0cHM6Ly9ib2IuYnRjLmNhbGVuZGFyLm9wZW50aW1lc3RhbXBzLm9yZ//wEFx99gY10uRBdptVM/rTxRAI8QRrD2MO8AhcffYGNdLkQQCD3+MNLvkMjikoaHR0cHM6Ly9maW5uZXkuY2FsZW5kYXIuZXRlcm5pdHl3YWxsLmNvbfAQ1P/whLQgIklUewt0UhcCTgjxBGsPYw7wCNT/8IS0ICJJAIPf4w0u+QyOIyJodHRwczovL2J0Yy5jYWxlbmRhci5jYXRhbGxheHkuY29t"
+  },
+  "upgrade": {
+   "pending": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIZMJhNN0DqeCJLOZHkKRmlSo/2spHcUMGBO9/CwD2p0rwENh/WuUw4UQW62TN5Py1N1wI//AQVs/IIscluDHBf1jDNwbfIQjxINR7QVhs2xHl3sWqsU1RM3dOqP5TE+9yonfQLIEdaZIMCPAg0jzQkoknCWB6+PHli4fB+B5445J2040J0kpKllcGAHsI8CA9MANOsjLdQXv9vx0d+m3P7uMSfqCR0oJA6xd9DpJaQgjxBGsRkEbwCCq6tSbV6IwlAIPf4w0u+QyOIyJodHRwczovL2J0Yy5jYWxlbmRhci5jYXRhbGxheHkuY29t//AQWaR+s2DJfdXGmqQzXALX9gjxIFPY1OdyjL9NPxm2//W5EE1rcBqWw7fcI4qra3H4+RmYCPEgal49pJwCLUpoOOUGDZTtY9sXLhK+sK/7IfOluMMubKwI8SCuj1mcY29gVTAUutIb22BBSlpG19uVmqmK/XoKfcMz8AjwIGDhMZGCsHTad3vs9L9/jOtuq9yOAAL/y9MtXcrit21SCPEEaxGQRvAIivVUub1CKpQAg9/jDS75DI4pKGh0dHBzOi8vZmlubmV5LmNhbGVuZGFyLmV0ZXJuaXR5d2FsbC5jb23/8AiXNQaMScNT+AjwEI7buafBmqHMjyvN56XT0OgI8SBEON1AMmnRyZTpGk35dV5hO5mXfu5DF/rQK0sLHC1wtwjxIMJ6joeWZlEYgiZS0Es/SfkKEjWnNQB+n9dBhlER4ioECPAgpv2yLO13MS3bW5Q69FfVexelH3z5OuC5SHziWZvlN00I8QRrEZBH8AhG9CTcreVGkwCD3+MNLvkMji4taHR0cHM6Ly9hbGljZS5idGMuY2FsZW5kYXIub3BlbnRpbWVzdGFtcHMub3Jn8AjYeQrsR5qEPwjwEOm7FMaMphJxfKMJxrj54dMI8CB6+hxRrmg5PtmMeZigrp7dGF+TYZz7PMHv9aD8Z5Qg/gjxIMgcMfH4lqgMVu/YRU8/zgK6oN1yzfEV12oqvfYDSUUYCPAgVNQJG3CMozdIVimrkAEMVyVpxu+hbg42FqXAnVlfo90I8QRrEZBG8Ag6S5CC8SdrFQCD3+MNLvkMjiwraHR0cHM6Ly9ib2IuYnRjLmNhbGVuZGFyLm9wZW50aW1lc3RhbXBzLm9yZw==",
+   "calendars_answer": {
+    "https://finney.calendar.eternitywall.com/timestamp/6b11904607cacfa647b0d6d67095176664389ac8ee2497ff6cb170df30382fa775587ee08af554b9bd422a94": "CPAgPFPTIwRZjwbgo/oyX/B8wqQuZv9ddYzXp1h5V+/WFuYI8SAfG8uGDU3CY/UJppXVjwJW8l0t3xboNk3vSQoPg55k6QjxICjikwO2PUoRBCWJBjQ0JrQb8y2x0sp9gMk9kf3TEPRpCPEgYV/hG33ZiaTWVx3Qa9/FBwAOrNYbhv+jrP1T35dKJ+wI8SCVVnpjL9a0kL+0lSDmp9E51LT6eMy4mFp+L2KQE9JJJwjwIOpNkFc3MW+iIAMzkOifO7kQLo7aeuEPB5fcat/BQPqTCPAgqTLBAkbxEyv8+CqXSayYdinL3FI1bjec0BkNOcdFJHEI8SCyZDrJwe0TurWEYrsATPgUkhcuvD+NKTRyZ56DaedSBwjwICLLmK6vq2CT7nFiitks5sOrDjDykXSq/aUY8WbLS+HDCPAgLqO1RbWq1V7Qh0pF+vhKO8k9z+VSD8o8I1kWAekab8QI8SDizJW2kG1a3J8cCwc3Ia739tNe+HZV3JE02LRoor93vwjxIE7cLV+WO1zV7pcsiH2r39Rto/apHmA7gcHOKjkgkg29CPEgVWAA3kstkCeHNZiETRtDMM+qlfuzRsgZqjHal77f22gI8CBK9ivGUU7cq2XDtK0Nlc4ykxxHPXYQrRHkcm7QBvtzIAjxIMnmMwLHv1IK3Ci2c+w44zs1EALQ29AFX3GXXqoE0q6gCPFZAQAAAAHyLr14DhX3m3ugdABeJwoV9RvtNmf5T7u0KHeS9DwQ2gAAAAAA/v///wLy8ggAAAAAABYAFLjGrQZGrKk20blTbdOq0RxQKeNgAAAAAAAAAAAiaiDwBNHuDgAICPAg622gLnHdw+Qb+AIVHCR2ScUunhOEm8rDgIZ5+52Dd5kICPAgJs0FJVsGHbhPxcLTHBwlJ7UOm7pV6WRrfCJo4XNBQH0ICPEg6/KaNgS0LumDxPPHM+TKX3cXBik1vObhk04cY/Kvr5UICPAga/Q5dlt0nLNVhQ9EYJYYFLOt7gVoICCqZvc8ikl1qz8ICPEg/uNiAUJ0Tf52bJfjzGb2Z5XqwrTix3ov2l+cjIdRO1gICPAgJ9rLPhUe73eVo4rz8YCZlKHzkr2STaC9BzdJ1sfA9+EICPAg3wgndnXGUonblXtPccNH/8oFi/CO0s67+YNoH+4MQlEICPAgwVqmCJuai647pigFLgHpMRji42Q8ITY066/VUAW1Bc0ICPAgSTFaag0+otkhFSg8qqQWUwV9nzkuKdUedVRmvGt3yl4ICPAgsVpQ26LNL20EZtyVpqAWIH7ccFedxyE98G1ChtibIX4ICPAgdbutNhyTqDOrWEfQOWXvZn3fsnudTbdFo5PhR5rQx3MICPEgroJYbGQl/p71tAkC3jJl13GglWVOkucygEhDGPACYKsICAAFiJYNc9cZAQPX3Ts="
+   },
+   "ots": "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",
+   "walk": [
+    [
+     "pending",
+     "https://btc.calendar.catallaxy.com",
+     "6b119046380a2ca32a55d711ead1b25fee350fa1e07f6d9f2eaff262c8ac345f765dbbe52abab526d5e88c25"
+    ],
+    [
+     "pending",
+     "https://finney.calendar.eternitywall.com",
+     "6b11904607cacfa647b0d6d67095176664389ac8ee2497ff6cb170df30382fa775587ee08af554b9bd422a94"
+    ],
+    [
+     "bitcoin",
+     978647,
+     "5e327718d9bcbead4c46ac63de0c13039897355b1f0702d61d3868468f6c14e4"
+    ],
+    [
+     "pending",
+     "https://alice.btc.calendar.opentimestamps.org",
+     "6b119047986fa3feac52ebc15a76d96985672ad016bf298ee634e66dcaccf14deb618d3b46f424dcade54693"
+    ],
+    [
+     "pending",
+     "https://bob.btc.calendar.opentimestamps.org",
+     "6b119046770dbeacc1e067937efa4a236c113aa9af6b18c884a3c70fca8cadab0e77bf643a4b9082f1276b15"
+    ]
+   ]
+  }
+ }
 }

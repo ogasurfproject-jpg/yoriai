@@ -1,6 +1,6 @@
 // YORIAI measurement log (yoriai-log-v1): canonical bytes, commitments, leaf hashes, the Merkle tree of RFC 9162 with its
 // inclusion and consistency proofs, and Ed25519 signatures. Python: python/yoriai_log.py. Apache-2.0, Yakumo Co., Ltd.
-import { sha256, cpCmp } from "./measure.js";
+import { sha256, cpCmp, measure as referenceMeasure } from "./measure.js";
 
 export const LOG = "yoriai-log-v1";
 const enc = new TextEncoder();
@@ -137,6 +137,126 @@ export function appendedNodes(pos, leaf, get) {
   return out;
 }
 
+// OpenTimestamps proofs (the .ots format of opentimestamps.org). A receipt's head is anchored in Bitcoin: its digest goes to
+// public calendars, which put it in a Bitcoin transaction within hours; the proof is the chain of operations from the digest
+// to a block's merkle root. python/yoriai_log.py has the same functions, and the vectors check that both write the same bytes.
+export const OTS_MAGIC = unhex("004f70656e54696d657374616d7073000050726f6f6600bf89e2e884e89294");
+const OTS_PENDING = unhex("83dfe30d2ef90c8e"), OTS_BITCOIN = unhex("0588960d73d71901");
+export const OTS_CALENDARS = ["https://a.pool.opentimestamps.org", "https://b.pool.opentimestamps.org", "https://a.pool.eternitywall.com", "https://ots.btc.catallaxy.com"];
+const OTS_HOSTS = [".calendar.opentimestamps.org", ".calendar.eternitywall.com", ".calendar.catallaxy.com",
+  "a.pool.opentimestamps.org", "b.pool.opentimestamps.org", "a.pool.eternitywall.com", "ots.btc.catallaxy.com"];
+const bcmp = (a, b) => { for (let i = 0; i < Math.min(a.length, b.length); i++) if (a[i] !== b[i]) return a[i] - b[i]; return a.length - b.length; };
+const keyOf = (op, arg) => op + ":" + hex(arg);
+class OtsReader {
+  constructor(data) { this.data = data; this.pos = 0; }
+  byte() { if (this.pos >= this.data.length) throw new Error("the proof ends too early"); return this.data[this.pos++]; }
+  bytes(n) { if (this.pos + n > this.data.length) throw new Error("the proof ends too early"); const b = this.data.slice(this.pos, this.pos + n); this.pos += n; return b; }
+  varuint() { let v = 0, mul = 1; for (;;) { const b = this.byte(); v += (b & 0x7f) * mul; if (!(b & 0x80)) return v; mul *= 128; if (mul > 2 ** 49) throw new Error("number too long"); } }
+  varbytes(limit = 8192) { const n = this.varuint(); if (n > limit) throw new Error("field too long"); return this.bytes(n); }
+}
+const wVaruint = (n) => { const out = []; for (;;) { const b = n % 128; n = Math.floor(n / 128); if (n) out.push(b | 0x80); else { out.push(b); return Uint8Array.from(out); } } };
+const wVarbytes = (b) => cat(wVaruint(b.length), b);
+export function otsApply(op, arg, msg) {
+  if (op === 0x08) return sha256(msg);
+  if (op === 0xf0) return cat(msg, arg);
+  if (op === 0xf1) return cat(arg, msg);
+  throw new Error("unsupported operation 0x" + op.toString(16));
+}
+export const otsNew = (msg) => ({ msg, att: [], ops: new Map() });
+function readAttestation(r) {
+  const tag = r.bytes(8), payload = r.varbytes();
+  if (same(tag, OTS_PENDING)) { const uri = new OtsReader(payload).varbytes(1000); if (!uri.every((c) => c > 0x20 && c < 0x7f)) throw new Error("calendar address is not plain ASCII"); }
+  else if (same(tag, OTS_BITCOIN)) new OtsReader(payload).varuint();
+  return [tag, payload];
+}
+export function otsRead(r, msg, depth = 0) {
+  if (depth > 256) throw new Error("proof nested too deep");
+  const node = otsNew(msg);
+  const one = (tag) => {
+    if (tag === 0x00) { node.att.push(readAttestation(r)); return; }
+    let arg;
+    if (tag === 0x08) arg = new Uint8Array(0);
+    else if (tag === 0xf0 || tag === 0xf1) arg = r.varbytes(4096);
+    else throw new Error("unsupported operation 0x" + tag.toString(16));
+    const child = otsRead(r, otsApply(tag, arg, msg), depth + 1);
+    const k = keyOf(tag, arg);
+    if (node.ops.has(k)) otsMerge(node.ops.get(k).node, child); else node.ops.set(k, { op: tag, arg, node: child });
+  };
+  let tag = r.byte();
+  while (tag === 0xff) { one(r.byte()); tag = r.byte(); }
+  one(tag);
+  return node;
+}
+export function otsMerge(a, b) {
+  if (!same(a.msg, b.msg)) throw new Error("cannot merge proofs of different messages");
+  for (const att of b.att) if (!a.att.some((x) => same(x[0], att[0]) && same(x[1], att[1]))) a.att.push(att);
+  for (const [k, e] of b.ops) { if (a.ops.has(k)) otsMerge(a.ops.get(k).node, e.node); else a.ops.set(k, e); }
+  return a;
+}
+const attCmp = (x, y) => bcmp(x[0], y[0]) || bcmp(x[1], y[1]);
+const opsSorted = (node) => [...node.ops.values()].sort((x, y) => (x.op - y.op) || bcmp(x.arg, y.arg));
+const wAtt = (att) => cat(Uint8Array.of(0), att[0], wVarbytes(att[1]));
+const wOp = (e) => cat(Uint8Array.of(e.op), e.op === 0x08 ? new Uint8Array(0) : wVarbytes(e.arg), otsWrite(e.node));
+export function otsWrite(node) {
+  const atts = [...node.att].sort(attCmp), ops = opsSorted(node);
+  if (!atts.length && !ops.length) throw new Error("a node with nothing in it");
+  const parts = [];
+  for (const att of atts.slice(0, -1)) parts.push(Uint8Array.of(0xff), wAtt(att));
+  if (!ops.length) { parts.push(wAtt(atts[atts.length - 1])); return cat(...parts); }
+  if (atts.length) parts.push(Uint8Array.of(0xff), wAtt(atts[atts.length - 1]));
+  for (const e of ops.slice(0, -1)) parts.push(Uint8Array.of(0xff), wOp(e));
+  parts.push(wOp(ops[ops.length - 1]));
+  return cat(...parts);
+}
+export function otsParseFile(data) {
+  const r = new OtsReader(data);
+  if (!same(r.bytes(OTS_MAGIC.length), OTS_MAGIC)) throw new Error("not an OpenTimestamps proof");
+  if (r.varuint() !== 1) throw new Error("unknown proof version");
+  if (r.byte() !== 0x08) throw new Error("the proof is not for a SHA-256 digest");
+  const digest = r.bytes(32), node = otsRead(r, digest);
+  if (r.pos !== data.length) throw new Error("bytes after the end of the proof");
+  return [digest, node];
+}
+export const otsFile = (digest, node) => cat(OTS_MAGIC, wVaruint(1), Uint8Array.of(0x08), digest, otsWrite(node));
+// Every attestation with the message it attests: ["pending", uri, msg] or ["bitcoin", height, msg], in the order of the bytes.
+export function otsWalk(node) {
+  const out = [];
+  for (const [tag, payload] of [...node.att].sort(attCmp)) {
+    if (same(tag, OTS_PENDING)) out.push(["pending", new TextDecoder().decode(new OtsReader(payload).varbytes(1000)), node.msg]);
+    else if (same(tag, OTS_BITCOIN)) out.push(["bitcoin", new OtsReader(payload).varuint(), node.msg]);
+  }
+  for (const e of opsSorted(node)) out.push(...otsWalk(e.node));
+  return out;
+}
+export function otsCalendarOk(uri) {
+  if (!uri.startsWith("https://")) return false;
+  const host = uri.slice(8).split("/")[0];
+  return OTS_HOSTS.some((h) => host === h || host.endsWith(h));
+}
+// Asks the calendar of each pending attestation for the rest of its path to Bitcoin and merges what comes back.
+// getBytes(url) resolves to the body (Uint8Array), or null when there is nothing yet. Resolves to the calendars that answered.
+const findMsg = (node, msg) => { if (same(node.msg, msg)) return node; for (const e of opsSorted(node)) { const hit = findMsg(e.node, msg); if (hit) return hit; } return null; };
+export async function otsUpgrade(node, getBytes) {
+  const answered = [];
+  for (const [kind, uri, msg] of otsWalk(node)) {
+    if (kind !== "pending" || !otsCalendarOk(uri)) continue;
+    const data = await getBytes(uri.replace(/\/+$/, "") + "/timestamp/" + hex(msg));
+    if (!data) continue;
+    const r = new OtsReader(data), sub = otsRead(r, msg);
+    if (r.pos !== data.length) throw new Error("bytes after the end of a calendar's answer");
+    otsMerge(findMsg(node, msg), sub);
+    answered.push(uri);
+  }
+  return answered;
+}
+// A calendar's answer to POST /digest, read and checked: it must lead from the digest to a pending attestation of a calendar.
+export function otsCalendarAnswer(bytes, digest) {
+  const r = new OtsReader(bytes), node = otsRead(r, digest);
+  if (r.pos !== bytes.length) throw new Error("bytes after the end of the answer");
+  if (!otsWalk(node).some(([kind, uri]) => kind === "pending" && otsCalendarOk(uri))) throw new Error("no calendar attestation in the answer");
+  return node;
+}
+
 // Ed25519 over the canonical bytes, as in the council records. seed: 32 bytes.
 const PKCS8 = unhex("302e020100300506032b657004220420");
 export async function sign(seed, publicKey, payload) {
@@ -158,11 +278,12 @@ export const receiptPayload = (r) => ({ log: r.log, index: r.index, body: r.body
 export const headPayload = (h) => ({ log: h.log, size: h.size, root: h.root, issued_at: h.issued_at });
 
 // Checks a receipt on its own: its signature, its leaf, and that the leaf is in the signed head the receipt carries; with
-// the request and the answer, also that they are the ones it committed to. key: the log's public key (base64) to insist on.
-// Returns [name, ok, why] for each check, in the order of python/yoriai_log.py check_receipt.
+// the request and the answer, also that they are the ones it committed to, and that the answer is what the measurement's
+// specification gives for the request (js/measure.js, or the function measure). key: the log's public key (base64) to
+// insist on. Returns [name, ok, why] for each check, in the order of python/yoriai_log.py check_receipt.
 const HASH = /^[0-9a-f]{64}$/;
 const isObj = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
-export async function checkReceipt(rec, { key = null, request = null, answer = null } = {}) {
+export async function checkReceipt(rec, { key = null, request = null, answer = null, measure = referenceMeasure } = {}) {
   const out = [];
   const add = (name, ok, why) => out.push([name, !!ok, why || (ok ? "ok" : "differs")]);
   const r = isObj(rec) ? rec : {}, body = isObj(r.body) ? r.body : {}, inc = isObj(r.inclusion) ? r.inclusion : {}, h = isObj(inc.head) ? inc.head : {};
@@ -181,5 +302,21 @@ export async function checkReceipt(rec, { key = null, request = null, answer = n
   const committed = (obj, want) => { try { return commitment(r.salt, obj()) === want; } catch (e) { return false; } };
   if (request !== null) add("input commitment", committed(() => normalizedInput(request), body.input_commitment));
   if (answer !== null) add("output commitment", committed(() => outputForCommitment(answer), body.output_commitment));
+  if (isObj(r.anchor)) {
+    let good = false;
+    try {
+      const [d, n] = otsParseFile(unb64(r.anchor.ots));
+      good = hex(d) === r.anchor.digest && hex(d) === hex(anchorDigest(h)) && otsWalk(n).some((x) => x[0] === "pending" || x[0] === "bitcoin");
+    } catch (e) { /* malformed */ }
+    add("anchor", good);
+  }
+  if (request !== null && answer !== null) {
+    let same = false;
+    try { same = hex(canonical(outputForCommitment(measure(request)))) === hex(canonical(outputForCommitment(answer))); } catch (e) { /* not canonical */ }
+    add("answer recomputed", same);
+  }
   return out;
 }
+
+// What a head's anchor in Bitcoin commits to: SHA-256 of the canonical bytes of the head's payload.
+export const anchorDigest = (head) => sha256(canonical(headPayload(head)));

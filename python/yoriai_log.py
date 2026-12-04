@@ -6,9 +6,13 @@ which entry it is, and signs heads of the whole log (a Merkle tree, as in Certif
 cannot later change, drop or backdate an entry without the change showing in a proof.
 
   python3 yoriai_log.py verify ANSWER.json [--request REQUEST.json] [--key PUBLIC_KEY] [--live https://yoriai-ai.com]
+                                [--save-anchor PROOF.ots]
       ANSWER.json is the whole answer of a measurement asked with "receipt": true (or the receipt alone, with
-      --answer ANSWER.json); REQUEST.json is what was sent. The receipt carries its own proof that its entry is in a signed
-      head, so this works offline; --live also proves that the log today still holds that head, unchanged.
+      --answer ANSWER.json); REQUEST.json is what was sent. Offline it checks the signatures, that the entry is in the
+      signed head the receipt carries, the commitments, and that the answer is what the specification gives for the
+      request (python/yoriai_measure.py). --live also checks that the log today still holds that head, the head's anchor
+      in Bitcoin (asking the calendars and two block explorers, never YORIAI), and the Bitcoin block the entry says it
+      was made after.
   python3 yoriai_log.py commit REQUEST.json SALT_HEX             the input commitment a receipt carries
   python3 yoriai_log.py consistency OLD.json [--live https://yoriai-ai.com]   the log only grew since an old head
       OLD.json is a head, a receipt or an answer with a receipt.
@@ -24,6 +28,8 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -254,6 +260,297 @@ def appended_nodes(pos, leaf, get):
 
 
 # ---------------------------------------------------------------------------
+# OpenTimestamps proofs (the .ots format of opentimestamps.org), standard library only.
+# A receipt's head is anchored in Bitcoin: its digest goes to public calendars, which put it in a Bitcoin
+# transaction within hours. The proof is the chain of operations from the digest to a block's merkle root.
+# ---------------------------------------------------------------------------
+OTS_MAGIC = b"\x00OpenTimestamps\x00\x00Proof\x00\xbf\x89\xe2\xe8\x84\xe8\x92\x94"
+OTS_PENDING = bytes.fromhex("83dfe30d2ef90c8e")
+OTS_BITCOIN = bytes.fromhex("0588960d73d71901")
+OTS_UNARY = {0x08: "sha256"}
+OTS_BINARY = {0xF0: "append", 0xF1: "prepend"}
+OTS_CALENDAR_HOSTS = (".calendar.opentimestamps.org", ".calendar.eternitywall.com", ".calendar.catallaxy.com",
+                      "a.pool.opentimestamps.org", "b.pool.opentimestamps.org", "a.pool.eternitywall.com", "ots.btc.catallaxy.com")
+
+
+class OtsError(ValueError):
+    pass
+
+
+class _Reader:
+    def __init__(self, data):
+        self.data, self.pos = data, 0
+
+    def byte(self):
+        if self.pos >= len(self.data):
+            raise OtsError("the proof ends too early")
+        b = self.data[self.pos]
+        self.pos += 1
+        return b
+
+    def bytes(self, n):
+        if self.pos + n > len(self.data):
+            raise OtsError("the proof ends too early")
+        b = self.data[self.pos:self.pos + n]
+        self.pos += n
+        return b
+
+    def varuint(self):
+        value, shift = 0, 0
+        while True:
+            b = self.byte()
+            value |= (b & 0x7F) << shift
+            if not b & 0x80:
+                return value
+            shift += 7
+            if shift > 63:
+                raise OtsError("number too long")
+
+    def varbytes(self, limit=8192):
+        n = self.varuint()
+        if n > limit:
+            raise OtsError("field too long")
+        return self.bytes(n)
+
+
+def _w_varuint(n):
+    out = bytearray()
+    while True:
+        b = n & 0x7F
+        n >>= 7
+        if n:
+            out.append(b | 0x80)
+        else:
+            out.append(b)
+            return bytes(out)
+
+
+def _w_varbytes(b):
+    return _w_varuint(len(b)) + b
+
+
+def ots_apply(op, arg, msg):
+    if op == 0x08:
+        return sha256(msg)
+    if op == 0xF0:
+        return msg + arg
+    if op == 0xF1:
+        return arg + msg
+    raise OtsError("unsupported operation 0x%02x" % op)
+
+
+def ots_new(msg):
+    """A node: the message, its attestations (tag, payload) and its operations {(op, arg): node}."""
+    return {"msg": msg, "att": [], "ops": {}}
+
+
+def _read_attestation(r):
+    tag = r.bytes(8)
+    payload = r.varbytes()
+    if tag == OTS_PENDING:
+        uri = _Reader(payload).varbytes(1000)
+        if not all(0x20 < c < 0x7F for c in uri):
+            raise OtsError("calendar address is not plain ASCII")
+    elif tag == OTS_BITCOIN:
+        _Reader(payload).varuint()
+    return (tag, payload)
+
+
+def ots_read(r, msg, depth=0):
+    if depth > 256:
+        raise OtsError("proof nested too deep")
+    node = ots_new(msg)
+
+    def one(tag):
+        if tag == 0x00:
+            node["att"].append(_read_attestation(r))
+            return
+        if tag in OTS_UNARY:
+            key = (tag, b"")
+        elif tag in OTS_BINARY:
+            arg = r.varbytes(4096)
+            key = (tag, arg)
+        else:
+            raise OtsError("unsupported operation 0x%02x" % tag)
+        child = ots_read(r, ots_apply(key[0], key[1], msg), depth + 1)
+        if key in node["ops"]:
+            ots_merge(node["ops"][key], child)
+        else:
+            node["ops"][key] = child
+    tag = r.byte()
+    while tag == 0xFF:
+        one(r.byte())
+        tag = r.byte()
+    one(tag)
+    return node
+
+
+def ots_merge(a, b):
+    """Adds what node b knows to node a (both for the same message)."""
+    if a["msg"] != b["msg"]:
+        raise OtsError("cannot merge proofs of different messages")
+    for att in b["att"]:
+        if att not in a["att"]:
+            a["att"].append(att)
+    for key, child in b["ops"].items():
+        if key in a["ops"]:
+            ots_merge(a["ops"][key], child)
+        else:
+            a["ops"][key] = child
+    return a
+
+
+def _w_attestation(att):
+    return b"\x00" + att[0] + _w_varbytes(att[1])
+
+
+def ots_write(node):
+    """The bytes of a node, attestations and operations in a fixed order (by tag, then payload or argument)."""
+    atts = sorted(node["att"])
+    ops = sorted(node["ops"].items(), key=lambda kv: kv[0])
+    if not atts and not ops:
+        raise OtsError("a node with nothing in it")
+    out = bytearray()
+    for att in atts[:-1]:
+        out += b"\xff" + _w_attestation(att)
+    if not ops:
+        out += _w_attestation(atts[-1])
+        return bytes(out)
+    if atts:
+        out += b"\xff" + _w_attestation(atts[-1])
+    for (op, arg), child in ops[:-1]:
+        out += b"\xff" + bytes([op]) + (_w_varbytes(arg) if op in OTS_BINARY else b"") + ots_write(child)
+    (op, arg), child = ops[-1]
+    out += bytes([op]) + (_w_varbytes(arg) if op in OTS_BINARY else b"") + ots_write(child)
+    return bytes(out)
+
+
+def ots_parse_file(data):
+    r = _Reader(data)
+    if r.bytes(len(OTS_MAGIC)) != OTS_MAGIC:
+        raise OtsError("not an OpenTimestamps proof")
+    if r.varuint() != 1:
+        raise OtsError("unknown proof version")
+    if r.byte() != 0x08:
+        raise OtsError("the proof is not for a SHA-256 digest")
+    digest = r.bytes(32)
+    node = ots_read(r, digest)
+    if r.pos != len(data):
+        raise OtsError("bytes after the end of the proof")
+    return digest, node
+
+
+def ots_file(digest, node):
+    return OTS_MAGIC + _w_varuint(1) + b"\x08" + digest + ots_write(node)
+
+
+def ots_walk(node):
+    """Every attestation with the message it attests: ("pending", uri, msg) or ("bitcoin", height, msg)."""
+    out = []
+    for tag, payload in sorted(node["att"]):
+        if tag == OTS_PENDING:
+            out.append(("pending", _Reader(payload).varbytes(1000).decode("ascii"), node["msg"]))
+        elif tag == OTS_BITCOIN:
+            out.append(("bitcoin", _Reader(payload).varuint(), node["msg"]))
+    for key, child in sorted(node["ops"].items(), key=lambda kv: kv[0]):
+        out.extend(ots_walk(child))
+    return out
+
+
+def ots_calendar_ok(uri):
+    if not uri.startswith("https://"):
+        return False
+    host = uri[len("https://"):].split("/")[0]
+    return any(host == h or host.endswith(h) for h in OTS_CALENDAR_HOSTS)
+
+
+def ots_find(node, msg):
+    """The node whose message is msg (the first one met), or None."""
+    if node["msg"] == msg:
+        return node
+    for key, child in sorted(node["ops"].items(), key=lambda kv: kv[0]):
+        hit = ots_find(child, msg)
+        if hit is not None:
+            return hit
+    return None
+
+
+def ots_calendar_answer(data, digest):
+    """A calendar's answer to POST /digest, read and checked: it must lead from the digest to a pending attestation."""
+    r = _Reader(data)
+    node = ots_read(r, digest)
+    if r.pos != len(data):
+        raise OtsError("bytes after the end of the answer")
+    if not any(k == "pending" and ots_calendar_ok(u) for k, u, m in ots_walk(node)):
+        raise OtsError("no calendar attestation in the answer")
+    return node
+
+
+def ots_upgrade(node, get_bytes):
+    """Asks the calendar of each pending attestation for the rest of its path to Bitcoin and merges what comes back.
+    get_bytes(url) returns the body, or None when there is nothing (yet). Returns the calendars that answered."""
+    answered = []
+    for kind, uri, msg in ots_walk(node):
+        if kind != "pending" or not ots_calendar_ok(uri):
+            continue
+        data = get_bytes(uri.rstrip("/") + "/timestamp/" + msg.hex())
+        if not data:
+            continue
+        r = _Reader(data)
+        sub = ots_read(r, msg)
+        if r.pos != len(data):
+            raise OtsError("bytes after the end of a calendar's answer")
+        ots_merge(ots_find(node, msg), sub)
+        answered.append(uri)
+    return answered
+
+
+EXPLORERS = ("https://mempool.space/api", "https://blockstream.info/api")
+
+
+def bitcoin_block(height, get_bytes):
+    """The block at a height as the explorers report it: (hash, merkle_root, time, explorers that answered),
+    or None when none answered. Raises OtsError when two explorers disagree."""
+    seen = []
+    for base in EXPLORERS:
+        h = get_bytes("%s/block-height/%d" % (base, height))
+        if not h:
+            continue
+        h = h.decode("ascii", "replace").strip()
+        if not re.fullmatch("[0-9a-f]{64}", h):
+            continue
+        b = get_bytes("%s/block/%s" % (base, h))
+        try:
+            b = json.loads(b.decode("utf-8")) if b else None
+        except ValueError:
+            b = None
+        if not b or b.get("id") != h:
+            continue
+        seen.append((h, b.get("merkle_root"), b.get("timestamp"), base.split("/")[2]))
+    if not seen:
+        return None
+    if len(set(x[:3] for x in seen)) > 1:
+        raise OtsError("the explorers disagree about block %d" % height)
+    return seen[0][0], seen[0][1], seen[0][2], [x[3] for x in seen]
+
+
+def ots_bitcoin(node, get_bytes):
+    """The Bitcoin attestations of a proof that check against the block's merkle root: [(height, time, explorers)],
+    lowest first. Raises OtsError when an attestation names a merkle root the block does not have."""
+    out = []
+    for kind, height, msg in ots_walk(node):
+        if kind != "bitcoin":
+            continue
+        blk = bitcoin_block(height, get_bytes)
+        if blk is None:
+            continue
+        if blk[1] != msg[::-1].hex():
+            raise OtsError("block %d has another merkle root than the proof leads to" % height)
+        out.append((height, blk[2], blk[3]))
+    return sorted(set((h, t, tuple(e)) for h, t, e in out))
+
+
+# ---------------------------------------------------------------------------
 # Signatures: Ed25519 over the canonical bytes, as in the council records (spec section 9).
 # ---------------------------------------------------------------------------
 def sign(seed, payload):
@@ -294,10 +591,20 @@ def _hash(x):
     return isinstance(x, str) and re.fullmatch("[0-9a-f]{64}", x) is not None
 
 
-def check_receipt(rec, key=None, request=None, answer=None):
+def _reference_measure():
+    try:
+        import yoriai_measure
+        return yoriai_measure.measure
+    except ImportError:
+        return None
+
+
+def check_receipt(rec, key=None, request=None, answer=None, measure=None):
     """Checks a receipt on its own: its signature, its leaf, and that the leaf is in the signed head the receipt carries;
-    with the request and the answer, also that they are the ones it committed to. key: the log's public key (base64) to
-    insist on. Returns (name, ok, why) for each check, in the order of js/log.js checkReceipt."""
+    with the request and the answer, also that they are the ones it committed to, and that the answer is what the
+    measurement's specification gives for the request (computed again with python/yoriai_measure.py, or the function
+    measure). key: the log's public key (base64) to insist on. Returns (name, ok, why) for each check, in the order of
+    js/log.js checkReceipt."""
     out = []
 
     def add(name, ok, why=None):
@@ -338,7 +645,28 @@ def check_receipt(rec, key=None, request=None, answer=None):
         add("input commitment", committed(lambda: normalized_input(request), body.get("input_commitment")))
     if answer is not None:
         add("output commitment", committed(lambda: output_for_commitment(answer), body.get("output_commitment")))
+    if isinstance(r.get("anchor"), dict):
+        try:
+            a = r["anchor"]
+            d, n = ots_parse_file(ac.unb64(a["ots"]))
+            add("anchor", d.hex() == a.get("digest") == anchor_digest(h).hex()
+                and any(k == "pending" or k == "bitcoin" for k, w, m in ots_walk(n)))
+        except (OtsError, ValueError, TypeError, KeyError, AttributeError):
+            add("anchor", False)
+    if request is not None and answer is not None:
+        measure = measure or _reference_measure()
+        if measure is not None:
+            try:
+                again = canonical(output_for_commitment(measure(request)))
+                add("answer recomputed", again == canonical(output_for_commitment(answer)))
+            except (ValueError, TypeError, KeyError, AttributeError):
+                add("answer recomputed", False)
     return out
+
+
+def anchor_digest(head):
+    """What a head's anchor in Bitcoin commits to: SHA-256 of the canonical bytes of the head's payload."""
+    return sha256(canonical(head_payload(head)))
 
 
 # ---------------------------------------------------------------------------
@@ -378,6 +706,100 @@ def _receipt_of(doc):
     return doc, None
 
 
+def _get_bytes(url):
+    """The body of a GET, or None when the server has nothing (404) or cannot be reached. Waits once on HTTP 429."""
+    for attempt in range(2):
+        req = urllib.request.Request(url, headers={"user-agent": "yoriai-log-verify", "accept": "application/vnd.opentimestamps.v1, application/json, text/plain"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and attempt == 0:
+                time.sleep(3)
+                continue
+            return None
+        except (urllib.error.URLError, OSError):
+            return None
+    return None
+
+
+def _utc(t):
+    return time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(t)) if isinstance(t, int) else "time unknown"
+
+
+def check_anchor(rec, base, key, save=None):
+    """Where the receipt's entry is anchored in Bitcoin. Prints what it finds and returns "anchored", "pending",
+    "none" or "failed". The receipt's own anchor is used; a receipt without one uses the first anchored head at or
+    after its own, with the proof that the log only grew from one to the other."""
+    head = rec["inclusion"]["head"]
+    pub = key or head["sig"]["public_key"]
+    anchor = rec.get("anchor")
+    if isinstance(anchor, dict):
+        ahead, digest_hex, ots_b64 = head, anchor.get("digest"), anchor.get("ots")
+    else:
+        got = _get_bytes("%s/log/anchor?from=%d" % (base, head["size"]))
+        if not got:
+            print("time anchor: no head of size %d or more is anchored yet" % head["size"])
+            return "none"
+        a = json.loads(got.decode("utf-8"))
+        ahead, digest_hex, ots_b64 = a.get("head", {}), a.get("digest"), a.get("ots")
+        ok, why = check_sig(head_payload(ahead), ahead.get("sig", {}), pub)
+        c = _get_bytes("%s/log/consistency?first=%d&second=%d" % (base, head["size"], ahead.get("size", 0)))
+        proof = json.loads(c.decode("utf-8")).get("proof", []) if c else None
+        grew = ok and proof is not None and verify_consistency(head["size"], ahead["size"], bytes.fromhex(head["root"]),
+                                                               bytes.fromhex(ahead["root"]), [bytes.fromhex(x) for x in proof])
+        print("anchored head (size %d): signature %s; the log of size %d only grew into it: %s"
+              % (ahead.get("size", 0), why, head["size"], "yes" if grew else "no"))
+        if not grew:
+            return "failed"
+    try:
+        if digest_hex != anchor_digest(ahead).hex():
+            print("time anchor: the anchor is for another head")
+            return "failed"
+        digest, node = ots_parse_file(ac.unb64(ots_b64))
+        if digest.hex() != digest_hex:
+            print("time anchor: the proof is for another digest")
+            return "failed"
+        ots_upgrade(node, _get_bytes)
+        if save:
+            with open(save, "wb") as f:
+                f.write(ots_file(digest, node))
+            print("time anchor: proof written to %s (ots verify -d %s %s)" % (save, digest_hex, save))
+        found = ots_bitcoin(node, _get_bytes)
+    except (OtsError, ValueError, TypeError) as e:
+        print("time anchor: %s" % e)
+        return "failed"
+    if found:
+        height, when, explorers = found[0]
+        print("time anchor: in Bitcoin block %d (%s), so the log of size %d existed by then; %s agree"
+              % (height, _utc(when), ahead["size"], " and ".join(explorers)))
+        return "anchored:%d" % height
+    calendars = sorted(set(u.split("/")[2] for k, u, m in ots_walk(node) if k == "pending"))
+    print("time anchor: pending at %s; calendars put it in Bitcoin within hours, ask again later" % ", ".join(calendars))
+    return "pending"
+
+
+def check_after_block(body):
+    """The Bitcoin block the entry says it was made after. Returns True, False, or None (nothing to check, or no
+    explorer answered)."""
+    ab = body.get("after_block")
+    if not isinstance(ab, dict):
+        print("after block: none in this entry")
+        return None
+    try:
+        blk = bitcoin_block(ab["height"], _get_bytes)
+    except (OtsError, KeyError, TypeError) as e:
+        print("after block: %s" % e)
+        return False
+    if blk is None:
+        print("after block: not checked (no explorer answered)")
+        return None
+    ok = blk[0] == ab.get("hash")
+    print("after block: Bitcoin block %d (%s) %s, so the entry was made after it" % (ab["height"], _utc(blk[2]),
+          "has that hash" if ok else "has ANOTHER hash"))
+    return ok
+
+
 def cmd_verify(argv):
     rec, answer = _receipt_of(_load(argv[0]))
     opts = _opts(argv)
@@ -386,8 +808,11 @@ def cmd_verify(argv):
     if "--answer" in opts:
         answer = _load(opts["--answer"])
     fails = []
-    for name, ok, why in check_receipt(rec, key, request, answer):
+    measure = _reference_measure()
+    for name, ok, why in check_receipt(rec, key, request, answer, measure):
         note = "" if key or "signature" not in name else " (no pinned key: this only shows the receipt is signed by the key it names)"
+        if name == "answer recomputed" and ok:
+            why = "the same as python/yoriai_measure.py gives for the request (yoriai-measure-v2)"
         print("%s: %s%s" % (name, why, note))
         if not ok:
             fails.append(name)
@@ -395,10 +820,13 @@ def cmd_verify(argv):
         print("input commitment: not checked (give --request REQUEST.json)")
     if answer is None:
         print("output commitment: not checked (give the whole answer, or --answer ANSWER.json)")
+    if request is not None and answer is not None and measure is None:
+        print("answer recomputed: not checked (yoriai_measure.py is not next to this file)")
+    anchored = None
     if "--live" in opts and not fails:
         base = opts["--live"].rstrip("/")
         old = rec["inclusion"]["head"]
-        p = _get("%s/log/consistency?first=%d" % (base, old["size"]))
+        p = _get(base + "/log/consistency?first=%d" % old["size"])
         new = p["head"]
         ok, why = check_sig(head_payload(new), new.get("sig", {}), key or old["sig"]["public_key"])
         print("live head signature (size %d): %s" % (new["size"], why))
@@ -410,7 +838,16 @@ def cmd_verify(argv):
               % (old["size"], new["size"], rec["index"], "yes" if ok else "no"))
         if not ok:
             fails.append("consistency with the live log")
+        anchored = check_anchor(rec, base, key, opts.get("--save-anchor"))
+        if anchored == "failed":
+            fails.append("time anchor")
+        if check_after_block(rec["body"]) is False:
+            fails.append("after block")
     print("RECEIPT_VERIFIED" if not fails else "RECEIPT_FAILED " + ", ".join(fails))
+    if anchored and anchored.startswith("anchored:"):
+        print("ANCHORED_IN_BITCOIN block " + anchored.split(":")[1])
+    elif anchored == "pending":
+        print("ANCHOR_PENDING")
     return 0 if not fails else 1
 
 
@@ -476,9 +913,19 @@ def selftest():
            "inclusion": {"size": 4, "path": [x.hex() for x in inclusion_path(3, ls)], "head": head}}
     rec["sig"] = sign(seed, receipt_payload(rec))
     pub = ac.b64(ac.ed25519_public(seed))
-    assert all(ok for _, ok, _ in check_receipt(rec, pub, request, answer))
-    assert [n for n, ok, _ in check_receipt(rec, pub, dict(request, votes={"a": {"q1": "no"}}), dict(answer, effective_voters="1.000")) if not ok] == ["input commitment", "output commitment"]
+    fixed = lambda req: dict(answer)  # noqa: E731  a measurement that always answers this answer
+    assert all(ok for _, ok, _ in check_receipt(rec, pub, request, answer, fixed))
+    assert [n for n, ok, _ in check_receipt(rec, pub, dict(request, votes={"a": {"q1": "no"}}), dict(answer, effective_voters="1.000"), fixed)
+            if not ok] == ["input commitment", "output commitment", "answer recomputed"]
     assert [n for n, ok, _ in check_receipt(dict(rec, index=2), pub) if not ok] == ["receipt signature", "inclusion"]
+    # the .ots format: a proof read and written again gives the same bytes, and merging two answers keeps both
+    d = sha256(b"yoriai")
+    a = ots_new(d); a["ops"][(0xF0, b"x")] = ots_new(d + b"x"); a["ops"][(0xF0, b"x")]["att"].append((OTS_PENDING, _w_varbytes(b"https://alice.btc.calendar.opentimestamps.org")))
+    b = ots_new(d); b["ops"][(0xF1, b"y")] = ots_new(b"y" + d); b["ops"][(0xF1, b"y")]["att"].append((OTS_BITCOIN, _w_varuint(5)))
+    f = ots_file(d, ots_merge(a, b))
+    d2, n2 = ots_parse_file(f)
+    assert d2 == d and ots_file(d2, n2) == f and [k for k, w, m in ots_walk(n2)] == ["pending", "bitcoin"]
+    assert ots_calendar_ok("https://alice.btc.calendar.opentimestamps.org") and not ots_calendar_ok("https://evil.example/calendar.opentimestamps.org")
     assert canonical({"a": 3.0, "b": -0.0}) == b'{"a":3,"b":0}'
     print("LOG_SELFTEST_PASS")
     return 0
