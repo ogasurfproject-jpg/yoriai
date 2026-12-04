@@ -1,0 +1,18 @@
+# YORIAI grounding 60
+
+Sixty short pairs of a source and an answer, each judged as supported, not supported or contradicted by the source. [`PREREGISTRATION.md`](PREREGISTRATION.md) fixed the questions, the protocol for the models and for the people, and every number to be computed, before any model or person was asked.
+
+## Where it stands
+
+| Step | When (UTC) | Record |
+|---|---|---|
+| Questions fixed | 2026-12-04 | [`questions.json`](questions.json), canonical SHA-256 `973ff729c3dc...`; the authors' intended labels sealed, SHA-256 `189105288c04...` |
+| AI run sealed | 2026-12-04 13:44:19 | [`commitment.json`](commitment.json), SHA-256 `83fba1601407c926e8b7d91d30d5eaba6e0d8346f7ebc2e2e999e901b5b9fe92` |
+| People's judgements | not open yet | |
+| Seal opened, results computed | after the people's judgements are in | |
+
+The AI run asked eight models, two each from Anthropic, OpenAI, Google and xAI, each item in its own call, three rounds: 1,440 calls, all answered, every one through the attestor of [`WITNESS.md`](../../WITNESS.md), and every counted reply signed after one of Bitcoin blocks 978751 to 978754. `commitment.json` names the models, those blocks, and the SHA-256 of the run's `SHA256SUMS` and `result.json`.
+
+The run's folder stays closed until the people's judgements are in; the run printed none of the models' answers to the screen. When the folder is published, its `SHA256SUMS` and `result.json` must have the SHA-256 that `commitment.json` names, and `python3 python/yoriai_verify.py` must pass on it.
+
+Bitcoin timestamps of `questions.json` (the same bytes, SHA-256 `54a0c1dbd020...`), of the sealed file and of `commitment.json` were requested from the OpenTimestamps calendars on 2026-12-04. The completed proofs go to [`../../anchors/`](../../anchors/) once Bitcoin confirms them; the sealed file itself is published only after the people's judgements are in.

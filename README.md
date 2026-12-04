@@ -200,7 +200,7 @@ Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evalua
 | `index/2027-01-en/` | Issue 2 in English, fixed in advance |
 | `index/2027-01-en-forecast/` | Issue 2: the models' forecast of the people's answers, fixed in advance and sealed until Issue 2 |
 | `index/check_prereg.py` | checks that every issue's questions still have their preregistered SHA-256 |
-| `datasets/grounding-60-en/` | YORIAI's own set of 60 source and answer pairs (CC BY 4.0), fixed before any model or person is asked; the authors' intended labels sealed |
+| `datasets/grounding-60-en/` | YORIAI's own set of 60 source and answer pairs (CC BY 4.0), fixed before any model or person is asked; the authors' intended labels sealed; the AI run sealed on 2026-12-04 (`commitment.json`) |
 | `records/compare-chaosnli-mnli-60-std/` | the ChaosNLI-MNLI council record and its signed comparison with Kohli 2026 |
 | `records/witnessed-council-20261204/` | the first witnessed council: four models from four companies, every counted reply checked against its provider's TLS answer |
 | `anchors/` | OpenTimestamps proofs (Bitcoin) of Issue 1's keys, definition and result, of Issue 2's questions, the people's ballot settings and commitments, and the sealed forecast of the people's answers, and of the ChaosNLI record's keys and results |
