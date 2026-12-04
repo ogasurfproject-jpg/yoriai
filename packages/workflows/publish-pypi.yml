@@ -1,6 +1,6 @@
 # Publishes the yoriai package to PyPI with Trusted Publishing (no token) and attestations.
 # Lives at .github/workflows/publish-pypi.yml; the copy in packages/workflows/ is the reviewed source.
-# Run: gh workflow run publish-pypi.yml -f version=0.16.0 ; the publish job waits for the pypi environment's approval.
+# Run: gh workflow run publish-pypi.yml -f version=0.16.0 (the tag v0.16.0 must exist); the publish job waits for the pypi environment's approval.
 name: publish-pypi
 on:
   workflow_dispatch:
@@ -16,6 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: v${{ inputs.version }}  # build from the release tag, so VENDORED.json names the tagged commit
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:

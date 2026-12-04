@@ -15,6 +15,6 @@ yoriai provenance        # or: npx yoriai provenance ; the commit, and every SHA
 yoriai selftest          # or: npx yoriai selftest   ; this repository's checkers, on the package's files
 ```
 
-Releases run in GitHub Actions from [`workflows/`](workflows/) (copied to `.github/workflows/`): PyPI with Trusted Publishing and attestations, npm with trusted publishing and provenance, so each release says which commit and which workflow built it. The package version follows the reference implementation's (`VERSION` in `python/yoriai_measure.py` and `js/measure.js`); a change to the interface alone raises the last number.
+Releases run in GitHub Actions from [`workflows/`](workflows/) (copied to `.github/workflows/`), building from the release tag: PyPI with Trusted Publishing and attestations, npm with trusted publishing and provenance, so each release says which commit and which workflow built it. The package version follows the reference implementation's (`VERSION` in `python/yoriai_measure.py` and `js/measure.js`); a change to the interface alone raises the last number.
 
 The GitHub Action at the root of this repository ([`action.yml`](../action.yml), step in [`action/run.py`](../action/run.py)) uses the same interface over the repository's own files.
