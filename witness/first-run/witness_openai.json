@@ -1,0 +1,16 @@
+{
+ "witness": "yoriai-witness-v1",
+ "provider": "openai",
+ "attestor": "wss://attestor.reclaimprotocol.org/ws",
+ "claim": {
+  "provider": "http",
+  "parameters": "{\"body\":\"{\\\"model\\\":\\\"gpt-5.4-mini\\\",\\\"messages\\\":[{\\\"role\\\":\\\"system\\\",\\\"content\\\":\\\"You answer with JSON only.\\\"},{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Is 7 a prime number? Reply with JSON only: {\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"} or {\\\\\\\"answer\\\\\\\": \\\\\\\"no\\\\\\\"}.\\\"}],\\\"response_format\\\":{\\\"type\\\":\\\"json_object\\\"},\\\"max_completion_tokens\\\":2000}\",\"headers\":{\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://api.openai.com/v1/chat/completions\"}",
+  "owner": "0x7242ac5cac3822f22e7d435288d59b99b63fcaad",
+  "timestampS": 1796375856,
+  "context": "{\"extractedParameters\":{\"body\":\"{\\n  \\\"id\\\": \\\"chatcmpl-ErJi3gYSxZ9P3Z1EgRDeqWWE7lbQN\\\",\\n  \\\"object\\\": \\\"chat.completion\\\",\\n  \\\"created\\\": 1796375855,\\n  \\\"model\\\": \\\"gpt-5.4-mini-2026-03-17\\\",\\n  \\\"choices\\\": [\\n    {\\n      \\\"index\\\": 0,\\n      \\\"message\\\": {\\n        \\\"role\\\": \\\"assistant\\\",\\n        \\\"content\\\": \\\"{\\\\\\\"answer\\\\\\\":\\\\\\\"yes\\\\\\\"}\\\",\\n        \\\"refusal\\\": null,\\n        \\\"annotations\\\": []\\n      },\\n      \\\"finish_reason\\\": \\\"stop\\\"\\n    }\\n  ],\\n  \\\"usage\\\": {\\n    \\\"prompt_tokens\\\": 42,\\n    \\\"completion_tokens\\\": 11,\\n    \\\"total_tokens\\\": 53,\\n    \\\"prompt_tokens_details\\\": {\\n      \\\"cached_tokens\\\": 0,\\n      \\\"audio_tokens\\\": 0\\n    },\\n    \\\"completion_tokens_details\\\": {\\n      \\\"reasoning_tokens\\\": 0,\\n      \\\"audio_tokens\\\": 0,\\n      \\\"accepted_prediction_tokens\\\": 0,\\n      \\\"rejected_prediction_tokens\\\": 0\\n    }\\n  },\\n  \\\"service_tier\\\": \\\"default\\\",\\n  \\\"system_fingerprint\\\": null\\n}\\n\"},\"providerHash\":\"0x7259e722f4f605dd0a446e4aa3b0dde5f604a18231ba107d3b2c45edd87ecad2\"}",
+  "identifier": "0xd263598924144243a6388b0dbaa7d27d145db20f526a4cfd7ff332cd60de94e7",
+  "epoch": 1
+ },
+ "signature": "0x8a259ad3725029a158d70d1dad1c76bcf93aecb83ab11f4baad64b3f65b49a0611ed740e6aac8865bb1ea224b700fe34a110206af5691e985b8dc5c69a6b549f1c",
+ "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072"
+}

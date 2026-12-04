@@ -1,0 +1,2293 @@
+{
+ "witness_vectors": "yoriai-witness-v1",
+ "about": "Checks of yoriai-witness-v1 records. Test records were signed by attestor-core (Reclaim Protocol) run from source on a test machine with a test key; the changed ones were signed again with that key, or with a key no one pins, so that one check at a time fails. Real records were signed by Reclaim's public attestor and are checked against witness/attestors.json. For every case both checkers must give exactly the listed checks, in order.",
+ "body_regex": "\\r\\n\\r\\n(?<body>.*)$",
+ "test_attestor": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e",
+ "real_attestors_file": "witness/attestors.json",
+ "primitives": {
+  "keccak256": [
+   [
+    "0x",
+    "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+   ],
+   [
+    "0x616263",
+    "0x4e03657aea45a94fc7d47ba826c8d667c0d1e6e33a64a036ec44f58fa12d6c45"
+   ],
+   [
+    "0x616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161",
+    "0x34367dc248bbd832f4e3e69dfaac2f92638bd0bbd18f2912ba4ef454919cf446"
+   ],
+   [
+    "0x61616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161",
+    "0xa6c4d403279fe3e0af03729caada8374b5ca54d8065329a3ebcaeb4b60aa386e"
+   ],
+   [
+    "0x6161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161",
+    "0xd869f639c7046b4929fc92a4d988a8b22c55fbadb802c0c66ebcd484f1915f39"
+   ],
+   [
+    "0x6161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161",
+    "0xcf7fcd4f705ee749930d19ca84561a9bf62516bd90a471545fa2f49fdc7e63c8"
+   ],
+   [
+    "0xe38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186e38182e38184e38186",
+    "0x6570917da191e72977f115cf846acf4b5d6687c17b136819b45d726edc35be4a"
+   ]
+  ],
+  "recover": [
+   {
+    "message": "line one\n\n0",
+    "signature": "0xa4e2c34b0e59cbe17bb06bc527ffa65b3cfd6eee593ad66b127e6f89562e17ab077605c867152520751c84ef21d16db93711d23c12f7008736c34a65c6d28f481c",
+    "address": "0xeb3e9b909573a58ad98fedaa5516b6dfaf52e727"
+   },
+   {
+    "message": "line one\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n1",
+    "signature": "0x9962a67473474ed91eb425d857faeaa14dc4a6b0a54e4dc76814d18ea0bede3d0b777164ee39234a4eb5ed114f0fad549ccb659ad4452ab877700a5b91824a451c",
+    "address": "0xc0a0586ed33a5da1c0530941cdfdae3d3374b8c9"
+   },
+   {
+    "message": "line one\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n2",
+    "signature": "0xdfaf6e65bdbdbd09fecf4fab58b959423fdc3d2ed4ed1aa365f7dcac7c96bad817a81395d5ac2e8230783a88002588707fecc2b79e1a9fdc6b0257c0220c09f61c",
+    "address": "0x37b71404e4d354bcdc92664616c67eb7a4d03290"
+   },
+   {
+    "message": "line one\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n3",
+    "signature": "0x0a2d0e33b5de02e3d07d9c2233a05d6128b1dbf551d3b95c9a68c13ac160d1846b050701dfb5e7b0d850a14c985fe8ba4d05f439c5c392017a4aaae52bd1387a1c",
+    "address": "0x5403628dfd842d1b0a683a2de66a5d3a0e0b7358"
+   },
+   {
+    "message": "line one\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n4",
+    "signature": "0x488364b4d596c2650d31f7732d735721c36024ebfe91a6ca8093372e2c56b2994c227fd0fa4f5fe02fdc927b3181359a7f889d4f8b8c1d1197bf4fd1c3699b3a1b",
+    "address": "0xfe3353f57f19d32cdc004f048d31f811bb6cbdb6"
+   },
+   {
+    "message": "line one\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n5",
+    "signature": "0xa12746c85cf0a18f8a3b3843bacd54a468548e21c0aad7551d23e66e24e4924113d48ce8574ba6130254ed07fff91dd05171a50e904314f42e214f130cd6091c1b",
+    "address": "0xef694afa941ea2efdcdcf7e46806a5617306208f"
+   }
+  ],
+  "jcs": [
+   {
+    "value": {
+     "b": 1,
+     "a": 2
+    },
+    "canonical": "{\"a\":2,\"b\":1}"
+   },
+   {
+    "value": {
+     "é": "x",
+     "e": "y",
+     "E": "z"
+    },
+    "canonical": "{\"E\":\"z\",\"e\":\"y\",\"é\":\"x\"}"
+   },
+   {
+    "value": {
+     "😀": 1,
+     "z": 2,
+     "": 3
+    },
+    "canonical": "{\"z\":2,\"😀\":1,\"\":3}"
+   },
+   {
+    "value": {
+     "a": [
+      1,
+      "two",
+      null,
+      true,
+      false,
+      {
+       "d": "e",
+       "c": "\n\t\"\\\u0001 "
+      }
+     ]
+    },
+    "canonical": "{\"a\":[1,\"two\",null,true,false,{\"c\":\"\\n\\t\\\"\\\\\\u0001 \",\"d\":\"e\"}]}"
+   },
+   {
+    "value": {
+     "extractedParameters": {
+      "body": "{\"x\":\"y\"}"
+     },
+     "providerHash": "0xab"
+    },
+    "canonical": "{\"extractedParameters\":{\"body\":\"{\\\"x\\\":\\\"y\\\"}\"},\"providerHash\":\"0xab\"}"
+   }
+  ]
+ },
+ "cases": [
+  {
+   "name": "anthropic, TLS 1.3, key hidden by key update",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "anthropic",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-test-1\\\",\\\"max_tokens\\\":256,\\\"system\\\":\\\"You are a careful voter. Answer in JSON.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8443/v1/messages\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376243,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"msg_test_5\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"model\\\":\\\"claude-test-1-20261204\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"},\\\\\\\"reasons\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"r1\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"r2\\\\\\\"},\\\\\\\"note\\\\\\\":\\\\\\\"\\\\\\\"}\\\"}],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":21,\\\"output_tokens\\\":34}}\"},\"providerHash\":\"0x2f2a0bd5aa52feacae5a54a06e4b39794bdf3b3e0d88d763d120fd1f88190c2b\"}",
+     "identifier": "0x5aee91646c35aa6f782517aeb0f6cbedcb07e0c4acc7c5c1a49a283deafef31a",
+     "epoch": 1
+    },
+    "signature": "0x546f52b31037dbb44cad2d293a6aefcda0d57a87109a547645e00f9236958dc725a90ae02e7b25b36815b74f3bd10f6976d5894280d9bf995d3105cf772471ac1c",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": {
+    "provider": "anthropic",
+    "model": "claude-test-1",
+    "system": "You are a careful voter. Answer in JSON.",
+    "user": "Question q1: is the sky blue? Question q2: is fire cold? Answer {\"votes\":{\"q1\":\"yes|no\"}} and keep {{this}} literal."
+   },
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     true
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ],
+    [
+     "request matches",
+     true
+    ],
+    [
+     "reply matches",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "openai, TLS 1.3, pretty printed body",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "openai",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"gpt-test-1\\\",\\\"messages\\\":[{\\\"role\\\":\\\"system\\\",\\\"content\\\":\\\"You are a careful voter. Answer in JSON.\\\"},{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}],\\\"response_format\\\":{\\\"type\\\":\\\"json_object\\\"},\\\"max_completion_tokens\\\":256}\",\"headers\":{\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8443/v1/chat/completions\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376244,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\n  \\\"id\\\": \\\"chatcmpl-test6\\\",\\n  \\\"object\\\": \\\"chat.completion\\\",\\n  \\\"created\\\": 1796380000,\\n  \\\"model\\\": \\\"gpt-test-1-2026-12-04\\\",\\n  \\\"choices\\\": [\\n    {\\n      \\\"index\\\": 0,\\n      \\\"message\\\": {\\n        \\\"role\\\": \\\"assistant\\\",\\n        \\\"content\\\": \\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"},\\\\\\\"reasons\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"r1\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"r2\\\\\\\"},\\\\\\\"note\\\\\\\":\\\\\\\"\\\\\\\"}\\\",\\n        \\\"refusal\\\": null\\n      },\\n      \\\"finish_reason\\\": \\\"stop\\\"\\n    }\\n  ],\\n  \\\"usage\\\": {\\n    \\\"prompt_tokens\\\": 21,\\n    \\\"completion_tokens\\\": 34,\\n    \\\"total_tokens\\\": 55\\n  }\\n}\"},\"providerHash\":\"0xa306e278d55c60bcb6f1b5aa9fd476c8f4c56d0fd3e62b9e85cae8a99985478c\"}",
+     "identifier": "0x456cb1b340b1bfca38178da95109673ae408fc8ec16fe04c97e482485945490a",
+     "epoch": 1
+    },
+    "signature": "0x598e054ff9bf09d749d0d3184add4aef7e0babc7c4436dba8576be8f0fa8d5242b0b852b28a9158683b6f3b04f44922b4371632506d7735b6cdf0444c3e276aa1b",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": {
+    "provider": "openai",
+    "model": "gpt-test-1",
+    "system": "You are a careful voter. Answer in JSON.",
+    "user": "Question q1: is the sky blue? Question q2: is fire cold? Answer {\"votes\":{\"q1\":\"yes|no\"}} and keep {{this}} literal."
+   },
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     true
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ],
+    [
+     "request matches",
+     true
+    ],
+    [
+     "reply matches",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "gemini, model named in the URL, thought parts left out",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "gemini",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"systemInstruction\\\":{\\\"parts\\\":[{\\\"text\\\":\\\"You are a careful voter. Answer in JSON.\\\"}]},\\\"contents\\\":[{\\\"role\\\":\\\"user\\\",\\\"parts\\\":[{\\\"text\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}]}],\\\"generationConfig\\\":{\\\"maxOutputTokens\\\":256,\\\"responseMimeType\\\":\\\"application/json\\\"}}\",\"headers\":{\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8443/v1beta/models/gemini-test-1:generateContent\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376244,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\n  \\\"candidates\\\": [\\n    {\\n      \\\"content\\\": {\\n        \\\"parts\\\": [\\n          {\\n            \\\"text\\\": \\\"thinking...\\\",\\n            \\\"thought\\\": true\\n          },\\n          {\\n            \\\"text\\\": \\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"},\\\\\\\"reasons\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"r1\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"r2\\\\\\\"},\\\\\\\"note\\\\\\\":\\\\\\\"\\\\\\\"}\\\"\\n          }\\n        ],\\n        \\\"role\\\": \\\"model\\\"\\n      },\\n      \\\"finishReason\\\": \\\"STOP\\\",\\n      \\\"index\\\": 0\\n    }\\n  ],\\n  \\\"usageMetadata\\\": {\\n    \\\"promptTokenCount\\\": 21,\\n    \\\"candidatesTokenCount\\\": 34,\\n    \\\"totalTokenCount\\\": 55\\n  },\\n  \\\"modelVersion\\\": \\\"gemini-test-1-001\\\",\\n  \\\"responseId\\\": \\\"resp-test-7\\\"\\n}\"},\"providerHash\":\"0x6f9d3abfd1aa21cafaf2daff1fb989151aa117c51459efdbb7400f2564af4f8c\"}",
+     "identifier": "0x3dbfa98cc31042608672a8103f41521c99616dc032e545bcd82a11741de65e19",
+     "epoch": 1
+    },
+    "signature": "0xea2b0c00722d2c6c872de5f7456d9a7327479e82e52ce1574e11ea1ab50fa69274e454f3c4ffb19e03d24c0a4dd4b9c3334133ef06353e0a0571735dd342e7d91b",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": {
+    "provider": "gemini",
+    "model": "models/gemini-test-1",
+    "system": "You are a careful voter. Answer in JSON.",
+    "user": "Question q1: is the sky blue? Question q2: is fire cold? Answer {\"votes\":{\"q1\":\"yes|no\"}} and keep {{this}} literal."
+   },
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     true
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ],
+    [
+     "request matches",
+     true
+    ],
+    [
+     "reply matches",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "xai",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "xai",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"grok-test-1\\\",\\\"messages\\\":[{\\\"role\\\":\\\"system\\\",\\\"content\\\":\\\"You are a careful voter. Answer in JSON.\\\"},{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}],\\\"response_format\\\":{\\\"type\\\":\\\"json_object\\\"},\\\"max_tokens\\\":256}\",\"headers\":{\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8443/v1/chat/completions\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376245,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\n  \\\"id\\\": \\\"chatcmpl-test8\\\",\\n  \\\"object\\\": \\\"chat.completion\\\",\\n  \\\"created\\\": 1796380000,\\n  \\\"model\\\": \\\"grok-test-1-2026-12-04\\\",\\n  \\\"choices\\\": [\\n    {\\n      \\\"index\\\": 0,\\n      \\\"message\\\": {\\n        \\\"role\\\": \\\"assistant\\\",\\n        \\\"content\\\": \\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"},\\\\\\\"reasons\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"r1\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"r2\\\\\\\"},\\\\\\\"note\\\\\\\":\\\\\\\"\\\\\\\"}\\\",\\n        \\\"refusal\\\": null\\n      },\\n      \\\"finish_reason\\\": \\\"stop\\\"\\n    }\\n  ],\\n  \\\"usage\\\": {\\n    \\\"prompt_tokens\\\": 21,\\n    \\\"completion_tokens\\\": 34,\\n    \\\"total_tokens\\\": 55\\n  }\\n}\"},\"providerHash\":\"0x013ad31681c6ef5d861c2f490d7a58e32c8ffc856669bd51c921c5b9e973bef9\"}",
+     "identifier": "0x2b2aeee18d863b44c9858f855770b945c996279017a7157ce7234ec7682293dd",
+     "epoch": 1
+    },
+    "signature": "0x8f6e56f8b02aff7cf1709ac28f7a6a1ada12d10da10c73fd8c2b59e06f411d8808a6507b7d835789d2d9106608e8127a9ef708e458a83e678ac25e542e8679501b",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": {
+    "provider": "xai",
+    "model": "grok-test-1",
+    "system": "You are a careful voter. Answer in JSON.",
+    "user": "Question q1: is the sky blue? Question q2: is fire cold? Answer {\"votes\":{\"q1\":\"yes|no\"}} and keep {{this}} literal."
+   },
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     true
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ],
+    [
+     "request matches",
+     true
+    ],
+    [
+     "reply matches",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "anthropic, TLS 1.2, key hidden by zero-knowledge proofs",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "anthropic",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-test-1\\\",\\\"max_tokens\\\":256,\\\"system\\\":\\\"You are a careful voter. Answer in JSON.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8444/v1/messages\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376271,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"msg_test_10\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"model\\\":\\\"claude-test-1-20261204\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"},\\\\\\\"reasons\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"r1\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"r2\\\\\\\"},\\\\\\\"note\\\\\\\":\\\\\\\"\\\\\\\"}\\\"}],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":21,\\\"output_tokens\\\":34}}\"},\"providerHash\":\"0x15579293ebf94f53fbef01828dd63414e873d37bfaba44970bade0db580db005\"}",
+     "identifier": "0x8d54fc7254858e822a4fea3a066fbff19225899e71b647cf471023a0e24e9c44",
+     "epoch": 1
+    },
+    "signature": "0x86a6dc65e657c619b4269be39c308a693dbf481c224b334e00e522f2c69df87638bd6298073f6202cb793b0f59445ccb752461fbf3f946970bd99a14ef0797d21c",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8444/v1/messages",
+    "openai": "https://localhost:8444/v1/chat/completions",
+    "xai": "https://localhost:8444/v1/chat/completions",
+    "mistral": "https://localhost:8444/v1/chat/completions",
+    "deepseek": "https://localhost:8444/chat/completions",
+    "gemini": "https://localhost:8444/v1beta/models/{model}:generateContent"
+   },
+   "expect": {
+    "provider": "anthropic",
+    "model": "claude-test-1",
+    "system": "You are a careful voter. Answer in JSON.",
+    "user": "Question q1: is the sky blue? Question q2: is fire cold? Answer {\"votes\":{\"q1\":\"yes|no\"}} and keep {{this}} literal."
+   },
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     true
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ],
+    [
+     "request matches",
+     true
+    ],
+    [
+     "reply matches",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "Japanese text, an emoji and {{ in the question",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "anthropic",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-test-1\\\",\\\"max_tokens\\\":300,\\\"system\\\":\\\"あなたは JSON だけで答えます。\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"7 は素数ですか? {\\\\u007banswer}} の形で、{\\\\\\\"answer\\\\\\\": \\\\\\\"はい\\\\\\\"} か {\\\\\\\"answer\\\\\\\": \\\\\\\"いいえ\\\\\\\"} で答えてください。絵文字 🙂 も混ぜます。\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8443/v1/messages\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376281,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"msg_test_11\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"model\\\":\\\"claude-test-1-20261204\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"answer\\\\\\\":\\\\\\\"はい、7 は素数です\\\\\\\"}\\\"}],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":21,\\\"output_tokens\\\":34}}\"},\"providerHash\":\"0xf5d4d743fbea0f81b7a1bdb9e587871ba8674d1fc66ce5bbbc8ef697cbbbe216\"}",
+     "identifier": "0x31230c14c28215c0a52401a57e9c6e72ff18f6186270527340b6a1020894136b",
+     "epoch": 1
+    },
+    "signature": "0xeb95b38558206c188510f914c57c87a6af3779ff46df707bb2001f65d840e5e5208e520fe7ed84078783c3577f6a99e5503589bb450b16a99361615c96c5852d1c",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": {
+    "provider": "anthropic",
+    "model": "claude-test-1",
+    "system": "あなたは JSON だけで答えます。",
+    "user": "7 は素数ですか? {{answer}} の形で、{\"answer\": \"はい\"} か {\"answer\": \"いいえ\"} で答えてください。絵文字 🙂 も混ぜます。"
+   },
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     true
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ],
+    [
+     "request matches",
+     true
+    ],
+    [
+     "reply matches",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "reply changed, identifier left as it was",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "anthropic",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-test-1\\\",\\\"max_tokens\\\":256,\\\"system\\\":\\\"You are a careful voter. Answer in JSON.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8443/v1/messages\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376243,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"msg_test_5\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"model\\\":\\\"claude-test-1-20261204\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"no\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"}}\\\"}],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":21,\\\"output_tokens\\\":34}}\"},\"providerHash\":\"0x2f2a0bd5aa52feacae5a54a06e4b39794bdf3b3e0d88d763d120fd1f88190c2b\"}",
+     "identifier": "0x5aee91646c35aa6f782517aeb0f6cbedcb07e0c4acc7c5c1a49a283deafef31a",
+     "epoch": 1
+    },
+    "signature": "0x546f52b31037dbb44cad2d293a6aefcda0d57a87109a547645e00f9236958dc725a90ae02e7b25b36815b74f3bd10f6976d5894280d9bf995d3105cf772471ac1c",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": null,
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     false
+    ]
+   ]
+  },
+  {
+   "name": "reply changed, identifier recomputed, signature left",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "anthropic",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-test-1\\\",\\\"max_tokens\\\":256,\\\"system\\\":\\\"You are a careful voter. Answer in JSON.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8443/v1/messages\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376243,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"msg_test_5\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"model\\\":\\\"claude-test-1-20261204\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"no\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"}}\\\"}],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":21,\\\"output_tokens\\\":34}}\"},\"providerHash\":\"0x2f2a0bd5aa52feacae5a54a06e4b39794bdf3b3e0d88d763d120fd1f88190c2b\"}",
+     "identifier": "0x1bfd0c9e77a40bb5450424d8772d7175a54299a5fc9b286e93dc27637405f1e6",
+     "epoch": 1
+    },
+    "signature": "0x546f52b31037dbb44cad2d293a6aefcda0d57a87109a547645e00f9236958dc725a90ae02e7b25b36815b74f3bd10f6976d5894280d9bf995d3105cf772471ac1c",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": null,
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     false
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "reply changed and signed by a key no one pins",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "anthropic",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-test-1\\\",\\\"max_tokens\\\":256,\\\"system\\\":\\\"You are a careful voter. Answer in JSON.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8443/v1/messages\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376243,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"msg_test_5\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"model\\\":\\\"claude-test-1-20261204\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"no\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"}}\\\"}],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":21,\\\"output_tokens\\\":34}}\"},\"providerHash\":\"0x2f2a0bd5aa52feacae5a54a06e4b39794bdf3b3e0d88d763d120fd1f88190c2b\"}",
+     "identifier": "0x1bfd0c9e77a40bb5450424d8772d7175a54299a5fc9b286e93dc27637405f1e6",
+     "epoch": 1
+    },
+    "signature": "0xe6a3e96347a33e6c99f809fbec7d8b7fcbaa1d4baed3dfd23641b65966cf744c79870d7ae812ff2273ac3aeb9092185fcf4176a5b465a4ae5f8d2ed5ea552ddb1b",
+    "signer": "0x5ebca7ff40232b53e3736538cd7770040630ecc3"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": null,
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     false
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "model name changed and signed by a key no one pins",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "anthropic",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-test-1\\\",\\\"max_tokens\\\":256,\\\"system\\\":\\\"You are a careful voter. Answer in JSON.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8443/v1/messages\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376243,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"msg_test_5\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"model\\\":\\\"claude-other-1\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"},\\\\\\\"reasons\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"r1\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"r2\\\\\\\"},\\\\\\\"note\\\\\\\":\\\\\\\"\\\\\\\"}\\\"}],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":21,\\\"output_tokens\\\":34}}\"},\"providerHash\":\"0x2f2a0bd5aa52feacae5a54a06e4b39794bdf3b3e0d88d763d120fd1f88190c2b\"}",
+     "identifier": "0xeb099f4779ec8c28f3be89d0f4961ff033a6e93e21f6a22833aa27a24f2aa080",
+     "epoch": 1
+    },
+    "signature": "0xbd4787fe260a008691a18423d1aaf095dbfe78c19bba34cc086b881be5f4c01a57f45df7107c0fc9c8bf524ad048f55a6af666c8fc4aa266c521537b46d2b4331c",
+    "signer": "0x5ebca7ff40232b53e3736538cd7770040630ecc3"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": null,
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     false
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "timestamp changed after signing",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "anthropic",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-test-1\\\",\\\"max_tokens\\\":256,\\\"system\\\":\\\"You are a careful voter. Answer in JSON.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8443/v1/messages\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376244,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"msg_test_5\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"model\\\":\\\"claude-test-1-20261204\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"},\\\\\\\"reasons\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"r1\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"r2\\\\\\\"},\\\\\\\"note\\\\\\\":\\\\\\\"\\\\\\\"}\\\"}],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":21,\\\"output_tokens\\\":34}}\"},\"providerHash\":\"0x2f2a0bd5aa52feacae5a54a06e4b39794bdf3b3e0d88d763d120fd1f88190c2b\"}",
+     "identifier": "0x5aee91646c35aa6f782517aeb0f6cbedcb07e0c4acc7c5c1a49a283deafef31a",
+     "epoch": 1
+    },
+    "signature": "0x546f52b31037dbb44cad2d293a6aefcda0d57a87109a547645e00f9236958dc725a90ae02e7b25b36815b74f3bd10f6976d5894280d9bf995d3105cf772471ac1c",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": null,
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     false
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "owner changed after signing",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "anthropic",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-test-1\\\",\\\"max_tokens\\\":256,\\\"system\\\":\\\"You are a careful voter. Answer in JSON.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8443/v1/messages\"}",
+     "owner": "0x2222222222222222222222222222222222222222",
+     "timestampS": 1796376243,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"msg_test_5\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"model\\\":\\\"claude-test-1-20261204\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"},\\\\\\\"reasons\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"r1\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"r2\\\\\\\"},\\\\\\\"note\\\\\\\":\\\\\\\"\\\\\\\"}\\\"}],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":21,\\\"output_tokens\\\":34}}\"},\"providerHash\":\"0x2f2a0bd5aa52feacae5a54a06e4b39794bdf3b3e0d88d763d120fd1f88190c2b\"}",
+     "identifier": "0x5aee91646c35aa6f782517aeb0f6cbedcb07e0c4acc7c5c1a49a283deafef31a",
+     "epoch": 1
+    },
+    "signature": "0x546f52b31037dbb44cad2d293a6aefcda0d57a87109a547645e00f9236958dc725a90ae02e7b25b36815b74f3bd10f6976d5894280d9bf995d3105cf772471ac1c",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": null,
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     false
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "signature cut to 64 bytes",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "anthropic",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-test-1\\\",\\\"max_tokens\\\":256,\\\"system\\\":\\\"You are a careful voter. Answer in JSON.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8443/v1/messages\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376243,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"msg_test_5\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"model\\\":\\\"claude-test-1-20261204\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"},\\\\\\\"reasons\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"r1\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"r2\\\\\\\"},\\\\\\\"note\\\\\\\":\\\\\\\"\\\\\\\"}\\\"}],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":21,\\\"output_tokens\\\":34}}\"},\"providerHash\":\"0x2f2a0bd5aa52feacae5a54a06e4b39794bdf3b3e0d88d763d120fd1f88190c2b\"}",
+     "identifier": "0x5aee91646c35aa6f782517aeb0f6cbedcb07e0c4acc7c5c1a49a283deafef31a",
+     "epoch": 1
+    },
+    "signature": "0x546f52b31037dbb44cad2d293a6aefcda0d57a87109a547645e00f9236958dc725a90ae02e7b25b36815b74f3bd10f6976d5894280d9bf995d3105cf772471ac",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": null,
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     false
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "another host, signed by the test attestor",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "anthropic",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-test-1\\\",\\\"max_tokens\\\":256,\\\"system\\\":\\\"You are a careful voter. Answer in JSON.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://api.example.com/v1/messages\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376243,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"msg_test_5\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"model\\\":\\\"claude-test-1-20261204\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"},\\\\\\\"reasons\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"r1\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"r2\\\\\\\"},\\\\\\\"note\\\\\\\":\\\\\\\"\\\\\\\"}\\\"}],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":21,\\\"output_tokens\\\":34}}\"},\"providerHash\":\"0x2f2a0bd5aa52feacae5a54a06e4b39794bdf3b3e0d88d763d120fd1f88190c2b\"}",
+     "identifier": "0x67045c58a8a750b8a346b3a6b3e673dcf5363fc8fa7640e0f397ac0bd9d90db3",
+     "epoch": 1
+    },
+    "signature": "0xf9c10310aed74e81531d301db2b9b6157a67a980d753a8da48845cea4ed0df2a2d8e388d8dba5f0713dd1ab23701512518532113d568ff9847baef298223b32e1b",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": null,
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     true
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     false
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "GET instead of POST, signed by the test attestor",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "anthropic",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-test-1\\\",\\\"max_tokens\\\":256,\\\"system\\\":\\\"You are a careful voter. Answer in JSON.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"GET\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8443/v1/messages\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376243,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"msg_test_5\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"model\\\":\\\"claude-test-1-20261204\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"},\\\\\\\"reasons\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"r1\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"r2\\\\\\\"},\\\\\\\"note\\\\\\\":\\\\\\\"\\\\\\\"}\\\"}],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":21,\\\"output_tokens\\\":34}}\"},\"providerHash\":\"0x2f2a0bd5aa52feacae5a54a06e4b39794bdf3b3e0d88d763d120fd1f88190c2b\"}",
+     "identifier": "0x2f3e7f2e5bd2b22c5e5440434d3f335286709f1def21074cc98da1027cec4355",
+     "epoch": 1
+    },
+    "signature": "0xc6e17fc37692fdad0077884dfac9d745a62dbae805f9f97cf3a90a37dc9a8434609ea299f2b62be652ba8d08c25ae34c385a4b5246030ef46518ba2e9547eeb91c",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": null,
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     true
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     false
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "the key among the public headers, signed by the test attestor",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "anthropic",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-test-1\\\",\\\"max_tokens\\\":256,\\\"system\\\":\\\"You are a careful voter. Answer in JSON.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\",\"x-api-key\":\"sk-test-visible\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8443/v1/messages\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376243,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"msg_test_5\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"model\\\":\\\"claude-test-1-20261204\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"},\\\\\\\"reasons\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"r1\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"r2\\\\\\\"},\\\\\\\"note\\\\\\\":\\\\\\\"\\\\\\\"}\\\"}],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":21,\\\"output_tokens\\\":34}}\"},\"providerHash\":\"0x2f2a0bd5aa52feacae5a54a06e4b39794bdf3b3e0d88d763d120fd1f88190c2b\"}",
+     "identifier": "0xbbf79a2aedcf09e3628c6c4be426148c631ec7b92838eb6052160b81d765bbab",
+     "epoch": 1
+    },
+    "signature": "0x0707ee54a19c7445d2a5c70717ec9b18455a42cebe0f7174415ad10e3914bb3d6002084bc6d0c1583924efe013a3515c9e57a60b61dec8fd7cd1fd9235be454d1c",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": null,
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     true
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     false
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "a {{slot}} in the signed body, signed by the test attestor",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "anthropic",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-test-1\\\",\\\"max_tokens\\\":256,\\\"system\\\":\\\"You are a careful voter. Answer in JSON.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"{{question}}\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8443/v1/messages\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376243,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"msg_test_5\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"model\\\":\\\"claude-test-1-20261204\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"},\\\\\\\"reasons\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"r1\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"r2\\\\\\\"},\\\\\\\"note\\\\\\\":\\\\\\\"\\\\\\\"}\\\"}],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":21,\\\"output_tokens\\\":34}}\"},\"providerHash\":\"0x2f2a0bd5aa52feacae5a54a06e4b39794bdf3b3e0d88d763d120fd1f88190c2b\"}",
+     "identifier": "0x080054e78ed2b77d7dd47fb45b2da1d2100e9300e98081d3a4baec999cc081be",
+     "epoch": 1
+    },
+    "signature": "0x71e3f28d5bcdc8a27bc8280ad5a7b28de4fbe7548c4a621e4270450079474de721975abff22f952b8f01caca55a5d493fe6496e7d0b1baf2399e484e4492660d1b",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": null,
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     true
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     false
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "public paramValues in the signed request, signed by the test attestor",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "anthropic",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-test-1\\\",\\\"max_tokens\\\":256,\\\"system\\\":\\\"You are a careful voter. Answer in JSON.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"paramValues\":{\"x\":\"y\"},\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8443/v1/messages\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376243,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"msg_test_5\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"model\\\":\\\"claude-test-1-20261204\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"},\\\\\\\"reasons\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"r1\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"r2\\\\\\\"},\\\\\\\"note\\\\\\\":\\\\\\\"\\\\\\\"}\\\"}],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":21,\\\"output_tokens\\\":34}}\"},\"providerHash\":\"0x2f2a0bd5aa52feacae5a54a06e4b39794bdf3b3e0d88d763d120fd1f88190c2b\"}",
+     "identifier": "0x45faf017feb41a32b4b2d7f2474a9c19701751da0c9349015c39419ddfa0dd1f",
+     "epoch": 1
+    },
+    "signature": "0xca61f66baea42993d8a4d2d07bf7661f2f8628e88997de191652a852d7cf62b153e792430d795b71782e13a3cab22c47519ca77f8dc6333fc0224c4bb128c88e1c",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": null,
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     true
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     false
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "identifier written in capitals: it still holds",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "anthropic",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-test-1\\\",\\\"max_tokens\\\":256,\\\"system\\\":\\\"You are a careful voter. Answer in JSON.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8443/v1/messages\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376243,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"msg_test_5\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"model\\\":\\\"claude-test-1-20261204\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"},\\\\\\\"reasons\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"r1\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"r2\\\\\\\"},\\\\\\\"note\\\\\\\":\\\\\\\"\\\\\\\"}\\\"}],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":21,\\\"output_tokens\\\":34}}\"},\"providerHash\":\"0x2f2a0bd5aa52feacae5a54a06e4b39794bdf3b3e0d88d763d120fd1f88190c2b\"}",
+     "identifier": "0x5AEE91646C35AA6F782517AEB0F6CBEDCB07E0C4ACC7C5C1A49A283DEAFEF31A",
+     "epoch": 1
+    },
+    "signature": "0x546f52b31037dbb44cad2d293a6aefcda0d57a87109a547645e00f9236958dc725a90ae02e7b25b36815b74f3bd10f6976d5894280d9bf995d3105cf772471ac1c",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": null,
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     true
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "only part of the response matched, signed by the test attestor",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "anthropic",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-test-1\\\",\\\"max_tokens\\\":256,\\\"system\\\":\\\"You are a careful voter. Answer in JSON.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\"model\\\":\\\"(?<body>[^\\\"]+)\\\"\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8443/v1/messages\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376243,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"msg_test_5\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"model\\\":\\\"claude-test-1-20261204\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"},\\\\\\\"reasons\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"r1\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"r2\\\\\\\"},\\\\\\\"note\\\\\\\":\\\\\\\"\\\\\\\"}\\\"}],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":21,\\\"output_tokens\\\":34}}\"},\"providerHash\":\"0x2f2a0bd5aa52feacae5a54a06e4b39794bdf3b3e0d88d763d120fd1f88190c2b\"}",
+     "identifier": "0x8d3eeebebd443807d40ea26e633fce6075d6fe26c8f7fd1f1310394c54db19da",
+     "epoch": 1
+    },
+    "signature": "0x8047ad28bb2c53135559b7e982bb4524cdb632e76655adf0ff675baafc11d9be053872b62a1000e48f9ab30a61782634fd853d64c5dec7ebaf76f31cd3455f481b",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": null,
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     true
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     false
+    ],
+    [
+     "reply read",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "part of the response redacted, signed by the test attestor",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "anthropic",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-test-1\\\",\\\"max_tokens\\\":256,\\\"system\\\":\\\"You are a careful voter. Answer in JSON.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[{\"jsonPath\":\"$.content\"}],\"url\":\"https://localhost:8443/v1/messages\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376243,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"msg_test_5\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"model\\\":\\\"claude-test-1-20261204\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"},\\\\\\\"reasons\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"r1\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"r2\\\\\\\"},\\\\\\\"note\\\\\\\":\\\\\\\"\\\\\\\"}\\\"}],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":21,\\\"output_tokens\\\":34}}\"},\"providerHash\":\"0x2f2a0bd5aa52feacae5a54a06e4b39794bdf3b3e0d88d763d120fd1f88190c2b\"}",
+     "identifier": "0x10346dcd512e522d3a1107aa078d7962878e0dc0dd37ac23bef9bf7961b02789",
+     "epoch": 1
+    },
+    "signature": "0xd17fb6b9d0800c01d1a3efe68893f7d09fc30f6e7e6385ddff03bf9d5c601651652353f519484e5e302dedbe885ba8015496599611be454c40b6c9a53f5ec9df1c",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": null,
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     true
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     false
+    ],
+    [
+     "reply read",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "a body that is not an Anthropic reply, signed by the test attestor",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "anthropic",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-test-1\\\",\\\"max_tokens\\\":256,\\\"system\\\":\\\"You are a careful voter. Answer in JSON.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8443/v1/messages\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376243,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"msg_test_5\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"},\\\\\\\"reasons\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"r1\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"r2\\\\\\\"},\\\\\\\"note\\\\\\\":\\\\\\\"\\\\\\\"}\\\"}],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":21,\\\"output_tokens\\\":34}}\"},\"providerHash\":\"0x2f2a0bd5aa52feacae5a54a06e4b39794bdf3b3e0d88d763d120fd1f88190c2b\"}",
+     "identifier": "0xd9b4e74cea78ca4d437c6f319453f2abcd43a9e743cf618a43b6b0b038978e75",
+     "epoch": 1
+    },
+    "signature": "0x381f0022962de89ebc45d57bef9544430d9a4119f0c78ad4edd66c5f72aec5041036a59f0a64521f94bae547253156b4025f916bfaa4e299648f19d968f98e451c",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": null,
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     true
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     false
+    ]
+   ]
+  },
+  {
+   "name": "context keys in another order: the identifier still holds",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "anthropic",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-test-1\\\",\\\"max_tokens\\\":256,\\\"system\\\":\\\"You are a careful voter. Answer in JSON.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8443/v1/messages\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376243,
+     "context": "{\"providerHash\":\"0x2f2a0bd5aa52feacae5a54a06e4b39794bdf3b3e0d88d763d120fd1f88190c2b\",\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"msg_test_5\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"model\\\":\\\"claude-test-1-20261204\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"},\\\\\\\"reasons\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"r1\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"r2\\\\\\\"},\\\\\\\"note\\\\\\\":\\\\\\\"\\\\\\\"}\\\"}],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":21,\\\"output_tokens\\\":34}}\"}}",
+     "identifier": "0x5aee91646c35aa6f782517aeb0f6cbedcb07e0c4acc7c5c1a49a283deafef31a",
+     "epoch": 1
+    },
+    "signature": "0x546f52b31037dbb44cad2d293a6aefcda0d57a87109a547645e00f9236958dc725a90ae02e7b25b36815b74f3bd10f6976d5894280d9bf995d3105cf772471ac1c",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": null,
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     true
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "another version name",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v0",
+    "provider": "anthropic",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-test-1\\\",\\\"max_tokens\\\":256,\\\"system\\\":\\\"You are a careful voter. Answer in JSON.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8443/v1/messages\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376243,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"msg_test_5\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"model\\\":\\\"claude-test-1-20261204\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"},\\\\\\\"reasons\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"r1\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"r2\\\\\\\"},\\\\\\\"note\\\\\\\":\\\\\\\"\\\\\\\"}\\\"}],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":21,\\\"output_tokens\\\":34}}\"},\"providerHash\":\"0x2f2a0bd5aa52feacae5a54a06e4b39794bdf3b3e0d88d763d120fd1f88190c2b\"}",
+     "identifier": "0x5aee91646c35aa6f782517aeb0f6cbedcb07e0c4acc7c5c1a49a283deafef31a",
+     "epoch": 1
+    },
+    "signature": "0x546f52b31037dbb44cad2d293a6aefcda0d57a87109a547645e00f9236958dc725a90ae02e7b25b36815b74f3bd10f6976d5894280d9bf995d3105cf772471ac1c",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": null,
+   "checks": [
+    [
+     "format",
+     false
+    ]
+   ]
+  },
+  {
+   "name": "the record asks a different question than the one signed",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "anthropic",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-test-1\\\",\\\"max_tokens\\\":256,\\\"system\\\":\\\"You are a careful voter. Answer in JSON.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8443/v1/messages\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376243,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"msg_test_5\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"model\\\":\\\"claude-test-1-20261204\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"},\\\\\\\"reasons\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"r1\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"r2\\\\\\\"},\\\\\\\"note\\\\\\\":\\\\\\\"\\\\\\\"}\\\"}],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":21,\\\"output_tokens\\\":34}}\"},\"providerHash\":\"0x2f2a0bd5aa52feacae5a54a06e4b39794bdf3b3e0d88d763d120fd1f88190c2b\"}",
+     "identifier": "0x5aee91646c35aa6f782517aeb0f6cbedcb07e0c4acc7c5c1a49a283deafef31a",
+     "epoch": 1
+    },
+    "signature": "0x546f52b31037dbb44cad2d293a6aefcda0d57a87109a547645e00f9236958dc725a90ae02e7b25b36815b74f3bd10f6976d5894280d9bf995d3105cf772471ac1c",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": {
+    "provider": "anthropic",
+    "model": "claude-test-1",
+    "system": "You are a careful voter. Answer in JSON.",
+    "user": "Is fire hot?"
+   },
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     true
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ],
+    [
+     "request matches",
+     false
+    ],
+    [
+     "reply matches",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "the record shows a different reply than the one signed",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "anthropic",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-test-1\\\",\\\"max_tokens\\\":256,\\\"system\\\":\\\"You are a careful voter. Answer in JSON.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8443/v1/messages\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376243,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"msg_test_5\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"model\\\":\\\"claude-test-1-20261204\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"},\\\\\\\"reasons\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"r1\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"r2\\\\\\\"},\\\\\\\"note\\\\\\\":\\\\\\\"\\\\\\\"}\\\"}],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":21,\\\"output_tokens\\\":34}}\"},\"providerHash\":\"0x2f2a0bd5aa52feacae5a54a06e4b39794bdf3b3e0d88d763d120fd1f88190c2b\"}",
+     "identifier": "0x5aee91646c35aa6f782517aeb0f6cbedcb07e0c4acc7c5c1a49a283deafef31a",
+     "epoch": 1
+    },
+    "signature": "0x546f52b31037dbb44cad2d293a6aefcda0d57a87109a547645e00f9236958dc725a90ae02e7b25b36815b74f3bd10f6976d5894280d9bf995d3105cf772471ac1c",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": {
+    "text": "{\"votes\":{\"q1\":\"no\"}}"
+   },
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     true
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ],
+    [
+     "request matches",
+     true
+    ],
+    [
+     "reply matches",
+     false
+    ]
+   ]
+  },
+  {
+   "name": "the record names a different model than the one signed",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "anthropic",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-test-1\\\",\\\"max_tokens\\\":256,\\\"system\\\":\\\"You are a careful voter. Answer in JSON.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8443/v1/messages\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376243,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"msg_test_5\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"model\\\":\\\"claude-test-1-20261204\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"},\\\\\\\"reasons\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"r1\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"r2\\\\\\\"},\\\\\\\"note\\\\\\\":\\\\\\\"\\\\\\\"}\\\"}],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":21,\\\"output_tokens\\\":34}}\"},\"providerHash\":\"0x2f2a0bd5aa52feacae5a54a06e4b39794bdf3b3e0d88d763d120fd1f88190c2b\"}",
+     "identifier": "0x5aee91646c35aa6f782517aeb0f6cbedcb07e0c4acc7c5c1a49a283deafef31a",
+     "epoch": 1
+    },
+    "signature": "0x546f52b31037dbb44cad2d293a6aefcda0d57a87109a547645e00f9236958dc725a90ae02e7b25b36815b74f3bd10f6976d5894280d9bf995d3105cf772471ac1c",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expect": {
+    "reported_model": "claude-test-2"
+   },
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     true
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ],
+    [
+     "request matches",
+     true
+    ],
+    [
+     "reply matches",
+     false
+    ]
+   ]
+  },
+  {
+   "name": "official endpoints for a record made against a test host",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "anthropic",
+    "attestor": "ws://localhost:8001/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-test-1\\\",\\\"max_tokens\\\":256,\\\"system\\\":\\\"You are a careful voter. Answer in JSON.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Question q1: is the sky blue? Question q2: is fire cold? Answer {\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes|no\\\\\\\"}} and keep {\\\\u007bthis}} literal.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://localhost:8443/v1/messages\"}",
+     "owner": "0x39ca010815b10931916e573df7f1ca35219ef95f",
+     "timestampS": 1796376243,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"msg_test_5\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"model\\\":\\\"claude-test-1-20261204\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"votes\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"yes\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"no\\\\\\\"},\\\\\\\"reasons\\\\\\\":{\\\\\\\"q1\\\\\\\":\\\\\\\"r1\\\\\\\",\\\\\\\"q2\\\\\\\":\\\\\\\"r2\\\\\\\"},\\\\\\\"note\\\\\\\":\\\\\\\"\\\\\\\"}\\\"}],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":21,\\\"output_tokens\\\":34}}\"},\"providerHash\":\"0x2f2a0bd5aa52feacae5a54a06e4b39794bdf3b3e0d88d763d120fd1f88190c2b\"}",
+     "identifier": "0x5aee91646c35aa6f782517aeb0f6cbedcb07e0c4acc7c5c1a49a283deafef31a",
+     "epoch": 1
+    },
+    "signature": "0x546f52b31037dbb44cad2d293a6aefcda0d57a87109a547645e00f9236958dc725a90ae02e7b25b36815b74f3bd10f6976d5894280d9bf995d3105cf772471ac1c",
+    "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e"
+   },
+   "attestors": "test",
+   "endpoints": null,
+   "expect": null,
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     true
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     false
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "real: anthropic, signed by Reclaim's public attestor",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "anthropic",
+    "attestor": "wss://attestor.reclaimprotocol.org/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-haiku-5-5\\\",\\\"max_tokens\\\":300,\\\"system\\\":\\\"You answer with JSON only.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Is 7 a prime number? Reply with JSON only: {\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"} or {\\\\\\\"answer\\\\\\\": \\\\\\\"no\\\\\\\"}.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://api.anthropic.com/v1/messages\"}",
+     "owner": "0x7242ac5cac3822f22e7d435288d59b99b63fcaad",
+     "timestampS": 1796375851,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"model\\\":\\\"claude-haiku-5-5\\\",\\\"id\\\":\\\"msg_011ChgSAVuvqUEHBTczFBnjm\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"}\\\"}],\\\"container\\\":null,\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"stop_details\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":58,\\\"cache_creation_input_tokens\\\":0,\\\"cache_read_input_tokens\\\":0,\\\"cache_creation\\\":{\\\"ephemeral_5m_input_tokens\\\":0,\\\"ephemeral_1h_input_tokens\\\":0},\\\"output_tokens\\\":12,\\\"output_tokens_details\\\":{\\\"thinking_tokens\\\":0},\\\"service_tier\\\":\\\"standard\\\",\\\"inference_geo\\\":\\\"global\\\",\\\"speed\\\":\\\"standard\\\"},\\\"diagnostics\\\":null}\"},\"providerHash\":\"0x3a98be5c1d8fad37140d5315c85c81a6af8be07640468ed415d6bb02580a77bb\"}",
+     "identifier": "0x666f9c5cf6b1fb8361153df9856090f81f66e61d2e71735d092aa00f11eb548d",
+     "epoch": 1
+    },
+    "signature": "0x5c82cc119a84d75af5542286fda327bddf2222ba3953e54f5d416000d973c02a1026216ae535312d38ae3a9b58627faa6c929d265c4c91eba7158a9ae291bac31b",
+    "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072"
+   },
+   "attestors": "real",
+   "endpoints": null,
+   "expect": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "system": "You answer with JSON only.",
+    "user": "Is 7 a prime number? Reply with JSON only: {\"answer\": \"yes\"} or {\"answer\": \"no\"}."
+   },
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     true
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ],
+    [
+     "request matches",
+     true
+    ],
+    [
+     "reply matches",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "real: openai, signed by Reclaim's public attestor",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "openai",
+    "attestor": "wss://attestor.reclaimprotocol.org/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"gpt-5.4-mini\\\",\\\"messages\\\":[{\\\"role\\\":\\\"system\\\",\\\"content\\\":\\\"You answer with JSON only.\\\"},{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Is 7 a prime number? Reply with JSON only: {\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"} or {\\\\\\\"answer\\\\\\\": \\\\\\\"no\\\\\\\"}.\\\"}],\\\"response_format\\\":{\\\"type\\\":\\\"json_object\\\"},\\\"max_completion_tokens\\\":2000}\",\"headers\":{\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://api.openai.com/v1/chat/completions\"}",
+     "owner": "0x7242ac5cac3822f22e7d435288d59b99b63fcaad",
+     "timestampS": 1796375856,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\n  \\\"id\\\": \\\"chatcmpl-ErJi3gYSxZ9P3Z1EgRDeqWWE7lbQN\\\",\\n  \\\"object\\\": \\\"chat.completion\\\",\\n  \\\"created\\\": 1796375855,\\n  \\\"model\\\": \\\"gpt-5.4-mini-2026-03-17\\\",\\n  \\\"choices\\\": [\\n    {\\n      \\\"index\\\": 0,\\n      \\\"message\\\": {\\n        \\\"role\\\": \\\"assistant\\\",\\n        \\\"content\\\": \\\"{\\\\\\\"answer\\\\\\\":\\\\\\\"yes\\\\\\\"}\\\",\\n        \\\"refusal\\\": null,\\n        \\\"annotations\\\": []\\n      },\\n      \\\"finish_reason\\\": \\\"stop\\\"\\n    }\\n  ],\\n  \\\"usage\\\": {\\n    \\\"prompt_tokens\\\": 42,\\n    \\\"completion_tokens\\\": 11,\\n    \\\"total_tokens\\\": 53,\\n    \\\"prompt_tokens_details\\\": {\\n      \\\"cached_tokens\\\": 0,\\n      \\\"audio_tokens\\\": 0\\n    },\\n    \\\"completion_tokens_details\\\": {\\n      \\\"reasoning_tokens\\\": 0,\\n      \\\"audio_tokens\\\": 0,\\n      \\\"accepted_prediction_tokens\\\": 0,\\n      \\\"rejected_prediction_tokens\\\": 0\\n    }\\n  },\\n  \\\"service_tier\\\": \\\"default\\\",\\n  \\\"system_fingerprint\\\": null\\n}\\n\"},\"providerHash\":\"0x7259e722f4f605dd0a446e4aa3b0dde5f604a18231ba107d3b2c45edd87ecad2\"}",
+     "identifier": "0xd263598924144243a6388b0dbaa7d27d145db20f526a4cfd7ff332cd60de94e7",
+     "epoch": 1
+    },
+    "signature": "0x8a259ad3725029a158d70d1dad1c76bcf93aecb83ab11f4baad64b3f65b49a0611ed740e6aac8865bb1ea224b700fe34a110206af5691e985b8dc5c69a6b549f1c",
+    "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072"
+   },
+   "attestors": "real",
+   "endpoints": null,
+   "expect": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini",
+    "system": "You answer with JSON only.",
+    "user": "Is 7 a prime number? Reply with JSON only: {\"answer\": \"yes\"} or {\"answer\": \"no\"}."
+   },
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     true
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ],
+    [
+     "request matches",
+     true
+    ],
+    [
+     "reply matches",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "real: xai, signed by Reclaim's public attestor",
+   "note": "",
+   "record": {
+    "witness": "yoriai-witness-v1",
+    "provider": "xai",
+    "attestor": "wss://attestor.reclaimprotocol.org/ws",
+    "claim": {
+     "provider": "http",
+     "parameters": "{\"body\":\"{\\\"model\\\":\\\"grok-4.7\\\",\\\"messages\\\":[{\\\"role\\\":\\\"system\\\",\\\"content\\\":\\\"You answer with JSON only.\\\"},{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Is 7 a prime number? Reply with JSON only: {\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"} or {\\\\\\\"answer\\\\\\\": \\\\\\\"no\\\\\\\"}.\\\"}],\\\"response_format\\\":{\\\"type\\\":\\\"json_object\\\"},\\\"max_tokens\\\":2000}\",\"headers\":{\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://api.x.ai/v1/chat/completions\"}",
+     "owner": "0x7242ac5cac3822f22e7d435288d59b99b63fcaad",
+     "timestampS": 1796375862,
+     "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"1029b2bc-8396-91d3-9efd-61e38e910ce4\\\",\\\"object\\\":\\\"chat.completion\\\",\\\"created\\\":1796375861,\\\"model\\\":\\\"grok-4.7\\\",\\\"choices\\\":[{\\\"index\\\":0,\\\"message\\\":{\\\"role\\\":\\\"assistant\\\",\\\"content\\\":\\\"{\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"}\\\",\\\"refusal\\\":null},\\\"finish_reason\\\":\\\"stop\\\"}],\\\"usage\\\":{\\\"prompt_tokens\\\":1270,\\\"completion_tokens\\\":6,\\\"total_tokens\\\":1381,\\\"prompt_tokens_details\\\":{\\\"text_tokens\\\":1270,\\\"audio_tokens\\\":0,\\\"image_tokens\\\":0,\\\"cached_tokens\\\":1152},\\\"completion_tokens_details\\\":{\\\"reasoning_tokens\\\":105,\\\"audio_tokens\\\":0,\\\"accepted_prediction_tokens\\\":0,\\\"rejected_prediction_tokens\\\":0},\\\"num_sources_used\\\":0,\\\"cost_in_usd_ticks\\\":14780000},\\\"system_fingerprint\\\":\\\"fp_b507827d1c19f448\\\",\\\"service_tier\\\":\\\"default\\\"}\"},\"providerHash\":\"0xb5276292ed5c75a7326f28eb9a53a9f9ebb13076acf030f3c4686639b064be5c\"}",
+     "identifier": "0x1a17a8175fbcb5e3483e07363732422642a2259fce75feb5e6f354d8aa8de5fb",
+     "epoch": 1
+    },
+    "signature": "0x54642ec1c6153b9b9b97cb8904a7eab00e74112348ab78915358183980b0e01d3276111af41164d010e920a681cb5335dbe3328fb41c16b271e479bdd4d568911b",
+    "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072"
+   },
+   "attestors": "real",
+   "endpoints": null,
+   "expect": {
+    "provider": "xai",
+    "model": "grok-4.7",
+    "system": "You answer with JSON only.",
+    "user": "Is 7 a prime number? Reply with JSON only: {\"answer\": \"yes\"} or {\"answer\": \"no\"}."
+   },
+   "checks": [
+    [
+     "format",
+     true
+    ],
+    [
+     "identifier",
+     true
+    ],
+    [
+     "attestor signature",
+     true
+    ],
+    [
+     "parameters",
+     true
+    ],
+    [
+     "endpoint",
+     true
+    ],
+    [
+     "no key in claim",
+     true
+    ],
+    [
+     "whole request",
+     true
+    ],
+    [
+     "whole body",
+     true
+    ],
+    [
+     "reply read",
+     true
+    ],
+    [
+     "request matches",
+     true
+    ],
+    [
+     "reply matches",
+     true
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "yoriai-witness",
+  "version": "1.0.0",
+  "private": true,
+  "description": "YORIAI witness: asks a model through an attestor so the reply carries a signature over the provider's own TLS answer.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@reclaimprotocol/attestor-core": "5.2.0",
+    "@reclaimprotocol/tls": "0.2.0"
+  }
+}

@@ -1,0 +1,16 @@
+{
+ "witness": "yoriai-witness-v1",
+ "provider": "anthropic",
+ "attestor": "wss://attestor.reclaimprotocol.org/ws",
+ "claim": {
+  "provider": "http",
+  "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-haiku-5-5\\\",\\\"max_tokens\\\":300,\\\"system\\\":\\\"You answer with JSON only.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Is 7 a prime number? Reply with JSON only: {\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"} or {\\\\\\\"answer\\\\\\\": \\\\\\\"no\\\\\\\"}.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://api.anthropic.com/v1/messages\"}",
+  "owner": "0x7242ac5cac3822f22e7d435288d59b99b63fcaad",
+  "timestampS": 1796375851,
+  "context": "{\"extractedParameters\":{\"body\":\"{\\\"model\\\":\\\"claude-haiku-5-5\\\",\\\"id\\\":\\\"msg_011ChgSAVuvqUEHBTczFBnjm\\\",\\\"type\\\":\\\"message\\\",\\\"role\\\":\\\"assistant\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"}\\\"}],\\\"container\\\":null,\\\"stop_reason\\\":\\\"end_turn\\\",\\\"stop_sequence\\\":null,\\\"stop_details\\\":null,\\\"usage\\\":{\\\"input_tokens\\\":58,\\\"cache_creation_input_tokens\\\":0,\\\"cache_read_input_tokens\\\":0,\\\"cache_creation\\\":{\\\"ephemeral_5m_input_tokens\\\":0,\\\"ephemeral_1h_input_tokens\\\":0},\\\"output_tokens\\\":12,\\\"output_tokens_details\\\":{\\\"thinking_tokens\\\":0},\\\"service_tier\\\":\\\"standard\\\",\\\"inference_geo\\\":\\\"global\\\",\\\"speed\\\":\\\"standard\\\"},\\\"diagnostics\\\":null}\"},\"providerHash\":\"0x3a98be5c1d8fad37140d5315c85c81a6af8be07640468ed415d6bb02580a77bb\"}",
+  "identifier": "0x666f9c5cf6b1fb8361153df9856090f81f66e61d2e71735d092aa00f11eb548d",
+  "epoch": 1
+ },
+ "signature": "0x5c82cc119a84d75af5542286fda327bddf2222ba3953e54f5d416000d973c02a1026216ae535312d38ae3a9b58627faa6c929d265c4c91eba7158a9ae291bac31b",
+ "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072"
+}

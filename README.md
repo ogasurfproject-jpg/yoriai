@@ -90,6 +90,17 @@ print(measure({"votes": votes})["reading"])
 
 With pandas, loop over `df[["judge", "item", "label"]].itertuples(index=False)` instead. A judge with no row for an item counts as an abstention on that item.
 
+## Which model answered
+
+Model providers do not sign their replies, so a council record alone cannot prove which model produced a reply. YORIAI now asks through an attestor that sits inside the TLS connection to the provider ([`WITNESS.md`](WITNESS.md), `yoriai-witness-v1`). The attestor relays the encrypted bytes and keeps its own copy, checks the provider's certificate, and signs the request (the API key stays hidden from it) and the whole response body, in which the provider names the model that answered. Anyone can then check a reply against the provider's own TLS answer, without trusting YORIAI:
+
+```bash
+python3 python/yoriai_witness.py check witness/first-run/witness_anthropic.json --request witness/first-run/request_anthropic.json
+# WITNESS_VERIFIED anthropic said model claude-haiku-5-5 (reply msg_011ChgSAVuvqUEHBTczFBnjm)
+```
+
+The first three records, from Anthropic, OpenAI and xAI on 2026-12-04, are in [`witness/first-run/`](witness/first-run/). They were signed by Reclaim Protocol's public attestor, whose address is pinned in [`witness/attestors.json`](witness/attestors.json), and Reclaim's own code agrees on every signature. What remains to be trusted is that the attestor does not side with YORIAI, and the provider's own word for which model it ran; section 8 of WITNESS.md lists everything a witness rests on.
+
 ## Recompute Issue 1 yourself
 
 Two files, Python 3, no network after the download:
@@ -134,6 +145,8 @@ node vectors/check_js.mjs           # VECTORS_PASS
 
 [`LOG.md`](LOG.md) fixes the receipts and the measurement log (`yoriai-log-v1`) the same way. [`vectors/log-v1.json`](vectors/log-v1.json) holds its 421 checks, and the same two commands run them: canonical bytes, commitments, every tree, inclusion and consistency proof up to 13 entries, 15 receipts, valid and altered, with the verdict of each check, and OpenTimestamps proofs read, joined and completed.
 
+[`WITNESS.md`](WITNESS.md) fixes the witness records (`yoriai-witness-v1`). [`vectors/witness-v1.json`](vectors/witness-v1.json) holds 49 checks, also run by the same two commands: Keccak-256, signer recovery and canonical JSON against outside oracles, and 31 records (three real ones signed by Reclaim's attestor, six made against a test attestor, twenty-two with one thing changed) with the verdict of every check.
+
 If you write an implementation in another language and it passes the vectors, open an issue and we will list it. Sections 9a and 9b of the spec describe the index of an issue and the comparisons with known answers.
 
 ## Issue 2 is fixed before it runs
@@ -159,6 +172,9 @@ Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evalua
 | `python/yoriai_log.py`, `js/log.js` | receipts: check a receipt, its inclusion, the log's consistency, its anchor in Bitcoin and the answer itself (Python); the log as yoriai-ai.com keeps it (JavaScript) |
 | `log/key.json` | the measurement log's public key |
 | `log/first-receipt/` | the log's first entry: the request, and the answer with its receipt |
+| `WITNESS.md` | witness records: which model answered, checked against the provider's own TLS answer (`yoriai-witness-v1`) |
+| `python/yoriai_witness.py`, `js/witness.js` | check a witness record (Python standard library; JavaScript without dependencies) |
+| `witness/` | the caller that asks a model through the attestor (`yoriai_witness.mjs`), the pinned attestors, and the first records |
 | `python/yoriai_verify.py` and its core | the verifier for signed council records |
 | `python/yoriai_index.py` | verify an index issue from its two files, or against the live site |
 | `python/yoriai_compare.py` | recompute and check a comparison with known answers |
@@ -177,7 +193,7 @@ The service that runs councils (choosing the models, putting the questions, coll
 ## What it does not claim
 
 - Effective voters measures independence, not correctness.
-- Model providers do not sign their replies, so a record cannot prove which model produced a reply.
+- Model providers do not sign their replies. A witness record shows which reply the provider's API sent and which model the provider names in it, on the word of an attestor that must not side with YORIAI; that the provider ran the model it names cannot be shown from outside ([WITNESS.md](WITNESS.md), section 8).
 - The number depends on the questions, so each record fixes its questions.
 
 ## 日本語
@@ -195,6 +211,8 @@ ChaosNLI-MNLI の 60 組では、Kohli(2026)の聞き方にできるだけ合わ
 測る口: `https://yoriai-ai.com/mcp`(MCP)、`https://yoriai-ai.com/measure`(HTTP)。MCP の道具は 5 つで、1 組を測る `measure_effective_voters`、同じく測って署名つきの受領証を台帳に残す `measure_with_receipt`、2 から 5 組を同じ物差しで並べる `compare_panels`、毎月の指数を署名つきの記録の住所と一緒に引く `get_ai_independence_index`、その号の署名つきの記録をこのサーバーで確かめ直す `verify_index_record` です。測っているのは独立性で、答えの正しさではありません。
 
 `"receipt": true` を付けて測ると(MCP では `measure_with_receipt`)、答えに受領証が付き、測った記録が公開の測定台帳([yoriai-ai.com/log](https://yoriai-ai.com/log)、`yoriai-log-v1`)に 1 件として載ります。台帳に残るのは、送った内容と答えの塩つきハッシュ、方式、版、時刻だけで、票も数字も残りません。受領証には、その 1 件が台帳の署名つきの頭(Certificate Transparency と同じ Merkle 木)に入っている証明と、その頭を Bitcoin に刻んだ錨(OpenTimestamps)が付きます。送った内容と答えと受領証があれば、誰でも、寄合を信じなくても、`python/yoriai_log.py` で次のことを確かめられます。その測定を寄合が行ったこと。答えが送った内容に対して仕様どおり 1 桁まで正しいこと(参照実装で計算し直します)。測ったのが、ある Bitcoin のブロックより後で、別のブロックより前であること。その後台帳が書き換えられていないこと。決め方は [`LOG.md`](LOG.md)、台帳の公開鍵は [`log/key.json`](log/key.json) にあります。
+
+「どの AI の返事か」も確かめられるようにしました(2026-12-04)。AI の提供会社は返事に署名しないので、これまでは合議の記録だけでは、どのモデルの返事かを証明できませんでした。寄合は、提供会社への問い合わせを、TLS の通信の中にいる第三者(attestor、今は Reclaim Protocol の公開のもの)を通して行えるようにしました。attestor は暗号化されたままの通信を中継して自分でも控え、相手が本物の提供会社であることを証明書で確かめ、問い(API の鍵は attestor にも見えません)と返事の全文に署名します。返事の中には、提供会社自身が書いた、答えたモデルの名前が入っています。記録があれば誰でも、寄合を信じなくても、`python/yoriai_witness.py` でその返事が提供会社の TLS の応答そのものであることを確かめられます。最初の 3 件(Anthropic、OpenAI、xAI)は `witness/first-run/` にあります。残る前提は、attestor が寄合の側に付かないことと、提供会社が名乗ったモデルを実際に動かしたこと(外からは確かめられません)で、[`WITNESS.md`](WITNESS.md) の 8 節に書きました。
 
 ## License
 

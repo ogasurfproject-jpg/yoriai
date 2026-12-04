@@ -16,5 +16,9 @@ console.log(`javascript: ${doc.cases.length - bad.length} of ${doc.cases.length}
 const { run } = await import("./check_log_js.mjs"); // the measurement log (yoriai-log-v1)
 const [logTotal, logBad] = await run();
 console.log(`javascript log: ${logTotal - logBad.length} of ${logTotal} vectors match`);
-console.log(bad.length || logBad.length ? "VECTORS_FAIL " + [...bad.slice(0, 10), ...logBad.slice(0, 10)].join(" ") : "VECTORS_PASS");
-process.exit(bad.length || logBad.length ? 1 : 0);
+const { run: runWitness } = await import("./check_witness_js.mjs"); // which model answered (yoriai-witness-v1)
+const [witTotal, witBad] = await runWitness();
+console.log(`javascript witness: ${witTotal - witBad.length} of ${witTotal} vectors match`);
+const failed = bad.length || logBad.length || witBad.length;
+console.log(failed ? "VECTORS_FAIL " + [...bad.slice(0, 10), ...logBad.slice(0, 10), ...witBad.slice(0, 10)].join(" ") : "VECTORS_PASS");
+process.exit(failed ? 1 : 0);

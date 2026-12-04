@@ -1,0 +1,7 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "system": "You answer with JSON only.",
+ "user": "Is 7 a prime number? Reply with JSON only: {\"answer\": \"yes\"} or {\"answer\": \"no\"}.",
+ "max_tokens": 300
+}

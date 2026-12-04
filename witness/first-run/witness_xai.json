@@ -1,0 +1,16 @@
+{
+ "witness": "yoriai-witness-v1",
+ "provider": "xai",
+ "attestor": "wss://attestor.reclaimprotocol.org/ws",
+ "claim": {
+  "provider": "http",
+  "parameters": "{\"body\":\"{\\\"model\\\":\\\"grok-4.7\\\",\\\"messages\\\":[{\\\"role\\\":\\\"system\\\",\\\"content\\\":\\\"You answer with JSON only.\\\"},{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Is 7 a prime number? Reply with JSON only: {\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"} or {\\\\\\\"answer\\\\\\\": \\\\\\\"no\\\\\\\"}.\\\"}],\\\"response_format\\\":{\\\"type\\\":\\\"json_object\\\"},\\\"max_tokens\\\":2000}\",\"headers\":{\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://api.x.ai/v1/chat/completions\"}",
+  "owner": "0x7242ac5cac3822f22e7d435288d59b99b63fcaad",
+  "timestampS": 1796375862,
+  "context": "{\"extractedParameters\":{\"body\":\"{\\\"id\\\":\\\"1029b2bc-8396-91d3-9efd-61e38e910ce4\\\",\\\"object\\\":\\\"chat.completion\\\",\\\"created\\\":1796375861,\\\"model\\\":\\\"grok-4.7\\\",\\\"choices\\\":[{\\\"index\\\":0,\\\"message\\\":{\\\"role\\\":\\\"assistant\\\",\\\"content\\\":\\\"{\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"}\\\",\\\"refusal\\\":null},\\\"finish_reason\\\":\\\"stop\\\"}],\\\"usage\\\":{\\\"prompt_tokens\\\":1270,\\\"completion_tokens\\\":6,\\\"total_tokens\\\":1381,\\\"prompt_tokens_details\\\":{\\\"text_tokens\\\":1270,\\\"audio_tokens\\\":0,\\\"image_tokens\\\":0,\\\"cached_tokens\\\":1152},\\\"completion_tokens_details\\\":{\\\"reasoning_tokens\\\":105,\\\"audio_tokens\\\":0,\\\"accepted_prediction_tokens\\\":0,\\\"rejected_prediction_tokens\\\":0},\\\"num_sources_used\\\":0,\\\"cost_in_usd_ticks\\\":14780000},\\\"system_fingerprint\\\":\\\"fp_b507827d1c19f448\\\",\\\"service_tier\\\":\\\"default\\\"}\"},\"providerHash\":\"0xb5276292ed5c75a7326f28eb9a53a9f9ebb13076acf030f3c4686639b064be5c\"}",
+  "identifier": "0x1a17a8175fbcb5e3483e07363732422642a2259fce75feb5e6f354d8aa8de5fb",
+  "epoch": 1
+ },
+ "signature": "0x54642ec1c6153b9b9b97cb8904a7eab00e74112348ab78915358183980b0e01d3276111af41164d010e920a681cb5335dbe3328fb41c16b271e479bdd4d568911b",
+ "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072"
+}

@@ -1,0 +1,135 @@
+# yoriai-witness-v1
+
+Which model answered, checked against the provider's own TLS answer.
+
+Model providers do not sign their replies. A record that says "this model answered yes" was, until now, only as good as whoever made the record: YORIAI could have typed the reply, changed it, or put another model's name on it, and nothing in the record would show it. A witness changes who has to be trusted. The call to the provider goes through an attestor, a third party that sits inside the TLS connection. The attestor relays the encrypted bytes and keeps its own copy, checks that the other end holds the provider's certificate, and at the end signs the request (without the API key, which it never sees) and the whole response body. With the record, anyone can check, without trusting YORIAI:
+
+- that the provider's server, `api.anthropic.com` or another provider's API, sent this exact response body;
+- that it answered this exact request: the model asked for, the system text and the question;
+- which model the provider says answered, as the provider wrote it in that response;
+- that the reply YORIAI reads from it is the one in the record, read the way the council reads it.
+
+The protocol is Reclaim Protocol's [attestor-core](https://github.com/reclaimprotocol/attestor-core), version 5.2.0, and the attestor is Reclaim's public one. The record, the checks and the two checkers are YORIAI's.
+
+Two reference checkers follow this document and share no code with the attestor or with each other: `python/yoriai_witness.py` (standard library only) and `js/witness.js` (no dependencies). Keccak-256, secp256k1 key recovery and canonical JSON are written out in both. `vectors/witness-v1.json` holds 49 checks: Keccak-256 hashes, signer recoveries and canonical JSON from outside oracles, and 31 records with the verdict of every check. Three are real records signed by Reclaim's attestor (section 7); six were made against a test machine running attestor-core from source; the other twenty-two each change one thing, so that one check at a time fails, or show a change that must not matter. `vectors/check_python.py` and `vectors/check_js.mjs` run them.
+
+Words: MUST and MUST NOT are normative. `keccak256` is Keccak-256 with the original Keccak padding (as Ethereum uses), not SHA3-256.
+
+## 1. How a witness is made
+
+1. The caller opens a WebSocket to the attestor and asks it to open a TCP connection to the provider's API host on port 443. Every byte both ways passes through the attestor, which keeps its own copy.
+2. The caller runs TLS with the provider over that connection. The attestor cannot read the traffic.
+3. The caller writes the HTTP request so that the attestor can later read all of it except the API key. With TLS 1.3, the caller changes the traffic keys (a TLS KeyUpdate) just before and just after the header that holds the key, and later gives the attestor only the other keys. With TLS 1.2, it proves in zero knowledge what the other parts of the request say.
+4. When the response is complete, the caller gives the attestor the keys of the handshake and of the server's traffic, and its own account of the transcript. The attestor:
+   - checks that the account matches the bytes it relayed itself, on the host and port it connected to;
+   - checks the server's certificate chain for that host, and the handshake;
+   - decrypts what it may read, and checks that the request is a `POST` with the URL's path, `Host` header and `Connection: close`, carrying the given body, and that the response status is 2xx;
+   - runs the response pattern of the claim over the response; its named groups go into the claim's context;
+   - signs the claim.
+5. The caller writes the record (section 2), then checks it (section 3) before using it.
+
+`witness/yoriai_witness.mjs` is the caller. It builds each request exactly as the council's `election.py` does, reads the API key where `election.py` reads it, and passes it to the attestor client only as a hidden header. It writes `{{` inside the request as `{\u007b`, which the provider reads as the same text, because the attestor treats `{{name}}` as a template slot.
+
+## 2. The record
+
+```json
+{
+  "witness": "yoriai-witness-v1",
+  "provider": "anthropic",
+  "attestor": "wss://attestor.reclaimprotocol.org/ws",
+  "claim": {
+    "provider": "http",
+    "parameters": "<canonical JSON text: url, method, body, headers, responseMatches, responseRedactions>",
+    "owner": "0x<address of the requester>",
+    "timestampS": 1796375851,
+    "context": "<JSON text: extractedParameters.body is the whole response body, and providerHash>",
+    "identifier": "0x<keccak256 of provider, parameters and context>",
+    "epoch": 1
+  },
+  "signature": "0x<65 bytes: r, s, v>",
+  "signer": "0x<the attestor's address, for reading; checkers recover it themselves>"
+}
+```
+
+`provider` is one of `anthropic`, `openai`, `gemini`, `xai`, `mistral`, `deepseek`. The claim is the attestor's, as it signed it; `parameters` and `context` MUST be kept byte for byte.
+
+In `parameters`, `body` is the request body as sent, `headers` holds only the public headers, `responseMatches` is the one pattern `\r\n\r\n(?<body>.*)$` (`regex`; the attestor runs it case-insensitively, with `.` matching line ends), and `responseRedactions` is empty, so that the attestor reads the whole response and `body` is all of it, after the blank line that ends the headers. In `context`, `extractedParameters.body` is that body as text, de-chunked.
+
+`owner` is the address of the key that signed the request to the attestor; the attestor checks that signature. YORIAI's requester address is `0x7242ac5cac3822f22e7d435288d59b99b63fcaad`.
+
+## 3. Checking a record
+
+A checker runs these checks in this order and reports each one. A record holds when every check passes.
+
+1. **format**: `witness` is `yoriai-witness-v1`; `provider`, `signature` and the claim's `provider`, `parameters`, `owner`, `context` and `identifier` are strings; `timestampS` and `epoch` are whole numbers from 0 to 2^53 - 1. If not, stop.
+2. **identifier**: `keccak256(UTF-8(provider ‖ "\n" ‖ parameters ‖ "\n" ‖ C))` written as `0x` and 64 lowercase hex digits equals `identifier` (compared in lower case). `C` is the context parsed and written again in canonical JSON (RFC 8785: no white space, member names sorted by UTF-16 code units, strings escaped as `JSON.stringify` does); `C` is empty when `context` is. If not, stop.
+3. **attestor signature**: let `D` be `I ‖ "\n" ‖ lowercase(owner) ‖ "\n" ‖ timestampS ‖ "\n" ‖ epoch`, where `I` is the identifier computed in check 2 (lower case) and the numbers are in decimal. The digest is `keccak256("\x19Ethereum Signed Message:\n" ‖ n ‖ D)`, where `n` is the length of `D` in UTF-8 bytes, in decimal. Recover the secp256k1 public key from the 65-byte signature (`r`, `s`, `v` of 27 or 28, or 0 or 1) and the digest; its address is the last 20 bytes of `keccak256` of the 64-byte public key. The address MUST be one in `witness/attestors.json`.
+4. **parameters**: `parameters` is JSON with a string `url` and a string `method`. If not, stop.
+5. **endpoint**: the claim's `provider` is `http`, `method` is `POST`, and `url` is the provider's API (section 4).
+6. **no key in claim**: no public header is named `x-api-key`, `authorization`, `x-goog-api-key`, `cookie` or `proxy-authorization` (in any case).
+7. **whole request**: `body` is a string with no `{{` in it, and the parameters hold no `paramValues`. The attestor lets hidden bytes stand in a request only where the signed body or URL has a `{{name}}` slot; with none, it read the whole request but the hidden header.
+8. **whole body**: `responseMatches` is exactly the one pattern of section 2, not inverted, and `responseRedactions` is empty.
+9. **reply read**: the signed body is JSON in the provider's reply shape and names a model (section 4). If not, stop.
+10. **request matches**, only when checked against a record that says what was asked: the provider, the model asked for, the system text and the question are those of the signed request.
+11. **reply matches**, only when checked against a record that says what was answered: the reply text and the reported model are those read from the signed body.
+
+## 4. Providers
+
+| `provider` | `url` | model asked for | model that answered | reply text |
+|---|---|---|---|---|
+| `anthropic` | `https://api.anthropic.com/v1/messages` | `model` in the request | `model` | the `text` of every `content` part of type `text`, joined |
+| `openai` | `https://api.openai.com/v1/chat/completions` | `model` in the request | `model` | `choices[0].message.content` |
+| `xai` | `https://api.x.ai/v1/chat/completions` | same | same | same |
+| `mistral` | `https://api.mistral.ai/v1/chat/completions` | same | same | same |
+| `deepseek` | `https://api.deepseek.com/chat/completions` | same | same | same |
+| `gemini` | `https://generativelanguage.googleapis.com/v1beta/models/<id>:generateContent`, `<id>` of letters, digits, `.`, `_`, `-` | `models/<id>` from the URL | `modelVersion` | the `text` of every part of the first candidate that is not a thought, joined |
+
+The system text and the question are read from the request the same way: Anthropic's `system` and the first message's `content`; for the OpenAI shape the `system` and `user` messages; for Gemini the first part of `systemInstruction` and of the first entry of `contents`. The reply ID (`id`, or Gemini's `responseId`) is reported for reading.
+
+## 5. Attestors
+
+[`witness/attestors.json`](witness/attestors.json) pins the addresses a checker accepts, each with where and when it was read. On 2026-12-04 Reclaim Protocol listed three attestors at `https://api.reclaimprotocol.org/api/attestors` (read from YORIAI's operator's computer and again from a second network), and its public attestor at `wss://attestor.reclaimprotocol.org/ws` gave its own address at `/address`: `0x244897572368eadf65bfbc5aec98d8e5443a9072`, one of the three. The attestor needed no account.
+
+Another attestor, from Reclaim or anyone else, is added by adding its address with where it was read. A record names its signer, so a reader who trusts only some attestors can count only theirs.
+
+## 6. The caller
+
+```sh
+cd witness && npm ci --omit=optional
+node yoriai_witness.mjs ask request.json witness.json     # ask once through the attestor
+node yoriai_witness.mjs check witness.json request.json   # check again, here in JavaScript
+python3 ../python/yoriai_witness.py check witness.json --request request.json   # and in Python
+```
+
+`request.json` is `{"provider", "model", "system", "user", "max_tokens"}`. The caller prints what it found: the model asked for and the model that answered, the reply, the signer, whether the signer is pinned and whether it is on Reclaim's list, the time, every check, and how long it took and how much memory it used. It never prints a key. With TLS 1.3 nothing is proved in zero knowledge; a call took 2.8 to 4.4 seconds and at most 215 MB on the operator's computer. Over TLS 1.2 a test call took 11 seconds and 310 MB.
+
+## 7. The first records
+
+[`witness/first-run/`](witness/first-run/) holds the first three, made on 2026-12-04 from YORIAI's operator's computer with the council's own model choice (the smallest of `election.py`'s picks) and the question "Is 7 a prime number?":
+
+| provider | asked for | the provider says it answered | reply |
+|---|---|---|---|
+| Anthropic | `claude-haiku-5-5` | `claude-haiku-5-5` | `{"answer": "yes"}` |
+| OpenAI | `gpt-5.4-mini` | `gpt-5.4-mini-2026-03-17` | `{"answer":"yes"}` |
+| xAI | `grok-4.7` | `grok-4.7` | `{"answer": "yes"}` |
+
+All three were signed by `0x244897572368eadf65bfbc5aec98d8e5443a9072`, no API key appears anywhere in them, and both checkers pass every check on each. Reclaim's own code (attestor-core's `assertValidClaimSignatures` and `getIdentifierFromClaimInfo`) agrees on all three signatures and identifiers. Google refused the Gemini request with HTTP 402 (payment required) before any reply, so Gemini has no record yet.
+
+```sh
+python3 python/yoriai_witness.py check witness/first-run/witness_anthropic.json --request witness/first-run/request_anthropic.json
+```
+
+## 8. What a valid witness proves, and what it rests on
+
+It proves that an attestor pinned in `witness/attestors.json` signed this: through a connection it relayed itself, a server holding a valid certificate for the provider's API host answered this request, sent without the key shown, with this response body.
+
+It rests on these, and on nothing YORIAI says:
+
+- **The attestor does not side with the requester.** An attestor that did could sign anything. This is the trust that remains, moved from YORIAI to a named third party whose address is pinned. Adding attestors run by others narrows it; a hardware-attested attestor would narrow it further.
+- **TLS and the public certificate system.** A certificate wrongly issued for the provider's host would mislead the attestor as it would mislead any client.
+- **The path between the attestor and the provider.** The requester knows the session keys, so a requester who also controlled the network between the attestor and the provider could pass off its own bytes as the provider's. attestor-core watches public routing announcements (BGP) for this; the requester never chooses that path.
+- **What the attestor reads of the request.** It checks the request line, `Host`, `Connection: close` and the whole body; the hidden part holds the key header and is not read. The model asked for, the system text and the question are all in the body.
+- **The provider's word for the model.** The model that answered is the provider's statement, carried inside the provider's own TLS response, which the attestor signed. That the provider ran the weights it names cannot be shown from outside; it would take proofs of inference, or attested hardware, offered by the provider itself.
+- **The time.** `timestampS` is set by the caller, and the attestor only refuses one more than ten minutes ahead of its own clock; it is not evidence of when the call was made. OpenAI and xAI write their own `created` time inside the signed body. For a time anyone can check, put a fresh Bitcoin block hash in the request (the call came after it) and the record's hash in YORIAI's log, whose heads are anchored in Bitcoin (it existed before that anchor); see [`LOG.md`](LOG.md).
+- **What the attestor sees.** It reads the question and the whole answer, never the key. A question that must stay sealed MUST NOT go through an attestor before it may be read.
+- **One answer each.** A record covers one request and its one response. A retry is another record.

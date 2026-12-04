@@ -1,0 +1,46 @@
+"""Run the Python witness checker against vectors/witness-v1.json. Prints 'witness: n of n vectors match'."""
+import json, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "python"))
+import yoriai_witness as yw  # noqa: E402
+
+
+def run():
+    doc = json.load(open(os.path.join(HERE, "witness-v1.json"), encoding="utf-8"))
+    total, bad = 0, []
+    p = doc["primitives"]
+    for k, (inp, out) in enumerate(p["keccak256"]):
+        total += 1
+        if "0x" + yw.keccak256(bytes.fromhex(inp[2:])).hex() != out:
+            bad.append("keccak %d" % k)
+    for k, c in enumerate(p["recover"]):
+        total += 1
+        try:
+            got = yw.recover_address(yw.eip191_digest(c["message"]), bytes.fromhex(c["signature"][2:]))
+        except Exception:
+            got = None
+        if got != c["address"]:
+            bad.append("recover %d" % k)
+    for k, c in enumerate(p["jcs"]):
+        total += 1
+        if yw.jcs(c["value"]) != c["canonical"]:
+            bad.append("jcs %d" % k)
+    real = None
+    for k, c in enumerate(doc["cases"]):
+        total += 1
+        if c["attestors"] == "real":
+            if real is None:
+                real = yw.load_attestors(os.path.join(HERE, "..", doc["real_attestors_file"]))
+            att = real
+        else:
+            att = [doc["test_attestor"]]
+        res = yw.check_witness(c["record"], att, c["expect"], c["endpoints"])
+        if [[n, ok] for n, ok, _ in res["checks"]] != c["checks"]:
+            bad.append("case %d" % k)
+    return total, bad
+
+
+if __name__ == "__main__":
+    t, b = run()
+    print("witness: %d of %d vectors match" % (t - len(b), t))
+    sys.exit(1 if b else 0)

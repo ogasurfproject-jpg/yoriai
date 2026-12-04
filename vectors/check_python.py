@@ -19,5 +19,9 @@ print("python: %d of %d vectors match" % (len(doc["cases"]) - len(bad), len(doc[
 import check_log_python  # noqa: E402  the measurement log (yoriai-log-v1)
 log_total, log_bad = check_log_python.run()
 print("python log: %d of %d vectors match" % (log_total - len(log_bad), log_total))
-print("VECTORS_PASS" if not bad and not log_bad else "VECTORS_FAIL %s %s" % (bad[:10], log_bad[:10]))
-sys.exit(1 if bad or log_bad else 0)
+import check_witness_python  # noqa: E402  which model answered (yoriai-witness-v1)
+wit_total, wit_bad = check_witness_python.run()
+print("python witness: %d of %d vectors match" % (wit_total - len(wit_bad), wit_total))
+failed = bad or log_bad or wit_bad
+print("VECTORS_PASS" if not failed else "VECTORS_FAIL %s %s %s" % (bad[:10], log_bad[:10], wit_bad[:10]))
+sys.exit(1 if failed else 0)
