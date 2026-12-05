@@ -86,6 +86,9 @@ def run():
             "--label": env("YORIAI_LABEL_COLUMN", "label")}
     if env("YORIAI_GOLD"):
         opts["--gold"] = env("YORIAI_GOLD")
+    for name, flag in (("YORIAI_FROM", "--from"), ("YORIAI_QUESTION_VAR", "--question-var"), ("YORIAI_SCORERS", "--scorers")):
+        if env(name):
+            opts[flag] = env(name)
     out_path = env("YORIAI_OUT", "yoriai-answer.json") or "yoriai-answer.json"
     publish = env("YORIAI_PUBLISH", "false").lower() == "true"
     receipt = publish or env("YORIAI_RECEIPT", "false").lower() == "true"

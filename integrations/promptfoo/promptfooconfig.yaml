@@ -1,0 +1,44 @@
+description: three judges on eight answers
+prompts:
+  - "Answer for item-{{n}}: {{question}}"
+providers:
+  - echo
+defaultTest:
+  assert:
+    - type: contains
+      value: item
+    - type: llm-rubric
+      metric: judge_a
+      value: The answer is helpful
+      provider:
+        id: file://judge.js
+        config: { name: a, flip: [5] }
+    - type: llm-rubric
+      metric: judge_b
+      value: The answer is helpful
+      provider:
+        id: file://judge.js
+        config: { name: b, flip: [5, 6] }
+    - type: assert-set
+      threshold: 0.5
+      assert:
+        - type: llm-rubric
+          metric: judge_c
+          value: The answer is helpful
+          provider:
+            id: file://judge.js
+            config: { name: c, flip: [1, 2, 3, 4] }
+        - type: llm-rubric
+          value: The answer is helpful
+          provider:
+            id: file://judge.js
+            config: { name: d, flip: [7] }
+tests:
+  - vars: { n: 0, question: "q zero", qid: "Q0" }
+  - vars: { n: 1, question: "q one", qid: "Q1" }
+  - vars: { n: 2, question: "q two", qid: "Q2" }
+  - vars: { n: 3, question: "q three", qid: "Q3" }
+  - vars: { n: 4, question: "q four", qid: "Q4" }
+  - vars: { n: 5, question: "q five", qid: "Q5" }
+  - vars: { n: 6, question: "q six", qid: "Q6" }
+  - vars: { n: 7, question: "q seven", qid: "Q7" }

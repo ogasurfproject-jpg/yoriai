@@ -11,6 +11,8 @@ it in the public measurement log (yoriai-log-v1), then checks the signed receipt
 what this package computes; the input leaves your machine only in that case. measure(..., publish=True) also
 publishes the answer (never the input) with a badge for a README, and checks the publication against the log.
 compare() puts two answers side by side, for a panel measured again a month later; select() says which judges to keep.
+from_promptfoo() and from_inspect() read the judges' votes from a promptfoo results file or an Inspect AI eval log
+(yoriai-convert-v1), so a panel already run in those tools can be measured as it is.
 
 The files under yoriai/_repo are the repository's own (https://github.com/ogasurfproject-jpg/yoriai), byte for
 byte, at the commit _repo/VENDORED.json names; `python -m yoriai provenance` checks every SHA-256, and
@@ -26,11 +28,11 @@ import sys
 import urllib.error
 import urllib.request
 
-__version__ = "0.16.2"
+__version__ = "0.16.3"
 SPEC = "yoriai-measure-v2"
 BASE = "https://yoriai-ai.com"
-__all__ = ["measure", "published", "compare", "select", "verify_receipt", "verify_witness", "votes_from_rows", "read_rows",
-           "selftest", "provenance", "REPO", "SPEC", "BASE", "__version__"]
+__all__ = ["measure", "published", "compare", "select", "from_promptfoo", "from_inspect", "verify_receipt", "verify_witness",
+           "votes_from_rows", "read_rows", "selftest", "provenance", "REPO", "SPEC", "BASE", "__version__"]
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 # Installed: the vendored copy beside this file. From a checkout of the repository: the repository itself.
@@ -203,6 +205,28 @@ def votes_from_rows(rows, voter="voter", question="question", label="label"):
             raise ValueError("voter %r answered question %r twice" % (v, q))
         votes.setdefault(v, {})[q] = str(lb)
     return votes
+
+
+def _doc(source):
+    if isinstance(source, (dict, list)):
+        return source
+    with open(source, encoding="utf-8-sig") as f:
+        return json.load(f)
+
+
+def from_promptfoo(source, question_var=None):
+    """The votes of a promptfoo run (yoriai-convert-v1, CONVERT.md): source is the results file written by
+    `promptfoo eval -o results.json`, as a path or as parsed JSON. Each model-graded assertion (llm-rubric and the like)
+    is a voter, named by its metric or its grading provider; each test (and prompt) is a question, "t<testIdx>" or the
+    test variable question_var; the label is "pass" or "fail". Returns {"votes": ...}, the input of measure()."""
+    return _ref("yoriai_convert").from_promptfoo(_doc(source), question_var)
+
+
+def from_inspect(source, scorers=None):
+    """The votes of an Inspect AI eval log as JSON (--log-format json, or `inspect log dump LOG.eval`): each scorer is a
+    voter, and so is each grader of a panel (model_graded_qa with a list of models), named by its model; each sample is a
+    question. scorers: the score keys to read (all by default). Returns {"votes": ...}, the input of measure()."""
+    return _ref("yoriai_convert").from_inspect(_doc(source), scorers)
 
 
 def selftest():

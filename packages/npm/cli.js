@@ -2,6 +2,9 @@
 // yoriai: how many independent judgements a panel of AI judges holds (yoriai-measure-v2).
 const USAGE = `yoriai measure INPUT.json                     the answer, offline (INPUT is the JSON the service takes)
 yoriai measure VOTES.csv [--gold GOLD.csv]    long format, one judgement per row: voter,question,label (GOLD: question,label)
+yoriai measure RESULTS.json --from promptfoo [--question-var NAME]   the judges of a promptfoo run (promptfoo eval -o results.json)
+yoriai measure LOG.json --from inspect [--scorers a,b]   the judges of an Inspect AI eval log as JSON (inspect log dump LOG.eval)
+yoriai convert promptfoo|inspect FILE [...]   the votes only, as JSON, with the question ids to key gold by
 yoriai measure ... --receipt                  measure at https://yoriai-ai.com, record it in the public log, check the receipt here
 yoriai measure ... --publish                  the same, and publish the answer (never the input) with a badge; checked here
 yoriai measure ... --out ANSWER.json          also write the answer to a file
@@ -56,9 +59,16 @@ function readRows(path) {
   return body.map((r) => Object.fromEntries(head.map((h, k) => [h, r[k] ?? ""])));
 }
 
+function fromTool(path, o) {
+  const doc = JSON.parse(readFileSync(path, "utf8").replace(/^\uFEFF/, ""));
+  if (o["--from"] === "promptfoo") return Y.fromPromptfoo(doc, { questionVar: o["--question-var"] ?? null });
+  if (o["--from"] === "inspect") return Y.fromInspect(doc, { scorers: o["--scorers"] ? o["--scorers"].split(",").filter(Boolean) : null });
+  throw new Error(`--from takes promptfoo or inspect, not ${o["--from"]}`);
+}
+
 function input(path, o) {
   const cols = { voter: o["--voter"] ?? "voter", question: o["--question"] ?? "question", label: o["--label"] ?? "label" };
-  const args = /\.json$/i.test(path) ? JSON.parse(readFileSync(path, "utf8")) : { votes: Y.votesFromRows(readRows(path), cols) };
+  const args = o["--from"] ? fromTool(path, o) : /\.json$/i.test(path) ? JSON.parse(readFileSync(path, "utf8")) : { votes: Y.votesFromRows(readRows(path), cols) };
   if (o["--gold"]) {
     args.gold = {};
     for (const r of readRows(o["--gold"])) if (String(r[cols.label] ?? "") !== "") args.gold[String(r[cols.question])] = String(r[cols.label]);
@@ -77,6 +87,12 @@ async function main(argv) {
     if (o["--out"]) writeFileSync(o["--out"], text + "\n");
     console.log(text);
     return answer.error ? 1 : 0;
+  }
+  if (cmd === "convert") {
+    const [pos, o] = opts(rest);
+    if (pos.length !== 2) { console.log(USAGE); return 2; }
+    console.log(JSON.stringify(fromTool(pos[1], { ...o, "--from": pos[0] }), null, 2));
+    return 0;
   }
   if (cmd === "published" && rest.length) {
     const [pos, o] = opts(rest);
@@ -109,7 +125,11 @@ async function main(argv) {
     console.log(ok ? `PROVENANCE_OK ${p.files} files, ${p.repository} at ${p.commit}` : "PROVENANCE_FAILED");
     return ok ? 0 : 1;
   }
-  if (cmd === "version") { console.log(`yoriai ${Y.VERSION} (${Y.SPEC})`); return 0; }
+  if (cmd === "version") {
+    const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
+    console.log(`yoriai ${pkg.version} (${Y.SPEC}; measure.js ${Y.VERSION})`);
+    return 0;
+  }
   console.log(USAGE);
   return 2;
 }

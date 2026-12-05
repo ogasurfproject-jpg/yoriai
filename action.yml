@@ -6,8 +6,20 @@ branding:
   color: blue
 inputs:
   votes:
-    description: "The judgements: a JSON file in the yoriai-measure-v2 input format (SPEC.md), or a CSV or JSON Lines file with one judgement per row (columns voter, question, label)."
+    description: "The judgements: a JSON file in the yoriai-measure-v2 input format (SPEC.md), or a CSV or JSON Lines file with one judgement per row (columns voter, question, label). With from: the results file of promptfoo eval -o results.json, or an Inspect AI eval log as JSON."
     required: true
+  from:
+    description: "Optional: promptfoo or inspect, to read the judges' votes from that tool's file (yoriai-convert-v1, CONVERT.md): every model-graded assertion of a promptfoo run is a judge; every scorer of an Inspect AI log is, and so is every grader of a panel. Empty: votes is in YORIAI's own format."
+    required: false
+    default: ""
+  question-var:
+    description: "With from: promptfoo, the test variable that names each question (so that gold can be keyed by it). Empty: t0, t1, ... by test."
+    required: false
+    default: ""
+  scorers:
+    description: "With from: inspect, the score keys to read, separated by commas. Empty: all of them."
+    required: false
+    default: ""
   gold:
     description: "Optional CSV or JSON Lines file with the right answers (columns question, label). Adds each judge's accuracy, the error correlation, Kish's effective number of judges and the questions all judges got wrong together."
     required: false
@@ -97,6 +109,9 @@ runs:
       shell: bash
       env:
         YORIAI_VOTES: ${{ inputs.votes }}
+        YORIAI_FROM: ${{ inputs.from }}
+        YORIAI_QUESTION_VAR: ${{ inputs.question-var }}
+        YORIAI_SCORERS: ${{ inputs.scorers }}
         YORIAI_GOLD: ${{ inputs.gold }}
         YORIAI_MIN_EFFECTIVE_VOTERS: ${{ inputs.min-effective-voters }}
         YORIAI_MIN_KISH: ${{ inputs.min-kish-effective-voters }}

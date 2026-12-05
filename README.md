@@ -16,6 +16,8 @@ Identical voters count as 1. Fully independent voters count as N.
 
 ## Use it
 
+**From promptfoo or Inspect AI:** a panel you already run there is measured from the file the run leaves: `python -m yoriai measure results.json --from promptfoo`, or `--from inspect` for an Inspect AI eval log; every model-graded assertion, and every grader of a panel, is a judge ([`integrations/`](integrations/), [`CONVERT.md`](CONVERT.md)).
+
 **In a browser:** paste your judges' labels at [yoriai-ai.com/try](https://yoriai-ai.com/try), from a spreadsheet, as CSV or as JSON. The page computes the numbers in your browser with the file the service runs, served at [yoriai-ai.com/js/measure.js](https://yoriai-ai.com/js/measure.js), byte for byte [`js/measure.js`](js/measure.js) of this repository. Nothing is sent unless you ask for a receipt.
 
 **MCP** (any MCP client, Streamable HTTP, no key):
@@ -77,7 +79,7 @@ How they are built and released: [`packages/`](packages/).
 **In CI** (GitHub Actions), with one judgement per row (`voter,question,label`, CSV or JSON Lines) or the JSON above:
 
 ```yaml
-- uses: ogasurfproject-jpg/yoriai@v0.16.2
+- uses: ogasurfproject-jpg/yoriai@v0.16.3
   with:
     votes: judgements.csv
     gold: gold.csv                  # optional, question,label
@@ -103,7 +105,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: yoriai
-        uses: ogasurfproject-jpg/yoriai@v0.16.2
+        uses: ogasurfproject-jpg/yoriai@v0.16.3
         with:
           votes: evals/judgements.csv   # this month's labels: voter,question,label
           gold: evals/gold.csv          # optional
@@ -250,6 +252,8 @@ node vectors/check_js.mjs           # VECTORS_PASS
 
 [`SELECT.md`](SELECT.md) fixes the choice of a panel (`yoriai-select-v1`). [`vectors/select-v1.json`](vectors/select-v1.json) holds 51 inputs, 13 of them errors, one of them round 1 of grounding 60, and the same two commands run them.
 
+[`CONVERT.md`](CONVERT.md) fixes how the votes are read from a promptfoo results file or an Inspect AI eval log (`yoriai-convert-v1`). [`vectors/convert-v1.json`](vectors/convert-v1.json) holds 31 cases, 8 of them errors, built from real runs of promptfoo 0.127.0 and inspect-ai 0.3.295 ([`integrations/`](integrations/) holds what made them) and from edits of them, and the same two commands run them.
+
 If you write an implementation in another language and it passes the vectors, open an issue and we will list it. Sections 9a and 9b of the spec describe the index of an issue and the comparisons with known answers.
 
 ## Issue 2 is fixed before it runs
@@ -279,6 +283,8 @@ Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evalua
 | `SPEC.md` | the measurement and the record format |
 | `LOG.md` | receipts and the measurement log (`yoriai-log-v1`) |
 | `SELECT.md`, `python/yoriai_select.py`, `js/select.js` | which judges to keep (`yoriai-select-v1`): every sub-panel scored, the best of each size, and a held-out check |
+| `CONVERT.md`, `python/yoriai_convert.py`, `js/convert.js` | the votes of a panel read from a promptfoo results file or an Inspect AI eval log (`yoriai-convert-v1`) |
+| `integrations/` | measuring a panel run in promptfoo or Inspect AI, and the runs the conversion's vectors come from |
 | `python/yoriai_measure.py` | reference implementation (Python) |
 | `js/measure.js` | reference implementation (JavaScript), the very file that serves yoriai-ai.com |
 | `python/yoriai_log.py`, `js/log.js` | receipts: check a receipt, its inclusion, the log's consistency, its anchor in Bitcoin and the answer itself (Python); the log as yoriai-ai.com keeps it (JavaScript) |
@@ -335,9 +341,11 @@ ChaosNLI-MNLI の 60 組では、Kohli(2026)の聞き方にできるだけ合わ
 
 どの審査役を残すかも測れます(2026-12-05、`SELECT.md`、`yoriai-select-v1`)。正解の分かっている問いで、12 体までの全ての組み合わせについて、多数決の正解の数、全員がそろって外した問いの数、誤りの相関(Kish の数)を出し、大きさごとに一番よい組と同点の組の数、1 体ずつ外した時の変化、問いの半分で選んで残り半分で数えた結果を返します。grounding 60 の 1 回目では、どちらの半分で選んでも、いちばん良い 1 体が残り半分で 8 体の合議と同じかそれ以上に当たりました(59 問中 58 対 57)。この問いでは 8 体を並べても足しになっていない、ということで、実効票数 1.09 が言っていた事と同じです。これは後から見つけた事で、grounding 60 の事前登録の数字ではありません。`python3 python/yoriai_select.py votes.json`、`POST https://yoriai-ai.com/select`、MCP の道具 `select_panel` で同じ計算が回ります。
 
+promptfoo や Inspect AI で審査役を回しているなら、その結果のファイルのまま測れます(`python -m yoriai measure results.json --from promptfoo`、Inspect AI は `--from inspect`。`integrations/` と `CONVERT.md`)。
+
 ブラウザでも試せます: [yoriai-ai.com/try](https://yoriai-ai.com/try)(英語)。スプレッドシートから貼った表、CSV、JSON のどれでもよく、計算はブラウザの中で、口が回すのと同じ `js/measure.js` が行います。受領証を頼まない限り、票はどこにも送りません。
 
-測る口: `https://yoriai-ai.com/mcp`(MCP)、`https://yoriai-ai.com/measure`(HTTP)、`https://yoriai-ai.com/select`(HTTP)。MCP の道具は 8 つで、1 組を測る `measure_effective_voters`、同じく測って署名つきの受領証を台帳に残す `measure_with_receipt`、2 から 5 組を同じ物差しで並べる `compare_panels`、どの審査役を残すかを測る `select_panel`、毎月の指数を署名つきの記録の住所と一緒に引く `get_ai_independence_index`、その号の署名つきの記録をこのサーバーで確かめ直す `verify_index_record`、`measure_with_receipt` の受領証をこのサーバーの台帳と照らして確かめる `verify_receipt`、公開の測定台帳そのもの(今の署名つきの頭、1 件とその証明、一貫性の証明、公開された答え)を読む `read_measurement_log` です。測っているのは独立性で、答えの正しさではありません。CI(GitHub Actions)では `uses: ogasurfproject-jpg/yoriai@v0.16.2` で同じ計算を回し、実効的な審査役の数が決めた値を下回ればジョブを止められます(`action.yml`)。毎月決まった日に同じ組を測り、前の月の答えと並べ、実効票数が決めた幅より落ちたらジョブを止め、README のバッジをその月の公開に差し替えることもできます(上の英語の節「Every month」に雛形があります)。Python と JavaScript のパッケージもあります(`pip install yoriai`、`npm install yoriai`)。中身はこのリポジトリのファイルそのもので、`yoriai provenance` でどの commit のどのファイルかを確かめられます。
+測る口: `https://yoriai-ai.com/mcp`(MCP)、`https://yoriai-ai.com/measure`(HTTP)、`https://yoriai-ai.com/select`(HTTP)。MCP の道具は 8 つで、1 組を測る `measure_effective_voters`、同じく測って署名つきの受領証を台帳に残す `measure_with_receipt`、2 から 5 組を同じ物差しで並べる `compare_panels`、どの審査役を残すかを測る `select_panel`、毎月の指数を署名つきの記録の住所と一緒に引く `get_ai_independence_index`、その号の署名つきの記録をこのサーバーで確かめ直す `verify_index_record`、`measure_with_receipt` の受領証をこのサーバーの台帳と照らして確かめる `verify_receipt`、公開の測定台帳そのもの(今の署名つきの頭、1 件とその証明、一貫性の証明、公開された答え)を読む `read_measurement_log` です。測っているのは独立性で、答えの正しさではありません。CI(GitHub Actions)では `uses: ogasurfproject-jpg/yoriai@v0.16.3` で同じ計算を回し、実効的な審査役の数が決めた値を下回ればジョブを止められます(`action.yml`)。毎月決まった日に同じ組を測り、前の月の答えと並べ、実効票数が決めた幅より落ちたらジョブを止め、README のバッジをその月の公開に差し替えることもできます(上の英語の節「Every month」に雛形があります)。Python と JavaScript のパッケージもあります(`pip install yoriai`、`npm install yoriai`)。中身はこのリポジトリのファイルそのもので、`yoriai provenance` でどの commit のどのファイルかを確かめられます。
 
 `"receipt": true` を付けて測ると(MCP では `measure_with_receipt`)、答えに受領証が付き、測った記録が公開の測定台帳([yoriai-ai.com/log](https://yoriai-ai.com/log)、`yoriai-log-v1`)に 1 件として載ります。台帳に残るのは、送った内容と答えの塩つきハッシュ、方式、版、時刻だけで、票も数字も残りません。受領証には、その 1 件が台帳の署名つきの頭(Certificate Transparency と同じ Merkle 木)に入っている証明と、その頭を Bitcoin に刻んだ錨(OpenTimestamps)が付きます。送った内容と答えと受領証があれば、誰でも、寄合を信じなくても、`python/yoriai_log.py` で次のことを確かめられます。その測定を寄合が行ったこと。答えが送った内容に対して仕様どおり 1 桁まで正しいこと(参照実装で計算し直します)。測ったのが、ある Bitcoin のブロックより後で、別のブロックより前であること。その後台帳が書き換えられていないこと。実例として、台帳の 1 番([`log/first-anchor/`](log/first-anchor/))は Bitcoin のブロック 978731(2026-12-04 08:03 UTC)より後に作られ、その頭は 978741(10:53 UTC)に刻まれました。決め方は [`LOG.md`](LOG.md)、台帳の公開鍵は [`log/key.json`](log/key.json) にあります。
 

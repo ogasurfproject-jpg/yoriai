@@ -25,10 +25,13 @@ print("python witness: %d of %d vectors match" % (wit_total - len(wit_bad), wit_
 import check_select_python  # noqa: E402  which judges to keep (yoriai-select-v1)
 sel_total, sel_bad = check_select_python.run()
 print("python select: %d of %d vectors match" % (sel_total - len(sel_bad), sel_total))
+import check_convert_python  # noqa: E402  the votes from promptfoo and Inspect AI (yoriai-convert-v1)
+con_total, con_bad = check_convert_python.run()
+print("python convert: %d of %d vectors match" % (con_total - len(con_bad), con_total))
 import yoriai_verify  # noqa: E402  the witnessed council record, checked from end to end
 rec_ok = yoriai_verify.verify_dir(os.path.join(HERE, "..", "records", "witnessed-council-20261204", "publish"), quiet=True,
                                   attestors_file=os.path.join(HERE, "..", "witness", "attestors.json"))
 print("python record: records/witnessed-council-20261204 %s" % ("verifies" if rec_ok else "DOES NOT VERIFY"))
-failed = bad or log_bad or wit_bad or sel_bad or not rec_ok
-print("VECTORS_PASS" if not failed else "VECTORS_FAIL %s %s %s %s %s" % (bad[:10], log_bad[:10], wit_bad[:10], sel_bad[:10], "" if rec_ok else "record"))
+failed = bad or log_bad or wit_bad or sel_bad or con_bad or not rec_ok
+print("VECTORS_PASS" if not failed else "VECTORS_FAIL %s %s %s %s %s %s" % (bad[:10], log_bad[:10], wit_bad[:10], sel_bad[:10], con_bad[:10], "" if rec_ok else "record"))
 sys.exit(1 if failed else 0)

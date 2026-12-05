@@ -3,6 +3,13 @@
   yoriai measure INPUT.json                       the answer, offline (INPUT is the JSON the service takes)
   yoriai measure VOTES.csv [--gold GOLD.csv]      long format, one judgement per row: voter,question,label
                                                   (GOLD: question,label); JSON Lines works the same way
+  yoriai measure RESULTS.json --from promptfoo [--question-var NAME]
+                                                  the judges of a promptfoo run (promptfoo eval -o results.json):
+                                                  each llm-rubric (or other model-graded) assertion is a voter
+  yoriai measure LOG.json --from inspect [--scorers a,b]
+                                                  the judges of an Inspect AI eval log as JSON (--log-format json,
+                                                  or inspect log dump LOG.eval); a panel's graders are voters
+  yoriai convert promptfoo|inspect FILE [...]     the votes only, as JSON, with the question ids to key gold by
   yoriai measure ... --receipt                    measure at https://yoriai-ai.com, record it in the public log,
                                                   and check the signed receipt here (the input is sent)
   yoriai measure ... --publish                    the same, and publish the answer (never the input) with a badge for
@@ -45,8 +52,20 @@ def _opts(argv, flags=()):
     return pos, opts
 
 
+def _from(path, opts):
+    src = opts.get("--from")
+    if src == "promptfoo":
+        return yoriai.from_promptfoo(path, opts.get("--question-var"))
+    if src == "inspect":
+        sc = opts.get("--scorers")
+        return yoriai.from_inspect(path, [x for x in sc.split(",") if x] if sc else None)
+    raise ValueError("--from takes promptfoo or inspect, not %s" % src)
+
+
 def _input(path, opts):
-    if path.lower().endswith(".json"):
+    if opts.get("--from"):
+        args = _from(path, opts)
+    elif path.lower().endswith(".json"):
         with open(path, encoding="utf-8") as f:
             args = json.load(f)
     else:
@@ -89,6 +108,16 @@ def cmd_compare(argv):
     return 0
 
 
+def cmd_convert(argv):
+    pos, opts = _opts(argv)
+    if len(pos) != 2:
+        print(__doc__.strip())
+        return 2
+    opts["--from"] = pos[0]
+    print(json.dumps(_from(pos[1], opts), ensure_ascii=False, indent=2))
+    return 0
+
+
 def cmd_select(argv):
     pos, opts = _opts(argv)
     if len(pos) != 1:
@@ -112,6 +141,8 @@ def main(argv=None):
             return cmd_compare(rest)
         if cmd == "select":
             return cmd_select(rest)
+        if cmd == "convert":
+            return cmd_convert(rest)
         if cmd == "verify-receipt" and rest:
             return yoriai._ref("yoriai_log").cmd_verify(rest)
         if cmd == "verify-witness" and rest:
@@ -129,7 +160,7 @@ def main(argv=None):
             print("PROVENANCE_OK %d files, %s at %s" % (p["files"], p["repository"], p["commit"]) if ok else "PROVENANCE_FAILED")
             return 0 if ok else 1
         if cmd == "version":
-            print("yoriai %s (%s)" % (yoriai.__version__, yoriai.SPEC))
+            print("yoriai %s (%s; yoriai_measure.py %s)" % (yoriai.__version__, yoriai.SPEC, yoriai._ref("yoriai_measure").VERSION))
             return 0
     except (ValueError, OSError, RuntimeError) as e:
         print("yoriai: %s" % e, file=sys.stderr)

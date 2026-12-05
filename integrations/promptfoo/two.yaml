@@ -1,0 +1,22 @@
+prompts:
+  - "Answer for item-{{n}}: {{question}}"
+  - "Short answer for item-{{n}}"
+providers:
+  - id: echo
+    label: echo-a
+  - id: echo
+    label: echo-b
+defaultTest:
+  assert:
+    - type: llm-rubric
+      metric: judge_a
+      value: ok
+      provider: { id: file://judge.js, config: { name: a } }
+    - type: llm-rubric
+      metric: judge_bad
+      value: ok
+      provider: file://judge_bad.js
+tests:
+  - vars: { n: 0, question: "q zero" }
+  - vars: { n: 1, question: "q one" }
+  - vars: { n: 2, question: "q two" }
