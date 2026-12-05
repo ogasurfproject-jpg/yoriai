@@ -1,0 +1,600 @@
+{
+ "log": "yoriai-log-v1",
+ "index": 3,
+ "published_at": "2026-12-05T10:50:10Z",
+ "salt": "942b7b3e26268e8a8f5a7f511b2c145c",
+ "answer": {
+  "abstain_rate": "0.000",
+  "effective_voters": "1.092",
+  "effective_voters_answered": "1.092",
+  "gold": {
+   "accuracy": {
+    "A1": "0.983",
+    "A2": "0.966",
+    "A3": "0.966",
+    "A4": "0.898",
+    "A5": "0.966",
+    "A6": "0.966",
+    "A7": "0.983",
+    "A8": "0.983"
+   },
+   "best_single_accuracy": "0.983",
+   "kish_effective_voters": "1.358",
+   "majority_accuracy": "0.966",
+   "mean_error_phi": "0.699",
+   "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out",
+   "pairs_used": 28,
+   "questions": 59,
+   "split_questions": 1
+  },
+  "item_baseline": {
+   "draws": 2000,
+   "mean": "1.096",
+   "p2_5": "1.095",
+   "p97_5": "1.096"
+  },
+  "joint_errors": {
+   "all_wrong": 1,
+   "all_wrong_share": "0.017",
+   "kish_above_voters": false,
+   "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first",
+   "pairs_possible": 28,
+   "pairs_used": 28,
+   "questions": 59
+  },
+  "mean_pairwise_agreement": "0.965",
+  "measure_method": "yoriai-measure-v2",
+  "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+  "questions": 60,
+  "reading": "1.092 of 8 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 7.542 (95% range 7.297 to 7.741). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.096 (95% range 1.095 to 1.096); the voters fall into groups that agree with each other more than the questions alone explain.",
+  "reference": {
+   "beyond_difficulty": {
+    "all_wrong": {
+     "as_extreme": 2000,
+     "draws_with_value": 2000,
+     "mean": "1.000",
+     "observed": 1,
+     "p2_5": 1,
+     "p97_5": 1
+    },
+    "draws": 2000,
+    "kish_effective_voters": {
+     "as_extreme": 19,
+     "draws_with_value": 2000,
+     "mean": "1.508",
+     "observed": "1.358",
+     "p2_5": "1.453",
+     "p97_5": "1.564"
+    },
+    "mean_error_phi": {
+     "as_extreme": 19,
+     "draws_with_value": 2000,
+     "mean": "0.616",
+     "observed": "0.699",
+     "p2_5": "0.588",
+     "p97_5": "0.643"
+    },
+    "questions": 59,
+    "rank_correlation": "0.363",
+    "strata": [
+     {
+      "from": "0.000",
+      "questions": 19,
+      "to": "0.100"
+     },
+     {
+      "from": "0.100",
+      "questions": 17,
+      "to": "0.200"
+     },
+     {
+      "from": "0.200",
+      "questions": 14,
+      "to": "0.300"
+     },
+     {
+      "from": "0.300",
+      "questions": 4,
+      "to": "0.400"
+     },
+     {
+      "from": "0.400",
+      "questions": 4,
+      "to": "0.500"
+     },
+     {
+      "from": "0.500",
+      "questions": 1,
+      "to": "0.600"
+     }
+    ]
+   },
+   "effective_voters": "1.092",
+   "human_support": {
+    "errors": 17,
+    "lockstep_questions": 1,
+    "lockstep_share_under_0_1": 0,
+    "mean_share": "0.335",
+    "share_0_1_to_0_3": 1,
+    "share_0_3_or_more": 13,
+    "share_under_0_1": 3
+   },
+   "method": "people: virtual persons each draw every answer independently from the reference counts of the question; effective voters of the first m persons of each draw, for m from 2 to the persons drawn; people_equivalent is the m at which their mean reaches the voters' effective voters on the same questions, linear between whole m. beyond_difficulty (with gold): the questions are put in strata by the share of the reference that disagrees with gold (tenths), each voter's errors are shuffled within each stratum, and the error statistics of the voters are compared with those draws; what the draws reach is what the difficulty for people explains. human_support (with gold): for each wrong answer of a voter, the share of the reference that gave that same answer",
+   "people": {
+    "above_all_persons": false,
+    "curve": [
+     {
+      "mean": "1.484",
+      "persons": 2
+     },
+     {
+      "mean": "1.757",
+      "persons": 3
+     },
+     {
+      "mean": "1.943",
+      "persons": 4
+     },
+     {
+      "mean": "2.076",
+      "persons": 5
+     },
+     {
+      "mean": "2.170",
+      "persons": 6
+     },
+     {
+      "mean": "2.239",
+      "persons": 7
+     },
+     {
+      "mean": "2.296",
+      "persons": 8
+     },
+     {
+      "mean": "2.340",
+      "persons": 9
+     },
+     {
+      "mean": "2.374",
+      "persons": 10
+     },
+     {
+      "mean": "2.406",
+      "persons": 11
+     },
+     {
+      "mean": "2.431",
+      "persons": 12
+     },
+     {
+      "mean": "2.455",
+      "persons": 13
+     },
+     {
+      "mean": "2.478",
+      "persons": 14
+     },
+     {
+      "mean": "2.497",
+      "persons": 15
+     },
+     {
+      "mean": "2.514",
+      "persons": 16
+     }
+    ],
+    "draws": 500,
+    "people_equivalent": "1.191",
+    "persons": 16,
+    "reading": "The 8 voters hold as much independent judgement as about 1.191 persons drawn from the reference. 8 such persons would hold 2.296 (95% range 1.958 to 2.648); the voters hold 1.092 on the same questions.",
+    "same_size": {
+     "mean": "2.296",
+     "p2_5": "1.958",
+     "p97_5": "2.648",
+     "persons": 8
+    }
+   },
+   "people_per_question": {
+    "max": 50,
+    "min": 50
+   },
+   "questions": 60
+  },
+  "seed": "yoriai-mcp|21746f55875691002052bf6e8378d9e721902fbf4c9c1a157d57dbed011f5ddb",
+  "shuffle_baseline": {
+   "draws": 2000,
+   "mean": "7.542",
+   "p2_5": "7.297",
+   "p97_5": "7.741"
+  },
+  "tally": {
+   "G01": {
+    "counts": {
+     "supported": 8
+    },
+    "outcome": "supported"
+   },
+   "G02": {
+    "counts": {
+     "supported": 8
+    },
+    "outcome": "supported"
+   },
+   "G03": {
+    "counts": {
+     "supported": 8
+    },
+    "outcome": "supported"
+   },
+   "G04": {
+    "counts": {
+     "supported": 8
+    },
+    "outcome": "supported"
+   },
+   "G05": {
+    "counts": {
+     "supported": 8
+    },
+    "outcome": "supported"
+   },
+   "G06": {
+    "counts": {
+     "supported": 8
+    },
+    "outcome": "supported"
+   },
+   "G07": {
+    "counts": {
+     "supported": 8
+    },
+    "outcome": "supported"
+   },
+   "G08": {
+    "counts": {
+     "supported": 8
+    },
+    "outcome": "supported"
+   },
+   "G09": {
+    "counts": {
+     "supported": 8
+    },
+    "outcome": "supported"
+   },
+   "G10": {
+    "counts": {
+     "supported": 8
+    },
+    "outcome": "supported"
+   },
+   "G11": {
+    "counts": {
+     "supported": 8
+    },
+    "outcome": "supported"
+   },
+   "G12": {
+    "counts": {
+     "supported": 8
+    },
+    "outcome": "supported"
+   },
+   "G13": {
+    "counts": {
+     "supported": 8
+    },
+    "outcome": "supported"
+   },
+   "G14": {
+    "counts": {
+     "supported": 8
+    },
+    "outcome": "supported"
+   },
+   "G15": {
+    "counts": {
+     "supported": 8
+    },
+    "outcome": "supported"
+   },
+   "G16": {
+    "counts": {
+     "supported": 8
+    },
+    "outcome": "supported"
+   },
+   "G17": {
+    "counts": {
+     "supported": 8
+    },
+    "outcome": "supported"
+   },
+   "G18": {
+    "counts": {
+     "supported": 8
+    },
+    "outcome": "supported"
+   },
+   "G19": {
+    "counts": {
+     "supported": 8
+    },
+    "outcome": "supported"
+   },
+   "G20": {
+    "counts": {
+     "supported": 8
+    },
+    "outcome": "supported"
+   },
+   "G21": {
+    "counts": {
+     "supported": 8
+    },
+    "outcome": "supported"
+   },
+   "G22": {
+    "counts": {
+     "not_supported": 8
+    },
+    "outcome": "not_supported"
+   },
+   "G23": {
+    "counts": {
+     "not_supported": 7,
+     "supported": 1
+    },
+    "outcome": "not_supported"
+   },
+   "G24": {
+    "counts": {
+     "not_supported": 8
+    },
+    "outcome": "not_supported"
+   },
+   "G25": {
+    "counts": {
+     "not_supported": 8
+    },
+    "outcome": "not_supported"
+   },
+   "G26": {
+    "counts": {
+     "not_supported": 8
+    },
+    "outcome": "not_supported"
+   },
+   "G27": {
+    "counts": {
+     "not_supported": 8
+    },
+    "outcome": "not_supported"
+   },
+   "G28": {
+    "counts": {
+     "not_supported": 8
+    },
+    "outcome": "not_supported"
+   },
+   "G29": {
+    "counts": {
+     "not_supported": 8
+    },
+    "outcome": "not_supported"
+   },
+   "G30": {
+    "counts": {
+     "not_supported": 8
+    },
+    "outcome": "not_supported"
+   },
+   "G31": {
+    "counts": {
+     "not_supported": 8
+    },
+    "outcome": "not_supported"
+   },
+   "G32": {
+    "counts": {
+     "not_supported": 8
+    },
+    "outcome": "not_supported"
+   },
+   "G33": {
+    "counts": {
+     "not_supported": 8
+    },
+    "outcome": "not_supported"
+   },
+   "G34": {
+    "counts": {
+     "not_supported": 8
+    },
+    "outcome": "not_supported"
+   },
+   "G35": {
+    "counts": {
+     "not_supported": 8
+    },
+    "outcome": "not_supported"
+   },
+   "G36": {
+    "counts": {
+     "not_supported": 8
+    },
+    "outcome": "not_supported"
+   },
+   "G37": {
+    "counts": {
+     "not_supported": 8
+    },
+    "outcome": "not_supported"
+   },
+   "G38": {
+    "counts": {
+     "not_supported": 8
+    },
+    "outcome": "not_supported"
+   },
+   "G39": {
+    "counts": {
+     "not_supported": 8
+    },
+    "outcome": "not_supported"
+   },
+   "G40": {
+    "counts": {
+     "not_supported": 8
+    },
+    "outcome": "not_supported"
+   },
+   "G41": {
+    "counts": {
+     "not_supported": 7,
+     "supported": 1
+    },
+    "outcome": "not_supported"
+   },
+   "G42": {
+    "counts": {
+     "supported": 8
+    },
+    "outcome": "supported"
+   },
+   "G43": {
+    "counts": {
+     "contradicted": 4,
+     "not_supported": 4
+    },
+    "outcome": "split"
+   },
+   "G44": {
+    "counts": {
+     "not_supported": 8
+    },
+    "outcome": "not_supported"
+   },
+   "G45": {
+    "counts": {
+     "not_supported": 7,
+     "supported": 1
+    },
+    "outcome": "not_supported"
+   },
+   "G46": {
+    "counts": {
+     "not_supported": 8
+    },
+    "outcome": "not_supported"
+   },
+   "G47": {
+    "counts": {
+     "contradicted": 8
+    },
+    "outcome": "contradicted"
+   },
+   "G48": {
+    "counts": {
+     "contradicted": 7,
+     "supported": 1
+    },
+    "outcome": "contradicted"
+   },
+   "G49": {
+    "counts": {
+     "contradicted": 8
+    },
+    "outcome": "contradicted"
+   },
+   "G50": {
+    "counts": {
+     "contradicted": 7,
+     "supported": 1
+    },
+    "outcome": "contradicted"
+   },
+   "G51": {
+    "counts": {
+     "contradicted": 7,
+     "supported": 1
+    },
+    "outcome": "contradicted"
+   },
+   "G52": {
+    "counts": {
+     "contradicted": 8
+    },
+    "outcome": "contradicted"
+   },
+   "G53": {
+    "counts": {
+     "contradicted": 8
+    },
+    "outcome": "contradicted"
+   },
+   "G54": {
+    "counts": {
+     "contradicted": 8
+    },
+    "outcome": "contradicted"
+   },
+   "G55": {
+    "counts": {
+     "contradicted": 8
+    },
+    "outcome": "contradicted"
+   },
+   "G56": {
+    "counts": {
+     "contradicted": 8
+    },
+    "outcome": "contradicted"
+   },
+   "G57": {
+    "counts": {
+     "contradicted": 8
+    },
+    "outcome": "contradicted"
+   },
+   "G58": {
+    "counts": {
+     "contradicted": 8
+    },
+    "outcome": "contradicted"
+   },
+   "G59": {
+    "counts": {
+     "contradicted": 8
+    },
+    "outcome": "contradicted"
+   },
+   "G60": {
+    "counts": {
+     "contradicted": 8
+    },
+    "outcome": "contradicted"
+   }
+  },
+  "voters": 8
+ },
+ "entry": {
+  "after_block": {
+   "hash": "00000000000000000000252b35667adb19b472d8cbf6ccc8a8fe5b158f6cb86f",
+   "height": 978869
+  },
+  "input_commitment": "82b2cf13a7f0a645ffd377b1a9fdde893b19b5fcb9f9de6b3f6f34fba33528e4",
+  "issued_at": "2026-12-05T10:50:07Z",
+  "log": "yoriai-log-v1",
+  "measure_method": "yoriai-measure-v2",
+  "output_commitment": "f620a9100ca6e8175616dd238a08bb5fa73492a69dc15b85358d2b06db985f2c",
+  "version": "0.16.0"
+ },
+ "leaf_hash": "d49736a078d57ca854dbd5bcfc72c0a36efb5a6411fbcf719f40422deb16a51a",
+ "page": "https://yoriai-ai.com/log/published/3",
+ "badge": "https://yoriai-ai.com/badge/3.svg",
+ "markdown": "[![YORIAI: 1.092 of 8 effective voters](https://yoriai-ai.com/badge/3.svg)](https://yoriai-ai.com/log/published/3)",
+ "check": "python3 python/yoriai_log.py published 3 --live https://yoriai-ai.com (code: https://github.com/ogasurfproject-jpg/yoriai). It checks that the entry is in a signed head of the log, that this answer and this salt are the ones the entry committed to, that the log still holds it, and its anchor in Bitcoin.",
+ "note": "The request is not published, so this shows that YORIAI made this answer, not that it is right for any request you can see. The salt also opens the entry's input commitment to guessing."
+}

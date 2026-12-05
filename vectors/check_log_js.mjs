@@ -50,6 +50,12 @@ export async function run() {
     const got = (await L.checkReceipt(c.receipt, { key: c.key, request: c.request, answer: c.answer, attestors })).map(([n, ok]) => [n, ok]);
     if (JSON.stringify(got) !== JSON.stringify(c.expect)) bad.push("receipt: " + c.name);
   }
+  // published answers (LOG.md, section 9): the entry in a signed head, and the answer and salt it committed to
+  for (const c of doc.publications) {
+    total++;
+    const got = (await L.checkPublication(c.publication, c.proof, { key: c.key })).map(([n, ok]) => [n, ok]);
+    if (JSON.stringify(got) !== JSON.stringify(c.expect)) bad.push("publication: " + c.name);
+  }
   // OpenTimestamps: real proofs read and written again, calendars' answers joined, a proof completed by the calendars
   const o = doc.ots;
   const walk = (n) => JSON.stringify(L.otsWalk(n).map(([k, w, m]) => [k, w, L.hex(m)]));

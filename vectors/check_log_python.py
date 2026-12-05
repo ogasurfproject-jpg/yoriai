@@ -63,6 +63,12 @@ def run():
         got = [[n, ok] for n, ok, _ in yl.check_receipt(c["receipt"], c["key"], c["request"], c["answer"], None, att)]
         if got != c["expect"]:
             bad.append("receipt: " + c["name"])
+    # published answers (LOG.md, section 9): the entry in a signed head, and the answer and salt it committed to
+    for c in doc["publications"]:
+        total += 1
+        got = [[n, ok] for n, ok, _ in yl.check_publication(c["publication"], c["proof"], c["key"])]
+        if got != c["expect"]:
+            bad.append("publication: " + c["name"])
     # OpenTimestamps: real proofs read and written again, calendars' answers joined, a proof completed by the calendars
     o = doc["ots"]
     for c in o["real"]:

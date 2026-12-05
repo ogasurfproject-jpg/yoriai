@@ -13,6 +13,11 @@ cannot later change, drop or backdate an entry without the change showing in a p
       request (python/yoriai_measure.py). --live also checks that the log today still holds that head, the head's anchor
       in Bitcoin (asking the calendars and two block explorers, never YORIAI), and the Bitcoin block the entry says it
       was made after.
+  python3 yoriai_log.py published INDEX [--live https://yoriai-ai.com] [--key PUBLIC_KEY] [--save-anchor PROOF.ots]
+      INDEX is the position of a published answer in the log (LOG.md, section 9), or a file that holds
+      GET /log/published/<index>. It checks that the entry is in a signed head of the log, that the published answer
+      and salt are the ones the entry committed to, that the log today still holds it, its anchor in Bitcoin and the
+      block it was made after. The request is not published, so the answer cannot be computed again from it.
   python3 yoriai_log.py commit REQUEST.json SALT_HEX             the input commitment a receipt carries
   python3 yoriai_log.py consistency OLD.json [--live https://yoriai-ai.com]   the log only grew since an old head
       OLD.json is a head, a receipt or an answer with a receipt.
@@ -684,6 +689,48 @@ def check_receipt(rec, key=None, request=None, answer=None, measure=None, attest
     return out
 
 
+def check_publication(pub, proof, key=None):
+    """Checks a published answer (LOG.md, section 9) against the log: pub is GET /log/published/<index>, proof is
+    GET /log/proof/<index>. It shows that the entry is the one at that index in a signed head, and that the answer and
+    the salt are the ones the entry committed to. key: the log's public key (base64) to insist on. Returns
+    (name, ok, why) for each check, in the order of js/log.js checkPublication."""
+    out = []
+
+    def add(name, ok, why=None):
+        out.append((name, bool(ok), why or ("ok" if ok else "differs")))
+    p = pub if isinstance(pub, dict) else {}
+    e = p.get("entry") if isinstance(p.get("entry"), dict) else {}
+    q = proof if isinstance(proof, dict) else {}
+    h = q.get("head") if isinstance(q.get("head"), dict) else {}
+    path = q.get("path")
+    add("format", p.get("log") == LOG and e.get("log") == LOG and q.get("log") == LOG and h.get("log") == LOG
+        and _whole(p.get("index")) and p["index"] >= 0 and _whole(q.get("index")) and q["index"] == p["index"]
+        and _whole(q.get("size")) and _whole(h.get("size")) and q["size"] == h["size"] and p["index"] < q["size"]
+        and _hash(p.get("leaf_hash")) and _hash(h.get("root")) and isinstance(path, list) and all(_hash(x) for x in path)
+        and isinstance(p.get("salt"), str) and re.fullmatch("[0-9a-f]{32}", p["salt"]) is not None and isinstance(p.get("answer"), dict))
+    try:
+        lh = leaf_hash(p["entry"]).hex() if isinstance(p.get("entry"), dict) else None
+    except ValueError:
+        lh = None
+    add("leaf hash", lh is not None and lh == p.get("leaf_hash"))
+    hsig = h.get("sig") if isinstance(h.get("sig"), dict) else {}
+    add("head signature", *check_sig({k: h.get(k) for k in ("log", "size", "root", "issued_at")}, hsig, key))
+    try:
+        in_ok = (_hash(p.get("leaf_hash")) and _hash(h.get("root")) and isinstance(path, list) and all(_hash(x) for x in path)
+                 and _whole(p.get("index")) and p["index"] >= 0 and _whole(q.get("size"))
+                 and verify_inclusion(p["index"], q["size"], bytes.fromhex(p["leaf_hash"]), [bytes.fromhex(x) for x in path],
+                                      bytes.fromhex(h["root"])))
+    except (ValueError, TypeError):
+        in_ok = False
+    add("inclusion", in_ok)
+    try:
+        oc = isinstance(p.get("answer"), dict) and commitment(p.get("salt"), output_for_commitment(p["answer"])) == e.get("output_commitment")
+    except (ValueError, TypeError, KeyError, AttributeError):
+        oc = False
+    add("output commitment", oc)
+    return out
+
+
 def anchor_digest(head):
     """What a head's anchor in Bitcoin commits to: SHA-256 of the canonical bytes of the head's payload."""
     return sha256(canonical(head_payload(head)))
@@ -882,6 +929,62 @@ def cmd_verify(argv):
     return 0 if not fails else 1
 
 
+def cmd_published(argv):
+    opts = _opts(argv)
+    base = opts.get("--live", "https://yoriai-ai.com").rstrip("/")
+    key = opts.get("--key") or _pinned_key()
+    try:
+        pub = _get("%s/log/published/%s" % (base, argv[0])) if re.fullmatch(r"\d{1,9}", argv[0]) else _load(argv[0])
+    except urllib.error.HTTPError as e:
+        print("the service answered %d: %s" % (e.code, e.read().decode("utf-8", "replace")[:200]))
+        print("PUBLICATION_FAILED not published")
+        return 1
+    i = pub.get("index") if isinstance(pub, dict) else None
+    if not _whole(i) or i < 0:
+        print("format: the publication names no index")
+        print("PUBLICATION_FAILED format")
+        return 1
+    try:
+        proof = _get("%s/log/proof/%d?size=%d" % (base, i, i + 1))
+    except urllib.error.HTTPError as e:
+        print("the service answered %d to the inclusion proof: %s" % (e.code, e.read().decode("utf-8", "replace")[:200]))
+        print("PUBLICATION_FAILED inclusion")
+        return 1
+    fails = []
+    for name, ok, why in check_publication(pub, proof, key):
+        note = "" if key or "signature" not in name else " (no pinned key: this only shows the head is signed by the key it names)"
+        print("%s: %s%s" % (name, why, note))
+        if not ok:
+            fails.append(name)
+    anchored = None
+    if not fails:
+        old = proof["head"]
+        c = _get(base + "/log/consistency?first=%d" % old["size"])
+        new = c["head"]
+        ok, why = check_sig(head_payload(new), new.get("sig", {}), key or old["sig"]["public_key"])
+        print("live head signature (size %d): %s" % (new["size"], why))
+        if not ok:
+            fails.append("live head signature")
+        ok = verify_consistency(old["size"], new["size"], bytes.fromhex(old["root"]), bytes.fromhex(new["root"]),
+                                [bytes.fromhex(x) for x in c["proof"]])
+        print("the log of size %d only grew into the live log of size %d, so entry %d is still in it: %s"
+              % (old["size"], new["size"], i, "yes" if ok else "no"))
+        if not ok:
+            fails.append("consistency with the live log")
+        anchored = check_anchor({"index": i, "body": pub["entry"], "inclusion": {"head": old}}, base, key, opts.get("--save-anchor"))
+        if anchored == "failed":
+            fails.append("time anchor")
+        if check_after_block(pub["entry"]) is False:
+            fails.append("after block")
+    print("answer recomputed: not checked (the request is not published; the receipt's holder can check it with verify)")
+    print("PUBLICATION_VERIFIED" if not fails else "PUBLICATION_FAILED " + ", ".join(fails))
+    if anchored and anchored.startswith("anchored:"):
+        print("ANCHORED_IN_BITCOIN block " + anchored.split(":")[1])
+    elif anchored == "pending":
+        print("ANCHOR_PENDING")
+    return 0 if not fails else 1
+
+
 def cmd_consistency(argv):
     doc = _load(argv[0])
     rec, _ = _receipt_of(doc)
@@ -949,6 +1052,13 @@ def selftest():
     assert [n for n, ok, _ in check_receipt(rec, pub, dict(request, votes={"a": {"q1": "no"}}), dict(answer, effective_voters="1.000"), fixed)
             if not ok] == ["input commitment", "output commitment", "answer recomputed"]
     assert [n for n, ok, _ in check_receipt(dict(rec, index=2), pub) if not ok] == ["receipt signature", "inclusion"]
+    # a published answer: the entry at its index in a signed head, and the answer and salt the entry committed to
+    publ = {"log": LOG, "index": 3, "published_at": "2026-12-05T00:00:00Z", "salt": salt, "answer": answer, "entry": body, "leaf_hash": ls[3].hex()}
+    prf = {"log": LOG, "index": 3, "size": 4, "leaf_hash": ls[3].hex(), "path": rec["inclusion"]["path"], "head": head}
+    assert all(ok for _, ok, _ in check_publication(publ, prf, pub))
+    assert [n for n, ok, _ in check_publication(dict(publ, answer=dict(answer, effective_voters="1.000")), prf, pub) if not ok] == ["output commitment"]
+    assert [n for n, ok, _ in check_publication(dict(publ, index=2), dict(prf, index=2), pub) if not ok] == ["inclusion"]
+    assert [n for n, ok, _ in check_publication(dict(publ, entry=dict(body, version="1")), prf, pub) if not ok] == ["leaf hash"]
     # the .ots format: a proof read and written again gives the same bytes, and merging two answers keeps both
     d = sha256(b"yoriai")
     a = ots_new(d); a["ops"][(0xF0, b"x")] = ots_new(d + b"x"); a["ops"][(0xF0, b"x")]["att"].append((OTS_PENDING, _w_varbytes(b"https://alice.btc.calendar.opentimestamps.org")))
@@ -971,6 +1081,8 @@ if __name__ == "__main__":
         sys.exit(0)
     if a[:1] == ["consistency"] and len(a) >= 2:
         sys.exit(cmd_consistency(a[1:]))
+    if a[:1] == ["published"] and len(a) >= 2:
+        sys.exit(cmd_published(a[1:]))
     if a[:1] == ["selftest"]:
         sys.exit(selftest())
     print(__doc__)

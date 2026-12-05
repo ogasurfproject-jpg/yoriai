@@ -326,5 +326,31 @@ export async function checkReceipt(rec, { key = null, request = null, answer = n
   return out;
 }
 
+// Checks a published answer (LOG.md, section 9) against the log: pub is GET /log/published/<index>, proof is
+// GET /log/proof/<index>. It shows that the entry is the one at that index in a signed head, and that the answer and the
+// salt are the ones the entry committed to. key: the log's public key (base64) to insist on. Returns [name, ok, why] for
+// each check, in the order of python/yoriai_log.py check_publication.
+export async function checkPublication(pub, proof, { key = null } = {}) {
+  const out = [];
+  const add = (name, ok, why) => out.push([name, !!ok, why || (ok ? "ok" : "differs")]);
+  const p = isObj(pub) ? pub : {}, e = isObj(p.entry) ? p.entry : {}, q = isObj(proof) ? proof : {}, h = isObj(q.head) ? q.head : {};
+  add("format", p.log === LOG && e.log === LOG && q.log === LOG && h.log === LOG && Number.isSafeInteger(p.index) && p.index >= 0
+    && Number.isSafeInteger(q.index) && q.index === p.index && Number.isSafeInteger(q.size) && q.size === h.size && p.index < q.size
+    && HASH.test(p.leaf_hash || "") && HASH.test(h.root || "") && Array.isArray(q.path) && q.path.every((x) => HASH.test(x))
+    && /^[0-9a-f]{32}$/.test(p.salt || "") && isObj(p.answer), null);
+  let lh = null;
+  try { if (isObj(p.entry)) lh = hex(leafHash(p.entry)); } catch (err) { /* not canonical */ }
+  add("leaf hash", lh !== null && lh === p.leaf_hash);
+  add("head signature", ...(await checkSig(headPayload(h), isObj(h.sig) ? h.sig : {}, key)));
+  let inOk = false;
+  try { inOk = HASH.test(p.leaf_hash) && HASH.test(h.root) && q.path.every((x) => HASH.test(x)) && Number.isSafeInteger(p.index) && p.index >= 0 && Number.isSafeInteger(q.size)
+    && verifyInclusion(p.index, q.size, unhex(p.leaf_hash), q.path.map(unhex), unhex(h.root)); } catch (err) { /* malformed */ }
+  add("inclusion", inOk);
+  let oc = false;
+  try { oc = isObj(p.answer) && commitment(p.salt, outputForCommitment(p.answer)) === e.output_commitment; } catch (err) { /* not canonical */ }
+  add("output commitment", oc);
+  return out;
+}
+
 // What a head's anchor in Bitcoin commits to: SHA-256 of the canonical bytes of the head's payload.
 export const anchorDigest = (head) => sha256(canonical(headPayload(head)));

@@ -22,11 +22,12 @@ Identical voters count as 1. Fully independent voters count as N.
 https://yoriai-ai.com/mcp
 ```
 
-Five tools, all read-only but `measure_with_receipt`:
+Six tools, all read-only but `measure_with_receipt`:
 
 - `measure_effective_voters`: one panel. The same numbers as `POST /measure` below.
-- `measure_with_receipt`: the same measurement, also written to YORIAI's public measurement log, with a signed receipt (below).
+- `measure_with_receipt`: the same measurement, also written to YORIAI's public measurement log, with a signed receipt (below). With `publish: true` the answer is also published, with a badge for a README (below).
 - `compare_panels`: two to five panels side by side, for example the same questions put to two sets of AI judges, or one set before and after a change of prompt. `panels` maps each panel's name to the arguments of `measure_effective_voters`. Each panel gets its own baselines and its position against its item baseline (below, within or above).
+- `select_panel`: which judges to keep. With the correct answers to some questions, every sub-panel of up to 12 judges is scored; the answer gives the best sub-panel of every size, what removing each judge changes, and a held-out check ([below](#which-judges-to-keep)).
 - `get_ai_independence_index`: the published monthly index, with the links to its signed record and the command that checks it. Leave out `issue` for the latest one.
 - `verify_index_record`: rechecks a published issue against its signed record on YORIAI's server: the SHA-256 of every file, every Ed25519 signature, each ballot against the hash of the model's raw reply, and the effective voters, mean agreement and baselines recomputed from the signed ballots. It shows the record is consistent with itself and with the published numbers, not that the server is honest; for that, run the Python command it returns on your own machine.
 
@@ -96,6 +97,18 @@ python3 python/yoriai_log.py verify answer.json --request request.json --live ht
 The log is at [yoriai-ai.com/log](https://yoriai-ai.com/log), its key is pinned in [`log/key.json`](log/key.json), and [`LOG.md`](LOG.md) specifies it (`yoriai-log-v1`). Its first entry is the receipt in [`log/first-receipt/`](log/first-receipt/), taken by the deploy's own check on 2026-12-04; the command above, with `log/first-receipt/answer.json` and `log/first-receipt/request.json`, checks it against the live log. That entry has no anchor of its own, since anchors came with 0.15.0; the first anchored head that holds it is the head of size 2, from entry 1 in [`log/first-anchor/`](log/first-anchor/). Entry 1 names Bitcoin block 978731 (2026-12-04 08:03 UTC) and its head is in block 978741 (10:53 UTC), so both entries existed by then; `log/first-anchor/proof.ots` is the completed proof.
 
 **With witness records.** Add `"witnesses": {"<voter>": [<record>, ...]}`, the records of the calls that gave the votes ([`WITNESS.md`](WITNESS.md)), and the answer also says, voter by voter, whether every record is a reply its provider sent, signed by a pinned attestor, and whether every vote is the one in that signed reply (`witness`). With a receipt, the records and that report are committed too. The receipt in [`log/witness-receipt/`](log/witness-receipt/) is the first: the four votes of a witnessed council of Anthropic, OpenAI, Google and xAI models, all four witnessed.
+
+**A badge for your README.** Add `"publish": true` (or call `measure_with_receipt` with `publish: true`, or later POST the answer you kept, its receipt included, to `https://yoriai-ai.com/log/publish`), and the answer, never the votes, is published at `https://yoriai-ai.com/log/published/<index>` with a badge:
+
+[![YORIAI: 1.092 of 8 effective voters](https://yoriai-ai.com/badge/3.svg)](https://yoriai-ai.com/log/published/3)
+
+This one is round 1 of [grounding 60](#grounding-60-with-people): eight models from four companies hold 1.092 voters' worth of independent judgement. Anyone can check a publication against the log, without trusting YORIAI:
+
+```bash
+python3 python/yoriai_log.py published 3 --live https://yoriai-ai.com      # PUBLICATION_VERIFIED
+```
+
+A publication shows that YORIAI made this answer, at that position in the log, within the time Bitcoin bounds. It does not show that the answer is right for any votes you can see; whoever holds the receipt can show that with the votes. For this one the votes are public, and [`log/badge-example/`](log/badge-example/) holds the request and the answer with its receipt, so `verify` computes the answer again. Publishing reveals the receipt's salt, so a small vote table could be found by trying every table, and it cannot be undone ([`LOG.md`](LOG.md), section 9).
 
 **From a table of labels.** Judge outputs usually arrive one row per judgement. Fold the rows into `votes` (from the repository root):
 
@@ -185,7 +198,7 @@ python3 vectors/check_python.py     # VECTORS_PASS
 node vectors/check_js.mjs           # VECTORS_PASS
 ```
 
-[`LOG.md`](LOG.md) fixes the receipts and the measurement log (`yoriai-log-v1`) the same way. [`vectors/log-v1.json`](vectors/log-v1.json) holds its 424 checks, and the same two commands run them: canonical bytes, commitments, every tree, inclusion and consistency proof up to 13 entries, 18 receipts, valid and altered, with the verdict of each check, and OpenTimestamps proofs read, joined and completed.
+[`LOG.md`](LOG.md) fixes the receipts and the measurement log (`yoriai-log-v1`) the same way. [`vectors/log-v1.json`](vectors/log-v1.json) holds its 438 checks, and the same two commands run them: canonical bytes, commitments, every tree, inclusion and consistency proof up to 13 entries, 18 receipts and 14 published answers, valid and altered, with the verdict of each check, and OpenTimestamps proofs read, joined and completed.
 
 [`WITNESS.md`](WITNESS.md) fixes the witness records (`yoriai-witness-v1`). [`vectors/witness-v1.json`](vectors/witness-v1.json) holds 72 checks, also run by the same two commands: Keccak-256, signer recovery and canonical JSON against outside oracles, 46 records (eleven real ones signed by Reclaim's attestor, four of them naming the Bitcoin block they were signed after; nine made against a test attestor; twenty-six with one thing changed) with the verdict of every check, and eight reports on witnessed votes. `vectors/check_python.py` also checks the witnessed council record of [`records/witnessed-council-20261204/`](records/witnessed-council-20261204/) from end to end.
 
@@ -227,6 +240,7 @@ Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evalua
 | `log/first-receipt/` | the log's first entry: the request, and the answer with its receipt |
 | `log/first-anchor/` | entry 1, the first receipt with its own anchor: made after Bitcoin block 978731 and anchored in block 978741, with the completed proof |
 | `log/witness-receipt/` | a receipt for witnessed votes: the request with its witness records, and the answer with the service's report on them |
+| `log/badge-example/` | a published answer and its badge: round 1 of grounding 60, the request, the answer with its receipt, the publication and its inclusion proof as the service served them |
 | `WITNESS.md` | witness records: which model answered, checked against the provider's own TLS answer (`yoriai-witness-v1`) |
 | `python/yoriai_witness.py`, `js/witness.js` | check a witness record (Python standard library; JavaScript without dependencies) |
 | `witness/` | the caller that asks a model through the attestor (`yoriai_witness.mjs`), the pinned attestors, and the first records |
@@ -275,6 +289,8 @@ ChaosNLI-MNLI の 60 組では、Kohli(2026)の聞き方にできるだけ合わ
 測る口: `https://yoriai-ai.com/mcp`(MCP)、`https://yoriai-ai.com/measure`(HTTP)、`https://yoriai-ai.com/select`(HTTP)。MCP の道具は 6 つで、1 組を測る `measure_effective_voters`、同じく測って署名つきの受領証を台帳に残す `measure_with_receipt`、2 から 5 組を同じ物差しで並べる `compare_panels`、どの審査役を残すかを測る `select_panel`、毎月の指数を署名つきの記録の住所と一緒に引く `get_ai_independence_index`、その号の署名つきの記録をこのサーバーで確かめ直す `verify_index_record` です。測っているのは独立性で、答えの正しさではありません。CI(GitHub Actions)では `uses: ogasurfproject-jpg/yoriai@v0.16.0` で同じ計算を回し、実効的な審査役の数が決めた値を下回ればジョブを止められます(`action.yml`)。Python と JavaScript のパッケージもあります(`pip install yoriai`、`npm install yoriai`)。中身はこのリポジトリのファイルそのもので、`yoriai provenance` でどの commit のどのファイルかを確かめられます。
 
 `"receipt": true` を付けて測ると(MCP では `measure_with_receipt`)、答えに受領証が付き、測った記録が公開の測定台帳([yoriai-ai.com/log](https://yoriai-ai.com/log)、`yoriai-log-v1`)に 1 件として載ります。台帳に残るのは、送った内容と答えの塩つきハッシュ、方式、版、時刻だけで、票も数字も残りません。受領証には、その 1 件が台帳の署名つきの頭(Certificate Transparency と同じ Merkle 木)に入っている証明と、その頭を Bitcoin に刻んだ錨(OpenTimestamps)が付きます。送った内容と答えと受領証があれば、誰でも、寄合を信じなくても、`python/yoriai_log.py` で次のことを確かめられます。その測定を寄合が行ったこと。答えが送った内容に対して仕様どおり 1 桁まで正しいこと(参照実装で計算し直します)。測ったのが、ある Bitcoin のブロックより後で、別のブロックより前であること。その後台帳が書き換えられていないこと。実例として、台帳の 1 番([`log/first-anchor/`](log/first-anchor/))は Bitcoin のブロック 978731(2026-12-04 08:03 UTC)より後に作られ、その頭は 978741(10:53 UTC)に刻まれました。決め方は [`LOG.md`](LOG.md)、台帳の公開鍵は [`log/key.json`](log/key.json) にあります。
+
+`"publish": true` を付けて測ると(MCP では `measure_with_receipt` に `publish: true`、後からなら受領証つきの答えを `https://yoriai-ai.com/log/publish` に送ると)、答え(票は出しません)が `https://yoriai-ai.com/log/published/番号` に公開され、README に貼れるバッジ `https://yoriai-ai.com/badge/番号.svg` が付きます。上の英語の節のバッジは grounding 60 の 1 回目(8 体で 1.092 票分)です。公開した答えは、誰でも寄合を信じずに `python3 python/yoriai_log.py published 番号 --live https://yoriai-ai.com` で台帳と照らして確かめられます。示せるのは寄合がその答えをその時に出した事までで、見えない票に対して正しい事ではありません。公開すると受領証の塩も出るので、小さな票の表は総当たりで当てられます。取り消しはできません(LOG.md の 9 節)。
 
 「どの AI の返事か」も確かめられるようにしました(2026-12-04)。AI の提供会社は返事に署名しないので、これまでは合議の記録だけでは、どのモデルの返事かを証明できませんでした。寄合は、提供会社への問い合わせを、TLS の通信の中にいる第三者(attestor、今は Reclaim Protocol の公開のもの)を通して行えるようにしました。attestor は暗号化されたままの通信を中継して自分でも控え、相手が本物の提供会社であることを証明書で確かめ、問い(API の鍵は attestor にも見えません)と返事の全文に署名します。返事の中には、提供会社自身が書いた、答えたモデルの名前が入っています。記録があれば誰でも、寄合を信じなくても、`python/yoriai_witness.py` でその返事が提供会社の TLS の応答そのものであることを確かめられます。最初の 3 件(Anthropic、OpenAI、xAI)は `witness/first-run/` にあります。同じ日に、4 社(Anthropic、OpenAI、Google、xAI)から 1 体ずつの合議を、数えた返事をすべて attestor を通して行い、その署名つきの記録を `records/witnessed-council-20261204/` に置きました(`python/yoriai_verify.py` で確かめられます)。測る口も 0.16.0 から、票と一緒にその記録(`witnesses`)を受け取り、記録が本物か、票が署名された返事の中の票と同じかを、票を出した AI ごとに返します。受領証を付けると、記録とその判定も台帳に約束されます。その受領証の例が `log/witness-receipt/` です。記録の時刻も、呼ぶ側の時計に頼らなくなりました。記録ごとに、その時の最新の Bitcoin のブロックを attestor が署名する中身に入れるので、そのブロックより後に署名されたと示せます。証人つきの合議では、票がそれぞれの記録の SHA-256 を持つので、署名つきの結果を Bitcoin に刻めば、記録がその前にあったことも示せます(WITNESS.md の 11 節)。第 2 号はこの形で回します。残る前提は、attestor が寄合の側に付かないことと、提供会社が名乗ったモデルを実際に動かしたこと(外からは確かめられません)で、[`WITNESS.md`](WITNESS.md) の 8 節に書きました。
 

@@ -11,7 +11,7 @@ A measurement asked with `"receipt": true` (`POST /measure`, or the MCP tool `me
 
 The entry holds no request and no answer, only salted commitments to them. The tree and its proofs are those of Certificate Transparency ([RFC 9162](https://www.rfc-editor.org/rfc/rfc9162), section 2.1); the anchors are OpenTimestamps proofs ([opentimestamps.org](https://opentimestamps.org)).
 
-Two reference implementations follow this document: `python/yoriai_log.py` and `js/log.js`. The file `vectors/log-v1.json` holds 424 checks: canonical bytes, a commitment, the roots of the trees of every size from 0 to 13 with every inclusion and consistency proof in them, the same tree built from stored subtrees as the service keeps it, two signatures, 18 receipts (valid ones and altered ones, three of them with witness records) with the verdict of each check, and OpenTimestamps proofs: two real ones from `anchors/`, the calendars' answers joined into one proof, and a proof completed with a calendar's answer. An implementation conforms when it gives the same bytes, hashes and verdicts for all of them. `vectors/check_python.py` and `vectors/check_js.mjs` run them.
+Two reference implementations follow this document: `python/yoriai_log.py` and `js/log.js`. The file `vectors/log-v1.json` holds 438 checks: canonical bytes, a commitment, the roots of the trees of every size from 0 to 13 with every inclusion and consistency proof in them, the same tree built from stored subtrees as the service keeps it, two signatures, 18 receipts (valid ones and altered ones, three of them with witness records) with the verdict of each check, 14 published answers (section 9, valid ones and altered ones) with the verdict of each check, and OpenTimestamps proofs: two real ones from `anchors/`, the calendars' answers joined into one proof, and a proof completed with a calendar's answer. An implementation conforms when it gives the same bytes, hashes and verdicts for all of them. `vectors/check_python.py` and `vectors/check_js.mjs` run them.
 
 Words: MUST and MUST NOT are normative. Hashes are SHA-256, written as 64 lowercase hex digits. `‖` joins bytes.
 
@@ -118,9 +118,29 @@ Between the two, `issued_at` is the service's word; outside them, nothing depend
 - `GET /log/anchor/<size>`: the anchor of the head of that size as the calendars answered it; `GET /log/anchor?from=<size>`: the first anchored head of that size or more.
 - On each UTC day the log grows, its first receipt keeps a signed head of the log as it stood before (`kept_heads`, the last 30).
 - At most 5,000 receipts a day (UTC) and 500,000 entries in this log.
-- For each entry the service keeps the entry (section 2), the tree's subtrees (section 3) and the anchor of its head as the calendars answered it: no request, no answer, no salt, no address.
+- For each entry the service keeps the entry (section 2), the tree's subtrees (section 3) and the anchor of its head as the calendars answered it: no request, no answer, no salt, no address. When the receipt's holder publishes the answer (section 9), it also keeps that answer, its salt and the time of the publication.
 
-## 9. What a valid receipt proves, and what it rests on
+## 9. Publishing an answer
+
+The holder of a receipt MAY publish the answer, to show it to others or to put a badge in a README. The request is never published.
+
+- `POST /log/publish` with the answer as it was kept, `receipt` included (the `answer.json` of section 5). The service reads `receipt.index` and `receipt.salt`, and publishes only when SHA-256(salt ‖ canonical(answer)) equals the `output_commitment` of the entry at that index, the answer taken without `tool` and `receipt` as in section 2. Publishing an entry again answers with the publication already made. `POST /measure` with `"publish": true` (which implies `"receipt": true`), or the MCP tool `measure_with_receipt` with `publish: true`, publishes the answer as it is made, and the receipt names the publication in `receipt.published`.
+- `GET /log/published/<index>`: `{"log", "index", "published_at", "salt", "answer", "entry", "leaf_hash"}`, with the addresses of its page and its badge and the text to paste into a README; a browser gets the page. `GET /log/published`: the last 30 publications.
+- `GET /badge/<index>.svg`: a badge that reads `effective_voters` and `voters` of the published answer, for example `YORIAI | 1.744 of 3 effective voters`. An entry that is not published reads `not published`.
+
+A publication is checked against the log, with the inclusion proof that `GET /log/proof/<index>` gives, in this order; the names are the ones both reference implementations print:
+
+1. **format**: `log`, `entry.log`, the proof's `log` and its head's `log` are `yoriai-log-v1`; `index` is a whole number from 0 and the proof's `index` is the same; the proof's `size` equals its head's `size` and is larger than `index`; `leaf_hash`, the head's `root` and every element of the proof's `path` are 64 lowercase hex digits; `salt` is 32; `answer` is an object.
+2. **leaf hash**: SHA-256(0x00 ‖ canonical(`entry`)) equals `leaf_hash`.
+3. **head signature**: the proof's head verifies over its payload, under the rule of section 5 for the key.
+4. **inclusion**: the proof's `path` proves `leaf_hash` at `index` in the tree of the proof's `size` leaves with its head's `root` (RFC 9162, section 2.1.3.2).
+5. **output commitment**: SHA-256(`salt` ‖ canonical(`answer` without `tool` and `receipt`)) equals `entry.output_commitment`.
+
+`python3 python/yoriai_log.py published <index> --live https://yoriai-ai.com` asks for the proof against the head of size index + 1, makes these checks, and then the three checks of section 5 that need the service: the log only grew, the time anchor and the after block.
+
+A valid publication shows that the service made this answer, at this position in the log, within the time section 7 bounds. It does not show that the answer is right for any request: the request is not published, so only the receipt's holder can compute the answer again (section 5, check 9). Publishing the salt also opens the entry's `input_commitment` to guessing, so a small vote table could be found by trying every possible table; publish only votes that may be found. A publication cannot be withdrawn.
+
+## 10. What a valid receipt proves, and what it rests on
 
 | A valid receipt proves | It rests on |
 |---|---|
