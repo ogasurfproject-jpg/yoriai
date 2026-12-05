@@ -16,6 +16,8 @@ Identical voters count as 1. Fully independent voters count as N.
 
 ## Use it
 
+**In a browser:** paste your judges' labels at [yoriai-ai.com/try](https://yoriai-ai.com/try), from a spreadsheet, as CSV or as JSON. The page computes the numbers in your browser with the file the service runs, served at [yoriai-ai.com/js/measure.js](https://yoriai-ai.com/js/measure.js), byte for byte [`js/measure.js`](js/measure.js) of this repository. Nothing is sent unless you ask for a receipt.
+
 **MCP** (any MCP client, Streamable HTTP, no key):
 
 ```
@@ -327,6 +329,8 @@ ChaosNLI-MNLI の 60 組では、Kohli(2026)の聞き方にできるだけ合わ
 第 2 号では、人の票(Prolific の米国の組)が数えられる前に、同じ AI に「人がどう答えるか」を問いごとに予想させ、2026-12-04 に封をしました。予想の定義と採点の決め方(どれだけ当たるか、外れ方がそろうか、人も自分と同じ側だと見込むか)は `index/2027-01-en-forecast/` に先に固定し、採点の台本も `python/yoriai_forecast.py` に置きました。予想の中身は第 2 号の公開まで封をして、指紋(SHA-256)と Bitcoin の時刻の証明だけを出します。
 
 どの審査役を残すかも測れます(2026-12-05、`SELECT.md`、`yoriai-select-v1`)。正解の分かっている問いで、12 体までの全ての組み合わせについて、多数決の正解の数、全員がそろって外した問いの数、誤りの相関(Kish の数)を出し、大きさごとに一番よい組と同点の組の数、1 体ずつ外した時の変化、問いの半分で選んで残り半分で数えた結果を返します。grounding 60 の 1 回目では、どちらの半分で選んでも、いちばん良い 1 体が残り半分で 8 体の合議と同じかそれ以上に当たりました(59 問中 58 対 57)。この問いでは 8 体を並べても足しになっていない、ということで、実効票数 1.09 が言っていた事と同じです。これは後から見つけた事で、grounding 60 の事前登録の数字ではありません。`python3 python/yoriai_select.py votes.json`、`POST https://yoriai-ai.com/select`、MCP の道具 `select_panel` で同じ計算が回ります。
+
+ブラウザでも試せます: [yoriai-ai.com/try](https://yoriai-ai.com/try)(英語)。スプレッドシートから貼った表、CSV、JSON のどれでもよく、計算はブラウザの中で、口が回すのと同じ `js/measure.js` が行います。受領証を頼まない限り、票はどこにも送りません。
 
 測る口: `https://yoriai-ai.com/mcp`(MCP)、`https://yoriai-ai.com/measure`(HTTP)、`https://yoriai-ai.com/select`(HTTP)。MCP の道具は 8 つで、1 組を測る `measure_effective_voters`、同じく測って署名つきの受領証を台帳に残す `measure_with_receipt`、2 から 5 組を同じ物差しで並べる `compare_panels`、どの審査役を残すかを測る `select_panel`、毎月の指数を署名つきの記録の住所と一緒に引く `get_ai_independence_index`、その号の署名つきの記録をこのサーバーで確かめ直す `verify_index_record`、`measure_with_receipt` の受領証をこのサーバーの台帳と照らして確かめる `verify_receipt`、公開の測定台帳そのもの(今の署名つきの頭、1 件とその証明、一貫性の証明、公開された答え)を読む `read_measurement_log` です。測っているのは独立性で、答えの正しさではありません。CI(GitHub Actions)では `uses: ogasurfproject-jpg/yoriai@v0.16.2` で同じ計算を回し、実効的な審査役の数が決めた値を下回ればジョブを止められます(`action.yml`)。毎月決まった日に同じ組を測り、前の月の答えと並べ、実効票数が決めた幅より落ちたらジョブを止め、README のバッジをその月の公開に差し替えることもできます(上の英語の節「Every month」に雛形があります)。Python と JavaScript のパッケージもあります(`pip install yoriai`、`npm install yoriai`)。中身はこのリポジトリのファイルそのもので、`yoriai provenance` でどの commit のどのファイルかを確かめられます。
 
