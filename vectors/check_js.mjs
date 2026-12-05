@@ -19,6 +19,9 @@ console.log(`javascript log: ${logTotal - logBad.length} of ${logTotal} vectors 
 const { run: runWitness } = await import("./check_witness_js.mjs"); // which model answered (yoriai-witness-v1)
 const [witTotal, witBad] = await runWitness();
 console.log(`javascript witness: ${witTotal - witBad.length} of ${witTotal} vectors match`);
-const failed = bad.length || logBad.length || witBad.length;
-console.log(failed ? "VECTORS_FAIL " + [...bad.slice(0, 10), ...logBad.slice(0, 10), ...witBad.slice(0, 10)].join(" ") : "VECTORS_PASS");
+const { run: runSelect } = await import("./check_select_js.mjs"); // which judges to keep (yoriai-select-v1)
+const [selTotal, selBad] = await runSelect();
+console.log(`javascript select: ${selTotal - selBad.length} of ${selTotal} vectors match`);
+const failed = bad.length || logBad.length || witBad.length || selBad.length;
+console.log(failed ? "VECTORS_FAIL " + [...bad.slice(0, 10), ...logBad.slice(0, 10), ...witBad.slice(0, 10), ...selBad.map((k) => "select " + k).slice(0, 10)].join(" ") : "VECTORS_PASS");
 process.exit(failed ? 1 : 0);
