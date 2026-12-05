@@ -75,7 +75,7 @@ python3 python/yoriai_verify.py datasets/grounding-60-en/record --attestors witn
 python3 datasets/grounding-60-en/compute.py --check                                                # every hash, then every number above: GROUNDING_RESULTS_VERIFIED
 ```
 
-`compute.py` first checks that `record/` is the run `commitment.json` sealed (both hashes and every file in `SHA256SUMS`), that `intended_sealed.json` has the SHA-256 PREREGISTRATION.md published, that the people's counts belong to these questions and add up to 50 on every item, that each gold label follows the rule, and that every ballot belongs to this election; then it computes every number and compares them with `results.json`. Standard library only.
+`compute.py` first checks that `record/` is the run `commitment.json` sealed (both hashes and every file in `SHA256SUMS`), that `intended_sealed.json` has the SHA-256 PREREGISTRATION.md published, that the people's counts belong to these questions and add up to 50 on every item, that each gold label follows the rule, and that every ballot belongs to this election; then it computes every number and compares them with `results.json`. Standard library only. The repository's CI runs it on every push.
 
 ## What this does not show
 
