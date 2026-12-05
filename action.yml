@@ -24,8 +24,24 @@ inputs:
     description: "true: measure at https://yoriai-ai.com, record the measurement in the public log (yoriai-log-v1) and check the signed receipt here. This sends the judgements to yoriai-ai.com; the log keeps only salted hashes of them."
     required: false
     default: "false"
+  publish:
+    description: "true: like receipt, and also publish the answer (never the judgements) at https://yoriai-ai.com/log/published/<index> with a badge for a README, checked here against the log. The receipt's salt becomes public, so a small table of judgements could be found by trying every table; a publication cannot be withdrawn."
+    required: false
+    default: "false"
+  previous:
+    description: "Optional path of an earlier answer (for example last month's, kept in the repository). The job summary then puts the two side by side, and max-drop can fail the job. A path that does not exist yet (the first run) is skipped."
+    required: false
+    default: ""
+  max-drop:
+    description: "Fail when the effective number of judges fell by more than this since previous. Empty: never fail on it."
+    required: false
+    default: ""
+  readme:
+    description: "Optional path of a Markdown file (such as README.md) whose text between <!-- yoriai-badge --> and <!-- /yoriai-badge --> is replaced with the badge of this publication. Needs publish; the workflow commits the file itself."
+    required: false
+    default: ""
   out:
-    description: Where to write the answer (JSON).
+    description: Where to write the answer (JSON). It may be the same path as previous; previous is read first.
     required: false
     default: yoriai-answer.json
   voter-column:
@@ -57,8 +73,20 @@ outputs:
     description: Path of the answer file.
     value: ${{ steps.measure.outputs.answer }}
   receipt-index:
-    description: The measurement's position in the public log, when receipt is true.
+    description: The measurement's position in the public log, when receipt or publish is true.
     value: ${{ steps.measure.outputs.receipt-index }}
+  published-page:
+    description: The page of the published answer, when publish is true.
+    value: ${{ steps.measure.outputs.published-page }}
+  badge-markdown:
+    description: The Markdown of the badge of the published answer, when publish is true.
+    value: ${{ steps.measure.outputs.badge-markdown }}
+  previous-effective-voters:
+    description: The effective number of judges in previous (empty without it).
+    value: ${{ steps.measure.outputs.previous-effective-voters }}
+  change:
+    description: The effective number of judges now minus in previous, three decimals (empty without previous).
+    value: ${{ steps.measure.outputs.change }}
   passed:
     description: "true when the input was measured and every threshold held."
     value: ${{ steps.measure.outputs.passed }}
@@ -73,6 +101,10 @@ runs:
         YORIAI_MIN_EFFECTIVE_VOTERS: ${{ inputs.min-effective-voters }}
         YORIAI_MIN_KISH: ${{ inputs.min-kish-effective-voters }}
         YORIAI_RECEIPT: ${{ inputs.receipt }}
+        YORIAI_PUBLISH: ${{ inputs.publish }}
+        YORIAI_PREVIOUS: ${{ inputs.previous }}
+        YORIAI_MAX_DROP: ${{ inputs.max-drop }}
+        YORIAI_README: ${{ inputs.readme }}
         YORIAI_OUT: ${{ inputs.out }}
         YORIAI_VOTER_COLUMN: ${{ inputs.voter-column }}
         YORIAI_QUESTION_COLUMN: ${{ inputs.question-column }}

@@ -73,7 +73,7 @@ How they are built and released: [`packages/`](packages/).
 **In CI** (GitHub Actions), with one judgement per row (`voter,question,label`, CSV or JSON Lines) or the JSON above:
 
 ```yaml
-- uses: ogasurfproject-jpg/yoriai@v0.16.0
+- uses: ogasurfproject-jpg/yoriai@v0.16.2
   with:
     votes: judgements.csv
     gold: gold.csv                  # optional, question,label
@@ -81,6 +81,44 @@ How they are built and released: [`packages/`](packages/).
 ```
 
 The step runs the reference implementation in this repository, writes the answer to `yoriai-answer.json` and a table to the job summary, and sets the outputs `effective-voters`, `kish-effective-voters` and `majority-accuracy`. With `receipt: "true"` it also records the measurement in the public log and checks the receipt ([`action.yml`](action.yml)).
+
+**Every month.** A panel drifts: a model is replaced, a prompt changes, a provider updates its weights. The same step can measure the panel on a schedule, put the answer beside last month's, fail when the number of independent judges falls by more than you allow, and keep a badge in your README that points to a publication anyone can check:
+
+```yaml
+# .github/workflows/yoriai-monthly.yml
+name: YORIAI monthly
+on:
+  schedule:
+    - cron: "17 3 1 * *"              # 03:17 UTC on the first of every month
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: yoriai
+        uses: ogasurfproject-jpg/yoriai@v0.16.2
+        with:
+          votes: evals/judgements.csv   # this month's labels: voter,question,label
+          gold: evals/gold.csv          # optional
+          previous: yoriai/latest.json  # last month's answer, kept in the repository
+          out: yoriai/latest.json
+          max-drop: "0.25"              # fail when effective judges fall by more than this
+          publish: "true"               # optional: publish the answer with a badge
+          readme: README.md             # the badge goes between <!-- yoriai-badge --> and <!-- /yoriai-badge -->
+      - if: always()
+        run: |
+          if [ -f yoriai/latest.json ]; then cp yoriai/latest.json "yoriai/$(date -u +%Y-%m).json"; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A yoriai README.md
+          git commit -m "YORIAI: ${{ steps.yoriai.outputs.effective-voters }} of ${{ steps.yoriai.outputs.voters }} effective judges" || true
+          git push
+```
+
+The job summary shows both months side by side: effective judges, where they stand against the item baseline, and with gold, the majority's accuracy, Kish's number and the questions all judges got wrong. The outputs `change` and `previous-effective-voters` carry the comparison; `published-page` and `badge-markdown` the publication. Without `publish` (and `receipt`) everything runs on the runner and the judgements go nowhere; the comparison and the guard work the same. With `publish`, the judgements go to yoriai-ai.com and the answer, never the judgements, is published; the receipt's salt becomes public with it, so a small table of judgements could be found by trying every table ([LOG.md](LOG.md), section 9). `python -m yoriai compare BEFORE.json AFTER.json` prints the same comparison anywhere.
 
 Nothing is stored unless you ask for a receipt. Every request is computed and forgotten.
 
@@ -288,7 +326,7 @@ ChaosNLI-MNLI の 60 組では、Kohli(2026)の聞き方にできるだけ合わ
 
 どの審査役を残すかも測れます(2026-12-05、`SELECT.md`、`yoriai-select-v1`)。正解の分かっている問いで、12 体までの全ての組み合わせについて、多数決の正解の数、全員がそろって外した問いの数、誤りの相関(Kish の数)を出し、大きさごとに一番よい組と同点の組の数、1 体ずつ外した時の変化、問いの半分で選んで残り半分で数えた結果を返します。grounding 60 の 1 回目では、どちらの半分で選んでも、いちばん良い 1 体が残り半分で 8 体の合議と同じかそれ以上に当たりました(59 問中 58 対 57)。この問いでは 8 体を並べても足しになっていない、ということで、実効票数 1.09 が言っていた事と同じです。これは後から見つけた事で、grounding 60 の事前登録の数字ではありません。`python3 python/yoriai_select.py votes.json`、`POST https://yoriai-ai.com/select`、MCP の道具 `select_panel` で同じ計算が回ります。
 
-測る口: `https://yoriai-ai.com/mcp`(MCP)、`https://yoriai-ai.com/measure`(HTTP)、`https://yoriai-ai.com/select`(HTTP)。MCP の道具は 6 つで、1 組を測る `measure_effective_voters`、同じく測って署名つきの受領証を台帳に残す `measure_with_receipt`、2 から 5 組を同じ物差しで並べる `compare_panels`、どの審査役を残すかを測る `select_panel`、毎月の指数を署名つきの記録の住所と一緒に引く `get_ai_independence_index`、その号の署名つきの記録をこのサーバーで確かめ直す `verify_index_record` です。測っているのは独立性で、答えの正しさではありません。CI(GitHub Actions)では `uses: ogasurfproject-jpg/yoriai@v0.16.0` で同じ計算を回し、実効的な審査役の数が決めた値を下回ればジョブを止められます(`action.yml`)。Python と JavaScript のパッケージもあります(`pip install yoriai`、`npm install yoriai`)。中身はこのリポジトリのファイルそのもので、`yoriai provenance` でどの commit のどのファイルかを確かめられます。
+測る口: `https://yoriai-ai.com/mcp`(MCP)、`https://yoriai-ai.com/measure`(HTTP)、`https://yoriai-ai.com/select`(HTTP)。MCP の道具は 6 つで、1 組を測る `measure_effective_voters`、同じく測って署名つきの受領証を台帳に残す `measure_with_receipt`、2 から 5 組を同じ物差しで並べる `compare_panels`、どの審査役を残すかを測る `select_panel`、毎月の指数を署名つきの記録の住所と一緒に引く `get_ai_independence_index`、その号の署名つきの記録をこのサーバーで確かめ直す `verify_index_record` です。測っているのは独立性で、答えの正しさではありません。CI(GitHub Actions)では `uses: ogasurfproject-jpg/yoriai@v0.16.2` で同じ計算を回し、実効的な審査役の数が決めた値を下回ればジョブを止められます(`action.yml`)。毎月決まった日に同じ組を測り、前の月の答えと並べ、実効票数が決めた幅より落ちたらジョブを止め、README のバッジをその月の公開に差し替えることもできます(上の英語の節「Every month」に雛形があります)。Python と JavaScript のパッケージもあります(`pip install yoriai`、`npm install yoriai`)。中身はこのリポジトリのファイルそのもので、`yoriai provenance` でどの commit のどのファイルかを確かめられます。
 
 `"receipt": true` を付けて測ると(MCP では `measure_with_receipt`)、答えに受領証が付き、測った記録が公開の測定台帳([yoriai-ai.com/log](https://yoriai-ai.com/log)、`yoriai-log-v1`)に 1 件として載ります。台帳に残るのは、送った内容と答えの塩つきハッシュ、方式、版、時刻だけで、票も数字も残りません。受領証には、その 1 件が台帳の署名つきの頭(Certificate Transparency と同じ Merkle 木)に入っている証明と、その頭を Bitcoin に刻んだ錨(OpenTimestamps)が付きます。送った内容と答えと受領証があれば、誰でも、寄合を信じなくても、`python/yoriai_log.py` で次のことを確かめられます。その測定を寄合が行ったこと。答えが送った内容に対して仕様どおり 1 桁まで正しいこと(参照実装で計算し直します)。測ったのが、ある Bitcoin のブロックより後で、別のブロックより前であること。その後台帳が書き換えられていないこと。実例として、台帳の 1 番([`log/first-anchor/`](log/first-anchor/))は Bitcoin のブロック 978731(2026-12-04 08:03 UTC)より後に作られ、その頭は 978741(10:53 UTC)に刻まれました。決め方は [`LOG.md`](LOG.md)、台帳の公開鍵は [`log/key.json`](log/key.json) にあります。
 

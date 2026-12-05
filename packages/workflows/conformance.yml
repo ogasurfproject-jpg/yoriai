@@ -1,0 +1,40 @@
+# The conformance checks on every push and pull request.
+# Lives at .github/workflows/conformance.yml; the copy in packages/workflows/ is the reviewed source.
+name: conformance
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  vectors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Python implementation matches the vectors
+        run: python3 vectors/check_python.py
+      - name: JavaScript implementation matches the vectors
+        run: node vectors/check_js.mjs
+      - name: Issue 1 recomputes from its signed record
+        working-directory: index/2026-12
+        run: python3 ../../python/yoriai_index.py verify bundle.json index.json
+      - name: The ChaosNLI comparison recomputes and its signature checks
+        run: python3 python/yoriai_compare.py check --out records/compare-chaosnli-mnli-60-std
+      - name: The questions of every issue keep their preregistered SHA-256
+        run: python3 index/check_prereg.py
+      - name: Grounding 60 recomputes every preregistered number from its signed record
+        run: python3 datasets/grounding-60-en/compute.py --check
+      - name: The packages build from this commit and pass their own selftest
+        run: |
+          python3 packages/build.py --out build-out
+          cd build-out/python/src
+          python3 -c "import sys, yoriai; ok, out = yoriai.selftest(); print(out.splitlines()[-1]); sys.exit(0 if ok else 1)"
+          cd ../../npm
+          node cli.js selftest | tail -1
+          node cli.js provenance | tail -1

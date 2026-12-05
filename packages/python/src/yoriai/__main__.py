@@ -5,7 +5,12 @@
                                                   (GOLD: question,label); JSON Lines works the same way
   yoriai measure ... --receipt                    measure at https://yoriai-ai.com, record it in the public log,
                                                   and check the signed receipt here (the input is sent)
+  yoriai measure ... --publish                    the same, and publish the answer (never the input) with a badge for
+                                                  a README; the publication is checked against the log
   yoriai measure ... --out ANSWER.json            also write the answer to a file
+  yoriai published INDEX [--live BASE]            check a published answer against the live log (LOG.md, section 9)
+  yoriai compare BEFORE.json AFTER.json           two answers side by side, for a panel measured again
+  yoriai select INPUT.json                        which judges to keep (yoriai-select-v1): INPUT has votes and gold
   yoriai verify-receipt ANSWER.json [--request REQUEST.json]
                                                   check a receipt of the public log (the repository's own checker)
   yoriai verify-witness RECORD.json [--request REQUEST.json] [--live]
@@ -55,16 +60,43 @@ def _input(path, opts):
 
 
 def cmd_measure(argv):
-    pos, opts = _opts(argv, flags=("--receipt",))
+    pos, opts = _opts(argv, flags=("--receipt", "--publish"))
     if len(pos) != 1:
         print(__doc__.strip())
         return 2
-    answer = yoriai.measure(_input(pos[0], opts), receipt=bool(opts.get("--receipt")), base=opts.get("--base", yoriai.BASE))
+    answer = yoriai.measure(_input(pos[0], opts), receipt=bool(opts.get("--receipt")), base=opts.get("--base", yoriai.BASE),
+                            publish=bool(opts.get("--publish")))
     text = json.dumps(answer, ensure_ascii=False, indent=2)
     if "--out" in opts:
         with open(opts["--out"], "w", encoding="utf-8") as f:
             f.write(text + "\n")
     print(text)
+    return 1 if "error" in answer else 0
+
+
+def cmd_compare(argv):
+    pos, opts = _opts(argv)
+    if len(pos) != 2:
+        print(__doc__.strip())
+        return 2
+    before, after = (json.load(open(p, encoding="utf-8")) for p in pos)
+    c = yoriai.compare(before, after)
+    width = max(len(r["name"]) for r in c["rows"])
+    print("%-*s  %10s  %10s  %8s" % (width, "", "before", "after", "change"))
+    for r in c["rows"]:
+        print("%-*s  %10s  %10s  %8s" % (width, r["name"], r["before"], r["after"], r["change"]))
+    print("same questions: %s; same number of voters: %s" % ("yes" if c["same_questions"] else "no", "yes" if c["same_voters"] else "no"))
+    return 0
+
+
+def cmd_select(argv):
+    pos, opts = _opts(argv)
+    if len(pos) != 1:
+        print(__doc__.strip())
+        return 2
+    with open(pos[0], encoding="utf-8") as f:
+        answer = yoriai.select(json.load(f))
+    print(json.dumps(answer, ensure_ascii=False, indent=2))
     return 1 if "error" in answer else 0
 
 
@@ -74,6 +106,12 @@ def main(argv=None):
     try:
         if cmd == "measure":
             return cmd_measure(rest)
+        if cmd == "published" and rest:
+            return yoriai._ref("yoriai_log").cmd_published(rest)
+        if cmd == "compare":
+            return cmd_compare(rest)
+        if cmd == "select":
+            return cmd_select(rest)
         if cmd == "verify-receipt" and rest:
             return yoriai._ref("yoriai_log").cmd_verify(rest)
         if cmd == "verify-witness" and rest:

@@ -5,15 +5,18 @@
 //
 // measure() is offline: the reference implementation in this package, the very file that serves yoriai-ai.com.
 // measureWithReceipt() sends the input to https://yoriai-ai.com, which records it in the public measurement log
-// (yoriai-log-v1), and checks the signed receipt here, the answer computed again included.
+// (yoriai-log-v1), and checks the signed receipt here, the answer computed again included; with publish: true the
+// answer (never the input) is also published with a badge for a README, and checked against the log.
+// select() says which judges to keep (yoriai-select-v1).
 // The files under ref/ are the repository's own, byte for byte, at the commit ref/VENDORED.json names.
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { measure, VERSION } from "./ref/js/measure.js";
 import * as log from "./ref/js/log.js";
 import * as witness from "./ref/js/witness.js";
+import { select, SELECT_V1 } from "./ref/js/select.js";
 
-export { measure, VERSION, log, witness };
+export { measure, VERSION, log, witness, select, SELECT_V1 };
 export const SPEC = "yoriai-measure-v2";
 export const BASE = "https://yoriai-ai.com";
 
@@ -33,10 +36,28 @@ export async function verifyReceipt(receipt, { request = null, answer = null, ke
   return rows.map((r) => (Array.isArray(r) ? { check: r[0], ok: !!r[1], why: r[2] } : r));
 }
 
-/** Measures at base/measure with a receipt from the public log, and checks the receipt here.
+/** A published answer (LOG.md, section 9): base/log/published/<index>, checked against base's log with the pinned key
+ * (the entry in a signed head of the log as it stood just after it, and the answer and salt the entry committed to).
+ * Returns { publication, checks: [{ check, ok, why }] }. */
+export async function published(index, { base = BASE, key = null } = {}) {
+  const b = base.replace(/\/$/, ""), i = Number(index);
+  const get = async (url) => {
+    const res = await fetch(url, { headers: { accept: "application/json", "user-agent": "yoriai-js/" + VERSION } });
+    const text = await res.text();
+    if (!res.ok) throw new Error(`HTTP ${res.status} from ${url}: ${text.slice(0, 300)}`);
+    return JSON.parse(text);
+  };
+  const pub = await get(`${b}/log/published/${i}`), proof = await get(`${b}/log/proof/${i}?size=${i + 1}`);
+  const rows = await log.checkPublication(pub, proof, { key: key ?? pinnedKey() });
+  return { publication: pub, checks: rows.map(([check, ok, why]) => ({ check, ok, why })) };
+}
+
+/** Measures at base/measure with a receipt from the public log, and checks the receipt here. publish: true also
+ * publishes the answer (never the input) with a badge for a README and checks the publication; the receipt's salt then
+ * becomes public, so a small vote table could be found by trying every table, and a publication cannot be withdrawn.
  * Throws when any check fails; returns the answer (with its receipt). */
-export async function measureWithReceipt(args, { base = BASE } = {}) {
-  const body = { ...args, receipt: true };
+export async function measureWithReceipt(args, { base = BASE, publish = false } = {}) {
+  const body = { ...args, receipt: true, ...(publish ? { publish: true } : {}) };
   const res = await fetch(base.replace(/\/$/, "") + "/measure", {
     method: "POST",
     headers: { "content-type": "application/json", accept: "application/json", "user-agent": "yoriai-js/" + VERSION },
@@ -47,6 +68,14 @@ export async function measureWithReceipt(args, { base = BASE } = {}) {
   if (!answer.receipt || typeof answer.receipt !== "object") throw new Error("the service answered without a receipt");
   const failed = (await verifyReceipt(answer.receipt, { request: body, answer })).filter((c) => !c.ok);
   if (failed.length) throw new Error("the receipt does not check: " + failed.map((c) => `${c.check} (${c.why})`).join("; "));
+  if (publish) {
+    const pb = answer.receipt.published;
+    if (!pb || !pb.page) throw new Error("the service did not publish the answer: " + ((pb && pb.error) || "no publication in the receipt"));
+    const got = await published(answer.receipt.index, { base });
+    const bad = got.checks.filter((c) => !c.ok);
+    if (bad.length) throw new Error("the publication does not check: " + bad.map((c) => `${c.check} (${c.why})`).join("; "));
+    if (got.publication.salt !== answer.receipt.salt) throw new Error(`the publication at entry ${answer.receipt.index} is not this receipt's`);
+  }
   return answer;
 }
 

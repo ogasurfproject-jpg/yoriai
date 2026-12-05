@@ -16,15 +16,15 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPOSITORY = "https://github.com/ogasurfproject-jpg/yoriai"
-COMMON = ["log/key.json", "witness/attestors.json", "SPEC.md", "LOG.md", "WITNESS.md", "LICENSE",
-          "vectors/measure-v2.json", "vectors/log-v1.json", "vectors/witness-v1.json"]
+COMMON = ["log/key.json", "witness/attestors.json", "SPEC.md", "LOG.md", "WITNESS.md", "SELECT.md", "LICENSE",
+          "vectors/measure-v2.json", "vectors/log-v1.json", "vectors/witness-v1.json", "vectors/select-v1.json"]
 PYTHON = (sorted("python/" + os.path.basename(p) for p in glob.glob(os.path.join(ROOT, "python", "*.py")))
-          + ["vectors/check_python.py", "vectors/check_log_python.py", "vectors/check_witness_python.py"]
+          + ["vectors/check_python.py", "vectors/check_log_python.py", "vectors/check_witness_python.py", "vectors/check_select_python.py"]
           + sorted(os.path.relpath(p, ROOT).replace(os.sep, "/")
                    for p in glob.glob(os.path.join(ROOT, "records", "witnessed-council-20261204", "**", "*"), recursive=True)
                    if os.path.isfile(p)))
-NPM = ["js/measure.js", "js/log.js", "js/witness.js", "js/package.json",
-       "vectors/check_js.mjs", "vectors/check_log_js.mjs", "vectors/check_witness_js.mjs"]
+NPM = ["js/measure.js", "js/log.js", "js/witness.js", "js/select.js", "js/package.json",
+       "vectors/check_js.mjs", "vectors/check_log_js.mjs", "vectors/check_witness_js.mjs", "vectors/check_select_js.mjs"]
 
 
 def git(*args):

@@ -8,7 +8,9 @@
 measure() is offline: it runs the reference implementation of yoriai-measure-v2 that ships in this package and
 sends nothing anywhere. measure(..., receipt=True) asks https://yoriai-ai.com to measure the same input and record
 it in the public measurement log (yoriai-log-v1), then checks the signed receipt here, including that the answer is
-what this package computes; the input leaves your machine only in that case.
+what this package computes; the input leaves your machine only in that case. measure(..., publish=True) also
+publishes the answer (never the input) with a badge for a README, and checks the publication against the log.
+compare() puts two answers side by side, for a panel measured again a month later; select() says which judges to keep.
 
 The files under yoriai/_repo are the repository's own (https://github.com/ogasurfproject-jpg/yoriai), byte for
 byte, at the commit _repo/VENDORED.json names; `python -m yoriai provenance` checks every SHA-256, and
@@ -24,11 +26,11 @@ import sys
 import urllib.error
 import urllib.request
 
-__version__ = "0.16.1"
+__version__ = "0.16.2"
 SPEC = "yoriai-measure-v2"
 BASE = "https://yoriai-ai.com"
-__all__ = ["measure", "verify_receipt", "verify_witness", "votes_from_rows", "read_rows", "selftest", "provenance",
-           "REPO", "SPEC", "BASE", "__version__"]
+__all__ = ["measure", "published", "compare", "select", "verify_receipt", "verify_witness", "votes_from_rows", "read_rows",
+           "selftest", "provenance", "REPO", "SPEC", "BASE", "__version__"]
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 # Installed: the vendored copy beside this file. From a checkout of the repository: the repository itself.
@@ -45,17 +47,24 @@ def _ref(name):
     return importlib.import_module(name)
 
 
-def measure(args, receipt=False, base=BASE, timeout=120):
+def measure(args, receipt=False, base=BASE, timeout=120, publish=False):
     """The answer of yoriai-measure-v2 for args (the JSON the service takes: votes, and optionally options,
     abstain_labels, seed, gold, reference, witnesses). An answer with an "error" key is a refusal.
 
     receipt=True: the same input goes to base/measure, the answer comes back with a signed receipt from the
     public log, and the receipt is checked here (signature, leaf, inclusion in the signed head, the input and
-    answer it commits to, and the answer computed again). Raises RuntimeError when any check fails."""
-    if not receipt:
+    answer it commits to, and the answer computed again). Raises RuntimeError when any check fails.
+
+    publish=True (implies receipt): the answer, never the input, is also published at base/log/published/<index>
+    with a badge for a README (LOG.md, section 9), and the publication is checked here against the log. The
+    receipt's salt becomes public with it, so a small vote table could be found by trying every table; a
+    publication cannot be withdrawn. receipt["published"] then gives the page, the badge and its Markdown."""
+    if not (receipt or publish):
         return _ref("yoriai_measure").measure(args)
     body = dict(args)
     body["receipt"] = True
+    if publish:
+        body["publish"] = True
     answer = _post(base.rstrip("/") + "/measure", body, timeout)
     if "error" in answer:
         return answer
@@ -65,7 +74,89 @@ def measure(args, receipt=False, base=BASE, timeout=120):
     failed = [c for c in verify_receipt(rec, request=body, answer=answer) if not c["ok"]]
     if failed:
         raise RuntimeError("the receipt does not check: " + "; ".join("%s (%s)" % (c["check"], c["why"]) for c in failed))
+    if publish:
+        pb = rec.get("published") if isinstance(rec.get("published"), dict) else {}
+        if "page" not in pb:
+            raise RuntimeError("the service did not publish the answer: %s" % pb.get("error", "no publication in the receipt"))
+        got = published(rec["index"], base=base, timeout=timeout)
+        failed = [c for c in got["checks"] if not c["ok"]]
+        if failed:
+            raise RuntimeError("the publication does not check: " + "; ".join("%s (%s)" % (c["check"], c["why"]) for c in failed))
+        if got["publication"].get("salt") != rec.get("salt"):
+            raise RuntimeError("the publication at entry %s is not this receipt's" % rec["index"])
     return answer
+
+
+def published(index, base=BASE, key=None, timeout=60):
+    """A published answer (LOG.md, section 9): base/log/published/<index>, checked against base's log with the log key
+    pinned in this package (or key): the entry is the one in a signed head of the log as it stood just after it, and
+    the answer and the salt are the ones the entry committed to. Returns {"publication": ..., "checks": [{"check",
+    "ok", "why"}]}. python/yoriai_log.py published also checks that the log only grew since, and the anchor."""
+    yl = _ref("yoriai_log")
+    i, b = int(index), base.rstrip("/")
+    pub = _get("%s/log/published/%d" % (b, i), timeout)
+    proof = _get("%s/log/proof/%d?size=%d" % (b, i, i + 1), timeout)
+    rows = yl.check_publication(pub, proof, key or yl._pinned_key())
+    return {"publication": pub, "checks": [{"check": n, "ok": ok, "why": why} for n, ok, why in rows]}
+
+
+def select(args):
+    """Which judges to keep (yoriai-select-v1, SELECT.md), offline: args = {"votes": ..., "gold": ..., and optionally
+    "options", "abstain_labels"}. An answer with an "error" key is a refusal."""
+    return _ref("yoriai_select").select(args)
+
+
+def _position(a):
+    """Where an answer's effective voters stand against its item baseline: below, within or above its 95% range."""
+    b = a.get("item_baseline") if isinstance(a.get("item_baseline"), dict) else None
+    try:
+        ev, lo, hi = float(a["effective_voters"]), float(b["p2_5"]), float(b["p97_5"])
+    except (TypeError, KeyError, ValueError):
+        return None
+    return "below" if ev < lo else "above" if ev > hi else "within"
+
+
+def _num(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def compare(before, after):
+    """Two answers of yoriai-measure-v2 side by side, for a panel measured again (a month later, say). Returns
+    {"same_questions": whether both tallied the same question ids, "same_voters": whether both had as many voters,
+    "change": effective voters after minus before (None when either is missing), "rows": [{"name", "before",
+    "after", "change"}]}. Effective voters depend on the questions, so a change between different questions says
+    less than one between the same questions."""
+    def row(name, b, a, diff=True):
+        nb, na = _num(b), _num(a)
+        whole = isinstance(b, int) and isinstance(a, int) and not isinstance(b, bool) and not isinstance(a, bool)
+        ch = ("%+d" % (a - b) if whole else "%+.3f" % (na - nb)) if diff and nb is not None and na is not None else ""
+        return {"name": name, "before": "" if b is None else str(b), "after": "" if a is None else str(a), "change": ch}
+    gb = before.get("gold") if isinstance(before.get("gold"), dict) else {}
+    ga = after.get("gold") if isinstance(after.get("gold"), dict) else {}
+    jb = before.get("joint_errors") if isinstance(before.get("joint_errors"), dict) else {}
+    ja = after.get("joint_errors") if isinstance(after.get("joint_errors"), dict) else {}
+    rb = ((before.get("reference") or {}).get("people") or {}) if isinstance(before.get("reference"), dict) else {}
+    ra = ((after.get("reference") or {}).get("people") or {}) if isinstance(after.get("reference"), dict) else {}
+    rows = [row("effective voters", before.get("effective_voters"), after.get("effective_voters")),
+            row("against the item baseline", _position(before), _position(after), diff=False),
+            row("voters", before.get("voters"), after.get("voters"), diff=False),
+            row("questions", before.get("questions"), after.get("questions"), diff=False)]
+    if gb or ga:
+        rows += [row("majority accuracy", gb.get("majority_accuracy"), ga.get("majority_accuracy")),
+                 row("Kish effective number", gb.get("kish_effective_voters"), ga.get("kish_effective_voters"))]
+    if jb or ja:
+        rows.append(row("questions every voter got wrong", jb.get("all_wrong"), ja.get("all_wrong")))
+    if rb or ra:
+        rows.append(row("people equivalent", rb.get("people_equivalent"), ra.get("people_equivalent")))
+    eb, ea = _num(before.get("effective_voters")), _num(after.get("effective_voters"))
+    tb = before.get("tally") if isinstance(before.get("tally"), dict) else None
+    ta = after.get("tally") if isinstance(after.get("tally"), dict) else None
+    return {"same_questions": tb is not None and ta is not None and sorted(tb) == sorted(ta),
+            "same_voters": before.get("voters") == after.get("voters"),
+            "change": None if eb is None or ea is None else round(ea - eb, 3), "rows": rows}
 
 
 def verify_receipt(receipt, request=None, answer=None, key=None):
@@ -139,6 +230,15 @@ def provenance():
             bad.append(rel)
     return {"commit": doc["commit"], "repository": doc["repository"], "files": len(doc["files"]),
             "mismatched": bad, "missing": missing}
+
+
+def _get(url, timeout):
+    req = urllib.request.Request(url, headers={"accept": "application/json", "user-agent": "yoriai-python/" + __version__})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        raise RuntimeError("HTTP %d from %s: %s" % (e.code, url, e.read().decode("utf-8", "replace")[:300]))
 
 
 def _post(url, body, timeout):

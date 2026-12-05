@@ -3,7 +3,9 @@
 const USAGE = `yoriai measure INPUT.json                     the answer, offline (INPUT is the JSON the service takes)
 yoriai measure VOTES.csv [--gold GOLD.csv]    long format, one judgement per row: voter,question,label (GOLD: question,label)
 yoriai measure ... --receipt                  measure at https://yoriai-ai.com, record it in the public log, check the receipt here
+yoriai measure ... --publish                  the same, and publish the answer (never the input) with a badge; checked here
 yoriai measure ... --out ANSWER.json          also write the answer to a file
+yoriai published INDEX [--base URL]           check a published answer against the live log (LOG.md, section 9)
 yoriai verify-receipt ANSWER.json [--request REQUEST.json]   check a receipt of the public log
 yoriai selftest                               the repository's conformance checkers, on this package's files
 yoriai provenance                             the commit the files come from, and every SHA-256 checked
@@ -67,14 +69,22 @@ function input(path, o) {
 async function main(argv) {
   const [cmd, ...rest] = argv;
   if (cmd === "measure") {
-    const [pos, o] = opts(rest, ["--receipt"]);
+    const [pos, o] = opts(rest, ["--receipt", "--publish"]);
     if (pos.length !== 1) { console.log(USAGE); return 2; }
     const args = input(pos[0], o);
-    const answer = o["--receipt"] ? await Y.measureWithReceipt(args, { base: o["--base"] ?? Y.BASE }) : Y.measure(args);
+    const answer = o["--receipt"] || o["--publish"] ? await Y.measureWithReceipt(args, { base: o["--base"] ?? Y.BASE, publish: !!o["--publish"] }) : Y.measure(args);
     const text = JSON.stringify(answer, null, 2);
     if (o["--out"]) writeFileSync(o["--out"], text + "\n");
     console.log(text);
     return answer.error ? 1 : 0;
+  }
+  if (cmd === "published" && rest.length) {
+    const [pos, o] = opts(rest);
+    const got = await Y.published(pos[0], { base: o["--base"] ?? Y.BASE });
+    for (const c of got.checks) console.log(`${c.check}: ${c.why}`);
+    const ok = got.checks.every((c) => c.ok);
+    console.log(ok ? "PUBLICATION_VERIFIED" : "PUBLICATION_FAILED " + got.checks.filter((c) => !c.ok).map((c) => c.check).join(", "));
+    return ok ? 0 : 1;
   }
   if (cmd === "verify-receipt" && rest.length) {
     const [pos, o] = opts(rest);
