@@ -26,3 +26,5 @@ jobs:
         run: python3 python/yoriai_compare.py check --out records/compare-chaosnli-mnli-60-std
       - name: The questions of every issue keep their preregistered SHA-256
         run: python3 index/check_prereg.py
+      - name: Grounding 60 recomputes every preregistered number from its signed record
+        run: python3 datasets/grounding-60-en/compute.py --check
