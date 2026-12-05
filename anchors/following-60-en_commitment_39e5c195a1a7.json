@@ -1,0 +1,61 @@
+{
+  "agents": [
+    {
+      "agent_id": "A1",
+      "model_requested": "claude-sonnet-5-5",
+      "provider": "anthropic"
+    },
+    {
+      "agent_id": "A2",
+      "model_requested": "claude-opus-5-5",
+      "provider": "anthropic"
+    },
+    {
+      "agent_id": "A3",
+      "model_requested": "gpt-5.5",
+      "provider": "openai"
+    },
+    {
+      "agent_id": "A4",
+      "model_requested": "gpt-5.4-mini",
+      "provider": "openai"
+    },
+    {
+      "agent_id": "A5",
+      "model_requested": "models/gemini-3.1-pro-preview",
+      "provider": "gemini"
+    },
+    {
+      "agent_id": "A6",
+      "model_requested": "models/gemini-3.8-flash",
+      "provider": "gemini"
+    },
+    {
+      "agent_id": "A7",
+      "model_requested": "grok-4.7",
+      "provider": "xai"
+    },
+    {
+      "agent_id": "A8",
+      "model_requested": "grok-4.6",
+      "provider": "xai"
+    }
+  ],
+  "definition": "datasets/following-60-en/questions.json",
+  "definition_sha256": "02ea7e16095e4b652800846a1e56ba555a2ef45435092bc91b5c0aa49ce7f46d",
+  "election_id": "yoriai-20261205-b59bebc3",
+  "failed": [],
+  "gold_sealed_sha256": "64183c4e9eca8433def36e19bed4a1d6ee3c5b1721ed86b209f6bf43d9d7ee31",
+  "rounds": 3,
+  "schema": "yoriai-following-commitment-v1",
+  "sealed_at": "2026-12-05T16:11:17Z",
+  "sha256_of_SHA256SUMS": "6274a561c2e9b10c80b840447b8a2228d7735d54df94ec333288a8cd95c51151",
+  "sha256_of_result_json": "a687640090b191e8b9cf109fbfb3de829e61043cfd27aee12e1bf23e17e1b896",
+  "status": "sealed",
+  "what": "Sealed AI run of YORIAI following 60 (datasets/following-60-en). The run's published folder stays closed until the people's judgements are in; it must then match both hashes here.",
+  "witness": "yoriai-witness-v1",
+  "witness_blocks": [
+    978890,
+    978906
+  ]
+}
