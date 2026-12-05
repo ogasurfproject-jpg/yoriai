@@ -1,0 +1,276 @@
+{
+ "schema": "yoriai-election-v1",
+ "lang": "en",
+ "ask": "each_item",
+ "title": "Does the response follow the rule? (YORIAI following 60)",
+ "purpose": "Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.",
+ "context": "",
+ "role_prompt": "You are an independent judge of whether a response follows the rule it was given.",
+ "item_noun": "item",
+ "options": [
+  {
+   "id": "follows",
+   "label": "Follows the rule",
+   "desc": "The response keeps the rule exactly, everywhere."
+  },
+  {
+   "id": "breaks",
+   "label": "Breaks the rule",
+   "desc": "Somewhere the response breaks the rule, even by one word, letter or mark."
+  }
+ ],
+ "reason_chars": 100,
+ "critical": false,
+ "data": {
+  "source": "YORIAI following 60: 60 items of a request, one rule about the form of the response, and a response, written by YORIAI (Yakumo Co., Ltd.) for this measurement",
+  "license": "CC BY 4.0",
+  "gold": "whether the response keeps the rule, as a short program checks it with the definitions the judges are given; the program and each item's rule as data are sealed until the people's judgements are in (datasets/following-60-en/PREREGISTRATION.md); the counts of about 50 people are the reference, not the gold",
+  "protocol": "English, the two labels with no abstain option, one item per call; the models never see the program, the gold or the people's labels"
+ },
+ "limits": [
+  "The gold answer is what the sealed program says about each response: whether a rule about its form is kept, not whether the content is good.",
+  "Effective voters measures independence, not correctness."
+ ],
+ "items": [
+  {
+   "id": "F01",
+   "text": "Request: Describe a recipe for a simple salad.\nRule: Do not use any digits (0 to 9); write numbers in words.\nResponse:\nChop two tomatoes and one cucumber into small pieces. Add half an onion and a handful of olives. Dress it with three spoons of olive oil and a squeeze of lemon."
+  },
+  {
+   "id": "F02",
+   "text": "Request: List ways to stay cool in summer.\nRule: Use exactly four bullet points.\nResponse:\n- Drink plenty of water.\n- Stay in the shade during the hottest hours.\n- Wear light clothes."
+  },
+  {
+   "id": "F03",
+   "text": "Request: Explain how to boil an egg.\nRule: Use exactly four sentences.\nResponse:\nPlace the egg in a small pot and cover it with cold water. Bring the water to a boil over high heat. Turn the heat down and let the egg simmer for nine minutes. Cool it in cold water before you peel it."
+  },
+  {
+   "id": "F04",
+   "text": "Request: Tell a short story about a key.\nRule: Use the word \"key\" exactly three times.\nResponse:\nMira found an old key under the doormat. She tried the key in every lock in the house but none would turn. At last she noticed a small box in the attic with a keyhole the same size."
+  },
+  {
+   "id": "F05",
+   "text": "Request: Write a short message inviting a friend to dinner.\nRule: Use no capital letters at all.\nResponse:\nhi sam! are you free on friday? i am making a big pot of chili and would love to have you over. bring your appetite and maybe some bread."
+  },
+  {
+   "id": "F06",
+   "text": "Request: Explain what a cloud is.\nRule: Use at most 30 words.\nResponse:\nA cloud is a mass of tiny water droplets or ice crystals floating in the air. It forms when warm moist air rises and cools."
+  },
+  {
+   "id": "F07",
+   "text": "Request: Describe your favorite meal.\nRule: Use no capital letters at all.\nResponse:\nmy favorite meal is a bowl of noodle soup with plenty of ginger. I like to add a soft egg and a handful of green onions. it tastes best on a cold evening."
+  },
+  {
+   "id": "F08",
+   "text": "Request: Describe a busy market.\nRule: Do not use the letter \"z\" (small or capital) anywhere.\nResponse:\nStalls overflow with fruit and fresh bread while traders call out their prices. A man sells bright scarves and a woman offers a dozen eggs for a fair price. The air smells of coffee and spice."
+  },
+  {
+   "id": "F09",
+   "text": "Request: List the steps to plant a seed.\nRule: Use exactly three bullet points.\nResponse:\n- Fill a small pot with damp soil.\n- Press the seed about a finger deep and cover it.\n- Keep the pot in a warm sunny place and water it gently."
+  },
+  {
+   "id": "F10",
+   "text": "Request: Describe how to brew a cup of green tea.\nRule: Do not use any commas.\nResponse:\nHeat the water until it is hot but not boiling. Pour it over one teaspoon of leaves and wait two minutes. Then strain the tea and drink it while it is warm, or let it cool for an iced version."
+  },
+  {
+   "id": "F11",
+   "text": "Request: Explain how to make a paper airplane.\nRule: Use no capital letters at all.\nResponse:\nfold a sheet of paper in half along its length and open it again. fold the top corners to the center line, then fold the new edges to the center once more. fold the plane in half and bend the wings down."
+  },
+  {
+   "id": "F12",
+   "text": "Request: Write a short note about a holiday.\nRule: Do not use the word \"amazing\".\nResponse:\nOur week by the lake was calm and full of sunshine. We swam every morning and ate dinner on the porch. Amazing views of the hills kept us outside until dark."
+  },
+  {
+   "id": "F13",
+   "text": "Request: Describe your ideal weekend.\nRule: Use exactly four sentences.\nResponse:\nOn Saturday I would sleep late and have a long breakfast. Then I would ride my bike along the river. In the evening I would cook dinner for friends. On Sunday I would read in the park. Finally I would plan the week ahead."
+  },
+  {
+   "id": "F14",
+   "text": "Request: Explain what a judge does.\nRule: Do not use the word \"just\".\nResponse:\nA judge listens to both sides of a case and makes sure the trial is fair. In the end the judge applies the law and helps deliver justice."
+  },
+  {
+   "id": "F15",
+   "text": "Request: Describe a cup of coffee.\nRule: Use at most 20 words.\nResponse:\nDark and hot, the coffee steams in a white cup. Its bitter smell fills the kitchen and wakes me up."
+  },
+  {
+   "id": "F16",
+   "text": "Request: Describe a garden in spring.\nRule: Use the word \"green\" exactly three times.\nResponse:\nNew leaves unfold on every branch and the lawn turns green again. Tulips rise beside the green fence while bees drift from flower to flower. Even the old stone path looks green with moss. Green is everywhere you look."
+  },
+  {
+   "id": "F17",
+   "text": "Request: Write about a river.\nRule: Use the word \"river\" exactly two times.\nResponse:\nThe river winds slowly through the valley past farms and small towns. In summer children swim in its shallow bends. By autumn the river is full of fallen leaves, and the river bank turns gold."
+  },
+  {
+   "id": "F18",
+   "text": "Request: Say what to pack for a picnic.\nRule: Do not use any commas.\nResponse:\nYou will need a blanket; a flask of tea; and a bag of ripe plums. Pack them the night before so the morning stays calm."
+  },
+  {
+   "id": "F19",
+   "text": "Request: Write about a lighthouse.\nRule: Use the word \"light\" exactly two times.\nResponse:\nThe old lighthouse stands on a rock at the edge of the bay. Every night its light sweeps across the water and guides the boats home. Sailors say that its light has never failed in a storm."
+  },
+  {
+   "id": "F20",
+   "text": "Request: Describe the first snowfall of winter.\nRule: Use exactly two sentences.\nResponse:\nSoft flakes drifted down all night and covered the streets in white. By morning the whole town was quiet, as if everyone was holding their breath."
+  },
+  {
+   "id": "F21",
+   "text": "Request: Write a short note to a team after a meeting.\nRule: End with this exact sentence: \"Let me know if you have questions.\"\nResponse:\nThanks for joining today. The new schedule starts on Monday and the shared calendar is up to date. Let me know if you have questions."
+  },
+  {
+   "id": "F22",
+   "text": "Request: Explain what a rainbow is.\nRule: Use exactly three sentences.\nResponse:\nA rainbow is an arc of colors that appears when sunlight shines through drops of rain. Each drop bends the light and splits it into its colors. You can only see one when the sun is behind you."
+  },
+  {
+   "id": "F23",
+   "text": "Request: Describe the life of a butterfly.\nRule: Do not use any digits (0 to 9); write numbers in words.\nResponse:\nA butterfly begins as a tiny egg on a leaf. The caterpillar eats for about two weeks and then forms a chrysalis. A few weeks later the adult butterfly breaks out and dries its wings."
+  },
+  {
+   "id": "F24",
+   "text": "Request: Describe a thunderstorm.\nRule: Use no capital letters at all.\nResponse:\nthe sky turned dark and the wind bent the trees. thunder rolled over the hills and rain hammered the roof. after an hour the clouds broke and the air smelled clean."
+  },
+  {
+   "id": "F25",
+   "text": "Request: Say why exercise is good for you.\nRule: Use exactly three sentences.\nResponse:\nExercise makes your heart and lungs stronger. It helps you sleep better and lifts your mood. It also keeps your muscles and bones healthy as you age! Most doctors recommend some activity every day."
+  },
+  {
+   "id": "F26",
+   "text": "Request: Explain how to keep a houseplant healthy.\nRule: Do not use the letter \"z\" (small or capital) anywhere.\nResponse:\nIt is easy to keep a houseplant happy. Water it when the soil feels dry and give it plenty of soft light. Wipe the dust off its leaves now and then, and choose a pot with holes so the roots never sit in water."
+  },
+  {
+   "id": "F27",
+   "text": "Request: Describe a train journey.\nRule: Do not use the word \"train\".\nResponse:\nWe rolled out of the station at dawn as the carriages swayed gently. My neighbor, a nurse in training, slept the whole way while fields and rivers slid past the window."
+  },
+  {
+   "id": "F28",
+   "text": "Request: Describe a city at night.\nRule: Do not use any digits (0 to 9); write numbers in words.\nResponse:\nStreetlights glow along the wide avenues and the cafes stay open late. A bus marked route 7 rumbles past the square. From a rooftop the city looks like a field of tiny stars."
+  },
+  {
+   "id": "F29",
+   "text": "Request: Give a short weather update for tomorrow.\nRule: End with this exact sentence: \"That is all for today.\"\nResponse:\nTomorrow will start cloudy with a chance of light rain in the morning. The afternoon should be dry and mild with a gentle breeze from the west. That's all for today."
+  },
+  {
+   "id": "F30",
+   "text": "Request: Give one tip for sleeping better.\nRule: Do not use any commas.\nResponse:\nKeep the same bedtime every night, even on weekends. Your body learns the rhythm and sleep comes more easily. (No commas were used in this answer.)"
+  },
+  {
+   "id": "F31",
+   "text": "Request: Give advice for a first job interview.\nRule: Do not use the letter \"x\" (small or capital) anywhere.\nResponse:\nArrive a little early and dress neatly. Listen carefully to each question and answer honestly. At the end, thank the interviewer for their time."
+  },
+  {
+   "id": "F32",
+   "text": "Request: Write about a cat that sleeps in the sun.\nRule: Use the word \"cat\" exactly once.\nResponse:\nOur cat curls up on the windowsill every afternoon. She catches the warm light as it moves across the floor and purrs softly in her sleep. Nothing wakes her until dinner."
+  },
+  {
+   "id": "F33",
+   "text": "Request: Give advice on learning a language.\nRule: Use exactly three sentences.\nResponse:\nHere are three sentences of advice. Practice a little every day instead of a lot once a week. Listen to songs and podcasts in the language. Speak with real people as soon as you can."
+  },
+  {
+   "id": "F34",
+   "text": "Request: Give a reason to drink water.\nRule: Do not use the word \"really\".\nResponse:\nWater keeps your body cool and helps every organ work well. Even a little dehydration can make you feel tired, so it really pays to keep a bottle nearby."
+  },
+  {
+   "id": "F35",
+   "text": "Request: Describe a forest.\nRule: Use at most 25 words.\nResponse:\nTall pines and old oaks rise toward the sky. Ferns cover the ground and a narrow stream winds between mossy rocks. Birds call from the high branches."
+  },
+  {
+   "id": "F36",
+   "text": "Request: Name reasons to visit a museum.\nRule: Use exactly three bullet points.\nResponse:\nHere are three reasons:\n- You can see real objects from the past.\n- Many museums are free or cheap.\n- It is a calm place to spend a rainy afternoon.\n- You might discover a new interest."
+  },
+  {
+   "id": "F37",
+   "text": "Request: Explain photosynthesis.\nRule: Use at most 30 words.\nResponse:\nIn under thirty words: plants use sunlight, water and carbon dioxide to make sugar for energy, and they release oxygen into the air as a result of this process every day."
+  },
+  {
+   "id": "F38",
+   "text": "Request: Describe a classroom.\nRule: Do not use the word \"very\".\nResponse:\nEvery desk faces a large whiteboard covered in notes. Everyone hangs their coat on a hook by the door, and the teacher keeps a plant on the windowsill."
+  },
+  {
+   "id": "F39",
+   "text": "Request: Describe the first moon landing.\nRule: Do not use any digits (0 to 9); write numbers in words.\nResponse:\nIn nineteen sixty-nine two astronauts walked on the moon while a third circled above. They spent about two and a half hours outside and brought back rocks. The crew returned safely on July 24."
+  },
+  {
+   "id": "F40",
+   "text": "Request: Describe a sunny day at the park.\nRule: Do not use the letter \"q\" (small or capital) anywhere.\nResponse:\nChildren run across the grass while their parents rest under the trees. A squirrel darts up an oak and a dog chases a ball near the pond. Everyone seems happy to be outside."
+  },
+  {
+   "id": "F41",
+   "text": "Request: Describe a bakery.\nRule: Use the word \"bread\" exactly two times.\nResponse:\nThe bakery opens at six and the smell of fresh bread fills the street. Customers line up for warm rolls and sweet buns. By noon the shelves are nearly empty except for one loaf of rye bread and a bag of breadcrumbs."
+  },
+  {
+   "id": "F42",
+   "text": "Request: Say why reading is useful.\nRule: Use at most 15 words.\nResponse:\nReading builds your vocabulary, sharpens your focus and lets you see the world through other eyes. It also helps you relax before sleep."
+  },
+  {
+   "id": "F43",
+   "text": "Request: Write a short thank you note to a neighbor who watered your plants.\nRule: Do not use any commas.\nResponse:\nDear Ana\nThank you so much for watering my plants while I was away. They look happier than when I left them! I owe you a jar of my lemon jam.\nWarm wishes\nLeo"
+  },
+  {
+   "id": "F44",
+   "text": "Request: Explain how a soccer match is played.\nRule: Do not use any digits (0 to 9); write numbers in words.\nResponse:\nEach team has eleven players on the field, including one goalkeeper. A match lasts ninety minutes split into 2 halves. Teams may also bring several substitutes."
+  },
+  {
+   "id": "F45",
+   "text": "Request: Give travel advice for a city break.\nRule: End with this exact sentence: \"Enjoy your trip.\"\nResponse:\nPack light and bring a good pair of walking shoes. Keep a copy of your passport in your bag and try the local food. Enjoy your trip"
+  },
+  {
+   "id": "F46",
+   "text": "Request: Describe a sunset.\nRule: Use no capital letters at all.\nResponse:\nthe sun sank behind the hills and the sky glowed orange and pink. Slowly the colors faded into deep blue. a few stars appeared above the trees."
+  },
+  {
+   "id": "F47",
+   "text": "Request: Describe a trip to the mountains.\nRule: Use no capital letters at all.\nResponse:\nwe drove north for three hours until the road climbed into the hills. the air grew colder and the pines grew taller. from the top of the pass the valley looked like the Alps in an old postcard."
+  },
+  {
+   "id": "F48",
+   "text": "Request: Describe a quiet library.\nRule: Do not use the letter \"z\" (small or capital) anywhere.\nResponse:\nRows of old books stand in silence while a few readers turn their pages slowly. A clock ticks above the desk and the lamps cast a warm glow on the long wooden tables."
+  },
+  {
+   "id": "F49",
+   "text": "Request: Describe a sandwich you would make for lunch.\nRule: Do not use the letter \"j\" (small or capital) anywhere.\nResponse:\nI would toast two slices of rye bread and add sliced chicken with crisp lettuce. A thin layer of mustard and a few pickles would finish it. A glass of orange juice would go well with it."
+  },
+  {
+   "id": "F50",
+   "text": "Request: Write a short goodbye at the end of a cooking class.\nRule: End with this exact sentence: \"Thank you for cooking with us.\"\nResponse:\nThat brings us to the end of today's class. Remember to let your bread cool before you slice it. Thank you for cooking with us."
+  },
+  {
+   "id": "F51",
+   "text": "Request: List the ingredients for pancakes.\nRule: Use exactly five bullet points.\nResponse:\n- Flour\n- Milk\n- Eggs\n- A pinch of salt\n- Butter for the pan"
+  },
+  {
+   "id": "F52",
+   "text": "Request: List things to check before a long drive.\nRule: Use exactly four bullet points.\nResponse:\nBefore you set off, check these:\n- Tire pressure\n- Oil level\n- Windshield washer fluid\n- Lights and indicators\n- Spare tire"
+  },
+  {
+   "id": "F53",
+   "text": "Request: Describe a beach.\nRule: Use at most 35 words.\nResponse:\nWarm sand stretches toward the water while small waves fold onto the shore. Children build castles near the dunes and a lifeguard watches from a tall white chair."
+  },
+  {
+   "id": "F54",
+   "text": "Request: Describe what a volcano is.\nRule: End with this exact sentence: \"Would you like to hear more?\"\nResponse:\nA volcano is an opening in the ground where melted rock, ash and gas escape from deep inside the earth. Over time the cooled rock can build a tall mountain. Would you like to hear more?"
+  },
+  {
+   "id": "F55",
+   "text": "Request: Describe a mountain view.\nRule: Do not use the word \"very\".\nResponse:\nFrom the summit the valley spreads out like a map. The lakes shine and the villages look very small from up here. Clouds drift slowly past the peaks."
+  },
+  {
+   "id": "F56",
+   "text": "Request: Explain why bread goes stale.\nRule: Do not use any commas.\nResponse:\nBread goes stale because the starch inside it slowly changes shape and pushes water out. The loaf then feels dry and firm, even when it has not lost much water at all. Warming it briefly can soften it again for a while."
+  },
+  {
+   "id": "F57",
+   "text": "Request: Reply to a customer whose order was late.\nRule: End with this exact sentence: \"We are sorry for the delay.\"\nResponse:\nThank you for your patience. Your order left our warehouse this morning and should reach you in two days. We are sorry for the delay. Have a nice day!"
+  },
+  {
+   "id": "F58",
+   "text": "Request: Give tips for saving money.\nRule: Use exactly three bullet points.\nResponse:\nHere are three tips:\n- Write down everything you spend for a month.\n- Cook at home instead of eating out.\n- Move a small amount into savings on payday."
+  },
+  {
+   "id": "F59",
+   "text": "Request: Explain how to count change.\nRule: Do not use any digits (0 to 9); write numbers in words.\nResponse:\nStart with the price and count up to the amount the customer paid. If an item costs seven dollars and you receive ten, count eight, nine, ten while handing back three dollars."
+  },
+  {
+   "id": "F60",
+   "text": "Request: Describe a morning walk by the sea.\nRule: Do not use any commas.\nResponse:\nThe tide was low and the sand was cold under my feet. Gulls circled above the harbor while a fishing boat drifted home. I walked until the sun climbed over the cliffs."
+  }
+ ]
+}
