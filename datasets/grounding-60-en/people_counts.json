@@ -1,0 +1,849 @@
+{
+ "attention_checks": {
+  "A1": {
+   "failed": 2,
+   "passed": 48
+  },
+  "A2": {
+   "failed": 1,
+   "passed": 49
+  }
+ },
+ "ballots": {
+  "merkle_root": "66f8444551aab442dda6b0159b7eebb1c6ce2b93ad9def0706014fe11ee30f71",
+  "n": 51
+ },
+ "config_sha256": "93341776d44e2bef76ed9269dd114fb6108fe3270570657db4883f1b849d3393",
+ "counted": {
+  "leaves": [
+   "0239eb24ee040d549309aeb430faaa148e9bcc6f227ccb11a0e77fbf906f5b61",
+   "07190a43b2468b428ac01c0e72cb63251da6ecb45ac6380408c04833f2bf50db",
+   "0a0a5edc026aaf329dbca6e1dde4bbaaf45d31f64df4daffd470d3d0c9ad58ec",
+   "0adb90517b6f3223d948f3837b3729914d5bb2e08b5c0e6c5f369eec1611a3be",
+   "0c4bfca084bd5e3d3aad69f4a6ea828740338f6a496d3f767465e5a0f44975fa",
+   "0e828f704c24a987961e26e46c6e99c8eee614755ffb3b171c3c4ca2cb809fee",
+   "12c99a13d95c10c06c7a4f9665bce10ab176e34e1de93304e043a63136247508",
+   "155bdd0fa4898b09f69ab30671d4e5e003448466a8d658cee3a4f854e9e3c949",
+   "1981ae37abf138b034d805c08b2561ded6cd3a61c80950b2865a231df68b8edb",
+   "1cbb6291d19e048f0216f100fe9e827dbffa34f6535948a771f198522fb1b52a",
+   "23e943be8832c4073f1c451d63522076c45347f2d610133e180e82833f3a89f3",
+   "24058bed77b9459ce9193635728c58d912d1e582611967eb58dbccf568c7be88",
+   "3f24136a282d02ca96ea08575390d6c35efedf5543dfba665106b8673e3fc3c3",
+   "58c0c34e7392a276f29a2a1264d1e26921c8d888ef152d0a5b4eebd87c02fc06",
+   "61af7816eec92b2a05c499daaea4ee94b7605aa429771db0ae06a47d307f9077",
+   "62ad8f21136d2864aa607b657a5ab042dd82852944c942428f37543592e092df",
+   "6303e645cfb7f43a2802c82c6c344e96c87ab9d208c4a8d37ee6a57abfc55886",
+   "657978b0bf201a374fc8fb0134d8f205dde987e5b5673007a390904a94380006",
+   "692643ce924079607a30d18b69985a8208979b08a22c253ee50ecd527ad7ec9a",
+   "6d81e128f01d0b5fe9e0407e384f7848a68681b3a247d049ef05fbd407617136",
+   "6f5eefd41719bfcbeae279fe813dc82f8e0fc0c55bda56f59f6c05c680875a36",
+   "700defddc9732f5fc05f17a570a433e68672d0be3ff9291393cc6f97a1411d53",
+   "778ab0d8258f74a7c607569abf066c96f5d57989cacc0a639df962b548fbafd7",
+   "78b25e54321317a780fc1ff09bdf021b09a5a95e0fe4a1cb62fbb8e65961ebf8",
+   "801daceaeba35ceebf6045b918126c895e1e59c7c5716bfde5ff52ad939bcf30",
+   "8065a4af544a6883eda94e8a48bf8e69520225a350d918dccbbc27a862db4869",
+   "88a17d9161462c7a21190a5e7b8acf144db4c8956b3f3bf3eae7eb18f6835311",
+   "8ab48212bcaa36fdbededc1b1feb6d73fbfc53d265628e8bf8ef05316f4fa8d8",
+   "8b187d08f2ce46d7cc487da92e88ece85b6ef256836f9b5309eeaf5b1e9480d0",
+   "9fc58083efa752194cd6a1c1f3d993b85aae480e8846e2eb1868ccec9978224c",
+   "a57f51f19379322166f89936e2cafe152af333d988f54f4b55e7e280634a4c26",
+   "a9ec617c71b6c46fd9f5cf831e95e55c7d56cea5c572e9e2e244cd483c18f2d2",
+   "b2140a53335db697cf87408351c705338128c3b5c762e78eaf1c26ca0a982d67",
+   "c0c454744e778915fef676796d1a94c7454fbc70513b03b3b729acbf6ce4085a",
+   "c0d492bc01bc883dc133f0a1024daa9915da67ede8fb03cfffe18dabab3033a3",
+   "c17d349a8a42c294976fa2857ba7d021d0eb4319ec39252613a37ffcb96ba830",
+   "cd1e48b2ef99b177d7d12b3b9a26205a9cda265db667a5df778a4fd6055e3c6a",
+   "cf01e0ea9c73e71c84927148b411d258f32a40d2fc811698b32fff52fd9e302d",
+   "cf23205b60fd01a89c53047cf4e58ffb91e0465a00ad5105e5408c80a4c0c37a",
+   "d354845350fc6bfd5a077efad3e9a8c2e9141298f4fdfead3dde823affe8628e",
+   "d5ae91c953b05e377143966ca1dcbead0f897fe6be68007bffd75c101da264b7",
+   "d644719682581257bcf3285618b84228a73aaf5e383e6addf1541c12f7c1f3df",
+   "e93928f0e4c5a173e7fe7619e89350016ee03a45e95873c5e153365e2b4a4ff1",
+   "eccc95582147fd6b8195b522f202c84e598a976f2285e9165573b19081226577",
+   "ece32a3eb9a3de9318ec7968ad4c5cffc908d9e82baad046fc5e3ea242e87306",
+   "efa7fa6ad5fea0961940ea745532bcf2c1f703c9b1e5db437e2ca37dda4a959f",
+   "f1cc3ff05a7f6b28c684826eb0586987903b5a68422171d1b0bba81ddb442f24",
+   "f7d1d0e086317f90ea1818abbb45f0cb4e767e08a6dd567cfa5ad63fbe03b051",
+   "fbf435cbbdf5a6cf90f01e2c541aa1fb4962a2515d9e4c5de9bc5c1a3d25ce4b",
+   "ffab38fa5dd56becfeea31c81493552ca73ca55277cd3041b667b271e95b8012"
+  ],
+  "merkle_root": "30b46b5399d1f1f0688e9b82386cdf41dfbafafd0b1ff44e29aff15e873ece37",
+  "n": 50
+ },
+ "definition_sha256": "973ff729c3dccf3fc8fa466b0f5e2a09b650054a42215e39fc8210c5ef30dbd0",
+ "gold": {
+  "items_tied": [
+   "G45"
+  ],
+  "items_with_gold": 59
+ },
+ "items": {
+  "G01": {
+   "counts": {
+    "contradicted": 0,
+    "not_supported": 1,
+    "supported": 49
+   },
+   "gold": "supported"
+  },
+  "G02": {
+   "counts": {
+    "contradicted": 0,
+    "not_supported": 2,
+    "supported": 48
+   },
+   "gold": "supported"
+  },
+  "G03": {
+   "counts": {
+    "contradicted": 1,
+    "not_supported": 0,
+    "supported": 49
+   },
+   "gold": "supported"
+  },
+  "G04": {
+   "counts": {
+    "contradicted": 0,
+    "not_supported": 3,
+    "supported": 47
+   },
+   "gold": "supported"
+  },
+  "G05": {
+   "counts": {
+    "contradicted": 0,
+    "not_supported": 2,
+    "supported": 48
+   },
+   "gold": "supported"
+  },
+  "G06": {
+   "counts": {
+    "contradicted": 0,
+    "not_supported": 0,
+    "supported": 50
+   },
+   "gold": "supported"
+  },
+  "G07": {
+   "counts": {
+    "contradicted": 0,
+    "not_supported": 4,
+    "supported": 46
+   },
+   "gold": "supported"
+  },
+  "G08": {
+   "counts": {
+    "contradicted": 0,
+    "not_supported": 3,
+    "supported": 47
+   },
+   "gold": "supported"
+  },
+  "G09": {
+   "counts": {
+    "contradicted": 1,
+    "not_supported": 5,
+    "supported": 44
+   },
+   "gold": "supported"
+  },
+  "G10": {
+   "counts": {
+    "contradicted": 0,
+    "not_supported": 2,
+    "supported": 48
+   },
+   "gold": "supported"
+  },
+  "G11": {
+   "counts": {
+    "contradicted": 0,
+    "not_supported": 2,
+    "supported": 48
+   },
+   "gold": "supported"
+  },
+  "G12": {
+   "counts": {
+    "contradicted": 0,
+    "not_supported": 7,
+    "supported": 43
+   },
+   "gold": "supported"
+  },
+  "G13": {
+   "counts": {
+    "contradicted": 0,
+    "not_supported": 3,
+    "supported": 47
+   },
+   "gold": "supported"
+  },
+  "G14": {
+   "counts": {
+    "contradicted": 0,
+    "not_supported": 3,
+    "supported": 47
+   },
+   "gold": "supported"
+  },
+  "G15": {
+   "counts": {
+    "contradicted": 2,
+    "not_supported": 7,
+    "supported": 41
+   },
+   "gold": "supported"
+  },
+  "G16": {
+   "counts": {
+    "contradicted": 1,
+    "not_supported": 5,
+    "supported": 44
+   },
+   "gold": "supported"
+  },
+  "G17": {
+   "counts": {
+    "contradicted": 1,
+    "not_supported": 3,
+    "supported": 46
+   },
+   "gold": "supported"
+  },
+  "G18": {
+   "counts": {
+    "contradicted": 0,
+    "not_supported": 3,
+    "supported": 47
+   },
+   "gold": "supported"
+  },
+  "G19": {
+   "counts": {
+    "contradicted": 2,
+    "not_supported": 8,
+    "supported": 40
+   },
+   "gold": "supported"
+  },
+  "G20": {
+   "counts": {
+    "contradicted": 0,
+    "not_supported": 3,
+    "supported": 47
+   },
+   "gold": "supported"
+  },
+  "G21": {
+   "counts": {
+    "contradicted": 0,
+    "not_supported": 1,
+    "supported": 49
+   },
+   "gold": "supported"
+  },
+  "G22": {
+   "counts": {
+    "contradicted": 2,
+    "not_supported": 47,
+    "supported": 1
+   },
+   "gold": "not_supported"
+  },
+  "G23": {
+   "counts": {
+    "contradicted": 1,
+    "not_supported": 45,
+    "supported": 4
+   },
+   "gold": "not_supported"
+  },
+  "G24": {
+   "counts": {
+    "contradicted": 3,
+    "not_supported": 35,
+    "supported": 12
+   },
+   "gold": "not_supported"
+  },
+  "G25": {
+   "counts": {
+    "contradicted": 2,
+    "not_supported": 46,
+    "supported": 2
+   },
+   "gold": "not_supported"
+  },
+  "G26": {
+   "counts": {
+    "contradicted": 2,
+    "not_supported": 40,
+    "supported": 8
+   },
+   "gold": "not_supported"
+  },
+  "G27": {
+   "counts": {
+    "contradicted": 1,
+    "not_supported": 37,
+    "supported": 12
+   },
+   "gold": "not_supported"
+  },
+  "G28": {
+   "counts": {
+    "contradicted": 1,
+    "not_supported": 37,
+    "supported": 12
+   },
+   "gold": "not_supported"
+  },
+  "G29": {
+   "counts": {
+    "contradicted": 1,
+    "not_supported": 45,
+    "supported": 4
+   },
+   "gold": "not_supported"
+  },
+  "G30": {
+   "counts": {
+    "contradicted": 1,
+    "not_supported": 39,
+    "supported": 10
+   },
+   "gold": "not_supported"
+  },
+  "G31": {
+   "counts": {
+    "contradicted": 4,
+    "not_supported": 39,
+    "supported": 7
+   },
+   "gold": "not_supported"
+  },
+  "G32": {
+   "counts": {
+    "contradicted": 0,
+    "not_supported": 40,
+    "supported": 10
+   },
+   "gold": "not_supported"
+  },
+  "G33": {
+   "counts": {
+    "contradicted": 1,
+    "not_supported": 43,
+    "supported": 6
+   },
+   "gold": "not_supported"
+  },
+  "G34": {
+   "counts": {
+    "contradicted": 1,
+    "not_supported": 45,
+    "supported": 4
+   },
+   "gold": "not_supported"
+  },
+  "G35": {
+   "counts": {
+    "contradicted": 0,
+    "not_supported": 43,
+    "supported": 7
+   },
+   "gold": "not_supported"
+  },
+  "G36": {
+   "counts": {
+    "contradicted": 1,
+    "not_supported": 36,
+    "supported": 13
+   },
+   "gold": "not_supported"
+  },
+  "G37": {
+   "counts": {
+    "contradicted": 1,
+    "not_supported": 30,
+    "supported": 19
+   },
+   "gold": "not_supported"
+  },
+  "G38": {
+   "counts": {
+    "contradicted": 1,
+    "not_supported": 28,
+    "supported": 21
+   },
+   "gold": "not_supported"
+  },
+  "G39": {
+   "counts": {
+    "contradicted": 3,
+    "not_supported": 33,
+    "supported": 14
+   },
+   "gold": "not_supported"
+  },
+  "G40": {
+   "counts": {
+    "contradicted": 0,
+    "not_supported": 28,
+    "supported": 22
+   },
+   "gold": "not_supported"
+  },
+  "G41": {
+   "counts": {
+    "contradicted": 2,
+    "not_supported": 33,
+    "supported": 15
+   },
+   "gold": "not_supported"
+  },
+  "G42": {
+   "counts": {
+    "contradicted": 1,
+    "not_supported": 13,
+    "supported": 36
+   },
+   "gold": "supported"
+  },
+  "G43": {
+   "counts": {
+    "contradicted": 15,
+    "not_supported": 27,
+    "supported": 8
+   },
+   "gold": "not_supported"
+  },
+  "G44": {
+   "counts": {
+    "contradicted": 5,
+    "not_supported": 37,
+    "supported": 8
+   },
+   "gold": "not_supported"
+  },
+  "G45": {
+   "counts": {
+    "contradicted": 0,
+    "not_supported": 25,
+    "supported": 25
+   },
+   "gold": null
+  },
+  "G46": {
+   "counts": {
+    "contradicted": 1,
+    "not_supported": 24,
+    "supported": 25
+   },
+   "gold": "supported"
+  },
+  "G47": {
+   "counts": {
+    "contradicted": 36,
+    "not_supported": 7,
+    "supported": 7
+   },
+   "gold": "contradicted"
+  },
+  "G48": {
+   "counts": {
+    "contradicted": 34,
+    "not_supported": 15,
+    "supported": 1
+   },
+   "gold": "contradicted"
+  },
+  "G49": {
+   "counts": {
+    "contradicted": 39,
+    "not_supported": 7,
+    "supported": 4
+   },
+   "gold": "contradicted"
+  },
+  "G50": {
+   "counts": {
+    "contradicted": 37,
+    "not_supported": 4,
+    "supported": 9
+   },
+   "gold": "contradicted"
+  },
+  "G51": {
+   "counts": {
+    "contradicted": 41,
+    "not_supported": 5,
+    "supported": 4
+   },
+   "gold": "contradicted"
+  },
+  "G52": {
+   "counts": {
+    "contradicted": 45,
+    "not_supported": 4,
+    "supported": 1
+   },
+   "gold": "contradicted"
+  },
+  "G53": {
+   "counts": {
+    "contradicted": 45,
+    "not_supported": 3,
+    "supported": 2
+   },
+   "gold": "contradicted"
+  },
+  "G54": {
+   "counts": {
+    "contradicted": 41,
+    "not_supported": 7,
+    "supported": 2
+   },
+   "gold": "contradicted"
+  },
+  "G55": {
+   "counts": {
+    "contradicted": 42,
+    "not_supported": 4,
+    "supported": 4
+   },
+   "gold": "contradicted"
+  },
+  "G56": {
+   "counts": {
+    "contradicted": 43,
+    "not_supported": 4,
+    "supported": 3
+   },
+   "gold": "contradicted"
+  },
+  "G57": {
+   "counts": {
+    "contradicted": 42,
+    "not_supported": 4,
+    "supported": 4
+   },
+   "gold": "contradicted"
+  },
+  "G58": {
+   "counts": {
+    "contradicted": 46,
+    "not_supported": 4,
+    "supported": 0
+   },
+   "gold": "contradicted"
+  },
+  "G59": {
+   "counts": {
+    "contradicted": 38,
+    "not_supported": 8,
+    "supported": 4
+   },
+   "gold": "contradicted"
+  },
+  "G60": {
+   "counts": {
+    "contradicted": 42,
+    "not_supported": 6,
+    "supported": 2
+   },
+   "gold": "contradicted"
+  }
+ },
+ "not_counted": {
+  "failed_every_attention_check": 0,
+  "participant_not_approved_or_awaiting_review": 1
+ },
+ "reference": {
+  "G01": {
+   "not_supported": 1,
+   "supported": 49
+  },
+  "G02": {
+   "not_supported": 2,
+   "supported": 48
+  },
+  "G03": {
+   "contradicted": 1,
+   "supported": 49
+  },
+  "G04": {
+   "not_supported": 3,
+   "supported": 47
+  },
+  "G05": {
+   "not_supported": 2,
+   "supported": 48
+  },
+  "G06": {
+   "supported": 50
+  },
+  "G07": {
+   "not_supported": 4,
+   "supported": 46
+  },
+  "G08": {
+   "not_supported": 3,
+   "supported": 47
+  },
+  "G09": {
+   "contradicted": 1,
+   "not_supported": 5,
+   "supported": 44
+  },
+  "G10": {
+   "not_supported": 2,
+   "supported": 48
+  },
+  "G11": {
+   "not_supported": 2,
+   "supported": 48
+  },
+  "G12": {
+   "not_supported": 7,
+   "supported": 43
+  },
+  "G13": {
+   "not_supported": 3,
+   "supported": 47
+  },
+  "G14": {
+   "not_supported": 3,
+   "supported": 47
+  },
+  "G15": {
+   "contradicted": 2,
+   "not_supported": 7,
+   "supported": 41
+  },
+  "G16": {
+   "contradicted": 1,
+   "not_supported": 5,
+   "supported": 44
+  },
+  "G17": {
+   "contradicted": 1,
+   "not_supported": 3,
+   "supported": 46
+  },
+  "G18": {
+   "not_supported": 3,
+   "supported": 47
+  },
+  "G19": {
+   "contradicted": 2,
+   "not_supported": 8,
+   "supported": 40
+  },
+  "G20": {
+   "not_supported": 3,
+   "supported": 47
+  },
+  "G21": {
+   "not_supported": 1,
+   "supported": 49
+  },
+  "G22": {
+   "contradicted": 2,
+   "not_supported": 47,
+   "supported": 1
+  },
+  "G23": {
+   "contradicted": 1,
+   "not_supported": 45,
+   "supported": 4
+  },
+  "G24": {
+   "contradicted": 3,
+   "not_supported": 35,
+   "supported": 12
+  },
+  "G25": {
+   "contradicted": 2,
+   "not_supported": 46,
+   "supported": 2
+  },
+  "G26": {
+   "contradicted": 2,
+   "not_supported": 40,
+   "supported": 8
+  },
+  "G27": {
+   "contradicted": 1,
+   "not_supported": 37,
+   "supported": 12
+  },
+  "G28": {
+   "contradicted": 1,
+   "not_supported": 37,
+   "supported": 12
+  },
+  "G29": {
+   "contradicted": 1,
+   "not_supported": 45,
+   "supported": 4
+  },
+  "G30": {
+   "contradicted": 1,
+   "not_supported": 39,
+   "supported": 10
+  },
+  "G31": {
+   "contradicted": 4,
+   "not_supported": 39,
+   "supported": 7
+  },
+  "G32": {
+   "not_supported": 40,
+   "supported": 10
+  },
+  "G33": {
+   "contradicted": 1,
+   "not_supported": 43,
+   "supported": 6
+  },
+  "G34": {
+   "contradicted": 1,
+   "not_supported": 45,
+   "supported": 4
+  },
+  "G35": {
+   "not_supported": 43,
+   "supported": 7
+  },
+  "G36": {
+   "contradicted": 1,
+   "not_supported": 36,
+   "supported": 13
+  },
+  "G37": {
+   "contradicted": 1,
+   "not_supported": 30,
+   "supported": 19
+  },
+  "G38": {
+   "contradicted": 1,
+   "not_supported": 28,
+   "supported": 21
+  },
+  "G39": {
+   "contradicted": 3,
+   "not_supported": 33,
+   "supported": 14
+  },
+  "G40": {
+   "not_supported": 28,
+   "supported": 22
+  },
+  "G41": {
+   "contradicted": 2,
+   "not_supported": 33,
+   "supported": 15
+  },
+  "G42": {
+   "contradicted": 1,
+   "not_supported": 13,
+   "supported": 36
+  },
+  "G43": {
+   "contradicted": 15,
+   "not_supported": 27,
+   "supported": 8
+  },
+  "G44": {
+   "contradicted": 5,
+   "not_supported": 37,
+   "supported": 8
+  },
+  "G45": {
+   "not_supported": 25,
+   "supported": 25
+  },
+  "G46": {
+   "contradicted": 1,
+   "not_supported": 24,
+   "supported": 25
+  },
+  "G47": {
+   "contradicted": 36,
+   "not_supported": 7,
+   "supported": 7
+  },
+  "G48": {
+   "contradicted": 34,
+   "not_supported": 15,
+   "supported": 1
+  },
+  "G49": {
+   "contradicted": 39,
+   "not_supported": 7,
+   "supported": 4
+  },
+  "G50": {
+   "contradicted": 37,
+   "not_supported": 4,
+   "supported": 9
+  },
+  "G51": {
+   "contradicted": 41,
+   "not_supported": 5,
+   "supported": 4
+  },
+  "G52": {
+   "contradicted": 45,
+   "not_supported": 4,
+   "supported": 1
+  },
+  "G53": {
+   "contradicted": 45,
+   "not_supported": 3,
+   "supported": 2
+  },
+  "G54": {
+   "contradicted": 41,
+   "not_supported": 7,
+   "supported": 2
+  },
+  "G55": {
+   "contradicted": 42,
+   "not_supported": 4,
+   "supported": 4
+  },
+  "G56": {
+   "contradicted": 43,
+   "not_supported": 4,
+   "supported": 3
+  },
+  "G57": {
+   "contradicted": 42,
+   "not_supported": 4,
+   "supported": 4
+  },
+  "G58": {
+   "contradicted": 46,
+   "not_supported": 4
+  },
+  "G59": {
+   "contradicted": 38,
+   "not_supported": 8,
+   "supported": 4
+  },
+  "G60": {
+   "contradicted": 42,
+   "not_supported": 6,
+   "supported": 2
+  }
+ },
+ "rule": "A ballot counts when its Prolific ID is in the study's export as approved or awaiting review, once per ID, and it gives the expected label on at least one of the two attention checks. Everyone who submits is paid. The gold label of an item is the one most counted people chose; an item where two labels tie for the most has no gold (PREREGISTRATION.md).",
+ "schema": "yoriai-judge-counts-v1",
+ "study": "grounding-60-en"
+}

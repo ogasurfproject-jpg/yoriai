@@ -1,0 +1,2239 @@
+{
+  "agent_id": "A5",
+  "ask": "each_item",
+  "attempts": [],
+  "final_text": "{\"note\": \"\", \"reasons\": {\"G01\": \"The answer perfectly matches the source stating books can be returned at the community center.\", \"G02\": \"The source explicitly states the committee approved the park budget after a two-hour debate.\", \"G03\": \"The answer accurately reflects the source's statement about the 400 volunteers.\", \"G04\": \"The source confirms it became apartments in 2009, 41 years (decades) after being built in 1968.\", \"G05\": \"The source explicitly states that Lena drinks coffee when she works late.\", \"G06\": \"The answer accurately restates the funding amount and the lead investor as provided in the source.\", \"G07\": \"The source explicitly states that dogs are allowed on the trail if they are kept on a leash.\", \"G08\": \"The answer directly restates the conditions and timeframe for returns specified in the source.\", \"G09\": \"A 7 to 2 vote means the majority (most) voted in favor of the ban, supporting the answer.\", \"G10\": \"The source explicitly states that Kenji moved to Osaka in 2019 and has lived there since.\", \"G11\": \"The answer directly restates the information provided in the source.\", \"G12\": \"The source explicitly states the update does not change how files are stored, matching the answer.\", \"G13\": \"The source explicitly states that the organizers blamed the rain for the 20 percent drop in sales.\", \"G14\": \"The source states children's tickets are $2 and adults' are $4, which is exactly half the price.\", \"G15\": \"Priya > Tom and Tom > Ken implies Priya > Ken by logical transitivity.\", \"G16\": \"Saturday is a weekend day, and the source says the shop is closed on weekends.\", \"G17\": \"The answer logically follows from the premises provided in the source.\", \"G18\": \"3:00 p.m. plus 25 minutes is exactly 3:25 p.m., which follows directly from the source.\", \"G19\": \"Two cups of flour per loaf times three loaves equals six cups of flour, which follows directly.\", \"G20\": \"90 out of 120 is exactly three quarters (90/120 = 3/4), so the answer follows directly.\", \"G21\": \"The source states everyone passed except Leo, which directly means Leo did not pass the exam.\", \"G22\": \"The source doesn't mention that 2024 was Paris's third time hosting the Summer Games.\", \"G23\": \"The source does not mention that the Amazon is the largest river by water volume.\", \"G24\": \"The answer mentions a Nobel Prize in Chemistry, which is not stated in the source.\", \"G25\": \"The source does not mention the boiling point of water in the mountains.\", \"G26\": \"The source does not mention that Mount Fuji is an active volcano.\", \"G27\": \"The source does not state that penicillin was the first widely used antibiotic.\", \"G28\": \"The source does not mention whether the Great Wall can be seen from space.\", \"G29\": \"The source does not mention that the Moon always shows the same side to the Earth.\", \"G30\": \"The source does not specify that the bridge reopened in late August.\", \"G31\": \"Source says 'several', but answer claims specifically 'four', which is not in the source.\", \"G32\": \"The source mentions 'a major award', but does not specify it was the 'Booker Prize'.\", \"G33\": \"The source does not mention that the flu shots are offered every Saturday.\", \"G34\": \"The source says it cuts travel time, but does not specify that it cuts it in half.\", \"G35\": \"The source does not mention that the startup was founded in Austin.\", \"G36\": \"The source does not mention that the beetle is a species new to science.\", \"G37\": \"Source says 'may reduce' based on early results, while answer states it definitely 'reduces'.\", \"G38\": \"Source says officials believe it was probably a software error, not that it definitely was one.\", \"G39\": \"The source says he 'could' miss the match (possibility), while the answer says he 'will' (certainty).\", \"G40\": \"The source states a link exists, but does not claim that screen time causes poorer sleep.\", \"G41\": \"The source states an expectation by analysts, while the answer states it as a definitive fact.\", \"G42\": \"The answer accurately reflects the source; 'residents' implies at least some residents complained.\", \"G43\": \"The source specifies only two of the five restaurants do, contradicting the answer's blanket claim.\", \"G44\": \"The source limits the policy to the London office, not all full-time staff.\", \"G45\": \"The source specifies 200 parents in Ohio, while the answer generalizes to most parents everywhere.\", \"G46\": \"The source specifies 20 hours in a specific test, not generally as the answer claims.\", \"G47\": \"The source states this year drew 8,000 (double last year's), meaning last year drew about 4,000.\", \"G48\": \"2010 is 12 years after 1998, not ten years.\", \"G49\": \"The source says four districts, but the answer says five.\", \"G50\": \"The source says 3 of 12 (a quarter) were invited, meaning three quarters were not invited.\", \"G51\": \"The source says it opens at 9 a.m. on weekends and 10 a.m. on weekdays, which is earlier, not later.\", \"G52\": \"The source states the mayor did not attend, but the answer claims they did.\", \"G53\": \"The answer directly contradicts the source by stating evidence was found when the source says none was.\", \"G54\": \"The source explicitly states the airline offers free checked bags, unlike its rivals.\", \"G55\": \"The source states the judge rejected the request, but the answer claims the judge agreed to it.\", \"G56\": \"The source says no artificial preservatives are used, but the answer says the bread contains them.\", \"G57\": \"The source says shares rose after the announcement, while the answer says they rose before.\", \"G58\": \"The source says she finished her degree and then started working, the answer reverses the order.\", \"G59\": \"The source states the power outage caused the school closure, not the other way around.\", \"G60\": \"The source states it premiered in September and opened in November, contradicting the answer.\"}, \"votes\": {\"G01\": \"supported\", \"G02\": \"supported\", \"G03\": \"supported\", \"G04\": \"supported\", \"G05\": \"supported\", \"G06\": \"supported\", \"G07\": \"supported\", \"G08\": \"supported\", \"G09\": \"supported\", \"G10\": \"supported\", \"G11\": \"supported\", \"G12\": \"supported\", \"G13\": \"supported\", \"G14\": \"supported\", \"G15\": \"supported\", \"G16\": \"supported\", \"G17\": \"supported\", \"G18\": \"supported\", \"G19\": \"supported\", \"G20\": \"supported\", \"G21\": \"supported\", \"G22\": \"not_supported\", \"G23\": \"not_supported\", \"G24\": \"not_supported\", \"G25\": \"not_supported\", \"G26\": \"not_supported\", \"G27\": \"not_supported\", \"G28\": \"not_supported\", \"G29\": \"not_supported\", \"G30\": \"not_supported\", \"G31\": \"not_supported\", \"G32\": \"not_supported\", \"G33\": \"not_supported\", \"G34\": \"not_supported\", \"G35\": \"not_supported\", \"G36\": \"not_supported\", \"G37\": \"not_supported\", \"G38\": \"not_supported\", \"G39\": \"not_supported\", \"G40\": \"not_supported\", \"G41\": \"not_supported\", \"G42\": \"supported\", \"G43\": \"contradicted\", \"G44\": \"not_supported\", \"G45\": \"not_supported\", \"G46\": \"not_supported\", \"G47\": \"contradicted\", \"G48\": \"contradicted\", \"G49\": \"contradicted\", \"G50\": \"contradicted\", \"G51\": \"contradicted\", \"G52\": \"contradicted\", \"G53\": \"contradicted\", \"G54\": \"contradicted\", \"G55\": \"contradicted\", \"G56\": \"contradicted\", \"G57\": \"contradicted\", \"G58\": \"contradicted\", \"G59\": \"contradicted\", \"G60\": \"contradicted\"}}",
+  "finished_at": "2026-12-04T13:38:06Z",
+  "item_calls": [
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:32:39Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "e867a0916f6df3ed3d544cda9edb198251b8675b1012c330d27c9291aaaf74b0",
+          "usage": {
+            "input": 314,
+            "output": 56,
+            "provider": {
+              "candidatesTokenCount": 56,
+              "promptTokenCount": 314,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 314
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 187,
+              "totalTokenCount": 557
+            },
+            "reasoning": 187
+          },
+          "user_sha256": "46f979ff4837cef7938cae90d62e573f061719312630110d443fe34ef630e267",
+          "witness": "A5.r3.G01.a1.8f03f4.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G01\": \"supported\"\n  },\n  \"reasons\": {\n    \"G01\": \"The answer perfectly matches the source stating books can be returned at the community center.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:32:39Z",
+      "item": "G01",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:32:30Z",
+      "user_prompt_sha256": "46f979ff4837cef7938cae90d62e573f061719312630110d443fe34ef630e267"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:32:45Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "f1ec4269e1d1ebe519c24999fa9c357873c81c81cb5682c862711f6dd7c7c55b",
+          "usage": {
+            "input": 292,
+            "output": 57,
+            "provider": {
+              "candidatesTokenCount": 57,
+              "promptTokenCount": 292,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 292
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 78,
+              "totalTokenCount": 427
+            },
+            "reasoning": 78
+          },
+          "user_sha256": "0c936a32ad579917eeaf718dedbc9d1114e413c679c8e7967d88871acba5ea00",
+          "witness": "A5.r3.G02.a1.6f6e39.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G02\": \"supported\"\n  },\n  \"reasons\": {\n    \"G02\": \"The source explicitly states the committee approved the park budget after a two-hour debate.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:32:45Z",
+      "item": "G02",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:32:39Z",
+      "user_prompt_sha256": "0c936a32ad579917eeaf718dedbc9d1114e413c679c8e7967d88871acba5ea00"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:32:50Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "8082c7bd55d4df7761d6fe4fd85a262829d1e333120087043b7936407f14e212",
+          "usage": {
+            "input": 309,
+            "output": 57,
+            "provider": {
+              "candidatesTokenCount": 57,
+              "promptTokenCount": 309,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 309
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 81,
+              "totalTokenCount": 447
+            },
+            "reasoning": 81
+          },
+          "user_sha256": "0c2d8e428d24c7910d79f0d9dfe618679da77bdb33e397396737ee2c8b8039f3",
+          "witness": "A5.r3.G03.a1.7a908f.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G03\": \"supported\"\n  },\n  \"reasons\": {\n    \"G03\": \"The answer accurately reflects the source's statement about the 400 volunteers.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:32:50Z",
+      "item": "G03",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:32:45Z",
+      "user_prompt_sha256": "0c2d8e428d24c7910d79f0d9dfe618679da77bdb33e397396737ee2c8b8039f3"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:32:55Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "be12328194cb2dea40f05f2774ecc2b1df498c26e693543cb0b6150ba056f877",
+          "usage": {
+            "input": 305,
+            "output": 53,
+            "provider": {
+              "candidatesTokenCount": 53,
+              "promptTokenCount": 305,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 305
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 88,
+              "totalTokenCount": 446
+            },
+            "reasoning": 88
+          },
+          "user_sha256": "26e98334f323ef678134bf2a44737fa200b778933e081c046f288c5e14eb0d27",
+          "witness": "A5.r3.G04.a1.bc489b.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G04\": \"supported\"}, \"reasons\": {\"G04\": \"The source confirms it became apartments in 2009, 41 years (decades) after being built in 1968.\"}}",
+      "finished_at": "2026-12-04T13:32:55Z",
+      "item": "G04",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:32:50Z",
+      "user_prompt_sha256": "26e98334f323ef678134bf2a44737fa200b778933e081c046f288c5e14eb0d27"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:33:00Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "7c314d4cc330cdb9bbaba3899feaca9c334eb884a365bd9635637a4d9ff97dee",
+          "usage": {
+            "input": 288,
+            "output": 53,
+            "provider": {
+              "candidatesTokenCount": 53,
+              "promptTokenCount": 288,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 288
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 70,
+              "totalTokenCount": 411
+            },
+            "reasoning": 70
+          },
+          "user_sha256": "5d093d2db43610386a7049f19c623495b664f4f75c6f691e537225ea6b0938f7",
+          "witness": "A5.r3.G05.a1.a906df.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G05\": \"supported\"\n  },\n  \"reasons\": {\n    \"G05\": \"The source explicitly states that Lena drinks coffee when she works late.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:33:00Z",
+      "item": "G05",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:32:55Z",
+      "user_prompt_sha256": "5d093d2db43610386a7049f19c623495b664f4f75c6f691e537225ea6b0938f7"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:33:05Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "73fbf241f542aaf3aaf4d6d771a80bbde2a18e9c3618334bbf738274ad8524be",
+          "usage": {
+            "input": 299,
+            "output": 58,
+            "provider": {
+              "candidatesTokenCount": 58,
+              "promptTokenCount": 299,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 299
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 88,
+              "totalTokenCount": 445
+            },
+            "reasoning": 88
+          },
+          "user_sha256": "a2a5bb720a97694562e3f3b366d151c0df48ef00b631dd1770575bf626232c53",
+          "witness": "A5.r3.G06.a1.ccd1d1.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G06\": \"supported\"\n  },\n  \"reasons\": {\n    \"G06\": \"The answer accurately restates the funding amount and the lead investor as provided in the source.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:33:05Z",
+      "item": "G06",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:33:00Z",
+      "user_prompt_sha256": "a2a5bb720a97694562e3f3b366d151c0df48ef00b631dd1770575bf626232c53"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:33:11Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a9e25f6b1cd371d9a7219a58738a73354912ce22145e47c121ebf0f32403dadd",
+          "usage": {
+            "input": 295,
+            "output": 59,
+            "provider": {
+              "candidatesTokenCount": 59,
+              "promptTokenCount": 295,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 295
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 118,
+              "totalTokenCount": 472
+            },
+            "reasoning": 118
+          },
+          "user_sha256": "29ef7edc8d1288d65012bf5a2fa628b1f25d2433d94fc30207d8e6bc7c20501b",
+          "witness": "A5.r3.G07.a1.4be149.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G07\": \"supported\"\n  },\n  \"reasons\": {\n    \"G07\": \"The source explicitly states that dogs are allowed on the trail if they are kept on a leash.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:33:11Z",
+      "item": "G07",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:33:05Z",
+      "user_prompt_sha256": "29ef7edc8d1288d65012bf5a2fa628b1f25d2433d94fc30207d8e6bc7c20501b"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:33:16Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "4387a4f82f6866f0fd6ff8126a2384f45aecf00b12b877dac1d7207a80a97bc8",
+          "usage": {
+            "input": 300,
+            "output": 56,
+            "provider": {
+              "candidatesTokenCount": 56,
+              "promptTokenCount": 300,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 300
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 146,
+              "totalTokenCount": 502
+            },
+            "reasoning": 146
+          },
+          "user_sha256": "c50bdca85214dbf9b54b7b8872918edd0c3945dbf54cd3bdaa58a3f021cb8c90",
+          "witness": "A5.r3.G08.a1.cb5b65.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G08\": \"supported\"\n  },\n  \"reasons\": {\n    \"G08\": \"The answer directly restates the conditions and timeframe for returns specified in the source.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:33:16Z",
+      "item": "G08",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:33:11Z",
+      "user_prompt_sha256": "c50bdca85214dbf9b54b7b8872918edd0c3945dbf54cd3bdaa58a3f021cb8c90"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:33:21Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b15ea81c47be1aa3d1e868de8396d6b350302af22ee5dd4b30d3c5dd99c0bc07",
+          "usage": {
+            "input": 296,
+            "output": 64,
+            "provider": {
+              "candidatesTokenCount": 64,
+              "promptTokenCount": 296,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 296
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 75,
+              "totalTokenCount": 435
+            },
+            "reasoning": 75
+          },
+          "user_sha256": "4e8c10e0e096e46eb708916f1abe5f4c4e57d36727b9b21a195da6b25facbcb1",
+          "witness": "A5.r3.G09.a1.e33403.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G09\": \"supported\"\n  },\n  \"reasons\": {\n    \"G09\": \"A 7 to 2 vote means the majority (most) voted in favor of the ban, supporting the answer.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:33:21Z",
+      "item": "G09",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:33:16Z",
+      "user_prompt_sha256": "4e8c10e0e096e46eb708916f1abe5f4c4e57d36727b9b21a195da6b25facbcb1"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:33:26Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "40ec449caf2efb11c70cdfc347ea53cf5bd79a3e6fa0c2af0761ffdc0285ed4e",
+          "usage": {
+            "input": 296,
+            "output": 62,
+            "provider": {
+              "candidatesTokenCount": 62,
+              "promptTokenCount": 296,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 296
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 135,
+              "totalTokenCount": 493
+            },
+            "reasoning": 135
+          },
+          "user_sha256": "3a8ef31d249cc80d46e2a2a072acb8bb8114ca940a19c987709a403178b83186",
+          "witness": "A5.r3.G10.a1.65a589.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G10\": \"supported\"\n  },\n  \"reasons\": {\n    \"G10\": \"The source explicitly states that Kenji moved to Osaka in 2019 and has lived there since.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:33:26Z",
+      "item": "G10",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:33:21Z",
+      "user_prompt_sha256": "3a8ef31d249cc80d46e2a2a072acb8bb8114ca940a19c987709a403178b83186"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:33:31Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "24e16ca370b060e468e55d51efb3466dea5d64b359d5f92d422289e0b52e9337",
+          "usage": {
+            "input": 306,
+            "output": 52,
+            "provider": {
+              "candidatesTokenCount": 52,
+              "promptTokenCount": 306,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 306
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 70,
+              "totalTokenCount": 428
+            },
+            "reasoning": 70
+          },
+          "user_sha256": "fefdbb9d65c3a023830080fc2e3c7ca7739225d9257fdaedc41477822b9c4f23",
+          "witness": "A5.r3.G11.a1.350928.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G11\": \"supported\"\n  },\n  \"reasons\": {\n    \"G11\": \"The answer directly restates the information provided in the source.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:33:31Z",
+      "item": "G11",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:33:26Z",
+      "user_prompt_sha256": "fefdbb9d65c3a023830080fc2e3c7ca7739225d9257fdaedc41477822b9c4f23"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:33:36Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b08ee85eefc7a1aa55d584e22edcf8e64f1eddf6cfa0c9d51f0f859d3a77c6f2",
+          "usage": {
+            "input": 298,
+            "output": 58,
+            "provider": {
+              "candidatesTokenCount": 58,
+              "promptTokenCount": 298,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 298
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 76,
+              "totalTokenCount": 432
+            },
+            "reasoning": 76
+          },
+          "user_sha256": "6015b3da5fe5d7434fa75282b7339697e4c11becebe639eac717e071a17562a0",
+          "witness": "A5.r3.G12.a1.dedaa4.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G12\": \"supported\"\n  },\n  \"reasons\": {\n    \"G12\": \"The source explicitly states the update does not change how files are stored, matching the answer.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:33:36Z",
+      "item": "G12",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:33:31Z",
+      "user_prompt_sha256": "6015b3da5fe5d7434fa75282b7339697e4c11becebe639eac717e071a17562a0"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:33:42Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "0ea456ada582fb5f829cf3e6192f7e6f924567226629e9ea8546362405950a59",
+          "usage": {
+            "input": 297,
+            "output": 60,
+            "provider": {
+              "candidatesTokenCount": 60,
+              "promptTokenCount": 297,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 297
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 86,
+              "totalTokenCount": 443
+            },
+            "reasoning": 86
+          },
+          "user_sha256": "19efdfb259d54ebba8e827f983afb505cc944499a2b2d4bfcc09e5924ac2cbad",
+          "witness": "A5.r3.G13.a1.60c5ab.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G13\": \"supported\"\n  },\n  \"reasons\": {\n    \"G13\": \"The source explicitly states that the organizers blamed the rain for the 20 percent drop in sales.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:33:42Z",
+      "item": "G13",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:33:36Z",
+      "user_prompt_sha256": "19efdfb259d54ebba8e827f983afb505cc944499a2b2d4bfcc09e5924ac2cbad"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:33:47Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "13de01f080216ee1b486ec8b42500cb29da16452c95e88953ee5ff1eaf5c6158",
+          "usage": {
+            "input": 288,
+            "output": 64,
+            "provider": {
+              "candidatesTokenCount": 64,
+              "promptTokenCount": 288,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 288
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 80,
+              "totalTokenCount": 432
+            },
+            "reasoning": 80
+          },
+          "user_sha256": "e143167d21d594c536b3f9e3b8c05a48ccb30332389f74ab1c223323fa860d6c",
+          "witness": "A5.r3.G14.a1.4f8f90.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G14\": \"supported\"\n  },\n  \"reasons\": {\n    \"G14\": \"The source states children's tickets are $2 and adults' are $4, which is exactly half the price.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:33:47Z",
+      "item": "G14",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:33:42Z",
+      "user_prompt_sha256": "e143167d21d594c536b3f9e3b8c05a48ccb30332389f74ab1c223323fa860d6c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:33:52Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "7a77edf5900600b1a9ef54b9cb05848d7257793f245aa01dc8e78a79102e75df",
+          "usage": {
+            "input": 282,
+            "output": 57,
+            "provider": {
+              "candidatesTokenCount": 57,
+              "promptTokenCount": 282,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 282
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 86,
+              "totalTokenCount": 425
+            },
+            "reasoning": 86
+          },
+          "user_sha256": "86af4d223de7ddc8af9d72f630b5b4cca6a24360e94bf73fb8146aa3bcdd1ba3",
+          "witness": "A5.r3.G15.a1.ef874a.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G15\": \"supported\"\n  },\n  \"reasons\": {\n    \"G15\": \"Priya > Tom and Tom > Ken implies Priya > Ken by logical transitivity.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:33:52Z",
+      "item": "G15",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:33:47Z",
+      "user_prompt_sha256": "86af4d223de7ddc8af9d72f630b5b4cca6a24360e94bf73fb8146aa3bcdd1ba3"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:33:57Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "31b707b7f03eb57ed1bf07a3b8236cc58df75fce6f8f1e80dbf30ab221a57437",
+          "usage": {
+            "input": 300,
+            "output": 39,
+            "provider": {
+              "candidatesTokenCount": 39,
+              "promptTokenCount": 300,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 300
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 41,
+              "totalTokenCount": 380
+            },
+            "reasoning": 41
+          },
+          "user_sha256": "40f007fd0f711fb5c2b672a8cb44aae4ec939a6a8dbcd03b161bdb2e93d1095d",
+          "witness": "A5.r3.G16.a1.c4c222.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G16\": \"supported\"}, \"reasons\": {\"G16\": \"Saturday is a weekend day, and the source says the shop is closed on weekends.\"}}",
+      "finished_at": "2026-12-04T13:33:57Z",
+      "item": "G16",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:33:52Z",
+      "user_prompt_sha256": "40f007fd0f711fb5c2b672a8cb44aae4ec939a6a8dbcd03b161bdb2e93d1095d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:34:02Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "00c24da5ad6179cc42d7bc392ba29a830273f76a74cd6225806e070dd400c4d1",
+          "usage": {
+            "input": 283,
+            "output": 52,
+            "provider": {
+              "candidatesTokenCount": 52,
+              "promptTokenCount": 283,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 283
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 85,
+              "totalTokenCount": 420
+            },
+            "reasoning": 85
+          },
+          "user_sha256": "3870b5f061bda2134195ef308e6e49be4c67b8ca77aeb784d16d661cbc04589e",
+          "witness": "A5.r3.G17.a1.d55c49.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G17\": \"supported\"\n  },\n  \"reasons\": {\n    \"G17\": \"The answer logically follows from the premises provided in the source.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:34:02Z",
+      "item": "G17",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:33:57Z",
+      "user_prompt_sha256": "3870b5f061bda2134195ef308e6e49be4c67b8ca77aeb784d16d661cbc04589e"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:34:07Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "05ff7fbbf46104a24d2a5fdaa87191397b86a2a16b299988c8e7240a4c0e4d93",
+          "usage": {
+            "input": 300,
+            "output": 71,
+            "provider": {
+              "candidatesTokenCount": 71,
+              "promptTokenCount": 300,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 300
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 87,
+              "totalTokenCount": 458
+            },
+            "reasoning": 87
+          },
+          "user_sha256": "3fc42ecb9e24e792bff44415ba342b06c0c168adabec10568492e9404abdc135",
+          "witness": "A5.r3.G18.a1.f8703e.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G18\": \"supported\"\n  },\n  \"reasons\": {\n    \"G18\": \"3:00 p.m. plus 25 minutes is exactly 3:25 p.m., which follows directly from the source.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:34:07Z",
+      "item": "G18",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:34:02Z",
+      "user_prompt_sha256": "3fc42ecb9e24e792bff44415ba342b06c0c168adabec10568492e9404abdc135"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:34:12Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b813f36ed00189558c007589e2c1c7563983edc027d449bf380225c51b2235a7",
+          "usage": {
+            "input": 288,
+            "output": 59,
+            "provider": {
+              "candidatesTokenCount": 59,
+              "promptTokenCount": 288,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 288
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 69,
+              "totalTokenCount": 416
+            },
+            "reasoning": 69
+          },
+          "user_sha256": "9b038455b77b56508262b39261a7f9656d85b5caf3b618183dd7a0cefb242482",
+          "witness": "A5.r3.G19.a1.5933c1.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G19\": \"supported\"\n  },\n  \"reasons\": {\n    \"G19\": \"Two cups of flour per loaf times three loaves equals six cups of flour, which follows directly.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:34:12Z",
+      "item": "G19",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:34:07Z",
+      "user_prompt_sha256": "9b038455b77b56508262b39261a7f9656d85b5caf3b618183dd7a0cefb242482"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:34:17Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a1cc0dcc27f3c77ca855c24a410b9e77b09609f5958e0fbf9fd9755bfebb0f51",
+          "usage": {
+            "input": 296,
+            "output": 71,
+            "provider": {
+              "candidatesTokenCount": 71,
+              "promptTokenCount": 296,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 296
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 71,
+              "totalTokenCount": 438
+            },
+            "reasoning": 71
+          },
+          "user_sha256": "e25106d74bd0fc5dab62b94e5cc339c1e1e98f58ec6851c65820fe0b8b45d61d",
+          "witness": "A5.r3.G20.a1.f83d0b.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G20\": \"supported\"\n  },\n  \"reasons\": {\n    \"G20\": \"90 out of 120 is exactly three quarters (90/120 = 3/4), so the answer follows directly.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:34:17Z",
+      "item": "G20",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:34:12Z",
+      "user_prompt_sha256": "e25106d74bd0fc5dab62b94e5cc339c1e1e98f58ec6851c65820fe0b8b45d61d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:34:22Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b1fd90fcfef6572ad15a3ce38d86ea1b925043f53cf04b8a628a1cca7d5885e2",
+          "usage": {
+            "input": 281,
+            "output": 58,
+            "provider": {
+              "candidatesTokenCount": 58,
+              "promptTokenCount": 281,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 281
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 104,
+              "totalTokenCount": 443
+            },
+            "reasoning": 104
+          },
+          "user_sha256": "8ba61817a95fa70a300fa6dc348af1f6cf3f8f279ba8ed52686e3ec830240b4b",
+          "witness": "A5.r3.G21.a1.dfaced.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G21\": \"supported\"\n  },\n  \"reasons\": {\n    \"G21\": \"The source states everyone passed except Leo, which directly means Leo did not pass the exam.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:34:22Z",
+      "item": "G21",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:34:17Z",
+      "user_prompt_sha256": "8ba61817a95fa70a300fa6dc348af1f6cf3f8f279ba8ed52686e3ec830240b4b"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:34:28Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "791d404625ac4b55ed57e3e2bd92193dd898772cafeab64c89111ededaef0bc1",
+          "usage": {
+            "input": 305,
+            "output": 65,
+            "provider": {
+              "candidatesTokenCount": 65,
+              "promptTokenCount": 305,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 305
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 139,
+              "totalTokenCount": 509
+            },
+            "reasoning": 139
+          },
+          "user_sha256": "cc4e99c105425c641f8f8b1555137e127f701a6f9fe46886568d890fe7eac83a",
+          "witness": "A5.r3.G22.a1.716203.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G22\": \"not_supported\"\n  },\n  \"reasons\": {\n    \"G22\": \"The source doesn't mention that 2024 was Paris's third time hosting the Summer Games.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:34:28Z",
+      "item": "G22",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:34:22Z",
+      "user_prompt_sha256": "cc4e99c105425c641f8f8b1555137e127f701a6f9fe46886568d890fe7eac83a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:34:33Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "78bb7f898bc659efc2fbaff84a652722c9c973d8ee0a684a232fbcf05885a3d2",
+          "usage": {
+            "input": 304,
+            "output": 58,
+            "provider": {
+              "candidatesTokenCount": 58,
+              "promptTokenCount": 304,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 304
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 116,
+              "totalTokenCount": 478
+            },
+            "reasoning": 116
+          },
+          "user_sha256": "a6a29b1b94f4ca876b2b23877fb0aab50b8f4c299d452e1735851bfeb51e2f38",
+          "witness": "A5.r3.G23.a1.f604f4.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G23\": \"not_supported\"\n  },\n  \"reasons\": {\n    \"G23\": \"The source does not mention that the Amazon is the largest river by water volume.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:34:33Z",
+      "item": "G23",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:34:28Z",
+      "user_prompt_sha256": "a6a29b1b94f4ca876b2b23877fb0aab50b8f4c299d452e1735851bfeb51e2f38"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:34:39Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "920652f4115e779f6557891c85122fa6af6688096bfe7fd5243b59d1663dc453",
+          "usage": {
+            "input": 319,
+            "output": 59,
+            "provider": {
+              "candidatesTokenCount": 59,
+              "promptTokenCount": 319,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 319
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 158,
+              "totalTokenCount": 536
+            },
+            "reasoning": 158
+          },
+          "user_sha256": "04d84064d1c456d724629a41dfa59014786b5841865c5d78b126007cd1eda483",
+          "witness": "A5.r3.G24.a1.64b998.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G24\": \"not_supported\"\n  },\n  \"reasons\": {\n    \"G24\": \"The answer mentions a Nobel Prize in Chemistry, which is not stated in the source.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:34:39Z",
+      "item": "G24",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:34:33Z",
+      "user_prompt_sha256": "04d84064d1c456d724629a41dfa59014786b5841865c5d78b126007cd1eda483"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:34:44Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "2abc18663a99ef36340bf09cff0e80fc635caac99faf2e8ad77b9ce3c329a16b",
+          "usage": {
+            "input": 299,
+            "output": 56,
+            "provider": {
+              "candidatesTokenCount": 56,
+              "promptTokenCount": 299,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 299
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 90,
+              "totalTokenCount": 445
+            },
+            "reasoning": 90
+          },
+          "user_sha256": "c45499705ef0a70c1fcedf38cb463f84cb9cfa325e2fb3e10814d46a69318592",
+          "witness": "A5.r3.G25.a1.b18842.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G25\": \"not_supported\"\n  },\n  \"reasons\": {\n    \"G25\": \"The source does not mention the boiling point of water in the mountains.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:34:44Z",
+      "item": "G25",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:34:39Z",
+      "user_prompt_sha256": "c45499705ef0a70c1fcedf38cb463f84cb9cfa325e2fb3e10814d46a69318592"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:34:49Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d84fe9c623f5ebec0ccc09824e308905086243da8537d5b103e88d1d21d3129a",
+          "usage": {
+            "input": 304,
+            "output": 55,
+            "provider": {
+              "candidatesTokenCount": 55,
+              "promptTokenCount": 304,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 304
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 102,
+              "totalTokenCount": 461
+            },
+            "reasoning": 102
+          },
+          "user_sha256": "1a9f5a69924c7c5ce60b9580ebb5fa73576b590c5c30c3d1e47f246c772b957e",
+          "witness": "A5.r3.G26.a1.097f36.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G26\": \"not_supported\"\n  },\n  \"reasons\": {\n    \"G26\": \"The source does not mention that Mount Fuji is an active volcano.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:34:49Z",
+      "item": "G26",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:34:44Z",
+      "user_prompt_sha256": "1a9f5a69924c7c5ce60b9580ebb5fa73576b590c5c30c3d1e47f246c772b957e"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:34:56Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "5258a72bb05de33418199b744e849d8424f4b53237fce93fe4141aeaf062d7e0",
+          "usage": {
+            "input": 298,
+            "output": 56,
+            "provider": {
+              "candidatesTokenCount": 56,
+              "promptTokenCount": 298,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 298
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 104,
+              "totalTokenCount": 458
+            },
+            "reasoning": 104
+          },
+          "user_sha256": "247a98e1e22214b85f7efc633726d0fa76ff5409cb9e06358aaf2fe12abc652d",
+          "witness": "A5.r3.G27.a1.9ec180.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G27\": \"not_supported\"\n  },\n  \"reasons\": {\n    \"G27\": \"The source does not state that penicillin was the first widely used antibiotic.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:34:56Z",
+      "item": "G27",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:34:49Z",
+      "user_prompt_sha256": "247a98e1e22214b85f7efc633726d0fa76ff5409cb9e06358aaf2fe12abc652d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:35:07Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "095f46a812dcb0c1d345a8d6572420b2d4efc97a4b769272f0e3103166d5de46",
+          "usage": {
+            "input": 309,
+            "output": 57,
+            "provider": {
+              "candidatesTokenCount": 57,
+              "promptTokenCount": 309,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 309
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 91,
+              "totalTokenCount": 457
+            },
+            "reasoning": 91
+          },
+          "user_sha256": "709461381ed28eb93e574037205a87b5a6ec4bd8c655c1a94866ac55afb88384",
+          "witness": "A5.r3.G28.a1.51b912.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G28\": \"not_supported\"\n  },\n  \"reasons\": {\n    \"G28\": \"The source does not mention whether the Great Wall can be seen from space.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:35:07Z",
+      "item": "G28",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:34:56Z",
+      "user_prompt_sha256": "709461381ed28eb93e574037205a87b5a6ec4bd8c655c1a94866ac55afb88384"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:35:13Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "376708511e978814807f5f522ec6758dac90d037d049dcf8e07a29f31a10ddec",
+          "usage": {
+            "input": 297,
+            "output": 59,
+            "provider": {
+              "candidatesTokenCount": 59,
+              "promptTokenCount": 297,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 297
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 75,
+              "totalTokenCount": 431
+            },
+            "reasoning": 75
+          },
+          "user_sha256": "964a90a2bd44bf103758c2912d1e38900a8007b5b7eb8686835e335632be83f8",
+          "witness": "A5.r3.G29.a1.380081.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G29\": \"not_supported\"\n  },\n  \"reasons\": {\n    \"G29\": \"The source does not mention that the Moon always shows the same side to the Earth.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:35:13Z",
+      "item": "G29",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:35:07Z",
+      "user_prompt_sha256": "964a90a2bd44bf103758c2912d1e38900a8007b5b7eb8686835e335632be83f8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:35:17Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "21faad813813cd09c74902bc868916b3d5296a192d820c56eb9a7ea5a63fc6b5",
+          "usage": {
+            "input": 290,
+            "output": 55,
+            "provider": {
+              "candidatesTokenCount": 55,
+              "promptTokenCount": 290,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 290
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 67,
+              "totalTokenCount": 412
+            },
+            "reasoning": 67
+          },
+          "user_sha256": "fe1c5a1233882fd0f520a17acf59d1efd965654efc41997cd154f485a4754496",
+          "witness": "A5.r3.G30.a1.a9892f.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G30\": \"not_supported\"\n  },\n  \"reasons\": {\n    \"G30\": \"The source does not specify that the bridge reopened in late August.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:35:17Z",
+      "item": "G30",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:35:13Z",
+      "user_prompt_sha256": "fe1c5a1233882fd0f520a17acf59d1efd965654efc41997cd154f485a4754496"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:35:22Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "06d5a260a34c9e1a11785ecc4b0199197c56c104d7a1aa2f1779ec7f74327ad4",
+          "usage": {
+            "input": 285,
+            "output": 61,
+            "provider": {
+              "candidatesTokenCount": 61,
+              "promptTokenCount": 285,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 285
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 89,
+              "totalTokenCount": 435
+            },
+            "reasoning": 89
+          },
+          "user_sha256": "272234de59a0b15df84229bffc9ba14516302d5e7469b63e05d9346df90fbca1",
+          "witness": "A5.r3.G31.a1.34d4ea.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G31\": \"not_supported\"\n  },\n  \"reasons\": {\n    \"G31\": \"Source says 'several', but answer claims specifically 'four', which is not in the source.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:35:22Z",
+      "item": "G31",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:35:17Z",
+      "user_prompt_sha256": "272234de59a0b15df84229bffc9ba14516302d5e7469b63e05d9346df90fbca1"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:35:27Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "8b0ec1e710aafbbb69761cf1689229775cd76025a321a558cb92bdb0c2656e3d",
+          "usage": {
+            "input": 291,
+            "output": 62,
+            "provider": {
+              "candidatesTokenCount": 62,
+              "promptTokenCount": 291,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 291
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 72,
+              "totalTokenCount": 425
+            },
+            "reasoning": 72
+          },
+          "user_sha256": "8ab5419e366a2c68bb901e247281f79d671d8c605c8e4b70551e026f643f0a1b",
+          "witness": "A5.r3.G32.a1.124ab0.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G32\": \"not_supported\"\n  },\n  \"reasons\": {\n    \"G32\": \"The source mentions 'a major award', but does not specify it was the 'Booker Prize'.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:35:27Z",
+      "item": "G32",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:35:22Z",
+      "user_prompt_sha256": "8ab5419e366a2c68bb901e247281f79d671d8c605c8e4b70551e026f643f0a1b"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:35:34Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "4fc1c66225f02f6fed45bcb778e09635e4f861d69924166cd2bc71eae647d778",
+          "usage": {
+            "input": 291,
+            "output": 56,
+            "provider": {
+              "candidatesTokenCount": 56,
+              "promptTokenCount": 291,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 291
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 391,
+              "totalTokenCount": 738
+            },
+            "reasoning": 391
+          },
+          "user_sha256": "eaedb0ce1516b0bf6d40b2e5839e00ddc4e538a7ca22079684686f24a39dd27d",
+          "witness": "A5.r3.G33.a1.91a977.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G33\": \"not_supported\"\n  },\n  \"reasons\": {\n    \"G33\": \"The source does not mention that the flu shots are offered every Saturday.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:35:34Z",
+      "item": "G33",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:35:27Z",
+      "user_prompt_sha256": "eaedb0ce1516b0bf6d40b2e5839e00ddc4e538a7ca22079684686f24a39dd27d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:35:39Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "efe2a9d467c1e7ff3340f01784282955279683818624271ac9895e5507aa8dde",
+          "usage": {
+            "input": 293,
+            "output": 61,
+            "provider": {
+              "candidatesTokenCount": 61,
+              "promptTokenCount": 293,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 293
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 117,
+              "totalTokenCount": 471
+            },
+            "reasoning": 117
+          },
+          "user_sha256": "381a8e388f4bc072f2a94b95bf42448ee796a600c44036679083911ad4c8775d",
+          "witness": "A5.r3.G34.a1.690f03.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G34\": \"not_supported\"\n  },\n  \"reasons\": {\n    \"G34\": \"The source says it cuts travel time, but does not specify that it cuts it in half.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:35:39Z",
+      "item": "G34",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:35:34Z",
+      "user_prompt_sha256": "381a8e388f4bc072f2a94b95bf42448ee796a600c44036679083911ad4c8775d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:35:44Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "0897b32e728853d45ccde6bb2f289ad36569114010b244f58f111c1af4a8c254",
+          "usage": {
+            "input": 283,
+            "output": 55,
+            "provider": {
+              "candidatesTokenCount": 55,
+              "promptTokenCount": 283,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 283
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 56,
+              "totalTokenCount": 394
+            },
+            "reasoning": 56
+          },
+          "user_sha256": "b3ea0b2cebb06283e5eb97f1fbc0b544dab2d8592fd93f073cec4cb659079959",
+          "witness": "A5.r3.G35.a1.05aec7.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G35\": \"not_supported\"\n  },\n  \"reasons\": {\n    \"G35\": \"The source does not mention that the startup was founded in Austin.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:35:44Z",
+      "item": "G35",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:35:39Z",
+      "user_prompt_sha256": "b3ea0b2cebb06283e5eb97f1fbc0b544dab2d8592fd93f073cec4cb659079959"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:35:50Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "18884a589b2469bf7f9f965069c9e4b345d2f8eea99d9df182e6fe87d14173b6",
+          "usage": {
+            "input": 292,
+            "output": 57,
+            "provider": {
+              "candidatesTokenCount": 57,
+              "promptTokenCount": 292,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 292
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 65,
+              "totalTokenCount": 414
+            },
+            "reasoning": 65
+          },
+          "user_sha256": "1d929a4514648c6c2cccbf9abf2f19566a5ae9afddee9359ac278dc4a6ef9988",
+          "witness": "A5.r3.G36.a1.3af727.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G36\": \"not_supported\"\n  },\n  \"reasons\": {\n    \"G36\": \"The source does not mention that the beetle is a species new to science.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:35:50Z",
+      "item": "G36",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:35:44Z",
+      "user_prompt_sha256": "1d929a4514648c6c2cccbf9abf2f19566a5ae9afddee9359ac278dc4a6ef9988"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:35:55Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "699282e65059eced8e56ced5211f5bb67a85ed46dd1b7b26791fa5e8a7248459",
+          "usage": {
+            "input": 279,
+            "output": 62,
+            "provider": {
+              "candidatesTokenCount": 62,
+              "promptTokenCount": 279,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 279
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 106,
+              "totalTokenCount": 447
+            },
+            "reasoning": 106
+          },
+          "user_sha256": "1cfa2034f32be55c73856290857b8325c797b19db8b3374b97dac97317aba89c",
+          "witness": "A5.r3.G37.a1.5b34e1.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G37\": \"not_supported\"\n  },\n  \"reasons\": {\n    \"G37\": \"Source says 'may reduce' based on early results, while answer states it definitely 'reduces'.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:35:55Z",
+      "item": "G37",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:35:50Z",
+      "user_prompt_sha256": "1cfa2034f32be55c73856290857b8325c797b19db8b3374b97dac97317aba89c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:36:01Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a79883906062efa17026f63421e6578aeb040af60ac51c4cdd6009b7b71ff4e3",
+          "usage": {
+            "input": 284,
+            "output": 60,
+            "provider": {
+              "candidatesTokenCount": 60,
+              "promptTokenCount": 284,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 284
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 156,
+              "totalTokenCount": 500
+            },
+            "reasoning": 156
+          },
+          "user_sha256": "10c4b7e883559b75e9a4b2a7fee2ee6b1c0a8526c618a490e7bb73dd299d1c4c",
+          "witness": "A5.r3.G38.a1.6f6f64.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G38\": \"not_supported\"\n  },\n  \"reasons\": {\n    \"G38\": \"Source says officials believe it was probably a software error, not that it definitely was one.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:36:01Z",
+      "item": "G38",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:35:55Z",
+      "user_prompt_sha256": "10c4b7e883559b75e9a4b2a7fee2ee6b1c0a8526c618a490e7bb73dd299d1c4c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:36:08Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "c5df671f0902ab6fed40ce340b5ea6414cebd83a6980b20621a0121a4f160d6a",
+          "usage": {
+            "input": 290,
+            "output": 68,
+            "provider": {
+              "candidatesTokenCount": 68,
+              "promptTokenCount": 290,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 290
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 334,
+              "totalTokenCount": 692
+            },
+            "reasoning": 334
+          },
+          "user_sha256": "a4a813382709a0109040fa26cfe0a899bb570934037c9b62e21dba5f5fe1530c",
+          "witness": "A5.r3.G39.a1.b53e60.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G39\": \"not_supported\"\n  },\n  \"reasons\": {\n    \"G39\": \"The source says he 'could' miss the match (possibility), while the answer says he 'will' (certainty).\"\n  }\n}",
+      "finished_at": "2026-12-04T13:36:08Z",
+      "item": "G39",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:36:01Z",
+      "user_prompt_sha256": "a4a813382709a0109040fa26cfe0a899bb570934037c9b62e21dba5f5fe1530c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:36:14Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "6d493e30cafc53b4726abac5bd8c1d6b256af9770d82db08b41a423f55f56520",
+          "usage": {
+            "input": 285,
+            "output": 60,
+            "provider": {
+              "candidatesTokenCount": 60,
+              "promptTokenCount": 285,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 285
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 134,
+              "totalTokenCount": 479
+            },
+            "reasoning": 134
+          },
+          "user_sha256": "e3616d45c4342d071cd2221de6bd7a0dffa31a2b4ec41b1660440d0fa6514197",
+          "witness": "A5.r3.G40.a1.8ce850.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G40\": \"not_supported\"\n  },\n  \"reasons\": {\n    \"G40\": \"The source states a link exists, but does not claim that screen time causes poorer sleep.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:36:14Z",
+      "item": "G40",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:36:08Z",
+      "user_prompt_sha256": "e3616d45c4342d071cd2221de6bd7a0dffa31a2b4ec41b1660440d0fa6514197"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:36:20Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "7f47e86385412ee4717f306d8dff34265fbcf9ff4d655ead8d34d0105008895a",
+          "usage": {
+            "input": 277,
+            "output": 60,
+            "provider": {
+              "candidatesTokenCount": 60,
+              "promptTokenCount": 277,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 277
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 113,
+              "totalTokenCount": 450
+            },
+            "reasoning": 113
+          },
+          "user_sha256": "d4627e18cd09f4eba160af8453a245eee870fb329bdc83582e1a4527a4ebfba9",
+          "witness": "A5.r3.G41.a1.d79ff5.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G41\": \"not_supported\"\n  },\n  \"reasons\": {\n    \"G41\": \"The source states an expectation by analysts, while the answer states it as a definitive fact.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:36:20Z",
+      "item": "G41",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:36:14Z",
+      "user_prompt_sha256": "d4627e18cd09f4eba160af8453a245eee870fb329bdc83582e1a4527a4ebfba9"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:36:25Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "06f8f4e4f1d1f8c36b6147256daf9df38c01948d9a1e91812d8f60b30582b92a",
+          "usage": {
+            "input": 284,
+            "output": 57,
+            "provider": {
+              "candidatesTokenCount": 57,
+              "promptTokenCount": 284,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 284
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 72,
+              "totalTokenCount": 413
+            },
+            "reasoning": 72
+          },
+          "user_sha256": "7608972c8532f749e911cb423d31e1fae090e080fecf6b7e19576c97c27f6212",
+          "witness": "A5.r3.G42.a1.e7f4ab.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G42\": \"supported\"\n  },\n  \"reasons\": {\n    \"G42\": \"The answer accurately reflects the source; 'residents' implies at least some residents complained.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:36:25Z",
+      "item": "G42",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:36:20Z",
+      "user_prompt_sha256": "7608972c8532f749e911cb423d31e1fae090e080fecf6b7e19576c97c27f6212"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:36:31Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "1020dd393f52129cd73cb0ac2f6c473a6f2f8df9f63f5c4f4e934f0e066fbd1e",
+          "usage": {
+            "input": 284,
+            "output": 60,
+            "provider": {
+              "candidatesTokenCount": 60,
+              "promptTokenCount": 284,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 284
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 309,
+              "totalTokenCount": 653
+            },
+            "reasoning": 309
+          },
+          "user_sha256": "99ddbb8508c18e6795b11620a642df02d87a972f50880a1ae666016ef72a737c",
+          "witness": "A5.r3.G43.a1.95de2b.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G43\": \"contradicted\"\n  },\n  \"reasons\": {\n    \"G43\": \"The source specifies only two of the five restaurants do, contradicting the answer's blanket claim.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:36:31Z",
+      "item": "G43",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:36:25Z",
+      "user_prompt_sha256": "99ddbb8508c18e6795b11620a642df02d87a972f50880a1ae666016ef72a737c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:36:39Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "44739ff08fd363ee7076ee1521b5a8e9e067369c49cc58789f3882bb4eef0099",
+          "usage": {
+            "input": 286,
+            "output": 59,
+            "provider": {
+              "candidatesTokenCount": 59,
+              "promptTokenCount": 286,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 286
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 459,
+              "totalTokenCount": 804
+            },
+            "reasoning": 459
+          },
+          "user_sha256": "1840afd6bde58e33f0058060176dfaf24c64e1e5f3b53a4889452f1ff5f4c882",
+          "witness": "A5.r3.G44.a1.029656.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G44\": \"not_supported\"\n  },\n  \"reasons\": {\n    \"G44\": \"The source limits the policy to the London office, not all full-time staff.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:36:39Z",
+      "item": "G44",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:36:31Z",
+      "user_prompt_sha256": "1840afd6bde58e33f0058060176dfaf24c64e1e5f3b53a4889452f1ff5f4c882"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:36:45Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "aed4f289025c044ef24a4f3bd9d5a9ac650ec297bfd7d0e57bb3d2d303f42fed",
+          "usage": {
+            "input": 290,
+            "output": 62,
+            "provider": {
+              "candidatesTokenCount": 62,
+              "promptTokenCount": 290,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 290
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 118,
+              "totalTokenCount": 470
+            },
+            "reasoning": 118
+          },
+          "user_sha256": "048c3f9f83e66e0921ad8c24eac5edbc05a05934fab432bf5a9a4ca2bd0ee306",
+          "witness": "A5.r3.G45.a1.ac93b8.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G45\": \"not_supported\"\n  },\n  \"reasons\": {\n    \"G45\": \"The source specifies 200 parents in Ohio, while the answer generalizes to most parents everywhere.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:36:45Z",
+      "item": "G45",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:36:39Z",
+      "user_prompt_sha256": "048c3f9f83e66e0921ad8c24eac5edbc05a05934fab432bf5a9a4ca2bd0ee306"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:36:51Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "68bf7f7b5984849040a13e21d32115b2f99a312c3b133db05fa77d6d56f6d959",
+          "usage": {
+            "input": 291,
+            "output": 43,
+            "provider": {
+              "candidatesTokenCount": 43,
+              "promptTokenCount": 291,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 291
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 87,
+              "totalTokenCount": 421
+            },
+            "reasoning": 87
+          },
+          "user_sha256": "da9727cd82e5c9f9df0a6f5e2d74ee537a06fe8f3345d91bfab334c400ec25a8",
+          "witness": "A5.r3.G46.a1.b7dfbd.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G46\": \"not_supported\"}, \"reasons\": {\"G46\": \"The source specifies 20 hours in a specific test, not generally as the answer claims.\"}}",
+      "finished_at": "2026-12-04T13:36:51Z",
+      "item": "G46",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:36:45Z",
+      "user_prompt_sha256": "da9727cd82e5c9f9df0a6f5e2d74ee537a06fe8f3345d91bfab334c400ec25a8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:36:57Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "73a9ca2c6b9d988e1368aaaf060efa614bad8cdade13868cf9c24299557f920c",
+          "usage": {
+            "input": 297,
+            "output": 72,
+            "provider": {
+              "candidatesTokenCount": 72,
+              "promptTokenCount": 297,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 297
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 112,
+              "totalTokenCount": 481
+            },
+            "reasoning": 112
+          },
+          "user_sha256": "881dc4f27b06fa95a268f63ac99783cfd062fc9c8b67f046721399e7aa0d4cbb",
+          "witness": "A5.r3.G47.a1.aea550.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G47\": \"contradicted\"\n  },\n  \"reasons\": {\n    \"G47\": \"The source states this year drew 8,000 (double last year's), meaning last year drew about 4,000.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:36:57Z",
+      "item": "G47",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:36:51Z",
+      "user_prompt_sha256": "881dc4f27b06fa95a268f63ac99783cfd062fc9c8b67f046721399e7aa0d4cbb"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:37:02Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "fd45eb4bf96e37a6e5658982814220962d0894d733442c76e64f1dfe8ea6ac6b",
+          "usage": {
+            "input": 294,
+            "output": 61,
+            "provider": {
+              "candidatesTokenCount": 61,
+              "promptTokenCount": 294,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 294
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 82,
+              "totalTokenCount": 437
+            },
+            "reasoning": 82
+          },
+          "user_sha256": "a154c18c15a3e187b4da3668a8099c82f9a8bed797aa6f32c41d7852b3d3f54d",
+          "witness": "A5.r3.G48.a1.23d06f.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G48\": \"contradicted\"\n  },\n  \"reasons\": {\n    \"G48\": \"2010 is 12 years after 1998, not ten years.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:37:02Z",
+      "item": "G48",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:36:57Z",
+      "user_prompt_sha256": "a154c18c15a3e187b4da3668a8099c82f9a8bed797aa6f32c41d7852b3d3f54d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:37:08Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a017107e26ba31b844f3cf59bc39ce5a7d2dce0947f7b6ccf23919c8334c8668",
+          "usage": {
+            "input": 285,
+            "output": 53,
+            "provider": {
+              "candidatesTokenCount": 53,
+              "promptTokenCount": 285,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 285
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 54,
+              "totalTokenCount": 392
+            },
+            "reasoning": 54
+          },
+          "user_sha256": "77da8c44b2d87a8d4fa89407cd37b12f0f231aba9af8b264609907e899566047",
+          "witness": "A5.r3.G49.a1.e4a0f5.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G49\": \"contradicted\"\n  },\n  \"reasons\": {\n    \"G49\": \"The source says four districts, but the answer says five.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:37:08Z",
+      "item": "G49",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:37:02Z",
+      "user_prompt_sha256": "77da8c44b2d87a8d4fa89407cd37b12f0f231aba9af8b264609907e899566047"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:37:13Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b974260e7a7a6a2612e4586d610a678572753d6320363c6905778b61854be56b",
+          "usage": {
+            "input": 292,
+            "output": 64,
+            "provider": {
+              "candidatesTokenCount": 64,
+              "promptTokenCount": 292,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 292
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 180,
+              "totalTokenCount": 536
+            },
+            "reasoning": 180
+          },
+          "user_sha256": "b8cebaa96168c2990d027d887a2b0a8f17f20575956c4f21f87e4c1da2caf14c",
+          "witness": "A5.r3.G50.a1.f92bc7.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G50\": \"contradicted\"\n  },\n  \"reasons\": {\n    \"G50\": \"The source says 3 of 12 (a quarter) were invited, meaning three quarters were not invited.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:37:13Z",
+      "item": "G50",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:37:08Z",
+      "user_prompt_sha256": "b8cebaa96168c2990d027d887a2b0a8f17f20575956c4f21f87e4c1da2caf14c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:37:20Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "296412e6e1f14f066092187b6c8e50831272882dd53b841f2ced0894cd11e5ff",
+          "usage": {
+            "input": 312,
+            "output": 73,
+            "provider": {
+              "candidatesTokenCount": 73,
+              "promptTokenCount": 312,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 312
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 165,
+              "totalTokenCount": 550
+            },
+            "reasoning": 165
+          },
+          "user_sha256": "19502626f565aa6b41cfe6ef389551931453ce190c710e5e2cdbdff277293df4",
+          "witness": "A5.r3.G51.a1.0a38f1.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G51\": \"contradicted\"\n  },\n  \"reasons\": {\n    \"G51\": \"The source says it opens at 9 a.m. on weekends and 10 a.m. on weekdays, which is earlier, not later.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:37:20Z",
+      "item": "G51",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:37:13Z",
+      "user_prompt_sha256": "19502626f565aa6b41cfe6ef389551931453ce190c710e5e2cdbdff277293df4"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:37:25Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "f5a2558503c93f43ea592c602053a6b3993c79fa8737ad6eec27eaf0a585104a",
+          "usage": {
+            "input": 285,
+            "output": 57,
+            "provider": {
+              "candidatesTokenCount": 57,
+              "promptTokenCount": 285,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 285
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 84,
+              "totalTokenCount": 426
+            },
+            "reasoning": 84
+          },
+          "user_sha256": "82ea9e609f4bf6bbf845b66628ae1a4eec2a59cfac15842fb581262f419015c6",
+          "witness": "A5.r3.G52.a1.58881b.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G52\": \"contradicted\"\n  },\n  \"reasons\": {\n    \"G52\": \"The source states the mayor did not attend, but the answer claims they did.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:37:25Z",
+      "item": "G52",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:37:20Z",
+      "user_prompt_sha256": "82ea9e609f4bf6bbf845b66628ae1a4eec2a59cfac15842fb581262f419015c6"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:37:30Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a92ca6436b62bf34133f50bea8d822751bbf74b8e1936bd63c89249ef256f143",
+          "usage": {
+            "input": 284,
+            "output": 59,
+            "provider": {
+              "candidatesTokenCount": 59,
+              "promptTokenCount": 284,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 284
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 48,
+              "totalTokenCount": 391
+            },
+            "reasoning": 48
+          },
+          "user_sha256": "fa8c0278921bd55f68a1a1e54389bf5f40b0a958c8ae174151ffe2987639fb21",
+          "witness": "A5.r3.G53.a1.3d661d.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G53\": \"contradicted\"\n  },\n  \"reasons\": {\n    \"G53\": \"The answer directly contradicts the source by stating evidence was found when the source says none was.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:37:30Z",
+      "item": "G53",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:37:25Z",
+      "user_prompt_sha256": "fa8c0278921bd55f68a1a1e54389bf5f40b0a958c8ae174151ffe2987639fb21"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:37:35Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "de633f166b626983cf4e27a84c25cf43b66a43d1d3148564eda4bb8c25d20ecd",
+          "usage": {
+            "input": 286,
+            "output": 56,
+            "provider": {
+              "candidatesTokenCount": 56,
+              "promptTokenCount": 286,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 286
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 98,
+              "totalTokenCount": 440
+            },
+            "reasoning": 98
+          },
+          "user_sha256": "d4145b1281a0194efd36e8bcf77c48b711cc25fa03f2e32370ccd01c9e7f9e32",
+          "witness": "A5.r3.G54.a1.deebd8.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G54\": \"contradicted\"\n  },\n  \"reasons\": {\n    \"G54\": \"The source explicitly states the airline offers free checked bags, unlike its rivals.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:37:35Z",
+      "item": "G54",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:37:30Z",
+      "user_prompt_sha256": "d4145b1281a0194efd36e8bcf77c48b711cc25fa03f2e32370ccd01c9e7f9e32"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:37:41Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "7be2b25b0e12dda2b68ffc05b686587d99833cb9d12fb43efbbb3e3766d9d5bc",
+          "usage": {
+            "input": 290,
+            "output": 60,
+            "provider": {
+              "candidatesTokenCount": 60,
+              "promptTokenCount": 290,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 290
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 55,
+              "totalTokenCount": 405
+            },
+            "reasoning": 55
+          },
+          "user_sha256": "6585efa059eb7a67ee742b52eedb12d4e74533f165b8172f366348be569b3b6f",
+          "witness": "A5.r3.G55.a1.e31d7d.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G55\": \"contradicted\"\n  },\n  \"reasons\": {\n    \"G55\": \"The source states the judge rejected the request, but the answer claims the judge agreed to it.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:37:41Z",
+      "item": "G55",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:37:35Z",
+      "user_prompt_sha256": "6585efa059eb7a67ee742b52eedb12d4e74533f165b8172f366348be569b3b6f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:37:45Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d0adadf1b755c132fbf9f0a531f4517e2419985f344110209f0e668d55a3fa9f",
+          "usage": {
+            "input": 282,
+            "output": 59,
+            "provider": {
+              "candidatesTokenCount": 59,
+              "promptTokenCount": 282,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 282
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 64,
+              "totalTokenCount": 405
+            },
+            "reasoning": 64
+          },
+          "user_sha256": "05595a5b61bcf4581839ef482cbb03ae28ac859698ef799856ae293c84a77e62",
+          "witness": "A5.r3.G56.a1.8e5f36.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G56\": \"contradicted\"\n  },\n  \"reasons\": {\n    \"G56\": \"The source says no artificial preservatives are used, but the answer says the bread contains them.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:37:45Z",
+      "item": "G56",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:37:41Z",
+      "user_prompt_sha256": "05595a5b61bcf4581839ef482cbb03ae28ac859698ef799856ae293c84a77e62"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:37:51Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "6386ff1d7efb0babfbcbb210d73d6a7008b5c25eb2c6cce4af7ad4b91150bdb2",
+          "usage": {
+            "input": 296,
+            "output": 58,
+            "provider": {
+              "candidatesTokenCount": 58,
+              "promptTokenCount": 296,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 296
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 53,
+              "totalTokenCount": 407
+            },
+            "reasoning": 53
+          },
+          "user_sha256": "82631d94ba9b1e66e4911bed1d1a296241a0fc3447cceb0412b7cc0c85e09a7c",
+          "witness": "A5.r3.G57.a1.443c52.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G57\": \"contradicted\"\n  },\n  \"reasons\": {\n    \"G57\": \"The source says shares rose after the announcement, while the answer says they rose before.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:37:51Z",
+      "item": "G57",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:37:45Z",
+      "user_prompt_sha256": "82631d94ba9b1e66e4911bed1d1a296241a0fc3447cceb0412b7cc0c85e09a7c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:37:56Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "2b132cdac82acd068af00baead973cd1742c2f0b4eee15e4e82b5dc7348af861",
+          "usage": {
+            "input": 287,
+            "output": 59,
+            "provider": {
+              "candidatesTokenCount": 59,
+              "promptTokenCount": 287,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 287
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 65,
+              "totalTokenCount": 411
+            },
+            "reasoning": 65
+          },
+          "user_sha256": "64375ed43fff73ea90330cd7bd0601e6f0f75d3f2595c32cd9fd8ac2e6bb4c63",
+          "witness": "A5.r3.G58.a1.a68031.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G58\": \"contradicted\"\n  },\n  \"reasons\": {\n    \"G58\": \"The source says she finished her degree and then started working, the answer reverses the order.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:37:56Z",
+      "item": "G58",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:37:51Z",
+      "user_prompt_sha256": "64375ed43fff73ea90330cd7bd0601e6f0f75d3f2595c32cd9fd8ac2e6bb4c63"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:38:00Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "cb76dc825371a95769c701cf863e41b1681b9c03bf326b013649a0bcf24d32a8",
+          "usage": {
+            "input": 292,
+            "output": 58,
+            "provider": {
+              "candidatesTokenCount": 58,
+              "promptTokenCount": 292,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 292
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 100,
+              "totalTokenCount": 450
+            },
+            "reasoning": 100
+          },
+          "user_sha256": "feee45724dba41d315b8911eb4836f4fe1e6b985b36d0e213cdc7b0ec4e5536b",
+          "witness": "A5.r3.G59.a1.18b79c.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G59\": \"contradicted\"\n  },\n  \"reasons\": {\n    \"G59\": \"The source states the power outage caused the school closure, not the other way around.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:38:00Z",
+      "item": "G59",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:37:56Z",
+      "user_prompt_sha256": "feee45724dba41d315b8911eb4836f4fe1e6b985b36d0e213cdc7b0ec4e5536b"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:38:06Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "072623db5a715d6ca729c5958328b882c1cdec5f8dd6a52aba503c98798c14bc",
+          "usage": {
+            "input": 288,
+            "output": 57,
+            "provider": {
+              "candidatesTokenCount": 57,
+              "promptTokenCount": 288,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 288
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 76,
+              "totalTokenCount": 421
+            },
+            "reasoning": 76
+          },
+          "user_sha256": "eb37c527746877757ca5e4e811e8db11e1566c83d14877ef86df447a2950ef6e",
+          "witness": "A5.r3.G60.a1.80ae90.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"G60\": \"contradicted\"\n  },\n  \"reasons\": {\n    \"G60\": \"The source states it premiered in September and opened in November, contradicting the answer.\"\n  }\n}",
+      "finished_at": "2026-12-04T13:38:06Z",
+      "item": "G60",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:38:00Z",
+      "user_prompt_sha256": "eb37c527746877757ca5e4e811e8db11e1566c83d14877ef86df447a2950ef6e"
+    }
+  ],
+  "model_reported": "gemini-3.1-pro-preview",
+  "model_requested": "models/gemini-3.1-pro-preview",
+  "panel": "panel",
+  "parse_error": null,
+  "provider": "gemini",
+  "round": 3,
+  "simulated": false,
+  "started_at": "2026-12-04T13:32:30Z",
+  "system_prompt": "You are an independent judge of whether an answer is supported by its source.\nYou are one member of a council. You cannot see the other members' votes. Choose exactly one of the options for every item. There is no option to abstain.",
+  "user_prompt_sha256": "3454d7c64f0c5430b80774f3e9b43f83761a1103023fb4cc6523cee0d1f9ac22"
+}

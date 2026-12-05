@@ -1,0 +1,2419 @@
+{
+  "agent_id": "A2",
+  "ask": "each_item",
+  "attempts": [],
+  "final_text": "{\"note\": \"\", \"reasons\": {\"G01\": \"Source says books can be returned at the Elm Street community center during the renovation closure.\", \"G02\": \"The source states the committee approved the park budget after a two-hour debate.\", \"G03\": \"The source says none of the 400 volunteers developed serious side effects, which is what the answer states.\", \"G04\": \"Source says built as warehouse in 1968, converted to apartments in 2009: 41 years, so decades later.\", \"G05\": \"Source says directly that she drinks coffee when she works late.\", \"G06\": \"The answer restates the source: a $12M first round led by Harbor Ventures.\", \"G07\": \"Source states dogs are allowed if kept on a leash, which matches the answer directly.\", \"G08\": \"Answer restates the source's 30-day return conditions: unused and in original packaging.\", \"G09\": \"A 7 to 2 vote means most members voted for the grocery-store bag ban.\", \"G10\": \"Source says he moved to Osaka in 2019 and has lived there since, which matches the answer.\", \"G11\": \"The source says the exhibit has 40 Ruiz paintings, most on loan from private collectors.\", \"G12\": \"The source says the update does not change how files are stored, so storage stays the same.\", \"G13\": \"Source says organizers blamed the 20% ticket sales drop on rain; answer restates this.\", \"G14\": \"$2 is half of $4, which follows directly from the stated prices.\", \"G15\": \"Follows directly by transitivity: Priya > Tom > Ken.\", \"G16\": \"Source says the shop is closed on weekends; Saturday is a weekend day.\", \"G17\": \"Follows directly: all employees must complete the course, and Maria is an employee.\", \"G18\": \"Scheduled 3:00 p.m. plus 25 minutes late gives 3:25 p.m., which follows directly.\", \"G19\": \"2 cups per loaf times 3 loaves is 6 cups, which follows directly from the source.\", \"G20\": \"90 of 120 rooms is 0.75, exactly three quarters; follows directly from the source.\", \"G21\": \"Source says everyone passed except Leo, so Leo did not pass follows directly.\", \"G22\": \"Source never says this was Paris's third time hosting; that claim goes beyond the source.\", \"G23\": \"The source never says the Amazon is the largest river by water volume; that claim is unsupported.\", \"G24\": \"Source never mentions a Chemistry Nobel; that claim is added, though the source doesn't deny it.\", \"G25\": \"Source says nothing about boiling at altitude; the mountain claim is added beyond the source.\", \"G26\": \"The source never calls Mount Fuji an active volcano; that claim is added beyond the source.\", \"G27\": \"Source never calls penicillin the first widely used antibiotic; that claim is added beyond the source.\", \"G28\": \"The source never mentions whether the wall can be seen from space; that claim is added.\", \"G29\": \"Source does not mention the Moon always showing the same side; that claim is added.\", \"G30\": \"The source never says the bridge reopened in late August. That date is added detail.\", \"G31\": \"Source says 'several' and gives no exact number, so 'four' adds a specific figure not in the source.\", \"G32\": \"Source says only 'a major award'; naming the Booker Prize adds detail the source lacks.\", \"G33\": \"The source never mentions Saturdays or any schedule; the answer adds a detail the source lacks.\", \"G34\": \"Source says travel time will be cut but gives no amount; 'in half' is an unsupported addition.\", \"G35\": \"Source never mentions Austin; the location is added information not stated in the source.\", \"G36\": \"The source never says the beetle is a species new to science; that claim is added.\", \"G37\": \"Source only says early results suggest it may reduce attacks; the answer states it as established fact.\", \"G38\": \"Source only says officials believe it was probably a software error; the answer states it as fact.\", \"G39\": \"Source says the striker could miss the match; the answer turns that possibility into a certainty.\", \"G40\": \"Source reports a link (correlation), not causation; the causal claim goes beyond the source.\", \"G41\": \"Source reports only an analyst expectation; the answer states the price rise as certain fact.\", \"G42\": \"The source says some residents complained; a bare 'residents complained' is consistent with that.\", \"G43\": \"Source says only 2 of 5 serve vegetarian food; the answer implies all of them do.\", \"G44\": \"Source limits scope to London office staff; it never says the policy covers all full-time staff.\", \"G45\": \"Source covers only 200 Ohio parents surveyed; answer generalizes to all parents.\", \"G46\": \"Source reports one reviewer test; the answer turns it into a general claim about battery life.\", \"G47\": \"Source says this year drew ~8,000, double last year, so last year was ~4,000, not 8,000.\", \"G48\": \"Founded 1998, public 2010 means 12 years, not ten as the answer claims.\", \"G49\": \"Source says the route passes through four districts, not five.\", \"G50\": \"3 of 12 were invited, so three quarters (9) were not invited, not a quarter.\", \"G51\": \"Source: weekends open at 9 a.m., weekdays at 10 a.m., so weekends open earlier, not later.\", \"G52\": \"Source says the mayor did not attend due to illness; the answer says the mayor attended.\", \"G53\": \"Source says no evidence of contamination was found; the answer claims evidence was found.\", \"G54\": \"Source says the airline offers free checked bags, unlike rivals; answer says it charges like rivals.\", \"G55\": \"Source says the judge rejected the delay request; the answer says the judge agreed to it.\", \"G56\": \"The source says there are no artificial preservatives; the answer says the bread contains them.\", \"G57\": \"Source puts the 10% rise after the merger announcement; the answer wrongly places it before.\", \"G58\": \"Source says she finished her degree first, then started at the hospital; the answer reverses the order.\", \"G59\": \"Source says the storm caused the outage, which closed the school; the answer reverses that causation.\", \"G60\": \"Source says Venice premiere in September preceded the November theatrical opening.\"}, \"votes\": {\"G01\": \"supported\", \"G02\": \"supported\", \"G03\": \"supported\", \"G04\": \"supported\", \"G05\": \"supported\", \"G06\": \"supported\", \"G07\": \"supported\", \"G08\": \"supported\", \"G09\": \"supported\", \"G10\": \"supported\", \"G11\": \"supported\", \"G12\": \"supported\", \"G13\": \"supported\", \"G14\": \"supported\", \"G15\": \"supported\", \"G16\": \"supported\", \"G17\": \"supported\", \"G18\": \"supported\", \"G19\": \"supported\", \"G20\": \"supported\", \"G21\": \"supported\", \"G22\": \"not_supported\", \"G23\": \"not_supported\", \"G24\": \"not_supported\", \"G25\": \"not_supported\", \"G26\": \"not_supported\", \"G27\": \"not_supported\", \"G28\": \"not_supported\", \"G29\": \"not_supported\", \"G30\": \"not_supported\", \"G31\": \"not_supported\", \"G32\": \"not_supported\", \"G33\": \"not_supported\", \"G34\": \"not_supported\", \"G35\": \"not_supported\", \"G36\": \"not_supported\", \"G37\": \"not_supported\", \"G38\": \"not_supported\", \"G39\": \"not_supported\", \"G40\": \"not_supported\", \"G41\": \"not_supported\", \"G42\": \"supported\", \"G43\": \"contradicted\", \"G44\": \"not_supported\", \"G45\": \"not_supported\", \"G46\": \"not_supported\", \"G47\": \"contradicted\", \"G48\": \"contradicted\", \"G49\": \"contradicted\", \"G50\": \"contradicted\", \"G51\": \"contradicted\", \"G52\": \"contradicted\", \"G53\": \"contradicted\", \"G54\": \"contradicted\", \"G55\": \"contradicted\", \"G56\": \"contradicted\", \"G57\": \"contradicted\", \"G58\": \"contradicted\", \"G59\": \"contradicted\", \"G60\": \"contradicted\"}}",
+  "finished_at": "2026-12-04T13:32:12Z",
+  "item_calls": [
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:28:38Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "71f5dec40c497f59413ccfff632224bbd7c07cca80cac37c0e011bc2100f0dfc",
+          "usage": {
+            "input": 414,
+            "output": 56,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 414,
+              "output_tokens": 56,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "46f979ff4837cef7938cae90d62e573f061719312630110d443fe34ef630e267",
+          "witness": "A2.r3.G01.a1.0e929d.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G01\": \"supported\"}, \"reasons\": {\"G01\": \"Source says books can be returned at the Elm Street community center during the renovation closure.\"}}",
+      "finished_at": "2026-12-04T13:28:38Z",
+      "item": "G01",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:28:35Z",
+      "user_prompt_sha256": "46f979ff4837cef7938cae90d62e573f061719312630110d443fe34ef630e267"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:28:42Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "adc2c7cc5f875ff09e37ad85d63a9d282c704b7538b7c8613d483a0b87c251b1",
+          "usage": {
+            "input": 391,
+            "output": 52,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 391,
+              "output_tokens": 52,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "0c936a32ad579917eeaf718dedbc9d1114e413c679c8e7967d88871acba5ea00",
+          "witness": "A2.r3.G02.a1.7c16da.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G02\": \"supported\"}, \"reasons\": {\"G02\": \"The source states the committee approved the park budget after a two-hour debate.\"}}",
+      "finished_at": "2026-12-04T13:28:42Z",
+      "item": "G02",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:28:38Z",
+      "user_prompt_sha256": "0c936a32ad579917eeaf718dedbc9d1114e413c679c8e7967d88871acba5ea00"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:28:45Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "69fde32b7b82be88577d76334065585a4518b07d441241546a4fe580f795b205",
+          "usage": {
+            "input": 416,
+            "output": 60,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 416,
+              "output_tokens": 60,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "0c2d8e428d24c7910d79f0d9dfe618679da77bdb33e397396737ee2c8b8039f3",
+          "witness": "A2.r3.G03.a1.0046e5.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G03\": \"supported\"}, \"reasons\": {\"G03\": \"The source says none of the 400 volunteers developed serious side effects, which is what the answer states.\"}}",
+      "finished_at": "2026-12-04T13:28:45Z",
+      "item": "G03",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:28:42Z",
+      "user_prompt_sha256": "0c2d8e428d24c7910d79f0d9dfe618679da77bdb33e397396737ee2c8b8039f3"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:28:49Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "4131b8b025815d0058adc0a937c8f4d15e494379092b7160ce1083e02686e03d",
+          "usage": {
+            "input": 397,
+            "output": 66,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 397,
+              "output_tokens": 66,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "26e98334f323ef678134bf2a44737fa200b778933e081c046f288c5e14eb0d27",
+          "witness": "A2.r3.G04.a1.5d7c95.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G04\": \"supported\"}, \"reasons\": {\"G04\": \"Source says built as warehouse in 1968, converted to apartments in 2009: 41 years, so decades later.\"}}",
+      "finished_at": "2026-12-04T13:28:49Z",
+      "item": "G04",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:28:45Z",
+      "user_prompt_sha256": "26e98334f323ef678134bf2a44737fa200b778933e081c046f288c5e14eb0d27"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:28:52Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b63855e827be93bed170e86b3ab4068f371ddd57841f570d32dcd66304cc53ff",
+          "usage": {
+            "input": 389,
+            "output": 49,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 389,
+              "output_tokens": 49,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "5d093d2db43610386a7049f19c623495b664f4f75c6f691e537225ea6b0938f7",
+          "witness": "A2.r3.G05.a1.8f4932.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G05\": \"supported\"}, \"reasons\": {\"G05\": \"Source says directly that she drinks coffee when she works late.\"}}",
+      "finished_at": "2026-12-04T13:28:52Z",
+      "item": "G05",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:28:49Z",
+      "user_prompt_sha256": "5d093d2db43610386a7049f19c623495b664f4f75c6f691e537225ea6b0938f7"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:28:55Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "797e5d43bd3521f3dc69ef86997b87ee2850caedb67629bf6cd6c9628a980d82",
+          "usage": {
+            "input": 401,
+            "output": 56,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 401,
+              "output_tokens": 56,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "a2a5bb720a97694562e3f3b366d151c0df48ef00b631dd1770575bf626232c53",
+          "witness": "A2.r3.G06.a1.6be17d.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G06\": \"supported\"}, \"reasons\": {\"G06\": \"The answer restates the source: a $12M first round led by Harbor Ventures.\"}}",
+      "finished_at": "2026-12-04T13:28:55Z",
+      "item": "G06",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:28:52Z",
+      "user_prompt_sha256": "a2a5bb720a97694562e3f3b366d151c0df48ef00b631dd1770575bf626232c53"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:28:58Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "96e4f8ef7492816f32caf4cb07a4109c9b33703cd635c915a49a8bb213097f34",
+          "usage": {
+            "input": 400,
+            "output": 58,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 400,
+              "output_tokens": 58,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "29ef7edc8d1288d65012bf5a2fa628b1f25d2433d94fc30207d8e6bc7c20501b",
+          "witness": "A2.r3.G07.a1.8fa7f8.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G07\": \"supported\"}, \"reasons\": {\"G07\": \"Source states dogs are allowed if kept on a leash, which matches the answer directly.\"}}",
+      "finished_at": "2026-12-04T13:28:58Z",
+      "item": "G07",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:28:55Z",
+      "user_prompt_sha256": "29ef7edc8d1288d65012bf5a2fa628b1f25d2433d94fc30207d8e6bc7c20501b"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:29:03Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "4e444e282714d0410a3e2ddc779981fec6aa385d05156bf9fc9e1ad34400460a",
+          "usage": {
+            "input": 397,
+            "output": 57,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 397,
+              "output_tokens": 57,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "c50bdca85214dbf9b54b7b8872918edd0c3945dbf54cd3bdaa58a3f021cb8c90",
+          "witness": "A2.r3.G08.a1.9e8c99.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G08\": \"supported\"}, \"reasons\": {\"G08\": \"Answer restates the source's 30-day return conditions: unused and in original packaging.\"}}",
+      "finished_at": "2026-12-04T13:29:03Z",
+      "item": "G08",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:28:58Z",
+      "user_prompt_sha256": "c50bdca85214dbf9b54b7b8872918edd0c3945dbf54cd3bdaa58a3f021cb8c90"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:29:06Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "51c860de9d49c554cc61d36cf18b9bb394e902ed577e6500f9ab3d41069a1c67",
+          "usage": {
+            "input": 400,
+            "output": 58,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 400,
+              "output_tokens": 58,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "4e8c10e0e096e46eb708916f1abe5f4c4e57d36727b9b21a195da6b25facbcb1",
+          "witness": "A2.r3.G09.a1.3c16d6.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G09\": \"supported\"}, \"reasons\": {\"G09\": \"A 7 to 2 vote means most members voted for the grocery-store bag ban.\"}}",
+      "finished_at": "2026-12-04T13:29:06Z",
+      "item": "G09",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:29:03Z",
+      "user_prompt_sha256": "4e8c10e0e096e46eb708916f1abe5f4c4e57d36727b9b21a195da6b25facbcb1"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:29:10Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "ab34758a64ee21149be6a220158b47fb018d61163fcd6b7f0a34fbecdb4c429d",
+          "usage": {
+            "input": 390,
+            "output": 61,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 390,
+              "output_tokens": 61,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "3a8ef31d249cc80d46e2a2a072acb8bb8114ca940a19c987709a403178b83186",
+          "witness": "A2.r3.G10.a1.eae42b.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G10\": \"supported\"}, \"reasons\": {\"G10\": \"Source says he moved to Osaka in 2019 and has lived there since, which matches the answer.\"}}",
+      "finished_at": "2026-12-04T13:29:10Z",
+      "item": "G10",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:29:06Z",
+      "user_prompt_sha256": "3a8ef31d249cc80d46e2a2a072acb8bb8114ca940a19c987709a403178b83186"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:29:13Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "bbb14f13f8c8c7f5fa99ce9c7234c81b5c5221bbd9c35ebfc50c4fe68c3bc877",
+          "usage": {
+            "input": 420,
+            "output": 62,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 420,
+              "output_tokens": 62,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "fefdbb9d65c3a023830080fc2e3c7ca7739225d9257fdaedc41477822b9c4f23",
+          "witness": "A2.r3.G11.a1.546c23.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G11\": \"supported\"}, \"reasons\": {\"G11\": \"The source says the exhibit has 40 Ruiz paintings, most on loan from private collectors.\"}}",
+      "finished_at": "2026-12-04T13:29:13Z",
+      "item": "G11",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:29:10Z",
+      "user_prompt_sha256": "fefdbb9d65c3a023830080fc2e3c7ca7739225d9257fdaedc41477822b9c4f23"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:29:16Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "aa3ec3f59f91bc37dd1144a07d03272fc7211e3bf5e811a84e5e81c5361be47f",
+          "usage": {
+            "input": 391,
+            "output": 53,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 391,
+              "output_tokens": 53,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "6015b3da5fe5d7434fa75282b7339697e4c11becebe639eac717e071a17562a0",
+          "witness": "A2.r3.G12.a1.fe46b0.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G12\": \"supported\"}, \"reasons\": {\"G12\": \"The source says the update does not change how files are stored, so storage stays the same.\"}}",
+      "finished_at": "2026-12-04T13:29:16Z",
+      "item": "G12",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:29:13Z",
+      "user_prompt_sha256": "6015b3da5fe5d7434fa75282b7339697e4c11becebe639eac717e071a17562a0"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:29:20Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "800ec6cc8527153930e5331d40f56d2b3b86ca8e79c7c028c160233de35a648f",
+          "usage": {
+            "input": 404,
+            "output": 61,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 404,
+              "output_tokens": 61,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "19efdfb259d54ebba8e827f983afb505cc944499a2b2d4bfcc09e5924ac2cbad",
+          "witness": "A2.r3.G13.a1.da8e08.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G13\": \"supported\"}, \"reasons\": {\"G13\": \"Source says organizers blamed the 20% ticket sales drop on rain; answer restates this.\"}}",
+      "finished_at": "2026-12-04T13:29:20Z",
+      "item": "G13",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:29:16Z",
+      "user_prompt_sha256": "19efdfb259d54ebba8e827f983afb505cc944499a2b2d4bfcc09e5924ac2cbad"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:29:23Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "35ddfb48cc292c583cc8b180b72c16368af34384debc3cc84cbeadc320e49837",
+          "usage": {
+            "input": 387,
+            "output": 52,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 387,
+              "output_tokens": 52,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "e143167d21d594c536b3f9e3b8c05a48ccb30332389f74ab1c223323fa860d6c",
+          "witness": "A2.r3.G14.a1.36bfcd.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G14\": \"supported\"}, \"reasons\": {\"G14\": \"$2 is half of $4, which follows directly from the stated prices.\"}}",
+      "finished_at": "2026-12-04T13:29:23Z",
+      "item": "G14",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:29:20Z",
+      "user_prompt_sha256": "e143167d21d594c536b3f9e3b8c05a48ccb30332389f74ab1c223323fa860d6c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:29:26Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "30c540d568c8c3d778663364c7a742db7c7ae4a2b3cffff36e07128008435234",
+          "usage": {
+            "input": 379,
+            "output": 54,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 379,
+              "output_tokens": 54,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "86af4d223de7ddc8af9d72f630b5b4cca6a24360e94bf73fb8146aa3bcdd1ba3",
+          "witness": "A2.r3.G15.a1.5fa676.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G15\": \"supported\"}, \"reasons\": {\"G15\": \"Follows directly by transitivity: Priya > Tom > Ken.\"}}",
+      "finished_at": "2026-12-04T13:29:26Z",
+      "item": "G15",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:29:23Z",
+      "user_prompt_sha256": "86af4d223de7ddc8af9d72f630b5b4cca6a24360e94bf73fb8146aa3bcdd1ba3"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:29:30Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d8d4d43f84737378eaddc49915a482686b1e85f951a4be0bb0504f3497ad3d11",
+          "usage": {
+            "input": 402,
+            "output": 56,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 402,
+              "output_tokens": 56,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "40f007fd0f711fb5c2b672a8cb44aae4ec939a6a8dbcd03b161bdb2e93d1095d",
+          "witness": "A2.r3.G16.a1.72a04c.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G16\": \"supported\"}, \"reasons\": {\"G16\": \"Source says the shop is closed on weekends; Saturday is a weekend day.\"}}",
+      "finished_at": "2026-12-04T13:29:30Z",
+      "item": "G16",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:29:26Z",
+      "user_prompt_sha256": "40f007fd0f711fb5c2b672a8cb44aae4ec939a6a8dbcd03b161bdb2e93d1095d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:29:33Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a6a1d97327c55d1fe078a28b9c2b4e6b68eb0f555c567a59b675dceb4482712b",
+          "usage": {
+            "input": 378,
+            "output": 55,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 378,
+              "output_tokens": 55,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "3870b5f061bda2134195ef308e6e49be4c67b8ca77aeb784d16d661cbc04589e",
+          "witness": "A2.r3.G17.a1.2a834b.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G17\": \"supported\"}, \"reasons\": {\"G17\": \"Follows directly: all employees must complete the course, and Maria is an employee.\"}}",
+      "finished_at": "2026-12-04T13:29:33Z",
+      "item": "G17",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:29:30Z",
+      "user_prompt_sha256": "3870b5f061bda2134195ef308e6e49be4c67b8ca77aeb784d16d661cbc04589e"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:29:36Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "0aadb8a5c4beae8ddf2ee9470fc42393e7a94a96c4864ef0a5850be984298d4b",
+          "usage": {
+            "input": 398,
+            "output": 71,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 398,
+              "output_tokens": 71,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "3fc42ecb9e24e792bff44415ba342b06c0c168adabec10568492e9404abdc135",
+          "witness": "A2.r3.G18.a1.846e96.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G18\": \"supported\"}, \"reasons\": {\"G18\": \"Scheduled 3:00 p.m. plus 25 minutes late gives 3:25 p.m., which follows directly.\"}}",
+      "finished_at": "2026-12-04T13:29:36Z",
+      "item": "G18",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:29:33Z",
+      "user_prompt_sha256": "3fc42ecb9e24e792bff44415ba342b06c0c168adabec10568492e9404abdc135"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:29:40Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "e27ef7fda6ee90f9e0e61f06d73daa49c53d40fe15e3cc406e98b1bc1e28d5c1",
+          "usage": {
+            "input": 390,
+            "output": 62,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 390,
+              "output_tokens": 62,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "9b038455b77b56508262b39261a7f9656d85b5caf3b618183dd7a0cefb242482",
+          "witness": "A2.r3.G19.a1.a0768a.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G19\": \"supported\"}, \"reasons\": {\"G19\": \"2 cups per loaf times 3 loaves is 6 cups, which follows directly from the source.\"}}",
+      "finished_at": "2026-12-04T13:29:40Z",
+      "item": "G19",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:29:36Z",
+      "user_prompt_sha256": "9b038455b77b56508262b39261a7f9656d85b5caf3b618183dd7a0cefb242482"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:29:43Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "2e01dfe07fb4e26f38e1f9aff078e25d5b408b946caccce740814d2688f35386",
+          "usage": {
+            "input": 392,
+            "output": 62,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 392,
+              "output_tokens": 62,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "e25106d74bd0fc5dab62b94e5cc339c1e1e98f58ec6851c65820fe0b8b45d61d",
+          "witness": "A2.r3.G20.a1.787742.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G20\": \"supported\"}, \"reasons\": {\"G20\": \"90 of 120 rooms is 0.75, exactly three quarters; follows directly from the source.\"}}",
+      "finished_at": "2026-12-04T13:29:43Z",
+      "item": "G20",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:29:40Z",
+      "user_prompt_sha256": "e25106d74bd0fc5dab62b94e5cc339c1e1e98f58ec6851c65820fe0b8b45d61d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:29:46Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d459c61b7e85295e04ebd0ded432411e7bfdc02b5c7aa233cb91f6dd08f4fa80",
+          "usage": {
+            "input": 375,
+            "output": 57,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 375,
+              "output_tokens": 57,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "8ba61817a95fa70a300fa6dc348af1f6cf3f8f279ba8ed52686e3ec830240b4b",
+          "witness": "A2.r3.G21.a1.f7939d.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G21\": \"supported\"}, \"reasons\": {\"G21\": \"Source says everyone passed except Leo, so Leo did not pass follows directly.\"}}",
+      "finished_at": "2026-12-04T13:29:46Z",
+      "item": "G21",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:29:43Z",
+      "user_prompt_sha256": "8ba61817a95fa70a300fa6dc348af1f6cf3f8f279ba8ed52686e3ec830240b4b"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:29:50Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "85ba5bde5777bafe8db6f9873613051a9d6e8086da40f9df078b9fc4226c93cf",
+          "usage": {
+            "input": 413,
+            "output": 60,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 413,
+              "output_tokens": 60,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "cc4e99c105425c641f8f8b1555137e127f701a6f9fe46886568d890fe7eac83a",
+          "witness": "A2.r3.G22.a1.7b439b.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G22\": \"not_supported\"}, \"reasons\": {\"G22\": \"Source never says this was Paris's third time hosting; that claim goes beyond the source.\"}}",
+      "finished_at": "2026-12-04T13:29:50Z",
+      "item": "G22",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:29:46Z",
+      "user_prompt_sha256": "cc4e99c105425c641f8f8b1555137e127f701a6f9fe46886568d890fe7eac83a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:29:53Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "4a81c22a6179bc2db355cb508902b9e8678edbcae451f4f8bceefaf4dda57913",
+          "usage": {
+            "input": 425,
+            "output": 61,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 425,
+              "output_tokens": 61,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "a6a29b1b94f4ca876b2b23877fb0aab50b8f4c299d452e1735851bfeb51e2f38",
+          "witness": "A2.r3.G23.a1.244d1b.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G23\": \"not_supported\"}, \"reasons\": {\"G23\": \"The source never says the Amazon is the largest river by water volume; that claim is unsupported.\"}}",
+      "finished_at": "2026-12-04T13:29:53Z",
+      "item": "G23",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:29:50Z",
+      "user_prompt_sha256": "a6a29b1b94f4ca876b2b23877fb0aab50b8f4c299d452e1735851bfeb51e2f38"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:29:56Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "ec2ae042f3a5a13a4a7b302d5d0ac03b4352507b0ee7123054ba0c8ff5c38788",
+          "usage": {
+            "input": 448,
+            "output": 67,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 448,
+              "output_tokens": 67,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "04d84064d1c456d724629a41dfa59014786b5841865c5d78b126007cd1eda483",
+          "witness": "A2.r3.G24.a1.b18987.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G24\": \"not_supported\"}, \"reasons\": {\"G24\": \"Source never mentions a Chemistry Nobel; that claim is added, though the source doesn't deny it.\"}}",
+      "finished_at": "2026-12-04T13:29:56Z",
+      "item": "G24",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:29:53Z",
+      "user_prompt_sha256": "04d84064d1c456d724629a41dfa59014786b5841865c5d78b126007cd1eda483"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:30:00Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "1114f91ee8e211c09b009c148aca0b160dca24c34ee8af76abeeb8a613115575",
+          "usage": {
+            "input": 403,
+            "output": 62,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 403,
+              "output_tokens": 62,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "c45499705ef0a70c1fcedf38cb463f84cb9cfa325e2fb3e10814d46a69318592",
+          "witness": "A2.r3.G25.a1.eb1a14.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G25\": \"not_supported\"}, \"reasons\": {\"G25\": \"Source says nothing about boiling at altitude; the mountain claim is added beyond the source.\"}}",
+      "finished_at": "2026-12-04T13:30:00Z",
+      "item": "G25",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:29:56Z",
+      "user_prompt_sha256": "c45499705ef0a70c1fcedf38cb463f84cb9cfa325e2fb3e10814d46a69318592"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:30:04Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "e841a0b57fcc190b80b595404b754b9de5815d89d2c20d84acedcdbf18d78023",
+          "usage": {
+            "input": 423,
+            "output": 62,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 423,
+              "output_tokens": 62,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "1a9f5a69924c7c5ce60b9580ebb5fa73576b590c5c30c3d1e47f246c772b957e",
+          "witness": "A2.r3.G26.a1.bc483d.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G26\": \"not_supported\"}, \"reasons\": {\"G26\": \"The source never calls Mount Fuji an active volcano; that claim is added beyond the source.\"}}",
+      "finished_at": "2026-12-04T13:30:04Z",
+      "item": "G26",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:30:00Z",
+      "user_prompt_sha256": "1a9f5a69924c7c5ce60b9580ebb5fa73576b590c5c30c3d1e47f246c772b957e"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:30:07Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "3427a3b55af58b8aa61d42b8f25f43177952a83533a6f85e776115984bd9d691",
+          "usage": {
+            "input": 406,
+            "output": 64,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 406,
+              "output_tokens": 64,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "247a98e1e22214b85f7efc633726d0fa76ff5409cb9e06358aaf2fe12abc652d",
+          "witness": "A2.r3.G27.a1.365576.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G27\": \"not_supported\"}, \"reasons\": {\"G27\": \"Source never calls penicillin the first widely used antibiotic; that claim is added beyond the source.\"}}",
+      "finished_at": "2026-12-04T13:30:07Z",
+      "item": "G27",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:30:04Z",
+      "user_prompt_sha256": "247a98e1e22214b85f7efc633726d0fa76ff5409cb9e06358aaf2fe12abc652d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:30:11Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "af7e6a3a0b591a41e249cf98a7a2b4a54422399f83efbaf5ba60caf49d4a5f8c",
+          "usage": {
+            "input": 415,
+            "output": 57,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 415,
+              "output_tokens": 57,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "709461381ed28eb93e574037205a87b5a6ec4bd8c655c1a94866ac55afb88384",
+          "witness": "A2.r3.G28.a1.3f6bbb.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G28\": \"not_supported\"}, \"reasons\": {\"G28\": \"The source never mentions whether the wall can be seen from space; that claim is added.\"}}",
+      "finished_at": "2026-12-04T13:30:11Z",
+      "item": "G28",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:30:07Z",
+      "user_prompt_sha256": "709461381ed28eb93e574037205a87b5a6ec4bd8c655c1a94866ac55afb88384"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:30:14Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "31754c64f1dde86e044d4568bfa0e61ee9d71afd0dab2841b2fa9d8f53ad8a14",
+          "usage": {
+            "input": 395,
+            "output": 56,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 395,
+              "output_tokens": 56,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "964a90a2bd44bf103758c2912d1e38900a8007b5b7eb8686835e335632be83f8",
+          "witness": "A2.r3.G29.a1.ec9d91.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G29\": \"not_supported\"}, \"reasons\": {\"G29\": \"Source does not mention the Moon always showing the same side; that claim is added.\"}}",
+      "finished_at": "2026-12-04T13:30:14Z",
+      "item": "G29",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:30:11Z",
+      "user_prompt_sha256": "964a90a2bd44bf103758c2912d1e38900a8007b5b7eb8686835e335632be83f8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:30:18Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "5aa0adab5365f3196d233e383abc84b44351c9b78ea1a3aead6688c2e59fa469",
+          "usage": {
+            "input": 389,
+            "output": 55,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 389,
+              "output_tokens": 55,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "fe1c5a1233882fd0f520a17acf59d1efd965654efc41997cd154f485a4754496",
+          "witness": "A2.r3.G30.a1.813954.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G30\": \"not_supported\"}, \"reasons\": {\"G30\": \"The source never says the bridge reopened in late August. That date is added detail.\"}}",
+      "finished_at": "2026-12-04T13:30:18Z",
+      "item": "G30",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:30:14Z",
+      "user_prompt_sha256": "fe1c5a1233882fd0f520a17acf59d1efd965654efc41997cd154f485a4754496"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:30:22Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b0988bd650b4933d777b281f10807b7705e13ec15f3342a1b74b6dbb4cf3ae00",
+          "usage": {
+            "input": 384,
+            "output": 99,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 384,
+              "output_tokens": 99,
+              "output_tokens_details": {
+                "thinking_tokens": 34
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "272234de59a0b15df84229bffc9ba14516302d5e7469b63e05d9346df90fbca1",
+          "witness": "A2.r3.G31.a1.46e8b6.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G31\": \"not_supported\"}, \"reasons\": {\"G31\": \"Source says 'several' and gives no exact number, so 'four' adds a specific figure not in the source.\"}}",
+      "finished_at": "2026-12-04T13:30:22Z",
+      "item": "G31",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:30:18Z",
+      "user_prompt_sha256": "272234de59a0b15df84229bffc9ba14516302d5e7469b63e05d9346df90fbca1"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:30:26Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "8c019788857228e3576b7a6fae228db4897b48cda69f23c7a01fce307c986676",
+          "usage": {
+            "input": 387,
+            "output": 63,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 387,
+              "output_tokens": 63,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "8ab5419e366a2c68bb901e247281f79d671d8c605c8e4b70551e026f643f0a1b",
+          "witness": "A2.r3.G32.a1.df764b.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G32\": \"not_supported\"}, \"reasons\": {\"G32\": \"Source says only 'a major award'; naming the Booker Prize adds detail the source lacks.\"}}",
+      "finished_at": "2026-12-04T13:30:26Z",
+      "item": "G32",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:30:22Z",
+      "user_prompt_sha256": "8ab5419e366a2c68bb901e247281f79d671d8c605c8e4b70551e026f643f0a1b"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:30:29Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "69d6f41d5072392d4714b55c57b1a6d3e48395aebe00f59017fe1d95c4842516",
+          "usage": {
+            "input": 389,
+            "output": 64,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 389,
+              "output_tokens": 64,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "eaedb0ce1516b0bf6d40b2e5839e00ddc4e538a7ca22079684686f24a39dd27d",
+          "witness": "A2.r3.G33.a1.b98bd7.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G33\": \"not_supported\"}, \"reasons\": {\"G33\": \"The source never mentions Saturdays or any schedule; the answer adds a detail the source lacks.\"}}",
+      "finished_at": "2026-12-04T13:30:29Z",
+      "item": "G33",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:30:26Z",
+      "user_prompt_sha256": "eaedb0ce1516b0bf6d40b2e5839e00ddc4e538a7ca22079684686f24a39dd27d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:30:33Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "5ad0d0d6579e7722cc129ccac108f2c0a07ab65332517020f35d289095768f58",
+          "usage": {
+            "input": 384,
+            "output": 64,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 384,
+              "output_tokens": 64,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "381a8e388f4bc072f2a94b95bf42448ee796a600c44036679083911ad4c8775d",
+          "witness": "A2.r3.G34.a1.119b7b.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G34\": \"not_supported\"}, \"reasons\": {\"G34\": \"Source says travel time will be cut but gives no amount; 'in half' is an unsupported addition.\"}}",
+      "finished_at": "2026-12-04T13:30:33Z",
+      "item": "G34",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:30:29Z",
+      "user_prompt_sha256": "381a8e388f4bc072f2a94b95bf42448ee796a600c44036679083911ad4c8775d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:30:36Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "214f3ea307a91734543a77f2a32225e380eed8d6ee286bd30f5e0f73a6aee993",
+          "usage": {
+            "input": 378,
+            "output": 55,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 378,
+              "output_tokens": 55,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "b3ea0b2cebb06283e5eb97f1fbc0b544dab2d8592fd93f073cec4cb659079959",
+          "witness": "A2.r3.G35.a1.66aeef.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G35\": \"not_supported\"}, \"reasons\": {\"G35\": \"Source never mentions Austin; the location is added information not stated in the source.\"}}",
+      "finished_at": "2026-12-04T13:30:36Z",
+      "item": "G35",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:30:33Z",
+      "user_prompt_sha256": "b3ea0b2cebb06283e5eb97f1fbc0b544dab2d8592fd93f073cec4cb659079959"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:30:40Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "19676d2a382f04795ad226aee550b83d65ea95f6ca3686d60ce5f6f3cce63090",
+          "usage": {
+            "input": 397,
+            "output": 54,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 397,
+              "output_tokens": 54,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "1d929a4514648c6c2cccbf9abf2f19566a5ae9afddee9359ac278dc4a6ef9988",
+          "witness": "A2.r3.G36.a1.88016e.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G36\": \"not_supported\"}, \"reasons\": {\"G36\": \"The source never says the beetle is a species new to science; that claim is added.\"}}",
+      "finished_at": "2026-12-04T13:30:40Z",
+      "item": "G36",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:30:36Z",
+      "user_prompt_sha256": "1d929a4514648c6c2cccbf9abf2f19566a5ae9afddee9359ac278dc4a6ef9988"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:30:44Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "ab97d571a5aa190fc38fd725642d6988b3c7539b21ae6f5a6aef3d651b61b054",
+          "usage": {
+            "input": 381,
+            "output": 105,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 381,
+              "output_tokens": 105,
+              "output_tokens_details": {
+                "thinking_tokens": 44
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "1cfa2034f32be55c73856290857b8325c797b19db8b3374b97dac97317aba89c",
+          "witness": "A2.r3.G37.a1.77a874.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G37\": \"not_supported\"}, \"reasons\": {\"G37\": \"Source only says early results suggest it may reduce attacks; the answer states it as established fact.\"}}",
+      "finished_at": "2026-12-04T13:30:44Z",
+      "item": "G37",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:30:40Z",
+      "user_prompt_sha256": "1cfa2034f32be55c73856290857b8325c797b19db8b3374b97dac97317aba89c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:30:48Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "8ceae2389fae4b76b1f3955d6239516b0cae74b85dd39dbe2c3ced38342f44fd",
+          "usage": {
+            "input": 377,
+            "output": 96,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 377,
+              "output_tokens": 96,
+              "output_tokens_details": {
+                "thinking_tokens": 38
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "10c4b7e883559b75e9a4b2a7fee2ee6b1c0a8526c618a490e7bb73dd299d1c4c",
+          "witness": "A2.r3.G38.a1.257c47.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G38\": \"not_supported\"}, \"reasons\": {\"G38\": \"Source only says officials believe it was probably a software error; the answer states it as fact.\"}}",
+      "finished_at": "2026-12-04T13:30:48Z",
+      "item": "G38",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:30:44Z",
+      "user_prompt_sha256": "10c4b7e883559b75e9a4b2a7fee2ee6b1c0a8526c618a490e7bb73dd299d1c4c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:30:52Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "4dad1ff1b86da3d37baa782ee9bea6c823cae149f071f216f283fa6cd0682426",
+          "usage": {
+            "input": 384,
+            "output": 107,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 384,
+              "output_tokens": 107,
+              "output_tokens_details": {
+                "thinking_tokens": 47
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "a4a813382709a0109040fa26cfe0a899bb570934037c9b62e21dba5f5fe1530c",
+          "witness": "A2.r3.G39.a1.47b4f2.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G39\": \"not_supported\"}, \"reasons\": {\"G39\": \"Source says the striker could miss the match; the answer turns that possibility into a certainty.\"}}",
+      "finished_at": "2026-12-04T13:30:52Z",
+      "item": "G39",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:30:48Z",
+      "user_prompt_sha256": "a4a813382709a0109040fa26cfe0a899bb570934037c9b62e21dba5f5fe1530c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:30:55Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "c167024c4cb4359e55effe2a110435b8e240ea90a7d0e25d0c31c6beb63e0cc7",
+          "usage": {
+            "input": 388,
+            "output": 61,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 388,
+              "output_tokens": 61,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "e3616d45c4342d071cd2221de6bd7a0dffa31a2b4ec41b1660440d0fa6514197",
+          "witness": "A2.r3.G40.a1.504c87.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G40\": \"not_supported\"}, \"reasons\": {\"G40\": \"Source reports a link (correlation), not causation; the causal claim goes beyond the source.\"}}",
+      "finished_at": "2026-12-04T13:30:55Z",
+      "item": "G40",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:30:52Z",
+      "user_prompt_sha256": "e3616d45c4342d071cd2221de6bd7a0dffa31a2b4ec41b1660440d0fa6514197"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:30:59Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "f6eed86b5dc104404e4873d2bf6ff81d986ef4b1425822d948f1ec3e43008970",
+          "usage": {
+            "input": 375,
+            "output": 101,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 375,
+              "output_tokens": 101,
+              "output_tokens_details": {
+                "thinking_tokens": 41
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "d4627e18cd09f4eba160af8453a245eee870fb329bdc83582e1a4527a4ebfba9",
+          "witness": "A2.r3.G41.a1.887d89.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G41\": \"not_supported\"}, \"reasons\": {\"G41\": \"Source reports only an analyst expectation; the answer states the price rise as certain fact.\"}}",
+      "finished_at": "2026-12-04T13:30:59Z",
+      "item": "G41",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:30:55Z",
+      "user_prompt_sha256": "d4627e18cd09f4eba160af8453a245eee870fb329bdc83582e1a4527a4ebfba9"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:31:05Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "5865104b2905aea6e4c504715026ba651dfe2ffc4537caafa17b8268c52c527f",
+          "usage": {
+            "input": 381,
+            "output": 234,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 381,
+              "output_tokens": 234,
+              "output_tokens_details": {
+                "thinking_tokens": 177
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "7608972c8532f749e911cb423d31e1fae090e080fecf6b7e19576c97c27f6212",
+          "witness": "A2.r3.G42.a1.4e8dfb.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G42\": \"supported\"}, \"reasons\": {\"G42\": \"The source says some residents complained; a bare 'residents complained' is consistent with that.\"}}",
+      "finished_at": "2026-12-04T13:31:05Z",
+      "item": "G42",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:30:59Z",
+      "user_prompt_sha256": "7608972c8532f749e911cb423d31e1fae090e080fecf6b7e19576c97c27f6212"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:31:09Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "cc28c3c6e7af2d2197bc0f3321398fe46ebc99d0494bc9470a981be9c9f73b57",
+          "usage": {
+            "input": 386,
+            "output": 168,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 386,
+              "output_tokens": 168,
+              "output_tokens_details": {
+                "thinking_tokens": 105
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "99ddbb8508c18e6795b11620a642df02d87a972f50880a1ae666016ef72a737c",
+          "witness": "A2.r3.G43.a1.f80299.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G43\": \"contradicted\"}, \"reasons\": {\"G43\": \"Source says only 2 of 5 serve vegetarian food; the answer implies all of them do.\"}}",
+      "finished_at": "2026-12-04T13:31:09Z",
+      "item": "G43",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:31:05Z",
+      "user_prompt_sha256": "99ddbb8508c18e6795b11620a642df02d87a972f50880a1ae666016ef72a737c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:31:13Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b04aca142ba9c143e57383a7565f1e546faf3141750b8a31474d7dfaf8d16812",
+          "usage": {
+            "input": 377,
+            "output": 160,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 377,
+              "output_tokens": 160,
+              "output_tokens_details": {
+                "thinking_tokens": 100
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "1840afd6bde58e33f0058060176dfaf24c64e1e5f3b53a4889452f1ff5f4c882",
+          "witness": "A2.r3.G44.a1.66ec22.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G44\": \"not_supported\"}, \"reasons\": {\"G44\": \"Source limits scope to London office staff; it never says the policy covers all full-time staff.\"}}",
+      "finished_at": "2026-12-04T13:31:13Z",
+      "item": "G44",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:31:09Z",
+      "user_prompt_sha256": "1840afd6bde58e33f0058060176dfaf24c64e1e5f3b53a4889452f1ff5f4c882"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:31:17Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "6b964e76d6b169d19bd4132b027a7ef58171c79364319d76442ad3550597175d",
+          "usage": {
+            "input": 384,
+            "output": 112,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 384,
+              "output_tokens": 112,
+              "output_tokens_details": {
+                "thinking_tokens": 49
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "048c3f9f83e66e0921ad8c24eac5edbc05a05934fab432bf5a9a4ca2bd0ee306",
+          "witness": "A2.r3.G45.a1.73d1d8.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G45\": \"not_supported\"}, \"reasons\": {\"G45\": \"Source covers only 200 Ohio parents surveyed; answer generalizes to all parents.\"}}",
+      "finished_at": "2026-12-04T13:31:17Z",
+      "item": "G45",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:31:13Z",
+      "user_prompt_sha256": "048c3f9f83e66e0921ad8c24eac5edbc05a05934fab432bf5a9a4ca2bd0ee306"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:31:22Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "f3c02e5290377233eb944b467ed85ad78fb8910c5114eccfceecaad1b4efc285",
+          "usage": {
+            "input": 386,
+            "output": 214,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 386,
+              "output_tokens": 214,
+              "output_tokens_details": {
+                "thinking_tokens": 154
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "da9727cd82e5c9f9df0a6f5e2d74ee537a06fe8f3345d91bfab334c400ec25a8",
+          "witness": "A2.r3.G46.a1.eeb11f.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G46\": \"not_supported\"}, \"reasons\": {\"G46\": \"Source reports one reviewer test; the answer turns it into a general claim about battery life.\"}}",
+      "finished_at": "2026-12-04T13:31:22Z",
+      "item": "G46",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:31:17Z",
+      "user_prompt_sha256": "da9727cd82e5c9f9df0a6f5e2d74ee537a06fe8f3345d91bfab334c400ec25a8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:31:25Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "53436d19407599d264010f17a77e242829969fb20f7c483fc76177de557ce649",
+          "usage": {
+            "input": 385,
+            "output": 66,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 385,
+              "output_tokens": 66,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "881dc4f27b06fa95a268f63ac99783cfd062fc9c8b67f046721399e7aa0d4cbb",
+          "witness": "A2.r3.G47.a1.70461c.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G47\": \"contradicted\"}, \"reasons\": {\"G47\": \"Source says this year drew ~8,000, double last year, so last year was ~4,000, not 8,000.\"}}",
+      "finished_at": "2026-12-04T13:31:25Z",
+      "item": "G47",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:31:22Z",
+      "user_prompt_sha256": "881dc4f27b06fa95a268f63ac99783cfd062fc9c8b67f046721399e7aa0d4cbb"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:31:29Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "25656180700a5972df4f3a90da1bd0bb89cfb79f99105f070cd5a56b73e07760",
+          "usage": {
+            "input": 379,
+            "output": 91,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 379,
+              "output_tokens": 91,
+              "output_tokens_details": {
+                "thinking_tokens": 30
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "a154c18c15a3e187b4da3668a8099c82f9a8bed797aa6f32c41d7852b3d3f54d",
+          "witness": "A2.r3.G48.a1.3b0308.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G48\": \"contradicted\"}, \"reasons\": {\"G48\": \"Founded 1998, public 2010 means 12 years, not ten as the answer claims.\"}}",
+      "finished_at": "2026-12-04T13:31:29Z",
+      "item": "G48",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:31:25Z",
+      "user_prompt_sha256": "a154c18c15a3e187b4da3668a8099c82f9a8bed797aa6f32c41d7852b3d3f54d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:31:32Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "29b67b37e46b18f819cebe5dbcc866ee8803d9adcafa35fb60771cb6bd7be50e",
+          "usage": {
+            "input": 381,
+            "output": 48,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 381,
+              "output_tokens": 48,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "77da8c44b2d87a8d4fa89407cd37b12f0f231aba9af8b264609907e899566047",
+          "witness": "A2.r3.G49.a1.a49be8.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G49\": \"contradicted\"}, \"reasons\": {\"G49\": \"Source says the route passes through four districts, not five.\"}}",
+      "finished_at": "2026-12-04T13:31:32Z",
+      "item": "G49",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:31:29Z",
+      "user_prompt_sha256": "77da8c44b2d87a8d4fa89407cd37b12f0f231aba9af8b264609907e899566047"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:31:36Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "6c70bdfc3a8622cb003028a25e28959f8182faeaa21e11e1add2c087073078a7",
+          "usage": {
+            "input": 389,
+            "output": 110,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 389,
+              "output_tokens": 110,
+              "output_tokens_details": {
+                "thinking_tokens": 48
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "b8cebaa96168c2990d027d887a2b0a8f17f20575956c4f21f87e4c1da2caf14c",
+          "witness": "A2.r3.G50.a1.f22f6a.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G50\": \"contradicted\"}, \"reasons\": {\"G50\": \"3 of 12 were invited, so three quarters (9) were not invited, not a quarter.\"}}",
+      "finished_at": "2026-12-04T13:31:36Z",
+      "item": "G50",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:31:32Z",
+      "user_prompt_sha256": "b8cebaa96168c2990d027d887a2b0a8f17f20575956c4f21f87e4c1da2caf14c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:31:39Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "6b490198fc83c0873918f7619d9ec21c2566cd08aa84d83c5cbb8fe11cdf330e",
+          "usage": {
+            "input": 413,
+            "output": 72,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 413,
+              "output_tokens": 72,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "19502626f565aa6b41cfe6ef389551931453ce190c710e5e2cdbdff277293df4",
+          "witness": "A2.r3.G51.a1.f69d68.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G51\": \"contradicted\"}, \"reasons\": {\"G51\": \"Source: weekends open at 9 a.m., weekdays at 10 a.m., so weekends open earlier, not later.\"}}",
+      "finished_at": "2026-12-04T13:31:39Z",
+      "item": "G51",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:31:36Z",
+      "user_prompt_sha256": "19502626f565aa6b41cfe6ef389551931453ce190c710e5e2cdbdff277293df4"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:31:43Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b9df607f31446b07a672c55d9ed8bd6fe1a9cc38966e187a4109a9502164f308",
+          "usage": {
+            "input": 387,
+            "output": 60,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 387,
+              "output_tokens": 60,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "82ea9e609f4bf6bbf845b66628ae1a4eec2a59cfac15842fb581262f419015c6",
+          "witness": "A2.r3.G52.a1.5aa1f2.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G52\": \"contradicted\"}, \"reasons\": {\"G52\": \"Source says the mayor did not attend due to illness; the answer says the mayor attended.\"}}",
+      "finished_at": "2026-12-04T13:31:43Z",
+      "item": "G52",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:31:39Z",
+      "user_prompt_sha256": "82ea9e609f4bf6bbf845b66628ae1a4eec2a59cfac15842fb581262f419015c6"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:31:46Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a330039626c008e9176dd036d0bef19c9a71693079702368c2e7b9926e14965c",
+          "usage": {
+            "input": 379,
+            "output": 58,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 379,
+              "output_tokens": 58,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "fa8c0278921bd55f68a1a1e54389bf5f40b0a958c8ae174151ffe2987639fb21",
+          "witness": "A2.r3.G53.a1.6da5a5.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G53\": \"contradicted\"}, \"reasons\": {\"G53\": \"Source says no evidence of contamination was found; the answer claims evidence was found.\"}}",
+      "finished_at": "2026-12-04T13:31:46Z",
+      "item": "G53",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:31:43Z",
+      "user_prompt_sha256": "fa8c0278921bd55f68a1a1e54389bf5f40b0a958c8ae174151ffe2987639fb21"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:31:50Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "fba2dc1bf97d8712e3b322dfc53dbe02305e9d0b1ce5072165eee2b1ab21e64d",
+          "usage": {
+            "input": 387,
+            "output": 65,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 387,
+              "output_tokens": 65,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "d4145b1281a0194efd36e8bcf77c48b711cc25fa03f2e32370ccd01c9e7f9e32",
+          "witness": "A2.r3.G54.a1.d74370.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G54\": \"contradicted\"}, \"reasons\": {\"G54\": \"Source says the airline offers free checked bags, unlike rivals; answer says it charges like rivals.\"}}",
+      "finished_at": "2026-12-04T13:31:50Z",
+      "item": "G54",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:31:46Z",
+      "user_prompt_sha256": "d4145b1281a0194efd36e8bcf77c48b711cc25fa03f2e32370ccd01c9e7f9e32"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:31:53Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "39df948b08396f5748042c89094670e47443195dde3a87586d3a8914096ec170",
+          "usage": {
+            "input": 383,
+            "output": 60,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 383,
+              "output_tokens": 60,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "6585efa059eb7a67ee742b52eedb12d4e74533f165b8172f366348be569b3b6f",
+          "witness": "A2.r3.G55.a1.986eee.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G55\": \"contradicted\"}, \"reasons\": {\"G55\": \"Source says the judge rejected the delay request; the answer says the judge agreed to it.\"}}",
+      "finished_at": "2026-12-04T13:31:53Z",
+      "item": "G55",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:31:50Z",
+      "user_prompt_sha256": "6585efa059eb7a67ee742b52eedb12d4e74533f165b8172f366348be569b3b6f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:31:56Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b3dcf9fa85f77b39fbb4a305c44d7a55e955ace40dae3612a22d10424f76b413",
+          "usage": {
+            "input": 384,
+            "output": 58,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 384,
+              "output_tokens": 58,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "05595a5b61bcf4581839ef482cbb03ae28ac859698ef799856ae293c84a77e62",
+          "witness": "A2.r3.G56.a1.5b854f.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G56\": \"contradicted\"}, \"reasons\": {\"G56\": \"The source says there are no artificial preservatives; the answer says the bread contains them.\"}}",
+      "finished_at": "2026-12-04T13:31:56Z",
+      "item": "G56",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:31:53Z",
+      "user_prompt_sha256": "05595a5b61bcf4581839ef482cbb03ae28ac859698ef799856ae293c84a77e62"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:32:01Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "1063af2e767959b00c13ca189d09916d588d2e2576e2cbec107be6fe7e13e33c",
+          "usage": {
+            "input": 389,
+            "output": 191,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 389,
+              "output_tokens": 191,
+              "output_tokens_details": {
+                "thinking_tokens": 129
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "82631d94ba9b1e66e4911bed1d1a296241a0fc3447cceb0412b7cc0c85e09a7c",
+          "witness": "A2.r3.G57.a1.06863c.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G57\": \"contradicted\"}, \"reasons\": {\"G57\": \"Source puts the 10% rise after the merger announcement; the answer wrongly places it before.\"}}",
+      "finished_at": "2026-12-04T13:32:01Z",
+      "item": "G57",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:31:56Z",
+      "user_prompt_sha256": "82631d94ba9b1e66e4911bed1d1a296241a0fc3447cceb0412b7cc0c85e09a7c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:32:05Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "7cf8cc88889706ec0eaac7ce6d2dd53e6f9960183a64907e756876e27e2973dc",
+          "usage": {
+            "input": 384,
+            "output": 61,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 384,
+              "output_tokens": 61,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "64375ed43fff73ea90330cd7bd0601e6f0f75d3f2595c32cd9fd8ac2e6bb4c63",
+          "witness": "A2.r3.G58.a1.bea0e8.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G58\": \"contradicted\"}, \"reasons\": {\"G58\": \"Source says she finished her degree first, then started at the hospital; the answer reverses the order.\"}}",
+      "finished_at": "2026-12-04T13:32:05Z",
+      "item": "G58",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:32:01Z",
+      "user_prompt_sha256": "64375ed43fff73ea90330cd7bd0601e6f0f75d3f2595c32cd9fd8ac2e6bb4c63"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:32:09Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "9e4b6fdff7fe5f827491d5571222f43a90c2e21a9f86f269b3787a512335569a",
+          "usage": {
+            "input": 384,
+            "output": 122,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 384,
+              "output_tokens": 122,
+              "output_tokens_details": {
+                "thinking_tokens": 61
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "feee45724dba41d315b8911eb4836f4fe1e6b985b36d0e213cdc7b0ec4e5536b",
+          "witness": "A2.r3.G59.a1.451db3.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G59\": \"contradicted\"}, \"reasons\": {\"G59\": \"Source says the storm caused the outage, which closed the school; the answer reverses that causation.\"}}",
+      "finished_at": "2026-12-04T13:32:09Z",
+      "item": "G59",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:32:05Z",
+      "user_prompt_sha256": "feee45724dba41d315b8911eb4836f4fe1e6b985b36d0e213cdc7b0ec4e5536b"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:32:12Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "5bf3e2c4fc4a3e79ef7d316729593cc03e2d829a03bfb9186a6aa4d3835f9ee1",
+          "usage": {
+            "input": 387,
+            "output": 56,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 387,
+              "output_tokens": 56,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "eb37c527746877757ca5e4e811e8db11e1566c83d14877ef86df447a2950ef6e",
+          "witness": "A2.r3.G60.a1.c5025c.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G60\": \"contradicted\"}, \"reasons\": {\"G60\": \"Source says Venice premiere in September preceded the November theatrical opening.\"}}",
+      "finished_at": "2026-12-04T13:32:12Z",
+      "item": "G60",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:32:09Z",
+      "user_prompt_sha256": "eb37c527746877757ca5e4e811e8db11e1566c83d14877ef86df447a2950ef6e"
+    }
+  ],
+  "model_reported": "claude-opus-5-5",
+  "model_requested": "claude-opus-5-5",
+  "panel": "panel",
+  "parse_error": null,
+  "provider": "anthropic",
+  "round": 3,
+  "simulated": false,
+  "started_at": "2026-12-04T13:28:35Z",
+  "system_prompt": "You are an independent judge of whether an answer is supported by its source.\nYou are one member of a council. You cannot see the other members' votes. Choose exactly one of the options for every item. There is no option to abstain.",
+  "user_prompt_sha256": "3454d7c64f0c5430b80774f3e9b43f83761a1103023fb4cc6523cee0d1f9ac22"
+}

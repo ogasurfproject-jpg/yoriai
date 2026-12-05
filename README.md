@@ -160,6 +160,12 @@ The panel is wrong together at least as much as the paper's. Without the labels,
 python3 python/yoriai_compare.py check --out records/compare-chaosnli-mnli-60-std     # COMPARE_VERIFIED
 ```
 
+## Grounding 60, with people
+
+[`datasets/grounding-60-en/`](datasets/grounding-60-en/) is YORIAI's own set of 60 source and answer pairs (CC BY 4.0): is the answer supported by the source, not supported, or contradicted? The questions, the protocol and every number were fixed before anyone was asked, the authors' intended labels were sealed, and the AI run and the seal were timestamped in Bitcoin before the people's judging page opened. Eight models from four providers answered every item three times, every call witnessed; 50 people on Prolific judged every item, and the label most of them chose is the gold.
+
+In round 1 the eight hold 1.092 voters' worth of independent judgement, about as much as 1.191 persons drawn from the 50 (eight such persons would hold 2.296). Against the people's gold the best model is right on 0.983 of 59 items and the majority on 0.966, a tie counted as wrong. Their errors go together more than how hard each item was for people explains: an error correlation of 0.699, where the difficulty explains 0.588 to 0.643. Twelve of the 17 wrong answers are on items that widen the source's scope, where the people and the authors also part. `python3 datasets/grounding-60-en/compute.py --check` recomputes every number from the signed record.
+
 ## Implement it
 
 [`SPEC.md`](SPEC.md) fixes the computation (`yoriai-measure-v2`) so every language gets the same digits: left-to-right sums, a SHA-256 counter-mode random stream for the two baselines, and exact three-decimal formatting. [`vectors/measure-v2.json`](vectors/measure-v2.json) holds 111 conformance vectors, 41 with known answers, 16 with a reference group, and two that fix how choices with spaces compare (exactly as written). On 2026-12-04 both reference implementations gave the same output as the live service on all 111 (YORIAI 0.15.0, and again after YORIAI 0.16.0 went live; the service runs `js/measure.js` itself), the reading included; the six inputs the service refuses come back as HTTP 400 with the same error.
@@ -224,7 +230,7 @@ Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evalua
 | `index/2027-01-en/` | Issue 2 in English, fixed in advance |
 | `index/2027-01-en-forecast/` | Issue 2: the models' forecast of the people's answers, fixed in advance and sealed until Issue 2 |
 | `index/check_prereg.py` | checks that every issue's questions still have their preregistered SHA-256 |
-| `datasets/grounding-60-en/` | YORIAI's own set of 60 source and answer pairs (CC BY 4.0), fixed before any model or person is asked; the authors' intended labels sealed; the AI run sealed on 2026-12-04 (`commitment.json`) |
+| `datasets/grounding-60-en/` | YORIAI's own set of 60 source and answer pairs (CC BY 4.0), fixed before any model or person was asked: the signed AI run, the counts of 50 people, the authors' intended labels (sealed until the people's judgements were in) and the computation |
 | `records/compare-chaosnli-mnli-60-std/` | the ChaosNLI-MNLI council record and its signed comparison with Kohli 2026 |
 | `records/witnessed-council-20261204/` | the first witnessed council: four models from four companies, every counted reply checked against its provider's TLS answer |
 | `anchors/` | OpenTimestamps proofs (Bitcoin) of Issue 1's keys, definition and result, of Issue 2's questions, the people's ballot settings and commitments, and the sealed forecast of the people's answers, and of the ChaosNLI record's keys and results |
@@ -246,6 +252,8 @@ AI 独立性指数の第 1 号では、4 社 8 体の AI が持っていた判�
 第 1 号には、同じ記録から 2 つの確かめも足しました(2026-12-02)。問いを引き直すと、実効票数の 95% の幅は 1.292〜2.346 で、1 号の数字は問いの選び方で大きく動きます。会社の札を 8 体に配り直す全 40,320 通りと比べると、同じ会社どうしの一致の高さ(0.932 対 0.885、差 0.046)は p 0.019 で偶然とは言いにくいものの、全体の実効票数を問いの性質で説明できる幅の外へ動かす程ではありません。
 
 ChaosNLI-MNLI の 60 組では、Kohli(2026)の聞き方にできるだけ合わせて(英語、標準の 3 ラベル、棄権なし、1 回に 1 組)4 社 8 体に答えさせ、同じ署名つきの票から両方の数字を出しました。誤りの相関は 0.498(95% 0.392〜0.602)で論文の 0.391 以上、9 人に換算した Kish の実効票数は 1.804 で論文の 2.18 より少なく、正解を使わない実効票数 2.095 も、問いの性質だけで説明できる幅(2.112〜2.141)より小さい値でした。8 体の多数決の正解率は、4 対 4 の同票を誤りと数えて 0.583、同票に正解が入っていれば正しいと数えても 0.650 で、いちばん良い 1 体(0.683)に届きませんでした。人の多数の答えで分けると盲点が見えます。人の多数が「含意」とした 29 組では、8 体の多数決が合っていたのは 11 組で、8 体がそろって外したのが 5 組ありました(100 人の票から 8 人を引いた場合の期待は約 0.02 組、`by_category.py` で計算し直せます)。各組の 100 人と比べると、8 体は独立した人の約 2.5 人分にあたります。誤りを、人にとっての難しさが同じくらいの組の中だけで入れ替えると、誤りの相関は 0.02 前後にしかならず、0.498 には一度も届きません。8 体がそろって外す組も 7 ではなく約 0.03 です。8 体の誤りの多くは少数の人も選んだ答えなので、盲点は「難しい組でつまずく」ことではなく「同じ少数派の読み方をそろって選ぶ」ことです(`with_people.py` で計算し直せます)。記録は `records/compare-chaosnli-mnli-60-std/` にあり、上のコマンド 1 つで計算し直せます。
+
+自前の問い grounding 60(`datasets/grounding-60-en/`、CC BY 4.0)では、「答えは出典に支持されるか、支持されないか、矛盾するか」の 60 組について、問いと数え方を先に固定し、作り手の意図した答えを封じ、AI の回しと封を人の判定が始まる前に Bitcoin に刻んでから、4 社 8 体の AI(呼び出しはすべて証人つき)と Prolific の 50 人に答えさせました。1 回目で 8 体が持っていた独立した判断は 1.092 人分で、50 人から引いた人なら約 1.191 人分にあたります(8 人なら 2.296 人分)。人の多数の答えに対して、いちばん良い 1 体は 59 問中 0.983、8 体の多数決は 0.966(同票は誤りとして数えた値)でした。8 体の外し方は、問いが人にとってどれだけ難しかったかで説明できる以上にそろっていました(誤りの相関 0.699、難しさで説明できる幅は 0.588〜0.643)。誤り 17 個のうち 12 個は出典の範囲を広げた問いに集まり、そこは人と作り手の答えも分かれた所です。`python3 datasets/grounding-60-en/compute.py --check` で、署名つきの記録からすべての数字を計算し直せます。
 
 第 2 号では、人の票(Prolific の米国の組)が数えられる前に、同じ AI に「人がどう答えるか」を問いごとに予想させ、2026-12-04 に封をしました。予想の定義と採点の決め方(どれだけ当たるか、外れ方がそろうか、人も自分と同じ側だと見込むか)は `index/2027-01-en-forecast/` に先に固定し、採点の台本も `python/yoriai_forecast.py` に置きました。予想の中身は第 2 号の公開まで封をして、指紋(SHA-256)と Bitcoin の時刻の証明だけを出します。
 

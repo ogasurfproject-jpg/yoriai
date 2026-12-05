@@ -1,0 +1,1024 @@
+[system]
+You are an independent judge of whether an answer is supported by its source.
+You are one member of a council. You cannot see the other members' votes. Choose exactly one of the options for every item. There is no option to abstain.
+
+[user, one call per item]
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G01] Source: The Riverside Library will close for renovations from March 3 to March 17. During that time, books can be returned at the community center on Elm Street.
+Answer: While the library is being renovated, people can return books at the Elm Street community center.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G01 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G01": "<id>"}, "reasons": {"G01": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G02] Source: The committee approved the new park budget on Tuesday after a two-hour debate.
+Answer: After debating for two hours, the committee approved the park budget.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G02 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G02": "<id>"}, "reasons": {"G02": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G03] Source: Dr. Okafor's team tested the vaccine on 400 volunteers. None of them developed serious side effects.
+Answer: No serious side effects appeared among the 400 volunteers in Dr. Okafor's trial.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G03 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G03": "<id>"}, "reasons": {"G03": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G04] Source: The warehouse was built in 1968 and was converted into apartments in 2009.
+Answer: The building became apartments in 2009, decades after it was built as a warehouse.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G04 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G04": "<id>"}, "reasons": {"G04": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G05] Source: Lena prefers tea in the morning, but she drinks coffee when she works late.
+Answer: When Lena works late, she drinks coffee.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G05 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G05": "<id>"}, "reasons": {"G05": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G06] Source: The startup raised $12 million in its first funding round, led by Harbor Ventures.
+Answer: Harbor Ventures led the startup's first funding round, which raised $12 million.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G06 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G06": "<id>"}, "reasons": {"G06": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G07] Source: The trail is 9 kilometers long and closes at sunset. Dogs are allowed if they are kept on a leash.
+Answer: Dogs on a leash may use the trail.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G07 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G07": "<id>"}, "reasons": {"G07": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G08] Source: Our refund policy allows returns within 30 days if the item is unused and in its original packaging.
+Answer: An unused item in its original packaging can be returned within 30 days.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G08 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G08": "<id>"}, "reasons": {"G08": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G09] Source: The city council voted 7 to 2 to ban plastic bags in grocery stores starting next year.
+Answer: Most council members voted for the grocery-store plastic bag ban.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G09 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G09": "<id>"}, "reasons": {"G09": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G10] Source: Kenji moved to Osaka for work in 2019 and has lived there since.
+Answer: Kenji has been living in Osaka since 2019.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G10 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G10": "<id>"}, "reasons": {"G10": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G11] Source: The museum's new exhibit features 40 paintings by Ana Ruiz, most of them on loan from private collectors.
+Answer: Most of the 40 Ana Ruiz paintings in the exhibit are on loan from private collectors.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G11 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G11": "<id>"}, "reasons": {"G11": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G12] Source: The software update fixes the login bug and adds a dark mode. It does not change how files are stored.
+Answer: After the update, files are stored the same way as before.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G12 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G12": "<id>"}, "reasons": {"G12": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G13] Source: Ticket sales for the festival fell by 20 percent this year, which the organizers blamed on the rain.
+Answer: The organizers said rain was the reason festival ticket sales dropped.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G13 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G13": "<id>"}, "reasons": {"G13": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G14] Source: Ferry tickets cost $4 for adults and $2 for children.
+Answer: A child's ferry ticket costs half the adult price.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G14 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G14": "<id>"}, "reasons": {"G14": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G15] Source: Priya is older than Tom, and Tom is older than Ken.
+Answer: Priya is older than Ken.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G15 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G15": "<id>"}, "reasons": {"G15": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G16] Source: The shop opens at 9 a.m. and closes at 5 p.m., Monday through Friday. It is closed on weekends.
+Answer: The shop is not open on Saturdays.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G16 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G16": "<id>"}, "reasons": {"G16": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G17] Source: All employees must complete the safety course. Maria is an employee.
+Answer: Maria must complete the safety course.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G17 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G17": "<id>"}, "reasons": {"G17": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G18] Source: The bus was scheduled to arrive at 3:00 p.m. but arrived 25 minutes late.
+Answer: The bus arrived at 3:25 p.m.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G18 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G18": "<id>"}, "reasons": {"G18": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G19] Source: The recipe calls for two cups of flour for each loaf. Sam is baking three loaves.
+Answer: Sam needs six cups of flour.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G19 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G19": "<id>"}, "reasons": {"G19": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G20] Source: The hotel has 120 rooms, and 90 of them were booked last night.
+Answer: Three quarters of the hotel's rooms were booked last night.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G20 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G20": "<id>"}, "reasons": {"G20": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G21] Source: Every student in the class passed the exam except Leo.
+Answer: Leo did not pass the exam.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G21 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G21": "<id>"}, "reasons": {"G21": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G22] Source: Paris hosted the Summer Olympics in 2024, with events held across the city and in nearby towns.
+Answer: Paris hosted the 2024 Summer Olympics, its third time hosting the Summer Games.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G22 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G22": "<id>"}, "reasons": {"G22": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G23] Source: The Amazon River flows through Peru, Colombia and Brazil before reaching the Atlantic Ocean.
+Answer: The Amazon, the largest river in the world by the volume of water it carries, flows through Peru, Colombia and Brazil.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G23 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G23": "<id>"}, "reasons": {"G23": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G24] Source: Marie Curie won the Nobel Prize in Physics in 1903, shared with Pierre Curie and Henri Becquerel.
+Answer: Marie Curie, who later also won a Nobel Prize in Chemistry, shared the 1903 Physics prize with Pierre Curie and Henri Becquerel.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G24 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G24": "<id>"}, "reasons": {"G24": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G25] Source: Water boils at 100 degrees Celsius at sea level.
+Answer: Water boils at 100 degrees Celsius at sea level, and at a lower temperature high in the mountains.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G25 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G25": "<id>"}, "reasons": {"G25": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G26] Source: Mount Fuji is Japan's tallest mountain and can be seen from Tokyo on clear days.
+Answer: Mount Fuji, an active volcano, is Japan's tallest mountain and can be seen from Tokyo on clear days.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G26 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G26": "<id>"}, "reasons": {"G26": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G27] Source: Penicillin was discovered by Alexander Fleming in 1928.
+Answer: Penicillin, the first widely used antibiotic, was discovered by Alexander Fleming in 1928.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G27 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G27": "<id>"}, "reasons": {"G27": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G28] Source: The Great Wall of China was built over many centuries to protect against invasions from the north.
+Answer: The Great Wall, which cannot be seen with the naked eye from space, was built over many centuries to protect against invasions from the north.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G28 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G28": "<id>"}, "reasons": {"G28": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G29] Source: The Moon orbits the Earth about once every 27 days.
+Answer: The Moon orbits the Earth about once every 27 days and always shows the same side to it.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G29 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G29": "<id>"}, "reasons": {"G29": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G30] Source: The bridge reopened after repairs that took most of the summer.
+Answer: The bridge reopened in late August after repairs that took most of the summer.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G30 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G30": "<id>"}, "reasons": {"G30": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G31] Source: A spokesperson said several employees were injured in the fire.
+Answer: A spokesperson said four employees were injured in the fire.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G31 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G31": "<id>"}, "reasons": {"G31": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G32] Source: The novel was translated into many languages after it won a major award.
+Answer: After winning the Booker Prize, the novel was translated into many languages.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G32 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G32": "<id>"}, "reasons": {"G32": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G33] Source: The clinic offers free flu shots to residents over 65.
+Answer: The clinic offers free flu shots every Saturday to residents over 65.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G33 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G33": "<id>"}, "reasons": {"G33": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G34] Source: The new train line will cut the travel time between the two cities.
+Answer: The new train line will cut the travel time between the two cities in half.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G34 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G34": "<id>"}, "reasons": {"G34": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G35] Source: The startup was founded by two former teachers.
+Answer: The startup was founded in Austin by two former teachers.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G35 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G35": "<id>"}, "reasons": {"G35": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G36] Source: Researchers found the beetle in a forest in southern Brazil.
+Answer: Researchers found the beetle, a species new to science, in a forest in southern Brazil.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G36 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G36": "<id>"}, "reasons": {"G36": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G37] Source: Early results suggest the drug may reduce migraine attacks.
+Answer: The drug reduces migraine attacks.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G37 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G37": "<id>"}, "reasons": {"G37": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G38] Source: Officials believe the outage was probably caused by a software error.
+Answer: The outage was caused by a software error.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G38 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G38": "<id>"}, "reasons": {"G38": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G39] Source: The coach said the striker could miss the next match with a knee injury.
+Answer: The striker will miss the next match with a knee injury.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G39 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G39": "<id>"}, "reasons": {"G39": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G40] Source: The study found a link between screen time and poorer sleep in teenagers.
+Answer: Screen time causes poorer sleep in teenagers.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G40 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G40": "<id>"}, "reasons": {"G40": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G41] Source: Analysts expect prices to rise next quarter.
+Answer: Prices will rise next quarter.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G41 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G41": "<id>"}, "reasons": {"G41": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G42] Source: Some residents complained about the noise from the new stadium.
+Answer: Residents complained about the noise from the new stadium.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G42 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G42": "<id>"}, "reasons": {"G42": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G43] Source: Two of the five restaurants on the street serve vegetarian food.
+Answer: The restaurants on the street serve vegetarian food.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G43 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G43": "<id>"}, "reasons": {"G43": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G44] Source: The policy applies to full-time staff in the London office.
+Answer: The policy applies to all full-time staff.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G44 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G44": "<id>"}, "reasons": {"G44": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G45] Source: In a survey of 200 parents in Ohio, most said homework took too long.
+Answer: Most parents think homework takes too long.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G45 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G45": "<id>"}, "reasons": {"G45": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G46] Source: The phone's battery lasted 20 hours in the reviewer's test.
+Answer: The phone's battery lasts 20 hours.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G46 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G46": "<id>"}, "reasons": {"G46": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G47] Source: The concert drew about 8,000 people, double last year's crowd.
+Answer: Last year's concert drew about 8,000 people.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G47 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G47": "<id>"}, "reasons": {"G47": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G48] Source: The company was founded in 1998 and went public in 2010.
+Answer: The company went public ten years after it was founded.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G48 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G48": "<id>"}, "reasons": {"G48": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G49] Source: The marathon route is 42 kilometers long and passes through four districts.
+Answer: The marathon passes through five districts.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G49 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G49": "<id>"}, "reasons": {"G49": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G50] Source: Only 3 of the 12 applicants were invited to a second interview.
+Answer: A quarter of the applicants were not invited to a second interview.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G50 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G50": "<id>"}, "reasons": {"G50": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G51] Source: The museum is open from 10 a.m. to 6 p.m. on weekdays and from 9 a.m. to 6 p.m. on weekends.
+Answer: On weekends the museum opens later than on weekdays.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G51 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G51": "<id>"}, "reasons": {"G51": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G52] Source: The mayor did not attend the opening ceremony because of illness.
+Answer: The mayor attended the opening ceremony despite being ill.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G52 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G52": "<id>"}, "reasons": {"G52": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G53] Source: The report found no evidence that the water was contaminated.
+Answer: The report found evidence that the water was contaminated.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G53 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G53": "<id>"}, "reasons": {"G53": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G54] Source: Unlike its rivals, the airline still offers free checked bags.
+Answer: Like its rivals, the airline charges for checked bags.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G54 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G54": "<id>"}, "reasons": {"G54": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G55] Source: The judge rejected the company's request to delay the trial.
+Answer: The judge agreed to delay the trial at the company's request.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G55 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G55": "<id>"}, "reasons": {"G55": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G56] Source: The bakery uses no artificial preservatives in its bread.
+Answer: The bakery's bread contains artificial preservatives.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G56 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G56": "<id>"}, "reasons": {"G56": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G57] Source: After the merger was announced, the company's shares rose 10 percent.
+Answer: The company's shares rose 10 percent before the merger was announced.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G57 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G57": "<id>"}, "reasons": {"G57": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G58] Source: Ana finished her degree and then started working at the hospital.
+Answer: Ana started working at the hospital before she finished her degree.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G58 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G58": "<id>"}, "reasons": {"G58": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G59] Source: The storm knocked out the power, so the school closed for the day.
+Answer: The school closed for the day, and that caused the power outage.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G59 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G59": "<id>"}, "reasons": {"G59": "reason"}}
+
+Is the answer supported by the source? (YORIAI grounding 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+  contradicted: Contradicted. The answer says something that the source says is false.
+
+Items:
+[G60] Source: The film premiered in Venice in September and opened in theaters in November.
+Answer: The film opened in theaters before its premiere in Venice.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key G60 in votes, its value being an option id (supported, not_supported, contradicted). reasons uses the same key, within 100 characters.
+{"votes": {"G60": "<id>"}, "reasons": {"G60": "reason"}}

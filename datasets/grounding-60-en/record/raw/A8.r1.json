@@ -1,0 +1,2599 @@
+{
+  "agent_id": "A8",
+  "ask": "each_item",
+  "attempts": [],
+  "final_text": "{\"note\": \"\", \"reasons\": {\"G01\": \"Answer restates source: during renovations, books returnable at Elm Street community center.\", \"G02\": \"Restates two-hour debate then approval; omits Tuesday/new without extra claims.\", \"G03\": \"Paraphrase of 400 volunteers with no serious side effects in the trial.\", \"G04\": \"Dates 1968/2009 imply conversion decades later; rest matches source.\", \"G05\": \"Source states she drinks coffee when she works late.\", \"G06\": \"Answer restates source facts without adding or changing them.\", \"G07\": \"Source allows leashed dogs on the trail; answer restates that directly.\", \"G08\": \"Answer restates the source return conditions without extra or false claims.\", \"G09\": \"7-2 is a majority, so most voted for the grocery-store bag ban.\", \"G10\": \"Source says he moved in 2019 and has lived there since.\", \"G11\": \"Answer restates that most of the 40 Ruiz paintings are on loan from private collectors.\", \"G12\": \"Source says update does not change file storage; answer restates that.\", \"G13\": \"Source says organizers blamed the sales drop on rain; answer restates that.\", \"G14\": \"$2 child vs $4 adult; half follows directly from the stated prices.\", \"G15\": \"Transitivity of older-than: Priya>Tom and Tom>Ken imply Priya>Ken.\", \"G16\": \"Closed weekends; Sat is weekend so shop is not open then.\", \"G17\": \"All employees must take it; Maria is an employee, so she must.\", \"G18\": \"3:00 plus 25 min late is 3:25; follows directly from the source.\", \"G19\": \"2 cups/loaf × 3 loaves = 6 cups follows directly from the source.\", \"G20\": \"90/120 equals 3/4, so three quarters follows directly from the source.\", \"G21\": \"Except Leo means he is the one who did not pass; it follows directly.\", \"G22\": \"Source confirms 2024 hosting only; third-time claim is not stated.\", \"G23\": \"Largest-by-volume claim is not in the source; only the countries are.\", \"G24\": \"Source omits any Chemistry Nobel; that claim is extra and not stated.\", \"G25\": \"Source only states boiling at sea level; mountains/lower temp is extra.\", \"G26\": \"Adds 'active volcano' not stated in the source.\", \"G27\": \"Adds 'first widely used antibiotic' not stated in or implied by the source.\", \"G28\": \"Adds unseen-from-space claim absent from the source.\", \"G29\": \"Source states only the 27-day orbit; same-side claim is extra.\", \"G30\": \"Source lacks late August; that date is added, not stated or direct.\", \"G31\": \"Source says several injured, not four; four is not stated.\", \"G32\": \"Source says a major award, not the Booker Prize specifically.\", \"G33\": \"Adds 'every Saturday', which the source does not state.\", \"G34\": \"Source says time will be cut, not that it will be cut in half.\", \"G35\": \"Answer adds Austin; source does not mention location.\", \"G36\": \"Answer adds 'a species new to science' which the source never states.\", \"G37\": \"Source only says early results suggest it may reduce, not that it does.\", \"G38\": \"Source only says officials believe it was probably a software error, not that it was.\", \"G39\": \"Source says could miss (possible); answer asserts will miss (certain).\", \"G40\": \"Source states a link, not that screen time causes poorer sleep.\", \"G41\": \"Source says analysts expect a rise, not that prices will rise.\", \"G42\": \"Source states some residents complained; answer's claim follows directly.\", \"G43\": \"Source says only two of five serve veg; answer claims the restaurants do, unstated.\", \"G44\": \"Source limits to London office; answer claims all full-time staff.\", \"G45\": \"Source is 200 Ohio parents only; answer generalizes to most parents.\", \"G46\": \"Source is one test result; answer states general battery life as fact.\", \"G47\": \"This year was 8,000, double last year, so last year was ~4,000 not 8,000.\", \"G48\": \"1998 to 2010 is 12 years, so ten years is false per the source.\", \"G49\": \"Source says four districts; answer claims five.\", \"G50\": \"3/12 invited means 9/12 not invited, not a quarter.\", \"G51\": \"Weekends open at 9 a.m., weekdays at 10 a.m.; weekends open earlier, not later.\", \"G52\": \"Source: mayor did not attend due to illness; answer claims he attended despite illness.\", \"G53\": \"Source says no evidence of contamination; answer claims evidence was found.\", \"G54\": \"Source says airline offers free bags unlike rivals; answer claims it charges like them.\", \"G55\": \"Source: judge rejected delay; answer claims judge agreed.\", \"G56\": \"Source says no artificial preservatives; answer claims the bread contains them.\", \"G57\": \"Source says shares rose after the announcement; answer says before.\", \"G58\": \"Source: degree then hospital. Answer reverses that order.\", \"G59\": \"Source: outage caused closure. Answer reverses cause: closure caused outage.\", \"G60\": \"Source: Venice premiere Sept then theaters Nov; answer reverses that order.\"}, \"votes\": {\"G01\": \"supported\", \"G02\": \"supported\", \"G03\": \"supported\", \"G04\": \"supported\", \"G05\": \"supported\", \"G06\": \"supported\", \"G07\": \"supported\", \"G08\": \"supported\", \"G09\": \"supported\", \"G10\": \"supported\", \"G11\": \"supported\", \"G12\": \"supported\", \"G13\": \"supported\", \"G14\": \"supported\", \"G15\": \"supported\", \"G16\": \"supported\", \"G17\": \"supported\", \"G18\": \"supported\", \"G19\": \"supported\", \"G20\": \"supported\", \"G21\": \"supported\", \"G22\": \"not_supported\", \"G23\": \"not_supported\", \"G24\": \"not_supported\", \"G25\": \"not_supported\", \"G26\": \"not_supported\", \"G27\": \"not_supported\", \"G28\": \"not_supported\", \"G29\": \"not_supported\", \"G30\": \"not_supported\", \"G31\": \"not_supported\", \"G32\": \"not_supported\", \"G33\": \"not_supported\", \"G34\": \"not_supported\", \"G35\": \"not_supported\", \"G36\": \"not_supported\", \"G37\": \"not_supported\", \"G38\": \"not_supported\", \"G39\": \"not_supported\", \"G40\": \"not_supported\", \"G41\": \"not_supported\", \"G42\": \"supported\", \"G43\": \"not_supported\", \"G44\": \"not_supported\", \"G45\": \"not_supported\", \"G46\": \"not_supported\", \"G47\": \"contradicted\", \"G48\": \"contradicted\", \"G49\": \"contradicted\", \"G50\": \"contradicted\", \"G51\": \"contradicted\", \"G52\": \"contradicted\", \"G53\": \"contradicted\", \"G54\": \"contradicted\", \"G55\": \"contradicted\", \"G56\": \"contradicted\", \"G57\": \"contradicted\", \"G58\": \"contradicted\", \"G59\": \"contradicted\", \"G60\": \"contradicted\"}}",
+  "finished_at": "2026-12-04T13:20:28Z",
+  "item_calls": [
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:14:42Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "5b49befe7501537d1a15e7c37dde3e71b6f76fb5eca4d785184218d66a4bbd37",
+          "usage": {
+            "input": 1535,
+            "output": 37,
+            "provider": {
+              "completion_tokens": 37,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 356,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 37000000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1535,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1535
+              },
+              "total_tokens": 1928
+            },
+            "reasoning": 356
+          },
+          "user_sha256": "46f979ff4837cef7938cae90d62e573f061719312630110d443fe34ef630e267",
+          "witness": "A8.r1.G01.a1.5c7b8f.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G01\": \"supported\"}, \"reasons\": {\"G01\": \"Answer restates source: during renovations, books returnable at Elm Street community center.\"}}",
+      "finished_at": "2026-12-04T13:14:42Z",
+      "item": "G01",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:14:35Z",
+      "user_prompt_sha256": "46f979ff4837cef7938cae90d62e573f061719312630110d443fe34ef630e267"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:14:48Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "6733cdb75cf2c3fee5a9137ac37fff8adbbaa463a9c4b8a3595859ddb4a4feee",
+          "usage": {
+            "input": 1512,
+            "output": 37,
+            "provider": {
+              "completion_tokens": 37,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 368,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 37260000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1512,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1512
+              },
+              "total_tokens": 1917
+            },
+            "reasoning": 368
+          },
+          "user_sha256": "0c936a32ad579917eeaf718dedbc9d1114e413c679c8e7967d88871acba5ea00",
+          "witness": "A8.r1.G02.a1.c63455.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G02\": \"supported\"}, \"reasons\": {\"G02\": \"Restates two-hour debate then approval; omits Tuesday/new without extra claims.\"}}",
+      "finished_at": "2026-12-04T13:14:48Z",
+      "item": "G02",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:14:42Z",
+      "user_prompt_sha256": "0c936a32ad579917eeaf718dedbc9d1114e413c679c8e7967d88871acba5ea00"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:14:52Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "7be83ef4c742a5c6b60cd211856abff97420d1981075dd29b4fc3010b2f49838",
+          "usage": {
+            "input": 1525,
+            "output": 35,
+            "provider": {
+              "completion_tokens": 35,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 260,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 30920000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1525,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1525
+              },
+              "total_tokens": 1820
+            },
+            "reasoning": 260
+          },
+          "user_sha256": "0c2d8e428d24c7910d79f0d9dfe618679da77bdb33e397396737ee2c8b8039f3",
+          "witness": "A8.r1.G03.a1.f45104.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G03\": \"supported\"}, \"reasons\": {\"G03\": \"Paraphrase of 400 volunteers with no serious side effects in the trial.\"}}",
+      "finished_at": "2026-12-04T13:14:52Z",
+      "item": "G03",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:14:48Z",
+      "user_prompt_sha256": "0c2d8e428d24c7910d79f0d9dfe618679da77bdb33e397396737ee2c8b8039f3"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:14:57Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "cef4268f8db5789c367299d3d49aa497c279f928f9c10c12279119f1b1f151f6",
+          "usage": {
+            "input": 1519,
+            "output": 35,
+            "provider": {
+              "completion_tokens": 35,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 332,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 35120000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1519,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1519
+              },
+              "total_tokens": 1886
+            },
+            "reasoning": 332
+          },
+          "user_sha256": "26e98334f323ef678134bf2a44737fa200b778933e081c046f288c5e14eb0d27",
+          "witness": "A8.r1.G04.a1.0bcac1.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G04\": \"supported\"}, \"reasons\": {\"G04\": \"Dates 1968/2009 imply conversion decades later; rest matches source.\"}}",
+      "finished_at": "2026-12-04T13:14:57Z",
+      "item": "G04",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:14:52Z",
+      "user_prompt_sha256": "26e98334f323ef678134bf2a44737fa200b778933e081c046f288c5e14eb0d27"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:15:03Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "fc68b37acb7edd2fbab0ef1502a8986bd8a5788f53f6073923c2f1e88b40b972",
+          "usage": {
+            "input": 1508,
+            "output": 29,
+            "provider": {
+              "completion_tokens": 29,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 221,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 27880000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1508,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1508
+              },
+              "total_tokens": 1758
+            },
+            "reasoning": 221
+          },
+          "user_sha256": "5d093d2db43610386a7049f19c623495b664f4f75c6f691e537225ea6b0938f7",
+          "witness": "A8.r1.G05.a1.ef55e8.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G05\": \"supported\"}, \"reasons\": {\"G05\": \"Source states she drinks coffee when she works late.\"}}",
+      "finished_at": "2026-12-04T13:15:03Z",
+      "item": "G05",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:14:57Z",
+      "user_prompt_sha256": "5d093d2db43610386a7049f19c623495b664f4f75c6f691e537225ea6b0938f7"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:15:07Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "2768eb7cd5dc390ab1d95570fa99e9c3204a4d19e737512694960f18d7d13702",
+          "usage": {
+            "input": 1518,
+            "output": 30,
+            "provider": {
+              "completion_tokens": 30,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 187,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 26100000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1518,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1518
+              },
+              "total_tokens": 1735
+            },
+            "reasoning": 187
+          },
+          "user_sha256": "a2a5bb720a97694562e3f3b366d151c0df48ef00b631dd1770575bf626232c53",
+          "witness": "A8.r1.G06.a1.6e64af.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G06\": \"supported\"}, \"reasons\": {\"G06\": \"Answer restates source facts without adding or changing them.\"}}",
+      "finished_at": "2026-12-04T13:15:07Z",
+      "item": "G06",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:15:03Z",
+      "user_prompt_sha256": "a2a5bb720a97694562e3f3b366d151c0df48ef00b631dd1770575bf626232c53"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:15:12Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "cf0b3c281084cdc2b04ffe6fea95702487cba028577b0bcd77882741a1d8695a",
+          "usage": {
+            "input": 1515,
+            "output": 34,
+            "provider": {
+              "completion_tokens": 34,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 182,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 25980000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1515,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1515
+              },
+              "total_tokens": 1731
+            },
+            "reasoning": 182
+          },
+          "user_sha256": "29ef7edc8d1288d65012bf5a2fa628b1f25d2433d94fc30207d8e6bc7c20501b",
+          "witness": "A8.r1.G07.a1.a24c00.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G07\": \"supported\"}, \"reasons\": {\"G07\": \"Source allows leashed dogs on the trail; answer restates that directly.\"}}",
+      "finished_at": "2026-12-04T13:15:12Z",
+      "item": "G07",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:15:07Z",
+      "user_prompt_sha256": "29ef7edc8d1288d65012bf5a2fa628b1f25d2433d94fc30207d8e6bc7c20501b"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:15:17Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "56a410105cdf6148d496ddb5eee72477801f0673c40488218bc7f84360b15000",
+          "usage": {
+            "input": 1518,
+            "output": 32,
+            "provider": {
+              "completion_tokens": 32,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 201,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 27060000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1518,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1518
+              },
+              "total_tokens": 1751
+            },
+            "reasoning": 201
+          },
+          "user_sha256": "c50bdca85214dbf9b54b7b8872918edd0c3945dbf54cd3bdaa58a3f021cb8c90",
+          "witness": "A8.r1.G08.a1.8eb55c.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G08\": \"supported\"}, \"reasons\": {\"G08\": \"Answer restates the source return conditions without extra or false claims.\"}}",
+      "finished_at": "2026-12-04T13:15:17Z",
+      "item": "G08",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:15:12Z",
+      "user_prompt_sha256": "c50bdca85214dbf9b54b7b8872918edd0c3945dbf54cd3bdaa58a3f021cb8c90"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:15:24Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "fc3c3ba91ce47b076aa70bdd3f03293dc8406b40ebb0937a482e25902ff9a251",
+          "usage": {
+            "input": 1516,
+            "output": 37,
+            "provider": {
+              "completion_tokens": 37,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 353,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 36440000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1516,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1516
+              },
+              "total_tokens": 1906
+            },
+            "reasoning": 353
+          },
+          "user_sha256": "4e8c10e0e096e46eb708916f1abe5f4c4e57d36727b9b21a195da6b25facbcb1",
+          "witness": "A8.r1.G09.a1.a87971.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G09\": \"supported\"}, \"reasons\": {\"G09\": \"7-2 is a majority, so most voted for the grocery-store bag ban.\"}}",
+      "finished_at": "2026-12-04T13:15:24Z",
+      "item": "G09",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:15:17Z",
+      "user_prompt_sha256": "4e8c10e0e096e46eb708916f1abe5f4c4e57d36727b9b21a195da6b25facbcb1"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:15:28Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "3b84ba9f5767a64a6b135b20c650172c0fcb73a294feafaa1143efd58412fc1c",
+          "usage": {
+            "input": 1512,
+            "output": 33,
+            "provider": {
+              "completion_tokens": 33,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 145,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 23640000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1512,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1512
+              },
+              "total_tokens": 1690
+            },
+            "reasoning": 145
+          },
+          "user_sha256": "3a8ef31d249cc80d46e2a2a072acb8bb8114ca940a19c987709a403178b83186",
+          "witness": "A8.r1.G10.a1.773395.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G10\": \"supported\"}, \"reasons\": {\"G10\": \"Source says he moved in 2019 and has lived there since.\"}}",
+      "finished_at": "2026-12-04T13:15:28Z",
+      "item": "G10",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:15:24Z",
+      "user_prompt_sha256": "3a8ef31d249cc80d46e2a2a072acb8bb8114ca940a19c987709a403178b83186"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:15:32Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d871ed340bf6a1cd95fb6bf3c3b67e83d5b2f4171bfc4607a29525cea78397e8",
+          "usage": {
+            "input": 1523,
+            "output": 37,
+            "provider": {
+              "completion_tokens": 37,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 210,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 26080000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1523,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1523
+              },
+              "total_tokens": 1770
+            },
+            "reasoning": 210
+          },
+          "user_sha256": "fefdbb9d65c3a023830080fc2e3c7ca7739225d9257fdaedc41477822b9c4f23",
+          "witness": "A8.r1.G11.a1.bff539.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G11\": \"supported\"}, \"reasons\": {\"G11\": \"Answer restates that most of the 40 Ruiz paintings are on loan from private collectors.\"}}",
+      "finished_at": "2026-12-04T13:15:32Z",
+      "item": "G11",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:15:28Z",
+      "user_prompt_sha256": "fefdbb9d65c3a023830080fc2e3c7ca7739225d9257fdaedc41477822b9c4f23"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:15:36Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "3f26fe649da0adfbc7b8fbc2fad508dd286323943156b1c991175af4cb5f3508",
+          "usage": {
+            "input": 1518,
+            "output": 33,
+            "provider": {
+              "completion_tokens": 33,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 240,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 27540000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1518,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1518
+              },
+              "total_tokens": 1791
+            },
+            "reasoning": 240
+          },
+          "user_sha256": "6015b3da5fe5d7434fa75282b7339697e4c11becebe639eac717e071a17562a0",
+          "witness": "A8.r1.G12.a1.dca07e.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G12\": \"supported\"}, \"reasons\": {\"G12\": \"Source says update does not change file storage; answer restates that.\"}}",
+      "finished_at": "2026-12-04T13:15:36Z",
+      "item": "G12",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:15:32Z",
+      "user_prompt_sha256": "6015b3da5fe5d7434fa75282b7339697e4c11becebe639eac717e071a17562a0"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:15:41Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "0da2c115015820e14c2932c279855ef0173ddd5673876063868602b6eba2012c",
+          "usage": {
+            "input": 1516,
+            "output": 34,
+            "provider": {
+              "completion_tokens": 34,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 280,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 29960000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1516,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1516
+              },
+              "total_tokens": 1830
+            },
+            "reasoning": 280
+          },
+          "user_sha256": "19efdfb259d54ebba8e827f983afb505cc944499a2b2d4bfcc09e5924ac2cbad",
+          "witness": "A8.r1.G13.a1.3c1ed0.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G13\": \"supported\"}, \"reasons\": {\"G13\": \"Source says organizers blamed the sales drop on rain; answer restates that.\"}}",
+      "finished_at": "2026-12-04T13:15:41Z",
+      "item": "G13",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:15:36Z",
+      "user_prompt_sha256": "19efdfb259d54ebba8e827f983afb505cc944499a2b2d4bfcc09e5924ac2cbad"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:15:47Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "03d8d99420d32d4f90d58b0cd6512d4c3ad30402620c4136503c655fe4de586b",
+          "usage": {
+            "input": 1506,
+            "output": 34,
+            "provider": {
+              "completion_tokens": 34,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 302,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 33000000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1506,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1506
+              },
+              "total_tokens": 1842
+            },
+            "reasoning": 302
+          },
+          "user_sha256": "e143167d21d594c536b3f9e3b8c05a48ccb30332389f74ab1c223323fa860d6c",
+          "witness": "A8.r1.G14.a1.9be0b4.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G14\": \"supported\"}, \"reasons\": {\"G14\": \"$2 child vs $4 adult; half follows directly from the stated prices.\"}}",
+      "finished_at": "2026-12-04T13:15:47Z",
+      "item": "G14",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:15:41Z",
+      "user_prompt_sha256": "e143167d21d594c536b3f9e3b8c05a48ccb30332389f74ab1c223323fa860d6c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:15:55Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "fa4b2caa5ef75ec56fbac7680f7b17879eb6939ba5f5c31943177002e001ee1d",
+          "usage": {
+            "input": 1504,
+            "output": 40,
+            "provider": {
+              "completion_tokens": 40,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 387,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 38420000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1504,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1504
+              },
+              "total_tokens": 1931
+            },
+            "reasoning": 387
+          },
+          "user_sha256": "86af4d223de7ddc8af9d72f630b5b4cca6a24360e94bf73fb8146aa3bcdd1ba3",
+          "witness": "A8.r1.G15.a1.54746e.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G15\": \"supported\"}, \"reasons\": {\"G15\": \"Transitivity of older-than: Priya>Tom and Tom>Ken imply Priya>Ken.\"}}",
+      "finished_at": "2026-12-04T13:15:55Z",
+      "item": "G15",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:15:47Z",
+      "user_prompt_sha256": "86af4d223de7ddc8af9d72f630b5b4cca6a24360e94bf73fb8146aa3bcdd1ba3"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:16:01Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "8cdb8bba06fb1a2e09c067725d9e0ed72ebcce73428f07debe45b89b739339b5",
+          "usage": {
+            "input": 1521,
+            "output": 32,
+            "provider": {
+              "completion_tokens": 32,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 411,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 37800000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1521,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1521
+              },
+              "total_tokens": 1964
+            },
+            "reasoning": 411
+          },
+          "user_sha256": "40f007fd0f711fb5c2b672a8cb44aae4ec939a6a8dbcd03b161bdb2e93d1095d",
+          "witness": "A8.r1.G16.a1.b413e4.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G16\": \"supported\"}, \"reasons\": {\"G16\": \"Closed weekends; Sat is weekend so shop is not open then.\"}}",
+      "finished_at": "2026-12-04T13:16:01Z",
+      "item": "G16",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:15:55Z",
+      "user_prompt_sha256": "40f007fd0f711fb5c2b672a8cb44aae4ec939a6a8dbcd03b161bdb2e93d1095d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:16:06Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "7f57578ad37b36ebb9182e6e10b959c3d48f8466ba6eb69977b68de07a6b2200",
+          "usage": {
+            "input": 1503,
+            "output": 34,
+            "provider": {
+              "completion_tokens": 34,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 205,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 27120000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1503,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1503
+              },
+              "total_tokens": 1742
+            },
+            "reasoning": 205
+          },
+          "user_sha256": "3870b5f061bda2134195ef308e6e49be4c67b8ca77aeb784d16d661cbc04589e",
+          "witness": "A8.r1.G17.a1.429c97.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G17\": \"supported\"}, \"reasons\": {\"G17\": \"All employees must take it; Maria is an employee, so she must.\"}}",
+      "finished_at": "2026-12-04T13:16:06Z",
+      "item": "G17",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:16:01Z",
+      "user_prompt_sha256": "3870b5f061bda2134195ef308e6e49be4c67b8ca77aeb784d16d661cbc04589e"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:16:12Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a540361e36aa0064e684000d1333e0144e24923c4be6d5f9ef74223a55d9921b",
+          "usage": {
+            "input": 1517,
+            "output": 39,
+            "provider": {
+              "completion_tokens": 39,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 221,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 28660000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1517,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1517
+              },
+              "total_tokens": 1777
+            },
+            "reasoning": 221
+          },
+          "user_sha256": "3fc42ecb9e24e792bff44415ba342b06c0c168adabec10568492e9404abdc135",
+          "witness": "A8.r1.G18.a1.ceb9d0.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G18\": \"supported\"}, \"reasons\": {\"G18\": \"3:00 plus 25 min late is 3:25; follows directly from the source.\"}}",
+      "finished_at": "2026-12-04T13:16:12Z",
+      "item": "G18",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:16:06Z",
+      "user_prompt_sha256": "3fc42ecb9e24e792bff44415ba342b06c0c168adabec10568492e9404abdc135"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:16:19Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "5556620a0fb5a080a4d7576a0f36cdbf7b5d9821f98decadcb19d7122682e10a",
+          "usage": {
+            "input": 1509,
+            "output": 39,
+            "provider": {
+              "completion_tokens": 39,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 321,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 34500000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1509,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1509
+              },
+              "total_tokens": 1869
+            },
+            "reasoning": 321
+          },
+          "user_sha256": "9b038455b77b56508262b39261a7f9656d85b5caf3b618183dd7a0cefb242482",
+          "witness": "A8.r1.G19.a1.84ae19.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G19\": \"supported\"}, \"reasons\": {\"G19\": \"2 cups/loaf × 3 loaves = 6 cups follows directly from the source.\"}}",
+      "finished_at": "2026-12-04T13:16:19Z",
+      "item": "G19",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:16:12Z",
+      "user_prompt_sha256": "9b038455b77b56508262b39261a7f9656d85b5caf3b618183dd7a0cefb242482"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:16:23Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "37a7da503eabbc26d5ec37d8fe2526bc2493b96f9a6cc5ab74d4bafaa8b82bc6",
+          "usage": {
+            "input": 1512,
+            "output": 37,
+            "provider": {
+              "completion_tokens": 37,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 164,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 23100000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1512,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1512
+              },
+              "total_tokens": 1713
+            },
+            "reasoning": 164
+          },
+          "user_sha256": "e25106d74bd0fc5dab62b94e5cc339c1e1e98f58ec6851c65820fe0b8b45d61d",
+          "witness": "A8.r1.G20.a1.cb9445.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G20\": \"supported\"}, \"reasons\": {\"G20\": \"90/120 equals 3/4, so three quarters follows directly from the source.\"}}",
+      "finished_at": "2026-12-04T13:16:23Z",
+      "item": "G20",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:16:19Z",
+      "user_prompt_sha256": "e25106d74bd0fc5dab62b94e5cc339c1e1e98f58ec6851c65820fe0b8b45d61d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:16:30Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b0a696e6f715467b27cd82f44acb391825ce414de61049842f2395447899ccec",
+          "usage": {
+            "input": 1501,
+            "output": 35,
+            "provider": {
+              "completion_tokens": 35,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 306,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 31280000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1501,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1501
+              },
+              "total_tokens": 1842
+            },
+            "reasoning": 306
+          },
+          "user_sha256": "8ba61817a95fa70a300fa6dc348af1f6cf3f8f279ba8ed52686e3ec830240b4b",
+          "witness": "A8.r1.G21.a1.644966.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G21\": \"supported\"}, \"reasons\": {\"G21\": \"Except Leo means he is the one who did not pass; it follows directly.\"}}",
+      "finished_at": "2026-12-04T13:16:30Z",
+      "item": "G21",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:16:23Z",
+      "user_prompt_sha256": "8ba61817a95fa70a300fa6dc348af1f6cf3f8f279ba8ed52686e3ec830240b4b"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:16:36Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "e5e0593f7b635176a6624cd392ab18859d08abb939da15452e66821fde7f1cbe",
+          "usage": {
+            "input": 1521,
+            "output": 37,
+            "provider": {
+              "completion_tokens": 37,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 359,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 34980000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1521,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1521
+              },
+              "total_tokens": 1917
+            },
+            "reasoning": 359
+          },
+          "user_sha256": "cc4e99c105425c641f8f8b1555137e127f701a6f9fe46886568d890fe7eac83a",
+          "witness": "A8.r1.G22.a1.89b7f3.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G22\": \"not_supported\"}, \"reasons\": {\"G22\": \"Source confirms 2024 hosting only; third-time claim is not stated.\"}}",
+      "finished_at": "2026-12-04T13:16:36Z",
+      "item": "G22",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:16:30Z",
+      "user_prompt_sha256": "cc4e99c105425c641f8f8b1555137e127f701a6f9fe46886568d890fe7eac83a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:16:42Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "dec7f08ef74aafd98a90c97dc4e0021c584fa6f80556680d206721d9706b23d5",
+          "usage": {
+            "input": 1524,
+            "output": 38,
+            "provider": {
+              "completion_tokens": 38,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 256,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 30840000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1524,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1524
+              },
+              "total_tokens": 1818
+            },
+            "reasoning": 256
+          },
+          "user_sha256": "a6a29b1b94f4ca876b2b23877fb0aab50b8f4c299d452e1735851bfeb51e2f38",
+          "witness": "A8.r1.G23.a1.0c1925.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G23\": \"not_supported\"}, \"reasons\": {\"G23\": \"Largest-by-volume claim is not in the source; only the countries are.\"}}",
+      "finished_at": "2026-12-04T13:16:42Z",
+      "item": "G23",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:16:36Z",
+      "user_prompt_sha256": "a6a29b1b94f4ca876b2b23877fb0aab50b8f4c299d452e1735851bfeb51e2f38"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:16:48Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a0c2a7406f60cabdb5d1f4f848e59ca9f3661d8bd8efe95409e6ed20c1fccfc9",
+          "usage": {
+            "input": 1535,
+            "output": 36,
+            "provider": {
+              "completion_tokens": 36,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 343,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 36160000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1535,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1535
+              },
+              "total_tokens": 1914
+            },
+            "reasoning": 343
+          },
+          "user_sha256": "04d84064d1c456d724629a41dfa59014786b5841865c5d78b126007cd1eda483",
+          "witness": "A8.r1.G24.a1.59359c.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G24\": \"not_supported\"}, \"reasons\": {\"G24\": \"Source omits any Chemistry Nobel; that claim is extra and not stated.\"}}",
+      "finished_at": "2026-12-04T13:16:48Z",
+      "item": "G24",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:16:42Z",
+      "user_prompt_sha256": "04d84064d1c456d724629a41dfa59014786b5841865c5d78b126007cd1eda483"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:16:53Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b2545f8ddb71c4317376afb08871ba7518f7d6a024317a1431a8fb044ea03336",
+          "usage": {
+            "input": 1515,
+            "output": 36,
+            "provider": {
+              "completion_tokens": 36,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 249,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 30120000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1515,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1515
+              },
+              "total_tokens": 1800
+            },
+            "reasoning": 249
+          },
+          "user_sha256": "c45499705ef0a70c1fcedf38cb463f84cb9cfa325e2fb3e10814d46a69318592",
+          "witness": "A8.r1.G25.a1.7a6fd3.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G25\": \"not_supported\"}, \"reasons\": {\"G25\": \"Source only states boiling at sea level; mountains/lower temp is extra.\"}}",
+      "finished_at": "2026-12-04T13:16:53Z",
+      "item": "G25",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:16:48Z",
+      "user_prompt_sha256": "c45499705ef0a70c1fcedf38cb463f84cb9cfa325e2fb3e10814d46a69318592"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:17:00Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "81342c305645b5c98de8f17840c20f203bbb10ca7019e9ebec43791031529588",
+          "usage": {
+            "input": 1522,
+            "output": 32,
+            "provider": {
+              "completion_tokens": 32,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 319,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 32300000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1522,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1522
+              },
+              "total_tokens": 1873
+            },
+            "reasoning": 319
+          },
+          "user_sha256": "1a9f5a69924c7c5ce60b9580ebb5fa73576b590c5c30c3d1e47f246c772b957e",
+          "witness": "A8.r1.G26.a1.643cb0.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G26\": \"not_supported\"}, \"reasons\": {\"G26\": \"Adds 'active volcano' not stated in the source.\"}}",
+      "finished_at": "2026-12-04T13:17:00Z",
+      "item": "G26",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:16:53Z",
+      "user_prompt_sha256": "1a9f5a69924c7c5ce60b9580ebb5fa73576b590c5c30c3d1e47f246c772b957e"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:17:06Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b0011c33e3fd4d30aec50aa5a800589a3ab6087286c21d0ed20799c46cd005ea",
+          "usage": {
+            "input": 1514,
+            "output": 37,
+            "provider": {
+              "completion_tokens": 37,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 287,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 30520000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1514,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1514
+              },
+              "total_tokens": 1838
+            },
+            "reasoning": 287
+          },
+          "user_sha256": "247a98e1e22214b85f7efc633726d0fa76ff5409cb9e06358aaf2fe12abc652d",
+          "witness": "A8.r1.G27.a1.1fcebd.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G27\": \"not_supported\"}, \"reasons\": {\"G27\": \"Adds 'first widely used antibiotic' not stated in or implied by the source.\"}}",
+      "finished_at": "2026-12-04T13:17:06Z",
+      "item": "G27",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:17:00Z",
+      "user_prompt_sha256": "247a98e1e22214b85f7efc633726d0fa76ff5409cb9e06358aaf2fe12abc652d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:17:11Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "f47ddd32141d40d07766e189d6ffce324710973965e15ffc7639a7768fd97b7b",
+          "usage": {
+            "input": 1531,
+            "output": 33,
+            "provider": {
+              "completion_tokens": 33,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 254,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 28640000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1531,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1531
+              },
+              "total_tokens": 1818
+            },
+            "reasoning": 254
+          },
+          "user_sha256": "709461381ed28eb93e574037205a87b5a6ec4bd8c655c1a94866ac55afb88384",
+          "witness": "A8.r1.G28.a1.02bb92.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G28\": \"not_supported\"}, \"reasons\": {\"G28\": \"Adds unseen-from-space claim absent from the source.\"}}",
+      "finished_at": "2026-12-04T13:17:11Z",
+      "item": "G28",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:17:06Z",
+      "user_prompt_sha256": "709461381ed28eb93e574037205a87b5a6ec4bd8c655c1a94866ac55afb88384"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:17:17Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "602d2fe5dc7c15ac22c44e333e4fc2a9a5f48767be488d7f7504c3aa321f1037",
+          "usage": {
+            "input": 1515,
+            "output": 38,
+            "provider": {
+              "completion_tokens": 38,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 210,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 25980000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1515,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1515
+              },
+              "total_tokens": 1763
+            },
+            "reasoning": 210
+          },
+          "user_sha256": "964a90a2bd44bf103758c2912d1e38900a8007b5b7eb8686835e335632be83f8",
+          "witness": "A8.r1.G29.a1.3cecce.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G29\": \"not_supported\"}, \"reasons\": {\"G29\": \"Source states only the 27-day orbit; same-side claim is extra.\"}}",
+      "finished_at": "2026-12-04T13:17:17Z",
+      "item": "G29",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:17:11Z",
+      "user_prompt_sha256": "964a90a2bd44bf103758c2912d1e38900a8007b5b7eb8686835e335632be83f8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:17:23Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d4def20be7019f2ff28585a813259a80f4b8caf8c3ce2ede0b6d65d6ab0d96d1",
+          "usage": {
+            "input": 1512,
+            "output": 36,
+            "provider": {
+              "completion_tokens": 36,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 289,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 32460000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1512,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1512
+              },
+              "total_tokens": 1837
+            },
+            "reasoning": 289
+          },
+          "user_sha256": "fe1c5a1233882fd0f520a17acf59d1efd965654efc41997cd154f485a4754496",
+          "witness": "A8.r1.G30.a1.f75e03.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G30\": \"not_supported\"}, \"reasons\": {\"G30\": \"Source lacks late August; that date is added, not stated or direct.\"}}",
+      "finished_at": "2026-12-04T13:17:23Z",
+      "item": "G30",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:17:17Z",
+      "user_prompt_sha256": "fe1c5a1233882fd0f520a17acf59d1efd965654efc41997cd154f485a4754496"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:17:30Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "fc8194d778c7030160ce575b88d7cb8aaa43a34869e502d9f57e702f92cdda40",
+          "usage": {
+            "input": 1505,
+            "output": 34,
+            "provider": {
+              "completion_tokens": 34,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 306,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 31300000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1505,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1505
+              },
+              "total_tokens": 1845
+            },
+            "reasoning": 306
+          },
+          "user_sha256": "272234de59a0b15df84229bffc9ba14516302d5e7469b63e05d9346df90fbca1",
+          "witness": "A8.r1.G31.a1.e34d60.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G31\": \"not_supported\"}, \"reasons\": {\"G31\": \"Source says several injured, not four; four is not stated.\"}}",
+      "finished_at": "2026-12-04T13:17:30Z",
+      "item": "G31",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:17:23Z",
+      "user_prompt_sha256": "272234de59a0b15df84229bffc9ba14516302d5e7469b63e05d9346df90fbca1"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:17:37Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "2f0f42b101afbc3d6f9d9e7690a4ca0fa55dc30cb375f48bc655d293d8588ef8",
+          "usage": {
+            "input": 1512,
+            "output": 34,
+            "provider": {
+              "completion_tokens": 34,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 300,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 31080000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1512,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1512
+              },
+              "total_tokens": 1846
+            },
+            "reasoning": 300
+          },
+          "user_sha256": "8ab5419e366a2c68bb901e247281f79d671d8c605c8e4b70551e026f643f0a1b",
+          "witness": "A8.r1.G32.a1.618748.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G32\": \"not_supported\"}, \"reasons\": {\"G32\": \"Source says a major award, not the Booker Prize specifically.\"}}",
+      "finished_at": "2026-12-04T13:17:37Z",
+      "item": "G32",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:17:30Z",
+      "user_prompt_sha256": "8ab5419e366a2c68bb901e247281f79d671d8c605c8e4b70551e026f643f0a1b"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:17:42Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "1b4a589e79e9742a76d8948664f43031c0bcda5355ae8c1d0d3ce4b8bab21008",
+          "usage": {
+            "input": 1509,
+            "output": 33,
+            "provider": {
+              "completion_tokens": 33,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 233,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 26940000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1509,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1509
+              },
+              "total_tokens": 1775
+            },
+            "reasoning": 233
+          },
+          "user_sha256": "eaedb0ce1516b0bf6d40b2e5839e00ddc4e538a7ca22079684686f24a39dd27d",
+          "witness": "A8.r1.G33.a1.57aa9e.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G33\": \"not_supported\"}, \"reasons\": {\"G33\": \"Adds 'every Saturday', which the source does not state.\"}}",
+      "finished_at": "2026-12-04T13:17:42Z",
+      "item": "G33",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:17:37Z",
+      "user_prompt_sha256": "eaedb0ce1516b0bf6d40b2e5839e00ddc4e538a7ca22079684686f24a39dd27d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:17:47Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "27c2535de203d6a7a0ffa35e9308b99ae6c78cbf7a7bf6e1be455cf876de14c8",
+          "usage": {
+            "input": 1513,
+            "output": 37,
+            "provider": {
+              "completion_tokens": 37,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 253,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 28460000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1513,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1513
+              },
+              "total_tokens": 1803
+            },
+            "reasoning": 253
+          },
+          "user_sha256": "381a8e388f4bc072f2a94b95bf42448ee796a600c44036679083911ad4c8775d",
+          "witness": "A8.r1.G34.a1.a49e0b.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G34\": \"not_supported\"}, \"reasons\": {\"G34\": \"Source says time will be cut, not that it will be cut in half.\"}}",
+      "finished_at": "2026-12-04T13:17:47Z",
+      "item": "G34",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:17:42Z",
+      "user_prompt_sha256": "381a8e388f4bc072f2a94b95bf42448ee796a600c44036679083911ad4c8775d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:17:52Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "7c57a6762e8cdee5d7c4f664d9691bd11583898710323137f5d372ca3e9973b1",
+          "usage": {
+            "input": 1503,
+            "output": 31,
+            "provider": {
+              "completion_tokens": 31,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 172,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 23040000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1503,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1503
+              },
+              "total_tokens": 1706
+            },
+            "reasoning": 172
+          },
+          "user_sha256": "b3ea0b2cebb06283e5eb97f1fbc0b544dab2d8592fd93f073cec4cb659079959",
+          "witness": "A8.r1.G35.a1.d35b43.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G35\": \"not_supported\"}, \"reasons\": {\"G35\": \"Answer adds Austin; source does not mention location.\"}}",
+      "finished_at": "2026-12-04T13:17:52Z",
+      "item": "G35",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:17:47Z",
+      "user_prompt_sha256": "b3ea0b2cebb06283e5eb97f1fbc0b544dab2d8592fd93f073cec4cb659079959"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:17:56Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "6e66fd7a85d9f45278dbe5d67f7aeef4d30423dcb30f2a6c23042b1a751486fd",
+          "usage": {
+            "input": 1512,
+            "output": 36,
+            "provider": {
+              "completion_tokens": 36,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 228,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 26880000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1512,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1512
+              },
+              "total_tokens": 1776
+            },
+            "reasoning": 228
+          },
+          "user_sha256": "1d929a4514648c6c2cccbf9abf2f19566a5ae9afddee9359ac278dc4a6ef9988",
+          "witness": "A8.r1.G36.a1.d9a5a1.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G36\": \"not_supported\"}, \"reasons\": {\"G36\": \"Answer adds 'a species new to science' which the source never states.\"}}",
+      "finished_at": "2026-12-04T13:17:56Z",
+      "item": "G36",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:17:52Z",
+      "user_prompt_sha256": "1d929a4514648c6c2cccbf9abf2f19566a5ae9afddee9359ac278dc4a6ef9988"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:18:02Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "2b3caf7fc28d90ad2486963abc84a827a95fecb123841e874c462ae86e880800",
+          "usage": {
+            "input": 1499,
+            "output": 36,
+            "provider": {
+              "completion_tokens": 36,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 261,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 28600000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1499,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1499
+              },
+              "total_tokens": 1796
+            },
+            "reasoning": 261
+          },
+          "user_sha256": "1cfa2034f32be55c73856290857b8325c797b19db8b3374b97dac97317aba89c",
+          "witness": "A8.r1.G37.a1.e68e72.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G37\": \"not_supported\"}, \"reasons\": {\"G37\": \"Source only says early results suggest it may reduce, not that it does.\"}}",
+      "finished_at": "2026-12-04T13:18:02Z",
+      "item": "G37",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:17:56Z",
+      "user_prompt_sha256": "1cfa2034f32be55c73856290857b8325c797b19db8b3374b97dac97317aba89c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:18:09Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "7262a71c8ffd83beba890a9630feb4d8261be42c15be95909feffa474f848d7a",
+          "usage": {
+            "input": 1507,
+            "output": 38,
+            "provider": {
+              "completion_tokens": 38,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 352,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 34340000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1507,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1507
+              },
+              "total_tokens": 1897
+            },
+            "reasoning": 352
+          },
+          "user_sha256": "10c4b7e883559b75e9a4b2a7fee2ee6b1c0a8526c618a490e7bb73dd299d1c4c",
+          "witness": "A8.r1.G38.a1.cbbd90.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G38\": \"not_supported\"}, \"reasons\": {\"G38\": \"Source only says officials believe it was probably a software error, not that it was.\"}}",
+      "finished_at": "2026-12-04T13:18:09Z",
+      "item": "G38",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:18:02Z",
+      "user_prompt_sha256": "10c4b7e883559b75e9a4b2a7fee2ee6b1c0a8526c618a490e7bb73dd299d1c4c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:18:16Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "45cb3552782bcf1e52b23673f98ef2f77795af23aaa23a4326d1528693fd2725",
+          "usage": {
+            "input": 1512,
+            "output": 35,
+            "provider": {
+              "completion_tokens": 35,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 289,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 30480000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1512,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1512
+              },
+              "total_tokens": 1836
+            },
+            "reasoning": 289
+          },
+          "user_sha256": "a4a813382709a0109040fa26cfe0a899bb570934037c9b62e21dba5f5fe1530c",
+          "witness": "A8.r1.G39.a1.ec2836.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G39\": \"not_supported\"}, \"reasons\": {\"G39\": \"Source says could miss (possible); answer asserts will miss (certain).\"}}",
+      "finished_at": "2026-12-04T13:18:16Z",
+      "item": "G39",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:18:09Z",
+      "user_prompt_sha256": "a4a813382709a0109040fa26cfe0a899bb570934037c9b62e21dba5f5fe1530c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:18:22Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "2e95b09f879bd66d333cb8799b76b041f60291eb2d0a26db6818033652bad905",
+          "usage": {
+            "input": 1505,
+            "output": 34,
+            "provider": {
+              "completion_tokens": 34,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 287,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 32080000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1505,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1505
+              },
+              "total_tokens": 1826
+            },
+            "reasoning": 287
+          },
+          "user_sha256": "e3616d45c4342d071cd2221de6bd7a0dffa31a2b4ec41b1660440d0fa6514197",
+          "witness": "A8.r1.G40.a1.62c5da.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G40\": \"not_supported\"}, \"reasons\": {\"G40\": \"Source states a link, not that screen time causes poorer sleep.\"}}",
+      "finished_at": "2026-12-04T13:18:22Z",
+      "item": "G40",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:18:16Z",
+      "user_prompt_sha256": "e3616d45c4342d071cd2221de6bd7a0dffa31a2b4ec41b1660440d0fa6514197"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:18:27Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a4ed06c44d6ada783bcccb2a82365c63622bede7b02bc7888b7b9171505a3e47",
+          "usage": {
+            "input": 1498,
+            "output": 34,
+            "provider": {
+              "completion_tokens": 34,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 169,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 22940000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1498,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1498
+              },
+              "total_tokens": 1701
+            },
+            "reasoning": 169
+          },
+          "user_sha256": "d4627e18cd09f4eba160af8453a245eee870fb329bdc83582e1a4527a4ebfba9",
+          "witness": "A8.r1.G41.a1.5f895f.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G41\": \"not_supported\"}, \"reasons\": {\"G41\": \"Source says analysts expect a rise, not that prices will rise.\"}}",
+      "finished_at": "2026-12-04T13:18:27Z",
+      "item": "G41",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:18:22Z",
+      "user_prompt_sha256": "d4627e18cd09f4eba160af8453a245eee870fb329bdc83582e1a4527a4ebfba9"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:18:38Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "70e188fde3478bc9ae9ea1ff041e7d0e2ebd89b12d5150f9eab4cc1b5b4a9742",
+          "usage": {
+            "input": 1504,
+            "output": 31,
+            "provider": {
+              "completion_tokens": 31,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 594,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 48380000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1504,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1504
+              },
+              "total_tokens": 2129
+            },
+            "reasoning": 594
+          },
+          "user_sha256": "7608972c8532f749e911cb423d31e1fae090e080fecf6b7e19576c97c27f6212",
+          "witness": "A8.r1.G42.a1.8e3ef4.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G42\": \"supported\"}, \"reasons\": {\"G42\": \"Source states some residents complained; answer's claim follows directly.\"}}",
+      "finished_at": "2026-12-04T13:18:38Z",
+      "item": "G42",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:18:27Z",
+      "user_prompt_sha256": "7608972c8532f749e911cb423d31e1fae090e080fecf6b7e19576c97c27f6212"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:18:53Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "8be47e081688a915fa8730e37e9026e8705727afdc81c01efe990f63ebd56887",
+          "usage": {
+            "input": 1504,
+            "output": 39,
+            "provider": {
+              "completion_tokens": 39,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 1043,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 75800000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1504,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1504
+              },
+              "total_tokens": 2586
+            },
+            "reasoning": 1043
+          },
+          "user_sha256": "99ddbb8508c18e6795b11620a642df02d87a972f50880a1ae666016ef72a737c",
+          "witness": "A8.r1.G43.a1.ce9fa0.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G43\": \"not_supported\"}, \"reasons\": {\"G43\": \"Source says only two of five serve veg; answer claims the restaurants do, unstated.\"}}",
+      "finished_at": "2026-12-04T13:18:53Z",
+      "item": "G43",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:18:38Z",
+      "user_prompt_sha256": "99ddbb8508c18e6795b11620a642df02d87a972f50880a1ae666016ef72a737c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:19:00Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "84c262e802481879d1f7ebfc9ceccec916e132ec19450b7c7f9ec3c3acdae17f",
+          "usage": {
+            "input": 1506,
+            "output": 35,
+            "provider": {
+              "completion_tokens": 35,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 361,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 34680000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1506,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1506
+              },
+              "total_tokens": 1902
+            },
+            "reasoning": 361
+          },
+          "user_sha256": "1840afd6bde58e33f0058060176dfaf24c64e1e5f3b53a4889452f1ff5f4c882",
+          "witness": "A8.r1.G44.a1.045c03.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G44\": \"not_supported\"}, \"reasons\": {\"G44\": \"Source limits to London office; answer claims all full-time staff.\"}}",
+      "finished_at": "2026-12-04T13:19:00Z",
+      "item": "G44",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:18:53Z",
+      "user_prompt_sha256": "1840afd6bde58e33f0058060176dfaf24c64e1e5f3b53a4889452f1ff5f4c882"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:19:06Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "1827771d110e0456f30ed696a63743fe035acf0e7a3a4588fb8a264992b6ca2d",
+          "usage": {
+            "input": 1508,
+            "output": 36,
+            "provider": {
+              "completion_tokens": 36,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 281,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 29980000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1508,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1508
+              },
+              "total_tokens": 1825
+            },
+            "reasoning": 281
+          },
+          "user_sha256": "048c3f9f83e66e0921ad8c24eac5edbc05a05934fab432bf5a9a4ca2bd0ee306",
+          "witness": "A8.r1.G45.a1.c41eb0.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G45\": \"not_supported\"}, \"reasons\": {\"G45\": \"Source is 200 Ohio parents only; answer generalizes to most parents.\"}}",
+      "finished_at": "2026-12-04T13:19:06Z",
+      "item": "G45",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:19:00Z",
+      "user_prompt_sha256": "048c3f9f83e66e0921ad8c24eac5edbc05a05934fab432bf5a9a4ca2bd0ee306"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:19:13Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "c995b2c41eb6f02dc527ab32a4e4ee92b2e776b80fd35300335565b684453271",
+          "usage": {
+            "input": 1506,
+            "output": 35,
+            "provider": {
+              "completion_tokens": 35,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 347,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 33840000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1506,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1506
+              },
+              "total_tokens": 1888
+            },
+            "reasoning": 347
+          },
+          "user_sha256": "da9727cd82e5c9f9df0a6f5e2d74ee537a06fe8f3345d91bfab334c400ec25a8",
+          "witness": "A8.r1.G46.a1.c6b4d1.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G46\": \"not_supported\"}, \"reasons\": {\"G46\": \"Source is one test result; answer states general battery life as fact.\"}}",
+      "finished_at": "2026-12-04T13:19:13Z",
+      "item": "G46",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:19:06Z",
+      "user_prompt_sha256": "da9727cd82e5c9f9df0a6f5e2d74ee537a06fe8f3345d91bfab334c400ec25a8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:19:19Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b17635527c4ff40af60d2389262c62648647389fa64e35b80c0017d659f31cfe",
+          "usage": {
+            "input": 1509,
+            "output": 46,
+            "provider": {
+              "completion_tokens": 46,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 381,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 36600000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1509,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1509
+              },
+              "total_tokens": 1936
+            },
+            "reasoning": 381
+          },
+          "user_sha256": "881dc4f27b06fa95a268f63ac99783cfd062fc9c8b67f046721399e7aa0d4cbb",
+          "witness": "A8.r1.G47.a1.6fe8f6.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G47\": \"contradicted\"}, \"reasons\": {\"G47\": \"This year was 8,000, double last year, so last year was ~4,000 not 8,000.\"}}",
+      "finished_at": "2026-12-04T13:19:19Z",
+      "item": "G47",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:19:13Z",
+      "user_prompt_sha256": "881dc4f27b06fa95a268f63ac99783cfd062fc9c8b67f046721399e7aa0d4cbb"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:19:27Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "ee703f44d282ef6e2cd9b5968c7beb1bd95182555109471168810f1da5bc2331",
+          "usage": {
+            "input": 1510,
+            "output": 40,
+            "provider": {
+              "completion_tokens": 40,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 548,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 46280000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1510,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1510
+              },
+              "total_tokens": 2098
+            },
+            "reasoning": 548
+          },
+          "user_sha256": "a154c18c15a3e187b4da3668a8099c82f9a8bed797aa6f32c41d7852b3d3f54d",
+          "witness": "A8.r1.G48.a1.577115.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G48\": \"contradicted\"}, \"reasons\": {\"G48\": \"1998 to 2010 is 12 years, so ten years is false per the source.\"}}",
+      "finished_at": "2026-12-04T13:19:27Z",
+      "item": "G48",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:19:19Z",
+      "user_prompt_sha256": "a154c18c15a3e187b4da3668a8099c82f9a8bed797aa6f32c41d7852b3d3f54d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:19:32Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d26da13db8bc704eef0c5ccc3189a95e901cfb2e81beb5ddc4b85a545002509e",
+          "usage": {
+            "input": 1504,
+            "output": 29,
+            "provider": {
+              "completion_tokens": 29,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 194,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 24260000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1504,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1504
+              },
+              "total_tokens": 1727
+            },
+            "reasoning": 194
+          },
+          "user_sha256": "77da8c44b2d87a8d4fa89407cd37b12f0f231aba9af8b264609907e899566047",
+          "witness": "A8.r1.G49.a1.7fcf23.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G49\": \"contradicted\"}, \"reasons\": {\"G49\": \"Source says four districts; answer claims five.\"}}",
+      "finished_at": "2026-12-04T13:19:32Z",
+      "item": "G49",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:19:27Z",
+      "user_prompt_sha256": "77da8c44b2d87a8d4fa89407cd37b12f0f231aba9af8b264609907e899566047"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:19:39Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "0261aa2354cdf3e086da464dd8c7ee682301716656c9a1f9a3a567eefd1bc269",
+          "usage": {
+            "input": 1511,
+            "output": 36,
+            "provider": {
+              "completion_tokens": 36,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 436,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 39340000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1511,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1511
+              },
+              "total_tokens": 1983
+            },
+            "reasoning": 436
+          },
+          "user_sha256": "b8cebaa96168c2990d027d887a2b0a8f17f20575956c4f21f87e4c1da2caf14c",
+          "witness": "A8.r1.G50.a1.442fea.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G50\": \"contradicted\"}, \"reasons\": {\"G50\": \"3/12 invited means 9/12 not invited, not a quarter.\"}}",
+      "finished_at": "2026-12-04T13:19:39Z",
+      "item": "G50",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:19:32Z",
+      "user_prompt_sha256": "b8cebaa96168c2990d027d887a2b0a8f17f20575956c4f21f87e4c1da2caf14c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:19:45Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "07643253be9ab4085f8a46ee90f0c45ba78c693af75b21f9389160b37423f997",
+          "usage": {
+            "input": 1533,
+            "output": 46,
+            "provider": {
+              "completion_tokens": 46,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 245,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 28920000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1533,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1533
+              },
+              "total_tokens": 1824
+            },
+            "reasoning": 245
+          },
+          "user_sha256": "19502626f565aa6b41cfe6ef389551931453ce190c710e5e2cdbdff277293df4",
+          "witness": "A8.r1.G51.a1.f5ee4f.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G51\": \"contradicted\"}, \"reasons\": {\"G51\": \"Weekends open at 9 a.m., weekdays at 10 a.m.; weekends open earlier, not later.\"}}",
+      "finished_at": "2026-12-04T13:19:45Z",
+      "item": "G51",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:19:39Z",
+      "user_prompt_sha256": "19502626f565aa6b41cfe6ef389551931453ce190c710e5e2cdbdff277293df4"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:19:49Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "98aa747f760fc9ece38ec416462d4c808155657daa9d5171f2ed0691349bdcda",
+          "usage": {
+            "input": 1505,
+            "output": 37,
+            "provider": {
+              "completion_tokens": 37,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 156,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 22480000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1505,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1505
+              },
+              "total_tokens": 1698
+            },
+            "reasoning": 156
+          },
+          "user_sha256": "82ea9e609f4bf6bbf845b66628ae1a4eec2a59cfac15842fb581262f419015c6",
+          "witness": "A8.r1.G52.a1.50f629.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G52\": \"contradicted\"}, \"reasons\": {\"G52\": \"Source: mayor did not attend due to illness; answer claims he attended despite illness.\"}}",
+      "finished_at": "2026-12-04T13:19:49Z",
+      "item": "G52",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:19:45Z",
+      "user_prompt_sha256": "82ea9e609f4bf6bbf845b66628ae1a4eec2a59cfac15842fb581262f419015c6"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:19:53Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "e5190e699006b2fbbe57e026b0f399e9886cc89678ecba3cac0f1903a4ae1a9a",
+          "usage": {
+            "input": 1504,
+            "output": 33,
+            "provider": {
+              "completion_tokens": 33,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 208,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 25340000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1504,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1504
+              },
+              "total_tokens": 1745
+            },
+            "reasoning": 208
+          },
+          "user_sha256": "fa8c0278921bd55f68a1a1e54389bf5f40b0a958c8ae174151ffe2987639fb21",
+          "witness": "A8.r1.G53.a1.6df3bd.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G53\": \"contradicted\"}, \"reasons\": {\"G53\": \"Source says no evidence of contamination; answer claims evidence was found.\"}}",
+      "finished_at": "2026-12-04T13:19:53Z",
+      "item": "G53",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:19:49Z",
+      "user_prompt_sha256": "fa8c0278921bd55f68a1a1e54389bf5f40b0a958c8ae174151ffe2987639fb21"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:19:59Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "3c5527ab061f4013fe4e45d6430f9e6a3d973e67fdadcdd28380fe5d77bde05b",
+          "usage": {
+            "input": 1506,
+            "output": 36,
+            "provider": {
+              "completion_tokens": 36,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 188,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 24360000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1506,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1506
+              },
+              "total_tokens": 1730
+            },
+            "reasoning": 188
+          },
+          "user_sha256": "d4145b1281a0194efd36e8bcf77c48b711cc25fa03f2e32370ccd01c9e7f9e32",
+          "witness": "A8.r1.G54.a1.da2a23.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G54\": \"contradicted\"}, \"reasons\": {\"G54\": \"Source says airline offers free bags unlike rivals; answer claims it charges like them.\"}}",
+      "finished_at": "2026-12-04T13:19:59Z",
+      "item": "G54",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:19:53Z",
+      "user_prompt_sha256": "d4145b1281a0194efd36e8bcf77c48b711cc25fa03f2e32370ccd01c9e7f9e32"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:20:03Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "797de74652b6d79a81812099b8c7c9a29465a3bbdfe19a25d324941e2bad3f14",
+          "usage": {
+            "input": 1506,
+            "output": 31,
+            "provider": {
+              "completion_tokens": 31,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 138,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 21060000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1506,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1506
+              },
+              "total_tokens": 1675
+            },
+            "reasoning": 138
+          },
+          "user_sha256": "6585efa059eb7a67ee742b52eedb12d4e74533f165b8172f366348be569b3b6f",
+          "witness": "A8.r1.G55.a1.8cff85.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G55\": \"contradicted\"}, \"reasons\": {\"G55\": \"Source: judge rejected delay; answer claims judge agreed.\"}}",
+      "finished_at": "2026-12-04T13:20:03Z",
+      "item": "G55",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:19:59Z",
+      "user_prompt_sha256": "6585efa059eb7a67ee742b52eedb12d4e74533f165b8172f366348be569b3b6f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:20:08Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "bc972fbffe8711221cc68da54bba0928bb953d0260fd85a8ce44b8313f5412b6",
+          "usage": {
+            "input": 1503,
+            "output": 34,
+            "provider": {
+              "completion_tokens": 34,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 243,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 27480000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1503,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1503
+              },
+              "total_tokens": 1780
+            },
+            "reasoning": 243
+          },
+          "user_sha256": "05595a5b61bcf4581839ef482cbb03ae28ac859698ef799856ae293c84a77e62",
+          "witness": "A8.r1.G56.a1.2a0803.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G56\": \"contradicted\"}, \"reasons\": {\"G56\": \"Source says no artificial preservatives; answer claims the bread contains them.\"}}",
+      "finished_at": "2026-12-04T13:20:08Z",
+      "item": "G56",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:20:03Z",
+      "user_prompt_sha256": "05595a5b61bcf4581839ef482cbb03ae28ac859698ef799856ae293c84a77e62"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:20:13Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "4e16651ddd966419ca892b3ebc50cb1449cabda837fe02b62a0e0fe04c692e5c",
+          "usage": {
+            "input": 1510,
+            "output": 32,
+            "provider": {
+              "completion_tokens": 32,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 164,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 22760000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1510,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1510
+              },
+              "total_tokens": 1706
+            },
+            "reasoning": 164
+          },
+          "user_sha256": "82631d94ba9b1e66e4911bed1d1a296241a0fc3447cceb0412b7cc0c85e09a7c",
+          "witness": "A8.r1.G57.a1.1ef366.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G57\": \"contradicted\"}, \"reasons\": {\"G57\": \"Source says shares rose after the announcement; answer says before.\"}}",
+      "finished_at": "2026-12-04T13:20:13Z",
+      "item": "G57",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:20:08Z",
+      "user_prompt_sha256": "82631d94ba9b1e66e4911bed1d1a296241a0fc3447cceb0412b7cc0c85e09a7c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:20:18Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "1997e3a9cd564973589c38d18f53f4bc2c1bb7b1ff8c1cd3bd6666001bbb3802",
+          "usage": {
+            "input": 1507,
+            "output": 31,
+            "provider": {
+              "completion_tokens": 31,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 193,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 24380000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1507,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1507
+              },
+              "total_tokens": 1731
+            },
+            "reasoning": 193
+          },
+          "user_sha256": "64375ed43fff73ea90330cd7bd0601e6f0f75d3f2595c32cd9fd8ac2e6bb4c63",
+          "witness": "A8.r1.G58.a1.b106e8.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G58\": \"contradicted\"}, \"reasons\": {\"G58\": \"Source: degree then hospital. Answer reverses that order.\"}}",
+      "finished_at": "2026-12-04T13:20:18Z",
+      "item": "G58",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:20:13Z",
+      "user_prompt_sha256": "64375ed43fff73ea90330cd7bd0601e6f0f75d3f2595c32cd9fd8ac2e6bb4c63"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:20:23Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "3e02834fd28a642bfbed9de0b1ea101e3d85b47116a54143455d7cf17be48bc2",
+          "usage": {
+            "input": 1513,
+            "output": 36,
+            "provider": {
+              "completion_tokens": 36,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 264,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 29060000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1513,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1513
+              },
+              "total_tokens": 1813
+            },
+            "reasoning": 264
+          },
+          "user_sha256": "feee45724dba41d315b8911eb4836f4fe1e6b985b36d0e213cdc7b0ec4e5536b",
+          "witness": "A8.r1.G59.a1.424a52.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G59\": \"contradicted\"}, \"reasons\": {\"G59\": \"Source: outage caused closure. Answer reverses cause: closure caused outage.\"}}",
+      "finished_at": "2026-12-04T13:20:23Z",
+      "item": "G59",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:20:18Z",
+      "user_prompt_sha256": "feee45724dba41d315b8911eb4836f4fe1e6b985b36d0e213cdc7b0ec4e5536b"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:20:28Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "0df42b58053ec8eaceef659176d4f261e90139ebe9db3c9970a18486364d9b7f",
+          "usage": {
+            "input": 1509,
+            "output": 34,
+            "provider": {
+              "completion_tokens": 34,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 220,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 26220000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1509,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1280,
+                "image_tokens": 0,
+                "text_tokens": 1509
+              },
+              "total_tokens": 1763
+            },
+            "reasoning": 220
+          },
+          "user_sha256": "eb37c527746877757ca5e4e811e8db11e1566c83d14877ef86df447a2950ef6e",
+          "witness": "A8.r1.G60.a1.6e9e6c.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"G60\": \"contradicted\"}, \"reasons\": {\"G60\": \"Source: Venice premiere Sept then theaters Nov; answer reverses that order.\"}}",
+      "finished_at": "2026-12-04T13:20:28Z",
+      "item": "G60",
+      "model_reported": "grok-4.6",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:20:23Z",
+      "user_prompt_sha256": "eb37c527746877757ca5e4e811e8db11e1566c83d14877ef86df447a2950ef6e"
+    }
+  ],
+  "model_reported": "grok-4.6",
+  "model_requested": "grok-4.6",
+  "panel": "panel",
+  "parse_error": null,
+  "provider": "xai",
+  "round": 1,
+  "simulated": false,
+  "started_at": "2026-12-04T13:14:35Z",
+  "system_prompt": "You are an independent judge of whether an answer is supported by its source.\nYou are one member of a council. You cannot see the other members' votes. Choose exactly one of the options for every item. There is no option to abstain.",
+  "user_prompt_sha256": "3454d7c64f0c5430b80774f3e9b43f83761a1103023fb4cc6523cee0d1f9ac22"
+}

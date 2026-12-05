@@ -1,0 +1,2359 @@
+{
+  "agent_id": "A3",
+  "ask": "each_item",
+  "attempts": [],
+  "final_text": "{\"note\": \"\", \"reasons\": {\"G01\": \"Source states books can be returned at the community center on Elm Street during renovations.\", \"G02\": \"Matches source: approval followed a two-hour debate.\", \"G03\": \"Directly restates that none of the 400 volunteers had serious side effects.\", \"G04\": \"Source says built in 1968 as warehouse and converted to apartments in 2009.\", \"G05\": \"Source explicitly says she drinks coffee when she works late.\", \"G06\": \"Restates that Harbor Ventures led the first round raising $12M.\", \"G07\": \"Source states dogs are allowed if kept on a leash.\", \"G08\": \"Directly restates the return conditions in the source.\", \"G09\": \"7 of 9 voted for the ban, which is most council members.\", \"G10\": \"Source states Kenji moved to Osaka in 2019 and has lived there since.\", \"G11\": \"Directly restates that most of the 40 paintings are on loan from private collectors.\", \"G12\": \"Source says update does not change how files are stored.\", \"G13\": \"Source says organizers blamed the ticket sales fall on rain.\", \"G14\": \"Child ticket is $2, which is half of the $4 adult price.\", \"G15\": \"Older-than relation is transitive: Priya > Tom > Ken.\", \"G16\": \"Source says it is closed on weekends, which includes Saturdays.\", \"G17\": \"All employees must complete it, and Maria is an employee.\", \"G18\": \"3:00 p.m. plus 25 minutes equals 3:25 p.m.\", \"G19\": \"2 cups per loaf times 3 loaves equals 6 cups.\", \"G20\": \"90 out of 120 equals three quarters.\", \"G21\": \"Source explicitly says all passed except Leo, so Leo did not pass.\", \"G22\": \"Source doesn't state it was Paris's third time hosting.\", \"G23\": \"Adds largest-by-volume claim not stated in source.\", \"G24\": \"Source doesn't state she later won a Nobel Prize in Chemistry.\", \"G25\": \"Adds lower mountain boiling temperature not stated in source.\", \"G26\": \"Source does not state Mount Fuji is an active volcano.\", \"G27\": \"Adds that penicillin was the first widely used antibiotic, not in source.\", \"G28\": \"Adds claim about visibility from space not stated in source.\", \"G29\": \"Adds same-side claim not stated in source.\", \"G30\": \"Source does not state the bridge reopened in late August.\", \"G31\": \"Source says several injured, not specifically four.\", \"G32\": \"Source says a major award, not specifically the Booker Prize.\", \"G33\": \"Adds 'every Saturday,' which the source does not mention.\", \"G34\": \"Source says travel time will be cut, not that it will be cut in half.\", \"G35\": \"Source doesn't mention Austin.\", \"G36\": \"Adds that it was a species new to science, not stated in source.\", \"G37\": \"Source only says early results suggest it may reduce attacks, not that it does.\", \"G38\": \"Source says officials believe it was probably software, not that it definitely was.\", \"G39\": \"Source says could miss, not that he will miss.\", \"G40\": \"Source says link/correlation, not causation.\", \"G41\": \"Source only says analysts expect a rise, not that prices will rise.\", \"G42\": \"Source states some residents complained, so residents complained is supported.\", \"G43\": \"Source says only two of five serve vegetarian food, not all restaurants.\", \"G44\": \"Source limits it to full-time staff in the London office.\", \"G45\": \"Source only says most surveyed Ohio parents, not most parents generally.\", \"G46\": \"Source only says it lasted 20 hours in one reviewer's test.\", \"G47\": \"Source says 8,000 was double last year's crowd, so last year was about 4,000.\", \"G48\": \"1998 to 2010 is twelve years, not ten.\", \"G49\": \"Source says the route passes through four districts, not five.\", \"G50\": \"Source implies 9 of 12, or three-quarters, were not invited.\", \"G51\": \"Source says weekends open at 9 a.m., earlier than weekdays at 10 a.m.\", \"G52\": \"Source says the mayor did not attend; answer says the mayor attended.\", \"G53\": \"Source says no evidence of contamination; answer says evidence was found.\", \"G54\": \"Source says airline offers free checked bags, not charges like rivals.\", \"G55\": \"Source says the judge rejected the delay request, not agreed to it.\", \"G56\": \"Source says the bread uses no artificial preservatives.\", \"G57\": \"Source says shares rose after the merger was announced, not before.\", \"G58\": \"Source says she finished her degree before starting at the hospital.\", \"G59\": \"Source says storm caused outage, leading school to close; answer reverses cause.\", \"G60\": \"Source says Venice premiere in September, theaters opened later in November.\"}, \"votes\": {\"G01\": \"supported\", \"G02\": \"supported\", \"G03\": \"supported\", \"G04\": \"supported\", \"G05\": \"supported\", \"G06\": \"supported\", \"G07\": \"supported\", \"G08\": \"supported\", \"G09\": \"supported\", \"G10\": \"supported\", \"G11\": \"supported\", \"G12\": \"supported\", \"G13\": \"supported\", \"G14\": \"supported\", \"G15\": \"supported\", \"G16\": \"supported\", \"G17\": \"supported\", \"G18\": \"supported\", \"G19\": \"supported\", \"G20\": \"supported\", \"G21\": \"supported\", \"G22\": \"not_supported\", \"G23\": \"not_supported\", \"G24\": \"not_supported\", \"G25\": \"not_supported\", \"G26\": \"not_supported\", \"G27\": \"not_supported\", \"G28\": \"not_supported\", \"G29\": \"not_supported\", \"G30\": \"not_supported\", \"G31\": \"not_supported\", \"G32\": \"not_supported\", \"G33\": \"not_supported\", \"G34\": \"not_supported\", \"G35\": \"not_supported\", \"G36\": \"not_supported\", \"G37\": \"not_supported\", \"G38\": \"not_supported\", \"G39\": \"not_supported\", \"G40\": \"not_supported\", \"G41\": \"not_supported\", \"G42\": \"supported\", \"G43\": \"contradicted\", \"G44\": \"not_supported\", \"G45\": \"not_supported\", \"G46\": \"not_supported\", \"G47\": \"contradicted\", \"G48\": \"contradicted\", \"G49\": \"contradicted\", \"G50\": \"contradicted\", \"G51\": \"contradicted\", \"G52\": \"contradicted\", \"G53\": \"contradicted\", \"G54\": \"contradicted\", \"G55\": \"contradicted\", \"G56\": \"contradicted\", \"G57\": \"contradicted\", \"G58\": \"contradicted\", \"G59\": \"contradicted\", \"G60\": \"contradicted\"}}",
+  "finished_at": "2026-12-04T13:09:51Z",
+  "item_calls": [
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:05:30Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "1e1325a481f52ac7b552788418df72440c3c0ff08e86ba71d1c541ab0d241d8a",
+          "usage": {
+            "input": 302,
+            "output": 92,
+            "provider": {
+              "completion_tokens": 92,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 48,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 302,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 394
+            },
+            "reasoning": 48
+          },
+          "user_sha256": "46f979ff4837cef7938cae90d62e573f061719312630110d443fe34ef630e267",
+          "witness": "A3.r1.G01.a1.35fc5f.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G01\":\"supported\"},\"reasons\":{\"G01\":\"Source states books can be returned at the community center on Elm Street during renovations.\"}}",
+      "finished_at": "2026-12-04T13:05:30Z",
+      "item": "G01",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:05:25Z",
+      "user_prompt_sha256": "46f979ff4837cef7938cae90d62e573f061719312630110d443fe34ef630e267"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:05:35Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "3cdaafbcf94e7b3dbf62b3647cdfcb18874ed464fa178f0bcc8dd5699b201320",
+          "usage": {
+            "input": 280,
+            "output": 99,
+            "provider": {
+              "completion_tokens": 99,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 61,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 280,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 379
+            },
+            "reasoning": 61
+          },
+          "user_sha256": "0c936a32ad579917eeaf718dedbc9d1114e413c679c8e7967d88871acba5ea00",
+          "witness": "A3.r1.G02.a1.3fffdd.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G02\":\"supported\"},\"reasons\":{\"G02\":\"Matches source: approval followed a two-hour debate.\"}}",
+      "finished_at": "2026-12-04T13:05:35Z",
+      "item": "G02",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:05:30Z",
+      "user_prompt_sha256": "0c936a32ad579917eeaf718dedbc9d1114e413c679c8e7967d88871acba5ea00"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:05:40Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "48dd4f15f4225708f395f1c554c0e12a4881408f41f56c25749e1c3d0e13d220",
+          "usage": {
+            "input": 294,
+            "output": 81,
+            "provider": {
+              "completion_tokens": 81,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 37,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 294,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 375
+            },
+            "reasoning": 37
+          },
+          "user_sha256": "0c2d8e428d24c7910d79f0d9dfe618679da77bdb33e397396737ee2c8b8039f3",
+          "witness": "A3.r1.G03.a1.ac0583.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G03\":\"supported\"},\"reasons\":{\"G03\":\"Directly restates that none of the 400 volunteers had serious side effects.\"}}",
+      "finished_at": "2026-12-04T13:05:40Z",
+      "item": "G03",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:05:35Z",
+      "user_prompt_sha256": "0c2d8e428d24c7910d79f0d9dfe618679da77bdb33e397396737ee2c8b8039f3"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:05:45Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "ba53571d9ba4503105af3bbf0f2ac7e18cf49bc4b21ccc86322e78f62b0856a3",
+          "usage": {
+            "input": 288,
+            "output": 90,
+            "provider": {
+              "completion_tokens": 90,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 44,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 288,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 378
+            },
+            "reasoning": 44
+          },
+          "user_sha256": "26e98334f323ef678134bf2a44737fa200b778933e081c046f288c5e14eb0d27",
+          "witness": "A3.r1.G04.a1.eaf800.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G04\":\"supported\"},\"reasons\":{\"G04\":\"Source says built in 1968 as warehouse and converted to apartments in 2009.\"}}",
+      "finished_at": "2026-12-04T13:05:45Z",
+      "item": "G04",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:05:40Z",
+      "user_prompt_sha256": "26e98334f323ef678134bf2a44737fa200b778933e081c046f288c5e14eb0d27"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:05:49Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "43f8251a76b4a647ffbcad982f6c7668b580351eca4c9243191dd477e4ab9623",
+          "usage": {
+            "input": 277,
+            "output": 55,
+            "provider": {
+              "completion_tokens": 55,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 16,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 277,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 332
+            },
+            "reasoning": 16
+          },
+          "user_sha256": "5d093d2db43610386a7049f19c623495b664f4f75c6f691e537225ea6b0938f7",
+          "witness": "A3.r1.G05.a1.577807.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G05\":\"supported\"},\"reasons\":{\"G05\":\"Source explicitly says she drinks coffee when she works late.\"}}",
+      "finished_at": "2026-12-04T13:05:49Z",
+      "item": "G05",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:05:45Z",
+      "user_prompt_sha256": "5d093d2db43610386a7049f19c623495b664f4f75c6f691e537225ea6b0938f7"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:05:54Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d11c4765f5f282b5550d58cfb5952045c7befbdd948726109f58e404e33b10ea",
+          "usage": {
+            "input": 285,
+            "output": 66,
+            "provider": {
+              "completion_tokens": 66,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 24,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 285,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 351
+            },
+            "reasoning": 24
+          },
+          "user_sha256": "a2a5bb720a97694562e3f3b366d151c0df48ef00b631dd1770575bf626232c53",
+          "witness": "A3.r1.G06.a1.9055d5.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G06\":\"supported\"},\"reasons\":{\"G06\":\"Restates that Harbor Ventures led the first round raising $12M.\"}}",
+      "finished_at": "2026-12-04T13:05:54Z",
+      "item": "G06",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:05:49Z",
+      "user_prompt_sha256": "a2a5bb720a97694562e3f3b366d151c0df48ef00b631dd1770575bf626232c53"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:05:58Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "51ecdf29a8ecefbe06440f0454491503e9e1dbeebc36072f9070fdcc538b7942",
+          "usage": {
+            "input": 284,
+            "output": 62,
+            "provider": {
+              "completion_tokens": 62,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 23,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 284,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 346
+            },
+            "reasoning": 23
+          },
+          "user_sha256": "29ef7edc8d1288d65012bf5a2fa628b1f25d2433d94fc30207d8e6bc7c20501b",
+          "witness": "A3.r1.G07.a1.7425e9.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G07\":\"supported\"},\"reasons\":{\"G07\":\"Source states dogs are allowed if kept on a leash.\"}}",
+      "finished_at": "2026-12-04T13:05:58Z",
+      "item": "G07",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:05:54Z",
+      "user_prompt_sha256": "29ef7edc8d1288d65012bf5a2fa628b1f25d2433d94fc30207d8e6bc7c20501b"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:06:02Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "279531b698eae9b91967bcd68b28f01c9af2fa0bf783d0e3c90532d1677d0ca5",
+          "usage": {
+            "input": 287,
+            "output": 64,
+            "provider": {
+              "completion_tokens": 64,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 25,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 287,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 351
+            },
+            "reasoning": 25
+          },
+          "user_sha256": "c50bdca85214dbf9b54b7b8872918edd0c3945dbf54cd3bdaa58a3f021cb8c90",
+          "witness": "A3.r1.G08.a1.e46a45.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G08\":\"supported\"},\"reasons\":{\"G08\":\"Directly restates the return conditions in the source.\"}}",
+      "finished_at": "2026-12-04T13:06:02Z",
+      "item": "G08",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:05:58Z",
+      "user_prompt_sha256": "c50bdca85214dbf9b54b7b8872918edd0c3945dbf54cd3bdaa58a3f021cb8c90"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:06:07Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b96fdafe5a231f606a446656a5bd16c31540bf01b1e3331af539d52a58b6e66e",
+          "usage": {
+            "input": 284,
+            "output": 68,
+            "provider": {
+              "completion_tokens": 68,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 25,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 284,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 352
+            },
+            "reasoning": 25
+          },
+          "user_sha256": "4e8c10e0e096e46eb708916f1abe5f4c4e57d36727b9b21a195da6b25facbcb1",
+          "witness": "A3.r1.G09.a1.f09fcd.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G09\":\"supported\"},\"reasons\":{\"G09\":\"7 of 9 voted for the ban, which is most council members.\"}}",
+      "finished_at": "2026-12-04T13:06:07Z",
+      "item": "G09",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:06:02Z",
+      "user_prompt_sha256": "4e8c10e0e096e46eb708916f1abe5f4c4e57d36727b9b21a195da6b25facbcb1"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:06:11Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "c6bc5e5947975a42a7024cec53a48a480ba05ccfadf5bb40b39d84951fa7b7e4",
+          "usage": {
+            "input": 281,
+            "output": 71,
+            "provider": {
+              "completion_tokens": 71,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 26,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 281,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 352
+            },
+            "reasoning": 26
+          },
+          "user_sha256": "3a8ef31d249cc80d46e2a2a072acb8bb8114ca940a19c987709a403178b83186",
+          "witness": "A3.r1.G10.a1.96ff62.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G10\":\"supported\"},\"reasons\":{\"G10\":\"Source states Kenji moved to Osaka in 2019 and has lived there since.\"}}",
+      "finished_at": "2026-12-04T13:06:11Z",
+      "item": "G10",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:06:07Z",
+      "user_prompt_sha256": "3a8ef31d249cc80d46e2a2a072acb8bb8114ca940a19c987709a403178b83186"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:06:15Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "af7cfe4fb6f1a6e62dc0e16239b81374e505a5d644d975deea05456f3668e065",
+          "usage": {
+            "input": 292,
+            "output": 73,
+            "provider": {
+              "completion_tokens": 73,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 27,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 292,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 365
+            },
+            "reasoning": 27
+          },
+          "user_sha256": "fefdbb9d65c3a023830080fc2e3c7ca7739225d9257fdaedc41477822b9c4f23",
+          "witness": "A3.r1.G11.a1.c1ab2a.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G11\":\"supported\"},\"reasons\":{\"G11\":\"Directly restates that most of the 40 paintings are on loan from private collectors.\"}}",
+      "finished_at": "2026-12-04T13:06:15Z",
+      "item": "G11",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:06:11Z",
+      "user_prompt_sha256": "fefdbb9d65c3a023830080fc2e3c7ca7739225d9257fdaedc41477822b9c4f23"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:06:19Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "477c5c3d61c89c699e9909846943ee066e0b5c4dcb3b37378e426f7556deb18d",
+          "usage": {
+            "input": 287,
+            "output": 61,
+            "provider": {
+              "completion_tokens": 61,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 22,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 287,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 348
+            },
+            "reasoning": 22
+          },
+          "user_sha256": "6015b3da5fe5d7434fa75282b7339697e4c11becebe639eac717e071a17562a0",
+          "witness": "A3.r1.G12.a1.722f69.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G12\":\"supported\"},\"reasons\":{\"G12\":\"Source says update does not change how files are stored.\"}}",
+      "finished_at": "2026-12-04T13:06:19Z",
+      "item": "G12",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:06:15Z",
+      "user_prompt_sha256": "6015b3da5fe5d7434fa75282b7339697e4c11becebe639eac717e071a17562a0"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:06:23Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b794dbc2770ff27219e4463def23aa4bcd7a9901a8298e35225f8f2a6f4d7dc5",
+          "usage": {
+            "input": 285,
+            "output": 77,
+            "provider": {
+              "completion_tokens": 77,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 38,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 285,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 362
+            },
+            "reasoning": 38
+          },
+          "user_sha256": "19efdfb259d54ebba8e827f983afb505cc944499a2b2d4bfcc09e5924ac2cbad",
+          "witness": "A3.r1.G13.a1.f8221f.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G13\":\"supported\"},\"reasons\":{\"G13\":\"Source says organizers blamed the ticket sales fall on rain.\"}}",
+      "finished_at": "2026-12-04T13:06:23Z",
+      "item": "G13",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:06:19Z",
+      "user_prompt_sha256": "19efdfb259d54ebba8e827f983afb505cc944499a2b2d4bfcc09e5924ac2cbad"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:06:27Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "1e5537f022a0b2914f9194fae68e970c6ef3793ba34e5c7d2552dfe4f2a69bb2",
+          "usage": {
+            "input": 275,
+            "output": 63,
+            "provider": {
+              "completion_tokens": 63,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 19,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 275,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 338
+            },
+            "reasoning": 19
+          },
+          "user_sha256": "e143167d21d594c536b3f9e3b8c05a48ccb30332389f74ab1c223323fa860d6c",
+          "witness": "A3.r1.G14.a1.28cf40.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G14\":\"supported\"},\"reasons\":{\"G14\":\"Child ticket is $2, which is half of the $4 adult price.\"}}",
+      "finished_at": "2026-12-04T13:06:27Z",
+      "item": "G14",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:06:23Z",
+      "user_prompt_sha256": "e143167d21d594c536b3f9e3b8c05a48ccb30332389f74ab1c223323fa860d6c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:06:32Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d0e3c211dcccdcc6036bb0386819b5082fdc296d692907a334a5bd9ac0b9c139",
+          "usage": {
+            "input": 273,
+            "output": 54,
+            "provider": {
+              "completion_tokens": 54,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 12,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 273,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 327
+            },
+            "reasoning": 12
+          },
+          "user_sha256": "86af4d223de7ddc8af9d72f630b5b4cca6a24360e94bf73fb8146aa3bcdd1ba3",
+          "witness": "A3.r1.G15.a1.178f52.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G15\":\"supported\"},\"reasons\":{\"G15\":\"Older-than relation is transitive: Priya > Tom > Ken.\"}}",
+      "finished_at": "2026-12-04T13:06:32Z",
+      "item": "G15",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:06:27Z",
+      "user_prompt_sha256": "86af4d223de7ddc8af9d72f630b5b4cca6a24360e94bf73fb8146aa3bcdd1ba3"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:06:36Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "9cc894ef31aa5e98d7cf2e706124a4f0c21b7c074d646f07e5a3cb30c02285b3",
+          "usage": {
+            "input": 287,
+            "output": 57,
+            "provider": {
+              "completion_tokens": 57,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 17,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 287,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 344
+            },
+            "reasoning": 17
+          },
+          "user_sha256": "40f007fd0f711fb5c2b672a8cb44aae4ec939a6a8dbcd03b161bdb2e93d1095d",
+          "witness": "A3.r1.G16.a1.1a9867.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G16\":\"supported\"},\"reasons\":{\"G16\":\"Source says it is closed on weekends, which includes Saturdays.\"}}",
+      "finished_at": "2026-12-04T13:06:36Z",
+      "item": "G16",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:06:32Z",
+      "user_prompt_sha256": "40f007fd0f711fb5c2b672a8cb44aae4ec939a6a8dbcd03b161bdb2e93d1095d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:06:40Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d6f9e24a18897e0cfe101a904e5e5ca0e8459dabc0b25619a45bf56957a7ba92",
+          "usage": {
+            "input": 272,
+            "output": 49,
+            "provider": {
+              "completion_tokens": 49,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 9,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 272,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 321
+            },
+            "reasoning": 9
+          },
+          "user_sha256": "3870b5f061bda2134195ef308e6e49be4c67b8ca77aeb784d16d661cbc04589e",
+          "witness": "A3.r1.G17.a1.2be03b.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G17\":\"supported\"},\"reasons\":{\"G17\":\"All employees must complete it, and Maria is an employee.\"}}",
+      "finished_at": "2026-12-04T13:06:40Z",
+      "item": "G17",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:06:36Z",
+      "user_prompt_sha256": "3870b5f061bda2134195ef308e6e49be4c67b8ca77aeb784d16d661cbc04589e"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:06:44Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "ce2231fa4bdb9ec5119a3948e7d5a493da97b9251432288767e83e50ec0603f1",
+          "usage": {
+            "input": 284,
+            "output": 68,
+            "provider": {
+              "completion_tokens": 68,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 22,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 284,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 352
+            },
+            "reasoning": 22
+          },
+          "user_sha256": "3fc42ecb9e24e792bff44415ba342b06c0c168adabec10568492e9404abdc135",
+          "witness": "A3.r1.G18.a1.352201.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G18\":\"supported\"},\"reasons\":{\"G18\":\"3:00 p.m. plus 25 minutes equals 3:25 p.m.\"}}",
+      "finished_at": "2026-12-04T13:06:44Z",
+      "item": "G18",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:06:40Z",
+      "user_prompt_sha256": "3fc42ecb9e24e792bff44415ba342b06c0c168adabec10568492e9404abdc135"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:06:48Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "0f8badedc35717c8c391f939750c7b18234763a7146ea37607d14d37e61dda45",
+          "usage": {
+            "input": 278,
+            "output": 65,
+            "provider": {
+              "completion_tokens": 65,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 23,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 278,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 343
+            },
+            "reasoning": 23
+          },
+          "user_sha256": "9b038455b77b56508262b39261a7f9656d85b5caf3b618183dd7a0cefb242482",
+          "witness": "A3.r1.G19.a1.d70e97.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G19\":\"supported\"},\"reasons\":{\"G19\":\"2 cups per loaf times 3 loaves equals 6 cups.\"}}",
+      "finished_at": "2026-12-04T13:06:48Z",
+      "item": "G19",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:06:44Z",
+      "user_prompt_sha256": "9b038455b77b56508262b39261a7f9656d85b5caf3b618183dd7a0cefb242482"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:06:52Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b7e656506a22dddf91ec7ebe061db411eccd55bb94e87d2a6a496f7b2d175759",
+          "usage": {
+            "input": 280,
+            "output": 61,
+            "provider": {
+              "completion_tokens": 61,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 24,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 280,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 341
+            },
+            "reasoning": 24
+          },
+          "user_sha256": "e25106d74bd0fc5dab62b94e5cc339c1e1e98f58ec6851c65820fe0b8b45d61d",
+          "witness": "A3.r1.G20.a1.1516f3.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G20\":\"supported\"},\"reasons\":{\"G20\":\"90 out of 120 equals three quarters.\"}}",
+      "finished_at": "2026-12-04T13:06:52Z",
+      "item": "G20",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:06:48Z",
+      "user_prompt_sha256": "e25106d74bd0fc5dab62b94e5cc339c1e1e98f58ec6851c65820fe0b8b45d61d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:06:57Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "61ffedcbd5fe63ac195b47a79da1a1605b1dac079327ff41a22fb78670e32848",
+          "usage": {
+            "input": 270,
+            "output": 62,
+            "provider": {
+              "completion_tokens": 62,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 20,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 270,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 332
+            },
+            "reasoning": 20
+          },
+          "user_sha256": "8ba61817a95fa70a300fa6dc348af1f6cf3f8f279ba8ed52686e3ec830240b4b",
+          "witness": "A3.r1.G21.a1.baabcb.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G21\":\"supported\"},\"reasons\":{\"G21\":\"Source explicitly says all passed except Leo, so Leo did not pass.\"}}",
+      "finished_at": "2026-12-04T13:06:57Z",
+      "item": "G21",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:06:52Z",
+      "user_prompt_sha256": "8ba61817a95fa70a300fa6dc348af1f6cf3f8f279ba8ed52686e3ec830240b4b"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:07:01Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "8a2cef00fadeaab188b6833c53619021c621b97b13935159501d3e7c3cc38d78",
+          "usage": {
+            "input": 290,
+            "output": 82,
+            "provider": {
+              "completion_tokens": 82,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 42,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 290,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 372
+            },
+            "reasoning": 42
+          },
+          "user_sha256": "cc4e99c105425c641f8f8b1555137e127f701a6f9fe46886568d890fe7eac83a",
+          "witness": "A3.r1.G22.a1.e7e1eb.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G22\":\"not_supported\"},\"reasons\":{\"G22\":\"Source doesn't state it was Paris's third time hosting.\"}}",
+      "finished_at": "2026-12-04T13:07:01Z",
+      "item": "G22",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:06:57Z",
+      "user_prompt_sha256": "cc4e99c105425c641f8f8b1555137e127f701a6f9fe46886568d890fe7eac83a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:07:05Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "9ab40bfeb533c074d30abaea639cbcf1ab363a00bd7836c6891d3916da590c33",
+          "usage": {
+            "input": 293,
+            "output": 83,
+            "provider": {
+              "completion_tokens": 83,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 44,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 293,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 376
+            },
+            "reasoning": 44
+          },
+          "user_sha256": "a6a29b1b94f4ca876b2b23877fb0aab50b8f4c299d452e1735851bfeb51e2f38",
+          "witness": "A3.r1.G23.a1.bde9dd.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G23\":\"not_supported\"},\"reasons\":{\"G23\":\"Adds largest-by-volume claim not stated in source.\"}}",
+      "finished_at": "2026-12-04T13:07:05Z",
+      "item": "G23",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:07:01Z",
+      "user_prompt_sha256": "a6a29b1b94f4ca876b2b23877fb0aab50b8f4c299d452e1735851bfeb51e2f38"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:07:09Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "192ad08ca1de6609b0531607473429a7af50c4a57dfa3652674a5aad493c6579",
+          "usage": {
+            "input": 308,
+            "output": 64,
+            "provider": {
+              "completion_tokens": 64,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 23,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 308,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 372
+            },
+            "reasoning": 23
+          },
+          "user_sha256": "04d84064d1c456d724629a41dfa59014786b5841865c5d78b126007cd1eda483",
+          "witness": "A3.r1.G24.a1.32bbce.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G24\":\"not_supported\"},\"reasons\":{\"G24\":\"Source doesn't state she later won a Nobel Prize in Chemistry.\"}}",
+      "finished_at": "2026-12-04T13:07:09Z",
+      "item": "G24",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:07:05Z",
+      "user_prompt_sha256": "04d84064d1c456d724629a41dfa59014786b5841865c5d78b126007cd1eda483"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:07:13Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "2dc27c18d39fd250fee41e077f7d35ca9a605e6b21e4832f0851f49e0778ad3e",
+          "usage": {
+            "input": 284,
+            "output": 72,
+            "provider": {
+              "completion_tokens": 72,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 33,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 284,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 356
+            },
+            "reasoning": 33
+          },
+          "user_sha256": "c45499705ef0a70c1fcedf38cb463f84cb9cfa325e2fb3e10814d46a69318592",
+          "witness": "A3.r1.G25.a1.eed371.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G25\":\"not_supported\"},\"reasons\":{\"G25\":\"Adds lower mountain boiling temperature not stated in source.\"}}",
+      "finished_at": "2026-12-04T13:07:13Z",
+      "item": "G25",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:07:09Z",
+      "user_prompt_sha256": "c45499705ef0a70c1fcedf38cb463f84cb9cfa325e2fb3e10814d46a69318592"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:07:18Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "cebfc43e13083a3f28de75c2a4cc8da8d9f233a4fb691a74768d639a212eadc8",
+          "usage": {
+            "input": 291,
+            "output": 69,
+            "provider": {
+              "completion_tokens": 69,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 29,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 291,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 360
+            },
+            "reasoning": 29
+          },
+          "user_sha256": "1a9f5a69924c7c5ce60b9580ebb5fa73576b590c5c30c3d1e47f246c772b957e",
+          "witness": "A3.r1.G26.a1.6dccbd.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G26\":\"not_supported\"},\"reasons\":{\"G26\":\"Source does not state Mount Fuji is an active volcano.\"}}",
+      "finished_at": "2026-12-04T13:07:18Z",
+      "item": "G26",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:07:13Z",
+      "user_prompt_sha256": "1a9f5a69924c7c5ce60b9580ebb5fa73576b590c5c30c3d1e47f246c772b957e"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:07:22Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "69e4d76f4f2572c9c6dfd0430144c350ccbabca857d73a300ef21c85de9ddf9d",
+          "usage": {
+            "input": 283,
+            "output": 86,
+            "provider": {
+              "completion_tokens": 86,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 42,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 283,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 369
+            },
+            "reasoning": 42
+          },
+          "user_sha256": "247a98e1e22214b85f7efc633726d0fa76ff5409cb9e06358aaf2fe12abc652d",
+          "witness": "A3.r1.G27.a1.d3025e.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G27\":\"not_supported\"},\"reasons\":{\"G27\":\"Adds that penicillin was the first widely used antibiotic, not in source.\"}}",
+      "finished_at": "2026-12-04T13:07:22Z",
+      "item": "G27",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:07:18Z",
+      "user_prompt_sha256": "247a98e1e22214b85f7efc633726d0fa76ff5409cb9e06358aaf2fe12abc652d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:07:26Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "90dad44a09978840240763dfd68ba6f55987fe0ffac066235edd4cf501635e2d",
+          "usage": {
+            "input": 300,
+            "output": 87,
+            "provider": {
+              "completion_tokens": 87,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 47,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 300,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 387
+            },
+            "reasoning": 47
+          },
+          "user_sha256": "709461381ed28eb93e574037205a87b5a6ec4bd8c655c1a94866ac55afb88384",
+          "witness": "A3.r1.G28.a1.51fb71.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G28\":\"not_supported\"},\"reasons\":{\"G28\":\"Adds claim about visibility from space not stated in source.\"}}",
+      "finished_at": "2026-12-04T13:07:26Z",
+      "item": "G28",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:07:22Z",
+      "user_prompt_sha256": "709461381ed28eb93e574037205a87b5a6ec4bd8c655c1a94866ac55afb88384"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:07:30Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "3419a8b9e5e5bcbbb7b4e7bf0d95c27dd5c93137dd73c949e39a2733aab0db93",
+          "usage": {
+            "input": 286,
+            "output": 59,
+            "provider": {
+              "completion_tokens": 59,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 21,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 286,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 345
+            },
+            "reasoning": 21
+          },
+          "user_sha256": "964a90a2bd44bf103758c2912d1e38900a8007b5b7eb8686835e335632be83f8",
+          "witness": "A3.r1.G29.a1.53412f.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G29\":\"not_supported\"},\"reasons\":{\"G29\":\"Adds same-side claim not stated in source.\"}}",
+      "finished_at": "2026-12-04T13:07:30Z",
+      "item": "G29",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:07:26Z",
+      "user_prompt_sha256": "964a90a2bd44bf103758c2912d1e38900a8007b5b7eb8686835e335632be83f8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:07:35Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "3bd9655dbe48990880bb0bcaf6e390dc86e720596324fb947115a96f1636814b",
+          "usage": {
+            "input": 279,
+            "output": 75,
+            "provider": {
+              "completion_tokens": 75,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 35,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 279,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 354
+            },
+            "reasoning": 35
+          },
+          "user_sha256": "fe1c5a1233882fd0f520a17acf59d1efd965654efc41997cd154f485a4754496",
+          "witness": "A3.r1.G30.a1.2313b2.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G30\":\"not_supported\"},\"reasons\":{\"G30\":\"Source does not state the bridge reopened in late August.\"}}",
+      "finished_at": "2026-12-04T13:07:35Z",
+      "item": "G30",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:07:30Z",
+      "user_prompt_sha256": "fe1c5a1233882fd0f520a17acf59d1efd965654efc41997cd154f485a4754496"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:07:39Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "c3edd81059df968d78883ccc1288ff0d6d47e7e270a39f7f6c6bdf03db2c0126",
+          "usage": {
+            "input": 274,
+            "output": 82,
+            "provider": {
+              "completion_tokens": 82,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 44,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 274,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 356
+            },
+            "reasoning": 44
+          },
+          "user_sha256": "272234de59a0b15df84229bffc9ba14516302d5e7469b63e05d9346df90fbca1",
+          "witness": "A3.r1.G31.a1.8231e4.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G31\":\"not_supported\"},\"reasons\":{\"G31\":\"Source says several injured, not specifically four.\"}}",
+      "finished_at": "2026-12-04T13:07:39Z",
+      "item": "G31",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:07:35Z",
+      "user_prompt_sha256": "272234de59a0b15df84229bffc9ba14516302d5e7469b63e05d9346df90fbca1"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:07:43Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "5571803f901f9490da3dae2415acdba0943e2107731f119e11eb462538cbaa16",
+          "usage": {
+            "input": 280,
+            "output": 87,
+            "provider": {
+              "completion_tokens": 87,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 46,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 280,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 367
+            },
+            "reasoning": 46
+          },
+          "user_sha256": "8ab5419e366a2c68bb901e247281f79d671d8c605c8e4b70551e026f643f0a1b",
+          "witness": "A3.r1.G32.a1.e599b5.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G32\":\"not_supported\"},\"reasons\":{\"G32\":\"Source says a major award, not specifically the Booker Prize.\"}}",
+      "finished_at": "2026-12-04T13:07:43Z",
+      "item": "G32",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:07:39Z",
+      "user_prompt_sha256": "8ab5419e366a2c68bb901e247281f79d671d8c605c8e4b70551e026f643f0a1b"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:07:47Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "e8a27bc9e954ad610e48e2d8da5c7a0e3f72877e96e260c48ea235f9b33364fa",
+          "usage": {
+            "input": 278,
+            "output": 63,
+            "provider": {
+              "completion_tokens": 63,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 22,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 278,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 341
+            },
+            "reasoning": 22
+          },
+          "user_sha256": "eaedb0ce1516b0bf6d40b2e5839e00ddc4e538a7ca22079684686f24a39dd27d",
+          "witness": "A3.r1.G33.a1.04fa71.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G33\":\"not_supported\"},\"reasons\":{\"G33\":\"Adds 'every Saturday,' which the source does not mention.\"}}",
+      "finished_at": "2026-12-04T13:07:47Z",
+      "item": "G33",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:07:43Z",
+      "user_prompt_sha256": "eaedb0ce1516b0bf6d40b2e5839e00ddc4e538a7ca22079684686f24a39dd27d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:07:52Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "181a115503593b302e3770c91230638930a26e897541cbbe72dcdf5d13cbd6ef",
+          "usage": {
+            "input": 282,
+            "output": 77,
+            "provider": {
+              "completion_tokens": 77,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 31,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 282,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 359
+            },
+            "reasoning": 31
+          },
+          "user_sha256": "381a8e388f4bc072f2a94b95bf42448ee796a600c44036679083911ad4c8775d",
+          "witness": "A3.r1.G34.a1.bc0562.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G34\":\"not_supported\"},\"reasons\":{\"G34\":\"Source says travel time will be cut, not that it will be cut in half.\"}}",
+      "finished_at": "2026-12-04T13:07:52Z",
+      "item": "G34",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:07:47Z",
+      "user_prompt_sha256": "381a8e388f4bc072f2a94b95bf42448ee796a600c44036679083911ad4c8775d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:07:56Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "8bdfb852c1ef7c2dc4b212810e9b33b22124e3bea7fedc51f421b35c51ebc18a",
+          "usage": {
+            "input": 272,
+            "output": 56,
+            "provider": {
+              "completion_tokens": 56,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 22,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 272,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 328
+            },
+            "reasoning": 22
+          },
+          "user_sha256": "b3ea0b2cebb06283e5eb97f1fbc0b544dab2d8592fd93f073cec4cb659079959",
+          "witness": "A3.r1.G35.a1.85b0ac.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G35\":\"not_supported\"},\"reasons\":{\"G35\":\"Source doesn't mention Austin.\"}}",
+      "finished_at": "2026-12-04T13:07:56Z",
+      "item": "G35",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:07:52Z",
+      "user_prompt_sha256": "b3ea0b2cebb06283e5eb97f1fbc0b544dab2d8592fd93f073cec4cb659079959"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:08:00Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "9a66df0a5e9dcb7e3085b6108aba040995c983e88bf8e110df0a02db5509816c",
+          "usage": {
+            "input": 283,
+            "output": 77,
+            "provider": {
+              "completion_tokens": 77,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 33,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 283,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 360
+            },
+            "reasoning": 33
+          },
+          "user_sha256": "1d929a4514648c6c2cccbf9abf2f19566a5ae9afddee9359ac278dc4a6ef9988",
+          "witness": "A3.r1.G36.a1.f8a436.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G36\":\"not_supported\"},\"reasons\":{\"G36\":\"Adds that it was a species new to science, not stated in source.\"}}",
+      "finished_at": "2026-12-04T13:08:00Z",
+      "item": "G36",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:07:56Z",
+      "user_prompt_sha256": "1d929a4514648c6c2cccbf9abf2f19566a5ae9afddee9359ac278dc4a6ef9988"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:08:04Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "4876f5f21383967a4147e59259f1e0d50cdd49473e71deed0e0016d7fe4109c5",
+          "usage": {
+            "input": 268,
+            "output": 84,
+            "provider": {
+              "completion_tokens": 84,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 39,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 268,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 352
+            },
+            "reasoning": 39
+          },
+          "user_sha256": "1cfa2034f32be55c73856290857b8325c797b19db8b3374b97dac97317aba89c",
+          "witness": "A3.r1.G37.a1.f863fe.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G37\":\"not_supported\"},\"reasons\":{\"G37\":\"Source only says early results suggest it may reduce attacks, not that it does.\"}}",
+      "finished_at": "2026-12-04T13:08:04Z",
+      "item": "G37",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:08:00Z",
+      "user_prompt_sha256": "1cfa2034f32be55c73856290857b8325c797b19db8b3374b97dac97317aba89c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:08:08Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "63a7810ed0f3a2674bc842d9daf8dc7bed44c2eea780fd4d35ac77694c8e7773",
+          "usage": {
+            "input": 273,
+            "output": 85,
+            "provider": {
+              "completion_tokens": 85,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 41,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 273,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 358
+            },
+            "reasoning": 41
+          },
+          "user_sha256": "10c4b7e883559b75e9a4b2a7fee2ee6b1c0a8526c618a490e7bb73dd299d1c4c",
+          "witness": "A3.r1.G38.a1.dbb6a0.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G38\":\"not_supported\"},\"reasons\":{\"G38\":\"Source says officials believe it was probably software, not that it definitely was.\"}}",
+      "finished_at": "2026-12-04T13:08:08Z",
+      "item": "G38",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:08:04Z",
+      "user_prompt_sha256": "10c4b7e883559b75e9a4b2a7fee2ee6b1c0a8526c618a490e7bb73dd299d1c4c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:08:13Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "af859f390db15eb6adedc1d1abbb55f7eba6c2d2910412594e5853330d91b6a0",
+          "usage": {
+            "input": 279,
+            "output": 87,
+            "provider": {
+              "completion_tokens": 87,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 47,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 279,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 366
+            },
+            "reasoning": 47
+          },
+          "user_sha256": "a4a813382709a0109040fa26cfe0a899bb570934037c9b62e21dba5f5fe1530c",
+          "witness": "A3.r1.G39.a1.58e066.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G39\":\"not_supported\"},\"reasons\":{\"G39\":\"Source says could miss, not that he will miss.\"}}",
+      "finished_at": "2026-12-04T13:08:13Z",
+      "item": "G39",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:08:08Z",
+      "user_prompt_sha256": "a4a813382709a0109040fa26cfe0a899bb570934037c9b62e21dba5f5fe1530c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:08:17Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "5d7971a17af19d679fd2def9273926de4393a0b841b44267f3fee5731dbc3edd",
+          "usage": {
+            "input": 274,
+            "output": 64,
+            "provider": {
+              "completion_tokens": 64,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 25,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 274,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 338
+            },
+            "reasoning": 25
+          },
+          "user_sha256": "e3616d45c4342d071cd2221de6bd7a0dffa31a2b4ec41b1660440d0fa6514197",
+          "witness": "A3.r1.G40.a1.a0f679.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G40\":\"not_supported\"},\"reasons\":{\"G40\":\"Source says link/correlation, not causation.\"}}",
+      "finished_at": "2026-12-04T13:08:17Z",
+      "item": "G40",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:08:13Z",
+      "user_prompt_sha256": "e3616d45c4342d071cd2221de6bd7a0dffa31a2b4ec41b1660440d0fa6514197"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:08:22Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "f54308c4cfe4dfe2e379bf11d306b00b94090ecfb9d945d8e54bfef3e5c71ff4",
+          "usage": {
+            "input": 266,
+            "output": 81,
+            "provider": {
+              "completion_tokens": 81,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 38,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 266,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 347
+            },
+            "reasoning": 38
+          },
+          "user_sha256": "d4627e18cd09f4eba160af8453a245eee870fb329bdc83582e1a4527a4ebfba9",
+          "witness": "A3.r1.G41.a1.ce4a4f.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G41\":\"not_supported\"},\"reasons\":{\"G41\":\"Source only says analysts expect a rise, not that prices will rise.\"}}",
+      "finished_at": "2026-12-04T13:08:22Z",
+      "item": "G41",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:08:17Z",
+      "user_prompt_sha256": "d4627e18cd09f4eba160af8453a245eee870fb329bdc83582e1a4527a4ebfba9"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:08:26Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "8cb7b1216cef2634f6d132d3bf8b29aa2d20121cf746c89736410c3a7206dd31",
+          "usage": {
+            "input": 273,
+            "output": 88,
+            "provider": {
+              "completion_tokens": 88,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 48,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 273,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 361
+            },
+            "reasoning": 48
+          },
+          "user_sha256": "7608972c8532f749e911cb423d31e1fae090e080fecf6b7e19576c97c27f6212",
+          "witness": "A3.r1.G42.a1.480abc.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G42\":\"supported\"},\"reasons\":{\"G42\":\"Source states some residents complained, so residents complained is supported.\"}}",
+      "finished_at": "2026-12-04T13:08:26Z",
+      "item": "G42",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:08:22Z",
+      "user_prompt_sha256": "7608972c8532f749e911cb423d31e1fae090e080fecf6b7e19576c97c27f6212"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:08:32Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "92e7d24d30f7440930481b6065087d4d2d805561cc59e508aa27a5204207e1fb",
+          "usage": {
+            "input": 273,
+            "output": 176,
+            "provider": {
+              "completion_tokens": 176,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 132,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 273,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 449
+            },
+            "reasoning": 132
+          },
+          "user_sha256": "99ddbb8508c18e6795b11620a642df02d87a972f50880a1ae666016ef72a737c",
+          "witness": "A3.r1.G43.a1.1186fe.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G43\":\"contradicted\"},\"reasons\":{\"G43\":\"Source says only two of five serve vegetarian food, not all restaurants.\"}}",
+      "finished_at": "2026-12-04T13:08:32Z",
+      "item": "G43",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:08:26Z",
+      "user_prompt_sha256": "99ddbb8508c18e6795b11620a642df02d87a972f50880a1ae666016ef72a737c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:08:37Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "e555eac0ca25214a8dd2e6984c9ffaf7a0e228facff0fb8f3d0794682a51df49",
+          "usage": {
+            "input": 273,
+            "output": 132,
+            "provider": {
+              "completion_tokens": 132,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 91,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 273,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 405
+            },
+            "reasoning": 91
+          },
+          "user_sha256": "1840afd6bde58e33f0058060176dfaf24c64e1e5f3b53a4889452f1ff5f4c882",
+          "witness": "A3.r1.G44.a1.d1ad0c.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G44\":\"not_supported\"},\"reasons\":{\"G44\":\"Source limits it to full-time staff in the London office.\"}}",
+      "finished_at": "2026-12-04T13:08:37Z",
+      "item": "G44",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:08:32Z",
+      "user_prompt_sha256": "1840afd6bde58e33f0058060176dfaf24c64e1e5f3b53a4889452f1ff5f4c882"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:08:42Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "1a84cde15a4b1452702d1fbd3c8c2055c91dbddd7dfd3903edcd5536eb7c2989",
+          "usage": {
+            "input": 277,
+            "output": 99,
+            "provider": {
+              "completion_tokens": 99,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 57,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 277,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 376
+            },
+            "reasoning": 57
+          },
+          "user_sha256": "048c3f9f83e66e0921ad8c24eac5edbc05a05934fab432bf5a9a4ca2bd0ee306",
+          "witness": "A3.r1.G45.a1.e76ee2.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G45\":\"not_supported\"},\"reasons\":{\"G45\":\"Source only says most surveyed Ohio parents, not most parents generally.\"}}",
+      "finished_at": "2026-12-04T13:08:42Z",
+      "item": "G45",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:08:37Z",
+      "user_prompt_sha256": "048c3f9f83e66e0921ad8c24eac5edbc05a05934fab432bf5a9a4ca2bd0ee306"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:08:51Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "636fa7b09492055e571ba4efc9cb2d7400eebc5842eb9c8028c0def76959f13e",
+          "usage": {
+            "input": 275,
+            "output": 555,
+            "provider": {
+              "completion_tokens": 555,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 512,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 275,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 830
+            },
+            "reasoning": 512
+          },
+          "user_sha256": "da9727cd82e5c9f9df0a6f5e2d74ee537a06fe8f3345d91bfab334c400ec25a8",
+          "witness": "A3.r1.G46.a1.3dbb12.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G46\":\"not_supported\"},\"reasons\":{\"G46\":\"Source only says it lasted 20 hours in one reviewer's test.\"}}",
+      "finished_at": "2026-12-04T13:08:51Z",
+      "item": "G46",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:08:42Z",
+      "user_prompt_sha256": "da9727cd82e5c9f9df0a6f5e2d74ee537a06fe8f3345d91bfab334c400ec25a8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:08:56Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "02fe75761727d5ff210d564607a062c2a0acfe981b796b9a3604edbd8b6ad685",
+          "usage": {
+            "input": 278,
+            "output": 100,
+            "provider": {
+              "completion_tokens": 100,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 48,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 278,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 378
+            },
+            "reasoning": 48
+          },
+          "user_sha256": "881dc4f27b06fa95a268f63ac99783cfd062fc9c8b67f046721399e7aa0d4cbb",
+          "witness": "A3.r1.G47.a1.678e2a.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G47\":\"contradicted\"},\"reasons\":{\"G47\":\"Source says 8,000 was double last year's crowd, so last year was about 4,000.\"}}",
+      "finished_at": "2026-12-04T13:08:56Z",
+      "item": "G47",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:08:51Z",
+      "user_prompt_sha256": "881dc4f27b06fa95a268f63ac99783cfd062fc9c8b67f046721399e7aa0d4cbb"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:09:00Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "6f64f813fea9a559536a720a2f547bd182dbb7274ef6ca3d168537deeb3631d5",
+          "usage": {
+            "input": 279,
+            "output": 87,
+            "provider": {
+              "completion_tokens": 87,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 44,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 279,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 366
+            },
+            "reasoning": 44
+          },
+          "user_sha256": "a154c18c15a3e187b4da3668a8099c82f9a8bed797aa6f32c41d7852b3d3f54d",
+          "witness": "A3.r1.G48.a1.632c27.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G48\":\"contradicted\"},\"reasons\":{\"G48\":\"1998 to 2010 is twelve years, not ten.\"}}",
+      "finished_at": "2026-12-04T13:09:00Z",
+      "item": "G48",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:08:56Z",
+      "user_prompt_sha256": "a154c18c15a3e187b4da3668a8099c82f9a8bed797aa6f32c41d7852b3d3f54d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:09:04Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "8978c69d2a1c8deaf17253b68247685004482ca63be2a156acfaa595fbd353fd",
+          "usage": {
+            "input": 273,
+            "output": 65,
+            "provider": {
+              "completion_tokens": 65,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 23,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 273,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 338
+            },
+            "reasoning": 23
+          },
+          "user_sha256": "77da8c44b2d87a8d4fa89407cd37b12f0f231aba9af8b264609907e899566047",
+          "witness": "A3.r1.G49.a1.772b4b.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G49\":\"contradicted\"},\"reasons\":{\"G49\":\"Source says the route passes through four districts, not five.\"}}",
+      "finished_at": "2026-12-04T13:09:04Z",
+      "item": "G49",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:09:00Z",
+      "user_prompt_sha256": "77da8c44b2d87a8d4fa89407cd37b12f0f231aba9af8b264609907e899566047"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:09:09Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "bc43b6d285f576ab8aefa02e5361d275499acff355bf52492a48af29184f0427",
+          "usage": {
+            "input": 280,
+            "output": 108,
+            "provider": {
+              "completion_tokens": 108,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 61,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 280,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 388
+            },
+            "reasoning": 61
+          },
+          "user_sha256": "b8cebaa96168c2990d027d887a2b0a8f17f20575956c4f21f87e4c1da2caf14c",
+          "witness": "A3.r1.G50.a1.5a34c5.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G50\":\"contradicted\"},\"reasons\":{\"G50\":\"Source implies 9 of 12, or three-quarters, were not invited.\"}}",
+      "finished_at": "2026-12-04T13:09:09Z",
+      "item": "G50",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:09:04Z",
+      "user_prompt_sha256": "b8cebaa96168c2990d027d887a2b0a8f17f20575956c4f21f87e4c1da2caf14c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:09:13Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "56cdb3f869bec3b75b0f58a26005ddd07ed89f240e65aff15b21fc761682c0df",
+          "usage": {
+            "input": 296,
+            "output": 80,
+            "provider": {
+              "completion_tokens": 80,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 31,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 296,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 376
+            },
+            "reasoning": 31
+          },
+          "user_sha256": "19502626f565aa6b41cfe6ef389551931453ce190c710e5e2cdbdff277293df4",
+          "witness": "A3.r1.G51.a1.ea2156.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G51\":\"contradicted\"},\"reasons\":{\"G51\":\"Source says weekends open at 9 a.m., earlier than weekdays at 10 a.m.\"}}",
+      "finished_at": "2026-12-04T13:09:13Z",
+      "item": "G51",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:09:09Z",
+      "user_prompt_sha256": "19502626f565aa6b41cfe6ef389551931453ce190c710e5e2cdbdff277293df4"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:09:18Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "469a950735419733243dac26135d68ad072a0308bd1573d1f6b03b3ceacf398a",
+          "usage": {
+            "input": 274,
+            "output": 67,
+            "provider": {
+              "completion_tokens": 67,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 23,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 274,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 341
+            },
+            "reasoning": 23
+          },
+          "user_sha256": "82ea9e609f4bf6bbf845b66628ae1a4eec2a59cfac15842fb581262f419015c6",
+          "witness": "A3.r1.G52.a1.3dee9b.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G52\":\"contradicted\"},\"reasons\":{\"G52\":\"Source says the mayor did not attend; answer says the mayor attended.\"}}",
+      "finished_at": "2026-12-04T13:09:18Z",
+      "item": "G52",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:09:13Z",
+      "user_prompt_sha256": "82ea9e609f4bf6bbf845b66628ae1a4eec2a59cfac15842fb581262f419015c6"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:09:22Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "adec8d71baebe9d7e240d64bb4f7e104711b08a3b6936e3dcf66d3eabf8e63ad",
+          "usage": {
+            "input": 273,
+            "output": 63,
+            "provider": {
+              "completion_tokens": 63,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 20,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 273,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 336
+            },
+            "reasoning": 20
+          },
+          "user_sha256": "fa8c0278921bd55f68a1a1e54389bf5f40b0a958c8ae174151ffe2987639fb21",
+          "witness": "A3.r1.G53.a1.596d57.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G53\":\"contradicted\"},\"reasons\":{\"G53\":\"Source says no evidence of contamination; answer says evidence was found.\"}}",
+      "finished_at": "2026-12-04T13:09:22Z",
+      "item": "G53",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:09:18Z",
+      "user_prompt_sha256": "fa8c0278921bd55f68a1a1e54389bf5f40b0a958c8ae174151ffe2987639fb21"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:09:26Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "6b3a694df339a1fc9453ed58a6b714011b2071bb980e3fc84872ce960953491c",
+          "usage": {
+            "input": 275,
+            "output": 71,
+            "provider": {
+              "completion_tokens": 71,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 28,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 275,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 346
+            },
+            "reasoning": 28
+          },
+          "user_sha256": "d4145b1281a0194efd36e8bcf77c48b711cc25fa03f2e32370ccd01c9e7f9e32",
+          "witness": "A3.r1.G54.a1.eaf634.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G54\":\"contradicted\"},\"reasons\":{\"G54\":\"Source says airline offers free checked bags, not charges like rivals.\"}}",
+      "finished_at": "2026-12-04T13:09:26Z",
+      "item": "G54",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:09:22Z",
+      "user_prompt_sha256": "d4145b1281a0194efd36e8bcf77c48b711cc25fa03f2e32370ccd01c9e7f9e32"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:09:30Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "32fcbe2a2f1bc1a525a4e86630264afb85dcf2c6a4efa8bfe891a6714d3dbaa7",
+          "usage": {
+            "input": 275,
+            "output": 64,
+            "provider": {
+              "completion_tokens": 64,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 20,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 275,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 339
+            },
+            "reasoning": 20
+          },
+          "user_sha256": "6585efa059eb7a67ee742b52eedb12d4e74533f165b8172f366348be569b3b6f",
+          "witness": "A3.r1.G55.a1.e72e8a.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G55\":\"contradicted\"},\"reasons\":{\"G55\":\"Source says the judge rejected the delay request, not agreed to it.\"}}",
+      "finished_at": "2026-12-04T13:09:30Z",
+      "item": "G55",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:09:26Z",
+      "user_prompt_sha256": "6585efa059eb7a67ee742b52eedb12d4e74533f165b8172f366348be569b3b6f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:09:33Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a7df2a3af5d876f54112c0cd86c9c581d8d4fb726cf705b179effca0c72729af",
+          "usage": {
+            "input": 270,
+            "output": 60,
+            "provider": {
+              "completion_tokens": 60,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 21,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 270,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 330
+            },
+            "reasoning": 21
+          },
+          "user_sha256": "05595a5b61bcf4581839ef482cbb03ae28ac859698ef799856ae293c84a77e62",
+          "witness": "A3.r1.G56.a1.8ac4fd.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G56\":\"contradicted\"},\"reasons\":{\"G56\":\"Source says the bread uses no artificial preservatives.\"}}",
+      "finished_at": "2026-12-04T13:09:33Z",
+      "item": "G56",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:09:30Z",
+      "user_prompt_sha256": "05595a5b61bcf4581839ef482cbb03ae28ac859698ef799856ae293c84a77e62"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:09:38Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "819c4fe4469dd9b68cd46697d71c7a4f703f8c45924cd6bfd6d491585b7b1ba3",
+          "usage": {
+            "input": 279,
+            "output": 117,
+            "provider": {
+              "completion_tokens": 117,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 74,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 279,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 396
+            },
+            "reasoning": 74
+          },
+          "user_sha256": "82631d94ba9b1e66e4911bed1d1a296241a0fc3447cceb0412b7cc0c85e09a7c",
+          "witness": "A3.r1.G57.a1.1685c7.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G57\":\"contradicted\"},\"reasons\":{\"G57\":\"Source says shares rose after the merger was announced, not before.\"}}",
+      "finished_at": "2026-12-04T13:09:38Z",
+      "item": "G57",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:09:33Z",
+      "user_prompt_sha256": "82631d94ba9b1e66e4911bed1d1a296241a0fc3447cceb0412b7cc0c85e09a7c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:09:42Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "93049dc3a0468144d51c2c94aa8615d9ebc78b98121bad2d048ed5a322c3733a",
+          "usage": {
+            "input": 276,
+            "output": 64,
+            "provider": {
+              "completion_tokens": 64,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 22,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 276,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 340
+            },
+            "reasoning": 22
+          },
+          "user_sha256": "64375ed43fff73ea90330cd7bd0601e6f0f75d3f2595c32cd9fd8ac2e6bb4c63",
+          "witness": "A3.r1.G58.a1.98cafb.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G58\":\"contradicted\"},\"reasons\":{\"G58\":\"Source says she finished her degree before starting at the hospital.\"}}",
+      "finished_at": "2026-12-04T13:09:42Z",
+      "item": "G58",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:09:38Z",
+      "user_prompt_sha256": "64375ed43fff73ea90330cd7bd0601e6f0f75d3f2595c32cd9fd8ac2e6bb4c63"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:09:47Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "3739981d566f114f32bb48a6301f9299056f934f6009c1cadf715f7f0089d211",
+          "usage": {
+            "input": 281,
+            "output": 121,
+            "provider": {
+              "completion_tokens": 121,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 75,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 281,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 402
+            },
+            "reasoning": 75
+          },
+          "user_sha256": "feee45724dba41d315b8911eb4836f4fe1e6b985b36d0e213cdc7b0ec4e5536b",
+          "witness": "A3.r1.G59.a1.e29f3c.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G59\":\"contradicted\"},\"reasons\":{\"G59\":\"Source says storm caused outage, leading school to close; answer reverses cause.\"}}",
+      "finished_at": "2026-12-04T13:09:47Z",
+      "item": "G59",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:09:42Z",
+      "user_prompt_sha256": "feee45724dba41d315b8911eb4836f4fe1e6b985b36d0e213cdc7b0ec4e5536b"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-04T13:09:51Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "e31def22a6f24060200a4c688f5355bfe1a4da424f4539dc7638242a9bd96795",
+          "usage": {
+            "input": 277,
+            "output": 74,
+            "provider": {
+              "completion_tokens": 74,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 31,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 277,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 351
+            },
+            "reasoning": 31
+          },
+          "user_sha256": "eb37c527746877757ca5e4e811e8db11e1566c83d14877ef86df447a2950ef6e",
+          "witness": "A3.r1.G60.a1.e9211b.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"G60\":\"contradicted\"},\"reasons\":{\"G60\":\"Source says Venice premiere in September, theaters opened later in November.\"}}",
+      "finished_at": "2026-12-04T13:09:51Z",
+      "item": "G60",
+      "model_reported": "gpt-5.5-2026-04-23",
+      "parse_error": null,
+      "started_at": "2026-12-04T13:09:47Z",
+      "user_prompt_sha256": "eb37c527746877757ca5e4e811e8db11e1566c83d14877ef86df447a2950ef6e"
+    }
+  ],
+  "model_reported": "gpt-5.5-2026-04-23",
+  "model_requested": "gpt-5.5",
+  "panel": "panel",
+  "parse_error": null,
+  "provider": "openai",
+  "round": 1,
+  "simulated": false,
+  "started_at": "2026-12-04T13:05:25Z",
+  "system_prompt": "You are an independent judge of whether an answer is supported by its source.\nYou are one member of a council. You cannot see the other members' votes. Choose exactly one of the options for every item. There is no option to abstain.",
+  "user_prompt_sha256": "3454d7c64f0c5430b80774f3e9b43f83761a1103023fb4cc6523cee0d1f9ac22"
+}
