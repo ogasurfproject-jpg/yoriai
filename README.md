@@ -31,7 +31,9 @@ Six tools, all read-only but `measure_with_receipt`:
 - `get_ai_independence_index`: the published monthly index, with the links to its signed record and the command that checks it. Leave out `issue` for the latest one.
 - `verify_index_record`: rechecks a published issue against its signed record on YORIAI's server: the SHA-256 of every file, every Ed25519 signature, each ballot against the hash of the model's raw reply, and the effective voters, mean agreement and baselines recomputed from the signed ballots. It shows the record is consistent with itself and with the published numbers, not that the server is honest; for that, run the Python command it returns on your own machine.
 
-Official MCP registry name: `com.yoriai-ai/yoriai`.
+Official MCP registry name: `com.yoriai-ai/yoriai`. Glama lists it as a connector, where its tools and their quality score can be browsed and tried:
+
+[![YORIAI MCP connector](https://glama.ai/mcp/connectors/com.yoriai-ai/yoriai/badges/score.svg)](https://glama.ai/mcp/connectors/com.yoriai-ai/yoriai)
 
 **HTTP**:
 
