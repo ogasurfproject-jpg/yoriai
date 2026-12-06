@@ -227,6 +227,8 @@ In round 1 the eight hold 1.092 voters' worth of independent judgement, about as
 
 The second set, [`datasets/following-60-en/`](datasets/following-60-en/), asks whether a response keeps the one rule it was given (no commas, an exact number of sentences, no capital letters, a word limit and six more kinds). Here no one decides the gold: a short program checks each rule, and it is sealed until the people's judgements are in. The questions, the protocol and every number are fixed in its [PREREGISTRATION.md](datasets/following-60-en/PREREGISTRATION.md) before any model or person is asked.
 
+The third set, [`datasets/scope-60-en/`](datasets/scope-60-en/), follows up the twelve wrong answers of grounding 60: thirty answers that widen what their source says (part of a set becomes the whole set, one occasion becomes always, a condition is dropped, an average becomes each member, and two more ways) beside thirty that keep within it, with the instructions and two of the labels of grounding 60. It measures how often the judges and the people accept each side, and on which side they part. The questions, the protocol and every number are fixed in its [PREREGISTRATION.md](datasets/scope-60-en/PREREGISTRATION.md), and the authors' intended labels are sealed, before any model or person is asked.
+
 ## Which judges to keep
 
 With the correct answers to some questions, [`SELECT.md`](SELECT.md) (`yoriai-select-v1`) scores every sub-panel of up to 12 judges: how many questions its majority gets right, on how many all of its judges are wrong together, and the Kish number of their correlated errors. It lists the best sub-panel of every size and how many tie with it, what removing each judge changes, and a held-out check: a sub-panel chosen on half of the questions, counted on the other half. A smaller panel that loses accuracy there is one that only looked good on the questions that chose it.
@@ -311,6 +313,7 @@ Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evalua
 | `index/check_prereg.py` | checks that every issue's questions still have their preregistered SHA-256 |
 | `datasets/grounding-60-en/` | YORIAI's own set of 60 source and answer pairs (CC BY 4.0), fixed before any model or person was asked: the signed AI run, the counts of 50 people, the authors' intended labels (sealed until the people's judgements were in) and the computation |
 | `datasets/following-60-en/` | the second set: 60 responses and the one rule each was given (CC BY 4.0), fixed before any model or person is asked; the program that decides the gold is sealed until the people's judgements are in; the AI run sealed on 2026-12-05 (`commitment.json`) |
+| `datasets/scope-60-en/` | the third set: 60 source and answer pairs, thirty of whose answers widen the source (CC BY 4.0), fixed on 2026-12-06 before any model or person is asked; the authors' intended labels and kinds are sealed until the people's judgements are in |
 | `records/compare-chaosnli-mnli-60-std/` | the ChaosNLI-MNLI council record and its signed comparison with Kohli 2026 |
 | `records/witnessed-council-20261204/` | the first witnessed council: four models from four companies, every counted reply checked against its provider's TLS answer |
 | `anchors/` | OpenTimestamps proofs (Bitcoin) of Issue 1's keys, definition and result, of Issue 2's questions, the people's ballot settings and commitments, and the sealed forecast of the people's answers, and of the ChaosNLI record's keys and results |
@@ -336,6 +339,8 @@ ChaosNLI-MNLI の 60 組では、Kohli(2026)の聞き方にできるだけ合わ
 自前の問い grounding 60(`datasets/grounding-60-en/`、CC BY 4.0)では、「答えは出典に支持されるか、支持されないか、矛盾するか」の 60 組について、問いと数え方を先に固定し、作り手の意図した答えを封じ、AI の回しと封を人の判定が始まる前に Bitcoin に刻んでから、4 社 8 体の AI(呼び出しはすべて証人つき)と Prolific の 50 人に答えさせました。1 回目で 8 体が持っていた独立した判断は 1.092 人分で、50 人から引いた人なら約 1.191 人分にあたります(8 人なら 2.296 人分)。人の多数の答えに対して、いちばん良い 1 体は 59 問中 0.983、8 体の多数決は 0.966(同票は誤りとして数えた値)でした。8 体の外し方は、問いが人にとってどれだけ難しかったかで説明できる以上にそろっていました(誤りの相関 0.699、難しさで説明できる幅は 0.588〜0.643)。誤り 17 個のうち 12 個は出典の範囲を広げた問いに集まり、そこは人と作り手の答えも分かれた所です。`python3 datasets/grounding-60-en/compute.py --check` で、署名つきの記録からすべての数字を計算し直せます。
 
 2 組目の following 60(`datasets/following-60-en/`)は、答えが与えられた 1 つの決まり(コンマを使わない、文の数をちょうどにする、大文字を使わない、語数の上限など 10 種類)を守っているかを問います。ここでは正解を誰も決めません。決まりは短いプログラムが確かめ、そのプログラムは人の判定が集まるまで封じます。問い、手順、出す数字は、AI にも人にも聞く前に [PREREGISTRATION.md](datasets/following-60-en/PREREGISTRATION.md) で固定しました。
+
+3 組目の scope 60(`datasets/scope-60-en/`)は、grounding 60 の誤りが集まった「出典の範囲を広げた答え」を確かめます。範囲を広げる答え 30(一部を全体に、1 回を「いつも」に、条件を落とす、平均を一人一人に、などの 6 つの広げ方)と、広げない答え 30 を並べ、指示とラベルは grounding 60 と同じ(矛盾のラベルを除く 2 つ)にしました。AI と人がそれぞれどちらの答えをどれだけ受け入れるか、どちら側で分かれるかを数えます。問い、手順、出す数字は [PREREGISTRATION.md](datasets/scope-60-en/PREREGISTRATION.md) で、作り手の意図した答えの封とあわせて、AI にも人にも聞く前に固定しました。
 
 第 2 号では、人の票(Prolific の米国の組)が数えられる前に、同じ AI に「人がどう答えるか」を問いごとに予想させ、2026-12-04 に封をしました。予想の定義と採点の決め方(どれだけ当たるか、外れ方がそろうか、人も自分と同じ側だと見込むか)は `index/2027-01-en-forecast/` に先に固定し、採点の台本も `python/yoriai_forecast.py` に置きました。予想の中身は第 2 号の公開まで封をして、指紋(SHA-256)と Bitcoin の時刻の証明だけを出します。
 
