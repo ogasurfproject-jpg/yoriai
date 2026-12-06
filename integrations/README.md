@@ -62,8 +62,10 @@ A judge is named by its metric or classifier and its model, as `Correctness [GEv
 
 ## In CI
 
+`from:` takes `promptfoo`, `inspect` or `deepeval`, as `--from` does:
+
 ```yaml
-      - uses: ogasurfproject-jpg/yoriai@v0.16.3
+      - uses: ogasurfproject-jpg/yoriai@v0.16.4
         with:
           votes: results.json
           from: promptfoo
@@ -76,7 +78,6 @@ A judge is named by its metric or classifier and its model, as `Correctness [GEv
 
 - `promptfoo/`: `npx promptfoo@0.127.0 eval -c promptfooconfig.yaml -o results.json`, and the same with `two.yaml` (two prompts, two providers, and a grader that breaks). The judges are `judge.js` and `judge_bad.js`, which answer as a grading model would, from a fixed table.
 - `inspect/`: `python make_logs.py` with inspect-ai 0.3.295 writes the logs, with mock graders that give fixed grades: a panel of three graders inside one scorer, as JSON and as `.eval`, and three separate scorers. `inspect log dump` of the `.eval` log gives the same votes as the JSON one.
-
 - `deepeval/`: `python make_runs.py` with deepeval 4.3.7 writes three test runs, with stand-in judges that answer from a fixed table: three `GEval` judges (two share a metric name on different models; one fails on a case), the same metric on the same model twice, and two classifiers (one fails on a case).
 
 The files were trimmed to the fields the method reads; the other cases are edits of them.
