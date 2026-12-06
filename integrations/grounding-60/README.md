@@ -8,7 +8,12 @@ For one run you get:
 - each judge's accuracy against the people's majority, the majority's, and on how many questions every judge was wrong at once;
 - how many people your judges' independence is worth, and whether their errors go together more than the people's difficulty explains.
 
-The answers are given, not generated, so only the judges call a model.
+The answers are given, not generated, so only the judges call a model. The commands below run in this folder of a clone:
+
+```sh
+git clone https://github.com/ogasurfproject-jpg/yoriai
+cd yoriai/integrations/grounding-60
+```
 
 ## promptfoo
 
