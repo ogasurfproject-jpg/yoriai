@@ -91,7 +91,8 @@ def measure(args):
             "tally": tally, "seed": seed, "measure_method": yc.MEASURE_V2, "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
             "tool": "YORIAI %s (株式会社八工門)" % VERSION}
     if args.get("gold") is not None:
-        g = gold_block(votes, voters, qids, args.get("gold"), abst, tally)
+        kinds = {q: tl[qmap[q]]["outcome"] if tl[qmap[q]]["outcome"] in ("abstain", "split") else "label" for q in qids}
+        g = gold_block(votes, voters, qids, args.get("gold"), abst, tally, kinds)
         if "error" in g:
             return g
         out["gold"] = g
@@ -415,9 +416,11 @@ def joint_block(votes, voters, qids, gold, abst, g):
             "method": JOINT_METHOD}
 
 
-def gold_block(votes, voters, qids, gold, abst, tally):
+def gold_block(votes, voters, qids, gold, abst, tally, kinds=None):
     """With known correct answers: per-voter accuracy, majority accuracy, and the Kish effective number of voters
-    from the phi correlation of their error vectors. The label-free numbers above are not changed by gold."""
+    from the phi correlation of their error vectors. The label-free numbers above are not changed by gold. kinds tells,
+    per question, whether the tally named a winning label ("label"), a "split" or "abstain"; a real label spelled split or
+    abstain makes the outcome text alone ambiguous. Without kinds, the outcome text decides (callers whose labels are fixed)."""
     if not isinstance(gold, dict):
         return {"error": "gold must be an object of question -> correct choice"}
     for q, g in gold.items():
@@ -471,9 +474,14 @@ def gold_block(votes, voters, qids, gold, abst, tally):
     kish = None
     if mphi is not None and 1 + (k - 1) * mphi > 0:
         kish = k / (1 + (k - 1) * mphi)
-    maj_ok = sum(1 for q in G if tally[q]["outcome"] == gold[q])
+    def kind(q):
+        if kinds is not None:
+            return kinds[q]
+        o = tally[q]["outcome"]
+        return o if o in ("abstain", "split") else "label"
+    maj_ok = sum(1 for q in G if kind(q) == "label" and tally[q]["outcome"] == gold[q])
     return {"questions": len(G), "accuracy": acc, "best_single_accuracy": ac.fmt(max(accvals)) if accvals else None,
-            "majority_accuracy": ac.fmt(maj_ok / len(G)), "split_questions": sum(1 for q in G if tally[q]["outcome"] == "split"),
+            "majority_accuracy": ac.fmt(maj_ok / len(G)), "split_questions": sum(1 for q in G if kind(q) == "split"),
             "mean_error_phi": ac.fmt(mphi) if mphi is not None else None, "pairs_used": len(phis),
             "kish_effective_voters": ac.fmt(kish) if kish is not None else None,
             "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"}

@@ -3,7 +3,7 @@
  "method": "yoriai-convert-v1",
  "generated_by": "python/yoriai_convert.py",
  "sources": "promptfoo 0.127.0 (promptfoo eval -o results.json), inspect-ai 0.3.295 (eval logs written as JSON) and deepeval 4.3.7 (test runs written to results_folder), run with the configurations in integrations/, trimmed to what the method reads; the other cases are edits of these",
- "count": 45,
+ "count": 47,
  "errors": 12,
  "compare": "expected: the votes as JSON values (key order does not matter); error: the exact text of the error",
  "cases": [
@@ -19992,6 +19992,134 @@
    }
   },
   {
+   "name": "deepeval 4.3.7: a multi-label classifier writes its evaluation model on its first label only; with two labels on ticket-1 it has no vote there",
+   "format": "deepeval",
+   "options": {},
+   "input": {
+    "testCases": [
+     {
+      "name": "ticket-0",
+      "classifications": [
+       {
+        "name": "topic by x",
+        "label": "billing",
+        "evaluationModel": "model-x",
+        "error": null
+       },
+       {
+        "name": "topic by y",
+        "label": "billing",
+        "evaluationModel": "model-y",
+        "error": null
+       },
+       {
+        "name": "topic by z",
+        "label": "billing",
+        "evaluationModel": "model-z",
+        "error": null
+       }
+      ]
+     },
+     {
+      "name": "ticket-1",
+      "classifications": [
+       {
+        "name": "topic by x",
+        "label": "shipping",
+        "evaluationModel": "model-x",
+        "error": null
+       },
+       {
+        "name": "topic by x",
+        "label": "returns",
+        "evaluationModel": null,
+        "error": null
+       },
+       {
+        "name": "topic by y",
+        "label": "shipping",
+        "evaluationModel": "model-y",
+        "error": null
+       },
+       {
+        "name": "topic by z",
+        "label": "returns",
+        "evaluationModel": "model-z",
+        "error": null
+       }
+      ]
+     },
+     {
+      "name": "ticket-2",
+      "classifications": [
+       {
+        "name": "topic by x",
+        "label": "returns",
+        "evaluationModel": "model-x",
+        "error": null
+       },
+       {
+        "name": "topic by y",
+        "label": "returns",
+        "evaluationModel": "model-y",
+        "error": null
+       },
+       {
+        "name": "topic by z",
+        "label": "shipping",
+        "evaluationModel": "model-z",
+        "error": null
+       }
+      ]
+     },
+     {
+      "name": "ticket-3",
+      "classifications": [
+       {
+        "name": "topic by x",
+        "label": "billing",
+        "evaluationModel": "model-x",
+        "error": null
+       },
+       {
+        "name": "topic by y",
+        "label": "shipping",
+        "evaluationModel": "model-y",
+        "error": null
+       },
+       {
+        "name": "topic by z",
+        "label": "billing",
+        "evaluationModel": "model-z",
+        "error": null
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "votes": {
+     "topic by x (model-x)": {
+      "ticket-0": "billing",
+      "ticket-2": "returns",
+      "ticket-3": "billing"
+     },
+     "topic by y (model-y)": {
+      "ticket-0": "billing",
+      "ticket-1": "shipping",
+      "ticket-2": "returns",
+      "ticket-3": "shipping"
+     },
+     "topic by z (model-z)": {
+      "ticket-0": "billing",
+      "ticket-1": "returns",
+      "ticket-2": "shipping",
+      "ticket-3": "billing"
+     }
+    }
+   }
+  },
+  {
    "name": "deepeval: a metric that names no evaluation model is a rule, not a judge",
    "format": "deepeval",
    "options": {},
@@ -20332,6 +20460,93 @@
      "refusal by y (model-y)": {
       "case-0": "refused",
       "case-2": "refused"
+     }
+    }
+   }
+  },
+  {
+   "name": "deepeval: an entry with no evaluation model is a further label only of the classifier named just before it; a rule or another name in between ends that classifier, and an entry before any of its name is not a judge",
+   "format": "deepeval",
+   "options": {},
+   "input": {
+    "testCases": [
+     {
+      "name": "t-0",
+      "classifications": [
+       {
+        "name": "topic by x",
+        "evaluationModel": "model-x",
+        "label": "billing"
+       },
+       {
+        "name": "topic by x",
+        "evaluationModel": null,
+        "label": "returns"
+       },
+       {
+        "name": "topic by y",
+        "evaluationModel": "model-y",
+        "label": "billing"
+       }
+      ]
+     },
+     {
+      "name": "t-1",
+      "classifications": [
+       {
+        "name": "topic by x",
+        "evaluationModel": "model-x",
+        "label": "shipping"
+       },
+       {
+        "name": "rule",
+        "evaluationModel": null,
+        "label": "shipping"
+       },
+       {
+        "name": "topic by x",
+        "evaluationModel": null,
+        "label": "returns"
+       },
+       {
+        "name": "topic by y",
+        "evaluationModel": "model-y",
+        "label": "shipping"
+       }
+      ]
+     },
+     {
+      "name": "t-2",
+      "classifications": [
+       {
+        "name": "topic by y",
+        "evaluationModel": null,
+        "label": "returns"
+       },
+       {
+        "name": "topic by x",
+        "evaluationModel": "model-x",
+        "label": "returns"
+       },
+       {
+        "name": "topic by y",
+        "evaluationModel": "model-y",
+        "label": "returns"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "votes": {
+     "topic by x (model-x)": {
+      "t-1": "shipping",
+      "t-2": "returns"
+     },
+     "topic by y (model-y)": {
+      "t-0": "billing",
+      "t-1": "shipping",
+      "t-2": "returns"
      }
     }
    }

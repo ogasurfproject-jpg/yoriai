@@ -243,7 +243,7 @@ On round 1 of grounding 60, chosen on either half, the best single model is righ
 
 ## Implement it
 
-[`SPEC.md`](SPEC.md) fixes the computation (`yoriai-measure-v2`) so every language gets the same digits: left-to-right sums, a SHA-256 counter-mode random stream for the two baselines, and exact three-decimal formatting. [`vectors/measure-v2.json`](vectors/measure-v2.json) holds 111 conformance vectors, 41 with known answers, 16 with a reference group, and two that fix how choices with spaces compare (exactly as written). On 2026-12-04 both reference implementations gave the same output as the live service on all 111 (YORIAI 0.15.0, and again after YORIAI 0.16.0 went live; the service runs `js/measure.js` itself), the reading included; the six inputs the service refuses come back as HTTP 400 with the same error.
+[`SPEC.md`](SPEC.md) fixes the computation (`yoriai-measure-v2`) so every language gets the same digits: left-to-right sums, a SHA-256 counter-mode random stream for the two baselines, and exact three-decimal formatting. [`vectors/measure-v2.json`](vectors/measure-v2.json) holds 113 conformance vectors, 43 with known answers, 16 with a reference group, two that fix how choices with spaces compare (exactly as written), and two that fix how a majority is scored when a real label is spelled `split` or `abstain` (SPEC.md, revision of 2026-12-07). On 2026-12-04 both reference implementations gave the same output as the live service on all 111 (YORIAI 0.15.0, and again after YORIAI 0.16.0 went live; the service runs `js/measure.js` itself), the reading included; the six inputs the service refuses come back as HTTP 400 with the same error.
 
 ```bash
 python3 vectors/check_python.py     # VECTORS_PASS

@@ -310,7 +310,7 @@ export function measure(args) {
   const st = { voters: rows.length, effective_voters: fmt(ev), mean_pairwise_agreement: fmt(meanAgreement(rows, items, abstIds)), shuffle_baseline: base };
   const back = new Map(labels.map((lb) => [lid.get(lb), lb]));
   back.set("abstain", "abstain"); back.set("split", "split");
-  const tally = {};
+  const tally = {}, kinds = {};
   for (const q of qids) {
     const i = qmap.get(q);
     const counts = {};
@@ -326,6 +326,7 @@ export function measure(args) {
     const outCounts = {};
     for (const o of allOpts) if (counts[o] && back.has(o)) outCounts[back.get(o)] = counts[o];
     tally[q] = { counts: outCounts, outcome: back.has(outcome) ? back.get(outcome) : outcome };
+    kinds[q] = outcome === "abstain" || outcome === "split" ? outcome : "label";
   }
   const item = itemBaseline(rows, items, real, abstIds, seed);
   const evf = parseFloat(st.effective_voters);
@@ -344,7 +345,7 @@ export function measure(args) {
     tool: `YORIAI ${VERSION} (株式会社八工門)`,
   };
   if (args.gold !== undefined && args.gold !== null) {
-    const g = goldBlock(votes, voters, qids, args.gold, abstW, tally);
+    const g = goldBlock(votes, voters, qids, args.gold, abstW, tally, kinds);
     if (g.error) return g;
     out.gold = g;
     out.joint_errors = jointBlock(votes, voters, qids, args.gold, abstW, g);
@@ -629,7 +630,9 @@ function jointBlock(votes, voters, qids, gold, abstW, g) {
 
 // With known correct answers: per-voter accuracy, majority accuracy, and the Kish effective number of voters from the
 // phi correlation of their error vectors (Python: yoriai_mcp.gold_block). The label-free numbers are not changed.
-function goldBlock(votes, voters, qids, gold, abstW, tally) {
+// kinds tells, per question, whether the tally named a winning label ("label"), a "split" or "abstain"; a real label
+// spelled split or abstain makes the outcome text alone ambiguous.
+function goldBlock(votes, voters, qids, gold, abstW, tally, kinds) {
   if (typeof gold !== "object" || Array.isArray(gold)) return { error: "gold must be an object of question -> correct choice" };
   for (const g of Object.values(gold)) if (!(g === null || typeof g === "string")) return { error: "gold choices must be strings or null" };
   const qset = new Set(qids);
@@ -663,10 +666,10 @@ function goldBlock(votes, voters, qids, gold, abstW, tally) {
   const k = voters.length;
   const mphi = phis.length ? lsum(phis) / phis.length : null;
   const kish = mphi !== null && 1 + (k - 1) * mphi > 0 ? k / (1 + (k - 1) * mphi) : null;
-  const majOk = G.filter((q) => tally[q].outcome === gold[q]).length;
+  const majOk = G.filter((q) => kinds[q] === "label" && tally[q].outcome === gold[q]).length;
   return {
     questions: G.length, accuracy: acc, best_single_accuracy: accvals.length ? fmt(Math.max(...accvals)) : null,
-    majority_accuracy: fmt(majOk / G.length), split_questions: G.filter((q) => tally[q].outcome === "split").length,
+    majority_accuracy: fmt(majOk / G.length), split_questions: G.filter((q) => kinds[q] === "split").length,
     mean_error_phi: mphi !== null ? fmt(mphi) : null, pairs_used: phis.length,
     kish_effective_voters: kish !== null ? fmt(kish) : null,
     method: "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out",

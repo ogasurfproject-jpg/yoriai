@@ -2,7 +2,7 @@
 
 How many independent judgements does a panel of voters really hold?
 
-This document fixes the computation so that any language reproduces every digit. Two reference implementations follow it: `python/yoriai_measure.py` and `js/measure.js`. The file `vectors/measure-v2.json` holds 111 inputs with their expected outputs, 41 of them with known answers and 16 with a reference group. An implementation conforms when it returns the same values for every vector.
+This document fixes the computation so that any language reproduces every digit. Two reference implementations follow it: `python/yoriai_measure.py` and `js/measure.js`. The file `vectors/measure-v2.json` holds 113 inputs with their expected outputs, 43 of them with known answers and 16 with a reference group. An implementation conforms when it returns the same values for every vector.
 
 Receipts for measurements and the public measurement log they go into are fixed separately, in [`LOG.md`](LOG.md) (`yoriai-log-v1`).
 
@@ -17,6 +17,8 @@ Revision of 2026-12-04 (YORIAI 0.12.0): section 6b adds the output `joint_errors
 Third revision of 2026-12-04 (YORIAI 0.15.0): section 1 now says in so many words that choices are compared exactly as written, spaces included, as the reference implementations always did. The service had removed leading and trailing spaces from choices; it now runs `js/measure.js` itself. Two vectors fix this. No output changes.
 
 Second revision of 2026-12-04 (YORIAI 0.13.0): section 6c adds the input `reference`, how a reference group (usually people) answered the same questions, and the output `reference`: how many independent persons of that group the voters are worth and, with `gold`, how much of the voters' shared error the difficulty of each question for that group explains. Every earlier output is unchanged. Sixteen vectors are added.
+
+Revision of 2026-12-07 (YORIAI 0.16.5): in section 6a, a question counts toward `majority_accuracy` only when its tally names a winning label that is exactly the gold text, and `split_questions` counts only the questions whose tally is a split. Before, both compared the outcome text, so a real label spelled `split` or `abstain` (the second possible when `abstain_labels` leaves it out) could turn a tie or no majority into a right answer, or a win of that label into a split. No output changes unless a real label is exactly `split` or `abstain`; two vectors with known answers fix it. The review of this section's port to DeepEval found it.
 
 ## 1. Input
 
@@ -108,6 +110,8 @@ Count each real label and the abstentions. Among real labels, find the top count
 
 - No real label has a vote, or the abstentions exceed the top: the outcome is `abstain`.
 - Two or more labels share the top, or the abstentions equal the top: the outcome is `split`.
+
+The outcome text is the winning label, `split` or `abstain`. When a real label is itself spelled `split` or `abstain`, the text alone cannot tell a win of that label from a tie or from no majority; `counts` tells them apart, and section 6a reads the tally itself.
 - Otherwise the outcome is the single top label.
 
 One vote never outranks three abstentions.
@@ -119,7 +123,7 @@ When the correct choice is known for some questions, `gold` adds a second, label
 - `gold` keys MUST be questions that appear in `votes`. A `null` or abstaining gold value leaves that question out. G is the remaining questions, in sorted order. If G is empty, the input is an error.
 - For each voter (sorted) and each question in G, the error is 1 when the voter chose a real label that is not exactly the gold text, 0 when it is exactly the gold text, and missing when the voter abstained.
 - `accuracy` per voter = correct / answered over G (null when the voter answered none). `best_single_accuracy` is the highest of these.
-- `majority_accuracy` = questions in G whose tally outcome (section 6) equals the gold text, divided by |G|. `split_questions` counts outcomes of `split` in G.
+- `majority_accuracy` = questions in G whose tally (section 6) names a winning label that is exactly the gold text, divided by |G|; a split or no majority is never right, whatever the gold text. `split_questions` counts the questions in G whose tally is a split. Both read the tally itself, not its outcome text (see section 6).
 - For each pair of voters a < b, count over questions where neither is missing: n11 (both wrong), n10, n01, n00 (both right). With den = (n11 + n10)(n01 + n00)(n11 + n01)(n10 + n00), the pair is skipped when den is 0; otherwise phi = (n11 n00 - n10 n01) / sqrt(den). The products are exact integers.
 - `mean_error_phi` = left-to-right sum of the phis divided by their number (null when there are none). `pairs_used` is that number.
 - `kish_effective_voters` = k / (1 + (k - 1) * mean_error_phi), with k the number of voters, or null when the denominator is not above 0.

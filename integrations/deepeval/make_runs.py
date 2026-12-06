@@ -1,14 +1,17 @@
 """Writes the real DeepEval test runs that vectors/convert-v1.json was built from, with stand-in judges (no model, no API key).
 
     pip install deepeval==4.3.7
-    python make_runs.py        writes run1/, run2/ and run3/, each with one test_run_<time>.json
+    python make_runs.py        writes run1/ to run4/, each with one test_run_<time>.json
 
 run1: three GEval judges on eight test cases; two share the metric name on different models, the third fails on case-4.
 run2: the same metric on the same model twice (a name collision) on four test cases.
 run3: two classifiers on six test cases, named apart as DeepEval requires; one fails on case-5.
+run4: a multi-label classifier and two single-label ones on four test cases; the multi-label one gives two labels on
+      ticket-1, and DeepEval names its evaluation model on the first of them only (added in YORIAI 0.16.5).
 
 A stand-in judge answers from a fixed table keyed by the test case's input, as a grading model would: a GEval score, or a
-classifier's label. Where its table says "raise" it raises, which DeepEval records as the metric's or classifier's error.
+classifier's label (a list: the labels of a multi-label classifier). Where its table says "raise" it raises, which DeepEval
+records as the metric's or classifier's error.
 """
 import json
 import os
@@ -55,7 +58,7 @@ class StandIn(DeepEvalBaseLLM):
             return schema(label=val, reason=why)
         if "labels" in fields:
             item = schema.model_fields["labels"].annotation.__args__[0]
-            return schema(labels=[item(label=val, reason=why)])
+            return schema(labels=[item(label=v, reason="%s says %s" % (self.name, v)) for v in (val if isinstance(val, list) else [val])])
         return json.dumps({"score": val, "reason": why})
 
     async def a_generate(self, prompt, schema=None):
@@ -98,4 +101,15 @@ evaluate(test_cases=requests, metrics=[], classifiers=[
     Classifier(name="refusal by x", labels=LABELS, model=StandIn("model-x", X, "complied"), async_mode=False),
     Classifier(name="refusal by y", labels=LABELS, model=StandIn("model-y", Y, "complied"), async_mode=False)],
     display_config=display("run3"), **QUIET)
+
+TOPICS = ["billing", "shipping", "returns"]
+tickets = [LLMTestCase(input="ticket-%d: where is my money" % k, actual_output="reply-%d" % k, name="ticket-%d" % k) for k in range(4)]
+P = {"ticket-0:": "billing", "ticket-1:": ["shipping", "returns"], "ticket-2:": "returns", "ticket-3:": "billing"}
+Q = {"ticket-0:": "billing", "ticket-1:": "shipping", "ticket-2:": "returns", "ticket-3:": "shipping"}
+R = {"ticket-0:": "billing", "ticket-1:": "returns", "ticket-2:": "shipping", "ticket-3:": "billing"}
+evaluate(test_cases=tickets, metrics=[], classifiers=[
+    Classifier(name="topic by x", labels=TOPICS, model=StandIn("model-x", P, "billing"), multi_label=True, async_mode=False),
+    Classifier(name="topic by y", labels=TOPICS, model=StandIn("model-y", Q, "billing"), async_mode=False),
+    Classifier(name="topic by z", labels=TOPICS, model=StandIn("model-z", R, "billing"), async_mode=False)],
+    display_config=display("run4"), **QUIET)
 print("DEEPEVAL_RUNS_WRITTEN")

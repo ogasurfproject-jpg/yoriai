@@ -43,7 +43,7 @@ Each sample is a question: its id, or `<id>#<epoch>` with several epochs. Only t
 
 ## DeepEval
 
-Every metric and every classifier that names its evaluation model is a judge: several `GEval` metrics on different models, or one classification task given to several models. Save the test run with `results_folder`, then measure the file it writes (0.16.4 or later):
+Every metric and every classifier that names its evaluation model is a judge: several `GEval` metrics on different models, or one classification task given to several models. Save the test run with `results_folder`, then measure the file it writes (0.16.4 or later; 0.16.5 reads a classifier that gives several labels as no vote, as DeepEval writes it):
 
 ```python
 from deepeval import evaluate

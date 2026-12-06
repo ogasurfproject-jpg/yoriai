@@ -344,13 +344,23 @@ def from_deepeval(doc):
             s = source(e)
             if isinstance(e.get("success"), bool) and not _text(e.get("error")):
                 cells.append((s, q, "pass" if e["success"] else "fail"))
-        groups, order = {}, []
-        for e in _de_entries(case, "classifications"):
-            b = "%s (%s)" % (e["name"], e["evaluationModel"])
-            if b not in groups:
-                groups[b] = []
-                order.append(b)
-            groups[b].append(e)
+        groups, order, last = {}, [], None
+        xs = case.get("classifications")
+        for e in xs if isinstance(xs, list) else []:
+            if not (_obj(e) and _text(e.get("name"))):
+                last = None
+            elif _text(e.get("evaluationModel")):
+                b = "%s (%s)" % (e["name"], e["evaluationModel"])
+                if b not in groups:
+                    groups[b] = []
+                    order.append(b)
+                groups[b].append(e)
+                last = b
+            elif last is not None and groups[last][0]["name"] == e["name"]:
+                # A further label of the classifier just named: DeepEval writes the evaluation model on the first only.
+                groups[last].append(e)
+            else:
+                last = None
         for b in order:
             s = source(groups[b][0])
             labelled = [e for e in groups[b] if _text(e.get("label"))]

@@ -265,10 +265,18 @@ export function fromDeepeval(doc) {
       if (typeof e.success === "boolean" && !text(e.error)) cells.push([id, q, e.success ? "pass" : "fail"]);
     }
     const groups = new Map();
-    for (const e of deEntries(c, "classifications")) {
-      const b = `${e.name} (${e.evaluationModel})`;
-      if (!groups.has(b)) groups.set(b, []);
-      groups.get(b).push(e);
+    let last = null;
+    for (const e of Array.isArray(c.classifications) ? c.classifications : []) {
+      if (!(obj(e) && text(e.name))) last = null;
+      else if (text(e.evaluationModel)) {
+        const b = `${e.name} (${e.evaluationModel})`;
+        if (!groups.has(b)) groups.set(b, []);
+        groups.get(b).push(e);
+        last = b;
+      } else if (last !== null && groups.get(last)[0].name === e.name) {
+        // A further label of the classifier just named: DeepEval writes the evaluation model on the first only.
+        groups.get(last).push(e);
+      } else last = null;
     }
     for (const g of groups.values()) {
       const id = source(g[0]);

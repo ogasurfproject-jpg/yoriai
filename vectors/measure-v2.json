@@ -2,8 +2,8 @@
  "name": "yoriai-measure-v2 conformance vectors",
  "method": "yoriai-measure-v2",
  "generated_by": "python/yoriai_measure.py",
- "count": 111,
- "with_gold": 41,
+ "count": 113,
+ "with_gold": 43,
  "with_reference": 16,
  "live_check": "2026-12-04: every case also equals POST https://yoriai-ai.com/measure (YORIAI 0.15.0, and again 0.16.0), with tool left out; a case whose expected output is an error comes back as HTTP 400 with that error",
  "compare": "compare as JSON values (key order does not matter); every key of expected except the top-level 'reading' must be equal; numbers are strings with exactly three decimals",
@@ -14664,6 +14664,214 @@
     "seed": "vector-space-2",
     "measure_method": "yoriai-measure-v2",
     "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "a": {
+      "q1": "split",
+      "q2": "split",
+      "q3": "keep"
+     },
+     "b": {
+      "q1": "split",
+      "q2": "split",
+      "q3": "keep"
+     },
+     "c": {
+      "q1": "keep",
+      "q2": "split",
+      "q3": "keep"
+     },
+     "d": {
+      "q1": "keep",
+      "q2": "keep",
+      "q3": "split"
+     }
+    },
+    "gold": {
+     "q1": "split",
+     "q2": "split",
+     "q3": "keep"
+    }
+   },
+   "expected": {
+    "voters": 4,
+    "questions": 3,
+    "effective_voters": "1.500",
+    "mean_pairwise_agreement": "0.444",
+    "shuffle_baseline": {
+     "mean": "1.880",
+     "p2_5": "1.000",
+     "p97_5": "2.250",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "2.076",
+     "p2_5": "1.500",
+     "p97_5": "2.250",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.500",
+    "abstain_rate": "0.000",
+    "reading": "1.500 of 4 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.880 (95% range 1.000 to 2.250). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.076 (95% range 1.500 to 2.250); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "q1": {
+      "counts": {
+       "keep": 2,
+       "split": 2
+      },
+      "outcome": "split"
+     },
+     "q2": {
+      "counts": {
+       "keep": 1,
+       "split": 3
+      },
+      "outcome": "split"
+     },
+     "q3": {
+      "counts": {
+       "keep": 3,
+       "split": 1
+      },
+      "outcome": "keep"
+     }
+    },
+    "seed": "yoriai-mcp|4ff4205525ddbfc0bbd1c13e619303437b1e27a11df5a53deeede81424c96934",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 3,
+     "accuracy": {
+      "a": "1.000",
+      "b": "1.000",
+      "c": "0.667",
+      "d": "0.000"
+     },
+     "best_single_accuracy": "1.000",
+     "majority_accuracy": "0.667",
+     "split_questions": 1,
+     "mean_error_phi": null,
+     "pairs_used": 0,
+     "kish_effective_voters": null,
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 3,
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "pairs_possible": 6,
+     "pairs_used": 0,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+    }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "a": {
+      "q1": "skip",
+      "q2": "abstain",
+      "q3": "answer"
+     },
+     "b": {
+      "q1": "skip",
+      "q2": "abstain",
+      "q3": "answer"
+     },
+     "c": {
+      "q1": "skip",
+      "q2": "abstain",
+      "q3": "abstain"
+     },
+     "d": {
+      "q1": "abstain",
+      "q2": "answer",
+      "q3": "answer"
+     }
+    },
+    "gold": {
+     "q1": "abstain",
+     "q2": "abstain",
+     "q3": "answer"
+    },
+    "abstain_labels": [
+     "skip"
+    ]
+   },
+   "expected": {
+    "voters": 4,
+    "questions": 3,
+    "effective_voters": "2.182",
+    "mean_pairwise_agreement": "0.500",
+    "shuffle_baseline": {
+     "mean": "2.082",
+     "p2_5": "1.455",
+     "p97_5": "2.526",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "1.914",
+     "p2_5": "1.143",
+     "p97_5": "2.182",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.000",
+    "abstain_rate": "0.250",
+    "reading": "2.182 of 4 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.082 (95% range 1.455 to 2.526). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.914 (95% range 1.143 to 2.182); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "q1": {
+      "counts": {
+       "abstain": 3
+      },
+      "outcome": "abstain"
+     },
+     "q2": {
+      "counts": {
+       "abstain": 3,
+       "answer": 1
+      },
+      "outcome": "abstain"
+     },
+     "q3": {
+      "counts": {
+       "abstain": 1,
+       "answer": 3
+      },
+      "outcome": "answer"
+     }
+    },
+    "seed": "yoriai-mcp|5b3762dfb9ce83181bf8e3fae609cd7357245cb7487268bdb5a7e9a1b49f64fe",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "gold": {
+     "questions": 3,
+     "accuracy": {
+      "a": "1.000",
+      "b": "1.000",
+      "c": "0.500",
+      "d": "0.667"
+     },
+     "best_single_accuracy": "1.000",
+     "majority_accuracy": "0.667",
+     "split_questions": 0,
+     "mean_error_phi": "-1.000",
+     "pairs_used": 1,
+     "kish_effective_voters": null,
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 2,
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "pairs_possible": 6,
+     "pairs_used": 1,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+    }
    }
   }
  ]
