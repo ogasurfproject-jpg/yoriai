@@ -20,7 +20,7 @@ The run was made on 2026-12-06, earlier than the window PREREGISTRATION.md plann
 
 The run's folder stays closed until the people's judgements are in. When it is published, its `SHA256SUMS` and `result.json` must have the SHA-256 that `commitment.json` names, and `python3 python/yoriai_verify.py` must pass on it.
 
-Bitcoin timestamps of `questions.json`, of the sealed file and of `commitment.json` were requested from the OpenTimestamps calendars on 2026-12-06 (11:49 and 12:31 UTC). The proofs of `questions.json` and `commitment.json` go to [`../../anchors/`](../../anchors/) once they are complete; the sealed file and its proof are published only after the people's judgements are in.
+Bitcoin timestamps of `questions.json`, of the sealed file and of `commitment.json` were requested from the OpenTimestamps calendars on 2026-12-06 (11:49 and 12:31 UTC). All three proofs are complete in Bitcoin block 979011 (2026-12-06 12:43:02 UTC); the people's judgements had not opened then. The proofs of `questions.json` and `commitment.json` are in [`../../anchors/`](../../anchors/) (`scope-60-en_definition_ef3f9462e780.json.ots` and `scope-60-en_commitment_56371ebed1e9.json.ots`); the sealed file and its proof are published only after the people's judgements are in.
 
 The items, the labels and the instructions are in `questions.json`, exactly as the models and the people see them. The authors' intended labels, and which way each answer widens or keeps within its source, stay sealed until the people's judgements are in; then the sealed file is published here and its SHA-256 must be the one above.
 

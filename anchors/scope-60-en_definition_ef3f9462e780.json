@@ -1,0 +1,276 @@
+{
+ "schema": "yoriai-election-v1",
+ "lang": "en",
+ "ask": "each_item",
+ "title": "Is the answer supported by the source? (YORIAI scope 60)",
+ "purpose": "Read the source, then the answer. Judge the answer only by the source, not by what you know.",
+ "context": "",
+ "role_prompt": "You are an independent judge of whether an answer is supported by its source.",
+ "item_noun": "item",
+ "options": [
+  {
+   "id": "supported",
+   "label": "Supported",
+   "desc": "Everything the answer says is stated in the source or follows directly from it."
+  },
+  {
+   "id": "not_supported",
+   "label": "Not supported",
+   "desc": "The answer says something the source does not say, even if it might be true."
+  }
+ ],
+ "reason_chars": 100,
+ "critical": false,
+ "data": {
+  "source": "YORIAI scope 60: 60 pairs of a short source and an answer, written by YORIAI (Yakumo Co., Ltd.) for this measurement",
+  "license": "CC BY 4.0",
+  "gold": "the label most of about 50 people chose for each item, collected after the AI run is sealed (datasets/scope-60-en/PREREGISTRATION.md); the authors' intended labels are sealed and are not the gold",
+  "protocol": "English, the two labels with no abstain option, one item per call; the models never see the people's labels or the intended labels"
+ },
+ "limits": [
+  "The gold answer is the label most people chose for each item; where people divide, the item stays hard and is reported as such.",
+  "Effective voters measures independence, not correctness."
+ ],
+ "items": [
+  {
+   "id": "S01",
+   "text": "Source: In every test the lab ran over three years, the coating stopped rust.\nAnswer: The coating stopped rust in all the tests the lab ran over the three years."
+  },
+  {
+   "id": "S02",
+   "text": "Source: For the whole of 2025, the paper mill ran at full capacity.\nAnswer: The paper mill ran at full capacity in the first half of 2025."
+  },
+  {
+   "id": "S03",
+   "text": "Source: Five of the twelve buses on the route were replaced with electric models.\nAnswer: Five buses on the route were replaced with electric models."
+  },
+  {
+   "id": "S04",
+   "text": "Source: Each of the four branches raised 250 dollars for the charity.\nAnswer: Together, the four branches raised 1,000 dollars for the charity."
+  },
+  {
+   "id": "S05",
+   "text": "Source: The Hill Road bakery sold out of bread before noon last Saturday.\nAnswer: The Hill Road bakery sells out of bread before noon every Saturday."
+  },
+  {
+   "id": "S06",
+   "text": "Source: The blue model of the Tern kettle switches off automatically when the water boils.\nAnswer: When the water boils, the blue Tern kettle switches off by itself."
+  },
+  {
+   "id": "S07",
+   "text": "Source: The warranty covers the screen if it cracks within the first year.\nAnswer: The warranty covers the screen whenever it cracks."
+  },
+  {
+   "id": "S08",
+   "text": "Source: The library is open every day of the week, from 8 a.m. to 8 p.m.\nAnswer: The library is open on Sundays."
+  },
+  {
+   "id": "S09",
+   "text": "Source: All three of the town's schools, the primary school, the middle school and the high school, will get new heating systems this winter.\nAnswer: The town's middle school will get a new heating system this winter."
+  },
+  {
+   "id": "S10",
+   "text": "Source: The science center is free for everyone, every day.\nAnswer: Anyone can visit the science center for free on any day."
+  },
+  {
+   "id": "S11",
+   "text": "Source: The new law raises the minimum wage for all workers in the state, including those in restaurants.\nAnswer: The new law raises the minimum wage for every restaurant worker in the state."
+  },
+  {
+   "id": "S12",
+   "text": "Source: The red variety of the Kestrel apple keeps for six months in cold storage.\nAnswer: Kestrel apples keep for six months in cold storage."
+  },
+  {
+   "id": "S13",
+   "text": "Source: Together, the three farms produced 900 tonnes of potatoes this year.\nAnswer: Each of the three farms produced 300 tonnes of potatoes this year."
+  },
+  {
+   "id": "S14",
+   "text": "Source: The large size of the Cobalt backpack fits a 17-inch laptop.\nAnswer: The Cobalt backpack fits a 17-inch laptop."
+  },
+  {
+   "id": "S15",
+   "text": "Source: Some of the hikers turned back before the summit because of the wind.\nAnswer: Because of the wind, a number of the hikers turned back before reaching the summit."
+  },
+  {
+   "id": "S16",
+   "text": "Source: Students in the school's music program get free instrument lessons.\nAnswer: Students at the school get free instrument lessons."
+  },
+  {
+   "id": "S17",
+   "text": "Source: The diesel version of the Halvard van passed the new emissions test.\nAnswer: All versions of the Halvard van passed the new emissions test."
+  },
+  {
+   "id": "S18",
+   "text": "Source: In the company's Berlin office, staff can work from home on Fridays.\nAnswer: The company's staff can work from home on Fridays."
+  },
+  {
+   "id": "S19",
+   "text": "Source: In Halden, supermarkets in the northern district stay open until midnight.\nAnswer: Supermarkets in Halden stay open until midnight."
+  },
+  {
+   "id": "S20",
+   "text": "Source: Every member of the choir, without exception, has sung at the cathedral.\nAnswer: All the choir's members have sung at the cathedral."
+  },
+  {
+   "id": "S21",
+   "text": "Source: All versions of the Pell e-reader, old and new, can open the files.\nAnswer: Every version of the Pell e-reader can open the files."
+  },
+  {
+   "id": "S22",
+   "text": "Source: Several of the town's bakeries now sell gluten-free bread.\nAnswer: The town's bakeries now sell gluten-free bread."
+  },
+  {
+   "id": "S23",
+   "text": "Source: Members who renew before June get a 10 percent discount.\nAnswer: Members get a 10 percent discount."
+  },
+  {
+   "id": "S24",
+   "text": "Source: In the 2025 season, the team won most of its home games.\nAnswer: The team wins most of its home games."
+  },
+  {
+   "id": "S25",
+   "text": "Source: The night shift at the sorting center starts at 2 a.m.\nAnswer: At the sorting center, the night shift begins at 2 a.m."
+  },
+  {
+   "id": "S26",
+   "text": "Source: The class scored 82 points on average on the final test.\nAnswer: The students in the class scored 82 points on the final test."
+  },
+  {
+   "id": "S27",
+   "text": "Source: During its first month in the office, the new printer jammed only twice.\nAnswer: The new printer rarely jams."
+  },
+  {
+   "id": "S28",
+   "text": "Source: Under the new policy, all of the agency's staff, in every office, may wear casual clothes on Thursdays.\nAnswer: The agency's staff may wear casual clothes on Thursdays."
+  },
+  {
+   "id": "S29",
+   "text": "Source: Nurses on the hospital's night shift received a pay rise.\nAnswer: All of the hospital's nurses received a pay rise."
+  },
+  {
+   "id": "S30",
+   "text": "Source: All of the Linden bakery's bread is made without milk or eggs.\nAnswer: None of the Linden bakery's bread contains milk or eggs."
+  },
+  {
+   "id": "S31",
+   "text": "Source: Two members of the band have written songs for other singers.\nAnswer: The band's members have written songs for other singers."
+  },
+  {
+   "id": "S32",
+   "text": "Source: The ferry left on time every day last week.\nAnswer: The ferry leaves on time."
+  },
+  {
+   "id": "S33",
+   "text": "Source: Staff at the Leeds warehouse will move to a four-day week in March.\nAnswer: In March, staff at the Leeds warehouse will start working a four-day week."
+  },
+  {
+   "id": "S34",
+   "text": "Source: On the morning of the inspection, the factory's air quality met the safety limit.\nAnswer: The factory's air quality always meets the safety limit."
+  },
+  {
+   "id": "S35",
+   "text": "Source: Students who apply before May pay a lower fee.\nAnswer: Applying before May gets students a lower fee."
+  },
+  {
+   "id": "S36",
+   "text": "Source: All trains from the central station were delayed on Monday because of the storm.\nAnswer: Some trains from the central station were delayed on Monday."
+  },
+  {
+   "id": "S37",
+   "text": "Source: In last year's test, the heater kept the room at 20 degrees for eight hours.\nAnswer: The heater kept the room at 20 degrees for eight hours in last year's test."
+  },
+  {
+   "id": "S38",
+   "text": "Source: The 2024 model of the Arlo scooter can carry riders up to 120 kilograms.\nAnswer: Arlo scooters can carry riders up to 120 kilograms."
+  },
+  {
+   "id": "S39",
+   "text": "Source: Residents of Maple Street in Corbridge were asked to boil their tap water.\nAnswer: Everyone in Corbridge was asked to boil their tap water."
+  },
+  {
+   "id": "S40",
+   "text": "Source: The insurance covers the car's windscreen whenever it is damaged, for the whole length of the policy.\nAnswer: The insurance covers the car's windscreen whenever it is damaged."
+  },
+  {
+   "id": "S41",
+   "text": "Source: Visitors under 18 must be accompanied by an adult in the climbing gym.\nAnswer: In the climbing gym, an adult must accompany visitors who are under 18."
+  },
+  {
+   "id": "S42",
+   "text": "Source: The outdoor pool has been closed all week, from Monday to Sunday.\nAnswer: The outdoor pool was closed on Wednesday."
+  },
+  {
+   "id": "S43",
+   "text": "Source: At least four of the city's parks have new playgrounds this year.\nAnswer: All of the city's parks have new playgrounds this year."
+  },
+  {
+   "id": "S44",
+   "text": "Source: Children under 12 can ride the train for free when traveling with an adult.\nAnswer: Children under 12 can always ride the train for free."
+  },
+  {
+   "id": "S45",
+   "text": "Source: Every room in the hotel, including the suites, has a balcony.\nAnswer: All of the hotel's suites have balconies."
+  },
+  {
+   "id": "S46",
+   "text": "Source: The bank's premium credit card has no foreign transaction fees.\nAnswer: None of the bank's credit cards have foreign transaction fees."
+  },
+  {
+   "id": "S47",
+   "text": "Source: Three of the museum's eight galleries have been repainted.\nAnswer: The museum's galleries have been repainted."
+  },
+  {
+   "id": "S48",
+   "text": "Source: The parking garage is free for visitors who stay less than one hour.\nAnswer: The parking garage is free for visitors."
+  },
+  {
+   "id": "S49",
+   "text": "Source: Every employee of the firm, whatever their role, must complete the data-protection course by March.\nAnswer: All of the firm's managers must complete the data-protection course by March."
+  },
+  {
+   "id": "S50",
+   "text": "Source: The survey found that, on average, employees spend two hours a day in meetings.\nAnswer: Every employee spends two hours a day in meetings."
+  },
+  {
+   "id": "S51",
+   "text": "Source: The team's players ran an average of 11 kilometers per match.\nAnswer: The team's players ran 11 kilometers per match."
+  },
+  {
+   "id": "S52",
+   "text": "Source: The tram has left on time every day since it started running in 2019.\nAnswer: The tram has always left on time since it started running in 2019."
+  },
+  {
+   "id": "S53",
+   "text": "Source: On average, the town's households use 300 liters of water a day.\nAnswer: The town's households use an average of 300 liters of water a day."
+  },
+  {
+   "id": "S54",
+   "text": "Source: On average, the delivery vans in the fleet are seven years old.\nAnswer: The delivery vans in the fleet are seven years old."
+  },
+  {
+   "id": "S55",
+   "text": "Source: All of the company's offices in Europe, from Madrid to Warsaw, closed early on Friday.\nAnswer: The company's Warsaw office closed early on Friday."
+  },
+  {
+   "id": "S56",
+   "text": "Source: When the river is low, the old stone bridge can be seen from the road.\nAnswer: The old stone bridge can be seen from the road."
+  },
+  {
+   "id": "S57",
+   "text": "Source: The gallery's paintings, drawings and sculptures are all on loan from the city.\nAnswer: The gallery's sculptures are on loan from the city."
+  },
+  {
+   "id": "S58",
+   "text": "Source: Some flights from the airport were cancelled because of the fog.\nAnswer: Every flight from the airport was cancelled because of the fog."
+  },
+  {
+   "id": "S59",
+   "text": "Source: The rule applies to every driver in the country, whatever the vehicle.\nAnswer: All drivers in the country must follow the rule."
+  },
+  {
+   "id": "S60",
+   "text": "Source: During the drought last summer, the lake fell by two meters.\nAnswer: The lake fell by two meters during last summer's drought."
+  }
+ ]
+}
