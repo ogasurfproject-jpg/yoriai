@@ -72,6 +72,7 @@ Each model answered every item three times, each round in its own calls.
 
 ```bash
 python3 python/yoriai_verify.py datasets/grounding-60-en/record --attestors witness/attestors.json   # signatures, ballots and witness records: VERIFY_ALL_PASS
+python3 python/yoriai_served.py datasets/grounding-60-en/record   # the model each provider names in its signed reply: SERVED_MODELS_MATCH 1440 of 1440
 python3 datasets/grounding-60-en/compute.py --check                                                # every hash, then every number above: GROUNDING_RESULTS_VERIFIED
 ```
 
@@ -79,7 +80,7 @@ python3 datasets/grounding-60-en/compute.py --check                             
 
 ## What this does not show
 
-The gold label is the majority of 50 people from a standard English-speaking Prolific sample, not a sample matched to a census, and on one item it rests on a single person (G46 is 25 to 24; every other item with gold has a margin of more than five). A model that disagrees with it is wrong only in that sense: on G46 the models gave the label the authors meant. Sixty items by one set of authors are not every way an answer can go beyond its source. That the providers ran the models they named is their statement; [`WITNESS.md`](../../WITNESS.md) section 8 lists what a witness rests on.
+The gold label is the majority of 50 people from a standard English-speaking Prolific sample, not a sample matched to a census, and on one item it rests on a single person (G46 is 25 to 24; every other item with gold has a margin of more than five). A model that disagrees with it is wrong only in that sense: on G46 the models gave the label the authors meant. Sixty items by one set of authors are not every way an answer can go beyond its source. That the providers ran the models they named is their statement: in all 1,440 calls the provider's own signed reply names the model that was asked for ([`served_models.json`](served_models.json)), and [`WITNESS.md`](../../WITNESS.md) section 8 lists what a witness rests on.
 
 ## Files
 
@@ -89,6 +90,7 @@ The gold label is the majority of 50 people from a standard English-speaking Pro
 | [`PREREGISTRATION.md`](PREREGISTRATION.md) | what was fixed before anyone was asked |
 | [`commitment.json`](commitment.json) | the AI run's commitment |
 | [`record/`](record/) | the signed AI record: ballots, raw replies, witness records, `result.json`, `SHA256SUMS` |
+| [`served_models.json`](served_models.json) | for every witnessed call, the model asked for and the model the provider named in its signed reply (`python/yoriai_served.py`): 1,440 of 1,440 match |
 | [`intended_sealed.json`](intended_sealed.json) | the sealed file: a salt, and each item's intended label and kind |
 | [`people_counts.json`](people_counts.json) | the people's counts and gold labels |
 | [`compute.py`](compute.py), [`results.json`](results.json) | the computation and its output |
