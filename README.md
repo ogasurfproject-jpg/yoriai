@@ -4,7 +4,7 @@
 
 Teams now ask several AI models the same question and trust the answer when they agree. YORIAI measures whether that agreement is worth anything: it turns the votes of any panel (AI models, judges, reviewers) into **effective voters**, the number of independent judgements the panel actually holds, and compares it with what the same voters would score if their choices were unrelated.
 
-Identical voters count as 1. Fully independent voters count as N.
+Identical voters count as 1. A panel of N voters reaches N only when their vote vectors are orthogonal: with two labels, when every pair agrees on exactly half of the questions both answered. Voters that answer independently usually count less, so read the number against its baselines, not against N.
 
 > **Issue 1 of the AI Independence Index (2026-12):** 8 models from Anthropic, OpenAI, Google and xAI answered the same 24 questions, 3 rounds each, without seeing each other. They held **1.73** independent judgements. Two models from the same company agreed on 93% of the questions they both answered; two from different companies, on 89%.
 >
