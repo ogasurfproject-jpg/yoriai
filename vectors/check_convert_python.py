@@ -11,7 +11,12 @@ def run():
     for k, c in enumerate(doc["cases"]):
         o = c.get("options") or {}
         try:
-            got = yc.from_promptfoo(c["input"], o.get("question_var")) if c["format"] == "promptfoo" else yc.from_inspect(c["input"], o.get("scorers"))
+            if c["format"] == "promptfoo":
+                got = yc.from_promptfoo(c["input"], o.get("question_var"))
+            elif c["format"] == "deepeval":
+                got = yc.from_deepeval(c["input"])
+            else:
+                got = yc.from_inspect(c["input"], o.get("scorers"))
             ok = "expected" in c and got == c["expected"]
         except ValueError as e:
             ok = "error" in c and str(e) == c["error"]

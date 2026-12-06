@@ -2,12 +2,14 @@
 
     from_promptfoo(doc, question_var=None)   the results file of `promptfoo eval -o results.json`
     from_inspect(doc, scorers=None)           an Inspect AI eval log as JSON (--log-format json, or `inspect log dump`)
+    from_deepeval(doc)                        a DeepEval test run as JSON (test_run_<time>.json in results_folder)
 
-Both return {"votes": {voter: {question: label}}}, the input of yoriai-measure-v2, and raise ValueError with the texts
-of CONVERT.md. js/convert.js gives the same votes and the same errors on vectors/convert-v1.json. No dependencies.
+All three return {"votes": {voter: {question: label}}}, the input of yoriai-measure-v2, and raise ValueError with the
+texts of CONVERT.md. js/convert.js gives the same votes and the same errors on vectors/convert-v1.json. No dependencies.
 
     python3 python/yoriai_convert.py promptfoo results.json [--question-var NAME]   prints the votes as JSON
     python3 python/yoriai_convert.py inspect log.json [--scorers a,b]
+    python3 python/yoriai_convert.py deepeval test_run.json
 """
 import json
 import sys
@@ -295,6 +297,68 @@ def from_inspect(doc, scorers=None):
     return _votes(sources, base, cells, "the log holds no scores with a value")
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# DeepEval
+# ---------------------------------------------------------------------------------------------------------------------
+def _de_cases(doc):
+    """The test cases of a DeepEval test run: those of testCases, then those of conversationalTestCases."""
+    lists = [doc.get(k) for k in ("testCases", "conversationalTestCases")] if _obj(doc) else []
+    if not any(isinstance(x, list) for x in lists):
+        raise ValueError("not a DeepEval test run (save one with DisplayConfig(results_folder=...) or DEEPEVAL_RESULTS_FOLDER)")
+    return [c for x in lists if isinstance(x, list) for c in x]
+
+
+def _de_entries(case, key):
+    """The judges among the entries of metricsData or classifications: objects whose name and evaluationModel are names."""
+    xs = case.get(key)
+    return [e for e in xs if _obj(e) and _text(e.get("name")) and _text(e.get("evaluationModel"))] if isinstance(xs, list) else []
+
+
+def from_deepeval(doc):
+    """The votes of a DeepEval test run (the test_run_<time>.json DeepEval writes to results_folder or DEEPEVAL_RESULTS_FOLDER,
+    or .deepeval/.latest_run_full.json). A voter is a metric or a classifier that names its evaluation model, named
+    "<name> (<evaluationModel>)"; a question is a test case, named by its name. A metric votes "pass" or "fail" from its
+    success, and has no vote when it recorded an error (DeepEval writes success false there); a classifier votes its label,
+    and has no vote when it gave no label, gave more than one, or recorded an error."""
+    base, sources, cells, seen = {}, [], [], {}
+    for k, case in enumerate(_de_cases(doc)):
+        if not _obj(case):
+            raise ValueError("test case %d is not an object" % k)
+        if not _text(case.get("name")):
+            raise ValueError("test case %d has no name" % k)
+        q = case["name"]
+        seen[q] = seen.get(q, 0) + 1
+        if seen[q] > 1:
+            q = "%s#%d" % (q, seen[q])
+        occur = {}
+
+        def source(e):
+            b = "%s (%s)" % (e["name"], e["evaluationModel"])
+            occur[b] = occur.get(b, 0) + 1
+            s = (b, occur[b])
+            if s not in base:
+                base[s] = b
+                sources.append(s)
+            return s
+        for e in _de_entries(case, "metricsData"):
+            s = source(e)
+            if isinstance(e.get("success"), bool) and not _text(e.get("error")):
+                cells.append((s, q, "pass" if e["success"] else "fail"))
+        groups, order = {}, []
+        for e in _de_entries(case, "classifications"):
+            b = "%s (%s)" % (e["name"], e["evaluationModel"])
+            if b not in groups:
+                groups[b] = []
+                order.append(b)
+            groups[b].append(e)
+        for b in order:
+            s = source(groups[b][0])
+            labelled = [e for e in groups[b] if _text(e.get("label"))]
+            if len(labelled) == 1 and not any(_text(e.get("error")) for e in groups[b]):
+                cells.append((s, q, labelled[0]["label"]))
+    return _votes(sources, base, cells, "the test run holds no metric or classifier with an evaluation model and a verdict")
+
+
 def _votes(sources, base, cells, empty):
     names = _number_names(sources, base)
     votes = {}
@@ -309,7 +373,7 @@ def _votes(sources, base, cells, empty):
 
 
 def main(argv):
-    if len(argv) < 2 or argv[0] not in ("promptfoo", "inspect"):
+    if len(argv) < 2 or argv[0] not in ("promptfoo", "inspect", "deepeval"):
         print(__doc__.strip())
         return 2
     doc = json.load(open(argv[1], encoding="utf-8-sig"))
@@ -317,6 +381,8 @@ def main(argv):
     try:
         if argv[0] == "promptfoo":
             out = from_promptfoo(doc, opts.get("--question-var"))
+        elif argv[0] == "deepeval":
+            out = from_deepeval(doc)
         else:
             sc = opts.get("--scorers")
             out = from_inspect(doc, [x for x in sc.split(",") if x] if sc else None)

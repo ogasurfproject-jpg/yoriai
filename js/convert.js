@@ -1,7 +1,8 @@
 // yoriai-convert-v1: the votes of a judge panel, read from the files that evaluation tools write (CONVERT.md).
 //   fromPromptfoo(doc, { questionVar })   the results file of `promptfoo eval -o results.json`
 //   fromInspect(doc, { scorers })          an Inspect AI eval log as JSON (--log-format json, or `inspect log dump`)
-// Both return {votes: {voter: {question: label}}}, the input of yoriai-measure-v2, and throw Errors with the texts of
+//   fromDeepeval(doc)                      a DeepEval test run as JSON (test_run_<time>.json in results_folder)
+// All three return {votes: {voter: {question: label}}}, the input of yoriai-measure-v2, and throw Errors with the texts of
 // CONVERT.md. python/yoriai_convert.py gives the same votes and the same errors on vectors/convert-v1.json.
 // No dependencies beyond js/measure.js (its "%.3f"). Works in browsers, Node 18+ and Cloudflare Workers.
 import { fmt, cpCmp } from "./measure.js";
@@ -224,4 +225,56 @@ export function fromInspect(doc, { scorers = null } = {}) {
     }
   });
   return votesOf(sources, base, cells, "the log holds no scores with a value");
+}
+
+// ---- DeepEval ----
+// The test cases of a DeepEval test run: those of testCases, then those of conversationalTestCases.
+function deCases(doc) {
+  const lists = obj(doc) ? [doc.testCases, doc.conversationalTestCases] : [];
+  if (!lists.some(Array.isArray)) {
+    throw new Error("not a DeepEval test run (save one with DisplayConfig(results_folder=...) or DEEPEVAL_RESULTS_FOLDER)");
+  }
+  return lists.filter(Array.isArray).flat();
+}
+// The judges among the entries of metricsData or classifications: objects whose name and evaluationModel are names.
+const deEntries = (c, key) => (Array.isArray(c[key]) ? c[key].filter((e) => obj(e) && text(e.name) && text(e.evaluationModel)) : []);
+
+// The votes of a DeepEval test run (the test_run_<time>.json DeepEval writes to results_folder or DEEPEVAL_RESULTS_FOLDER,
+// or .deepeval/.latest_run_full.json). A voter is a metric or a classifier that names its evaluation model, named
+// "<name> (<evaluationModel>)"; a question is a test case, named by its name. A metric votes "pass" or "fail" from its
+// success, and has no vote when it recorded an error (DeepEval writes success false there); a classifier votes its label,
+// and has no vote when it gave no label, gave more than one, or recorded an error.
+export function fromDeepeval(doc) {
+  const base = new Map(), sources = [], cells = [], seen = new Map();
+  deCases(doc).forEach((c, k) => {
+    if (!obj(c)) throw new Error(`test case ${k} is not an object`);
+    if (!text(c.name)) throw new Error(`test case ${k} has no name`);
+    let q = c.name;
+    seen.set(q, (seen.get(q) || 0) + 1);
+    if (seen.get(q) > 1) q = `${q}#${seen.get(q)}`;
+    const occur = new Map();
+    const source = (e) => {
+      const b = `${e.name} (${e.evaluationModel})`;
+      occur.set(b, (occur.get(b) || 0) + 1);
+      const id = JSON.stringify([b, occur.get(b)]);
+      if (!base.has(id)) { base.set(id, b); sources.push(id); }
+      return id;
+    };
+    for (const e of deEntries(c, "metricsData")) {
+      const id = source(e);
+      if (typeof e.success === "boolean" && !text(e.error)) cells.push([id, q, e.success ? "pass" : "fail"]);
+    }
+    const groups = new Map();
+    for (const e of deEntries(c, "classifications")) {
+      const b = `${e.name} (${e.evaluationModel})`;
+      if (!groups.has(b)) groups.set(b, []);
+      groups.get(b).push(e);
+    }
+    for (const g of groups.values()) {
+      const id = source(g[0]);
+      const labelled = g.filter((e) => text(e.label));
+      if (labelled.length === 1 && !g.some((e) => text(e.error))) cells.push([id, q, labelled[0].label]);
+    }
+  });
+  return votesOf(sources, base, cells, "the test run holds no metric or classifier with an evaluation model and a verdict");
 }

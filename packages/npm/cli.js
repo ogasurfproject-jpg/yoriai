@@ -4,7 +4,8 @@ const USAGE = `yoriai measure INPUT.json                     the answer, offline
 yoriai measure VOTES.csv [--gold GOLD.csv]    long format, one judgement per row: voter,question,label (GOLD: question,label)
 yoriai measure RESULTS.json --from promptfoo [--question-var NAME]   the judges of a promptfoo run (promptfoo eval -o results.json)
 yoriai measure LOG.json --from inspect [--scorers a,b]   the judges of an Inspect AI eval log as JSON (inspect log dump LOG.eval)
-yoriai convert promptfoo|inspect FILE [...]   the votes only, as JSON, with the question ids to key gold by
+yoriai measure TEST_RUN.json --from deepeval   the judges of a DeepEval test run (results_folder or DEEPEVAL_RESULTS_FOLDER)
+yoriai convert promptfoo|inspect|deepeval FILE [...]   the votes only, as JSON, with the question ids to key gold by
 yoriai measure ... --receipt                  measure at https://yoriai-ai.com, record it in the public log, check the receipt here
 yoriai measure ... --publish                  the same, and publish the answer (never the input) with a badge; checked here
 yoriai measure ... --out ANSWER.json          also write the answer to a file
@@ -63,7 +64,8 @@ function fromTool(path, o) {
   const doc = JSON.parse(readFileSync(path, "utf8").replace(/^\uFEFF/, ""));
   if (o["--from"] === "promptfoo") return Y.fromPromptfoo(doc, { questionVar: o["--question-var"] ?? null });
   if (o["--from"] === "inspect") return Y.fromInspect(doc, { scorers: o["--scorers"] ? o["--scorers"].split(",").filter(Boolean) : null });
-  throw new Error(`--from takes promptfoo or inspect, not ${o["--from"]}`);
+  if (o["--from"] === "deepeval") return Y.fromDeepeval(doc);
+  throw new Error(`--from takes promptfoo, inspect or deepeval, not ${o["--from"]}`);
 }
 
 function input(path, o) {

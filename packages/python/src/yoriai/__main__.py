@@ -9,7 +9,10 @@
   yoriai measure LOG.json --from inspect [--scorers a,b]
                                                   the judges of an Inspect AI eval log as JSON (--log-format json,
                                                   or inspect log dump LOG.eval); a panel's graders are voters
-  yoriai convert promptfoo|inspect FILE [...]     the votes only, as JSON, with the question ids to key gold by
+  yoriai measure TEST_RUN.json --from deepeval    the judges of a DeepEval test run (results_folder or
+                                                  DEEPEVAL_RESULTS_FOLDER): each metric and classifier with a model
+  yoriai convert promptfoo|inspect|deepeval FILE [...]
+                                                  the votes only, as JSON, with the question ids to key gold by
   yoriai measure ... --receipt                    measure at https://yoriai-ai.com, record it in the public log,
                                                   and check the signed receipt here (the input is sent)
   yoriai measure ... --publish                    the same, and publish the answer (never the input) with a badge for
@@ -59,7 +62,9 @@ def _from(path, opts):
     if src == "inspect":
         sc = opts.get("--scorers")
         return yoriai.from_inspect(path, [x for x in sc.split(",") if x] if sc else None)
-    raise ValueError("--from takes promptfoo or inspect, not %s" % src)
+    if src == "deepeval":
+        return yoriai.from_deepeval(path)
+    raise ValueError("--from takes promptfoo, inspect or deepeval, not %s" % src)
 
 
 def _input(path, opts):

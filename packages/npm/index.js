@@ -7,8 +7,9 @@
 // measureWithReceipt() sends the input to https://yoriai-ai.com, which records it in the public measurement log
 // (yoriai-log-v1), and checks the signed receipt here, the answer computed again included; with publish: true the
 // answer (never the input) is also published with a badge for a README, and checked against the log.
-// select() says which judges to keep (yoriai-select-v1). fromPromptfoo() and fromInspect() read the judges' votes from a
-// promptfoo results file or an Inspect AI eval log (yoriai-convert-v1), so a panel already run there can be measured as it is.
+// select() says which judges to keep (yoriai-select-v1). fromPromptfoo(), fromInspect() and fromDeepeval() read the judges'
+// votes from a promptfoo results file, an Inspect AI eval log or a DeepEval test run (yoriai-convert-v1), so a panel already
+// run there can be measured as it is.
 // The files under ref/ are the repository's own, byte for byte, at the commit ref/VENDORED.json names.
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -16,9 +17,9 @@ import { measure, VERSION } from "./ref/js/measure.js";
 import * as log from "./ref/js/log.js";
 import * as witness from "./ref/js/witness.js";
 import { select, SELECT_V1 } from "./ref/js/select.js";
-import { fromPromptfoo, fromInspect, CONVERT_V1 } from "./ref/js/convert.js";
+import { fromPromptfoo, fromInspect, fromDeepeval, CONVERT_V1 } from "./ref/js/convert.js";
 
-export { measure, VERSION, log, witness, select, SELECT_V1, fromPromptfoo, fromInspect, CONVERT_V1 };
+export { measure, VERSION, log, witness, select, SELECT_V1, fromPromptfoo, fromInspect, fromDeepeval, CONVERT_V1 };
 export const SPEC = "yoriai-measure-v2";
 export const BASE = "https://yoriai-ai.com";
 

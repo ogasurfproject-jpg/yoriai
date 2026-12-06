@@ -22,7 +22,7 @@ console.log(`javascript witness: ${witTotal - witBad.length} of ${witTotal} vect
 const { run: runSelect } = await import("./check_select_js.mjs"); // which judges to keep (yoriai-select-v1)
 const [selTotal, selBad] = await runSelect();
 console.log(`javascript select: ${selTotal - selBad.length} of ${selTotal} vectors match`);
-const { run: runConvert } = await import("./check_convert_js.mjs"); // the votes from promptfoo and Inspect AI (yoriai-convert-v1)
+const { run: runConvert } = await import("./check_convert_js.mjs"); // the votes from promptfoo, Inspect AI and DeepEval (yoriai-convert-v1)
 const [conTotal, conBad] = await runConvert();
 console.log(`javascript convert: ${conTotal - conBad.length} of ${conTotal} vectors match`);
 const failed = bad.length || logBad.length || witBad.length || selBad.length || conBad.length;

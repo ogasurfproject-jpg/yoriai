@@ -11,8 +11,8 @@ it in the public measurement log (yoriai-log-v1), then checks the signed receipt
 what this package computes; the input leaves your machine only in that case. measure(..., publish=True) also
 publishes the answer (never the input) with a badge for a README, and checks the publication against the log.
 compare() puts two answers side by side, for a panel measured again a month later; select() says which judges to keep.
-from_promptfoo() and from_inspect() read the judges' votes from a promptfoo results file or an Inspect AI eval log
-(yoriai-convert-v1), so a panel already run in those tools can be measured as it is.
+from_promptfoo(), from_inspect() and from_deepeval() read the judges' votes from a promptfoo results file, an Inspect AI
+eval log or a DeepEval test run (yoriai-convert-v1), so a panel already run in those tools can be measured as it is.
 
 The files under yoriai/_repo are the repository's own (https://github.com/ogasurfproject-jpg/yoriai), byte for
 byte, at the commit _repo/VENDORED.json names; `python -m yoriai provenance` checks every SHA-256, and
@@ -28,10 +28,10 @@ import sys
 import urllib.error
 import urllib.request
 
-__version__ = "0.16.3"
+__version__ = "0.16.4"
 SPEC = "yoriai-measure-v2"
 BASE = "https://yoriai-ai.com"
-__all__ = ["measure", "published", "compare", "select", "from_promptfoo", "from_inspect", "verify_receipt", "verify_witness",
+__all__ = ["measure", "published", "compare", "select", "from_promptfoo", "from_inspect", "from_deepeval", "verify_receipt", "verify_witness",
            "votes_from_rows", "read_rows", "selftest", "provenance", "REPO", "SPEC", "BASE", "__version__"]
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -227,6 +227,14 @@ def from_inspect(source, scorers=None):
     voter, and so is each grader of a panel (model_graded_qa with a list of models), named by its model; each sample is a
     question. scorers: the score keys to read (all by default). Returns {"votes": ...}, the input of measure()."""
     return _ref("yoriai_convert").from_inspect(_doc(source), scorers)
+
+
+def from_deepeval(source):
+    """The votes of a DeepEval test run as JSON (the test_run_<time>.json DeepEval writes to results_folder or
+    DEEPEVAL_RESULTS_FOLDER, or .deepeval/.latest_run_full.json): each metric and each classifier that names its evaluation
+    model is a voter, named "<name> (<model>)"; each test case is a question, named by its name. A metric votes "pass" or
+    "fail", a classifier its label; an error is no vote. Returns {"votes": ...}, the input of measure()."""
+    return _ref("yoriai_convert").from_deepeval(_doc(source))
 
 
 def selftest():

@@ -25,7 +25,7 @@ print("python witness: %d of %d vectors match" % (wit_total - len(wit_bad), wit_
 import check_select_python  # noqa: E402  which judges to keep (yoriai-select-v1)
 sel_total, sel_bad = check_select_python.run()
 print("python select: %d of %d vectors match" % (sel_total - len(sel_bad), sel_total))
-import check_convert_python  # noqa: E402  the votes from promptfoo and Inspect AI (yoriai-convert-v1)
+import check_convert_python  # noqa: E402  the votes from promptfoo, Inspect AI and DeepEval (yoriai-convert-v1)
 con_total, con_bad = check_convert_python.run()
 print("python convert: %d of %d vectors match" % (con_total - len(con_bad), con_total))
 import yoriai_verify  # noqa: E402  the witnessed council record, checked from end to end

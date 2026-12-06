@@ -2,9 +2,9 @@
 
 The votes of a judge panel, read from the files that evaluation tools write.
 
-Teams already run panels of AI judges inside their evaluation tools: several `llm-rubric` graders in promptfoo, or `model_graded_qa` with a list of grader models in Inspect AI. This method reads the file such a run leaves and returns the `votes` object of `yoriai-measure-v2` ([`SPEC.md`](SPEC.md), section 1), so the panel can be measured as it is, without retyping a label.
+Teams already run panels of AI judges inside their evaluation tools: several `llm-rubric` graders in promptfoo, `model_graded_qa` with a list of grader models in Inspect AI, or several metrics or classifiers on different models in DeepEval. This method reads the file such a run leaves and returns the `votes` object of `yoriai-measure-v2` ([`SPEC.md`](SPEC.md), section 1), so the panel can be measured as it is, without retyping a label.
 
-Two reference implementations follow it: `python/yoriai_convert.py` and `js/convert.js`. The file `vectors/convert-v1.json` holds 31 cases, 8 of them errors, built from real output of promptfoo 0.127.0 and inspect-ai 0.3.295 (the runs are in [`integrations/`](integrations/)) and from edits of it. An implementation conforms when it returns the same votes, compared as JSON values, and the same error texts for every case.
+Two reference implementations follow it: `python/yoriai_convert.py` and `js/convert.js`. The file `vectors/convert-v1.json` holds 45 cases, 12 of them errors, built from real output of promptfoo 0.127.0, inspect-ai 0.3.295 and deepeval 4.3.7 (the runs are in [`integrations/`](integrations/)) and from edits of it. An implementation conforms for a tool when it returns the same votes, compared as JSON values, and the same error texts for every case of that tool's format (`promptfoo`, `inspect`, `deepeval`). Section 6 (DeepEval) was added in YORIAI 0.16.4; sections 1 to 5 and their 31 cases did not change.
 
 Words: MUST and MUST NOT are normative. "Sorted" always means sorted by Unicode code point.
 
@@ -74,3 +74,33 @@ When no vote is found: `no judges: the log holds no scores with a value`.
 - Inspect cannot say which scorers are model judges and which are rules (`match`, `includes`). Every scorer is read unless `scorers` names the ones to read.
 - Neither file holds correct answers for the judges' verdicts. Give `gold` separately, keyed by the questions above; with `question_var` (promptfoo) or the sample ids (Inspect) the keys are your own.
 - The conversion changes no verdict. A judge that answered with an error has no vote rather than a wrong one.
+
+## 6. DeepEval
+
+### 6.1 The file
+
+The input is a DeepEval test run as JSON: the `test_run_<time>.json` that DeepEval writes to the folder given as `results_folder` (in `DisplayConfig`) or as `DEEPEVAL_RESULTS_FOLDER`, or its snapshot of the last run, `.deepeval/.latest_run_full.json`. At least one of `testCases` and `conversationalTestCases` MUST be a list; otherwise the conversion fails with `not a DeepEval test run (save one with DisplayConfig(results_folder=...) or DEEPEVAL_RESULTS_FOLDER)`. A missing one, or one that is not a list, counts as empty.
+
+### 6.2 Questions
+
+The test cases are those of `testCases`, then those of `conversationalTestCases`, each list in its order. Each test case is a question, named by its `name`. A name met a second time becomes `<name>#2`, a third time `#3`, and so on.
+
+Errors, in this order for each test case: `test case <k> is not an object`; `test case <k> has no name` when `name` is not a name. Here `<k>` counts the test cases from 0 over both lists, in the order above.
+
+### 6.3 Judges and their votes
+
+The judges of a test case are, in this order, the entries of its `metricsData` and then the classifiers among the entries of its `classifications` (a missing list, or one that is not a list, counts as empty), counting only the entries that are objects whose `name` and `evaluationModel` are both names. An entry that names no evaluation model (a rule, such as an exact match) is not a judge; a custom metric that calls a model counts when it sets `evaluation_model`.
+
+A judge's name is its `name`, a space, and its `evaluationModel` in parentheses: `Correctness [GEval] (gpt-4.1)`. Two judges of the same test case with the same name are the first and the second of that name (section 2 then numbers them); the same position in every test case is the same judge. The entries of `classifications` with the same name and evaluation model, for one test case, are one classifier: DeepEval allows one classifier of a name in a run, and a classifier that gives several labels writes one entry for each.
+
+A metric's vote is `"pass"` when its `success` is `true`, and `"fail"` when it is `false`. There is no vote when `success` is not a boolean, or when its `error` is a name: DeepEval records a metric that failed to run as `success: false` with the error, and that is not a judgement.
+
+A classifier's vote is its `label`, as it is, when exactly one of its entries for the test case has a `label` that is a name and none of them has an `error` that is a name. There is no vote when the classifier gave no label, or more than one: one test case, one choice. The `success` of a classifier, which compares its label with an expected one, is not read.
+
+When no vote is found: `no judges: the test run holds no metric or classifier with an evaluation model and a verdict`.
+
+### 6.4 What is not read
+
+- A test case's own `success`, the run's `metricsScores`, `testPassed` and `testFailed` are aggregates, not judges.
+- Scores are not read: a metric's verdict is its `success` against its own threshold, as DeepEval decided it.
+- DeepEval's expected outputs are not right answers for the judges' verdicts. Give `gold` separately, keyed by the test case names.

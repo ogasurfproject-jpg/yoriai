@@ -1,6 +1,6 @@
 // Run the JavaScript conversion against vectors/convert-v1.json (yoriai-convert-v1): node vectors/check_convert_js.mjs
 import { readFileSync } from "node:fs";
-import { fromPromptfoo, fromInspect } from "../js/convert.js";
+import { fromPromptfoo, fromInspect, fromDeepeval } from "../js/convert.js";
 
 const canon = (v) => Array.isArray(v) ? "[" + v.map(canon).join(",") + "]"
   : v && typeof v === "object" ? "{" + Object.keys(v).sort().map((k) => JSON.stringify(k) + ":" + canon(v[k])).join(",") + "}" : JSON.stringify(v);
@@ -12,7 +12,8 @@ export async function run() {
     const o = c.options || {};
     let ok;
     try {
-      const got = c.format === "promptfoo" ? fromPromptfoo(c.input, { questionVar: o.question_var ?? null }) : fromInspect(c.input, { scorers: o.scorers ?? null });
+      const got = c.format === "promptfoo" ? fromPromptfoo(c.input, { questionVar: o.question_var ?? null })
+        : c.format === "deepeval" ? fromDeepeval(c.input) : fromInspect(c.input, { scorers: o.scorers ?? null });
       ok = "expected" in c && canon(got) === canon(c.expected);
     } catch (e) { ok = "error" in c && e.message === c.error; }
     if (!ok) bad.push(k);

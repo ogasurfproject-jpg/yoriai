@@ -6,10 +6,10 @@ branding:
   color: blue
 inputs:
   votes:
-    description: "The judgements: a JSON file in the yoriai-measure-v2 input format (SPEC.md), or a CSV or JSON Lines file with one judgement per row (columns voter, question, label). With from: the results file of promptfoo eval -o results.json, or an Inspect AI eval log as JSON."
+    description: "The judgements: a JSON file in the yoriai-measure-v2 input format (SPEC.md), or a CSV or JSON Lines file with one judgement per row (columns voter, question, label). With from: the results file of promptfoo eval -o results.json, an Inspect AI eval log as JSON, or a DeepEval test run (test_run_<time>.json from results_folder)."
     required: true
   from:
-    description: "Optional: promptfoo or inspect, to read the judges' votes from that tool's file (yoriai-convert-v1, CONVERT.md): every model-graded assertion of a promptfoo run is a judge; every scorer of an Inspect AI log is, and so is every grader of a panel. Empty: votes is in YORIAI's own format."
+    description: "Optional: promptfoo, inspect or deepeval, to read the judges' votes from that tool's file (yoriai-convert-v1, CONVERT.md): every model-graded assertion of a promptfoo run is a judge; every scorer of an Inspect AI log is, and so is every grader of a panel; every metric and classifier of a DeepEval test run that names its evaluation model is (from 0.16.4). Empty: votes is in YORIAI's own format."
     required: false
     default: ""
   question-var:
