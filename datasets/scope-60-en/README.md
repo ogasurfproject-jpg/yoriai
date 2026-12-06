@@ -9,9 +9,10 @@ The set follows from grounding 60 ([`../grounding-60-en/`](../grounding-60-en/))
 | Step | When (UTC) | Record |
 |---|---|---|
 | Questions fixed | 2026-12-06 | [`questions.json`](questions.json), canonical SHA-256 `92dfdfe1b0aa...`; the authors' intended labels and kinds sealed, SHA-256 `a3bd99ce9e59...` |
+| Computation fixed | 2026-12-06 | [`compute.py`](compute.py) checks every hash and computes every number of the preregistration from the files that will be placed here; written and tested on made-up ballots and counts before any model or person is asked |
 | AI run | planned between 2026-12-09 and 2026-12-13 | eight models, every call witnessed; the run is sealed and timestamped in Bitcoin before the people are asked |
 | People's judgements | after the AI run is sealed and following 60 has closed | 50 people on Prolific, through the judging page at judge.yoriai-ai.com |
-| Seal opened, results computed | after the people's judgements are in | |
+| Seal opened, results computed | after the people's judgements are in | `python3 datasets/scope-60-en/compute.py` writes `results.json`; with `--check` it recomputes and compares |
 
 The items, the labels and the instructions are in `questions.json`, exactly as the models and the people see them. The authors' intended labels, and which way each answer widens or keeps within its source, stay sealed until the people's judgements are in; then the sealed file is published here and its SHA-256 must be the one above.
 
