@@ -6,6 +6,22 @@
 export const VERSION = "0.16.0";
 export const MEASURE_V2 = "yoriai-measure-v2";
 export const ABSTAIN_WORDS = new Set(["", "abstain", "unknown", "判断できない", "棄権", "わからない", "分からない", "n/a", "none"]);
+// Trimming (section 1): every character that Python's str.strip() or JavaScript's String.prototype.trim() removes,
+// so that both languages trim the same ones.
+const TRIM_RE = /^[\t\n\v\f\r\x1c-\x1f \x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+|[\t\n\v\f\r\x1c-\x1f \x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+$/g;
+// The text the abstain test compares (section 1): trimmed, then lower-cased.
+export const norm = (s) => String(s).replace(TRIM_RE, "").toLowerCase();
+// The checks of section 1 on seed, options and abstain_labels, made after the checks on votes.
+export function inputError(args, seed = true) {
+  if (seed && args.seed !== undefined && args.seed !== null && typeof args.seed !== "string") return "seed must be a string";
+  for (const key of ["options", "abstain_labels"]) {
+    const x = args[key];
+    if (x !== undefined && x !== null && !(Array.isArray(x) && x.every((o) => typeof o === "string"))) return key + " must be a list of strings";
+  }
+  return null;
+}
+// abstain_labels, trimmed and lower-cased, when it holds at least one entry; else the default words.
+export const abstainSet = (args) => { const al = (args.abstain_labels || []).map(norm); return al.length ? new Set(al) : ABSTAIN_WORDS; };
 const DRAWS = 2000;
 
 // ---- SHA-256 (synchronous, so the baseline loop stays simple) ----
@@ -261,7 +277,7 @@ export function seedMaterial(votes) {
   return rows.map((r) => r.join("\t")).join("\n");
 }
 
-export const isAbst = (c, abst) => c == null || abst.has(String(c).trim().toLowerCase());
+export const isAbst = (c, abst) => c == null || abst.has(norm(c));
 
 export function measure(args) {
   const votes = args && args.votes;
@@ -273,16 +289,17 @@ export function measure(args) {
       if ([vid, q, c || ""].some((x) => /[\t\n]/.test(x))) return { error: "ids and choices may not contain tabs or line breaks" };
     }
   }
-  const al = (args.abstain_labels || []).map((w) => String(w).toLowerCase());
-  const abstW = al.length ? new Set(al) : ABSTAIN_WORDS;
+  const inErr = inputError(args);
+  if (inErr) return { error: inErr };
+  const abstW = abstainSet(args);
   const qids = [...new Set(Object.values(votes).flatMap((v) => Object.keys(v)))].sort(cpCmp);
   if (qids.length < 2) return { error: "effective voters needs two or more questions; with one question only the tally is meaningful" };
   let labels = [...new Set(Object.values(votes).flatMap((v) => Object.values(v)).filter((c) => !isAbst(c, abstW)).map(String))].sort(cpCmp);
-  if (labels.length < 1) return { error: "every vote is an abstention" };
-  const extra = (args.options || []).map(String).filter((o) => !abstW.has(o.trim().toLowerCase()));
+  const extra = (args.options || []).map(String).filter((o) => !abstW.has(norm(o)));
   const unknown = labels.filter((lb) => extra.length && !extra.includes(lb));
   if (unknown.length) return { error: "votes use choices that are not in options: " + unknown.slice(0, 5).join(", ") };
   labels = [...new Set([...labels, ...extra])].sort(cpCmp);
+  if (labels.length < 1) return { error: "every vote is an abstention" };
   const lid = new Map(labels.map((lb, k) => [lb, "c" + k]));
   const qmap = new Map(qids.map((q, k) => [q, "q" + k]));
   const optIds = labels.map((lb) => lid.get(lb));
@@ -518,7 +535,7 @@ function referenceBlock(args, votes, voters, qids, labels, lid, qmap, real, rows
 
   const gold = args.gold;
   if (gold === undefined || gold === null) return out;
-  const GR = R.filter((q) => typeof gold[q] === "string" && !abstW.has(gold[q].trim().toLowerCase()));
+  const GR = R.filter((q) => typeof gold[q] === "string" && !abstW.has(norm(gold[q])));
   const answer = (vid, q) => {
     const c = (votes[vid] || {})[q];
     if (c === undefined || isAbst(c, abstW)) return null;
@@ -607,7 +624,7 @@ const JOINT_METHOD = "questions: questions in gold that two or more voters answe
 // Section 6b (Python: yoriai_measure.joint_block): how often the voters are wrong together, which the error correlation
 // cannot show when a voter is right, or wrong, on every question it shares with another. The errors are those of goldBlock.
 function jointBlock(votes, voters, qids, gold, abstW, g) {
-  const G = qids.filter((q) => typeof gold[q] === "string" && !abstW.has(gold[q].trim().toLowerCase()));
+  const G = qids.filter((q) => typeof gold[q] === "string" && !abstW.has(norm(gold[q])));
   const err = (vid, q) => {
     const c = (votes[vid] || {})[q];
     if (c === undefined || isAbst(c, abstW)) return null;
@@ -638,7 +655,7 @@ function goldBlock(votes, voters, qids, gold, abstW, tally, kinds) {
   const qset = new Set(qids);
   const unknown = Object.keys(gold).filter((q) => !qset.has(q)).sort(cpCmp);
   if (unknown.length) return { error: "gold names questions that have no votes: " + unknown.slice(0, 5).join(", ") };
-  const G = qids.filter((q) => typeof gold[q] === "string" && !abstW.has(gold[q].trim().toLowerCase()));
+  const G = qids.filter((q) => typeof gold[q] === "string" && !abstW.has(norm(gold[q])));
   if (!G.length) return { error: "gold has no usable answer" };
   const err = (vid, q) => {
     const c = (votes[vid] || {})[q];

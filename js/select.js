@@ -2,7 +2,7 @@
 // For every panel size it lists the sub-panel whose majority is right most often, what removing each voter changes,
 // and whether a sub-panel chosen on half of the questions keeps its accuracy on the other half.
 // No dependencies beyond ./measure.js. Works in Cloudflare Workers, Node 18+ and browsers. Apache-2.0, Yakumo Co., Ltd.
-import { fmt, cpCmp, isAbst, ABSTAIN_WORDS } from "./measure.js";
+import { fmt, cpCmp, isAbst, norm, inputError, abstainSet } from "./measure.js";
 
 export const SELECT_V1 = "yoriai-select-v1";
 export const SELECT_VERSION = "0.17.0"; // the YORIAI release that added select; the measurement itself is still measure.js VERSION
@@ -28,13 +28,14 @@ function parse(args) {
       if ([vid, q, c || ""].some((x) => /[\t\n]/.test(x))) return { error: "ids and choices may not contain tabs or line breaks" };
     }
   }
+  const inErr = inputError(args, false); // seed is not used here, so it is not checked
+  if (inErr) return { error: inErr };
   if (Object.keys(votes).length > SELECT_MAX_VOTERS) return { error: `select works with up to ${SELECT_MAX_VOTERS} voters` };
-  const al = (args.abstain_labels || []).map((w) => String(w).toLowerCase());
-  const abst = al.length ? new Set(al) : ABSTAIN_WORDS;
+  const abst = abstainSet(args);
   const qids = [...new Set(Object.values(votes).flatMap((v) => Object.keys(v)))].sort(cpCmp);
   if (qids.length < 2) return { error: "effective voters needs two or more questions; with one question only the tally is meaningful" };
   let labels = [...new Set(Object.values(votes).flatMap((v) => Object.values(v)).filter((c) => !isAbst(c, abst)).map(String))].sort(cpCmp);
-  const extra = (args.options || []).map(String).filter((o) => !abst.has(o.trim().toLowerCase()));
+  const extra = (args.options || []).map(String).filter((o) => !abst.has(norm(o)));
   const unknown = labels.filter((lb) => extra.length && !extra.includes(lb));
   if (unknown.length) return { error: "votes use choices that are not in options: " + unknown.slice(0, 5).join(", ") };
   labels = [...new Set([...labels, ...extra])].sort(cpCmp);
@@ -46,7 +47,7 @@ function parse(args) {
   const qset = new Set(qids);
   const missing = Object.keys(gold).filter((q) => !qset.has(q)).sort(cpCmp);
   if (missing.length) return { error: "gold names questions that have no votes: " + missing.slice(0, 5).join(", ") };
-  const G = qids.filter((q) => typeof gold[q] === "string" && !abst.has(gold[q].trim().toLowerCase()));
+  const G = qids.filter((q) => typeof gold[q] === "string" && !abst.has(norm(gold[q])));
   if (!G.length) return { error: "gold has no usable answer" };
   return { votes, abst, qids, labels, gold, G };
 }

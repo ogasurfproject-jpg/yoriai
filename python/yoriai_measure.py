@@ -19,6 +19,31 @@ import yoriai_core as yc  # noqa: E402
 
 VERSION = "0.16.0"
 ABSTAIN_WORDS = {"", "abstain", "unknown", "判断できない", "棄権", "わからない", "分からない", "n/a", "none"}
+# Trimming (section 1): every character that Python's str.strip() or JavaScript's String.prototype.trim() removes,
+# so that both languages trim the same ones.
+TRIM_CHARS = ("\t\n\x0b\x0c\r\x1c\x1d\x1e\x1f \x85\xa0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a"
+              "\u2028\u2029\u202f\u205f\u3000\ufeff")
+
+
+def norm(s):
+    """The text the abstain test compares (section 1): trimmed, then lower-cased."""
+    return str(s).strip(TRIM_CHARS).lower()
+
+
+def input_error(args, seed=True):
+    """The checks of section 1 on seed, options and abstain_labels, made after the checks on votes."""
+    if seed and args.get("seed") is not None and not isinstance(args.get("seed"), str):
+        return "seed must be a string"
+    for key in ("options", "abstain_labels"):
+        x = args.get(key)
+        if x is not None and not (isinstance(x, list) and all(isinstance(o, str) for o in x)):
+            return "%s must be a list of strings" % key
+    return None
+
+
+def abstain_set(args):
+    """abstain_labels, trimmed and lower-cased, when it holds at least one entry; else the default words."""
+    return set(norm(w) for w in (args.get("abstain_labels") or [])) or ABSTAIN_WORDS
 
 
 def seed_material(votes):
@@ -39,12 +64,15 @@ def measure(args):
                 return {"error": "choices must be strings or null"}
             if any(ch in x for x in (vid, q, c or "") for ch in "\t\n"):
                 return {"error": "ids and choices may not contain tabs or line breaks"}
-    abst = set(w.lower() for w in (args.get("abstain_labels") or [])) or ABSTAIN_WORDS
+    err = input_error(args)
+    if err:
+        return {"error": err}
+    abst = abstain_set(args)
     qids = sorted(set(q for v in votes.values() if isinstance(v, dict) for q in v))
     if len(qids) < 2:
         return {"error": "effective voters needs two or more questions; with one question only the tally is meaningful"}
-    labels = sorted(set(str(c) for v in votes.values() for c in v.values() if c is not None and str(c).strip().lower() not in abst))
-    extra = [str(o) for o in (args.get("options") or []) if str(o).strip().lower() not in abst]
+    labels = sorted(set(str(c) for v in votes.values() for c in v.values() if c is not None and norm(c) not in abst))
+    extra = [str(o) for o in (args.get("options") or []) if norm(o) not in abst]
     unknown = [lb for lb in labels if extra and lb not in extra]
     if unknown:
         return {"error": "votes use choices that are not in options: " + ", ".join(unknown[:5])}
@@ -63,7 +91,7 @@ def measure(args):
         row = {}
         for q in qids:
             c = (votes[vid] or {}).get(q)
-            row[qmap[q]] = "abstain" if c is None or str(c).strip().lower() in abst else lid[str(c)]
+            row[qmap[q]] = "abstain" if c is None or norm(c) in abst else lid[str(c)]
         vl.append(row)
     seed = args.get("seed") or ("yoriai-mcp|" + ac.sha256_hex(seed_material(votes).encode("utf-8")))
     st = yc.panel_stats(vl, defn, seed, yc.MEASURE_V2)
@@ -293,11 +321,11 @@ def reference_block(args, votes, voters, qids, labels, lid, qmap, defn, vl, abst
     gold = args.get("gold")
     if gold is None:
         return out
-    GR = [q for q in R if isinstance(gold.get(q), str) and gold[q].strip().lower() not in abst]
+    GR = [q for q in R if isinstance(gold.get(q), str) and norm(gold[q]) not in abst]
 
     def answer(vid, q):
         c = (votes[vid] or {}).get(q)
-        if c is None or str(c).strip().lower() in abst:
+        if c is None or norm(c) in abst:
             return None
         return str(c)
 
@@ -389,11 +417,11 @@ JOINT_METHOD = ("questions: questions in gold that two or more voters answered; 
 def joint_block(votes, voters, qids, gold, abst, g):
     """Section 6b: how often the voters are wrong together, which the error correlation cannot show when a voter is right,
     or wrong, on every question it shares with another. The errors are exactly those of gold_block."""
-    G = [q for q in qids if isinstance(gold.get(q), str) and gold[q].strip().lower() not in abst]
+    G = [q for q in qids if isinstance(gold.get(q), str) and norm(gold[q]) not in abst]
 
     def err(vid, q):
         c = (votes[vid] or {}).get(q)
-        if c is None or str(c).strip().lower() in abst:
+        if c is None or norm(c) in abst:
             return None
         return 0 if str(c) == gold[q] else 1
 
@@ -430,13 +458,13 @@ def gold_block(votes, voters, qids, gold, abst, tally, kinds=None):
     unknown = sorted(q for q in gold if q not in qset)
     if unknown:
         return {"error": "gold names questions that have no votes: " + ", ".join(unknown[:5])}
-    G = [q for q in qids if isinstance(gold.get(q), str) and gold[q].strip().lower() not in abst]
+    G = [q for q in qids if isinstance(gold.get(q), str) and norm(gold[q]) not in abst]
     if not G:
         return {"error": "gold has no usable answer"}
 
     def err(vid, q):
         c = (votes[vid] or {}).get(q)
-        if c is None or str(c).strip().lower() in abst:
+        if c is None or norm(c) in abst:
             return None
         return 0 if str(c) == gold[q] else 1
 

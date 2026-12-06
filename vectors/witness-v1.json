@@ -4148,6 +4148,144 @@
      }
     }
    }
+  },
+  {
+   "name": "test records: labels the same after trimming every character of SPEC section 1 (U+FEFF, U+0085) and lower case",
+   "witnesses": {
+    "A1": [
+     {
+      "case": 0
+     }
+    ],
+    "A2": [
+     {
+      "case": 1
+     }
+    ],
+    "C": [
+     {
+      "case": 2
+     }
+    ],
+    "N": [
+     {
+      "case": 3
+     }
+    ]
+   },
+   "votes": {
+    "A1": {
+     "q1": "﻿YES",
+     "q2": "no"
+    },
+    "A2": {
+     "q1": "yes",
+     "q2": "yes"
+    },
+    "C": {
+     "q1": "yes",
+     "q2": "no",
+     "q3": "no"
+    },
+    "N": {
+     "q1": 1,
+     "q2": "no"
+    }
+   },
+   "attestors": "test",
+   "endpoints": {
+    "anthropic": "https://localhost:8443/v1/messages",
+    "openai": "https://localhost:8443/v1/chat/completions",
+    "xai": "https://localhost:8443/v1/chat/completions",
+    "mistral": "https://localhost:8443/v1/chat/completions",
+    "deepseek": "https://localhost:8443/chat/completions",
+    "gemini": "https://localhost:8443/v1beta/models/{model}:generateContent"
+   },
+   "expected": {
+    "method": "yoriai-witness-v1",
+    "witnessed_voters": 1,
+    "voters_with_records": 4,
+    "voters": {
+     "A1": {
+      "records": [
+       {
+        "provider": "anthropic",
+        "held": true,
+        "failed": [],
+        "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e",
+        "model_requested": "claude-test-1",
+        "model_reported": "claude-test-1-20261204",
+        "reply_id": "msg_test_5"
+       }
+      ],
+      "questions": 2,
+      "matched": 2,
+      "differ": [],
+      "missing": [],
+      "witnessed": true
+     },
+     "A2": {
+      "records": [
+       {
+        "provider": "openai",
+        "held": true,
+        "failed": [],
+        "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e",
+        "model_requested": "gpt-test-1",
+        "model_reported": "gpt-test-1-2026-12-04",
+        "reply_id": "chatcmpl-test6"
+       }
+      ],
+      "questions": 2,
+      "matched": 1,
+      "differ": [
+       "q2"
+      ],
+      "missing": [],
+      "witnessed": false
+     },
+     "C": {
+      "records": [
+       {
+        "provider": "gemini",
+        "held": true,
+        "failed": [],
+        "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e",
+        "model_requested": "models/gemini-test-1",
+        "model_reported": "gemini-test-1-001",
+        "reply_id": "resp-test-7"
+       }
+      ],
+      "questions": 3,
+      "matched": 2,
+      "differ": [],
+      "missing": [
+       "q3"
+      ],
+      "witnessed": false
+     },
+     "N": {
+      "records": [
+       {
+        "provider": "xai",
+        "held": true,
+        "failed": [],
+        "signer": "0x8b91fa39354704e89b3fd9f6d02d81c506e8b59e",
+        "model_requested": "grok-test-1",
+        "model_reported": "grok-test-1-2026-12-04",
+        "reply_id": "chatcmpl-test8"
+       }
+      ],
+      "questions": 2,
+      "matched": 1,
+      "differ": [
+       "q1"
+      ],
+      "missing": [],
+      "witnessed": false
+     }
+    }
+   }
   }
  ]
 }

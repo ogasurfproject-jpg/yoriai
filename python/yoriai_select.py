@@ -44,14 +44,17 @@ def _parse(args):
                 return {"error": "choices must be strings or null"}
             if any(ch in x for x in (vid, q, c or "") for ch in "\t\n"):
                 return {"error": "ids and choices may not contain tabs or line breaks"}
+    err = ym.input_error(args, seed=False)  # seed is not used here, so it is not checked
+    if err:
+        return {"error": err}
     if len(votes) > MAX_VOTERS:
         return {"error": "select works with up to %d voters" % MAX_VOTERS}
-    abst = set(w.lower() for w in (args.get("abstain_labels") or [])) or ym.ABSTAIN_WORDS
+    abst = ym.abstain_set(args)
     qids = sorted(set(q for v in votes.values() for q in v))
     if len(qids) < 2:
         return {"error": "effective voters needs two or more questions; with one question only the tally is meaningful"}
-    labels = sorted(set(str(c) for v in votes.values() for c in v.values() if c is not None and str(c).strip().lower() not in abst))
-    extra = [str(o) for o in (args.get("options") or []) if str(o).strip().lower() not in abst]
+    labels = sorted(set(str(c) for v in votes.values() for c in v.values() if c is not None and ym.norm(c) not in abst))
+    extra = [str(o) for o in (args.get("options") or []) if ym.norm(o) not in abst]
     unknown = [lb for lb in labels if extra and lb not in extra]
     if unknown:
         return {"error": "votes use choices that are not in options: " + ", ".join(unknown[:5])}
@@ -70,7 +73,7 @@ def _parse(args):
     unknown = sorted(q for q in gold if q not in qset)
     if unknown:
         return {"error": "gold names questions that have no votes: " + ", ".join(unknown[:5])}
-    G = [q for q in qids if isinstance(gold.get(q), str) and gold[q].strip().lower() not in abst]
+    G = [q for q in qids if isinstance(gold.get(q), str) and ym.norm(gold[q]) not in abst]
     if not G:
         return {"error": "gold has no usable answer"}
     return {"votes": votes, "abst": abst, "qids": qids, "labels": labels, "gold": gold, "G": G}
@@ -92,7 +95,7 @@ def select(args):
 
     def choice(vid, q):
         c = votes[vid].get(q)
-        return None if c is None or str(c).strip().lower() in abst else str(c)
+        return None if c is None or ym.norm(c) in abst else str(c)
 
     # Per question of G: which voters chose each label, which abstained, and which were wrong.
     qinfo = []

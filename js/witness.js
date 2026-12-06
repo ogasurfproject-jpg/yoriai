@@ -420,7 +420,11 @@ export function votesInReply(text) {
   return out
 }
 
-const sameLabel = (a, b) => typeof a === 'string' && typeof b === 'string' && a.trim().toLowerCase() === b.trim().toLowerCase()
+// Labels are compared trimmed and lower-cased; trimming removes the characters of yoriai-measure-v2 section 1,
+// every character that Python's str.strip() or JavaScript's String.prototype.trim() removes.
+const TRIM_RE = /^[\t\n\v\f\r\x1c-\x1f \x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+|[\t\n\v\f\r\x1c-\x1f \x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+$/g
+const label = (s) => s.replace(TRIM_RE, '').toLowerCase()
+const sameLabel = (a, b) => typeof a === 'string' && typeof b === 'string' && label(a) === label(b)
 
 // witnessReport(witnesses, votes, attestors): for each voter that sent records, every record checked (section 3),
 // and the voter's votes compared with the votes in the replies its holding records signed. A voter is witnessed

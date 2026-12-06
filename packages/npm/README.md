@@ -33,7 +33,7 @@ npx yoriai measure judgements.csv --gold gold.csv
 
 ```
 npx yoriai provenance   # the commit the files come from; every SHA-256 checked
-npx yoriai selftest     # the repository's own conformance checkers: 113 measurement, 438 log, 72 witness, 51 select and 47 conversion vectors
+npx yoriai selftest     # the repository's own conformance checkers: 120 measurement, 438 log, 73 witness, 54 select and 47 conversion vectors
 ```
 
 The files under `ref/` are the repository's own, byte for byte. The package adds only `index.js` and `cli.js`. No dependencies, Node 20 or later. Apache-2.0. By YORIAI (Yakumo Co., Ltd.). The Python twin is `pip install yoriai`.

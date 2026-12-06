@@ -28,6 +28,11 @@ BODY_REGEX = "\\r\\n\\r\\n(?<body>.*)$"
 HERE = os.path.dirname(os.path.abspath(__file__))
 ATTESTORS_FILE = os.path.join(HERE, "..", "witness", "attestors.json")
 
+# Labels are compared trimmed and lower-cased; trimming removes the characters of yoriai-measure-v2 section 1,
+# every character that Python's str.strip() or JavaScript's String.prototype.trim() removes.
+TRIM_CHARS = ("\t\n\x0b\x0c\r\x1c\x1d\x1e\x1f \x85\xa0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a"
+              "\u2028\u2029\u202f\u205f\u3000\ufeff")
+
 # ---------------------------------------------------------------------------------------------
 # Keccak-256 (the original Keccak padding, as Ethereum uses; not SHA3-256)
 # ---------------------------------------------------------------------------------------------
@@ -466,7 +471,7 @@ def witness_report(witnesses, votes, attestors, endpoints=None):
         for q in qs:
             if q not in signed:
                 missing.append(q)
-            elif isinstance(mine[q], str) and signed[q].strip().lower() == mine[q].strip().lower():
+            elif isinstance(mine[q], str) and signed[q].strip(TRIM_CHARS).lower() == mine[q].strip(TRIM_CHARS).lower():
                 matched += 1
             else:
                 differ.append(q)

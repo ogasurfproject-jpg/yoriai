@@ -4,9 +4,11 @@ Which judges to keep?
 
 Given the votes of a panel and the correct answers to some of its questions, this method scores every sub-panel: how often its majority is right, how often all of its members are wrong together, and how independent their errors are. It lists the best sub-panel of every size, what removing each voter changes, and whether a sub-panel chosen on half of the questions stays as accurate on the other half.
 
-This document fixes the computation so that any language reproduces every digit. Two reference implementations follow it: `python/yoriai_select.py` and `js/select.js`. The file `vectors/select-v1.json` holds 51 inputs with their expected outputs, 13 of them errors. An implementation conforms when it returns the same values for every vector. The measurement it builds on is [`SPEC.md`](SPEC.md) (`yoriai-measure-v2`).
+This document fixes the computation so that any language reproduces every digit. Two reference implementations follow it: `python/yoriai_select.py` and `js/select.js`. The file `vectors/select-v1.json` holds 54 inputs with their expected outputs, 14 of them errors. An implementation conforms when it returns the same values for every vector. The measurement it builds on is [`SPEC.md`](SPEC.md) (`yoriai-measure-v2`).
 
 Words: MUST and MUST NOT are normative. "Sorted" always means sorted by Unicode code point.
+
+Revision of 2026-12-07 (YORIAI 0.16.5): the checks on `options` and `abstain_labels`, the trimming of `abstain_labels` and the characters that trimming removes follow `yoriai-measure-v2` section 1 as revised the same day. Three vectors fix this; the earlier ones did not change.
 
 ## 1. Input
 
@@ -26,10 +28,11 @@ The input of `yoriai-measure-v2` section 1, with `gold` (section 6a there) requi
 The checks run in this order, and the error texts are those of the reference implementations:
 
 1. the checks on `votes` of `yoriai-measure-v2` section 1: two or more voters, an object per voter, choices that are strings or null, no tab or line break in ids and choices;
-2. more than 12 voters: `select works with up to 12 voters`;
-3. fewer than two questions, a vote outside `options`, and no real label at all (tested after the non-abstaining `options` are joined to the labels), with the texts of `yoriai-measure-v2`;
-4. `gold` missing or null: `select needs gold: the correct choice for some of the questions`;
-5. the checks of `yoriai-measure-v2` section 6a on `gold`, in its order.
+2. an `options` or `abstain_labels` that is not a list of strings, with the texts of `yoriai-measure-v2` section 1 (`seed` is not checked, as it is not used);
+3. more than 12 voters: `select works with up to 12 voters`;
+4. fewer than two questions, a vote outside `options`, and no real label at all (tested after the non-abstaining `options` are joined to the labels), with the texts of `yoriai-measure-v2`;
+5. `gold` missing or null: `select needs gold: the correct choice for some of the questions`;
+6. the checks of `yoriai-measure-v2` section 6a on `gold`, in its order.
 
 ## 2. Panels and their numbers
 

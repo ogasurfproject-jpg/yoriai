@@ -2,10 +2,10 @@
  "name": "yoriai-measure-v2 conformance vectors",
  "method": "yoriai-measure-v2",
  "generated_by": "python/yoriai_measure.py",
- "count": 113,
+ "count": 120,
  "with_gold": 43,
  "with_reference": 16,
- "live_check": "2026-12-04: every case also equals POST https://yoriai-ai.com/measure (YORIAI 0.15.0, and again 0.16.0), with tool left out; a case whose expected output is an error comes back as HTTP 400 with that error",
+ "live_check": "2026-12-04: every case of YORIAI 0.16.0 (the first 111) also equals POST https://yoriai-ai.com/measure (YORIAI 0.15.0, and again 0.16.0), with tool left out; a case whose expected output is an error comes back as HTTP 400 with that error. The cases added in 0.16.5 are checked the same way once the service runs 0.16.5",
  "compare": "compare as JSON values (key order does not matter); every key of expected except the top-level 'reading' must be equal; numbers are strings with exactly three decimals",
  "cases": [
   {
@@ -14872,6 +14872,310 @@
      "kish_above_voters": false,
      "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
     }
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "a": {
+      "q1": "yes",
+      "q2": "no",
+      "q3": "yes"
+     },
+     "b": {
+      "q1": "yes",
+      "q2": "yes",
+      "q3": "no"
+     },
+     "c": {
+      "q1": "no",
+      "q2": "no",
+      "q3": "yes"
+     }
+    },
+    "seed": 42
+   },
+   "expected": {
+    "error": "seed must be a string"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "a": {
+      "q1": "yes",
+      "q2": "no",
+      "q3": "yes"
+     },
+     "b": {
+      "q1": "yes",
+      "q2": "yes",
+      "q3": "no"
+     },
+     "c": {
+      "q1": "no",
+      "q2": "no",
+      "q3": "yes"
+     }
+    },
+    "options": [
+     "yes",
+     "no",
+     null
+    ]
+   },
+   "expected": {
+    "error": "options must be a list of strings"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "a": {
+      "q1": "yes",
+      "q2": "no",
+      "q3": "yes"
+     },
+     "b": {
+      "q1": "yes",
+      "q2": "yes",
+      "q3": "no"
+     },
+     "c": {
+      "q1": "no",
+      "q2": "no",
+      "q3": "yes"
+     }
+    },
+    "options": "yes"
+   },
+   "expected": {
+    "error": "options must be a list of strings"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "a": {
+      "q1": "yes",
+      "q2": "no",
+      "q3": "yes"
+     },
+     "b": {
+      "q1": "yes",
+      "q2": "yes",
+      "q3": "no"
+     },
+     "c": {
+      "q1": "no",
+      "q2": "no",
+      "q3": "yes"
+     }
+    },
+    "abstain_labels": [
+     "skip",
+     0
+    ]
+   },
+   "expected": {
+    "error": "abstain_labels must be a list of strings"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "a": {
+      "q1": "skip",
+      "q2": "yes",
+      "q3": "no"
+     },
+     "b": {
+      "q1": "yes",
+      "q2": "Skip",
+      "q3": "no"
+     },
+     "c": {
+      "q1": "no",
+      "q2": "yes",
+      "q3": "skip"
+     }
+    },
+    "abstain_labels": [
+     " Skip "
+    ]
+   },
+   "expected": {
+    "voters": 3,
+    "questions": 3,
+    "effective_voters": "2.000",
+    "mean_pairwise_agreement": "0.667",
+    "shuffle_baseline": {
+     "mean": "1.563",
+     "p2_5": "1.000",
+     "p97_5": "2.000",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "2.126",
+     "p2_5": "1.800",
+     "p97_5": "2.455",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.000",
+    "abstain_rate": "0.333",
+    "reading": "2.000 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.563 (95% range 1.000 to 2.000). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.126 (95% range 1.800 to 2.455); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "q1": {
+      "counts": {
+       "no": 1,
+       "yes": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "q2": {
+      "counts": {
+       "yes": 2,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "q3": {
+      "counts": {
+       "no": 2,
+       "abstain": 1
+      },
+      "outcome": "no"
+     }
+    },
+    "seed": "yoriai-mcp|ea2e7371cdaea2dcf1180e08ee8dedc0de81a4c936f80c2ceffc4b0cd7de2c2e",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "a": {
+      "q1": null,
+      "q2": "abstain"
+     },
+     "b": {
+      "q1": null,
+      "q2": null
+     }
+    },
+    "options": [
+     "yes",
+     "no"
+    ]
+   },
+   "expected": {
+    "voters": 2,
+    "questions": 2,
+    "effective_voters": "0.000",
+    "mean_pairwise_agreement": "0.000",
+    "shuffle_baseline": {
+     "mean": "0.000",
+     "p2_5": "0.000",
+     "p97_5": "0.000",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "0.000",
+     "p2_5": "0.000",
+     "p97_5": "0.000",
+     "draws": 2000
+    },
+    "effective_voters_answered": "0.000",
+    "abstain_rate": "1.000",
+    "reading": "No independent judgement: every voter abstained everywhere.",
+    "tally": {
+     "q1": {
+      "counts": {
+       "abstain": 2
+      },
+      "outcome": "abstain"
+     },
+     "q2": {
+      "counts": {
+       "abstain": 2
+      },
+      "outcome": "abstain"
+     }
+    },
+    "seed": "yoriai-mcp|9e6905fa02a13a5236959d6c6ea4468a6b5e84544e679b636d4e72ae2751cc1b",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
+   }
+  },
+  {
+   "input": {
+    "votes": {
+     "a": {
+      "q1": "﻿abstain",
+      "q2": "yes",
+      "q3": "no"
+     },
+     "b": {
+      "q1": "yes",
+      "q2": "none",
+      "q3": "no"
+     },
+     "c": {
+      "q1": "no",
+      "q2": "yes",
+      "q3": "　unknown"
+     }
+    }
+   },
+   "expected": {
+    "voters": 3,
+    "questions": 3,
+    "effective_voters": "2.000",
+    "mean_pairwise_agreement": "0.667",
+    "shuffle_baseline": {
+     "mean": "1.556",
+     "p2_5": "1.000",
+     "p97_5": "2.000",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "2.134",
+     "p2_5": "1.800",
+     "p97_5": "2.455",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.000",
+    "abstain_rate": "0.333",
+    "reading": "2.000 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.556 (95% range 1.000 to 2.000). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.134 (95% range 1.800 to 2.455); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "q1": {
+      "counts": {
+       "no": 1,
+       "yes": 1,
+       "abstain": 1
+      },
+      "outcome": "split"
+     },
+     "q2": {
+      "counts": {
+       "yes": 2,
+       "abstain": 1
+      },
+      "outcome": "yes"
+     },
+     "q3": {
+      "counts": {
+       "no": 2,
+       "abstain": 1
+      },
+      "outcome": "no"
+     }
+    },
+    "seed": "yoriai-mcp|19cb16f10ea07cecefada67de1ffe2b17c4e4742c8e0ff6cb4cf0fd8360cd645",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors"
    }
   }
  ]
