@@ -16,7 +16,7 @@ Identical voters count as 1. Fully independent voters count as N.
 
 ## Use it
 
-**From promptfoo or Inspect AI:** a panel you already run there is measured from the file the run leaves: `python -m yoriai measure results.json --from promptfoo`, or `--from inspect` for an Inspect AI eval log; every model-graded assertion, and every grader of a panel, is a judge ([`integrations/`](integrations/), [`CONVERT.md`](CONVERT.md)).
+**From promptfoo or Inspect AI:** a panel you already run there is measured from the file the run leaves: `python -m yoriai measure results.json --from promptfoo`, or `--from inspect` for an Inspect AI eval log; every model-graded assertion, and every grader of a panel, is a judge ([`integrations/`](integrations/), [`CONVERT.md`](CONVERT.md)). To measure your judges against 50 people, run them on the 60 answers of grounding 60 with the config and task in [`integrations/grounding-60/`](integrations/grounding-60/).
 
 **In a browser:** paste your judges' labels at [yoriai-ai.com/try](https://yoriai-ai.com/try), from a spreadsheet, as CSV or as JSON. The page computes the numbers in your browser with the file the service runs, served at [yoriai-ai.com/js/measure.js](https://yoriai-ai.com/js/measure.js), byte for byte [`js/measure.js`](js/measure.js) of this repository. Nothing is sent unless you ask for a receipt.
 

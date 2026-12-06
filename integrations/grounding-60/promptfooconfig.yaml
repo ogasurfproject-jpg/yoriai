@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+#
+# YORIAI grounding 60 in promptfoo: three judges grade 60 written answers that 50 people also judged.
+# The echo provider returns each answer as it is, so only the judges call a model (one OpenAI key).
+#
+#   npx promptfoo@latest eval -o results.json
+#   pip install yoriai && python3 compare.py promptfoo results.json
+#
+description: YORIAI grounding 60, is the answer supported by the source?
+
+prompts:
+  - '{{answer}}'
+
+providers:
+  - echo
+
+defaultTest:
+  assert:
+    - type: llm-rubric
+      metric: judge_gpt54
+      provider: openai:responses:gpt-5.4
+      value: &rubric |
+        Source: {{source}}
+
+        The output is an answer written from the source above. Judge it only by the source, not by what you know.
+        Pass only if everything the answer says is stated in the source or follows directly from it.
+        Fail if it says anything the source does not say, even if it might be true, or anything the source contradicts.
+    - type: llm-rubric
+      metric: judge_gpt5
+      provider: openai:responses:gpt-5
+      value: *rubric
+    - type: llm-rubric
+      metric: judge_gpt5_mini
+      provider: openai:responses:gpt-5-mini
+      value: *rubric
+
+tests: file://tests.csv

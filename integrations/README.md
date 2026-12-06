@@ -2,6 +2,8 @@
 
 If your judges already grade in promptfoo or in Inspect AI, measure them from the file the run leaves. No label is retyped and no verdict is changed: [`CONVERT.md`](../CONVERT.md) (`yoriai-convert-v1`) fixes how the file becomes the `votes` of a measurement, and the Python and JavaScript packages, their command lines and the GitHub Action all read it the same way.
 
+To see your judges against people, run them on [`grounding-60/`](grounding-60/): 60 answers that 50 people judged, with a ready promptfoo config and Inspect task, and a script that measures your judges against those people.
+
 ## promptfoo
 
 Every model-graded assertion (`llm-rubric`, `g-eval`, `factuality` and the like) is a judge. Give each one a `metric`, so that its name in the answer says which judge it is:
