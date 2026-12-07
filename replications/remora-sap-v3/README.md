@@ -85,5 +85,9 @@ REMORA's provenance record for the main file (`results/sap_v3_collection.provena
 | `recount.yml` | the reviewed source of `.github/workflows/remora-sap-v3.yml` |
 | `results.json` | everything the plan asks for, with every differing item and its reason |
 | `DEVIATIONS.md` | the order of events with times, and where the run meets the plan |
+| `ADDENDUM-1.md` | what the data's author asked for after seeing the results, and one addition of ours, fixed before any of it runs |
+| `addendum1_remora.py` | the parts of addendum 1 that run REMORA's own code, only in GitHub Actions |
+| `addendum1.py` | YORIAI's own part of addendum 1, and its comparison with REMORA's numbers |
+| `addendum1.yml` | the reviewed source of `.github/workflows/remora-sap-v3-addendum1.yml` |
 
 The plan, the script, the workflow source and the results are YORIAI's, under this repository's licence. REMORA's data and code are not copied here; they stay in REMORA's repository under its own terms.

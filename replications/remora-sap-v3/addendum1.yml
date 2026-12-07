@@ -1,0 +1,57 @@
+# The reviewed source of .github/workflows/remora-sap-v3-addendum1.yml (ADDENDUM-1.md).
+# REMORA's code runs only here, from REMORA's public repository at the two commits ADDENDUM-1.md pins.
+# Run by hand (workflow_dispatch). Uploads only YORIAI's results file and the list of hashes: no REMORA data,
+# no REMORA output file and no copy of the collection leaves the runner.
+name: remora-sap-v3-addendum1
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  addendum1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch REMORA at the two commits ADDENDUM-1.md pins
+        run: |
+          set -euo pipefail
+          fetch() {
+            git init -q "$1"
+            git -C "$1" remote add origin https://github.com/darklordVirtual/REMORA-research
+            git -C "$1" fetch -q --depth 1 origin "$2"
+            git -C "$1" checkout -q --detach FETCH_HEAD
+            test "$(git -C "$1" rev-parse HEAD)" = "$2"
+          }
+          fetch remora-A 45bcceaa48d3c35cd7c632588a7bfa17baccae5f
+          fetch remora-B 9850de5bba50cef75717c8b4855ab35d52d2f670
+
+      - name: REMORA's code (ADDENDUM-1.md sections 1, 2 and 4)
+        run: python3 replications/remora-sap-v3/addendum1_remora.py --a remora-A --b remora-B --out addendum-run
+
+      - name: YORIAI's own computation and the comparison (sections 2, 3 and 4)
+        run: |
+          set -euo pipefail
+          python3 replications/remora-sap-v3/addendum1.py --collection remora-A/results/sap_v3_collection.json --run addendum-run --out addendum-run/results.json
+          if [ -f replications/remora-sap-v3/addendum-1/results.json ]; then
+            python3 replications/remora-sap-v3/addendum1.py --collection remora-A/results/sap_v3_collection.json --run addendum-run --check
+          fi
+
+      - name: SHA-256 of what this run produced
+        run: sha256sum addendum-run/*.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: remora-sap-v3-addendum-1
+          path: |
+            addendum-run/results.json
+            addendum-run/inputs_outputs.json
+          if-no-files-found: error
