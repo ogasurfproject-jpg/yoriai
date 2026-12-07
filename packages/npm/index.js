@@ -40,7 +40,8 @@ export async function verifyReceipt(receipt, { request = null, answer = null, ke
 }
 
 /** A published answer (LOG.md, section 9): base/log/published/<index>, checked against base's log with the pinned key
- * (the entry in a signed head of the log as it stood just after it, and the answer and salt the entry committed to).
+ * (the entry in a signed head of the log as it stood just after it, and the answer and the salt shown with it, publish_salt
+ * for an entry made since 0.23.0, the ones the entry committed to).
  * Returns { publication, checks: [{ check, ok, why }] }. */
 export async function published(index, { base = BASE, key = null } = {}) {
   const b = base.replace(/\/$/, ""), i = Number(index);
@@ -56,8 +57,10 @@ export async function published(index, { base = BASE, key = null } = {}) {
 }
 
 /** Measures at base/measure with a receipt from the public log, and checks the receipt here. publish: true also
- * publishes the answer (never the input) with a badge for a README and checks the publication; the receipt's salt then
- * becomes public, so a small vote table could be found by trying every table, and a publication cannot be withdrawn.
+ * publishes the answer (never the input) with a badge for a README and checks the publication. For an entry made since
+ * 0.23.0 the publication shows only the receipt's publish_salt, so the input stays as hidden as before; for an older
+ * entry it shows the receipt's salt, and with the counts in the answer a vote table could often be found by trying the
+ * few tables they allow. A publication cannot be withdrawn.
  * Throws when any check fails; returns the answer (with its receipt). */
 export async function measureWithReceipt(args, { base = BASE, publish = false } = {}) {
   const body = { ...args, receipt: true, ...(publish ? { publish: true } : {}) };
@@ -77,7 +80,11 @@ export async function measureWithReceipt(args, { base = BASE, publish = false } 
     const got = await published(answer.receipt.index, { base });
     const bad = got.checks.filter((c) => !c.ok);
     if (bad.length) throw new Error("the publication does not check: " + bad.map((c) => `${c.check} (${c.why})`).join("; "));
-    if (got.publication.salt !== answer.receipt.salt) throw new Error(`the publication at entry ${answer.receipt.index} is not this receipt's`);
+    const rc = answer.receipt, pub = got.publication;
+    const fresh = rc.body !== null && typeof rc.body === "object" && Object.prototype.hasOwnProperty.call(rc.body, "publish_commitment");
+    if (pub.leaf_hash !== rc.leaf_hash || (fresh ? pub.publish_salt !== rc.publish_salt : pub.salt !== rc.salt)) {
+      throw new Error(`the publication at entry ${rc.index} is not this receipt's`);
+    }
   }
   return answer;
 }

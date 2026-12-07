@@ -16,8 +16,9 @@ cannot later change, drop or backdate an entry without the change showing in a p
   python3 yoriai_log.py published INDEX [--live https://yoriai-ai.com] [--key PUBLIC_KEY] [--save-anchor PROOF.ots]
       INDEX is the position of a published answer in the log (LOG.md, section 9), or a file that holds
       GET /log/published/<index>. It checks that the entry is in a signed head of the log, that the published answer
-      and salt are the ones the entry committed to, that the log today still holds it, its anchor in Bitcoin and the
-      block it was made after. The request is not published, so the answer cannot be computed again from it.
+      and the salt shown with it (publish_salt, for an entry made since 0.23.0) are the ones the entry committed to,
+      that the log today still holds it, its anchor in Bitcoin and the block it was made after. The request is not
+      published, so the answer cannot be computed again from it.
   python3 yoriai_log.py commit REQUEST.json SALT_HEX             the input commitment a receipt carries
   python3 yoriai_log.py consistency OLD.json [--live https://yoriai-ai.com]   the log only grew since an old head
       OLD.json is a head, a receipt or an answer with a receipt.
@@ -621,8 +622,10 @@ def check_receipt(rec, key=None, request=None, answer=None, measure=None, attest
     """Checks a receipt on its own: its signature, its leaf, and that the leaf is in the signed head the receipt carries;
     with the request and the answer, also that they are the ones it committed to, and that the answer is what the
     measurement's specification gives for the request (computed again with python/yoriai_measure.py, or the function
-    measure). key: the log's public key (base64) to insist on. Returns (name, ok, why) for each check, in the order of
-    js/log.js checkReceipt."""
+    measure). An entry made since 0.23.0 also commits to the answer under a second salt, publish_salt, which is the only
+    salt its publication shows (LOG.md, sections 2 and 9); with the answer, that commitment is checked last. key: the
+    log's public key (base64) to insist on. Returns (name, ok, why) for each check, in the order of js/log.js
+    checkReceipt."""
     out = []
 
     def add(name, ok, why=None):
@@ -635,7 +638,8 @@ def check_receipt(rec, key=None, request=None, answer=None, measure=None, attest
     add("format", r.get("log") == LOG and body.get("log") == LOG and h.get("log") == LOG and _whole(r.get("index"))
         and r["index"] >= 0 and _whole(inc.get("size")) and _whole(h.get("size")) and inc["size"] == h["size"]
         and r["index"] < inc["size"] and _hash(r.get("leaf_hash")) and _hash(h.get("root")) and isinstance(path, list)
-        and all(_hash(x) for x in path) and isinstance(r.get("salt"), str) and re.fullmatch("[0-9a-f]{32}", r["salt"]) is not None)
+        and all(_hash(x) for x in path) and isinstance(r.get("salt"), str) and re.fullmatch("[0-9a-f]{32}", r["salt"]) is not None
+        and _publish_salt_ok(body, r))
     sig = r.get("sig") if isinstance(r.get("sig"), dict) else {}
     add("receipt signature", *check_sig({k: r.get(k) for k in ("log", "index", "body", "leaf_hash")}, sig, key))
     try:
@@ -686,14 +690,32 @@ def check_receipt(rec, key=None, request=None, answer=None, measure=None, attest
             except (ValueError, TypeError, KeyError, AttributeError):
                 same = False
             add("witness recomputed", same)
+    if answer is not None and "publish_commitment" in body:
+        try:
+            pc = commitment(r.get("publish_salt"), output_for_commitment(answer)) == body.get("publish_commitment")
+        except (ValueError, TypeError, KeyError, AttributeError):
+            pc = False
+        add("publish commitment", pc)
     return out
+
+
+def _salt(x):
+    return isinstance(x, str) and re.fullmatch("[0-9a-f]{32}", x) is not None
+
+
+def _publish_salt_ok(entry, doc):
+    """An entry with publish_commitment comes with its publish_salt; an entry without one, with none."""
+    if "publish_commitment" in entry:
+        return _hash(entry.get("publish_commitment")) and _salt(doc.get("publish_salt"))
+    return "publish_salt" not in doc
 
 
 def check_publication(pub, proof, key=None):
     """Checks a published answer (LOG.md, section 9) against the log: pub is GET /log/published/<index>, proof is
     GET /log/proof/<index>. It shows that the entry is the one at that index in a signed head, and that the answer and
-    the salt are the ones the entry committed to. key: the log's public key (base64) to insist on. Returns
-    (name, ok, why) for each check, in the order of js/log.js checkPublication."""
+    the salt shown are the ones the entry committed to: publish_salt and publish_commitment for an entry made since
+    0.23.0 (its salt is never shown), salt and output_commitment for an older one. key: the log's public key (base64)
+    to insist on. Returns (name, ok, why) for each check, in the order of js/log.js checkPublication."""
     out = []
 
     def add(name, ok, why=None):
@@ -707,7 +729,8 @@ def check_publication(pub, proof, key=None):
         and _whole(p.get("index")) and p["index"] >= 0 and _whole(q.get("index")) and q["index"] == p["index"]
         and _whole(q.get("size")) and _whole(h.get("size")) and q["size"] == h["size"] and p["index"] < q["size"]
         and _hash(p.get("leaf_hash")) and _hash(h.get("root")) and isinstance(path, list) and all(_hash(x) for x in path)
-        and isinstance(p.get("salt"), str) and re.fullmatch("[0-9a-f]{32}", p["salt"]) is not None and isinstance(p.get("answer"), dict))
+        and (_publish_salt_ok(e, p) and "salt" not in p if "publish_commitment" in e else _salt(p.get("salt")) and "publish_salt" not in p)
+        and isinstance(p.get("answer"), dict))
     try:
         lh = leaf_hash(p["entry"]).hex() if isinstance(p.get("entry"), dict) else None
     except ValueError:
@@ -723,11 +746,14 @@ def check_publication(pub, proof, key=None):
     except (ValueError, TypeError):
         in_ok = False
     add("inclusion", in_ok)
+    new = "publish_commitment" in e
     try:
-        oc = isinstance(p.get("answer"), dict) and commitment(p.get("salt"), output_for_commitment(p["answer"])) == e.get("output_commitment")
+        oc = isinstance(p.get("answer"), dict) and (
+            commitment(p.get("publish_salt"), output_for_commitment(p["answer"])) == e.get("publish_commitment") if new
+            else commitment(p.get("salt"), output_for_commitment(p["answer"])) == e.get("output_commitment"))
     except (ValueError, TypeError, KeyError, AttributeError):
         oc = False
-    add("output commitment", oc)
+    add("publish commitment" if new else "output commitment", oc)
     return out
 
 

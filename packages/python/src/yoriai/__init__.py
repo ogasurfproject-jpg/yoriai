@@ -58,9 +58,11 @@ def measure(args, receipt=False, base=BASE, timeout=120, publish=False):
     answer it commits to, and the answer computed again). Raises RuntimeError when any check fails.
 
     publish=True (implies receipt): the answer, never the input, is also published at base/log/published/<index>
-    with a badge for a README (LOG.md, section 9), and the publication is checked here against the log. The
-    receipt's salt becomes public with it, so a small vote table could be found by trying every table; a
-    publication cannot be withdrawn. receipt["published"] then gives the page, the badge and its Markdown."""
+    with a badge for a README (LOG.md, section 9), and the publication is checked here against the log. For an entry
+    made since 0.23.0 the publication shows only the receipt's publish_salt, so the input stays as hidden as before;
+    for an older entry it shows the receipt's salt, and with the counts in the answer a vote table could often be found
+    by trying the few tables they allow. A publication cannot be withdrawn. receipt["published"] then gives the page,
+    the badge and its Markdown."""
     if not (receipt or publish):
         return _ref("yoriai_measure").measure(args)
     body = dict(args)
@@ -84,7 +86,10 @@ def measure(args, receipt=False, base=BASE, timeout=120, publish=False):
         failed = [c for c in got["checks"] if not c["ok"]]
         if failed:
             raise RuntimeError("the publication does not check: " + "; ".join("%s (%s)" % (c["check"], c["why"]) for c in failed))
-        if got["publication"].get("salt") != rec.get("salt"):
+        pub = got["publication"]
+        fresh = "publish_commitment" in (rec.get("body") if isinstance(rec.get("body"), dict) else {})
+        if pub.get("leaf_hash") != rec.get("leaf_hash") or (
+                pub.get("publish_salt") != rec.get("publish_salt") if fresh else pub.get("salt") != rec.get("salt")):
             raise RuntimeError("the publication at entry %s is not this receipt's" % rec["index"])
     return answer
 
@@ -92,7 +97,8 @@ def measure(args, receipt=False, base=BASE, timeout=120, publish=False):
 def published(index, base=BASE, key=None, timeout=60):
     """A published answer (LOG.md, section 9): base/log/published/<index>, checked against base's log with the log key
     pinned in this package (or key): the entry is the one in a signed head of the log as it stood just after it, and
-    the answer and the salt are the ones the entry committed to. Returns {"publication": ..., "checks": [{"check",
+    the answer and the salt shown with it (publish_salt, for an entry made since 0.23.0) are the ones the entry
+    committed to. Returns {"publication": ..., "checks": [{"check",
     "ok", "why"}]}. python/yoriai_log.py published also checks that the log only grew since, and the anchor."""
     yl = _ref("yoriai_log")
     i, b = int(index), base.rstrip("/")

@@ -282,17 +282,25 @@ export const headPayload = (h) => ({ log: h.log, size: h.size, root: h.root, iss
 
 // Checks a receipt on its own: its signature, its leaf, and that the leaf is in the signed head the receipt carries; with
 // the request and the answer, also that they are the ones it committed to, and that the answer is what the measurement's
-// specification gives for the request (js/measure.js, or the function measure). key: the log's public key (base64) to
-// insist on. Returns [name, ok, why] for each check, in the order of python/yoriai_log.py check_receipt.
+// specification gives for the request (js/measure.js, or the function measure). An entry made since 0.23.0 also commits
+// to the answer under a second salt, publish_salt, which is the only salt its publication shows (LOG.md, sections 2 and
+// 9); with the answer, that commitment is checked last. key: the log's public key (base64) to insist on. Returns
+// [name, ok, why] for each check, in the order of python/yoriai_log.py check_receipt.
 const HASH = /^[0-9a-f]{64}$/;
+const SALT = /^[0-9a-f]{32}$/;
 const isObj = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
+const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+// An entry with publish_commitment comes with its publish_salt; an entry without one, with none.
+const publishSaltOk = (entry, doc) => (has(entry, "publish_commitment")
+  ? typeof entry.publish_commitment === "string" && HASH.test(entry.publish_commitment) && typeof doc.publish_salt === "string" && SALT.test(doc.publish_salt)
+  : !has(doc, "publish_salt"));
 export async function checkReceipt(rec, { key = null, request = null, answer = null, measure = referenceMeasure, attestors = null } = {}) {
   const out = [];
   const add = (name, ok, why) => out.push([name, !!ok, why || (ok ? "ok" : "differs")]);
   const r = isObj(rec) ? rec : {}, body = isObj(r.body) ? r.body : {}, inc = isObj(r.inclusion) ? r.inclusion : {}, h = isObj(inc.head) ? inc.head : {};
   add("format", r.log === LOG && body.log === LOG && h.log === LOG && Number.isSafeInteger(r.index) && r.index >= 0
     && Number.isSafeInteger(inc.size) && inc.size === h.size && r.index < inc.size && HASH.test(r.leaf_hash || "") && HASH.test(h.root || "")
-    && Array.isArray(inc.path) && inc.path.every((x) => HASH.test(x)) && /^[0-9a-f]{32}$/.test(r.salt || ""), null);
+    && Array.isArray(inc.path) && inc.path.every((x) => HASH.test(x)) && typeof r.salt === "string" && SALT.test(r.salt) && publishSaltOk(body, r), null);
   add("receipt signature", ...(await checkSig(receiptPayload(r), isObj(r.sig) ? r.sig : {}, key)));
   let lh = null;
   try { lh = hex(leafHash(r.body)); } catch (e) { /* not canonical */ }
@@ -323,13 +331,19 @@ export async function checkReceipt(rec, { key = null, request = null, answer = n
       add("witness recomputed", again);
     }
   }
+  if (answer !== null && has(body, "publish_commitment")) {
+    let pc = false;
+    try { pc = commitment(r.publish_salt, outputForCommitment(answer)) === body.publish_commitment; } catch (e) { /* not canonical */ }
+    add("publish commitment", pc);
+  }
   return out;
 }
 
 // Checks a published answer (LOG.md, section 9) against the log: pub is GET /log/published/<index>, proof is
 // GET /log/proof/<index>. It shows that the entry is the one at that index in a signed head, and that the answer and the
-// salt are the ones the entry committed to. key: the log's public key (base64) to insist on. Returns [name, ok, why] for
-// each check, in the order of python/yoriai_log.py check_publication.
+// salt shown are the ones the entry committed to: publish_salt and publish_commitment for an entry made since 0.23.0 (its
+// salt is never shown), salt and output_commitment for an older one. key: the log's public key (base64) to insist on.
+// Returns [name, ok, why] for each check, in the order of python/yoriai_log.py check_publication.
 export async function checkPublication(pub, proof, { key = null } = {}) {
   const out = [];
   const add = (name, ok, why) => out.push([name, !!ok, why || (ok ? "ok" : "differs")]);
@@ -337,7 +351,8 @@ export async function checkPublication(pub, proof, { key = null } = {}) {
   add("format", p.log === LOG && e.log === LOG && q.log === LOG && h.log === LOG && Number.isSafeInteger(p.index) && p.index >= 0
     && Number.isSafeInteger(q.index) && q.index === p.index && Number.isSafeInteger(q.size) && q.size === h.size && p.index < q.size
     && HASH.test(p.leaf_hash || "") && HASH.test(h.root || "") && Array.isArray(q.path) && q.path.every((x) => HASH.test(x))
-    && /^[0-9a-f]{32}$/.test(p.salt || "") && isObj(p.answer), null);
+    && (has(e, "publish_commitment") ? publishSaltOk(e, p) && !has(p, "salt") : typeof p.salt === "string" && SALT.test(p.salt) && !has(p, "publish_salt"))
+    && isObj(p.answer), null);
   let lh = null;
   try { if (isObj(p.entry)) lh = hex(leafHash(p.entry)); } catch (err) { /* not canonical */ }
   add("leaf hash", lh !== null && lh === p.leaf_hash);
@@ -346,9 +361,13 @@ export async function checkPublication(pub, proof, { key = null } = {}) {
   try { inOk = HASH.test(p.leaf_hash) && HASH.test(h.root) && q.path.every((x) => HASH.test(x)) && Number.isSafeInteger(p.index) && p.index >= 0 && Number.isSafeInteger(q.size)
     && verifyInclusion(p.index, q.size, unhex(p.leaf_hash), q.path.map(unhex), unhex(h.root)); } catch (err) { /* malformed */ }
   add("inclusion", inOk);
+  const fresh = has(e, "publish_commitment");
   let oc = false;
-  try { oc = isObj(p.answer) && commitment(p.salt, outputForCommitment(p.answer)) === e.output_commitment; } catch (err) { /* not canonical */ }
-  add("output commitment", oc);
+  try {
+    oc = isObj(p.answer) && (fresh ? commitment(p.publish_salt, outputForCommitment(p.answer)) === e.publish_commitment
+      : commitment(p.salt, outputForCommitment(p.answer)) === e.output_commitment);
+  } catch (err) { /* not canonical */ }
+  add(fresh ? "publish commitment" : "output commitment", oc);
   return out;
 }
 

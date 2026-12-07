@@ -33,7 +33,7 @@ yoriai measure judgements.csv --gold gold.csv
 
 ```
 yoriai provenance   # the commit the files come from; every SHA-256 checked
-yoriai selftest     # the repository's own conformance checkers: 120 measurement, 438 log, 73 witness, 54 select and 47 conversion vectors
+yoriai selftest     # the repository's own conformance checkers: 120 measurement, 452 log, 73 witness, 54 select and 47 conversion vectors
 ```
 
 The files under `yoriai/_repo` are the repository's own, byte for byte: the reference implementation, the conformance vectors and their checkers, the pinned log key and attestor addresses, and the three specifications. The package adds only `yoriai/__init__.py` and `yoriai/__main__.py`.

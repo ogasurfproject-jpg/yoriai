@@ -154,7 +154,7 @@ This one is round 1 of [grounding 60](#grounding-60-with-people): eight models f
 python3 python/yoriai_log.py published 3 --live https://yoriai-ai.com      # PUBLICATION_VERIFIED
 ```
 
-A publication shows that YORIAI made this answer, at that position in the log, within the time Bitcoin bounds. It does not show that the answer is right for any votes you can see; whoever holds the receipt can show that with the votes. For this one the votes are public, and [`log/badge-example/`](log/badge-example/) holds the request and the answer with its receipt, so `verify` computes the answer again. Publishing reveals the receipt's salt, so a small vote table could be found by trying every table, and it cannot be undone ([`LOG.md`](LOG.md), section 9).
+A publication shows that YORIAI made this answer, at that position in the log, within the time Bitcoin bounds. It does not show that the answer is right for any votes you can see; whoever holds the receipt can show that with the votes. For this one the votes are public, and [`log/badge-example/`](log/badge-example/) holds the request and the answer with its receipt, so `verify` computes the answer again. Since version 0.23.0 of the service, a publication shows only a second salt drawn for publishing, so the votes stay as hidden as they were; publishing an entry made before it shows the receipt's salt, and with the counts in the answer the vote table could often be found by trying the few tables they allow. A publication cannot be undone ([`LOG.md`](LOG.md), section 9).
 
 **From a table of labels.** Judge outputs usually arrive one row per judgement. Fold the rows into `votes` (from the repository root):
 
@@ -250,7 +250,7 @@ python3 vectors/check_python.py     # VECTORS_PASS
 node vectors/check_js.mjs           # VECTORS_PASS
 ```
 
-[`LOG.md`](LOG.md) fixes the receipts and the measurement log (`yoriai-log-v1`) the same way. [`vectors/log-v1.json`](vectors/log-v1.json) holds its 438 checks, and the same two commands run them: canonical bytes, commitments, every tree, inclusion and consistency proof up to 13 entries, 18 receipts and 14 published answers, valid and altered, with the verdict of each check, and OpenTimestamps proofs read, joined and completed.
+[`LOG.md`](LOG.md) fixes the receipts and the measurement log (`yoriai-log-v1`) the same way. [`vectors/log-v1.json`](vectors/log-v1.json) holds its 452 checks, and the same two commands run them: canonical bytes, commitments, every tree, inclusion and consistency proof up to 13 entries, 18 receipts and 14 published answers, valid and altered, with the verdict of each check, and OpenTimestamps proofs read, joined and completed.
 
 [`WITNESS.md`](WITNESS.md) fixes the witness records (`yoriai-witness-v1`). [`vectors/witness-v1.json`](vectors/witness-v1.json) holds 73 checks, also run by the same two commands: Keccak-256, signer recovery and canonical JSON against outside oracles, 46 records (eleven real ones signed by Reclaim's attestor, four of them naming the Bitcoin block they were signed after; nine made against a test attestor; twenty-six with one thing changed) with the verdict of every check, and nine reports on witnessed votes. `vectors/check_python.py` also checks the witnessed council record of [`records/witnessed-council-20261204/`](records/witnessed-council-20261204/) from end to end.
 

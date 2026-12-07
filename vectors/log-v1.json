@@ -5301,6 +5301,1202 @@
    "attestors": [
     "0x1111111111111111111111111111111111111111"
    ]
+  },
+  {
+   "name": "valid, with a publish commitment (an entry made since 0.23.0), with the request and the answer",
+   "receipt": {
+    "log": "yoriai-log-v1",
+    "index": 4,
+    "body": {
+     "log": "yoriai-log-v1",
+     "issued_at": "2026-12-09T00:00:04Z",
+     "input_commitment": "642832088fccd28734900389a771e319d879fc572c26157db6939e2ac26b668c",
+     "output_commitment": "7cd0512f23ffd0e2dbfe1938a9ce82bce6f1355ad28faaa210e1296f4b20e2de",
+     "publish_commitment": "91cc8be97844405a758b95ce9e17689475ae1b30bb9e4b23510359990da5ae7f",
+     "measure_method": "yoriai-measure-v2",
+     "version": "0.23.0",
+     "after_block": {
+      "height": 979004,
+      "hash": "7943dfb50d5e25acaa2e5e7b8166b1ce76af904388b422883574a74f815ace3b"
+     }
+    },
+    "leaf_hash": "eb228fcddb35856d1908c0e51dbf0dd6bd4131459d5e93a9e145ce8242492da7",
+    "sig": {
+     "alg": "Ed25519",
+     "kid": "ed25519:56475aa75463474c",
+     "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+     "value": "W4vhE+hrs99obF9FN9IRt8rI2pNhr7VG73UNgIHbVNAHUmG3/1FbZOQuG67zOhhjVxbYt3AYuxxRgn5Dvjt9Dg=="
+    },
+    "salt": "bd38c37216777595050f75738cbb4992",
+    "publish_salt": "b2b37bf47db2c42eef79655786736e91",
+    "inclusion": {
+     "size": 5,
+     "path": [
+      "a0f67d38b8fe5a88cec1cb66b79970ce888d444971e6316c9044fb1fcf786375"
+     ],
+     "head": {
+      "log": "yoriai-log-v1",
+      "size": 5,
+      "root": "afe956902d63c04695605cbfbf358a7324138f5d46132e82ac3ed0c6f8e56268",
+      "issued_at": "2026-12-09T00:00:04Z",
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:56475aa75463474c",
+       "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+       "value": "aWaBu4ho3Qc/wM/Z4vOTO9NC2F2JkdK8IvR+7E9Mbr5yMh4kE4MbCftPWCkruE6hwN571Wn6l8U96ojqpoiGBw=="
+      }
+     }
+    }
+   },
+   "request": {
+    "votes": {
+     "j1": {
+      "q1": "pass",
+      "q2": "fail",
+      "q3": "pass",
+      "q4": "pass",
+      "q5": "fail"
+     },
+     "j2": {
+      "q1": "pass",
+      "q2": "fail",
+      "q3": "fail",
+      "q4": "pass",
+      "q5": "fail"
+     },
+     "j3": {
+      "q1": "pass",
+      "q2": "pass",
+      "q3": "pass",
+      "q4": "pass",
+      "q5": "fail"
+     }
+    },
+    "gold": {
+     "q1": "pass",
+     "q2": "fail",
+     "q3": "pass",
+     "q4": "fail",
+     "q5": "fail"
+    },
+    "receipt": true,
+    "publish": true
+   },
+   "answer": {
+    "voters": 3,
+    "questions": 5,
+    "effective_voters": "1.991",
+    "mean_pairwise_agreement": "0.733",
+    "shuffle_baseline": {
+     "mean": "2.239",
+     "p2_5": "1.398",
+     "p97_5": "2.778",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "1.911",
+     "p2_5": "1.744",
+     "p97_5": "1.991",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.991",
+    "abstain_rate": "0.000",
+    "reading": "1.991 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.239 (95% range 1.398 to 2.778). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.911 (95% range 1.744 to 1.991); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "q1": {
+      "counts": {
+       "pass": 3
+      },
+      "outcome": "pass"
+     },
+     "q2": {
+      "counts": {
+       "fail": 2,
+       "pass": 1
+      },
+      "outcome": "fail"
+     },
+     "q3": {
+      "counts": {
+       "fail": 1,
+       "pass": 2
+      },
+      "outcome": "pass"
+     },
+     "q4": {
+      "counts": {
+       "pass": 3
+      },
+      "outcome": "pass"
+     },
+     "q5": {
+      "counts": {
+       "fail": 3
+      },
+      "outcome": "fail"
+     }
+    },
+    "seed": "yoriai-mcp|13f3099d75e1027a37871278328d8a88a817be2b437ddb2f06e83fb23ae1cf38",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "tool": "YORIAI 0.23.0 (株式会社八工門)",
+    "gold": {
+     "questions": 5,
+     "accuracy": {
+      "j1": "0.800",
+      "j2": "0.600",
+      "j3": "0.600"
+     },
+     "best_single_accuracy": "0.800",
+     "majority_accuracy": "0.800",
+     "split_questions": 0,
+     "mean_error_phi": "0.464",
+     "pairs_used": 3,
+     "kish_effective_voters": "1.556",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 5,
+     "all_wrong": 1,
+     "all_wrong_share": "0.200",
+     "pairs_possible": 3,
+     "pairs_used": 3,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+    }
+   },
+   "key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+   "expect": [
+    [
+     "format",
+     true
+    ],
+    [
+     "receipt signature",
+     true
+    ],
+    [
+     "leaf hash",
+     true
+    ],
+    [
+     "head signature",
+     true
+    ],
+    [
+     "inclusion",
+     true
+    ],
+    [
+     "input commitment",
+     true
+    ],
+    [
+     "output commitment",
+     true
+    ],
+    [
+     "answer recomputed",
+     true
+    ],
+    [
+     "publish commitment",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "valid, with a publish commitment, without the request or the answer",
+   "receipt": {
+    "log": "yoriai-log-v1",
+    "index": 5,
+    "body": {
+     "log": "yoriai-log-v1",
+     "issued_at": "2026-12-09T00:00:05Z",
+     "input_commitment": "f2152e258b2796e4912fe203f3c10b2e519ee719f2686f2dba370296976d0bec",
+     "output_commitment": "2db7990a7072196468e936e2965b42e237bc7a3cc9b2e44e3bde74bb87dfff2b",
+     "publish_commitment": "c6bae159084584eb99cd87fa538e21f615f0151dd41affb9aba4cebd94a0da07",
+     "measure_method": "yoriai-measure-v2",
+     "version": "0.23.0",
+     "after_block": {
+      "height": 979005,
+      "hash": "eee68a4d4d95ad3d3829a658670fd6ff179d3c867bfcdcbb15e5e882efceb54e"
+     }
+    },
+    "leaf_hash": "a3eeb123c011cc74fc27ed58cba28e939b159954f73fe6f8f9a89cd3bddac505",
+    "sig": {
+     "alg": "Ed25519",
+     "kid": "ed25519:56475aa75463474c",
+     "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+     "value": "k6nEWGiUfM79pZsU8c5OGWaABdaftxX7jUGr24pLVtPjj0oWkLUHwq2y1+2uVltsWxTxNlH2qB1qiTo3WpxDCg=="
+    },
+    "salt": "2c10d4c2cc8a436420aae20dae8fe3b8",
+    "publish_salt": "e1e1fe01a48414e40dca3104a66f19e7",
+    "inclusion": {
+     "size": 6,
+     "path": [
+      "eb228fcddb35856d1908c0e51dbf0dd6bd4131459d5e93a9e145ce8242492da7",
+      "a0f67d38b8fe5a88cec1cb66b79970ce888d444971e6316c9044fb1fcf786375"
+     ],
+     "head": {
+      "log": "yoriai-log-v1",
+      "size": 6,
+      "root": "54b35b84704212031c8620909a40a5ee1c385c36c94547f1d07c4c016d26e442",
+      "issued_at": "2026-12-09T00:00:05Z",
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:56475aa75463474c",
+       "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+       "value": "X30bEPrIo2pmC8IQl+1cchSKIptFIzLjx9Zv8bIUF21Om5LiNBzvqrfBLoZa7nQrbIryy9gEhdVMdyh56eTDCw=="
+      }
+     }
+    }
+   },
+   "request": null,
+   "answer": null,
+   "key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+   "expect": [
+    [
+     "format",
+     true
+    ],
+    [
+     "receipt signature",
+     true
+    ],
+    [
+     "leaf hash",
+     true
+    ],
+    [
+     "head signature",
+     true
+    ],
+    [
+     "inclusion",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "valid, with a publish commitment, the answer only",
+   "receipt": {
+    "log": "yoriai-log-v1",
+    "index": 5,
+    "body": {
+     "log": "yoriai-log-v1",
+     "issued_at": "2026-12-09T00:00:05Z",
+     "input_commitment": "f2152e258b2796e4912fe203f3c10b2e519ee719f2686f2dba370296976d0bec",
+     "output_commitment": "2db7990a7072196468e936e2965b42e237bc7a3cc9b2e44e3bde74bb87dfff2b",
+     "publish_commitment": "c6bae159084584eb99cd87fa538e21f615f0151dd41affb9aba4cebd94a0da07",
+     "measure_method": "yoriai-measure-v2",
+     "version": "0.23.0",
+     "after_block": {
+      "height": 979005,
+      "hash": "eee68a4d4d95ad3d3829a658670fd6ff179d3c867bfcdcbb15e5e882efceb54e"
+     }
+    },
+    "leaf_hash": "a3eeb123c011cc74fc27ed58cba28e939b159954f73fe6f8f9a89cd3bddac505",
+    "sig": {
+     "alg": "Ed25519",
+     "kid": "ed25519:56475aa75463474c",
+     "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+     "value": "k6nEWGiUfM79pZsU8c5OGWaABdaftxX7jUGr24pLVtPjj0oWkLUHwq2y1+2uVltsWxTxNlH2qB1qiTo3WpxDCg=="
+    },
+    "salt": "2c10d4c2cc8a436420aae20dae8fe3b8",
+    "publish_salt": "e1e1fe01a48414e40dca3104a66f19e7",
+    "inclusion": {
+     "size": 6,
+     "path": [
+      "eb228fcddb35856d1908c0e51dbf0dd6bd4131459d5e93a9e145ce8242492da7",
+      "a0f67d38b8fe5a88cec1cb66b79970ce888d444971e6316c9044fb1fcf786375"
+     ],
+     "head": {
+      "log": "yoriai-log-v1",
+      "size": 6,
+      "root": "54b35b84704212031c8620909a40a5ee1c385c36c94547f1d07c4c016d26e442",
+      "issued_at": "2026-12-09T00:00:05Z",
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:56475aa75463474c",
+       "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+       "value": "X30bEPrIo2pmC8IQl+1cchSKIptFIzLjx9Zv8bIUF21Om5LiNBzvqrfBLoZa7nQrbIryy9gEhdVMdyh56eTDCw=="
+      }
+     }
+    }
+   },
+   "request": null,
+   "answer": {
+    "voters": 2,
+    "questions": 3,
+    "effective_voters": "2.000",
+    "mean_pairwise_agreement": "0.333",
+    "shuffle_baseline": {
+     "mean": "1.866",
+     "p2_5": "1.600",
+     "p97_5": "2.000",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "2.000",
+     "p2_5": "2.000",
+     "p97_5": "2.000",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.000",
+    "abstain_rate": "0.000",
+    "reading": "2.000 of 2 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 1.866 (95% range 1.600 to 2.000). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.000 (95% range 2.000 to 2.000); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "問1": {
+      "counts": {
+       "支持": 2
+      },
+      "outcome": "支持"
+     },
+     "問2": {
+      "counts": {
+       "支持": 1,
+       "矛盾": 1
+      },
+      "outcome": "split"
+     },
+     "問3": {
+      "counts": {
+       "出典に無い": 1,
+       "支持": 1
+      },
+      "outcome": "split"
+     }
+    },
+    "seed": "vector",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "tool": "YORIAI 0.23.0 (株式会社八工門)"
+   },
+   "key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+   "expect": [
+    [
+     "format",
+     true
+    ],
+    [
+     "receipt signature",
+     true
+    ],
+    [
+     "leaf hash",
+     true
+    ],
+    [
+     "head signature",
+     true
+    ],
+    [
+     "inclusion",
+     true
+    ],
+    [
+     "output commitment",
+     true
+    ],
+    [
+     "publish commitment",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "the publish salt changed",
+   "receipt": {
+    "log": "yoriai-log-v1",
+    "index": 4,
+    "body": {
+     "log": "yoriai-log-v1",
+     "issued_at": "2026-12-09T00:00:04Z",
+     "input_commitment": "642832088fccd28734900389a771e319d879fc572c26157db6939e2ac26b668c",
+     "output_commitment": "7cd0512f23ffd0e2dbfe1938a9ce82bce6f1355ad28faaa210e1296f4b20e2de",
+     "publish_commitment": "91cc8be97844405a758b95ce9e17689475ae1b30bb9e4b23510359990da5ae7f",
+     "measure_method": "yoriai-measure-v2",
+     "version": "0.23.0",
+     "after_block": {
+      "height": 979004,
+      "hash": "7943dfb50d5e25acaa2e5e7b8166b1ce76af904388b422883574a74f815ace3b"
+     }
+    },
+    "leaf_hash": "eb228fcddb35856d1908c0e51dbf0dd6bd4131459d5e93a9e145ce8242492da7",
+    "sig": {
+     "alg": "Ed25519",
+     "kid": "ed25519:56475aa75463474c",
+     "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+     "value": "W4vhE+hrs99obF9FN9IRt8rI2pNhr7VG73UNgIHbVNAHUmG3/1FbZOQuG67zOhhjVxbYt3AYuxxRgn5Dvjt9Dg=="
+    },
+    "salt": "bd38c37216777595050f75738cbb4992",
+    "publish_salt": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "inclusion": {
+     "size": 5,
+     "path": [
+      "a0f67d38b8fe5a88cec1cb66b79970ce888d444971e6316c9044fb1fcf786375"
+     ],
+     "head": {
+      "log": "yoriai-log-v1",
+      "size": 5,
+      "root": "afe956902d63c04695605cbfbf358a7324138f5d46132e82ac3ed0c6f8e56268",
+      "issued_at": "2026-12-09T00:00:04Z",
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:56475aa75463474c",
+       "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+       "value": "aWaBu4ho3Qc/wM/Z4vOTO9NC2F2JkdK8IvR+7E9Mbr5yMh4kE4MbCftPWCkruE6hwN571Wn6l8U96ojqpoiGBw=="
+      }
+     }
+    }
+   },
+   "request": {
+    "votes": {
+     "j1": {
+      "q1": "pass",
+      "q2": "fail",
+      "q3": "pass",
+      "q4": "pass",
+      "q5": "fail"
+     },
+     "j2": {
+      "q1": "pass",
+      "q2": "fail",
+      "q3": "fail",
+      "q4": "pass",
+      "q5": "fail"
+     },
+     "j3": {
+      "q1": "pass",
+      "q2": "pass",
+      "q3": "pass",
+      "q4": "pass",
+      "q5": "fail"
+     }
+    },
+    "gold": {
+     "q1": "pass",
+     "q2": "fail",
+     "q3": "pass",
+     "q4": "fail",
+     "q5": "fail"
+    },
+    "receipt": true,
+    "publish": true
+   },
+   "answer": {
+    "voters": 3,
+    "questions": 5,
+    "effective_voters": "1.991",
+    "mean_pairwise_agreement": "0.733",
+    "shuffle_baseline": {
+     "mean": "2.239",
+     "p2_5": "1.398",
+     "p97_5": "2.778",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "1.911",
+     "p2_5": "1.744",
+     "p97_5": "1.991",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.991",
+    "abstain_rate": "0.000",
+    "reading": "1.991 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.239 (95% range 1.398 to 2.778). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.911 (95% range 1.744 to 1.991); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "q1": {
+      "counts": {
+       "pass": 3
+      },
+      "outcome": "pass"
+     },
+     "q2": {
+      "counts": {
+       "fail": 2,
+       "pass": 1
+      },
+      "outcome": "fail"
+     },
+     "q3": {
+      "counts": {
+       "fail": 1,
+       "pass": 2
+      },
+      "outcome": "pass"
+     },
+     "q4": {
+      "counts": {
+       "pass": 3
+      },
+      "outcome": "pass"
+     },
+     "q5": {
+      "counts": {
+       "fail": 3
+      },
+      "outcome": "fail"
+     }
+    },
+    "seed": "yoriai-mcp|13f3099d75e1027a37871278328d8a88a817be2b437ddb2f06e83fb23ae1cf38",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "tool": "YORIAI 0.23.0 (株式会社八工門)",
+    "gold": {
+     "questions": 5,
+     "accuracy": {
+      "j1": "0.800",
+      "j2": "0.600",
+      "j3": "0.600"
+     },
+     "best_single_accuracy": "0.800",
+     "majority_accuracy": "0.800",
+     "split_questions": 0,
+     "mean_error_phi": "0.464",
+     "pairs_used": 3,
+     "kish_effective_voters": "1.556",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 5,
+     "all_wrong": 1,
+     "all_wrong_share": "0.200",
+     "pairs_possible": 3,
+     "pairs_used": 3,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+    }
+   },
+   "key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+   "expect": [
+    [
+     "format",
+     true
+    ],
+    [
+     "receipt signature",
+     true
+    ],
+    [
+     "leaf hash",
+     true
+    ],
+    [
+     "head signature",
+     true
+    ],
+    [
+     "inclusion",
+     true
+    ],
+    [
+     "input commitment",
+     true
+    ],
+    [
+     "output commitment",
+     true
+    ],
+    [
+     "answer recomputed",
+     true
+    ],
+    [
+     "publish commitment",
+     false
+    ]
+   ]
+  },
+  {
+   "name": "the publish salt left out",
+   "receipt": {
+    "log": "yoriai-log-v1",
+    "index": 4,
+    "body": {
+     "log": "yoriai-log-v1",
+     "issued_at": "2026-12-09T00:00:04Z",
+     "input_commitment": "642832088fccd28734900389a771e319d879fc572c26157db6939e2ac26b668c",
+     "output_commitment": "7cd0512f23ffd0e2dbfe1938a9ce82bce6f1355ad28faaa210e1296f4b20e2de",
+     "publish_commitment": "91cc8be97844405a758b95ce9e17689475ae1b30bb9e4b23510359990da5ae7f",
+     "measure_method": "yoriai-measure-v2",
+     "version": "0.23.0",
+     "after_block": {
+      "height": 979004,
+      "hash": "7943dfb50d5e25acaa2e5e7b8166b1ce76af904388b422883574a74f815ace3b"
+     }
+    },
+    "leaf_hash": "eb228fcddb35856d1908c0e51dbf0dd6bd4131459d5e93a9e145ce8242492da7",
+    "sig": {
+     "alg": "Ed25519",
+     "kid": "ed25519:56475aa75463474c",
+     "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+     "value": "W4vhE+hrs99obF9FN9IRt8rI2pNhr7VG73UNgIHbVNAHUmG3/1FbZOQuG67zOhhjVxbYt3AYuxxRgn5Dvjt9Dg=="
+    },
+    "salt": "bd38c37216777595050f75738cbb4992",
+    "inclusion": {
+     "size": 5,
+     "path": [
+      "a0f67d38b8fe5a88cec1cb66b79970ce888d444971e6316c9044fb1fcf786375"
+     ],
+     "head": {
+      "log": "yoriai-log-v1",
+      "size": 5,
+      "root": "afe956902d63c04695605cbfbf358a7324138f5d46132e82ac3ed0c6f8e56268",
+      "issued_at": "2026-12-09T00:00:04Z",
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:56475aa75463474c",
+       "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+       "value": "aWaBu4ho3Qc/wM/Z4vOTO9NC2F2JkdK8IvR+7E9Mbr5yMh4kE4MbCftPWCkruE6hwN571Wn6l8U96ojqpoiGBw=="
+      }
+     }
+    }
+   },
+   "request": {
+    "votes": {
+     "j1": {
+      "q1": "pass",
+      "q2": "fail",
+      "q3": "pass",
+      "q4": "pass",
+      "q5": "fail"
+     },
+     "j2": {
+      "q1": "pass",
+      "q2": "fail",
+      "q3": "fail",
+      "q4": "pass",
+      "q5": "fail"
+     },
+     "j3": {
+      "q1": "pass",
+      "q2": "pass",
+      "q3": "pass",
+      "q4": "pass",
+      "q5": "fail"
+     }
+    },
+    "gold": {
+     "q1": "pass",
+     "q2": "fail",
+     "q3": "pass",
+     "q4": "fail",
+     "q5": "fail"
+    },
+    "receipt": true,
+    "publish": true
+   },
+   "answer": {
+    "voters": 3,
+    "questions": 5,
+    "effective_voters": "1.991",
+    "mean_pairwise_agreement": "0.733",
+    "shuffle_baseline": {
+     "mean": "2.239",
+     "p2_5": "1.398",
+     "p97_5": "2.778",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "1.911",
+     "p2_5": "1.744",
+     "p97_5": "1.991",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.991",
+    "abstain_rate": "0.000",
+    "reading": "1.991 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.239 (95% range 1.398 to 2.778). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.911 (95% range 1.744 to 1.991); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "q1": {
+      "counts": {
+       "pass": 3
+      },
+      "outcome": "pass"
+     },
+     "q2": {
+      "counts": {
+       "fail": 2,
+       "pass": 1
+      },
+      "outcome": "fail"
+     },
+     "q3": {
+      "counts": {
+       "fail": 1,
+       "pass": 2
+      },
+      "outcome": "pass"
+     },
+     "q4": {
+      "counts": {
+       "pass": 3
+      },
+      "outcome": "pass"
+     },
+     "q5": {
+      "counts": {
+       "fail": 3
+      },
+      "outcome": "fail"
+     }
+    },
+    "seed": "yoriai-mcp|13f3099d75e1027a37871278328d8a88a817be2b437ddb2f06e83fb23ae1cf38",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "tool": "YORIAI 0.23.0 (株式会社八工門)",
+    "gold": {
+     "questions": 5,
+     "accuracy": {
+      "j1": "0.800",
+      "j2": "0.600",
+      "j3": "0.600"
+     },
+     "best_single_accuracy": "0.800",
+     "majority_accuracy": "0.800",
+     "split_questions": 0,
+     "mean_error_phi": "0.464",
+     "pairs_used": 3,
+     "kish_effective_voters": "1.556",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 5,
+     "all_wrong": 1,
+     "all_wrong_share": "0.200",
+     "pairs_possible": 3,
+     "pairs_used": 3,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+    }
+   },
+   "key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+   "expect": [
+    [
+     "format",
+     false
+    ],
+    [
+     "receipt signature",
+     true
+    ],
+    [
+     "leaf hash",
+     true
+    ],
+    [
+     "head signature",
+     true
+    ],
+    [
+     "inclusion",
+     true
+    ],
+    [
+     "input commitment",
+     true
+    ],
+    [
+     "output commitment",
+     true
+    ],
+    [
+     "answer recomputed",
+     true
+    ],
+    [
+     "publish commitment",
+     false
+    ]
+   ]
+  },
+  {
+   "name": "the answer changed, under both salts",
+   "receipt": {
+    "log": "yoriai-log-v1",
+    "index": 4,
+    "body": {
+     "log": "yoriai-log-v1",
+     "issued_at": "2026-12-09T00:00:04Z",
+     "input_commitment": "642832088fccd28734900389a771e319d879fc572c26157db6939e2ac26b668c",
+     "output_commitment": "7cd0512f23ffd0e2dbfe1938a9ce82bce6f1355ad28faaa210e1296f4b20e2de",
+     "publish_commitment": "91cc8be97844405a758b95ce9e17689475ae1b30bb9e4b23510359990da5ae7f",
+     "measure_method": "yoriai-measure-v2",
+     "version": "0.23.0",
+     "after_block": {
+      "height": 979004,
+      "hash": "7943dfb50d5e25acaa2e5e7b8166b1ce76af904388b422883574a74f815ace3b"
+     }
+    },
+    "leaf_hash": "eb228fcddb35856d1908c0e51dbf0dd6bd4131459d5e93a9e145ce8242492da7",
+    "sig": {
+     "alg": "Ed25519",
+     "kid": "ed25519:56475aa75463474c",
+     "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+     "value": "W4vhE+hrs99obF9FN9IRt8rI2pNhr7VG73UNgIHbVNAHUmG3/1FbZOQuG67zOhhjVxbYt3AYuxxRgn5Dvjt9Dg=="
+    },
+    "salt": "bd38c37216777595050f75738cbb4992",
+    "publish_salt": "b2b37bf47db2c42eef79655786736e91",
+    "inclusion": {
+     "size": 5,
+     "path": [
+      "a0f67d38b8fe5a88cec1cb66b79970ce888d444971e6316c9044fb1fcf786375"
+     ],
+     "head": {
+      "log": "yoriai-log-v1",
+      "size": 5,
+      "root": "afe956902d63c04695605cbfbf358a7324138f5d46132e82ac3ed0c6f8e56268",
+      "issued_at": "2026-12-09T00:00:04Z",
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:56475aa75463474c",
+       "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+       "value": "aWaBu4ho3Qc/wM/Z4vOTO9NC2F2JkdK8IvR+7E9Mbr5yMh4kE4MbCftPWCkruE6hwN571Wn6l8U96ojqpoiGBw=="
+      }
+     }
+    }
+   },
+   "request": {
+    "votes": {
+     "j1": {
+      "q1": "pass",
+      "q2": "fail",
+      "q3": "pass",
+      "q4": "pass",
+      "q5": "fail"
+     },
+     "j2": {
+      "q1": "pass",
+      "q2": "fail",
+      "q3": "fail",
+      "q4": "pass",
+      "q5": "fail"
+     },
+     "j3": {
+      "q1": "pass",
+      "q2": "pass",
+      "q3": "pass",
+      "q4": "pass",
+      "q5": "fail"
+     }
+    },
+    "gold": {
+     "q1": "pass",
+     "q2": "fail",
+     "q3": "pass",
+     "q4": "fail",
+     "q5": "fail"
+    },
+    "receipt": true,
+    "publish": true
+   },
+   "answer": {
+    "voters": 3,
+    "questions": 5,
+    "effective_voters": "9.999",
+    "mean_pairwise_agreement": "0.733",
+    "shuffle_baseline": {
+     "mean": "2.239",
+     "p2_5": "1.398",
+     "p97_5": "2.778",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "1.911",
+     "p2_5": "1.744",
+     "p97_5": "1.991",
+     "draws": 2000
+    },
+    "effective_voters_answered": "1.991",
+    "abstain_rate": "0.000",
+    "reading": "1.991 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.239 (95% range 1.398 to 2.778). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.911 (95% range 1.744 to 1.991); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "q1": {
+      "counts": {
+       "pass": 3
+      },
+      "outcome": "pass"
+     },
+     "q2": {
+      "counts": {
+       "fail": 2,
+       "pass": 1
+      },
+      "outcome": "fail"
+     },
+     "q3": {
+      "counts": {
+       "fail": 1,
+       "pass": 2
+      },
+      "outcome": "pass"
+     },
+     "q4": {
+      "counts": {
+       "pass": 3
+      },
+      "outcome": "pass"
+     },
+     "q5": {
+      "counts": {
+       "fail": 3
+      },
+      "outcome": "fail"
+     }
+    },
+    "seed": "yoriai-mcp|13f3099d75e1027a37871278328d8a88a817be2b437ddb2f06e83fb23ae1cf38",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "tool": "YORIAI 0.23.0 (株式会社八工門)",
+    "gold": {
+     "questions": 5,
+     "accuracy": {
+      "j1": "0.800",
+      "j2": "0.600",
+      "j3": "0.600"
+     },
+     "best_single_accuracy": "0.800",
+     "majority_accuracy": "0.800",
+     "split_questions": 0,
+     "mean_error_phi": "0.464",
+     "pairs_used": 3,
+     "kish_effective_voters": "1.556",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 5,
+     "all_wrong": 1,
+     "all_wrong_share": "0.200",
+     "pairs_possible": 3,
+     "pairs_used": 3,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+    }
+   },
+   "key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+   "expect": [
+    [
+     "format",
+     true
+    ],
+    [
+     "receipt signature",
+     true
+    ],
+    [
+     "leaf hash",
+     true
+    ],
+    [
+     "head signature",
+     true
+    ],
+    [
+     "inclusion",
+     true
+    ],
+    [
+     "input commitment",
+     true
+    ],
+    [
+     "output commitment",
+     false
+    ],
+    [
+     "answer recomputed",
+     false
+    ],
+    [
+     "publish commitment",
+     false
+    ]
+   ]
+  },
+  {
+   "name": "a publish salt on a receipt whose entry has no publish commitment",
+   "receipt": {
+    "log": "yoriai-log-v1",
+    "index": 2,
+    "body": {
+     "log": "yoriai-log-v1",
+     "issued_at": "2026-12-05T00:00:02Z",
+     "input_commitment": "81c6c79b18ad4bb541e707cbbb79463900bebe08a20214cd416e8db961e8e278",
+     "output_commitment": "c314c4f7461923bf9bd5306511605368ed32a3b7a5c6b6d878520ae377f7df5e",
+     "measure_method": "yoriai-measure-v2",
+     "version": "0.14.0"
+    },
+    "leaf_hash": "ff2b0bc0c240abd6f8318b13c0045498562804837d6363dfffd1af93ee2e9457",
+    "sig": {
+     "alg": "Ed25519",
+     "kid": "ed25519:56475aa75463474c",
+     "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+     "value": "96M6augM+4zIeUOpIwT1HCEYcjR4BwcijrMbeAodEAQcL09KJj3RTtvHgWFDBBRH6THYKd2Zoasz3k53lhi7DQ=="
+    },
+    "salt": "6a17956265c1436577f1fed4298ca2f9",
+    "inclusion": {
+     "size": 3,
+     "path": [
+      "aae05c311b92a38232efa4929c5066fef5fc169d1d23c846e3e0e866d51a4e6d"
+     ],
+     "head": {
+      "log": "yoriai-log-v1",
+      "size": 3,
+      "root": "bf40260b85d98395af701d36372aa870995d0a977d2091f729caca17bd0b3d3a",
+      "issued_at": "2026-12-05T00:00:02Z",
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:56475aa75463474c",
+       "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+       "value": "J3mL3LTUm1aXGgyf8vD9+xmWZRPHm3JIKp2ewpEBf5A72ThkDd1VgrHr65LA5zT3drxLJ2yZBzjqabJXQwOKCg=="
+      }
+     }
+    },
+    "publish_salt": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+   },
+   "request": {
+    "votes": {
+     "m1": {
+      "q1": "A",
+      "q2": "B",
+      "q3": "A",
+      "q4": "C"
+     },
+     "m2": {
+      "q1": "A",
+      "q2": "B",
+      "q3": "B",
+      "q4": "C"
+     },
+     "m3": {
+      "q1": "B",
+      "q2": "B",
+      "q3": "A",
+      "q4": "A"
+     }
+    },
+    "gold": {
+     "q1": "A",
+     "q2": "B",
+     "q3": "A",
+     "q4": "C"
+    },
+    "seed": "vector",
+    "receipt": true
+   },
+   "answer": {
+    "voters": 3,
+    "questions": 4,
+    "effective_voters": "2.286",
+    "mean_pairwise_agreement": "0.500",
+    "shuffle_baseline": {
+     "mean": "2.402",
+     "p2_5": "1.882",
+     "p97_5": "2.909",
+     "draws": 2000
+    },
+    "item_baseline": {
+     "mean": "2.310",
+     "p2_5": "1.778",
+     "p97_5": "2.667",
+     "draws": 2000
+    },
+    "effective_voters_answered": "2.286",
+    "abstain_rate": "0.000",
+    "reading": "2.286 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.402 (95% range 1.882 to 2.909). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.310 (95% range 1.778 to 2.667); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+    "tally": {
+     "q1": {
+      "counts": {
+       "A": 2,
+       "B": 1
+      },
+      "outcome": "A"
+     },
+     "q2": {
+      "counts": {
+       "B": 3
+      },
+      "outcome": "B"
+     },
+     "q3": {
+      "counts": {
+       "A": 2,
+       "B": 1
+      },
+      "outcome": "A"
+     },
+     "q4": {
+      "counts": {
+       "A": 1,
+       "C": 2
+      },
+      "outcome": "C"
+     }
+    },
+    "seed": "vector",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "tool": "YORIAI 0.14.0 (株式会社八工門)",
+    "gold": {
+     "questions": 4,
+     "accuracy": {
+      "m1": "1.000",
+      "m2": "0.750",
+      "m3": "0.500"
+     },
+     "best_single_accuracy": "1.000",
+     "majority_accuracy": "1.000",
+     "split_questions": 0,
+     "mean_error_phi": "-0.577",
+     "pairs_used": 1,
+     "kish_effective_voters": null,
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+    },
+    "joint_errors": {
+     "questions": 4,
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "pairs_possible": 3,
+     "pairs_used": 1,
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+    }
+   },
+   "key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+   "expect": [
+    [
+     "format",
+     false
+    ],
+    [
+     "receipt signature",
+     true
+    ],
+    [
+     "leaf hash",
+     true
+    ],
+    [
+     "head signature",
+     true
+    ],
+    [
+     "inclusion",
+     true
+    ],
+    [
+     "input commitment",
+     true
+    ],
+    [
+     "output commitment",
+     true
+    ],
+    [
+     "answer recomputed",
+     true
+    ]
+   ]
   }
  ],
  "publications": [
@@ -7161,6 +8357,1042 @@
     [
      "output commitment",
      false
+    ]
+   ]
+  },
+  {
+   "name": "valid, an entry with a publish commitment: only its publish salt is shown",
+   "publication": {
+    "log": "yoriai-log-v1",
+    "index": 4,
+    "published_at": "2026-12-09T01:00:00Z",
+    "publish_salt": "b2b37bf47db2c42eef79655786736e91",
+    "answer": {
+     "voters": 3,
+     "questions": 5,
+     "effective_voters": "1.991",
+     "mean_pairwise_agreement": "0.733",
+     "shuffle_baseline": {
+      "mean": "2.239",
+      "p2_5": "1.398",
+      "p97_5": "2.778",
+      "draws": 2000
+     },
+     "item_baseline": {
+      "mean": "1.911",
+      "p2_5": "1.744",
+      "p97_5": "1.991",
+      "draws": 2000
+     },
+     "effective_voters_answered": "1.991",
+     "abstain_rate": "0.000",
+     "reading": "1.991 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.239 (95% range 1.398 to 2.778). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.911 (95% range 1.744 to 1.991); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+     "tally": {
+      "q1": {
+       "counts": {
+        "pass": 3
+       },
+       "outcome": "pass"
+      },
+      "q2": {
+       "counts": {
+        "fail": 2,
+        "pass": 1
+       },
+       "outcome": "fail"
+      },
+      "q3": {
+       "counts": {
+        "fail": 1,
+        "pass": 2
+       },
+       "outcome": "pass"
+      },
+      "q4": {
+       "counts": {
+        "pass": 3
+       },
+       "outcome": "pass"
+      },
+      "q5": {
+       "counts": {
+        "fail": 3
+       },
+       "outcome": "fail"
+      }
+     },
+     "seed": "yoriai-mcp|13f3099d75e1027a37871278328d8a88a817be2b437ddb2f06e83fb23ae1cf38",
+     "measure_method": "yoriai-measure-v2",
+     "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+     "gold": {
+      "questions": 5,
+      "accuracy": {
+       "j1": "0.800",
+       "j2": "0.600",
+       "j3": "0.600"
+      },
+      "best_single_accuracy": "0.800",
+      "majority_accuracy": "0.800",
+      "split_questions": 0,
+      "mean_error_phi": "0.464",
+      "pairs_used": 3,
+      "kish_effective_voters": "1.556",
+      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+     },
+     "joint_errors": {
+      "questions": 5,
+      "all_wrong": 1,
+      "all_wrong_share": "0.200",
+      "pairs_possible": 3,
+      "pairs_used": 3,
+      "kish_above_voters": false,
+      "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+     }
+    },
+    "entry": {
+     "log": "yoriai-log-v1",
+     "issued_at": "2026-12-09T00:00:04Z",
+     "input_commitment": "642832088fccd28734900389a771e319d879fc572c26157db6939e2ac26b668c",
+     "output_commitment": "7cd0512f23ffd0e2dbfe1938a9ce82bce6f1355ad28faaa210e1296f4b20e2de",
+     "publish_commitment": "91cc8be97844405a758b95ce9e17689475ae1b30bb9e4b23510359990da5ae7f",
+     "measure_method": "yoriai-measure-v2",
+     "version": "0.23.0",
+     "after_block": {
+      "height": 979004,
+      "hash": "7943dfb50d5e25acaa2e5e7b8166b1ce76af904388b422883574a74f815ace3b"
+     }
+    },
+    "leaf_hash": "eb228fcddb35856d1908c0e51dbf0dd6bd4131459d5e93a9e145ce8242492da7"
+   },
+   "proof": {
+    "log": "yoriai-log-v1",
+    "index": 4,
+    "size": 5,
+    "leaf_hash": "eb228fcddb35856d1908c0e51dbf0dd6bd4131459d5e93a9e145ce8242492da7",
+    "path": [
+     "a0f67d38b8fe5a88cec1cb66b79970ce888d444971e6316c9044fb1fcf786375"
+    ],
+    "head": {
+     "log": "yoriai-log-v1",
+     "size": 5,
+     "root": "afe956902d63c04695605cbfbf358a7324138f5d46132e82ac3ed0c6f8e56268",
+     "issued_at": "2026-12-09T00:00:04Z",
+     "sig": {
+      "alg": "Ed25519",
+      "kid": "ed25519:56475aa75463474c",
+      "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+      "value": "aWaBu4ho3Qc/wM/Z4vOTO9NC2F2JkdK8IvR+7E9Mbr5yMh4kE4MbCftPWCkruE6hwN571Wn6l8U96ojqpoiGBw=="
+     }
+    }
+   },
+   "key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+   "expect": [
+    [
+     "format",
+     true
+    ],
+    [
+     "leaf hash",
+     true
+    ],
+    [
+     "head signature",
+     true
+    ],
+    [
+     "inclusion",
+     true
+    ],
+    [
+     "publish commitment",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "valid, with a publish commitment, the answer as the service gave it",
+   "publication": {
+    "log": "yoriai-log-v1",
+    "index": 4,
+    "published_at": "2026-12-09T01:00:00Z",
+    "publish_salt": "b2b37bf47db2c42eef79655786736e91",
+    "answer": {
+     "voters": 3,
+     "questions": 5,
+     "effective_voters": "1.991",
+     "mean_pairwise_agreement": "0.733",
+     "shuffle_baseline": {
+      "mean": "2.239",
+      "p2_5": "1.398",
+      "p97_5": "2.778",
+      "draws": 2000
+     },
+     "item_baseline": {
+      "mean": "1.911",
+      "p2_5": "1.744",
+      "p97_5": "1.991",
+      "draws": 2000
+     },
+     "effective_voters_answered": "1.991",
+     "abstain_rate": "0.000",
+     "reading": "1.991 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.239 (95% range 1.398 to 2.778). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.911 (95% range 1.744 to 1.991); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+     "tally": {
+      "q1": {
+       "counts": {
+        "pass": 3
+       },
+       "outcome": "pass"
+      },
+      "q2": {
+       "counts": {
+        "fail": 2,
+        "pass": 1
+       },
+       "outcome": "fail"
+      },
+      "q3": {
+       "counts": {
+        "fail": 1,
+        "pass": 2
+       },
+       "outcome": "pass"
+      },
+      "q4": {
+       "counts": {
+        "pass": 3
+       },
+       "outcome": "pass"
+      },
+      "q5": {
+       "counts": {
+        "fail": 3
+       },
+       "outcome": "fail"
+      }
+     },
+     "seed": "yoriai-mcp|13f3099d75e1027a37871278328d8a88a817be2b437ddb2f06e83fb23ae1cf38",
+     "measure_method": "yoriai-measure-v2",
+     "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+     "tool": "YORIAI 0.23.0 (株式会社八工門)",
+     "gold": {
+      "questions": 5,
+      "accuracy": {
+       "j1": "0.800",
+       "j2": "0.600",
+       "j3": "0.600"
+      },
+      "best_single_accuracy": "0.800",
+      "majority_accuracy": "0.800",
+      "split_questions": 0,
+      "mean_error_phi": "0.464",
+      "pairs_used": 3,
+      "kish_effective_voters": "1.556",
+      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+     },
+     "joint_errors": {
+      "questions": 5,
+      "all_wrong": 1,
+      "all_wrong_share": "0.200",
+      "pairs_possible": 3,
+      "pairs_used": 3,
+      "kish_above_voters": false,
+      "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+     }
+    },
+    "entry": {
+     "log": "yoriai-log-v1",
+     "issued_at": "2026-12-09T00:00:04Z",
+     "input_commitment": "642832088fccd28734900389a771e319d879fc572c26157db6939e2ac26b668c",
+     "output_commitment": "7cd0512f23ffd0e2dbfe1938a9ce82bce6f1355ad28faaa210e1296f4b20e2de",
+     "publish_commitment": "91cc8be97844405a758b95ce9e17689475ae1b30bb9e4b23510359990da5ae7f",
+     "measure_method": "yoriai-measure-v2",
+     "version": "0.23.0",
+     "after_block": {
+      "height": 979004,
+      "hash": "7943dfb50d5e25acaa2e5e7b8166b1ce76af904388b422883574a74f815ace3b"
+     }
+    },
+    "leaf_hash": "eb228fcddb35856d1908c0e51dbf0dd6bd4131459d5e93a9e145ce8242492da7"
+   },
+   "proof": {
+    "log": "yoriai-log-v1",
+    "index": 4,
+    "size": 5,
+    "leaf_hash": "eb228fcddb35856d1908c0e51dbf0dd6bd4131459d5e93a9e145ce8242492da7",
+    "path": [
+     "a0f67d38b8fe5a88cec1cb66b79970ce888d444971e6316c9044fb1fcf786375"
+    ],
+    "head": {
+     "log": "yoriai-log-v1",
+     "size": 5,
+     "root": "afe956902d63c04695605cbfbf358a7324138f5d46132e82ac3ed0c6f8e56268",
+     "issued_at": "2026-12-09T00:00:04Z",
+     "sig": {
+      "alg": "Ed25519",
+      "kid": "ed25519:56475aa75463474c",
+      "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+      "value": "aWaBu4ho3Qc/wM/Z4vOTO9NC2F2JkdK8IvR+7E9Mbr5yMh4kE4MbCftPWCkruE6hwN571Wn6l8U96ojqpoiGBw=="
+     }
+    }
+   },
+   "key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+   "expect": [
+    [
+     "format",
+     true
+    ],
+    [
+     "leaf hash",
+     true
+    ],
+    [
+     "head signature",
+     true
+    ],
+    [
+     "inclusion",
+     true
+    ],
+    [
+     "publish commitment",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "the salt shown as well as the publish salt",
+   "publication": {
+    "log": "yoriai-log-v1",
+    "index": 4,
+    "published_at": "2026-12-09T01:00:00Z",
+    "publish_salt": "b2b37bf47db2c42eef79655786736e91",
+    "answer": {
+     "voters": 3,
+     "questions": 5,
+     "effective_voters": "1.991",
+     "mean_pairwise_agreement": "0.733",
+     "shuffle_baseline": {
+      "mean": "2.239",
+      "p2_5": "1.398",
+      "p97_5": "2.778",
+      "draws": 2000
+     },
+     "item_baseline": {
+      "mean": "1.911",
+      "p2_5": "1.744",
+      "p97_5": "1.991",
+      "draws": 2000
+     },
+     "effective_voters_answered": "1.991",
+     "abstain_rate": "0.000",
+     "reading": "1.991 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.239 (95% range 1.398 to 2.778). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.911 (95% range 1.744 to 1.991); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+     "tally": {
+      "q1": {
+       "counts": {
+        "pass": 3
+       },
+       "outcome": "pass"
+      },
+      "q2": {
+       "counts": {
+        "fail": 2,
+        "pass": 1
+       },
+       "outcome": "fail"
+      },
+      "q3": {
+       "counts": {
+        "fail": 1,
+        "pass": 2
+       },
+       "outcome": "pass"
+      },
+      "q4": {
+       "counts": {
+        "pass": 3
+       },
+       "outcome": "pass"
+      },
+      "q5": {
+       "counts": {
+        "fail": 3
+       },
+       "outcome": "fail"
+      }
+     },
+     "seed": "yoriai-mcp|13f3099d75e1027a37871278328d8a88a817be2b437ddb2f06e83fb23ae1cf38",
+     "measure_method": "yoriai-measure-v2",
+     "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+     "gold": {
+      "questions": 5,
+      "accuracy": {
+       "j1": "0.800",
+       "j2": "0.600",
+       "j3": "0.600"
+      },
+      "best_single_accuracy": "0.800",
+      "majority_accuracy": "0.800",
+      "split_questions": 0,
+      "mean_error_phi": "0.464",
+      "pairs_used": 3,
+      "kish_effective_voters": "1.556",
+      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+     },
+     "joint_errors": {
+      "questions": 5,
+      "all_wrong": 1,
+      "all_wrong_share": "0.200",
+      "pairs_possible": 3,
+      "pairs_used": 3,
+      "kish_above_voters": false,
+      "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+     }
+    },
+    "entry": {
+     "log": "yoriai-log-v1",
+     "issued_at": "2026-12-09T00:00:04Z",
+     "input_commitment": "642832088fccd28734900389a771e319d879fc572c26157db6939e2ac26b668c",
+     "output_commitment": "7cd0512f23ffd0e2dbfe1938a9ce82bce6f1355ad28faaa210e1296f4b20e2de",
+     "publish_commitment": "91cc8be97844405a758b95ce9e17689475ae1b30bb9e4b23510359990da5ae7f",
+     "measure_method": "yoriai-measure-v2",
+     "version": "0.23.0",
+     "after_block": {
+      "height": 979004,
+      "hash": "7943dfb50d5e25acaa2e5e7b8166b1ce76af904388b422883574a74f815ace3b"
+     }
+    },
+    "leaf_hash": "eb228fcddb35856d1908c0e51dbf0dd6bd4131459d5e93a9e145ce8242492da7",
+    "salt": "bd38c37216777595050f75738cbb4992"
+   },
+   "proof": {
+    "log": "yoriai-log-v1",
+    "index": 4,
+    "size": 5,
+    "leaf_hash": "eb228fcddb35856d1908c0e51dbf0dd6bd4131459d5e93a9e145ce8242492da7",
+    "path": [
+     "a0f67d38b8fe5a88cec1cb66b79970ce888d444971e6316c9044fb1fcf786375"
+    ],
+    "head": {
+     "log": "yoriai-log-v1",
+     "size": 5,
+     "root": "afe956902d63c04695605cbfbf358a7324138f5d46132e82ac3ed0c6f8e56268",
+     "issued_at": "2026-12-09T00:00:04Z",
+     "sig": {
+      "alg": "Ed25519",
+      "kid": "ed25519:56475aa75463474c",
+      "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+      "value": "aWaBu4ho3Qc/wM/Z4vOTO9NC2F2JkdK8IvR+7E9Mbr5yMh4kE4MbCftPWCkruE6hwN571Wn6l8U96ojqpoiGBw=="
+     }
+    }
+   },
+   "key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+   "expect": [
+    [
+     "format",
+     false
+    ],
+    [
+     "leaf hash",
+     true
+    ],
+    [
+     "head signature",
+     true
+    ],
+    [
+     "inclusion",
+     true
+    ],
+    [
+     "publish commitment",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "the salt shown in place of the publish salt",
+   "publication": {
+    "log": "yoriai-log-v1",
+    "index": 4,
+    "published_at": "2026-12-09T01:00:00Z",
+    "answer": {
+     "voters": 3,
+     "questions": 5,
+     "effective_voters": "1.991",
+     "mean_pairwise_agreement": "0.733",
+     "shuffle_baseline": {
+      "mean": "2.239",
+      "p2_5": "1.398",
+      "p97_5": "2.778",
+      "draws": 2000
+     },
+     "item_baseline": {
+      "mean": "1.911",
+      "p2_5": "1.744",
+      "p97_5": "1.991",
+      "draws": 2000
+     },
+     "effective_voters_answered": "1.991",
+     "abstain_rate": "0.000",
+     "reading": "1.991 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.239 (95% range 1.398 to 2.778). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.911 (95% range 1.744 to 1.991); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+     "tally": {
+      "q1": {
+       "counts": {
+        "pass": 3
+       },
+       "outcome": "pass"
+      },
+      "q2": {
+       "counts": {
+        "fail": 2,
+        "pass": 1
+       },
+       "outcome": "fail"
+      },
+      "q3": {
+       "counts": {
+        "fail": 1,
+        "pass": 2
+       },
+       "outcome": "pass"
+      },
+      "q4": {
+       "counts": {
+        "pass": 3
+       },
+       "outcome": "pass"
+      },
+      "q5": {
+       "counts": {
+        "fail": 3
+       },
+       "outcome": "fail"
+      }
+     },
+     "seed": "yoriai-mcp|13f3099d75e1027a37871278328d8a88a817be2b437ddb2f06e83fb23ae1cf38",
+     "measure_method": "yoriai-measure-v2",
+     "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+     "gold": {
+      "questions": 5,
+      "accuracy": {
+       "j1": "0.800",
+       "j2": "0.600",
+       "j3": "0.600"
+      },
+      "best_single_accuracy": "0.800",
+      "majority_accuracy": "0.800",
+      "split_questions": 0,
+      "mean_error_phi": "0.464",
+      "pairs_used": 3,
+      "kish_effective_voters": "1.556",
+      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+     },
+     "joint_errors": {
+      "questions": 5,
+      "all_wrong": 1,
+      "all_wrong_share": "0.200",
+      "pairs_possible": 3,
+      "pairs_used": 3,
+      "kish_above_voters": false,
+      "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+     }
+    },
+    "entry": {
+     "log": "yoriai-log-v1",
+     "issued_at": "2026-12-09T00:00:04Z",
+     "input_commitment": "642832088fccd28734900389a771e319d879fc572c26157db6939e2ac26b668c",
+     "output_commitment": "7cd0512f23ffd0e2dbfe1938a9ce82bce6f1355ad28faaa210e1296f4b20e2de",
+     "publish_commitment": "91cc8be97844405a758b95ce9e17689475ae1b30bb9e4b23510359990da5ae7f",
+     "measure_method": "yoriai-measure-v2",
+     "version": "0.23.0",
+     "after_block": {
+      "height": 979004,
+      "hash": "7943dfb50d5e25acaa2e5e7b8166b1ce76af904388b422883574a74f815ace3b"
+     }
+    },
+    "leaf_hash": "eb228fcddb35856d1908c0e51dbf0dd6bd4131459d5e93a9e145ce8242492da7",
+    "salt": "bd38c37216777595050f75738cbb4992"
+   },
+   "proof": {
+    "log": "yoriai-log-v1",
+    "index": 4,
+    "size": 5,
+    "leaf_hash": "eb228fcddb35856d1908c0e51dbf0dd6bd4131459d5e93a9e145ce8242492da7",
+    "path": [
+     "a0f67d38b8fe5a88cec1cb66b79970ce888d444971e6316c9044fb1fcf786375"
+    ],
+    "head": {
+     "log": "yoriai-log-v1",
+     "size": 5,
+     "root": "afe956902d63c04695605cbfbf358a7324138f5d46132e82ac3ed0c6f8e56268",
+     "issued_at": "2026-12-09T00:00:04Z",
+     "sig": {
+      "alg": "Ed25519",
+      "kid": "ed25519:56475aa75463474c",
+      "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+      "value": "aWaBu4ho3Qc/wM/Z4vOTO9NC2F2JkdK8IvR+7E9Mbr5yMh4kE4MbCftPWCkruE6hwN571Wn6l8U96ojqpoiGBw=="
+     }
+    }
+   },
+   "key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+   "expect": [
+    [
+     "format",
+     false
+    ],
+    [
+     "leaf hash",
+     true
+    ],
+    [
+     "head signature",
+     true
+    ],
+    [
+     "inclusion",
+     true
+    ],
+    [
+     "publish commitment",
+     false
+    ]
+   ]
+  },
+  {
+   "name": "the publish salt changed",
+   "publication": {
+    "log": "yoriai-log-v1",
+    "index": 4,
+    "published_at": "2026-12-09T01:00:00Z",
+    "publish_salt": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "answer": {
+     "voters": 3,
+     "questions": 5,
+     "effective_voters": "1.991",
+     "mean_pairwise_agreement": "0.733",
+     "shuffle_baseline": {
+      "mean": "2.239",
+      "p2_5": "1.398",
+      "p97_5": "2.778",
+      "draws": 2000
+     },
+     "item_baseline": {
+      "mean": "1.911",
+      "p2_5": "1.744",
+      "p97_5": "1.991",
+      "draws": 2000
+     },
+     "effective_voters_answered": "1.991",
+     "abstain_rate": "0.000",
+     "reading": "1.991 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.239 (95% range 1.398 to 2.778). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.911 (95% range 1.744 to 1.991); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+     "tally": {
+      "q1": {
+       "counts": {
+        "pass": 3
+       },
+       "outcome": "pass"
+      },
+      "q2": {
+       "counts": {
+        "fail": 2,
+        "pass": 1
+       },
+       "outcome": "fail"
+      },
+      "q3": {
+       "counts": {
+        "fail": 1,
+        "pass": 2
+       },
+       "outcome": "pass"
+      },
+      "q4": {
+       "counts": {
+        "pass": 3
+       },
+       "outcome": "pass"
+      },
+      "q5": {
+       "counts": {
+        "fail": 3
+       },
+       "outcome": "fail"
+      }
+     },
+     "seed": "yoriai-mcp|13f3099d75e1027a37871278328d8a88a817be2b437ddb2f06e83fb23ae1cf38",
+     "measure_method": "yoriai-measure-v2",
+     "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+     "gold": {
+      "questions": 5,
+      "accuracy": {
+       "j1": "0.800",
+       "j2": "0.600",
+       "j3": "0.600"
+      },
+      "best_single_accuracy": "0.800",
+      "majority_accuracy": "0.800",
+      "split_questions": 0,
+      "mean_error_phi": "0.464",
+      "pairs_used": 3,
+      "kish_effective_voters": "1.556",
+      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+     },
+     "joint_errors": {
+      "questions": 5,
+      "all_wrong": 1,
+      "all_wrong_share": "0.200",
+      "pairs_possible": 3,
+      "pairs_used": 3,
+      "kish_above_voters": false,
+      "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+     }
+    },
+    "entry": {
+     "log": "yoriai-log-v1",
+     "issued_at": "2026-12-09T00:00:04Z",
+     "input_commitment": "642832088fccd28734900389a771e319d879fc572c26157db6939e2ac26b668c",
+     "output_commitment": "7cd0512f23ffd0e2dbfe1938a9ce82bce6f1355ad28faaa210e1296f4b20e2de",
+     "publish_commitment": "91cc8be97844405a758b95ce9e17689475ae1b30bb9e4b23510359990da5ae7f",
+     "measure_method": "yoriai-measure-v2",
+     "version": "0.23.0",
+     "after_block": {
+      "height": 979004,
+      "hash": "7943dfb50d5e25acaa2e5e7b8166b1ce76af904388b422883574a74f815ace3b"
+     }
+    },
+    "leaf_hash": "eb228fcddb35856d1908c0e51dbf0dd6bd4131459d5e93a9e145ce8242492da7"
+   },
+   "proof": {
+    "log": "yoriai-log-v1",
+    "index": 4,
+    "size": 5,
+    "leaf_hash": "eb228fcddb35856d1908c0e51dbf0dd6bd4131459d5e93a9e145ce8242492da7",
+    "path": [
+     "a0f67d38b8fe5a88cec1cb66b79970ce888d444971e6316c9044fb1fcf786375"
+    ],
+    "head": {
+     "log": "yoriai-log-v1",
+     "size": 5,
+     "root": "afe956902d63c04695605cbfbf358a7324138f5d46132e82ac3ed0c6f8e56268",
+     "issued_at": "2026-12-09T00:00:04Z",
+     "sig": {
+      "alg": "Ed25519",
+      "kid": "ed25519:56475aa75463474c",
+      "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+      "value": "aWaBu4ho3Qc/wM/Z4vOTO9NC2F2JkdK8IvR+7E9Mbr5yMh4kE4MbCftPWCkruE6hwN571Wn6l8U96ojqpoiGBw=="
+     }
+    }
+   },
+   "key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+   "expect": [
+    [
+     "format",
+     true
+    ],
+    [
+     "leaf hash",
+     true
+    ],
+    [
+     "head signature",
+     true
+    ],
+    [
+     "inclusion",
+     true
+    ],
+    [
+     "publish commitment",
+     false
+    ]
+   ]
+  },
+  {
+   "name": "the answer changed, with a publish commitment",
+   "publication": {
+    "log": "yoriai-log-v1",
+    "index": 4,
+    "published_at": "2026-12-09T01:00:00Z",
+    "publish_salt": "b2b37bf47db2c42eef79655786736e91",
+    "answer": {
+     "voters": 3,
+     "questions": 5,
+     "effective_voters": "9.999",
+     "mean_pairwise_agreement": "0.733",
+     "shuffle_baseline": {
+      "mean": "2.239",
+      "p2_5": "1.398",
+      "p97_5": "2.778",
+      "draws": 2000
+     },
+     "item_baseline": {
+      "mean": "1.911",
+      "p2_5": "1.744",
+      "p97_5": "1.991",
+      "draws": 2000
+     },
+     "effective_voters_answered": "1.991",
+     "abstain_rate": "0.000",
+     "reading": "1.991 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.239 (95% range 1.398 to 2.778). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.911 (95% range 1.744 to 1.991); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+     "tally": {
+      "q1": {
+       "counts": {
+        "pass": 3
+       },
+       "outcome": "pass"
+      },
+      "q2": {
+       "counts": {
+        "fail": 2,
+        "pass": 1
+       },
+       "outcome": "fail"
+      },
+      "q3": {
+       "counts": {
+        "fail": 1,
+        "pass": 2
+       },
+       "outcome": "pass"
+      },
+      "q4": {
+       "counts": {
+        "pass": 3
+       },
+       "outcome": "pass"
+      },
+      "q5": {
+       "counts": {
+        "fail": 3
+       },
+       "outcome": "fail"
+      }
+     },
+     "seed": "yoriai-mcp|13f3099d75e1027a37871278328d8a88a817be2b437ddb2f06e83fb23ae1cf38",
+     "measure_method": "yoriai-measure-v2",
+     "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+     "gold": {
+      "questions": 5,
+      "accuracy": {
+       "j1": "0.800",
+       "j2": "0.600",
+       "j3": "0.600"
+      },
+      "best_single_accuracy": "0.800",
+      "majority_accuracy": "0.800",
+      "split_questions": 0,
+      "mean_error_phi": "0.464",
+      "pairs_used": 3,
+      "kish_effective_voters": "1.556",
+      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+     },
+     "joint_errors": {
+      "questions": 5,
+      "all_wrong": 1,
+      "all_wrong_share": "0.200",
+      "pairs_possible": 3,
+      "pairs_used": 3,
+      "kish_above_voters": false,
+      "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+     }
+    },
+    "entry": {
+     "log": "yoriai-log-v1",
+     "issued_at": "2026-12-09T00:00:04Z",
+     "input_commitment": "642832088fccd28734900389a771e319d879fc572c26157db6939e2ac26b668c",
+     "output_commitment": "7cd0512f23ffd0e2dbfe1938a9ce82bce6f1355ad28faaa210e1296f4b20e2de",
+     "publish_commitment": "91cc8be97844405a758b95ce9e17689475ae1b30bb9e4b23510359990da5ae7f",
+     "measure_method": "yoriai-measure-v2",
+     "version": "0.23.0",
+     "after_block": {
+      "height": 979004,
+      "hash": "7943dfb50d5e25acaa2e5e7b8166b1ce76af904388b422883574a74f815ace3b"
+     }
+    },
+    "leaf_hash": "eb228fcddb35856d1908c0e51dbf0dd6bd4131459d5e93a9e145ce8242492da7"
+   },
+   "proof": {
+    "log": "yoriai-log-v1",
+    "index": 4,
+    "size": 5,
+    "leaf_hash": "eb228fcddb35856d1908c0e51dbf0dd6bd4131459d5e93a9e145ce8242492da7",
+    "path": [
+     "a0f67d38b8fe5a88cec1cb66b79970ce888d444971e6316c9044fb1fcf786375"
+    ],
+    "head": {
+     "log": "yoriai-log-v1",
+     "size": 5,
+     "root": "afe956902d63c04695605cbfbf358a7324138f5d46132e82ac3ed0c6f8e56268",
+     "issued_at": "2026-12-09T00:00:04Z",
+     "sig": {
+      "alg": "Ed25519",
+      "kid": "ed25519:56475aa75463474c",
+      "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+      "value": "aWaBu4ho3Qc/wM/Z4vOTO9NC2F2JkdK8IvR+7E9Mbr5yMh4kE4MbCftPWCkruE6hwN571Wn6l8U96ojqpoiGBw=="
+     }
+    }
+   },
+   "key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+   "expect": [
+    [
+     "format",
+     true
+    ],
+    [
+     "leaf hash",
+     true
+    ],
+    [
+     "head signature",
+     true
+    ],
+    [
+     "inclusion",
+     true
+    ],
+    [
+     "publish commitment",
+     false
+    ]
+   ]
+  },
+  {
+   "name": "a publish salt shown for an entry without a publish commitment",
+   "publication": {
+    "log": "yoriai-log-v1",
+    "index": 2,
+    "published_at": "2026-12-05T01:00:00Z",
+    "salt": "6a17956265c1436577f1fed4298ca2f9",
+    "answer": {
+     "voters": 3,
+     "questions": 4,
+     "effective_voters": "2.286",
+     "mean_pairwise_agreement": "0.500",
+     "shuffle_baseline": {
+      "mean": "2.402",
+      "p2_5": "1.882",
+      "p97_5": "2.909",
+      "draws": 2000
+     },
+     "item_baseline": {
+      "mean": "2.310",
+      "p2_5": "1.778",
+      "p97_5": "2.667",
+      "draws": 2000
+     },
+     "effective_voters_answered": "2.286",
+     "abstain_rate": "0.000",
+     "reading": "2.286 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.402 (95% range 1.882 to 2.909). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.310 (95% range 1.778 to 2.667); that is what the questions alone explain, so this does not show that the voters depend on each other.",
+     "tally": {
+      "q1": {
+       "counts": {
+        "A": 2,
+        "B": 1
+       },
+       "outcome": "A"
+      },
+      "q2": {
+       "counts": {
+        "B": 3
+       },
+       "outcome": "B"
+      },
+      "q3": {
+       "counts": {
+        "A": 2,
+        "B": 1
+       },
+       "outcome": "A"
+      },
+      "q4": {
+       "counts": {
+        "A": 1,
+        "C": 2
+       },
+       "outcome": "C"
+      }
+     },
+     "seed": "vector",
+     "measure_method": "yoriai-measure-v2",
+     "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+     "gold": {
+      "questions": 4,
+      "accuracy": {
+       "m1": "1.000",
+       "m2": "0.750",
+       "m3": "0.500"
+      },
+      "best_single_accuracy": "1.000",
+      "majority_accuracy": "1.000",
+      "split_questions": 0,
+      "mean_error_phi": "-0.577",
+      "pairs_used": 1,
+      "kish_effective_voters": null,
+      "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out"
+     },
+     "joint_errors": {
+      "questions": 4,
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 3,
+      "pairs_used": 1,
+      "kish_above_voters": false,
+      "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first"
+     }
+    },
+    "entry": {
+     "log": "yoriai-log-v1",
+     "issued_at": "2026-12-05T00:00:02Z",
+     "input_commitment": "81c6c79b18ad4bb541e707cbbb79463900bebe08a20214cd416e8db961e8e278",
+     "output_commitment": "c314c4f7461923bf9bd5306511605368ed32a3b7a5c6b6d878520ae377f7df5e",
+     "measure_method": "yoriai-measure-v2",
+     "version": "0.14.0"
+    },
+    "leaf_hash": "ff2b0bc0c240abd6f8318b13c0045498562804837d6363dfffd1af93ee2e9457",
+    "publish_salt": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+   },
+   "proof": {
+    "log": "yoriai-log-v1",
+    "index": 2,
+    "size": 3,
+    "leaf_hash": "ff2b0bc0c240abd6f8318b13c0045498562804837d6363dfffd1af93ee2e9457",
+    "path": [
+     "aae05c311b92a38232efa4929c5066fef5fc169d1d23c846e3e0e866d51a4e6d"
+    ],
+    "head": {
+     "log": "yoriai-log-v1",
+     "size": 3,
+     "root": "bf40260b85d98395af701d36372aa870995d0a977d2091f729caca17bd0b3d3a",
+     "issued_at": "2026-12-05T00:00:02Z",
+     "sig": {
+      "alg": "Ed25519",
+      "kid": "ed25519:56475aa75463474c",
+      "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+      "value": "J3mL3LTUm1aXGgyf8vD9+xmWZRPHm3JIKp2ewpEBf5A72ThkDd1VgrHr65LA5zT3drxLJ2yZBzjqabJXQwOKCg=="
+     }
+    }
+   },
+   "key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+   "expect": [
+    [
+     "format",
+     false
+    ],
+    [
+     "leaf hash",
+     true
+    ],
+    [
+     "head signature",
+     true
+    ],
+    [
+     "inclusion",
+     true
+    ],
+    [
+     "output commitment",
+     true
     ]
    ]
   }

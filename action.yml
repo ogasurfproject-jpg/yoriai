@@ -37,7 +37,7 @@ inputs:
     required: false
     default: "false"
   publish:
-    description: "true: like receipt, and also publish the answer (never the judgements) at https://yoriai-ai.com/log/published/<index> with a badge for a README, checked here against the log. The receipt's salt becomes public, so a small table of judgements could be found by trying every table; a publication cannot be withdrawn."
+    description: "true: like receipt, and also publish the answer (never the judgements) at https://yoriai-ai.com/log/published/<index> with a badge for a README, checked here against the log. Since version 0.23.0 of the service only a second salt drawn for publishing becomes public, so the judgements stay as hidden as they were; a publication cannot be withdrawn."
     required: false
     default: "false"
   previous:

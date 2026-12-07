@@ -11,7 +11,7 @@ A measurement asked with `"receipt": true` (`POST /measure`, or the MCP tool `me
 
 The entry holds no request and no answer, only salted commitments to them. The tree and its proofs are those of Certificate Transparency ([RFC 9162](https://www.rfc-editor.org/rfc/rfc9162), section 2.1); the anchors are OpenTimestamps proofs ([opentimestamps.org](https://opentimestamps.org)).
 
-Two reference implementations follow this document: `python/yoriai_log.py` and `js/log.js`. The file `vectors/log-v1.json` holds 438 checks: canonical bytes, a commitment, the roots of the trees of every size from 0 to 13 with every inclusion and consistency proof in them, the same tree built from stored subtrees as the service keeps it, two signatures, 18 receipts (valid ones and altered ones, three of them with witness records) with the verdict of each check, 14 published answers (section 9, valid ones and altered ones) with the verdict of each check, and OpenTimestamps proofs: two real ones from `anchors/`, the calendars' answers joined into one proof, and a proof completed with a calendar's answer. An implementation conforms when it gives the same bytes, hashes and verdicts for all of them. `vectors/check_python.py` and `vectors/check_js.mjs` run them.
+Two reference implementations follow this document: `python/yoriai_log.py` and `js/log.js`. The file `vectors/log-v1.json` holds 452 checks: canonical bytes, a commitment, the roots of the trees of every size from 0 to 13 with every inclusion and consistency proof in them, the same tree built from stored subtrees as the service keeps it, two signatures, 25 receipts (valid ones and altered ones, three of them with witness records and seven with a publish commitment) with the verdict of each check, 21 published answers (section 9, valid ones and altered ones, seven of them with a publish commitment) with the verdict of each check, and OpenTimestamps proofs: two real ones from `anchors/`, the calendars' answers joined into one proof, and a proof completed with a calendar's answer. An implementation conforms when it gives the same bytes, hashes and verdicts for all of them. `vectors/check_python.py` and `vectors/check_js.mjs` run them.
 
 Words: MUST and MUST NOT are normative. Hashes are SHA-256, written as 64 lowercase hex digits. `‖` joins bytes.
 
@@ -33,6 +33,7 @@ An entry is the object
   "issued_at": "2026-12-04T09:17:00Z",
   "input_commitment": "<hex>",
   "output_commitment": "<hex>",
+  "publish_commitment": "<hex>",
   "measure_method": "yoriai-measure-v2",
   "version": "0.15.0",
   "after_block": { "height": 978700, "hash": "<hex>" }
@@ -44,6 +45,7 @@ An entry is the object
 - The salt is 16 bytes the service draws at random for each entry. It is written only into the receipt (as 32 lowercase hex digits), so the log cannot be searched for a known request or answer.
 - `input_commitment` = SHA-256(salt ‖ canonical(normalized request)). The normalized request holds `votes`, and `options`, `abstain_labels`, `seed`, `gold` and `witnesses` as sent when they are present and not `null`, and `reference` with each count cut to its whole part. Other members (`receipt` among them) are left out.
 - `output_commitment` = SHA-256(salt ‖ canonical(answer)), where the answer is the measurement's answer without its members `tool` and `receipt`. With witness records, the answer includes the service's report on them, `witness` ([WITNESS.md](WITNESS.md), section 10).
+- `publish_commitment` = SHA-256(publish salt ‖ canonical(answer)), the answer taken as for `output_commitment`. The publish salt is 16 more bytes the service draws at random for the entry, apart from the salt, and like the salt it is written only into the receipt (`publish_salt`). Publishing the answer (section 9) shows the publish salt and never the salt, so after a publication the input commitment is as hidden as it was before. Entries made since version 0.23.0 of the service carry `publish_commitment`; older entries do not, and publishing one of them shows its salt (section 9).
 
 The leaf hash of an entry is SHA-256(0x00 ‖ canonical(entry)).
 
@@ -65,7 +67,7 @@ Signatures are Ed25519 over the canonical bytes of a payload, in the object used
 ```json
 {
   "log": "yoriai-log-v1", "index": 41, "body": { "...": "the entry" }, "leaf_hash": "<hex>", "sig": { "...": "over the receipt payload" },
-  "salt": "<32 hex digits>",
+  "salt": "<32 hex digits>", "publish_salt": "<32 hex digits>",
   "inclusion": { "size": 42, "path": ["<hex>"], "head": { "log": "yoriai-log-v1", "size": 42, "root": "<hex>", "issued_at": "...", "sig": { "...": "..." } } },
   "anchor": { "digest": "<hex>", "ots": "<base64 of an OpenTimestamps proof>", "calendars": ["a.pool.opentimestamps.org", "..."] },
   "check": { "...": "text for people; nothing checks it" }
@@ -74,16 +76,17 @@ Signatures are Ed25519 over the canonical bytes of a payload, in the object used
 
 The service signs the receipt and the head of the log as it stands just after the entry is in, so `inclusion.size` is at least `index + 1`, and anchors that head (section 6). A receipt is checked in this order; the names are the ones both reference implementations print:
 
-1. **format**: `log` and `body.log` and `inclusion.head.log` are `yoriai-log-v1`; `index` is a whole number from 0; `inclusion.size` equals `inclusion.head.size` and is larger than `index`; `leaf_hash`, the head's `root` and every element of `path` are 64 lowercase hex digits; `salt` is 32.
+1. **format**: `log` and `body.log` and `inclusion.head.log` are `yoriai-log-v1`; `index` is a whole number from 0; `inclusion.size` equals `inclusion.head.size` and is larger than `index`; `leaf_hash`, the head's `root` and every element of `path` are 64 lowercase hex digits; `salt` is 32. When `body` has `publish_commitment`, it is 64 and `publish_salt` is 32; when it has none, the receipt has no `publish_salt`.
 2. **receipt signature**: the signature verifies over the receipt payload. With a pinned key, `sig.public_key` MUST be that key.
 3. **leaf hash**: SHA-256(0x00 ‖ canonical(`body`)) equals `leaf_hash`.
 4. **head signature**: the head's signature verifies over its payload, under the same rule for the key.
 5. **inclusion**: `path` proves `leaf_hash` at `index` in the tree of `inclusion.size` leaves with the head's `root` (RFC 9162, section 2.1.3.2).
-6. **anchor**, when the receipt has one: `anchor.digest` is the anchor digest of `inclusion.head` (section 6), `anchor.ots` is an OpenTimestamps proof for that digest, and it holds at least one attestation.
-7. **input commitment**, when the request is at hand: section 2's `input_commitment` from the request and `salt` equals `body.input_commitment`.
-8. **output commitment**, when the answer is at hand: likewise for `output_commitment`.
+6. **input commitment**, when the request is at hand: section 2's `input_commitment` from the request and `salt` equals `body.input_commitment`.
+7. **output commitment**, when the answer is at hand: likewise for `output_commitment`.
+8. **anchor**, when the receipt has one: `anchor.digest` is the anchor digest of `inclusion.head` (section 6), `anchor.ots` is an OpenTimestamps proof for that digest, and it holds at least one attestation.
 9. **answer recomputed**, when both are at hand: the measurement computed again from the request by an implementation of [SPEC.md](SPEC.md) (`python/yoriai_measure.py`, `js/measure.js`) equals the answer, member for member, `tool`, `receipt` and `witness` left out. The specification fixes every digit, so this shows the answer is the right one for the request.
 10. **witness recomputed**, when both are at hand and the request has `witnesses`: the report computed again from the request's `witnesses` and `votes` with the attestors the checker pins (`witness/attestors.json`, or `--attestors`), by an implementation of WITNESS.md section 10 (`python/yoriai_witness.py`, `js/witness.js`), equals the answer's `witness`. A checker that pins other attestors sees this check fail where its attestors and the service's differ.
+11. **publish commitment**, when the answer is at hand and `body` has `publish_commitment`: section 2's `publish_commitment` from the answer and `publish_salt` equals `body.publish_commitment`.
 
 A receipt is valid when every check made passes. Without a pinned key, checks 2 and 4 only show that the receipt is signed by the key it names.
 
@@ -120,27 +123,27 @@ Between the two, `issued_at` is the service's word; outside them, nothing depend
 - The MCP tool `read_measurement_log` (since 0.20.0) gives what `GET /log`, `/log/entry/<index>`, `/log/proof/<index>`, `/log/consistency` and `/log/published` give: with no arguments the size, the key, a signed head of the current size, the newest kept heads and the published answers; with `index` the entry, its leaf hash, its inclusion proof and its publication; with `first` a consistency proof. It writes nothing.
 - On each UTC day the log grows, its first receipt keeps a signed head of the log as it stood before (`kept_heads`, the last 30).
 - At most 5,000 receipts a day (UTC) and 500,000 entries in this log.
-- For each entry the service keeps the entry (section 2), the tree's subtrees (section 3) and the anchor of its head as the calendars answered it: no request, no answer, no salt, no address. When the receipt's holder publishes the answer (section 9), it also keeps that answer, its salt and the time of the publication.
+- For each entry the service keeps the entry (section 2), the tree's subtrees (section 3) and the anchor of its head as the calendars answered it: no request, no answer, no salt, no publish salt, no address. When the receipt's holder publishes the answer (section 9), it also keeps that answer, the salt the publication shows (the publish salt, for an entry with `publish_commitment`) and the time of the publication.
 
 ## 9. Publishing an answer
 
 The holder of a receipt MAY publish the answer, to show it to others or to put a badge in a README. The request is never published.
 
-- `POST /log/publish` with the answer as it was kept, `receipt` included (the `answer.json` of section 5). The service reads `receipt.index` and `receipt.salt`, and publishes only when SHA-256(salt ‖ canonical(answer)) equals the `output_commitment` of the entry at that index, the answer taken without `tool` and `receipt` as in section 2. Publishing an entry again answers with the publication already made. `POST /measure` with `"publish": true` (which implies `"receipt": true`), or the MCP tool `measure_with_receipt` with `publish: true`, publishes the answer as it is made, and the receipt names the publication in `receipt.published`.
-- `GET /log/published/<index>`: `{"log", "index", "published_at", "salt", "answer", "entry", "leaf_hash"}`, with the addresses of its page and its badge and the text to paste into a README; a browser gets the page. `GET /log/published`: the last 30 publications.
+- `POST /log/publish` with the answer as it was kept, `receipt` included (the `answer.json` of section 5). The service reads `receipt.index`. For an entry with `publish_commitment`, it reads `receipt.publish_salt` and publishes only when SHA-256(publish salt ‖ canonical(answer)) equals that `publish_commitment`; it neither reads nor keeps `receipt.salt`. For an older entry, it reads `receipt.salt` and publishes only when SHA-256(salt ‖ canonical(answer)) equals the entry's `output_commitment`. Either way the answer is taken without `tool` and `receipt` as in section 2. Publishing an entry again answers with the publication already made. `POST /measure` with `"publish": true` (which implies `"receipt": true`), or the MCP tool `measure_with_receipt` with `publish: true`, publishes the answer as it is made, and the receipt names the publication in `receipt.published`.
+- `GET /log/published/<index>`: `{"log", "index", "published_at", "salt", "answer", "entry", "leaf_hash"}`, with `publish_salt` in place of `salt` for an entry with `publish_commitment`, and with the addresses of its page and its badge and the text to paste into a README; a browser gets the page. `GET /log/published`: the last 30 publications.
 - `GET /badge/<index>.svg`: a badge that reads `effective_voters` and `voters` of the published answer, for example `YORIAI | 1.744 of 3 effective voters`. An entry that is not published reads `not published`.
 
 A publication is checked against the log, with the inclusion proof that `GET /log/proof/<index>` gives, in this order; the names are the ones both reference implementations print:
 
-1. **format**: `log`, `entry.log`, the proof's `log` and its head's `log` are `yoriai-log-v1`; `index` is a whole number from 0 and the proof's `index` is the same; the proof's `size` equals its head's `size` and is larger than `index`; `leaf_hash`, the head's `root` and every element of the proof's `path` are 64 lowercase hex digits; `salt` is 32; `answer` is an object.
+1. **format**: `log`, `entry.log`, the proof's `log` and its head's `log` are `yoriai-log-v1`; `index` is a whole number from 0 and the proof's `index` is the same; the proof's `size` equals its head's `size` and is larger than `index`; `leaf_hash`, the head's `root` and every element of the proof's `path` are 64 lowercase hex digits; `answer` is an object. When `entry` has `publish_commitment`, it is 64, `publish_salt` is 32 and there is no `salt`; when it has none, `salt` is 32 and there is no `publish_salt`.
 2. **leaf hash**: SHA-256(0x00 ‖ canonical(`entry`)) equals `leaf_hash`.
 3. **head signature**: the proof's head verifies over its payload, under the rule of section 5 for the key.
 4. **inclusion**: the proof's `path` proves `leaf_hash` at `index` in the tree of the proof's `size` leaves with its head's `root` (RFC 9162, section 2.1.3.2).
-5. **output commitment**: SHA-256(`salt` ‖ canonical(`answer` without `tool` and `receipt`)) equals `entry.output_commitment`.
+5. **output commitment**: SHA-256(`salt` ‖ canonical(`answer` without `tool` and `receipt`)) equals `entry.output_commitment`. For an entry with `publish_commitment` this check is **publish commitment**: SHA-256(`publish_salt` ‖ the same bytes) equals `entry.publish_commitment`.
 
 `python3 python/yoriai_log.py published <index> --live https://yoriai-ai.com` asks for the proof against the head of size index + 1, makes these checks, and then the three checks of section 5 that need the service: the log only grew, the time anchor and the after block.
 
-A valid publication shows that the service made this answer, at this position in the log, within the time section 7 bounds. It does not show that the answer is right for any request: the request is not published, so only the receipt's holder can compute the answer again (section 5, check 9). Publishing the salt also opens the entry's `input_commitment` to guessing, so a small vote table could be found by trying every possible table; publish only votes that may be found. A publication cannot be withdrawn.
+A valid publication shows that the service made this answer, at this position in the log, within the time section 7 bounds. It does not show that the answer is right for any request: the request is not published, so only the receipt's holder can compute the answer again (section 5, check 9). Publishing an entry made before 0.23.0 shows its salt, and the salt opens the entry's `input_commitment` to guessing: the answer gives each question's counts, so a vote table can often be found by trying the few tables those counts allow. Publish such an entry only when its votes may be found. An entry with `publish_commitment` shows only its publish salt, which tells nothing of the salt, so its input commitment stays as hidden as before. A publication cannot be withdrawn.
 
 ## 10. What a valid receipt proves, and what it rests on
 
@@ -150,5 +153,6 @@ A valid publication shows that the service made this answer, at this position in
 | The answer is right for the request | [SPEC.md](SPEC.md), which fixes every digit, and an implementation of it run by the person checking |
 | The entry is in the log at its position, and the log only grew since | RFC 9162 proofs against the live log |
 | It was made after Bitcoin block `after_block` and before the block of its anchor | Bitcoin's chain, read from two independent explorers or one's own node |
+| Its publication (an entry with `publish_commitment`) shows the answer and nothing more of the request than the answer itself tells | SHA-256; the salt and the publish salt drawn apart |
 
 A rewrite of the log shows against any receipt or head anyone kept, and every receipt carries its own anchor, so the person holding a receipt needs nothing else.
