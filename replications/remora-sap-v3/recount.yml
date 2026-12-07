@@ -3,6 +3,9 @@
 # It downloads REMORA's two files at the commit that PLAN.md pins and measures them as PLAN.md fixes. REMORA's own
 # code (remora/canonical.py at that commit) runs here and nowhere else, and only if a right answer is not a JSON
 # boolean (PLAN.md, section 3). REMORA's files are not kept as artifacts: they stay in REMORA's repository.
+# Until results.json is committed, a run keeps the numbers to itself: its log shows only the SHA-256 of what it
+# computed and nothing is uploaded, so the results are not public before the data's author has seen them
+# (PLAN.md, section 8). Once results.json is committed, a run checks it and uploads what it computed.
 name: remora-sap-v3
 on:
   workflow_dispatch:
@@ -28,9 +31,11 @@ jobs:
           if [ -f replications/remora-sap-v3/results.json ]; then
             python3 replications/remora-sap-v3/compute.py --data remora-data --check
           else
-            echo "No published results yet."
+            echo "No published results yet. The SHA-256 in the step above is what this run computed."
           fi
-      - uses: actions/upload-artifact@v4
+      - name: Keep what this run computed, once the results are published
+        if: ${{ !cancelled() && hashFiles('replications/remora-sap-v3/results.json') != '' }}
+        uses: actions/upload-artifact@v4
         with:
           name: remora-sap-v3-results
           path: remora-sap-v3-results.json
