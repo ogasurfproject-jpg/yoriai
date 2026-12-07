@@ -59,9 +59,13 @@ On the 965 complete items each oracle is right about nine times in ten, and the 
 
 Every item behind these counts is listed, with its reason, under `stored_analysis` in `results.json`.
 
+The data's author has since proposed the same tally for REMORA, a null as an abstention and a tie with no winner, in [darklordVirtual/REMORA-research#1301](https://github.com/darklordVirtual/REMORA-research/pull/1301), recorded there as deviation D-4 and provenance event EXT-0010, with REMORA's historical artifacts left as they were.
+
+The accuracies in the table above are not all on one footing: an oracle's accuracy leaves its nulls out, while the majority's counts a split or an abstention as not correct. Addendum 1 ([issue #5](https://github.com/ogasurfproject-jpg/yoriai/issues/5)) is to put each oracle and the majority on the same footing (coverage, accuracy over the items answered, and accuracy over all items) and to recompute the SAP v3 statistics that depend on the majority under both tallies.
+
 ## What the plan could not do here
 
-- ρ. The plan put REMORA's ρ (a Wilson upper bound on rolling pairwise agreement) beside YORIAI's mean error phi. The collection file carries no ρ, and we found none stated for SAP v3 in REMORA's NEGATIVE_RESULTS.md or its SAP v3 analysis plan, so for this set there is nothing to put beside it. The two are different statistics in any case: ρ is about agreement, phi about errors.
+- ρ. The plan put REMORA's ρ (a Wilson upper bound on rolling pairwise agreement) beside YORIAI's mean error phi. The collection file carries no ρ, and we found none stated for SAP v3 in REMORA's NEGATIVE_RESULTS.md or its SAP v3 analysis plan, so for this set there is nothing to put beside it. The two are different statistics in any case: ρ is about agreement, phi about errors. The data's author has since noted that SAP v3 builds a `CorrelationMatrix` with a window of 500 while its collection loop appears not to call `observe()`; addendum 1 is to run `remora/correlation.py` on the collected votes with windows of 200, 500 and the whole collection.
 - The ablation. `results/ablation_results.json` holds each condition's prediction per item, not each oracle's vote, so, as the plan says for that case, its totals are reported as a separate set (75 items, three other oracles) and it is not measured. Its numbers in `results.json` are REMORA's own.
 
 ## One observation outside the plan

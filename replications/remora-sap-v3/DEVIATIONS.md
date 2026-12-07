@@ -11,3 +11,5 @@ None in what was measured or how it was computed. The notes below give the order
 4. Section 7, the ablation file. It holds no per-oracle votes, so its totals are reported as a separate set, as the plan says for that case.
 
 5. One observation outside the plan is reported in [`README.md`](README.md) and marked as such.
+
+6. When it was published. The results here were ready at 12:14 (`d7368e9`), and the numbers went to the data's author at 12:26. At 15:47 he asked for the complete results file before anything was published; it went to him at 16:41, the same bytes as `results.json`, and at 16:50 he confirmed that it had arrived. These files were then published on 2026-12-09 (JST), right after a package release of this repository that was already set for that morning. Every commit keeps the time it was made.
