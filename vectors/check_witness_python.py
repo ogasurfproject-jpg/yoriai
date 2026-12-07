@@ -46,6 +46,12 @@ def run():
                for v, lst in c["witnesses"].items()}
         if json.dumps(yw.witness_report(wit, c["votes"], att, c["endpoints"]), sort_keys=True) != json.dumps(c["expected"], sort_keys=True):
             bad.append("report %d" % k)
+    # the service witnessed (WITNESS.md, section 12): the checks, and what the service did
+    for k, c in enumerate(doc.get("service", {}).get("cases", [])):
+        total += 1
+        res = yw.check_service_witness(c["record"], c["attestors"], endpoint=c.get("endpoint"))
+        if [[n, ok] for n, ok, _ in res["checks"]] != c["checks"] or res["finding"] != c["finding"]:
+            bad.append("service %d" % k)
     return total, bad
 
 

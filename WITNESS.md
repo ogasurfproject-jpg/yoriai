@@ -11,9 +11,11 @@ Model providers do not sign their replies. A record that says "this model answer
 
 The protocol is Reclaim Protocol's [attestor-core](https://github.com/reclaimprotocol/attestor-core), version 5.2.0, and the attestor is Reclaim's public one. The record, the checks and the two checkers are YORIAI's.
 
-Two reference checkers follow this document and share no code with the attestor or with each other: `python/yoriai_witness.py` (standard library only) and `js/witness.js` (no dependencies). Keccak-256, secp256k1 key recovery and canonical JSON are written out in both. `vectors/witness-v1.json` holds 73 checks: Keccak-256 hashes, signer recoveries and canonical JSON from outside oracles, 46 records with the verdict of every check, and nine reports on witnessed votes (section 10). Eleven are real records signed by Reclaim's attestor: the first three (section 7), the four replies counted by the first witnessed council (section 9), and four from the full-size dry run of Issue 2's witnessed path, which name the Bitcoin block they were signed after (section 11). Nine were made against a test machine running attestor-core from source; the other twenty-six each change one thing, so that one check at a time fails, or show a change that must not matter. `vectors/check_python.py` and `vectors/check_js.mjs` run them.
+Two reference checkers follow this document and share no code with the attestor or with each other: `python/yoriai_witness.py` (standard library only) and `js/witness.js` (no dependencies). Keccak-256, secp256k1 key recovery and canonical JSON are written out in both. `vectors/witness-v1.json` holds 90 checks: Keccak-256 hashes, signer recoveries and canonical JSON from outside oracles, 46 records with the verdict of every check, nine reports on witnessed votes (section 10), and 17 records of calls to the measurement service itself (section 12). Eleven are real records signed by Reclaim's attestor: the first three (section 7), the four replies counted by the first witnessed council (section 9), and four from the full-size dry run of Issue 2's witnessed path, which name the Bitcoin block they were signed after (section 11). Nine were made against a test machine running attestor-core from source; the other twenty-six each change one thing, so that one check at a time fails, or show a change that must not matter. `vectors/check_python.py` and `vectors/check_js.mjs` run them.
 
 Revision of 2026-12-07 (YORIAI 0.16.5): a voter's label and the signed label are compared after the trimming and lower-casing of `yoriai-measure-v2` section 1. Before, the two checkers trimmed different characters (Python also removed U+001C to U+001F and U+0085, JavaScript also U+FEFF). One report fixes this; the earlier vectors did not change.
+
+Addition of 2026-12-07: section 12, records of calls to the measurement service itself, with 17 vectors and a caller that makes such a record. No earlier record or vector changed.
 
 Words: MUST and MUST NOT are normative. `keccak256` is Keccak-256 with the original Keccak padding (as Ethereum uses), not SHA3-256.
 
@@ -207,3 +209,34 @@ The attestor keeps the member when it adds `extractedParameters` and `providerHa
 **Before a timestamp of what commits to it.** In a witnessed council made since YORIAI's council 0.9.3, each ballot also names `witness_sha256`: the SHA-256 of the bytes of the witness record of each call it counts, in the order of the calls. The agent signed the ballot, the result the officer signed holds the Merkle root of the ballots, and `python/yoriai_verify.py` checks every hash against the published record. So a Bitcoin timestamp of the result (OpenTimestamps, as `anchors/` keeps for the issues) shows every counted record existed before that block. At the measurement service, a receipt commits to the records sent with the votes (LOG.md, section 2), and the log's heads are anchored in Bitcoin (LOG.md, section 7).
 
 A counted reply of a witnessed issue was therefore answered after the block its record names and before the block that holds the timestamp of the issue's result. `python/yoriai_verify.py` prints the blocks the counted replies name, and whether every ballot names its records' SHA-256.
+
+## 12. The service witnessed
+
+A receipt (LOG.md) shows what the measurement log recorded. It does not show what the service answered when it gave no receipt: a measurement asked without one, or a request it refused, for which LOG.md section 8 says no receipt is given. A record of this section shows that too. Its call goes to the measurement service itself, through an attestor, as a model provider's call does in section 1; the attestor signs the request and the service's whole answer. Anyone holding the record can then show, without trusting YORIAI, what `yoriai-ai.com` answered to that exact request, refusals included, and after which Bitcoin block (section 11).
+
+The record is that of section 2 with `provider` `yoriai`. Its call is `POST https://yoriai-ai.com/mcp` with a JSON-RPC 2.0 `tools/call` of `measure_effective_voters` or `measure_with_receipt`, whose `arguments` are those of the tool. The service answers a call it refuses with `"isError": true` and the refusal in `structuredContent.error`, in an HTTP 200 answer that the attestor signs like any other. No key is sent: there is none. The attestor reads the votes, as it reads the question in section 8; send only votes that may be read.
+
+A checker runs these checks in this order (`check_service_witness` in `python/yoriai_witness.py`, `checkServiceWitness` in `js/witness.js`):
+
+1. **format**: as section 3, and `provider` is `yoriai`. If not, stop.
+2. **identifier** and 3. **attestor signature**: as section 3. A failed identifier stops.
+4. **parameters**: as section 3. If not, stop.
+5. **endpoint**: the claim's `provider` is `http`, `method` is `POST`, and `url` is `https://yoriai-ai.com/mcp`.
+6. **no key in claim**, 7. **whole request** and 8. **whole body**: as section 3.
+9. **service reply read**: the signed request body is a JSON-RPC 2.0 `tools/call` of one of the two tools with an object `arguments`, and the signed response body is a JSON-RPC 2.0 response with the same `id` whose `result` has an object `structuredContent` and, when present, a boolean `isError`. If not, stop.
+10. With the reference implementation of `yoriai-measure-v2` at hand, the arguments without `receipt` and `publish` are measured again. When the answer is not a refusal, **answer recomputed**: the measured answer equals `structuredContent`, member for member, `tool`, `receipt` and `witness` left out. When it is a refusal, **refusal read** passes and says whether the specification refuses those arguments too, or answers them: the service also refuses for its own limits (30 voters, 120 questions and 20 distinct choices per call, and 5,000 receipts a day in the log), which the specification does not set.
+11. **after block**: as check 12 of section 3.
+
+The checkers also say what the service did: answered as the specification answers; answered, not as the specification answers (check 10 fails); refused as the specification refuses; or refused where the specification answers. `python3 python/yoriai_witness.py service RECORD.json` prints the checks and that finding, and ends with `SERVICE_WITNESS_VERIFIED` when every check passes.
+
+`witness/yoriai_service_witness.mjs` makes such a record with the attestor client of section 1:
+
+```
+cd witness && npm ci
+node yoriai_service_witness.mjs call measure_effective_voters arguments.json record.json   # call once through the attestor
+node yoriai_service_witness.mjs check record.json                                          # check again, here in JavaScript
+```
+
+`arguments.json` holds the tool's arguments as one JSON object. The caller names the newest Bitcoin block (section 11), writes the record, and checks it at once against the pinned attestors and Reclaim's own list. It asks `measure_with_receipt` once only, even after a failure, since a second try could write a second entry in the log.
+
+It rests on what section 8 lists, but for the provider's word for the model: here the service is the one whose answer is signed. A record of a refusal shows that the service refused that request at that time; it does not show that the service would refuse it again. The 17 records of section 12 in `vectors/witness-v1.json` are signed with test keys and pinned by their addresses. Thirteen were made over the answers of the service's own code run in memory, so that each check can be seen to pass and, one record at a time, to fail. Four were made by `witness/yoriai_service_witness.mjs` through attestor-core run from source on a test machine, over the same code served there, and name that endpoint: an answer, two refusals, and a `measure_with_receipt` whose votes hold `{{`.

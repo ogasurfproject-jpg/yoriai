@@ -389,6 +389,98 @@ export function checkWitness(w, { attestors = [], expect = null, endpoints = nul
 }
 
 // --------------------------------------------------------------------------------------------
+// the service witnessed (WITNESS.md, section 12): what yoriai-ai.com itself answered, refusals included
+// --------------------------------------------------------------------------------------------
+export const SERVICE_PROVIDER = 'yoriai'
+export const SERVICE_URL = 'https://yoriai-ai.com/mcp'
+export const SERVICE_TOOLS = ['measure_effective_voters', 'measure_with_receipt']
+const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x)
+
+function jsonrpcCall(body) {
+  if (!isObj(body) || body.jsonrpc !== '2.0' || body.method !== 'tools/call') return null
+  const p = body.params
+  if (!isObj(p) || !SERVICE_TOOLS.includes(p.name) || !isObj(p.arguments)) return null
+  return { id: body.id === undefined ? null : body.id, tool: p.name, arguments: p.arguments }
+}
+
+function jsonrpcResult(js, rid) {
+  if (!isObj(js) || js.jsonrpc !== '2.0' || !('id' in js) || js.id !== rid) return null
+  const r = js.result
+  if (!isObj(r) || !isObj(r.structuredContent)) return null
+  if ('isError' in r && typeof r.isError !== 'boolean') return null
+  const content = Array.isArray(r.content) ? r.content : []
+  const text = content.filter((c) => isObj(c) && c.type === 'text' && typeof c.text === 'string').map((c) => c.text).join('')
+  return { answer: r.structuredContent, isError: r.isError === true, text }
+}
+
+// Checks a record of a call to the measurement service itself (WITNESS.md, section 12): an attestor's signature over
+// yoriai-ai.com's own TLS answer to a tools/call of measure_effective_voters or measure_with_receipt. measure is the
+// function of js/measure.js; without it the answer is not computed again. Returns { checks: [[name, ok, why]], call,
+// reply, finding, signer, afterBlock }, as python/yoriai_witness.py check_service_witness.
+export function checkServiceWitness(w, { attestors = [], endpoint = null, measure = null, time = true } = {}) {
+  const checks = []
+  const add = (name, ok, why) => { checks.push([name, !!ok, why]); return !!ok }
+  const out = { checks, call: null, reply: null, finding: null, signer: null, afterBlock: undefined }
+  const c = w && w.claim
+  const okFormat = !!(w && w.witness === WITNESS_VERSION && w.provider === SERVICE_PROVIDER && c && isStr(c.provider) &&
+    isStr(c.parameters) && isStr(c.owner) && isUint(c.timestampS) && isStr(c.context) && isStr(c.identifier) &&
+    isUint(c.epoch) && isStr(w.signature))
+  if (!add('format', okFormat, okFormat ? WITNESS_VERSION + ' record of the service' : 'not a ' + WITNESS_VERSION + ' record of the service')) return out
+  let id = null
+  try { id = claimIdentifier(c) } catch (e) { id = null }
+  if (!add('identifier', id === c.identifier.toLowerCase(), id === c.identifier.toLowerCase() ? 'hash of provider, parameters and context' : 'claim identifier differs from the hash of its contents')) return out
+  let signer = null
+  try { signer = recoverAddress(eip191Digest(claimSignData({ ...c, identifier: id })), hexToBytes(w.signature)) } catch (e) { signer = null }
+  out.signer = signer
+  const pinned = attestors.map((a) => a.toLowerCase())
+  add('attestor signature', signer && pinned.includes(signer), signer ? (pinned.includes(signer) ? 'signed by attestor ' + signer : 'signed by ' + signer + ', which is not a pinned attestor') : 'signature does not recover')
+  let params = null
+  try { params = JSON.parse(c.parameters) } catch { params = null }
+  if (!add('parameters', isObj(params) && isStr(params.url) && isStr(params.method), isObj(params) ? 'request parameters read' : 'parameters are not JSON')) return out
+  const url = params.url, want = endpoint || SERVICE_URL
+  add('endpoint', c.provider === 'http' && url === want && params.method === 'POST', url === want ? 'POST ' + url : url + ' is not ' + want)
+  const leaked = Object.keys(params.headers || {}).map((h) => h.toLowerCase()).filter((h) => SECRET_HEADERS.includes(h))
+  add('no key in claim', leaked.length === 0, leaked.length ? 'public headers include ' + leaked.join(', ') : 'no key or cookie in the public headers')
+  const wholeReq = typeof params.body === 'string' && !params.body.includes('{{') && Object.keys(params.paramValues || {}).length === 0
+  add('whole request', wholeReq, wholeReq ? 'the attestor read the whole request' : 'part of the signed request was hidden from the attestor')
+  const rm = params.responseMatches || []
+  const whole = rm.length === 1 && rm[0].type === 'regex' && rm[0].value === BODY_REGEX && !rm[0].invert && (params.responseRedactions || []).length === 0
+  add('whole body', whole, whole ? 'the attestor saw and signed the whole response body' : 'the claim covers only part of the response')
+  let call = null, reply = null
+  try {
+    call = jsonrpcCall(JSON.parse(params.body))
+    reply = call ? jsonrpcResult(JSON.parse(JSON.parse(c.context).extractedParameters.body), call.id) : null
+  } catch { call = null; reply = null }
+  out.call = call
+  out.reply = reply
+  const okRead = call !== null && reply !== null
+  if (!add('service reply read', okRead, okRead ? call.tool + ', ' + (reply.isError ? 'a refusal' : 'an answer')
+    : 'the signed request and body are not a tools/call of ' + SERVICE_TOOLS.join(' or ') + ' and its reply')) return out
+  if (typeof measure === 'function') {
+    const args = Object.fromEntries(Object.entries(call.arguments).filter(([k]) => k !== 'receipt' && k !== 'publish'))
+    let again = null
+    try { again = measure(args) } catch { again = null }
+    const specRefuses = isObj(again) && 'error' in again
+    if (reply.isError) {
+      out.finding = specRefuses ? 'refused as the specification refuses' : 'refused, where the specification answers'
+      add('refusal read', true, out.finding + ': ' + String(reply.answer.error || reply.text || '').slice(0, 200))
+    } else {
+      const strip = (a) => Object.fromEntries(Object.entries(a).filter(([k]) => k !== 'tool' && k !== 'receipt' && k !== 'witness'))
+      let same = false
+      try { same = isObj(again) && !specRefuses && jcs(strip(again)) === jcs(strip(reply.answer)) } catch { same = false }
+      out.finding = same ? 'answered as the specification answers' : 'answered, NOT as the specification answers'
+      add('answer recomputed', same, out.finding)
+    }
+  }
+  if (time) {
+    const ab = afterBlockOf(w)
+    out.afterBlock = ab
+    if (ab !== undefined) add('after block', ab !== null, ab ? 'signed after Bitcoin block ' + ab.height + ' (' + ab.hash + ')' : 'the context names a Bitcoin block in the wrong shape')
+  }
+  return out
+}
+
+// --------------------------------------------------------------------------------------------
 // witnessed votes: what the measurement service reports for votes sent with witness records
 // --------------------------------------------------------------------------------------------
 export const WITNESS_LIMITS = { records: 360, perVoter: 120, recordBytes: 65536 }

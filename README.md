@@ -252,7 +252,7 @@ node vectors/check_js.mjs           # VECTORS_PASS
 
 [`LOG.md`](LOG.md) fixes the receipts and the measurement log (`yoriai-log-v1`) the same way. [`vectors/log-v1.json`](vectors/log-v1.json) holds its 452 checks, and the same two commands run them: canonical bytes, commitments, every tree, inclusion and consistency proof up to 13 entries, 25 receipts and 21 published answers, valid and altered, with the verdict of each check, and OpenTimestamps proofs read, joined and completed.
 
-[`WITNESS.md`](WITNESS.md) fixes the witness records (`yoriai-witness-v1`). [`vectors/witness-v1.json`](vectors/witness-v1.json) holds 73 checks, also run by the same two commands: Keccak-256, signer recovery and canonical JSON against outside oracles, 46 records (eleven real ones signed by Reclaim's attestor, four of them naming the Bitcoin block they were signed after; nine made against a test attestor; twenty-six with one thing changed) with the verdict of every check, and nine reports on witnessed votes. `vectors/check_python.py` also checks the witnessed council record of [`records/witnessed-council-20261204/`](records/witnessed-council-20261204/) from end to end.
+[`WITNESS.md`](WITNESS.md) fixes the witness records (`yoriai-witness-v1`). [`vectors/witness-v1.json`](vectors/witness-v1.json) holds 90 checks, also run by the same two commands: Keccak-256, signer recovery and canonical JSON against outside oracles, 46 records (eleven real ones signed by Reclaim's attestor, four of them naming the Bitcoin block they were signed after; nine made against a test attestor; twenty-six with one thing changed) with the verdict of every check, nine reports on witnessed votes, and 17 records of calls to the measurement service itself. `vectors/check_python.py` also checks the witnessed council record of [`records/witnessed-council-20261204/`](records/witnessed-council-20261204/) from end to end.
 
 [`SELECT.md`](SELECT.md) fixes the choice of a panel (`yoriai-select-v1`). [`vectors/select-v1.json`](vectors/select-v1.json) holds 54 inputs, 14 of them errors, one of them round 1 of grounding 60, and the same two commands run them.
 
@@ -299,7 +299,7 @@ Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evalua
 | `log/badge-example/` | a published answer and its badge: round 1 of grounding 60, the request, the answer with its receipt, the publication and its inclusion proof as the service served them |
 | `WITNESS.md` | witness records: which model answered, checked against the provider's own TLS answer (`yoriai-witness-v1`) |
 | `python/yoriai_witness.py`, `js/witness.js` | check a witness record (Python standard library; JavaScript without dependencies) |
-| `witness/` | the caller that asks a model through the attestor (`yoriai_witness.mjs`), the pinned attestors, and the first records |
+| `witness/` | the caller that asks a model through the attestor (`yoriai_witness.mjs`), the caller that calls the measurement service through it (`yoriai_service_witness.mjs`), the pinned attestors, and the first records |
 | `python/yoriai_verify.py` and its core | the verifier for signed council records |
 | `python/yoriai_index.py` | verify an index issue from its two files, or against the live site |
 | `python/yoriai_compare.py` | recompute and check a comparison with known answers |

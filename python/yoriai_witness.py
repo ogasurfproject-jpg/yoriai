@@ -15,6 +15,9 @@ A record whose context names a Bitcoin block (WITNESS.md, section 11) was signed
 mined; --live asks two public block explorers whether the block at that height has that hash.
 
     python3 yoriai_witness.py check <witness.json> [--request request.json] [--attestors file] [--live]
+    python3 yoriai_witness.py service <witness.json> [--attestors file]
+        a record of a call to the measurement service itself (WITNESS.md, section 12): what yoriai-ai.com
+        answered to that request, refusals included, and whether the reference measure gives the same answer
     python3 yoriai_witness.py selftest
 """
 
@@ -421,6 +424,150 @@ def check_witness(w, attestors=(), expect=None, endpoints=None, time=True):
 
 
 # ---------------------------------------------------------------------------------------------
+# the service witnessed (WITNESS.md, section 12): what yoriai-ai.com itself answered, refusals included
+# ---------------------------------------------------------------------------------------------
+SERVICE_PROVIDER = "yoriai"
+SERVICE_URL = "https://yoriai-ai.com/mcp"
+SERVICE_TOOLS = ("measure_effective_voters", "measure_with_receipt")
+
+
+def _jsonrpc_call(body):
+    """The tool and arguments of a JSON-RPC tools/call request for one of SERVICE_TOOLS, or None."""
+    if not isinstance(body, dict) or body.get("jsonrpc") != "2.0" or body.get("method") != "tools/call":
+        return None
+    p = body.get("params")
+    if not isinstance(p, dict) or p.get("name") not in SERVICE_TOOLS or not isinstance(p.get("arguments"), dict):
+        return None
+    return {"id": body.get("id"), "tool": p["name"], "arguments": p["arguments"]}
+
+
+def _jsonrpc_result(js, rid):
+    """The structured answer of a JSON-RPC tools/call reply with the request's id: {"answer", "is_error", "text"}, or None."""
+    if not isinstance(js, dict) or js.get("jsonrpc") != "2.0" or js.get("id") != rid or "id" not in js:
+        return None
+    r = js.get("result")
+    if not isinstance(r, dict) or not isinstance(r.get("structuredContent"), dict):
+        return None
+    if "isError" in r and not isinstance(r["isError"], bool):
+        return None
+    content = r.get("content") if isinstance(r.get("content"), list) else []
+    text = "".join(c.get("text", "") for c in content if isinstance(c, dict) and c.get("type") == "text" and isinstance(c.get("text"), str))
+    return {"answer": r["structuredContent"], "is_error": r.get("isError") is True, "text": text}
+
+
+def _service_measure():
+    try:
+        import yoriai_measure
+        return yoriai_measure.measure
+    except ImportError:
+        return None
+
+
+def _service_canonical(obj):
+    """The canonical bytes of LOG.md section 1 (python/yoriai_log.py canonical), for comparing answers."""
+    import yoriai_log
+    return yoriai_log.canonical(obj)
+
+
+def check_service_witness(w, attestors=(), endpoint=None, measure=None, time=True):
+    """Checks a record of a call to the measurement service itself (WITNESS.md, section 12): an attestor's signature
+    over yoriai-ai.com's own TLS answer to a tools/call of measure_effective_voters or measure_with_receipt. Returns
+    {"checks": [(name, ok, why)], "call", "reply", "finding", "signer", "after_block"}: call is {"id", "tool",
+    "arguments"} as signed, reply {"answer", "is_error", "text"} as signed, and finding says what the service did:
+    "answered as the specification answers", "refused as the specification refuses", "refused, where the
+    specification answers" (a refusal outside the measure, such as a daily limit; not a failed check) or, failing the
+    check answer recomputed, "answered, NOT as the specification answers"."""
+    checks = []
+    out = {"checks": checks, "call": None, "reply": None, "finding": None, "signer": None, "after_block": _NO_BLOCK}
+
+    def add(name, ok, why):
+        checks.append((name, bool(ok), why))
+        return bool(ok)
+
+    c = w.get("claim") if isinstance(w, dict) else None
+    ok_format = (isinstance(w, dict) and w.get("witness") == WITNESS_VERSION and w.get("provider") == SERVICE_PROVIDER
+                 and isinstance(c, dict) and all(isinstance(c.get(k), str) for k in ("provider", "parameters", "owner", "context", "identifier"))
+                 and _uint(c.get("timestampS")) and _uint(c.get("epoch")) and isinstance(w.get("signature"), str))
+    if not add("format", ok_format, "%s record of the service" % WITNESS_VERSION if ok_format else "not a %s record of the service" % WITNESS_VERSION):
+        return out
+    try:
+        ident = claim_identifier(c)
+    except Exception:
+        ident = None
+    same = ident == c["identifier"].lower()
+    if not add("identifier", same, "hash of provider, parameters and context" if same else "claim identifier differs from the hash of its contents"):
+        return out
+    try:
+        sig = bytes.fromhex(w["signature"][2:] if w["signature"].startswith("0x") else w["signature"])
+        signer = recover_address(eip191_digest(claim_sign_data(dict(c, identifier=ident))), sig)
+    except Exception:
+        signer = None
+    out["signer"] = signer
+    pinned = [a.lower() for a in attestors]
+    if signer is None:
+        why = "signature does not recover"
+    elif signer in pinned:
+        why = "signed by attestor " + signer
+    else:
+        why = "signed by %s, which is not a pinned attestor" % signer
+    add("attestor signature", signer is not None and signer in pinned, why)
+    try:
+        params = json.loads(c["parameters"])
+        ok_params = isinstance(params, dict) and isinstance(params.get("url"), str) and isinstance(params.get("method"), str)
+    except Exception:
+        params, ok_params = None, False
+    if not add("parameters", ok_params, "request parameters read" if ok_params else "parameters are not JSON"):
+        return out
+    url, want = params["url"], endpoint or SERVICE_URL
+    add("endpoint", c["provider"] == "http" and url == want and params["method"] == "POST",
+        "POST " + url if url == want else "%s is not %s" % (url, want))
+    leaked = [h for h in (k.lower() for k in (params.get("headers") or {})) if h in SECRET_HEADERS]
+    add("no key in claim", not leaked, "public headers include " + ", ".join(leaked) if leaked else "no key or cookie in the public headers")
+    whole_req = isinstance(params.get("body"), str) and "{{" not in params["body"] and not (params.get("paramValues") or {})
+    add("whole request", whole_req, "the attestor read the whole request" if whole_req else "part of the signed request was hidden from the attestor")
+    rm = params.get("responseMatches") or []
+    whole = (len(rm) == 1 and rm[0].get("type") == "regex" and rm[0].get("value") == BODY_REGEX and not rm[0].get("invert")
+             and len(params.get("responseRedactions") or []) == 0)
+    add("whole body", whole, "the attestor saw and signed the whole response body" if whole else "the claim covers only part of the response")
+    try:
+        call = _jsonrpc_call(json.loads(params["body"]))
+        reply = _jsonrpc_result(json.loads(json.loads(c["context"])["extractedParameters"]["body"]), call["id"]) if call else None
+    except Exception:
+        call, reply = None, None
+    out["call"], out["reply"] = call, reply
+    ok_read = call is not None and reply is not None
+    if not add("service reply read", ok_read, "%s, %s" % (call["tool"], "a refusal" if reply["is_error"] else "an answer") if ok_read
+               else "the signed request and body are not a tools/call of %s and its reply" % " or ".join(SERVICE_TOOLS)):
+        return out
+    measure = measure or _service_measure()
+    if measure is not None:
+        args = {k: v for k, v in call["arguments"].items() if k not in ("receipt", "publish")}
+        try:
+            again = measure(args)
+        except Exception:
+            again = None
+        spec_refuses = isinstance(again, dict) and "error" in again
+        if reply["is_error"]:
+            out["finding"] = "refused as the specification refuses" if spec_refuses else "refused, where the specification answers"
+            add("refusal read", True, "%s: %s" % (out["finding"], (reply["answer"].get("error") or reply["text"] or "")[:200]))
+        else:
+            strip = lambda a: {k: v for k, v in a.items() if k not in ("tool", "receipt", "witness")}  # noqa: E731
+            try:
+                same = isinstance(again, dict) and not spec_refuses and _service_canonical(strip(again)) == _service_canonical(strip(reply["answer"]))
+            except Exception:
+                same = False
+            out["finding"] = "answered as the specification answers" if same else "answered, NOT as the specification answers"
+            add("answer recomputed", same, out["finding"])
+    if time:
+        ab = after_block_of(w)
+        out["after_block"] = ab
+        if ab is not _NO_BLOCK:
+            add("after block", ab is not None, "signed after Bitcoin block %d (%s)" % (ab["height"], ab["hash"]) if ab
+                else "the context names a Bitcoin block in the wrong shape")
+    return out
+
+
+# ---------------------------------------------------------------------------------------------
 # witnessed votes: what the measurement service reports for votes sent with witness records
 # ---------------------------------------------------------------------------------------------
 WITNESS_LIMITS = {"records": 360, "perVoter": 120, "recordBytes": 65536}
@@ -520,7 +667,37 @@ def selftest():
     print("WITNESS_SELFTEST_PASS")
 
 
+def cmd_service(argv):
+    """python3 yoriai_witness.py service RECORD.json [--attestors FILE]: a record of a call to the service itself."""
+    path, att = None, ATTESTORS_FILE
+    i = 0
+    while i < len(argv):
+        if argv[i] == "--attestors":
+            att = argv[i + 1]
+            i += 2
+        else:
+            path = argv[i]
+            i += 1
+    if path is None:
+        print("usage: python3 yoriai_witness.py service RECORD.json [--attestors FILE]")
+        return 2
+    with open(path, "r", encoding="utf-8") as f:
+        w = json.load(f)
+    res = check_service_witness(w, load_attestors(att))
+    for name, ok, why in res["checks"]:
+        print("%-19s %s  %s" % (name, "ok " if ok else "BAD", why))
+    if res["finding"]:
+        print("finding: the service %s" % res["finding"])
+    if all(ok for _, ok, _ in res["checks"]):
+        print("SERVICE_WITNESS_VERIFIED %s" % (res["finding"] or "the reply was read; the reference measure was not at hand"))
+        return 0
+    print("SERVICE_WITNESS_FAILED")
+    return 1
+
+
 def main(argv):
+    if argv and argv[0] == "service":
+        return cmd_service(argv[1:])
     if not argv or argv[0] not in ("check", "selftest"):
         print(__doc__.strip())
         return 2
