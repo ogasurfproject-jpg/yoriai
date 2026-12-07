@@ -1,0 +1,58 @@
+name: lab tee attestor
+
+# YORIAI lab, branch lab/tee-attestor only. Runs the TEE attestor fork
+# (ogasurfproject-jpg/attestor-core at lab/tee-attestor/FORK_COMMIT) with the client YORIAI's
+# witness uses, and checks lab/tee-attestor/cs_token.mjs. See lab/tee-attestor/README.md.
+# The fork (AGPL-3.0) is fetched and run here only; nothing of it is copied into this repository.
+# Started by hand only (workflow_dispatch on lab/tee-attestor), so lab commits start nothing.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab-tee-attestor
+  cancel-in-progress: true
+
+jobs:
+  lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: The fork, at the pinned commit
+        run: |
+          set -euo pipefail
+          want="$(cat lab/tee-attestor/FORK_COMMIT)"
+          git init -q fork
+          git -C fork fetch -q --depth 1 https://github.com/ogasurfproject-jpg/attestor-core "$want"
+          git -C fork checkout -q FETCH_HEAD
+          test "$(git -C fork rev-parse HEAD)" = "$want"
+          echo "fork at $want"
+      - name: Install the fork
+        working-directory: fork
+        run: |
+          npm ci --no-audit --no-fund
+          npm run download:zk-files
+      - name: The fork's own test of the enclave key
+        working-directory: fork
+        run: npm run run:test-files -- --test src/tests/tee-ephemeral-key.test.ts
+      - name: Install the client YORIAI's witness uses
+        working-directory: lab/tee-attestor
+        run: npm ci --no-audit --no-fund
+      - name: A throwaway certificate chain
+        run: bash lab/tee-attestor/make_test_pki.sh "$RUNNER_TEMP/pki"
+      - name: The lab
+        run: node lab/tee-attestor/run_lab.mjs --fork "$GITHUB_WORKSPACE/fork" --pki "$RUNNER_TEMP/pki" --out "$RUNNER_TEMP/lab_report.json"
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lab-tee-attestor-report
+          path: ${{ runner.temp }}/lab_report.json
+          if-no-files-found: warn
