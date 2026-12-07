@@ -13,6 +13,8 @@ The entry holds no request and no answer, only salted commitments to them. The t
 
 Two reference implementations follow this document: `python/yoriai_log.py` and `js/log.js`. The file `vectors/log-v1.json` holds 452 checks: canonical bytes, a commitment, the roots of the trees of every size from 0 to 13 with every inclusion and consistency proof in them, the same tree built from stored subtrees as the service keeps it, two signatures, 25 receipts (valid ones and altered ones, three of them with witness records and seven with a publish commitment) with the verdict of each check, 21 published answers (section 9, valid ones and altered ones, seven of them with a publish commitment) with the verdict of each check, and OpenTimestamps proofs: two real ones from `anchors/`, the calendars' answers joined into one proof, and a proof completed with a calendar's answer. An implementation conforms when it gives the same bytes, hashes and verdicts for all of them. `vectors/check_python.py` and `vectors/check_js.mjs` run them.
 
+Revision of 2026-12-07 (YORIAI 0.16.5): an entry made since version 0.23.0 of the service also carries `publish_commitment`, under a publish salt drawn apart from the salt, and publishing such an entry shows the publish salt and never the salt (sections 2, 5, 8, 9 and 10; receipt check 11). Before, a publication showed the salt, which opened the entry's input commitment to guessing (section 9). Entries made before 0.23.0 are unchanged and publish as they did. Every earlier vector is unchanged; the 14 new ones follow them.
+
 Words: MUST and MUST NOT are normative. Hashes are SHA-256, written as 64 lowercase hex digits. `‖` joins bytes.
 
 ## 1. Canonical bytes
