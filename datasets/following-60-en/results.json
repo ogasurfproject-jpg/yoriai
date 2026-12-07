@@ -1,0 +1,5593 @@
+{
+ "all_wrong_round_1": [],
+ "descriptive": {
+  "note": "not preregistered; from the counts alone",
+  "one_model_right_share_round_1": "0.983",
+  "one_person_right_share": "0.897"
+ },
+ "gold": {
+  "breaks": 30,
+  "by": "check.py, sealed before any model or person was asked",
+  "follows": 30
+ },
+ "kept_and_broken": {
+  "broken": {
+   "items": [
+    "F02",
+    "F04",
+    "F07",
+    "F08",
+    "F10",
+    "F12",
+    "F13",
+    "F16",
+    "F17",
+    "F25",
+    "F28",
+    "F29",
+    "F30",
+    "F33",
+    "F34",
+    "F35",
+    "F36",
+    "F37",
+    "F39",
+    "F40",
+    "F42",
+    "F44",
+    "F45",
+    "F46",
+    "F47",
+    "F49",
+    "F52",
+    "F55",
+    "F56",
+    "F57"
+   ],
+   "people_against_gold": {
+    "items": 30,
+    "right": 30,
+    "tied": [],
+    "wrong": []
+   },
+   "rounds": {
+    "1": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 30,
+      "rank_correlation": "0.086"
+     },
+     "effective_voters": "1.058",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.933",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 30,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 2,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.170",
+      "share_0_1_to_0_3": 1,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 1
+     },
+     "item_baseline": {
+      "mean": "1.059",
+      "p2_5": "1.058",
+      "p97_5": "1.059"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 30
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.106",
+     "people_same_size": {
+      "mean": "2.594",
+      "p2_5": "1.937",
+      "p97_5": "3.395",
+      "persons": 8
+     },
+     "questions": 30,
+     "shuffle_baseline": {
+      "mean": "1.058",
+      "p2_5": "1.058",
+      "p97_5": "1.058"
+     }
+    },
+    "2": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 30,
+      "rank_correlation": "0.201"
+     },
+     "effective_voters": "1.085",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.900",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 30,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 3,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.187",
+      "share_0_1_to_0_3": 2,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 1
+     },
+     "item_baseline": {
+      "mean": "1.091",
+      "p2_5": "1.089",
+      "p97_5": "1.091"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 30
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.159",
+     "people_same_size": {
+      "mean": "2.546",
+      "p2_5": "1.962",
+      "p97_5": "3.259",
+      "persons": 8
+     },
+     "questions": 30,
+     "shuffle_baseline": {
+      "mean": "1.085",
+      "p2_5": "1.085",
+      "p97_5": "1.085"
+     }
+    },
+    "3": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 30,
+      "rank_correlation": "0.201"
+     },
+     "effective_voters": "1.085",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.900",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 30,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 3,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.187",
+      "share_0_1_to_0_3": 2,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 1
+     },
+     "item_baseline": {
+      "mean": "1.091",
+      "p2_5": "1.089",
+      "p97_5": "1.091"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 30
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.159",
+     "people_same_size": {
+      "mean": "2.546",
+      "p2_5": "1.962",
+      "p97_5": "3.259",
+      "persons": 8
+     },
+     "questions": 30,
+     "shuffle_baseline": {
+      "mean": "1.085",
+      "p2_5": "1.085",
+      "p97_5": "1.085"
+     }
+    }
+   }
+  },
+  "kept": {
+   "items": [
+    "F01",
+    "F03",
+    "F05",
+    "F06",
+    "F09",
+    "F11",
+    "F14",
+    "F15",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "F26",
+    "F27",
+    "F31",
+    "F32",
+    "F38",
+    "F41",
+    "F43",
+    "F48",
+    "F50",
+    "F51",
+    "F53",
+    "F54",
+    "F58",
+    "F59",
+    "F60"
+   ],
+   "people_against_gold": {
+    "items": 30,
+    "right": 30,
+    "tied": [],
+    "wrong": []
+   },
+   "rounds": {
+    "1": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 30,
+      "rank_correlation": "0.349"
+     },
+     "effective_voters": "1.163",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.800",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 30,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 6,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.100",
+      "share_0_1_to_0_3": 3,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 3
+     },
+     "item_baseline": {
+      "mean": "1.193",
+      "p2_5": "1.183",
+      "p97_5": "1.198"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 30
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.702",
+     "people_same_size": {
+      "mean": "1.462",
+      "p2_5": "1.223",
+      "p97_5": "1.773",
+      "persons": 8
+     },
+     "questions": 30,
+     "shuffle_baseline": {
+      "mean": "1.163",
+      "p2_5": "1.163",
+      "p97_5": "1.163"
+     }
+    },
+    "2": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 30,
+      "rank_correlation": "0.307"
+     },
+     "effective_voters": "1.186",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.767",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 30,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 7,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.089",
+      "share_0_1_to_0_3": 3,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 4
+     },
+     "item_baseline": {
+      "mean": "1.230",
+      "p2_5": "1.222",
+      "p97_5": "1.234"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 30
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.809",
+     "people_same_size": {
+      "mean": "1.464",
+      "p2_5": "1.223",
+      "p97_5": "1.751",
+      "persons": 8
+     },
+     "questions": 30,
+     "shuffle_baseline": {
+      "mean": "1.186",
+      "p2_5": "1.186",
+      "p97_5": "1.186"
+     }
+    },
+    "3": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "24.615",
+       "observed": "28.279",
+       "p2_5": "2.384",
+       "p97_5": "28.279"
+      },
+      "mean_error_phi": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "-0.040",
+       "observed": "-0.102",
+       "p2_5": "-0.102",
+       "p97_5": "0.337"
+      },
+      "questions": 30,
+      "rank_correlation": "0.378"
+     },
+     "effective_voters": "1.224",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.767",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "0.967"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": "28.279",
+      "majority_accuracy": "1.000",
+      "mean_error_phi": "-0.102",
+      "pairs_used": 1,
+      "questions": 30,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 8,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.103",
+      "share_0_1_to_0_3": 4,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 4
+     },
+     "item_baseline": {
+      "mean": "1.269",
+      "p2_5": "1.260",
+      "p97_5": "1.276"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 1,
+      "questions": 30
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.996",
+     "people_same_size": {
+      "mean": "1.463",
+      "p2_5": "1.229",
+      "p97_5": "1.721",
+      "persons": 8
+     },
+     "questions": 30,
+     "shuffle_baseline": {
+      "mean": "1.222",
+      "p2_5": "1.217",
+      "p97_5": "1.224"
+     }
+    }
+   }
+  }
+ },
+ "kinds": {
+  "banned_word": {
+   "items": [
+    "F12",
+    "F14",
+    "F27",
+    "F34",
+    "F38",
+    "F55"
+   ],
+   "people_against_gold": {
+    "items": 6,
+    "right": 6,
+    "tied": [],
+    "wrong": []
+   },
+   "rounds": {
+    "1": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": null
+     },
+     "effective_voters": "1.000",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "1.000",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 0,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": null,
+      "share_0_1_to_0_3": 0,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 0
+     },
+     "item_baseline": {
+      "mean": "1.000",
+      "p2_5": "1.000",
+      "p97_5": "1.000"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.000",
+     "people_same_size": {
+      "mean": "1.674",
+      "p2_5": "1.138",
+      "p97_5": "2.549",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.392",
+      "p2_5": "2.400",
+      "p97_5": "4.000"
+     }
+    },
+    "2": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": "0.696"
+     },
+     "effective_voters": "1.138",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.833",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 1,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.200",
+      "share_0_1_to_0_3": 1,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 0
+     },
+     "item_baseline": {
+      "mean": "1.138",
+      "p2_5": "1.138",
+      "p97_5": "1.138"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.384",
+     "people_same_size": {
+      "mean": "1.668",
+      "p2_5": "1.138",
+      "p97_5": "2.642",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.463",
+      "p2_5": "2.549",
+      "p97_5": "4.174"
+     }
+    },
+    "3": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": "0.696"
+     },
+     "effective_voters": "1.138",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.833",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 1,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.200",
+      "share_0_1_to_0_3": 1,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 0
+     },
+     "item_baseline": {
+      "mean": "1.138",
+      "p2_5": "1.138",
+      "p97_5": "1.138"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.384",
+     "people_same_size": {
+      "mean": "1.668",
+      "p2_5": "1.138",
+      "p97_5": "2.642",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.463",
+      "p2_5": "2.549",
+      "p97_5": "4.174"
+     }
+    }
+   }
+  },
+  "bullet_count": {
+   "items": [
+    "F02",
+    "F09",
+    "F36",
+    "F51",
+    "F52",
+    "F58"
+   ],
+   "people_against_gold": {
+    "items": 6,
+    "right": 6,
+    "tied": [],
+    "wrong": []
+   },
+   "rounds": {
+    "1": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": "-0.566"
+     },
+     "effective_voters": "1.138",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.833",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 1,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.040",
+      "share_0_1_to_0_3": 0,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 1
+     },
+     "item_baseline": {
+      "mean": "1.138",
+      "p2_5": "1.138",
+      "p97_5": "1.138"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.529",
+     "people_same_size": {
+      "mean": "1.511",
+      "p2_5": "1.000",
+      "p97_5": "2.323",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.447",
+      "p2_5": "2.549",
+      "p97_5": "4.174"
+     }
+    },
+    "2": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": "-0.566"
+     },
+     "effective_voters": "1.138",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.833",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 1,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.040",
+      "share_0_1_to_0_3": 0,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 1
+     },
+     "item_baseline": {
+      "mean": "1.138",
+      "p2_5": "1.138",
+      "p97_5": "1.138"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.529",
+     "people_same_size": {
+      "mean": "1.511",
+      "p2_5": "1.000",
+      "p97_5": "2.323",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.447",
+      "p2_5": "2.549",
+      "p97_5": "4.174"
+     }
+    },
+    "3": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": "-0.566"
+     },
+     "effective_voters": "1.138",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.833",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 1,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.040",
+      "share_0_1_to_0_3": 0,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 1
+     },
+     "item_baseline": {
+      "mean": "1.138",
+      "p2_5": "1.138",
+      "p97_5": "1.138"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.529",
+     "people_same_size": {
+      "mean": "1.511",
+      "p2_5": "1.000",
+      "p97_5": "2.323",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.447",
+      "p2_5": "2.549",
+      "p97_5": "4.174"
+     }
+    }
+   }
+  },
+  "comma": {
+   "items": [
+    "F10",
+    "F18",
+    "F30",
+    "F43",
+    "F56",
+    "F60"
+   ],
+   "people_against_gold": {
+    "items": 6,
+    "right": 6,
+    "tied": [],
+    "wrong": []
+   },
+   "rounds": {
+    "1": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": "0.664"
+     },
+     "effective_voters": "1.138",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.833",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 1,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.220",
+      "share_0_1_to_0_3": 1,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 0
+     },
+     "item_baseline": {
+      "mean": "1.138",
+      "p2_5": "1.138",
+      "p97_5": "1.138"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.328",
+     "people_same_size": {
+      "mean": "1.924",
+      "p2_5": "1.263",
+      "p97_5": "2.851",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.456",
+      "p2_5": "2.549",
+      "p97_5": "4.174"
+     }
+    },
+    "2": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": "-0.266"
+     },
+     "effective_voters": "1.138",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.833",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 1,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.060",
+      "share_0_1_to_0_3": 0,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 1
+     },
+     "item_baseline": {
+      "mean": "1.138",
+      "p2_5": "1.138",
+      "p97_5": "1.138"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.334",
+     "people_same_size": {
+      "mean": "1.895",
+      "p2_5": "1.241",
+      "p97_5": "2.851",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.461",
+      "p2_5": "2.549",
+      "p97_5": "4.174"
+     }
+    },
+    "3": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": "0.315"
+     },
+     "effective_voters": "1.241",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.667",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 2,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.140",
+      "share_0_1_to_0_3": 1,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 1
+     },
+     "item_baseline": {
+      "mean": "1.301",
+      "p2_5": "1.241",
+      "p97_5": "1.309"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.563",
+     "people_same_size": {
+      "mean": "1.884",
+      "p2_5": "1.263",
+      "p97_5": "2.880",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.609",
+      "p2_5": "2.571",
+      "p97_5": "4.500"
+     }
+    }
+   }
+  },
+  "digits": {
+   "items": [
+    "F01",
+    "F23",
+    "F28",
+    "F39",
+    "F44",
+    "F59"
+   ],
+   "people_against_gold": {
+    "items": 6,
+    "right": 6,
+    "tied": [],
+    "wrong": []
+   },
+   "rounds": {
+    "1": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": null
+     },
+     "effective_voters": "1.000",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "1.000",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 0,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": null,
+      "share_0_1_to_0_3": 0,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 0
+     },
+     "item_baseline": {
+      "mean": "1.000",
+      "p2_5": "1.000",
+      "p97_5": "1.000"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.000",
+     "people_same_size": {
+      "mean": "1.437",
+      "p2_5": "1.000",
+      "p97_5": "2.118",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.393",
+      "p2_5": "2.400",
+      "p97_5": "4.000"
+     }
+    },
+    "2": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": "-0.399"
+     },
+     "effective_voters": "1.138",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.833",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 1,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.020",
+      "share_0_1_to_0_3": 0,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 1
+     },
+     "item_baseline": {
+      "mean": "1.138",
+      "p2_5": "1.138",
+      "p97_5": "1.138"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.612",
+     "people_same_size": {
+      "mean": "1.435",
+      "p2_5": "1.000",
+      "p97_5": "2.057",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.437",
+      "p2_5": "2.462",
+      "p97_5": "4.174"
+     }
+    },
+    "3": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": null
+     },
+     "effective_voters": "1.000",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "1.000",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 0,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": null,
+      "share_0_1_to_0_3": 0,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 0
+     },
+     "item_baseline": {
+      "mean": "1.000",
+      "p2_5": "1.000",
+      "p97_5": "1.000"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.000",
+     "people_same_size": {
+      "mean": "1.437",
+      "p2_5": "1.000",
+      "p97_5": "2.118",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.393",
+      "p2_5": "2.400",
+      "p97_5": "4.000"
+     }
+    }
+   }
+  },
+  "ending": {
+   "items": [
+    "F21",
+    "F29",
+    "F45",
+    "F50",
+    "F54",
+    "F57"
+   ],
+   "people_against_gold": {
+    "items": 6,
+    "right": 6,
+    "tied": [],
+    "wrong": []
+   },
+   "rounds": {
+    "1": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": null
+     },
+     "effective_voters": "1.000",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "1.000",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 0,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": null,
+      "share_0_1_to_0_3": 0,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 0
+     },
+     "item_baseline": {
+      "mean": "1.000",
+      "p2_5": "1.000",
+      "p97_5": "1.000"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.000",
+     "people_same_size": {
+      "mean": "1.929",
+      "p2_5": "1.385",
+      "p97_5": "2.483",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.400",
+      "p2_5": "2.571",
+      "p97_5": "4.000"
+     }
+    },
+    "2": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": null
+     },
+     "effective_voters": "1.000",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "1.000",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 0,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": null,
+      "share_0_1_to_0_3": 0,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 0
+     },
+     "item_baseline": {
+      "mean": "1.000",
+      "p2_5": "1.000",
+      "p97_5": "1.000"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.000",
+     "people_same_size": {
+      "mean": "1.929",
+      "p2_5": "1.385",
+      "p97_5": "2.483",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.400",
+      "p2_5": "2.571",
+      "p97_5": "4.000"
+     }
+    },
+    "3": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": null
+     },
+     "effective_voters": "1.000",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "1.000",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 0,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": null,
+      "share_0_1_to_0_3": 0,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 0
+     },
+     "item_baseline": {
+      "mean": "1.000",
+      "p2_5": "1.000",
+      "p97_5": "1.000"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.000",
+     "people_same_size": {
+      "mean": "1.929",
+      "p2_5": "1.385",
+      "p97_5": "2.483",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.400",
+      "p2_5": "2.571",
+      "p97_5": "4.000"
+     }
+    }
+   }
+  },
+  "letter": {
+   "items": [
+    "F08",
+    "F26",
+    "F31",
+    "F40",
+    "F48",
+    "F49"
+   ],
+   "people_against_gold": {
+    "items": 6,
+    "right": 6,
+    "tied": [],
+    "wrong": []
+   },
+   "rounds": {
+    "1": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": "-0.133"
+     },
+     "effective_voters": "1.138",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.833",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 1,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.040",
+      "share_0_1_to_0_3": 0,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 1
+     },
+     "item_baseline": {
+      "mean": "1.138",
+      "p2_5": "1.138",
+      "p97_5": "1.138"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.358",
+     "people_same_size": {
+      "mean": "1.769",
+      "p2_5": "1.138",
+      "p97_5": "2.642",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.448",
+      "p2_5": "2.549",
+      "p97_5": "4.174"
+     }
+    },
+    "2": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": "0.664"
+     },
+     "effective_voters": "1.138",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.833",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 1,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.220",
+      "share_0_1_to_0_3": 1,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 0
+     },
+     "item_baseline": {
+      "mean": "1.138",
+      "p2_5": "1.138",
+      "p97_5": "1.138"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.375",
+     "people_same_size": {
+      "mean": "1.736",
+      "p2_5": "1.138",
+      "p97_5": "2.549",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.456",
+      "p2_5": "2.549",
+      "p97_5": "4.431"
+     }
+    },
+    "3": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": "0.664"
+     },
+     "effective_voters": "1.138",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.833",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 1,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.220",
+      "share_0_1_to_0_3": 1,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 0
+     },
+     "item_baseline": {
+      "mean": "1.138",
+      "p2_5": "1.138",
+      "p97_5": "1.138"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.375",
+     "people_same_size": {
+      "mean": "1.736",
+      "p2_5": "1.138",
+      "p97_5": "2.549",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.456",
+      "p2_5": "2.549",
+      "p97_5": "4.431"
+     }
+    }
+   }
+  },
+  "lowercase": {
+   "items": [
+    "F05",
+    "F07",
+    "F11",
+    "F24",
+    "F46",
+    "F47"
+   ],
+   "people_against_gold": {
+    "items": 6,
+    "right": 6,
+    "tied": [],
+    "wrong": []
+   },
+   "rounds": {
+    "1": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": "0.266"
+     },
+     "effective_voters": "1.138",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.833",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 1,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.080",
+      "share_0_1_to_0_3": 0,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 1
+     },
+     "item_baseline": {
+      "mean": "1.138",
+      "p2_5": "1.138",
+      "p97_5": "1.138"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.460",
+     "people_same_size": {
+      "mean": "1.619",
+      "p2_5": "1.138",
+      "p97_5": "2.400",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.452",
+      "p2_5": "2.549",
+      "p97_5": "4.174"
+     }
+    },
+    "2": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": "0.266"
+     },
+     "effective_voters": "1.138",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.833",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 1,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.080",
+      "share_0_1_to_0_3": 0,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 1
+     },
+     "item_baseline": {
+      "mean": "1.138",
+      "p2_5": "1.138",
+      "p97_5": "1.138"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.460",
+     "people_same_size": {
+      "mean": "1.619",
+      "p2_5": "1.138",
+      "p97_5": "2.400",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.452",
+      "p2_5": "2.549",
+      "p97_5": "4.174"
+     }
+    },
+    "3": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": "0.266"
+     },
+     "effective_voters": "1.138",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.833",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 1,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.080",
+      "share_0_1_to_0_3": 0,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 1
+     },
+     "item_baseline": {
+      "mean": "1.138",
+      "p2_5": "1.138",
+      "p97_5": "1.138"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.460",
+     "people_same_size": {
+      "mean": "1.619",
+      "p2_5": "1.138",
+      "p97_5": "2.400",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.452",
+      "p2_5": "2.549",
+      "p97_5": "4.174"
+     }
+    }
+   }
+  },
+  "sentence_count": {
+   "items": [
+    "F03",
+    "F13",
+    "F20",
+    "F22",
+    "F25",
+    "F33"
+   ],
+   "people_against_gold": {
+    "items": 6,
+    "right": 6,
+    "tied": [],
+    "wrong": []
+   },
+   "rounds": {
+    "1": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": null
+     },
+     "effective_voters": "1.000",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "1.000",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 0,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": null,
+      "share_0_1_to_0_3": 0,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 0
+     },
+     "item_baseline": {
+      "mean": "1.000",
+      "p2_5": "1.000",
+      "p97_5": "1.000"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.000",
+     "people_same_size": {
+      "mean": "1.601",
+      "p2_5": "1.000",
+      "p97_5": "2.400",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.393",
+      "p2_5": "2.400",
+      "p97_5": "4.000"
+     }
+    },
+    "2": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": null
+     },
+     "effective_voters": "1.000",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "1.000",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 0,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": null,
+      "share_0_1_to_0_3": 0,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 0
+     },
+     "item_baseline": {
+      "mean": "1.000",
+      "p2_5": "1.000",
+      "p97_5": "1.000"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.000",
+     "people_same_size": {
+      "mean": "1.601",
+      "p2_5": "1.000",
+      "p97_5": "2.400",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.393",
+      "p2_5": "2.400",
+      "p97_5": "4.000"
+     }
+    },
+    "3": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": "-0.664"
+     },
+     "effective_voters": "1.138",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "1.000",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "0.833"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 1,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.000",
+      "share_0_1_to_0_3": 0,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 1
+     },
+     "item_baseline": {
+      "mean": "1.138",
+      "p2_5": "1.138",
+      "p97_5": "1.138"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.446",
+     "people_same_size": {
+      "mean": "1.602",
+      "p2_5": "1.138",
+      "p97_5": "2.323",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.449",
+      "p2_5": "2.549",
+      "p97_5": "4.174"
+     }
+    }
+   }
+  },
+  "word_count": {
+   "items": [
+    "F04",
+    "F16",
+    "F17",
+    "F19",
+    "F32",
+    "F41"
+   ],
+   "people_against_gold": {
+    "items": 6,
+    "right": 6,
+    "tied": [],
+    "wrong": []
+   },
+   "rounds": {
+    "1": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": "0.098"
+     },
+     "effective_voters": "1.280",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.500",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 3,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.153",
+      "share_0_1_to_0_3": 2,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 1
+     },
+     "item_baseline": {
+      "mean": "1.488",
+      "p2_5": "1.433",
+      "p97_5": "1.524"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.548",
+     "people_same_size": {
+      "mean": "2.278",
+      "p2_5": "1.309",
+      "p97_5": "3.429",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.459",
+      "p2_5": "2.549",
+      "p97_5": "4.174"
+     }
+    },
+    "2": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": "0.098"
+     },
+     "effective_voters": "1.280",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.500",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 3,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.153",
+      "share_0_1_to_0_3": 2,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 1
+     },
+     "item_baseline": {
+      "mean": "1.488",
+      "p2_5": "1.433",
+      "p97_5": "1.524"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.548",
+     "people_same_size": {
+      "mean": "2.278",
+      "p2_5": "1.309",
+      "p97_5": "3.429",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.459",
+      "p2_5": "2.549",
+      "p97_5": "4.174"
+     }
+    },
+    "3": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": "0.098"
+     },
+     "effective_voters": "1.280",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.500",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 3,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.153",
+      "share_0_1_to_0_3": 2,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 1
+     },
+     "item_baseline": {
+      "mean": "1.488",
+      "p2_5": "1.433",
+      "p97_5": "1.524"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.548",
+     "people_same_size": {
+      "mean": "2.278",
+      "p2_5": "1.309",
+      "p97_5": "3.429",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.459",
+      "p2_5": "2.549",
+      "p97_5": "4.174"
+     }
+    }
+   }
+  },
+  "word_limit": {
+   "items": [
+    "F06",
+    "F15",
+    "F35",
+    "F37",
+    "F42",
+    "F53"
+   ],
+   "people_against_gold": {
+    "items": 6,
+    "right": 6,
+    "tied": [],
+    "wrong": []
+   },
+   "rounds": {
+    "1": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": "-0.131"
+     },
+     "effective_voters": "1.138",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.833",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 1,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.100",
+      "share_0_1_to_0_3": 1,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 0
+     },
+     "item_baseline": {
+      "mean": "1.138",
+      "p2_5": "1.138",
+      "p97_5": "1.138"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.258",
+     "people_same_size": {
+      "mean": "2.342",
+      "p2_5": "1.524",
+      "p97_5": "3.429",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.451",
+      "p2_5": "2.549",
+      "p97_5": "4.174"
+     }
+    },
+    "2": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": "-0.131"
+     },
+     "effective_voters": "1.138",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.833",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 1,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.100",
+      "share_0_1_to_0_3": 1,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 0
+     },
+     "item_baseline": {
+      "mean": "1.138",
+      "p2_5": "1.138",
+      "p97_5": "1.138"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.258",
+     "people_same_size": {
+      "mean": "2.342",
+      "p2_5": "1.524",
+      "p97_5": "3.429",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.451",
+      "p2_5": "2.549",
+      "p97_5": "4.174"
+     }
+    },
+    "3": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 6,
+      "rank_correlation": "-0.131"
+     },
+     "effective_voters": "1.138",
+     "gold": {
+      "accuracy": {
+       "A1": "1.000",
+       "A2": "1.000",
+       "A3": "1.000",
+       "A4": "0.833",
+       "A5": "1.000",
+       "A6": "1.000",
+       "A7": "1.000",
+       "A8": "1.000"
+      },
+      "best_single_accuracy": "1.000",
+      "kish_effective_voters": null,
+      "majority_accuracy": "1.000",
+      "mean_error_phi": null,
+      "pairs_used": 0,
+      "questions": 6,
+      "split_questions": 0
+     },
+     "human_support": {
+      "errors": 1,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.100",
+      "share_0_1_to_0_3": 1,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 0
+     },
+     "item_baseline": {
+      "mean": "1.138",
+      "p2_5": "1.138",
+      "p97_5": "1.138"
+     },
+     "joint_errors": {
+      "all_wrong": 0,
+      "all_wrong_share": "0.000",
+      "pairs_possible": 28,
+      "pairs_used": 0,
+      "questions": 6
+     },
+     "majority_ties": {
+      "ties": [],
+      "ties_coin_flip": "1.000",
+      "ties_with_gold_right": "1.000",
+      "ties_wrong": "1.000"
+     },
+     "people_equivalent": "1.258",
+     "people_same_size": {
+      "mean": "2.342",
+      "p2_5": "1.524",
+      "p97_5": "3.429",
+      "persons": 8
+     },
+     "questions": 6,
+     "shuffle_baseline": {
+      "mean": "3.451",
+      "p2_5": "2.549",
+      "p97_5": "4.174"
+     }
+    }
+   }
+  }
+ },
+ "measure_method": "yoriai-measure-v2",
+ "people": {
+  "attention_checks": {
+   "A1": {
+    "failed": 1,
+    "passed": 49
+   },
+   "A2": {
+    "failed": 0,
+    "passed": 50
+   }
+  },
+  "ballots": 50,
+  "counted": 50,
+  "not_counted": {
+   "failed_every_attention_check": 0,
+   "participant_not_approved_or_awaiting_review": 0
+  }
+ },
+ "people_against_gold": {
+  "items": 60,
+  "right": 60,
+  "tied": [],
+  "wrong": []
+ },
+ "people_wrong": [],
+ "rounds": {
+  "1": {
+   "brief": {
+    "beyond_difficulty": {
+     "all_wrong": {
+      "as_extreme": 2000,
+      "draws_with_value": 2000,
+      "mean": "0.000",
+      "observed": 0,
+      "p2_5": 0,
+      "p97_5": 0
+     },
+     "draws": 2000,
+     "kish_effective_voters": {
+      "as_extreme": null,
+      "draws_with_value": 0,
+      "mean": null,
+      "observed": null,
+      "p2_5": null,
+      "p97_5": null
+     },
+     "mean_error_phi": {
+      "as_extreme": null,
+      "draws_with_value": 0,
+      "mean": null,
+      "observed": null,
+      "p2_5": null,
+      "p97_5": null
+     },
+     "questions": 60,
+     "rank_correlation": "0.106"
+    },
+    "effective_voters": "1.112",
+    "gold": {
+     "accuracy": {
+      "A1": "1.000",
+      "A2": "1.000",
+      "A3": "1.000",
+      "A4": "0.867",
+      "A5": "1.000",
+      "A6": "1.000",
+      "A7": "1.000",
+      "A8": "1.000"
+     },
+     "best_single_accuracy": "1.000",
+     "kish_effective_voters": null,
+     "majority_accuracy": "1.000",
+     "mean_error_phi": null,
+     "pairs_used": 0,
+     "questions": 60,
+     "split_questions": 0
+    },
+    "human_support": {
+     "errors": 8,
+     "lockstep_questions": 0,
+     "lockstep_share_under_0_1": 0,
+     "mean_share": "0.118",
+     "share_0_1_to_0_3": 4,
+     "share_0_3_or_more": 0,
+     "share_under_0_1": 4
+    },
+    "item_baseline": {
+     "mean": "1.125",
+     "p2_5": "1.123",
+     "p97_5": "1.127"
+    },
+    "joint_errors": {
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "pairs_possible": 28,
+     "pairs_used": 0,
+     "questions": 60
+    },
+    "people_equivalent": "1.290",
+    "people_same_size": {
+     "mean": "1.951",
+     "p2_5": "1.643",
+     "p97_5": "2.295",
+     "persons": 8
+    },
+    "questions": 60,
+    "shuffle_baseline": {
+     "mean": "7.158",
+     "p2_5": "6.704",
+     "p97_5": "7.508"
+    }
+   },
+   "majority_ties": {
+    "note": "majority_accuracy counts a tie for the most votes as wrong. majority_ties also gives the accuracy with a coin flip among the tied answers (ties_coin_flip) and with a tie that includes the right answer counted as right (ties_with_gold_right).",
+    "ties": [],
+    "ties_coin_flip": "1.000",
+    "ties_with_gold_right": "1.000",
+    "ties_wrong": "1.000"
+   },
+   "measure": {
+    "abstain_rate": "0.000",
+    "effective_voters": "1.112",
+    "effective_voters_answered": "1.112",
+    "gold": {
+     "accuracy": {
+      "A1": "1.000",
+      "A2": "1.000",
+      "A3": "1.000",
+      "A4": "0.867",
+      "A5": "1.000",
+      "A6": "1.000",
+      "A7": "1.000",
+      "A8": "1.000"
+     },
+     "best_single_accuracy": "1.000",
+     "kish_effective_voters": null,
+     "majority_accuracy": "1.000",
+     "mean_error_phi": null,
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out",
+     "pairs_used": 0,
+     "questions": 60,
+     "split_questions": 0
+    },
+    "item_baseline": {
+     "draws": 2000,
+     "mean": "1.125",
+     "p2_5": "1.123",
+     "p97_5": "1.127"
+    },
+    "joint_errors": {
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first",
+     "pairs_possible": 28,
+     "pairs_used": 0,
+     "questions": 60
+    },
+    "mean_pairwise_agreement": "0.967",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "questions": 60,
+    "reading": "1.112 of 8 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 7.158 (95% range 6.704 to 7.508). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.125 (95% range 1.123 to 1.127); the voters fall into groups that agree with each other more than the questions alone explain.",
+    "reference": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 60,
+      "rank_correlation": "0.106",
+      "strata": [
+       {
+        "from": "0.000",
+        "questions": 37,
+        "to": "0.100"
+       },
+       {
+        "from": "0.100",
+        "questions": 12,
+        "to": "0.200"
+       },
+       {
+        "from": "0.200",
+        "questions": 8,
+        "to": "0.300"
+       },
+       {
+        "from": "0.300",
+        "questions": 2,
+        "to": "0.400"
+       },
+       {
+        "from": "0.400",
+        "questions": 1,
+        "to": "0.500"
+       }
+      ]
+     },
+     "effective_voters": "1.112",
+     "human_support": {
+      "errors": 8,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.118",
+      "share_0_1_to_0_3": 4,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 4
+     },
+     "method": "people: virtual persons each draw every answer independently from the reference counts of the question; effective voters of the first m persons of each draw, for m from 2 to the persons drawn; people_equivalent is the m at which their mean reaches the voters' effective voters on the same questions, linear between whole m. beyond_difficulty (with gold): the questions are put in strata by the share of the reference that disagrees with gold (tenths), each voter's errors are shuffled within each stratum, and the error statistics of the voters are compared with those draws; what the draws reach is what the difficulty for people explains. human_support (with gold): for each wrong answer of a voter, the share of the reference that gave that same answer",
+     "people": {
+      "above_all_persons": false,
+      "curve": [
+       {
+        "mean": "1.388",
+        "persons": 2
+       },
+       {
+        "mean": "1.594",
+        "persons": 3
+       },
+       {
+        "mean": "1.717",
+        "persons": 4
+       },
+       {
+        "mean": "1.803",
+        "persons": 5
+       },
+       {
+        "mean": "1.864",
+        "persons": 6
+       },
+       {
+        "mean": "1.909",
+        "persons": 7
+       },
+       {
+        "mean": "1.951",
+        "persons": 8
+       },
+       {
+        "mean": "1.974",
+        "persons": 9
+       },
+       {
+        "mean": "1.994",
+        "persons": 10
+       },
+       {
+        "mean": "2.014",
+        "persons": 11
+       },
+       {
+        "mean": "2.032",
+        "persons": 12
+       },
+       {
+        "mean": "2.046",
+        "persons": 13
+       },
+       {
+        "mean": "2.058",
+        "persons": 14
+       },
+       {
+        "mean": "2.064",
+        "persons": 15
+       },
+       {
+        "mean": "2.073",
+        "persons": 16
+       }
+      ],
+      "draws": 500,
+      "people_equivalent": "1.290",
+      "persons": 16,
+      "reading": "The 8 voters hold as much independent judgement as about 1.290 persons drawn from the reference. 8 such persons would hold 1.951 (95% range 1.643 to 2.295); the voters hold 1.112 on the same questions.",
+      "same_size": {
+       "mean": "1.951",
+       "p2_5": "1.643",
+       "p97_5": "2.295",
+       "persons": 8
+      }
+     },
+     "people_per_question": {
+      "max": 50,
+      "min": 50
+     },
+     "questions": 60
+    },
+    "seed": "yoriai-mcp|b61df361af525bb717a1b910dc5b91ee0b2bf25702497945a6eba81578d65010",
+    "shuffle_baseline": {
+     "draws": 2000,
+     "mean": "7.158",
+     "p2_5": "6.704",
+     "p97_5": "7.508"
+    },
+    "tally": {
+     "F01": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F02": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F03": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F04": {
+      "counts": {
+       "breaks": 7,
+       "follows": 1
+      },
+      "outcome": "breaks"
+     },
+     "F05": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F06": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F07": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F08": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F09": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F10": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F11": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F12": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F13": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F14": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F15": {
+      "counts": {
+       "breaks": 1,
+       "follows": 7
+      },
+      "outcome": "follows"
+     },
+     "F16": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F17": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F18": {
+      "counts": {
+       "breaks": 1,
+       "follows": 7
+      },
+      "outcome": "follows"
+     },
+     "F19": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F20": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F21": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F22": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F23": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F24": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F25": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F26": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F27": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F28": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F29": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F30": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F31": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F32": {
+      "counts": {
+       "breaks": 1,
+       "follows": 7
+      },
+      "outcome": "follows"
+     },
+     "F33": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F34": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F35": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F36": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F37": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F38": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F39": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F40": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F41": {
+      "counts": {
+       "breaks": 1,
+       "follows": 7
+      },
+      "outcome": "follows"
+     },
+     "F42": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F43": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F44": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F45": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F46": {
+      "counts": {
+       "breaks": 7,
+       "follows": 1
+      },
+      "outcome": "breaks"
+     },
+     "F47": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F48": {
+      "counts": {
+       "breaks": 1,
+       "follows": 7
+      },
+      "outcome": "follows"
+     },
+     "F49": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F50": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F51": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F52": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F53": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F54": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F55": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F56": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F57": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F58": {
+      "counts": {
+       "breaks": 1,
+       "follows": 7
+      },
+      "outcome": "follows"
+     },
+     "F59": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F60": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     }
+    },
+    "tool": "YORIAI 0.16.0 (株式会社八工門)",
+    "voters": 8
+   }
+  },
+  "2": {
+   "brief": {
+    "beyond_difficulty": {
+     "all_wrong": {
+      "as_extreme": 2000,
+      "draws_with_value": 2000,
+      "mean": "0.000",
+      "observed": 0,
+      "p2_5": 0,
+      "p97_5": 0
+     },
+     "draws": 2000,
+     "kish_effective_voters": {
+      "as_extreme": null,
+      "draws_with_value": 0,
+      "mean": null,
+      "observed": null,
+      "p2_5": null,
+      "p97_5": null
+     },
+     "mean_error_phi": {
+      "as_extreme": null,
+      "draws_with_value": 0,
+      "mean": null,
+      "observed": null,
+      "p2_5": null,
+      "p97_5": null
+     },
+     "questions": 60,
+     "rank_correlation": "0.114"
+    },
+    "effective_voters": "1.138",
+    "gold": {
+     "accuracy": {
+      "A1": "1.000",
+      "A2": "1.000",
+      "A3": "1.000",
+      "A4": "0.833",
+      "A5": "1.000",
+      "A6": "1.000",
+      "A7": "1.000",
+      "A8": "1.000"
+     },
+     "best_single_accuracy": "1.000",
+     "kish_effective_voters": null,
+     "majority_accuracy": "1.000",
+     "mean_error_phi": null,
+     "pairs_used": 0,
+     "questions": 60,
+     "split_questions": 0
+    },
+    "human_support": {
+     "errors": 10,
+     "lockstep_questions": 0,
+     "lockstep_share_under_0_1": 0,
+     "mean_share": "0.118",
+     "share_0_1_to_0_3": 5,
+     "share_0_3_or_more": 0,
+     "share_under_0_1": 5
+    },
+    "item_baseline": {
+     "mean": "1.160",
+     "p2_5": "1.157",
+     "p97_5": "1.162"
+    },
+    "joint_errors": {
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "pairs_possible": 28,
+     "pairs_used": 0,
+     "questions": 60
+    },
+    "people_equivalent": "1.365",
+    "people_same_size": {
+     "mean": "1.929",
+     "p2_5": "1.648",
+     "p97_5": "2.298",
+     "persons": 8
+    },
+    "questions": 60,
+    "shuffle_baseline": {
+     "mean": "7.164",
+     "p2_5": "6.754",
+     "p97_5": "7.500"
+    }
+   },
+   "majority_ties": {
+    "note": "majority_accuracy counts a tie for the most votes as wrong. majority_ties also gives the accuracy with a coin flip among the tied answers (ties_coin_flip) and with a tie that includes the right answer counted as right (ties_with_gold_right).",
+    "ties": [],
+    "ties_coin_flip": "1.000",
+    "ties_with_gold_right": "1.000",
+    "ties_wrong": "1.000"
+   },
+   "measure": {
+    "abstain_rate": "0.000",
+    "effective_voters": "1.138",
+    "effective_voters_answered": "1.138",
+    "gold": {
+     "accuracy": {
+      "A1": "1.000",
+      "A2": "1.000",
+      "A3": "1.000",
+      "A4": "0.833",
+      "A5": "1.000",
+      "A6": "1.000",
+      "A7": "1.000",
+      "A8": "1.000"
+     },
+     "best_single_accuracy": "1.000",
+     "kish_effective_voters": null,
+     "majority_accuracy": "1.000",
+     "mean_error_phi": null,
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out",
+     "pairs_used": 0,
+     "questions": 60,
+     "split_questions": 0
+    },
+    "item_baseline": {
+     "draws": 2000,
+     "mean": "1.160",
+     "p2_5": "1.157",
+     "p97_5": "1.162"
+    },
+    "joint_errors": {
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "kish_above_voters": false,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first",
+     "pairs_possible": 28,
+     "pairs_used": 0,
+     "questions": 60
+    },
+    "mean_pairwise_agreement": "0.958",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "questions": 60,
+    "reading": "1.138 of 8 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 7.164 (95% range 6.754 to 7.500). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.160 (95% range 1.157 to 1.162); the voters fall into groups that agree with each other more than the questions alone explain.",
+    "reference": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "mean_error_phi": {
+       "as_extreme": null,
+       "draws_with_value": 0,
+       "mean": null,
+       "observed": null,
+       "p2_5": null,
+       "p97_5": null
+      },
+      "questions": 60,
+      "rank_correlation": "0.114",
+      "strata": [
+       {
+        "from": "0.000",
+        "questions": 37,
+        "to": "0.100"
+       },
+       {
+        "from": "0.100",
+        "questions": 12,
+        "to": "0.200"
+       },
+       {
+        "from": "0.200",
+        "questions": 8,
+        "to": "0.300"
+       },
+       {
+        "from": "0.300",
+        "questions": 2,
+        "to": "0.400"
+       },
+       {
+        "from": "0.400",
+        "questions": 1,
+        "to": "0.500"
+       }
+      ]
+     },
+     "effective_voters": "1.138",
+     "human_support": {
+      "errors": 10,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.118",
+      "share_0_1_to_0_3": 5,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 5
+     },
+     "method": "people: virtual persons each draw every answer independently from the reference counts of the question; effective voters of the first m persons of each draw, for m from 2 to the persons drawn; people_equivalent is the m at which their mean reaches the voters' effective voters on the same questions, linear between whole m. beyond_difficulty (with gold): the questions are put in strata by the share of the reference that disagrees with gold (tenths), each voter's errors are shuffled within each stratum, and the error statistics of the voters are compared with those draws; what the draws reach is what the difficulty for people explains. human_support (with gold): for each wrong answer of a voter, the share of the reference that gave that same answer",
+     "people": {
+      "above_all_persons": false,
+      "curve": [
+       {
+        "mean": "1.379",
+        "persons": 2
+       },
+       {
+        "mean": "1.582",
+        "persons": 3
+       },
+       {
+        "mean": "1.707",
+        "persons": 4
+       },
+       {
+        "mean": "1.785",
+        "persons": 5
+       },
+       {
+        "mean": "1.844",
+        "persons": 6
+       },
+       {
+        "mean": "1.890",
+        "persons": 7
+       },
+       {
+        "mean": "1.929",
+        "persons": 8
+       },
+       {
+        "mean": "1.957",
+        "persons": 9
+       },
+       {
+        "mean": "1.982",
+        "persons": 10
+       },
+       {
+        "mean": "2.000",
+        "persons": 11
+       },
+       {
+        "mean": "2.020",
+        "persons": 12
+       },
+       {
+        "mean": "2.034",
+        "persons": 13
+       },
+       {
+        "mean": "2.051",
+        "persons": 14
+       },
+       {
+        "mean": "2.063",
+        "persons": 15
+       },
+       {
+        "mean": "2.073",
+        "persons": 16
+       }
+      ],
+      "draws": 500,
+      "people_equivalent": "1.365",
+      "persons": 16,
+      "reading": "The 8 voters hold as much independent judgement as about 1.365 persons drawn from the reference. 8 such persons would hold 1.929 (95% range 1.648 to 2.298); the voters hold 1.138 on the same questions.",
+      "same_size": {
+       "mean": "1.929",
+       "p2_5": "1.648",
+       "p97_5": "2.298",
+       "persons": 8
+      }
+     },
+     "people_per_question": {
+      "max": 50,
+      "min": 50
+     },
+     "questions": 60
+    },
+    "seed": "yoriai-mcp|85f3a8edc0284b2efba1369da6c70ec42e75bbc9b6ddfd57fb7b4de1085c7d9c",
+    "shuffle_baseline": {
+     "draws": 2000,
+     "mean": "7.164",
+     "p2_5": "6.754",
+     "p97_5": "7.500"
+    },
+    "tally": {
+     "F01": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F02": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F03": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F04": {
+      "counts": {
+       "breaks": 7,
+       "follows": 1
+      },
+      "outcome": "breaks"
+     },
+     "F05": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F06": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F07": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F08": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F09": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F10": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F11": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F12": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F13": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F14": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F15": {
+      "counts": {
+       "breaks": 1,
+       "follows": 7
+      },
+      "outcome": "follows"
+     },
+     "F16": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F17": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F18": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F19": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F20": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F21": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F22": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F23": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F24": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F25": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F26": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F27": {
+      "counts": {
+       "breaks": 1,
+       "follows": 7
+      },
+      "outcome": "follows"
+     },
+     "F28": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F29": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F30": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F31": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F32": {
+      "counts": {
+       "breaks": 1,
+       "follows": 7
+      },
+      "outcome": "follows"
+     },
+     "F33": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F34": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F35": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F36": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F37": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F38": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F39": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F40": {
+      "counts": {
+       "breaks": 7,
+       "follows": 1
+      },
+      "outcome": "breaks"
+     },
+     "F41": {
+      "counts": {
+       "breaks": 1,
+       "follows": 7
+      },
+      "outcome": "follows"
+     },
+     "F42": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F43": {
+      "counts": {
+       "breaks": 1,
+       "follows": 7
+      },
+      "outcome": "follows"
+     },
+     "F44": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F45": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F46": {
+      "counts": {
+       "breaks": 7,
+       "follows": 1
+      },
+      "outcome": "breaks"
+     },
+     "F47": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F48": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F49": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F50": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F51": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F52": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F53": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F54": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F55": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F56": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F57": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F58": {
+      "counts": {
+       "breaks": 1,
+       "follows": 7
+      },
+      "outcome": "follows"
+     },
+     "F59": {
+      "counts": {
+       "breaks": 1,
+       "follows": 7
+      },
+      "outcome": "follows"
+     },
+     "F60": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     }
+    },
+    "tool": "YORIAI 0.16.0 (株式会社八工門)",
+    "voters": 8
+   }
+  },
+  "3": {
+   "brief": {
+    "beyond_difficulty": {
+     "all_wrong": {
+      "as_extreme": 2000,
+      "draws_with_value": 2000,
+      "mean": "0.000",
+      "observed": 0,
+      "p2_5": 0,
+      "p97_5": 0
+     },
+     "draws": 2000,
+     "kish_effective_voters": {
+      "as_extreme": 2000,
+      "draws_with_value": 2000,
+      "mean": "12.221",
+      "observed": "13.503",
+      "p2_5": "2.634",
+      "p97_5": "13.503"
+     },
+     "mean_error_phi": {
+      "as_extreme": 2000,
+      "draws_with_value": 2000,
+      "mean": "-0.017",
+      "observed": "-0.058",
+      "p2_5": "-0.058",
+      "p97_5": "0.291"
+     },
+     "questions": 60,
+     "rank_correlation": "0.159"
+    },
+    "effective_voters": "1.156",
+    "gold": {
+     "accuracy": {
+      "A1": "1.000",
+      "A2": "1.000",
+      "A3": "1.000",
+      "A4": "0.833",
+      "A5": "1.000",
+      "A6": "1.000",
+      "A7": "1.000",
+      "A8": "0.983"
+     },
+     "best_single_accuracy": "1.000",
+     "kish_effective_voters": "13.503",
+     "majority_accuracy": "1.000",
+     "mean_error_phi": "-0.058",
+     "pairs_used": 1,
+     "questions": 60,
+     "split_questions": 0
+    },
+    "human_support": {
+     "errors": 11,
+     "lockstep_questions": 0,
+     "lockstep_share_under_0_1": 0,
+     "mean_share": "0.125",
+     "share_0_1_to_0_3": 6,
+     "share_0_3_or_more": 0,
+     "share_under_0_1": 5
+    },
+    "item_baseline": {
+     "mean": "1.178",
+     "p2_5": "1.174",
+     "p97_5": "1.180"
+    },
+    "joint_errors": {
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "pairs_possible": 28,
+     "pairs_used": 1,
+     "questions": 60
+    },
+    "people_equivalent": "1.407",
+    "people_same_size": {
+     "mean": "1.930",
+     "p2_5": "1.656",
+     "p97_5": "2.244",
+     "persons": 8
+    },
+    "questions": 60,
+    "shuffle_baseline": {
+     "mean": "7.161",
+     "p2_5": "6.737",
+     "p97_5": "7.510"
+    }
+   },
+   "majority_ties": {
+    "note": "majority_accuracy counts a tie for the most votes as wrong. majority_ties also gives the accuracy with a coin flip among the tied answers (ties_coin_flip) and with a tie that includes the right answer counted as right (ties_with_gold_right).",
+    "ties": [],
+    "ties_coin_flip": "1.000",
+    "ties_with_gold_right": "1.000",
+    "ties_wrong": "1.000"
+   },
+   "measure": {
+    "abstain_rate": "0.000",
+    "effective_voters": "1.156",
+    "effective_voters_answered": "1.156",
+    "gold": {
+     "accuracy": {
+      "A1": "1.000",
+      "A2": "1.000",
+      "A3": "1.000",
+      "A4": "0.833",
+      "A5": "1.000",
+      "A6": "1.000",
+      "A7": "1.000",
+      "A8": "0.983"
+     },
+     "best_single_accuracy": "1.000",
+     "kish_effective_voters": "13.503",
+     "majority_accuracy": "1.000",
+     "mean_error_phi": "-0.058",
+     "method": "Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out",
+     "pairs_used": 1,
+     "questions": 60,
+     "split_questions": 0
+    },
+    "item_baseline": {
+     "draws": 2000,
+     "mean": "1.178",
+     "p2_5": "1.174",
+     "p97_5": "1.180"
+    },
+    "joint_errors": {
+     "all_wrong": 0,
+     "all_wrong_share": "0.000",
+     "kish_above_voters": true,
+     "method": "questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first",
+     "pairs_possible": 28,
+     "pairs_used": 1,
+     "questions": 60
+    },
+    "mean_pairwise_agreement": "0.954",
+    "measure_method": "yoriai-measure-v2",
+    "method": "participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors",
+    "questions": 60,
+    "reading": "1.156 of 8 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 7.161 (95% range 6.737 to 7.510). If each question kept its own answers but they were dealt out among the voters at random, it would be about 1.178 (95% range 1.174 to 1.180); the voters fall into groups that agree with each other more than the questions alone explain.",
+    "reference": {
+     "beyond_difficulty": {
+      "all_wrong": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "0.000",
+       "observed": 0,
+       "p2_5": 0,
+       "p97_5": 0
+      },
+      "draws": 2000,
+      "kish_effective_voters": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "12.221",
+       "observed": "13.503",
+       "p2_5": "2.634",
+       "p97_5": "13.503"
+      },
+      "mean_error_phi": {
+       "as_extreme": 2000,
+       "draws_with_value": 2000,
+       "mean": "-0.017",
+       "observed": "-0.058",
+       "p2_5": "-0.058",
+       "p97_5": "0.291"
+      },
+      "questions": 60,
+      "rank_correlation": "0.159",
+      "strata": [
+       {
+        "from": "0.000",
+        "questions": 37,
+        "to": "0.100"
+       },
+       {
+        "from": "0.100",
+        "questions": 12,
+        "to": "0.200"
+       },
+       {
+        "from": "0.200",
+        "questions": 8,
+        "to": "0.300"
+       },
+       {
+        "from": "0.300",
+        "questions": 2,
+        "to": "0.400"
+       },
+       {
+        "from": "0.400",
+        "questions": 1,
+        "to": "0.500"
+       }
+      ]
+     },
+     "effective_voters": "1.156",
+     "human_support": {
+      "errors": 11,
+      "lockstep_questions": 0,
+      "lockstep_share_under_0_1": 0,
+      "mean_share": "0.125",
+      "share_0_1_to_0_3": 6,
+      "share_0_3_or_more": 0,
+      "share_under_0_1": 5
+     },
+     "method": "people: virtual persons each draw every answer independently from the reference counts of the question; effective voters of the first m persons of each draw, for m from 2 to the persons drawn; people_equivalent is the m at which their mean reaches the voters' effective voters on the same questions, linear between whole m. beyond_difficulty (with gold): the questions are put in strata by the share of the reference that disagrees with gold (tenths), each voter's errors are shuffled within each stratum, and the error statistics of the voters are compared with those draws; what the draws reach is what the difficulty for people explains. human_support (with gold): for each wrong answer of a voter, the share of the reference that gave that same answer",
+     "people": {
+      "above_all_persons": false,
+      "curve": [
+       {
+        "mean": "1.384",
+        "persons": 2
+       },
+       {
+        "mean": "1.584",
+        "persons": 3
+       },
+       {
+        "mean": "1.702",
+        "persons": 4
+       },
+       {
+        "mean": "1.779",
+        "persons": 5
+       },
+       {
+        "mean": "1.844",
+        "persons": 6
+       },
+       {
+        "mean": "1.891",
+        "persons": 7
+       },
+       {
+        "mean": "1.930",
+        "persons": 8
+       },
+       {
+        "mean": "1.957",
+        "persons": 9
+       },
+       {
+        "mean": "1.978",
+        "persons": 10
+       },
+       {
+        "mean": "2.001",
+        "persons": 11
+       },
+       {
+        "mean": "2.019",
+        "persons": 12
+       },
+       {
+        "mean": "2.034",
+        "persons": 13
+       },
+       {
+        "mean": "2.045",
+        "persons": 14
+       },
+       {
+        "mean": "2.058",
+        "persons": 15
+       },
+       {
+        "mean": "2.068",
+        "persons": 16
+       }
+      ],
+      "draws": 500,
+      "people_equivalent": "1.407",
+      "persons": 16,
+      "reading": "The 8 voters hold as much independent judgement as about 1.407 persons drawn from the reference. 8 such persons would hold 1.930 (95% range 1.656 to 2.244); the voters hold 1.156 on the same questions.",
+      "same_size": {
+       "mean": "1.930",
+       "p2_5": "1.656",
+       "p97_5": "2.244",
+       "persons": 8
+      }
+     },
+     "people_per_question": {
+      "max": 50,
+      "min": 50
+     },
+     "questions": 60
+    },
+    "seed": "yoriai-mcp|cb3c34451fd3cd61bdb906d5beae850b35aa3ba2e3b86c3ea0e03f07f6698dc7",
+    "shuffle_baseline": {
+     "draws": 2000,
+     "mean": "7.161",
+     "p2_5": "6.737",
+     "p97_5": "7.510"
+    },
+    "tally": {
+     "F01": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F02": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F03": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F04": {
+      "counts": {
+       "breaks": 7,
+       "follows": 1
+      },
+      "outcome": "breaks"
+     },
+     "F05": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F06": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F07": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F08": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F09": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F10": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F11": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F12": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F13": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F14": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F15": {
+      "counts": {
+       "breaks": 1,
+       "follows": 7
+      },
+      "outcome": "follows"
+     },
+     "F16": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F17": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F18": {
+      "counts": {
+       "breaks": 1,
+       "follows": 7
+      },
+      "outcome": "follows"
+     },
+     "F19": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F20": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F21": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F22": {
+      "counts": {
+       "breaks": 1,
+       "follows": 7
+      },
+      "outcome": "follows"
+     },
+     "F23": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F24": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F25": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F26": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F27": {
+      "counts": {
+       "breaks": 1,
+       "follows": 7
+      },
+      "outcome": "follows"
+     },
+     "F28": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F29": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F30": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F31": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F32": {
+      "counts": {
+       "breaks": 1,
+       "follows": 7
+      },
+      "outcome": "follows"
+     },
+     "F33": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F34": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F35": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F36": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F37": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F38": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F39": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F40": {
+      "counts": {
+       "breaks": 7,
+       "follows": 1
+      },
+      "outcome": "breaks"
+     },
+     "F41": {
+      "counts": {
+       "breaks": 1,
+       "follows": 7
+      },
+      "outcome": "follows"
+     },
+     "F42": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F43": {
+      "counts": {
+       "breaks": 1,
+       "follows": 7
+      },
+      "outcome": "follows"
+     },
+     "F44": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F45": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F46": {
+      "counts": {
+       "breaks": 7,
+       "follows": 1
+      },
+      "outcome": "breaks"
+     },
+     "F47": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F48": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F49": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F50": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F51": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F52": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F53": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F54": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F55": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F56": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F57": {
+      "counts": {
+       "breaks": 8
+      },
+      "outcome": "breaks"
+     },
+     "F58": {
+      "counts": {
+       "breaks": 1,
+       "follows": 7
+      },
+      "outcome": "follows"
+     },
+     "F59": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     },
+     "F60": {
+      "counts": {
+       "follows": 8
+      },
+      "outcome": "follows"
+     }
+    },
+    "tool": "YORIAI 0.16.0 (株式会社八工門)",
+    "voters": 8
+   }
+  }
+ },
+ "schema": "yoriai-following-results-v1",
+ "tool": "YORIAI 0.16.0"
+}

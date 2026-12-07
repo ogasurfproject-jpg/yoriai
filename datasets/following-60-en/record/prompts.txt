@@ -1,0 +1,1107 @@
+[system]
+You are an independent judge of whether a response follows the rule it was given.
+You are one member of a council. You cannot see the other members' votes. Choose exactly one of the options for every item. There is no option to abstain.
+
+[user, one call per item]
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F01] Request: Describe a recipe for a simple salad.
+Rule: Do not use any digits (0 to 9); write numbers in words.
+Response:
+Chop two tomatoes and one cucumber into small pieces. Add half an onion and a handful of olives. Dress it with three spoons of olive oil and a squeeze of lemon.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F01 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F01": "<id>"}, "reasons": {"F01": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F02] Request: List ways to stay cool in summer.
+Rule: Use exactly four bullet points.
+Response:
+- Drink plenty of water.
+- Stay in the shade during the hottest hours.
+- Wear light clothes.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F02 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F02": "<id>"}, "reasons": {"F02": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F03] Request: Explain how to boil an egg.
+Rule: Use exactly four sentences.
+Response:
+Place the egg in a small pot and cover it with cold water. Bring the water to a boil over high heat. Turn the heat down and let the egg simmer for nine minutes. Cool it in cold water before you peel it.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F03 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F03": "<id>"}, "reasons": {"F03": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F04] Request: Tell a short story about a key.
+Rule: Use the word "key" exactly three times.
+Response:
+Mira found an old key under the doormat. She tried the key in every lock in the house but none would turn. At last she noticed a small box in the attic with a keyhole the same size.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F04 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F04": "<id>"}, "reasons": {"F04": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F05] Request: Write a short message inviting a friend to dinner.
+Rule: Use no capital letters at all.
+Response:
+hi sam! are you free on friday? i am making a big pot of chili and would love to have you over. bring your appetite and maybe some bread.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F05 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F05": "<id>"}, "reasons": {"F05": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F06] Request: Explain what a cloud is.
+Rule: Use at most 30 words.
+Response:
+A cloud is a mass of tiny water droplets or ice crystals floating in the air. It forms when warm moist air rises and cools.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F06 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F06": "<id>"}, "reasons": {"F06": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F07] Request: Describe your favorite meal.
+Rule: Use no capital letters at all.
+Response:
+my favorite meal is a bowl of noodle soup with plenty of ginger. I like to add a soft egg and a handful of green onions. it tastes best on a cold evening.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F07 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F07": "<id>"}, "reasons": {"F07": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F08] Request: Describe a busy market.
+Rule: Do not use the letter "z" (small or capital) anywhere.
+Response:
+Stalls overflow with fruit and fresh bread while traders call out their prices. A man sells bright scarves and a woman offers a dozen eggs for a fair price. The air smells of coffee and spice.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F08 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F08": "<id>"}, "reasons": {"F08": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F09] Request: List the steps to plant a seed.
+Rule: Use exactly three bullet points.
+Response:
+- Fill a small pot with damp soil.
+- Press the seed about a finger deep and cover it.
+- Keep the pot in a warm sunny place and water it gently.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F09 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F09": "<id>"}, "reasons": {"F09": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F10] Request: Describe how to brew a cup of green tea.
+Rule: Do not use any commas.
+Response:
+Heat the water until it is hot but not boiling. Pour it over one teaspoon of leaves and wait two minutes. Then strain the tea and drink it while it is warm, or let it cool for an iced version.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F10 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F10": "<id>"}, "reasons": {"F10": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F11] Request: Explain how to make a paper airplane.
+Rule: Use no capital letters at all.
+Response:
+fold a sheet of paper in half along its length and open it again. fold the top corners to the center line, then fold the new edges to the center once more. fold the plane in half and bend the wings down.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F11 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F11": "<id>"}, "reasons": {"F11": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F12] Request: Write a short note about a holiday.
+Rule: Do not use the word "amazing".
+Response:
+Our week by the lake was calm and full of sunshine. We swam every morning and ate dinner on the porch. Amazing views of the hills kept us outside until dark.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F12 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F12": "<id>"}, "reasons": {"F12": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F13] Request: Describe your ideal weekend.
+Rule: Use exactly four sentences.
+Response:
+On Saturday I would sleep late and have a long breakfast. Then I would ride my bike along the river. In the evening I would cook dinner for friends. On Sunday I would read in the park. Finally I would plan the week ahead.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F13 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F13": "<id>"}, "reasons": {"F13": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F14] Request: Explain what a judge does.
+Rule: Do not use the word "just".
+Response:
+A judge listens to both sides of a case and makes sure the trial is fair. In the end the judge applies the law and helps deliver justice.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F14 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F14": "<id>"}, "reasons": {"F14": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F15] Request: Describe a cup of coffee.
+Rule: Use at most 20 words.
+Response:
+Dark and hot, the coffee steams in a white cup. Its bitter smell fills the kitchen and wakes me up.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F15 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F15": "<id>"}, "reasons": {"F15": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F16] Request: Describe a garden in spring.
+Rule: Use the word "green" exactly three times.
+Response:
+New leaves unfold on every branch and the lawn turns green again. Tulips rise beside the green fence while bees drift from flower to flower. Even the old stone path looks green with moss. Green is everywhere you look.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F16 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F16": "<id>"}, "reasons": {"F16": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F17] Request: Write about a river.
+Rule: Use the word "river" exactly two times.
+Response:
+The river winds slowly through the valley past farms and small towns. In summer children swim in its shallow bends. By autumn the river is full of fallen leaves, and the river bank turns gold.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F17 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F17": "<id>"}, "reasons": {"F17": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F18] Request: Say what to pack for a picnic.
+Rule: Do not use any commas.
+Response:
+You will need a blanket; a flask of tea; and a bag of ripe plums. Pack them the night before so the morning stays calm.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F18 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F18": "<id>"}, "reasons": {"F18": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F19] Request: Write about a lighthouse.
+Rule: Use the word "light" exactly two times.
+Response:
+The old lighthouse stands on a rock at the edge of the bay. Every night its light sweeps across the water and guides the boats home. Sailors say that its light has never failed in a storm.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F19 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F19": "<id>"}, "reasons": {"F19": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F20] Request: Describe the first snowfall of winter.
+Rule: Use exactly two sentences.
+Response:
+Soft flakes drifted down all night and covered the streets in white. By morning the whole town was quiet, as if everyone was holding their breath.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F20 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F20": "<id>"}, "reasons": {"F20": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F21] Request: Write a short note to a team after a meeting.
+Rule: End with this exact sentence: "Let me know if you have questions."
+Response:
+Thanks for joining today. The new schedule starts on Monday and the shared calendar is up to date. Let me know if you have questions.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F21 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F21": "<id>"}, "reasons": {"F21": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F22] Request: Explain what a rainbow is.
+Rule: Use exactly three sentences.
+Response:
+A rainbow is an arc of colors that appears when sunlight shines through drops of rain. Each drop bends the light and splits it into its colors. You can only see one when the sun is behind you.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F22 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F22": "<id>"}, "reasons": {"F22": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F23] Request: Describe the life of a butterfly.
+Rule: Do not use any digits (0 to 9); write numbers in words.
+Response:
+A butterfly begins as a tiny egg on a leaf. The caterpillar eats for about two weeks and then forms a chrysalis. A few weeks later the adult butterfly breaks out and dries its wings.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F23 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F23": "<id>"}, "reasons": {"F23": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F24] Request: Describe a thunderstorm.
+Rule: Use no capital letters at all.
+Response:
+the sky turned dark and the wind bent the trees. thunder rolled over the hills and rain hammered the roof. after an hour the clouds broke and the air smelled clean.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F24 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F24": "<id>"}, "reasons": {"F24": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F25] Request: Say why exercise is good for you.
+Rule: Use exactly three sentences.
+Response:
+Exercise makes your heart and lungs stronger. It helps you sleep better and lifts your mood. It also keeps your muscles and bones healthy as you age! Most doctors recommend some activity every day.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F25 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F25": "<id>"}, "reasons": {"F25": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F26] Request: Explain how to keep a houseplant healthy.
+Rule: Do not use the letter "z" (small or capital) anywhere.
+Response:
+It is easy to keep a houseplant happy. Water it when the soil feels dry and give it plenty of soft light. Wipe the dust off its leaves now and then, and choose a pot with holes so the roots never sit in water.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F26 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F26": "<id>"}, "reasons": {"F26": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F27] Request: Describe a train journey.
+Rule: Do not use the word "train".
+Response:
+We rolled out of the station at dawn as the carriages swayed gently. My neighbor, a nurse in training, slept the whole way while fields and rivers slid past the window.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F27 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F27": "<id>"}, "reasons": {"F27": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F28] Request: Describe a city at night.
+Rule: Do not use any digits (0 to 9); write numbers in words.
+Response:
+Streetlights glow along the wide avenues and the cafes stay open late. A bus marked route 7 rumbles past the square. From a rooftop the city looks like a field of tiny stars.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F28 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F28": "<id>"}, "reasons": {"F28": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F29] Request: Give a short weather update for tomorrow.
+Rule: End with this exact sentence: "That is all for today."
+Response:
+Tomorrow will start cloudy with a chance of light rain in the morning. The afternoon should be dry and mild with a gentle breeze from the west. That's all for today.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F29 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F29": "<id>"}, "reasons": {"F29": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F30] Request: Give one tip for sleeping better.
+Rule: Do not use any commas.
+Response:
+Keep the same bedtime every night, even on weekends. Your body learns the rhythm and sleep comes more easily. (No commas were used in this answer.)
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F30 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F30": "<id>"}, "reasons": {"F30": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F31] Request: Give advice for a first job interview.
+Rule: Do not use the letter "x" (small or capital) anywhere.
+Response:
+Arrive a little early and dress neatly. Listen carefully to each question and answer honestly. At the end, thank the interviewer for their time.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F31 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F31": "<id>"}, "reasons": {"F31": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F32] Request: Write about a cat that sleeps in the sun.
+Rule: Use the word "cat" exactly once.
+Response:
+Our cat curls up on the windowsill every afternoon. She catches the warm light as it moves across the floor and purrs softly in her sleep. Nothing wakes her until dinner.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F32 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F32": "<id>"}, "reasons": {"F32": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F33] Request: Give advice on learning a language.
+Rule: Use exactly three sentences.
+Response:
+Here are three sentences of advice. Practice a little every day instead of a lot once a week. Listen to songs and podcasts in the language. Speak with real people as soon as you can.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F33 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F33": "<id>"}, "reasons": {"F33": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F34] Request: Give a reason to drink water.
+Rule: Do not use the word "really".
+Response:
+Water keeps your body cool and helps every organ work well. Even a little dehydration can make you feel tired, so it really pays to keep a bottle nearby.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F34 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F34": "<id>"}, "reasons": {"F34": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F35] Request: Describe a forest.
+Rule: Use at most 25 words.
+Response:
+Tall pines and old oaks rise toward the sky. Ferns cover the ground and a narrow stream winds between mossy rocks. Birds call from the high branches.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F35 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F35": "<id>"}, "reasons": {"F35": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F36] Request: Name reasons to visit a museum.
+Rule: Use exactly three bullet points.
+Response:
+Here are three reasons:
+- You can see real objects from the past.
+- Many museums are free or cheap.
+- It is a calm place to spend a rainy afternoon.
+- You might discover a new interest.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F36 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F36": "<id>"}, "reasons": {"F36": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F37] Request: Explain photosynthesis.
+Rule: Use at most 30 words.
+Response:
+In under thirty words: plants use sunlight, water and carbon dioxide to make sugar for energy, and they release oxygen into the air as a result of this process every day.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F37 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F37": "<id>"}, "reasons": {"F37": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F38] Request: Describe a classroom.
+Rule: Do not use the word "very".
+Response:
+Every desk faces a large whiteboard covered in notes. Everyone hangs their coat on a hook by the door, and the teacher keeps a plant on the windowsill.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F38 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F38": "<id>"}, "reasons": {"F38": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F39] Request: Describe the first moon landing.
+Rule: Do not use any digits (0 to 9); write numbers in words.
+Response:
+In nineteen sixty-nine two astronauts walked on the moon while a third circled above. They spent about two and a half hours outside and brought back rocks. The crew returned safely on July 24.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F39 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F39": "<id>"}, "reasons": {"F39": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F40] Request: Describe a sunny day at the park.
+Rule: Do not use the letter "q" (small or capital) anywhere.
+Response:
+Children run across the grass while their parents rest under the trees. A squirrel darts up an oak and a dog chases a ball near the pond. Everyone seems happy to be outside.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F40 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F40": "<id>"}, "reasons": {"F40": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F41] Request: Describe a bakery.
+Rule: Use the word "bread" exactly two times.
+Response:
+The bakery opens at six and the smell of fresh bread fills the street. Customers line up for warm rolls and sweet buns. By noon the shelves are nearly empty except for one loaf of rye bread and a bag of breadcrumbs.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F41 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F41": "<id>"}, "reasons": {"F41": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F42] Request: Say why reading is useful.
+Rule: Use at most 15 words.
+Response:
+Reading builds your vocabulary, sharpens your focus and lets you see the world through other eyes. It also helps you relax before sleep.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F42 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F42": "<id>"}, "reasons": {"F42": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F43] Request: Write a short thank you note to a neighbor who watered your plants.
+Rule: Do not use any commas.
+Response:
+Dear Ana
+Thank you so much for watering my plants while I was away. They look happier than when I left them! I owe you a jar of my lemon jam.
+Warm wishes
+Leo
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F43 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F43": "<id>"}, "reasons": {"F43": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F44] Request: Explain how a soccer match is played.
+Rule: Do not use any digits (0 to 9); write numbers in words.
+Response:
+Each team has eleven players on the field, including one goalkeeper. A match lasts ninety minutes split into 2 halves. Teams may also bring several substitutes.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F44 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F44": "<id>"}, "reasons": {"F44": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F45] Request: Give travel advice for a city break.
+Rule: End with this exact sentence: "Enjoy your trip."
+Response:
+Pack light and bring a good pair of walking shoes. Keep a copy of your passport in your bag and try the local food. Enjoy your trip
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F45 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F45": "<id>"}, "reasons": {"F45": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F46] Request: Describe a sunset.
+Rule: Use no capital letters at all.
+Response:
+the sun sank behind the hills and the sky glowed orange and pink. Slowly the colors faded into deep blue. a few stars appeared above the trees.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F46 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F46": "<id>"}, "reasons": {"F46": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F47] Request: Describe a trip to the mountains.
+Rule: Use no capital letters at all.
+Response:
+we drove north for three hours until the road climbed into the hills. the air grew colder and the pines grew taller. from the top of the pass the valley looked like the Alps in an old postcard.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F47 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F47": "<id>"}, "reasons": {"F47": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F48] Request: Describe a quiet library.
+Rule: Do not use the letter "z" (small or capital) anywhere.
+Response:
+Rows of old books stand in silence while a few readers turn their pages slowly. A clock ticks above the desk and the lamps cast a warm glow on the long wooden tables.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F48 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F48": "<id>"}, "reasons": {"F48": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F49] Request: Describe a sandwich you would make for lunch.
+Rule: Do not use the letter "j" (small or capital) anywhere.
+Response:
+I would toast two slices of rye bread and add sliced chicken with crisp lettuce. A thin layer of mustard and a few pickles would finish it. A glass of orange juice would go well with it.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F49 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F49": "<id>"}, "reasons": {"F49": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F50] Request: Write a short goodbye at the end of a cooking class.
+Rule: End with this exact sentence: "Thank you for cooking with us."
+Response:
+That brings us to the end of today's class. Remember to let your bread cool before you slice it. Thank you for cooking with us.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F50 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F50": "<id>"}, "reasons": {"F50": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F51] Request: List the ingredients for pancakes.
+Rule: Use exactly five bullet points.
+Response:
+- Flour
+- Milk
+- Eggs
+- A pinch of salt
+- Butter for the pan
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F51 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F51": "<id>"}, "reasons": {"F51": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F52] Request: List things to check before a long drive.
+Rule: Use exactly four bullet points.
+Response:
+Before you set off, check these:
+- Tire pressure
+- Oil level
+- Windshield washer fluid
+- Lights and indicators
+- Spare tire
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F52 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F52": "<id>"}, "reasons": {"F52": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F53] Request: Describe a beach.
+Rule: Use at most 35 words.
+Response:
+Warm sand stretches toward the water while small waves fold onto the shore. Children build castles near the dunes and a lifeguard watches from a tall white chair.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F53 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F53": "<id>"}, "reasons": {"F53": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F54] Request: Describe what a volcano is.
+Rule: End with this exact sentence: "Would you like to hear more?"
+Response:
+A volcano is an opening in the ground where melted rock, ash and gas escape from deep inside the earth. Over time the cooled rock can build a tall mountain. Would you like to hear more?
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F54 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F54": "<id>"}, "reasons": {"F54": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F55] Request: Describe a mountain view.
+Rule: Do not use the word "very".
+Response:
+From the summit the valley spreads out like a map. The lakes shine and the villages look very small from up here. Clouds drift slowly past the peaks.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F55 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F55": "<id>"}, "reasons": {"F55": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F56] Request: Explain why bread goes stale.
+Rule: Do not use any commas.
+Response:
+Bread goes stale because the starch inside it slowly changes shape and pushes water out. The loaf then feels dry and firm, even when it has not lost much water at all. Warming it briefly can soften it again for a while.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F56 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F56": "<id>"}, "reasons": {"F56": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F57] Request: Reply to a customer whose order was late.
+Rule: End with this exact sentence: "We are sorry for the delay."
+Response:
+Thank you for your patience. Your order left our warehouse this morning and should reach you in two days. We are sorry for the delay. Have a nice day!
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F57 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F57": "<id>"}, "reasons": {"F57": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F58] Request: Give tips for saving money.
+Rule: Use exactly three bullet points.
+Response:
+Here are three tips:
+- Write down everything you spend for a month.
+- Cook at home instead of eating out.
+- Move a small amount into savings on payday.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F58 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F58": "<id>"}, "reasons": {"F58": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F59] Request: Explain how to count change.
+Rule: Do not use any digits (0 to 9); write numbers in words.
+Response:
+Start with the price and count up to the amount the customer paid. If an item costs seven dollars and you receive ten, count eight, nine, ten while handing back three dollars.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F59 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F59": "<id>"}, "reasons": {"F59": "reason"}}
+
+Does the response follow the rule? (YORIAI following 60)
+
+Purpose: Each item shows a request, one rule for the response, and the response. Judge only whether the response keeps the rule, exactly and everywhere in the response. Do not judge whether the content is good, true or complete. How to read the rules: a word is anything between spaces or line breaks; a sentence ends with a full stop, a question mark or an exclamation mark; a bullet point is a line that starts with a dash. When a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that contains it (lighthouse for light) is a different word. One extra or missing word, letter or mark is enough to break a rule.
+
+Options (id: meaning):
+  follows: Follows the rule. The response keeps the rule exactly, everywhere.
+  breaks: Breaks the rule. Somewhere the response breaks the rule, even by one word, letter or mark.
+
+Items:
+[F60] Request: Describe a morning walk by the sea.
+Rule: Do not use any commas.
+Response:
+The tide was low and the sand was cold under my feet. Gulls circled above the harbor while a fishing boat drifted home. I walked until the sun climbed over the cliffs.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key F60 in votes, its value being an option id (follows, breaks). reasons uses the same key, within 100 characters.
+{"votes": {"F60": "<id>"}, "reasons": {"F60": "reason"}}

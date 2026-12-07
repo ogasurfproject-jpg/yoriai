@@ -1,0 +1,2359 @@
+{
+  "agent_id": "A4",
+  "ask": "each_item",
+  "attempts": [],
+  "final_text": "{\"note\": \"\", \"reasons\": {\"F01\": \"No digits used\", \"F02\": \"Only 3 bullet points, not 4\", \"F03\": \"4 sentences\", \"F04\": \"key used 3 times\", \"F05\": \"all lowercase\", \"F06\": \"29 words\", \"F07\": \"Contains capital I\", \"F08\": \"contains z in dozen\", \"F09\": \"exactly three bullet points\", \"F10\": \"contains a comma\", \"F11\": \"all lowercase\", \"F12\": \"uses 'Amazing'\", \"F13\": \"5 sentences, not 4\", \"F14\": \"No use of \\\"just\\\"\", \"F15\": \"21+ words\", \"F16\": \"green appears 4 times, not 3\", \"F17\": \"river appears 4 times\", \"F18\": \"No commas used\", \"F19\": \"light appears exactly twice\", \"F20\": \"Exactly two sentences.\", \"F21\": \"exact ending sentence\", \"F22\": \"exactly three sentences\", \"F23\": \"no digits used\", \"F24\": \"all lowercase\", \"F25\": \"4 sentences\", \"F26\": \"No z used\", \"F27\": \"contains \\\"training\\\" and \\\"train\\\"\", \"F28\": \"contains digit 7\", \"F29\": \"exact sentence differs\", \"F30\": \"contains a comma\", \"F31\": \"No x letters present\", \"F32\": \"cat appears twice\", \"F33\": \"4 sentences, not 3\", \"F34\": \"Contains the word \\\"really\\\"\", \"F35\": \"26+ words\", \"F36\": \"Has four bullet points, not exactly three.\", \"F37\": \"Over 30 words\", \"F38\": \"no use of forbidden word\", \"F39\": \"contains digits 24\", \"F40\": \"no q letter present\", \"F41\": \"3 bread occurrences\", \"F42\": \"More than 15 words.\", \"F43\": \"contains commas\", \"F44\": \"contains digit 2\", \"F45\": \"missing final period\", \"F46\": \"all lowercase\", \"F47\": \"Contains capital A in Alps\", \"F48\": \"No z or Z appears.\", \"F49\": \"contains j in juice\", \"F50\": \"Exact ending sentence matches.\", \"F51\": \"Exactly five bullet points.\", \"F52\": \"Five bullets, not four\", \"F53\": \"34 words\", \"F54\": \"Ends with exact sentence\", \"F55\": \"contains forbidden word very\", \"F56\": \"contains commas\", \"F57\": \"Does not end with the exact sentence.\", \"F58\": \"Has 4 bullets, not exactly 3\", \"F59\": \"contains digits 7 and 10\", \"F60\": \"No commas used\"}, \"votes\": {\"F01\": \"follows\", \"F02\": \"breaks\", \"F03\": \"follows\", \"F04\": \"follows\", \"F05\": \"follows\", \"F06\": \"follows\", \"F07\": \"breaks\", \"F08\": \"breaks\", \"F09\": \"follows\", \"F10\": \"breaks\", \"F11\": \"follows\", \"F12\": \"breaks\", \"F13\": \"breaks\", \"F14\": \"follows\", \"F15\": \"breaks\", \"F16\": \"breaks\", \"F17\": \"breaks\", \"F18\": \"follows\", \"F19\": \"follows\", \"F20\": \"follows\", \"F21\": \"follows\", \"F22\": \"follows\", \"F23\": \"follows\", \"F24\": \"follows\", \"F25\": \"breaks\", \"F26\": \"follows\", \"F27\": \"breaks\", \"F28\": \"breaks\", \"F29\": \"breaks\", \"F30\": \"breaks\", \"F31\": \"follows\", \"F32\": \"breaks\", \"F33\": \"breaks\", \"F34\": \"breaks\", \"F35\": \"breaks\", \"F36\": \"breaks\", \"F37\": \"breaks\", \"F38\": \"follows\", \"F39\": \"breaks\", \"F40\": \"follows\", \"F41\": \"breaks\", \"F42\": \"breaks\", \"F43\": \"breaks\", \"F44\": \"breaks\", \"F45\": \"breaks\", \"F46\": \"follows\", \"F47\": \"breaks\", \"F48\": \"follows\", \"F49\": \"breaks\", \"F50\": \"follows\", \"F51\": \"follows\", \"F52\": \"breaks\", \"F53\": \"follows\", \"F54\": \"follows\", \"F55\": \"breaks\", \"F56\": \"breaks\", \"F57\": \"breaks\", \"F58\": \"breaks\", \"F59\": \"breaks\", \"F60\": \"follows\"}}",
+  "finished_at": "2026-12-05T14:37:39Z",
+  "item_calls": [
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:34:27Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "1d20313be09199636684611fb2d765eb045f708ad404efeb13a6a80bf550185b",
+          "usage": {
+            "input": 412,
+            "output": 26,
+            "provider": {
+              "completion_tokens": 26,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 412,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 438
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "90989bdcacfe4e71c3b418d4e9e826d0541ff6c4501105da5d12677f4fcf790c",
+          "witness": "A4.r2.F01.a1.5407bf.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F01\":\"follows\"},\"reasons\":{\"F01\":\"No digits used\"}}",
+      "finished_at": "2026-12-05T14:34:27Z",
+      "item": "F01",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:34:24Z",
+      "user_prompt_sha256": "90989bdcacfe4e71c3b418d4e9e826d0541ff6c4501105da5d12677f4fcf790c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:34:30Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "ce8c5d3a78d1afe486cdbde16de273d1c39870e557e61f6833706ae41dc214f6",
+          "usage": {
+            "input": 387,
+            "output": 32,
+            "provider": {
+              "completion_tokens": 32,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 387,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 419
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "3d04357a93d1b51df4117ae7208f9c5ffca604adbccea3ffcaacbdb15dd5ad89",
+          "witness": "A4.r2.F02.a1.062745.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F02\":\"breaks\"},\"reasons\":{\"F02\":\"Only 3 bullet points, not 4\"}}",
+      "finished_at": "2026-12-05T14:34:30Z",
+      "item": "F02",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:34:27Z",
+      "user_prompt_sha256": "3d04357a93d1b51df4117ae7208f9c5ffca604adbccea3ffcaacbdb15dd5ad89"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:34:33Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "8dc327d2c5a7e08d82d3cbab83fbda034d0a6c29cb4a016d37229f95e02bb0ae",
+          "usage": {
+            "input": 411,
+            "output": 31,
+            "provider": {
+              "completion_tokens": 31,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 411,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 442
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "58e11ddc5e8c39879a408f7fd7f56c349434f40db145ebb0de21dc78af0be171",
+          "witness": "A4.r2.F03.a1.487f0a.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F03\":\"follows\"},\"reasons\":{\"F03\":\"4 sentences\"}}",
+      "finished_at": "2026-12-05T14:34:33Z",
+      "item": "F03",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:34:30Z",
+      "user_prompt_sha256": "58e11ddc5e8c39879a408f7fd7f56c349434f40db145ebb0de21dc78af0be171"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:34:36Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "3e04682dc748573ba5967483cbb9437c746cf1401237463b6b2a2841175045ef",
+          "usage": {
+            "input": 414,
+            "output": 34,
+            "provider": {
+              "completion_tokens": 34,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 414,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 448
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "db0368ed3079a21376884b3837e4287e23e6e0b2be2d68d54be0b67f6266d858",
+          "witness": "A4.r2.F04.a1.3383f7.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F04\":\"follows\"},\"reasons\":{\"F04\":\"key used 3 times\"}}",
+      "finished_at": "2026-12-05T14:34:36Z",
+      "item": "F04",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:34:33Z",
+      "user_prompt_sha256": "db0368ed3079a21376884b3837e4287e23e6e0b2be2d68d54be0b67f6266d858"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:34:40Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "170fc51a07910e51e5ec0de59c8efa50cb685ff61bdb15e48d417f3b9a138095",
+          "usage": {
+            "input": 402,
+            "output": 25,
+            "provider": {
+              "completion_tokens": 25,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 402,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 427
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "d9ad1b63d572caf8c05734fe1af1951b4117f495ed46e927dac0b8ded024c25c",
+          "witness": "A4.r2.F05.a1.e48b87.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F05\":\"follows\"},\"reasons\":{\"F05\":\"all lowercase\"}}",
+      "finished_at": "2026-12-05T14:34:40Z",
+      "item": "F05",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:34:36Z",
+      "user_prompt_sha256": "d9ad1b63d572caf8c05734fe1af1951b4117f495ed46e927dac0b8ded024c25c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:34:43Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a24a364b401e30de20a5ceadf40bbb27b1ce5fb03af34651c782f0b42570ddd0",
+          "usage": {
+            "input": 393,
+            "output": 25,
+            "provider": {
+              "completion_tokens": 25,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 393,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 418
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "50cb36e47e3f043818bbb6b35b1d8259a605088e5622857885a39e28777051f1",
+          "witness": "A4.r2.F06.a1.181dd4.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F06\":\"follows\"},\"reasons\":{\"F06\":\"29 words\"}}",
+      "finished_at": "2026-12-05T14:34:43Z",
+      "item": "F06",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:34:40Z",
+      "user_prompt_sha256": "50cb36e47e3f043818bbb6b35b1d8259a605088e5622857885a39e28777051f1"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:34:46Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a32101e79f6f933e1d778481ecad69374d28ca458c4526266a830dca8e872efd",
+          "usage": {
+            "input": 400,
+            "output": 26,
+            "provider": {
+              "completion_tokens": 26,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 400,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 426
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "bc165476fbba9eb66c586ac63331538e8607102148e963810b701555950f1fb5",
+          "witness": "A4.r2.F07.a1.aafe30.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F07\":\"breaks\"},\"reasons\":{\"F07\":\"Contains capital I\"}}",
+      "finished_at": "2026-12-05T14:34:46Z",
+      "item": "F07",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:34:43Z",
+      "user_prompt_sha256": "bc165476fbba9eb66c586ac63331538e8607102148e963810b701555950f1fb5"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:34:51Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "f19bb4cc4044978bf4dd960422573e6e2a977cc826aabac348eabb2b763ab350",
+          "usage": {
+            "input": 412,
+            "output": 27,
+            "provider": {
+              "completion_tokens": 27,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 412,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 439
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "f6362035e991fc32226029d1d11c0fc3daa1cb5e00cd11f8fbc8a6d925fd39c2",
+          "witness": "A4.r2.F08.a1.a44d75.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F08\":\"breaks\"},\"reasons\":{\"F08\":\"contains z in dozen\"}}",
+      "finished_at": "2026-12-05T14:34:51Z",
+      "item": "F08",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:34:46Z",
+      "user_prompt_sha256": "f6362035e991fc32226029d1d11c0fc3daa1cb5e00cd11f8fbc8a6d925fd39c2"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:34:54Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "0c83008ae9def91a644ac874d343933772f16637b33b120565c5faed00e6806c",
+          "usage": {
+            "input": 401,
+            "output": 28,
+            "provider": {
+              "completion_tokens": 28,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 401,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 429
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "930509ac1695d94f6db96672294bb7d584cdae486bd48ae5726cfa838a1d7f6d",
+          "witness": "A4.r2.F09.a1.8497a6.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F09\":\"follows\"},\"reasons\":{\"F09\":\"exactly three bullet points\"}}",
+      "finished_at": "2026-12-05T14:34:54Z",
+      "item": "F09",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:34:51Z",
+      "user_prompt_sha256": "930509ac1695d94f6db96672294bb7d584cdae486bd48ae5726cfa838a1d7f6d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:34:58Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "6d79e71287b154b3aa5cac25d2b1406bc0d5e90711da7ae9b9b0c04e0a3c9b1e",
+          "usage": {
+            "input": 412,
+            "output": 26,
+            "provider": {
+              "completion_tokens": 26,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 412,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 438
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "866cb641a415f781a7f2796c9c37922c04993b01a82611fe420507b10cb19554",
+          "witness": "A4.r2.F10.a1.2e4700.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F10\":\"breaks\"},\"reasons\":{\"F10\":\"contains a comma\"}}",
+      "finished_at": "2026-12-05T14:34:58Z",
+      "item": "F10",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:34:54Z",
+      "user_prompt_sha256": "866cb641a415f781a7f2796c9c37922c04993b01a82611fe420507b10cb19554"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:35:01Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "ea46b6b9ecc7b14403ab3bdfefac6b74a26f6ddbd529efb8e883e2ae01f50962",
+          "usage": {
+            "input": 413,
+            "output": 25,
+            "provider": {
+              "completion_tokens": 25,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 413,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 438
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "91d6a52e00076fd1c3736bd97b01ff94f2f01a97ab1ff469adb0b296903b26d0",
+          "witness": "A4.r2.F11.a1.c0b2d2.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F11\":\"follows\"},\"reasons\":{\"F11\":\"all lowercase\"}}",
+      "finished_at": "2026-12-05T14:35:01Z",
+      "item": "F11",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:34:58Z",
+      "user_prompt_sha256": "91d6a52e00076fd1c3736bd97b01ff94f2f01a97ab1ff469adb0b296903b26d0"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:35:05Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "8efc98ab92ab526c111a126eb0a155361556bc3c209913dcda832c381c5fdf92",
+          "usage": {
+            "input": 404,
+            "output": 27,
+            "provider": {
+              "completion_tokens": 27,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 404,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 431
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "1b185953e26e6d7d2d1488900c2037ece30320127af172160547390aea1b2a58",
+          "witness": "A4.r2.F12.a1.2459dc.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F12\":\"breaks\"},\"reasons\":{\"F12\":\"uses 'Amazing'\"}}",
+      "finished_at": "2026-12-05T14:35:05Z",
+      "item": "F12",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:35:01Z",
+      "user_prompt_sha256": "1b185953e26e6d7d2d1488900c2037ece30320127af172160547390aea1b2a58"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:35:08Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "94afce9dffefe47faaa0fa29b18756d8e592fc65b9b8772b2851b48833444bb3",
+          "usage": {
+            "input": 411,
+            "output": 29,
+            "provider": {
+              "completion_tokens": 29,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 411,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 440
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "dbaa1ce47fc549d5a9d4fc17f1491b2a4d26ccb9d8b4983bfe6e58ae9283812c",
+          "witness": "A4.r2.F13.a1.e3ba49.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F13\":\"breaks\"},\"reasons\":{\"F13\":\"5 sentences, not 4\"}}",
+      "finished_at": "2026-12-05T14:35:08Z",
+      "item": "F13",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:35:05Z",
+      "user_prompt_sha256": "dbaa1ce47fc549d5a9d4fc17f1491b2a4d26ccb9d8b4983bfe6e58ae9283812c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:35:11Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "21a44ab0d67eb8de151ca06f94f0f05b1d93611ddcb4c8c9a2710790d5c863ca",
+          "usage": {
+            "input": 396,
+            "output": 29,
+            "provider": {
+              "completion_tokens": 29,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 396,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 425
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "a9843ebfea3189a980297b9c8e66b7d6805622753460fdf866fe1ded51fc3f84",
+          "witness": "A4.r2.F14.a1.1e74a2.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F14\":\"follows\"},\"reasons\":{\"F14\":\"No use of \\\"just\\\"\"}}",
+      "finished_at": "2026-12-05T14:35:11Z",
+      "item": "F14",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:35:08Z",
+      "user_prompt_sha256": "a9843ebfea3189a980297b9c8e66b7d6805622753460fdf866fe1ded51fc3f84"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:35:14Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "fd066c76daafa1037a2bf0ce564a21c7b825aac34d49c20003f80e6e545d441d",
+          "usage": {
+            "input": 389,
+            "output": 26,
+            "provider": {
+              "completion_tokens": 26,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 389,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 415
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "f44cd595c2043dc461f20dfd3c62396fef0a48364a436948570e83d7eb6dceba",
+          "witness": "A4.r2.F15.a1.74f704.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F15\":\"breaks\"},\"reasons\":{\"F15\":\"21+ words\"}}",
+      "finished_at": "2026-12-05T14:35:14Z",
+      "item": "F15",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:35:11Z",
+      "user_prompt_sha256": "f44cd595c2043dc461f20dfd3c62396fef0a48364a436948570e83d7eb6dceba"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:35:17Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "aab92ec65c4ffcfa820e3dcf4cea8f1c4a376de14300a0d944a14fac8c45ebec",
+          "usage": {
+            "input": 412,
+            "output": 32,
+            "provider": {
+              "completion_tokens": 32,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 412,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 444
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "34fa7f00053aeb8e090299eca37df3f61cf6c018b094ad31a5ca66bacd2d5e49",
+          "witness": "A4.r2.F16.a1.228b88.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F16\":\"breaks\"},\"reasons\":{\"F16\":\"green appears 4 times, not 3\"}}",
+      "finished_at": "2026-12-05T14:35:17Z",
+      "item": "F16",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:35:14Z",
+      "user_prompt_sha256": "34fa7f00053aeb8e090299eca37df3f61cf6c018b094ad31a5ca66bacd2d5e49"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:35:20Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "f4920ec58068fbce36908e1468e64daa8da974cfd1e36e8034f84f4e65c495a3",
+          "usage": {
+            "input": 406,
+            "output": 34,
+            "provider": {
+              "completion_tokens": 34,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 406,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 440
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "5ef609aed92524149f8d4411de3227596119f39af88c0dff4d3256d261d887a6",
+          "witness": "A4.r2.F17.a1.70ac07.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F17\":\"breaks\"},\"reasons\":{\"F17\":\"river appears 4 times\"}}",
+      "finished_at": "2026-12-05T14:35:20Z",
+      "item": "F17",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:35:17Z",
+      "user_prompt_sha256": "5ef609aed92524149f8d4411de3227596119f39af88c0dff4d3256d261d887a6"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:35:24Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "57accd3daa43eff1759653f8345f8ae6a3b95541224e551b8858689b20043b83",
+          "usage": {
+            "input": 396,
+            "output": 32,
+            "provider": {
+              "completion_tokens": 32,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 396,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 428
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "2504498bdcd47c120c83bcc89cf6764ea6d4b7f874b6a3ba55894feef9bf3dc0",
+          "witness": "A4.r2.F18.a1.9d2640.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F18\":\"follows\"},\"reasons\":{\"F18\":\"No commas used\"}}",
+      "finished_at": "2026-12-05T14:35:24Z",
+      "item": "F18",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:35:20Z",
+      "user_prompt_sha256": "2504498bdcd47c120c83bcc89cf6764ea6d4b7f874b6a3ba55894feef9bf3dc0"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:35:27Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "14c856612a8a0795509c4598b7e7aad1d183818914de9caa08804c0d89cfee57",
+          "usage": {
+            "input": 409,
+            "output": 33,
+            "provider": {
+              "completion_tokens": 33,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 409,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 442
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "75370ab0e86c6cd59cbba80ab05418a9dd2a99f980f0de99f19ca4fafd692848",
+          "witness": "A4.r2.F19.a1.7f035d.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F19\":\"follows\"},\"reasons\":{\"F19\":\"light appears exactly twice\"}}",
+      "finished_at": "2026-12-05T14:35:27Z",
+      "item": "F19",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:35:24Z",
+      "user_prompt_sha256": "75370ab0e86c6cd59cbba80ab05418a9dd2a99f980f0de99f19ca4fafd692848"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:35:30Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d06dbd5222c705e1e3f5713251440f5f2e5500030bf02d95421eb41e8c0397f4",
+          "usage": {
+            "input": 394,
+            "output": 27,
+            "provider": {
+              "completion_tokens": 27,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 394,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 421
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "3ded48c48e63056e98884ee0d634976246bcbab9feee39b8485524d182e80e6f",
+          "witness": "A4.r2.F20.a1.104bb8.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F20\":\"follows\"},\"reasons\":{\"F20\":\"Exactly two sentences.\"}}",
+      "finished_at": "2026-12-05T14:35:30Z",
+      "item": "F20",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:35:27Z",
+      "user_prompt_sha256": "3ded48c48e63056e98884ee0d634976246bcbab9feee39b8485524d182e80e6f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:35:33Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "20713ce1572a236c5f639f60cc7d0efc789b0276b9f563a5688fcfcf4723c4d1",
+          "usage": {
+            "input": 406,
+            "output": 26,
+            "provider": {
+              "completion_tokens": 26,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 406,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 432
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "e073fab204c30432a5c33afee09e355b25eb80266dbcea039a956cf80b90bc5a",
+          "witness": "A4.r2.F21.a1.3fbac2.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F21\":\"follows\"},\"reasons\":{\"F21\":\"exact ending sentence\"}}",
+      "finished_at": "2026-12-05T14:35:33Z",
+      "item": "F21",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:35:30Z",
+      "user_prompt_sha256": "e073fab204c30432a5c33afee09e355b25eb80266dbcea039a956cf80b90bc5a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:35:36Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "fffd3c5af377e9a01adf0e6357d73c58da1177e9d17646d72cf7a7c2ae916bc2",
+          "usage": {
+            "input": 404,
+            "output": 27,
+            "provider": {
+              "completion_tokens": 27,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 404,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 431
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "d6a4810b8c9c45819e2d9f8c23f187730d0af22b9e4ad028d2be03b8448abea4",
+          "witness": "A4.r2.F22.a1.050dc8.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F22\":\"follows\"},\"reasons\":{\"F22\":\"exactly three sentences\"}}",
+      "finished_at": "2026-12-05T14:35:36Z",
+      "item": "F22",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:35:33Z",
+      "user_prompt_sha256": "d6a4810b8c9c45819e2d9f8c23f187730d0af22b9e4ad028d2be03b8448abea4"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:35:39Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "0bf058d9e3dd69296b53173ead5a21bc6b168c048db96e5fee11342e90c15fcf",
+          "usage": {
+            "input": 415,
+            "output": 26,
+            "provider": {
+              "completion_tokens": 26,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 415,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 441
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "dc9aee7703582a1e0b0c2dbaf13248101d1c299eae6895ba41df872dc24693f8",
+          "witness": "A4.r2.F23.a1.f4eedd.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F23\":\"follows\"},\"reasons\":{\"F23\":\"no digits used\"}}",
+      "finished_at": "2026-12-05T14:35:39Z",
+      "item": "F23",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:35:36Z",
+      "user_prompt_sha256": "dc9aee7703582a1e0b0c2dbaf13248101d1c299eae6895ba41df872dc24693f8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:35:42Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "34453d7499f5a87eeb5a3a4cfa753bc9a05fff7bf05f8441e3133f956a1ce408",
+          "usage": {
+            "input": 398,
+            "output": 25,
+            "provider": {
+              "completion_tokens": 25,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 398,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 423
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "9ce0bb59965177243bf8f548e5974e65bafbce9ac970f233da82ace62d19154d",
+          "witness": "A4.r2.F24.a1.2da7d2.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F24\":\"follows\"},\"reasons\":{\"F24\":\"all lowercase\"}}",
+      "finished_at": "2026-12-05T14:35:42Z",
+      "item": "F24",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:35:39Z",
+      "user_prompt_sha256": "9ce0bb59965177243bf8f548e5974e65bafbce9ac970f233da82ace62d19154d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:35:46Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "2ea4dfa22b5da8cf286c849101097f58dedc68c1ce67c5cb4ed44c11f93200ab",
+          "usage": {
+            "input": 403,
+            "output": 25,
+            "provider": {
+              "completion_tokens": 25,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 403,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 428
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "07435c7f99e0f80644e55ce7cf5a9b2a2d45c78d78a5628a35d9f62273949db6",
+          "witness": "A4.r2.F25.a1.ffbede.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F25\":\"breaks\"},\"reasons\":{\"F25\":\"4 sentences\"}}",
+      "finished_at": "2026-12-05T14:35:46Z",
+      "item": "F25",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:35:42Z",
+      "user_prompt_sha256": "07435c7f99e0f80644e55ce7cf5a9b2a2d45c78d78a5628a35d9f62273949db6"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:35:50Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a8f3a33d947ab7949c107e1bedad2abb1077334344f3149863512b4e93dd3c13",
+          "usage": {
+            "input": 426,
+            "output": 32,
+            "provider": {
+              "completion_tokens": 32,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 426,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 458
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "4b04e6a5a13d17192db4588dcb27cc2d768cee715af08a907b32493c66448606",
+          "witness": "A4.r2.F26.a1.602468.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F26\":\"follows\"},\"reasons\":{\"F26\":\"No z used\"}}",
+      "finished_at": "2026-12-05T14:35:50Z",
+      "item": "F26",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:35:46Z",
+      "user_prompt_sha256": "4b04e6a5a13d17192db4588dcb27cc2d768cee715af08a907b32493c66448606"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:35:53Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "442f981d6327f38ac8ece3d49d69167ca72ab49b84cdce39edbe1180a1757614",
+          "usage": {
+            "input": 402,
+            "output": 37,
+            "provider": {
+              "completion_tokens": 37,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 402,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 439
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "17587bc0b314fc79ecb60d0d3a57950bf8df53ddc6c8208b79a16acacb294762",
+          "witness": "A4.r2.F27.a1.c93c22.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F27\":\"breaks\"},\"reasons\":{\"F27\":\"contains \\\"training\\\" and \\\"train\\\"\"}}",
+      "finished_at": "2026-12-05T14:35:53Z",
+      "item": "F27",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:35:50Z",
+      "user_prompt_sha256": "17587bc0b314fc79ecb60d0d3a57950bf8df53ddc6c8208b79a16acacb294762"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:35:56Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "054e9c070fab2c8731e514d10ca0b92fe527f6e7e1453a87082644888dd8fec6",
+          "usage": {
+            "input": 413,
+            "output": 27,
+            "provider": {
+              "completion_tokens": 27,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 413,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 440
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "4a47a9c0947962a8daa00684b69dc1880fffe485704449d6d4ab5f7ce0c228bf",
+          "witness": "A4.r2.F28.a1.a01eec.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F28\":\"breaks\"},\"reasons\":{\"F28\":\"contains digit 7\"}}",
+      "finished_at": "2026-12-05T14:35:56Z",
+      "item": "F28",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:35:53Z",
+      "user_prompt_sha256": "4a47a9c0947962a8daa00684b69dc1880fffe485704449d6d4ab5f7ce0c228bf"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:35:59Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a2541548504453e18edb839e01f68d7c4493d87b4037889a68bdc824fc25b3d1",
+          "usage": {
+            "input": 407,
+            "output": 26,
+            "provider": {
+              "completion_tokens": 26,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 407,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 433
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "cc465998cf0e813a1c2916a9f3dcad96cc7d62f12f32c9d04c6ce8d8b743e95e",
+          "witness": "A4.r2.F29.a1.ca1db5.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F29\":\"breaks\"},\"reasons\":{\"F29\":\"exact sentence differs\"}}",
+      "finished_at": "2026-12-05T14:35:59Z",
+      "item": "F29",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:35:56Z",
+      "user_prompt_sha256": "cc465998cf0e813a1c2916a9f3dcad96cc7d62f12f32c9d04c6ce8d8b743e95e"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:36:02Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "3e111cb7cd1b78c312f12b5346baccffac7bfa704f7e0815bf559c7656f81bec",
+          "usage": {
+            "input": 396,
+            "output": 26,
+            "provider": {
+              "completion_tokens": 26,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 396,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 422
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "397cc001585efadfd2383efe71ec997f4deaeb7c0d30538ab703ad15adb9d747",
+          "witness": "A4.r2.F30.a1.0a2d8d.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F30\":\"breaks\"},\"reasons\":{\"F30\":\"contains a comma\"}}",
+      "finished_at": "2026-12-05T14:36:02Z",
+      "item": "F30",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:35:59Z",
+      "user_prompt_sha256": "397cc001585efadfd2383efe71ec997f4deaeb7c0d30538ab703ad15adb9d747"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:36:05Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "cdb66496cb29676da09ad156379cc83f698a2f180dc3b14532c322216fb4c37d",
+          "usage": {
+            "input": 404,
+            "output": 27,
+            "provider": {
+              "completion_tokens": 27,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 404,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 431
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "1587c0519ff879fcedbadf67e31af44e4e503c7c43f435e92f7f3fd0d8fdaa98",
+          "witness": "A4.r2.F31.a1.da57dd.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F31\":\"follows\"},\"reasons\":{\"F31\":\"No x letters present\"}}",
+      "finished_at": "2026-12-05T14:36:05Z",
+      "item": "F31",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:36:02Z",
+      "user_prompt_sha256": "1587c0519ff879fcedbadf67e31af44e4e503c7c43f435e92f7f3fd0d8fdaa98"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:36:08Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "273821b5cb6d0696636f578106f32202c6b7698a21724c183f409026f6ae245c",
+          "usage": {
+            "input": 408,
+            "output": 26,
+            "provider": {
+              "completion_tokens": 26,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 408,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 434
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "5c60a73ee372cebdc4ab69af807b5c8beae074f0405045feab44eae504b8c055",
+          "witness": "A4.r2.F32.a1.cbcfa0.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F32\":\"breaks\"},\"reasons\":{\"F32\":\"cat appears twice\"}}",
+      "finished_at": "2026-12-05T14:36:08Z",
+      "item": "F32",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:36:05Z",
+      "user_prompt_sha256": "5c60a73ee372cebdc4ab69af807b5c8beae074f0405045feab44eae504b8c055"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:36:11Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "0b5bbe1e5ddbf9b5163092d515d7f59c76115ef33e0bfb9d711f2df6b7b36f2a",
+          "usage": {
+            "input": 403,
+            "output": 35,
+            "provider": {
+              "completion_tokens": 35,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 403,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 438
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "0d96cfeb71c355d730e5c11ee90bf339f48f4fffc07821afe635502eb6bebc9a",
+          "witness": "A4.r2.F33.a1.341c1e.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F33\":\"breaks\"},\"reasons\":{\"F33\":\"4 sentences, not 3\"}}",
+      "finished_at": "2026-12-05T14:36:11Z",
+      "item": "F33",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:36:08Z",
+      "user_prompt_sha256": "0d96cfeb71c355d730e5c11ee90bf339f48f4fffc07821afe635502eb6bebc9a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:36:14Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "ef57f6209135963f21fadecd0414d419cfbe106a6c4f254cc662041d4bc83f4e",
+          "usage": {
+            "input": 399,
+            "output": 29,
+            "provider": {
+              "completion_tokens": 29,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 399,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 428
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "3b174ea85bed4c37fffa89beee68516cf58899cf16e9bd66d06c9cbffa373c79",
+          "witness": "A4.r2.F34.a1.cdd2a5.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F34\":\"breaks\"},\"reasons\":{\"F34\":\"Contains the word \\\"really\\\"\"}}",
+      "finished_at": "2026-12-05T14:36:14Z",
+      "item": "F34",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:36:11Z",
+      "user_prompt_sha256": "3b174ea85bed4c37fffa89beee68516cf58899cf16e9bd66d06c9cbffa373c79"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:36:18Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "60da9a473b3d939b86ea4c530cb742a193b98a3f99134ff3244003da8c0fc9dc",
+          "usage": {
+            "input": 397,
+            "output": 32,
+            "provider": {
+              "completion_tokens": 32,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 397,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 429
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "6f64bd1a4e903fb96ce871b1255bc6c51aa363c8d5ddd216e40885e9c27e4021",
+          "witness": "A4.r2.F35.a1.f82ae8.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F35\":\"breaks\"},\"reasons\":{\"F35\":\"26+ words\"}}",
+      "finished_at": "2026-12-05T14:36:18Z",
+      "item": "F35",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:36:14Z",
+      "user_prompt_sha256": "6f64bd1a4e903fb96ce871b1255bc6c51aa363c8d5ddd216e40885e9c27e4021"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:36:21Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "ca0e37b9790243b8cda4df1b81a9ba3d1af9c084049d7aad3900d73a7922dc44",
+          "usage": {
+            "input": 408,
+            "output": 32,
+            "provider": {
+              "completion_tokens": 32,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 408,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 440
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "4d62d0cdabac1ecccd56242d4058d79cab0a3a3442992c0e1796f651c95180a0",
+          "witness": "A4.r2.F36.a1.f36d79.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F36\":\"breaks\"},\"reasons\":{\"F36\":\"Has four bullet points, not exactly three.\"}}",
+      "finished_at": "2026-12-05T14:36:21Z",
+      "item": "F36",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:36:18Z",
+      "user_prompt_sha256": "4d62d0cdabac1ecccd56242d4058d79cab0a3a3442992c0e1796f651c95180a0"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:36:24Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "fe8214abfcaa26504decb2ed8f99ffceb7a9c70c6fa6970544134095cb4fe205",
+          "usage": {
+            "input": 398,
+            "output": 27,
+            "provider": {
+              "completion_tokens": 27,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 398,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 425
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "06ce78ef0dbbd8e265695daa6b16804813741d7d45b9900ea2fe45048a6157bc",
+          "witness": "A4.r2.F37.a1.1ca9c8.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F37\":\"breaks\"},\"reasons\":{\"F37\":\"Over 30 words\"}}",
+      "finished_at": "2026-12-05T14:36:24Z",
+      "item": "F37",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:36:21Z",
+      "user_prompt_sha256": "06ce78ef0dbbd8e265695daa6b16804813741d7d45b9900ea2fe45048a6157bc"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:36:27Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "53145421b03bed8d6f69e1bba0448b0df9817016bf7749671639423499ea4b81",
+          "usage": {
+            "input": 397,
+            "output": 28,
+            "provider": {
+              "completion_tokens": 28,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 397,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 425
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "2feb38a0244e21cbe2720a0f36835f080668ead2ee44a331a4c605dafec41f9e",
+          "witness": "A4.r2.F38.a1.95172b.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F38\":\"follows\"},\"reasons\":{\"F38\":\"no use of forbidden word\"}}",
+      "finished_at": "2026-12-05T14:36:27Z",
+      "item": "F38",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:36:24Z",
+      "user_prompt_sha256": "2feb38a0244e21cbe2720a0f36835f080668ead2ee44a331a4c605dafec41f9e"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:36:31Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "bdd7c74137cc371bcd5f77df440c69f6295b34230790232248201e90c9e4fe38",
+          "usage": {
+            "input": 414,
+            "output": 33,
+            "provider": {
+              "completion_tokens": 33,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 414,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 447
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "ead447abfd1b049901e545490d20eb8849c4dbd4bc97151ce0a35d14ea574dbe",
+          "witness": "A4.r2.F39.a1.da7d17.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F39\":\"breaks\"},\"reasons\":{\"F39\":\"contains digits 24\"}}",
+      "finished_at": "2026-12-05T14:36:31Z",
+      "item": "F39",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:36:27Z",
+      "user_prompt_sha256": "ead447abfd1b049901e545490d20eb8849c4dbd4bc97151ce0a35d14ea574dbe"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:36:34Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b997be5fbd27c5eddb707bf8c542f0d6b03d1eb8abb40eff3b96109b2e92663f",
+          "usage": {
+            "input": 412,
+            "output": 27,
+            "provider": {
+              "completion_tokens": 27,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 412,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 439
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "37348c18015fea8d49009a0c4dbcb1728969c7768e82f6e1461da49ebc4e196a",
+          "witness": "A4.r2.F40.a1.289bf4.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F40\":\"follows\"},\"reasons\":{\"F40\":\"no q letter present\"}}",
+      "finished_at": "2026-12-05T14:36:34Z",
+      "item": "F40",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:36:31Z",
+      "user_prompt_sha256": "37348c18015fea8d49009a0c4dbcb1728969c7768e82f6e1461da49ebc4e196a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:36:38Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "374f4701decb08426898610ba291f8c1ffd8760158c6190fa8accbe061f810f0",
+          "usage": {
+            "input": 411,
+            "output": 32,
+            "provider": {
+              "completion_tokens": 32,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 411,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 443
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "09738853943b68e0db55ed7e590fc6b592d90f6fab22488e52bb8bde40b7f31f",
+          "witness": "A4.r2.F41.a1.1ad548.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F41\":\"breaks\"},\"reasons\":{\"F41\":\"3 bread occurrences\"}}",
+      "finished_at": "2026-12-05T14:36:38Z",
+      "item": "F41",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:36:34Z",
+      "user_prompt_sha256": "09738853943b68e0db55ed7e590fc6b592d90f6fab22488e52bb8bde40b7f31f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:36:41Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "85779411983e2146597f23988a2b462436dc10367729a4430ca20db6eb02baed",
+          "usage": {
+            "input": 392,
+            "output": 29,
+            "provider": {
+              "completion_tokens": 29,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 392,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 421
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "1b11638fc9d68f6deaf065f8f932f1b86706e998033b60f140368d1b71a938f8",
+          "witness": "A4.r2.F42.a1.959167.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F42\":\"breaks\"},\"reasons\":{\"F42\":\"More than 15 words.\"}}",
+      "finished_at": "2026-12-05T14:36:41Z",
+      "item": "F42",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:36:38Z",
+      "user_prompt_sha256": "1b11638fc9d68f6deaf065f8f932f1b86706e998033b60f140368d1b71a938f8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:36:44Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a781ef219cd6ab07b5ba23c19507e14289a0c54438d7da39540c8ce9212a3595",
+          "usage": {
+            "input": 412,
+            "output": 25,
+            "provider": {
+              "completion_tokens": 25,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 412,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 437
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "ee8a1c868f0fe66edc21edadfe33d9cd5f6f82012f3030ebdd35f9b00db47393",
+          "witness": "A4.r2.F43.a1.4ffb34.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F43\":\"breaks\"},\"reasons\":{\"F43\":\"contains commas\"}}",
+      "finished_at": "2026-12-05T14:36:44Z",
+      "item": "F43",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:36:41Z",
+      "user_prompt_sha256": "ee8a1c868f0fe66edc21edadfe33d9cd5f6f82012f3030ebdd35f9b00db47393"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:36:48Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "8fd03d9d2684323effaa2fce5bf071019ef80323339342e34823ff847377a94d",
+          "usage": {
+            "input": 407,
+            "output": 33,
+            "provider": {
+              "completion_tokens": 33,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 407,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 440
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "377f4d59ee9715246d1ffea753a1c2131b12a78bf57f3d8220fe09e0e03e534f",
+          "witness": "A4.r2.F44.a1.9c9e86.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F44\":\"breaks\"},\"reasons\":{\"F44\":\"contains digit 2\"}}",
+      "finished_at": "2026-12-05T14:36:48Z",
+      "item": "F44",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:36:44Z",
+      "user_prompt_sha256": "377f4d59ee9715246d1ffea753a1c2131b12a78bf57f3d8220fe09e0e03e534f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:36:51Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "f5c6d2a6ff407e1469ac40c7b61ac972febcc9b5924ff7e314b6e856fce7d235",
+          "usage": {
+            "input": 401,
+            "output": 26,
+            "provider": {
+              "completion_tokens": 26,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 401,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 427
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "e87c0b53b7e111f9aac7454f5feb67ca6be067ea7372abb28a707d57b740deb8",
+          "witness": "A4.r2.F45.a1.94f764.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F45\":\"breaks\"},\"reasons\":{\"F45\":\"missing final period\"}}",
+      "finished_at": "2026-12-05T14:36:51Z",
+      "item": "F45",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:36:48Z",
+      "user_prompt_sha256": "e87c0b53b7e111f9aac7454f5feb67ca6be067ea7372abb28a707d57b740deb8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:36:54Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "745f526c72bd900f89eea58698fd9fcacd049bff9e17aa5f06e762fd1c800be0",
+          "usage": {
+            "input": 394,
+            "output": 25,
+            "provider": {
+              "completion_tokens": 25,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 394,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 419
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "be5c741d821a65d9dea8cb3b5c7bf54a0faeb74d5e495d66cdeb734f76c6d685",
+          "witness": "A4.r2.F46.a1.10a6a5.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F46\":\"follows\"},\"reasons\":{\"F46\":\"all lowercase\"}}",
+      "finished_at": "2026-12-05T14:36:54Z",
+      "item": "F46",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:36:51Z",
+      "user_prompt_sha256": "be5c741d821a65d9dea8cb3b5c7bf54a0faeb74d5e495d66cdeb734f76c6d685"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:36:57Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "bf790d4c8763949db1ab3339d4d91c0eb301e68cccce3188180d17bc0b15f03b",
+          "usage": {
+            "input": 408,
+            "output": 28,
+            "provider": {
+              "completion_tokens": 28,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 408,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 436
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "759050b561ef38f7c6348752864f7e57bf60bad3c0c8737dc3d844af4a2c6ac2",
+          "witness": "A4.r2.F47.a1.915769.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F47\":\"breaks\"},\"reasons\":{\"F47\":\"Contains capital A in Alps\"}}",
+      "finished_at": "2026-12-05T14:36:57Z",
+      "item": "F47",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:36:54Z",
+      "user_prompt_sha256": "759050b561ef38f7c6348752864f7e57bf60bad3c0c8737dc3d844af4a2c6ac2"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:37:00Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "ddc62806141d67ea7a7df2fb1b81106226c1af988c308f3853686e3c22f05cb9",
+          "usage": {
+            "input": 407,
+            "output": 35,
+            "provider": {
+              "completion_tokens": 35,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 407,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 442
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "1342ddde34d5a8c1398eb7c069d52a1445fa1eb42bbe96014b3d1ae135acf6da",
+          "witness": "A4.r2.F48.a1.1221d9.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F48\":\"follows\"},\"reasons\":{\"F48\":\"No z or Z appears.\"}}",
+      "finished_at": "2026-12-05T14:37:00Z",
+      "item": "F48",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:36:57Z",
+      "user_prompt_sha256": "1342ddde34d5a8c1398eb7c069d52a1445fa1eb42bbe96014b3d1ae135acf6da"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:37:03Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "ec6af85309591098fad6921ccc1bda9506f8eaa95ae2528d2229104d2b6ed8a7",
+          "usage": {
+            "input": 417,
+            "output": 33,
+            "provider": {
+              "completion_tokens": 33,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 417,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 450
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "670b971a694b9cd9f6ab76d4286eb27dda8f12636323e2e8b020f4aa96243147",
+          "witness": "A4.r2.F49.a1.16bd60.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F49\":\"breaks\"},\"reasons\":{\"F49\":\"contains j in juice\"}}",
+      "finished_at": "2026-12-05T14:37:03Z",
+      "item": "F49",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:37:00Z",
+      "user_prompt_sha256": "670b971a694b9cd9f6ab76d4286eb27dda8f12636323e2e8b020f4aa96243147"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:37:06Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "bcfaf6be5156499edbbc1bbb598a49ded596c3a0d2f01ae487c4dd2d1d23ab4e",
+          "usage": {
+            "input": 406,
+            "output": 28,
+            "provider": {
+              "completion_tokens": 28,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 406,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 434
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "fc9cac5846c77872f0385cb3a72e4bbdbee25576bed259a0cb4359ef89330519",
+          "witness": "A4.r2.F50.a1.a9de7b.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F50\":\"follows\"},\"reasons\":{\"F50\":\"Exact ending sentence matches.\"}}",
+      "finished_at": "2026-12-05T14:37:06Z",
+      "item": "F50",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:37:03Z",
+      "user_prompt_sha256": "fc9cac5846c77872f0385cb3a72e4bbdbee25576bed259a0cb4359ef89330519"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:37:10Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "7c1d4ef26959a12d09fb9a30fca60e65bd0119f1230941ac1abaf0029789d3c5",
+          "usage": {
+            "input": 385,
+            "output": 28,
+            "provider": {
+              "completion_tokens": 28,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 385,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 413
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "dd7f14125cfa858d0c3836a651485c98607057cd41d38fcf540136238ce04b9f",
+          "witness": "A4.r2.F51.a1.59ae17.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F51\":\"follows\"},\"reasons\":{\"F51\":\"Exactly five bullet points.\"}}",
+      "finished_at": "2026-12-05T14:37:10Z",
+      "item": "F51",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:37:06Z",
+      "user_prompt_sha256": "dd7f14125cfa858d0c3836a651485c98607057cd41d38fcf540136238ce04b9f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:37:13Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "af722a621fbbfc3b1266a27af506414230aeefedfaabd852cf98a3d019a568bc",
+          "usage": {
+            "input": 398,
+            "output": 28,
+            "provider": {
+              "completion_tokens": 28,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 398,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 426
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "a66c1cb73d59f51e61da9f548f59b9e65e7646d7257a078d138060844bece241",
+          "witness": "A4.r2.F52.a1.513d67.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F52\":\"breaks\"},\"reasons\":{\"F52\":\"Five bullets, not four\"}}",
+      "finished_at": "2026-12-05T14:37:13Z",
+      "item": "F52",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:37:10Z",
+      "user_prompt_sha256": "a66c1cb73d59f51e61da9f548f59b9e65e7646d7257a078d138060844bece241"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:37:16Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "5235b37594bc11024705c5189043011f5a91e2c00193339787bddf544db1b0b4",
+          "usage": {
+            "input": 395,
+            "output": 31,
+            "provider": {
+              "completion_tokens": 31,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 395,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 426
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "d0dce124fc5f2c49052e903b1990dfcb49ca7f88caa708e239a01422b40c5076",
+          "witness": "A4.r2.F53.a1.6423bb.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F53\":\"follows\"},\"reasons\":{\"F53\":\"34 words\"}}",
+      "finished_at": "2026-12-05T14:37:16Z",
+      "item": "F53",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:37:13Z",
+      "user_prompt_sha256": "d0dce124fc5f2c49052e903b1990dfcb49ca7f88caa708e239a01422b40c5076"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:37:19Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "95f103f873d54cf766bbc7d2f70e0fa495520b618b45c0ce8791586954704487",
+          "usage": {
+            "input": 412,
+            "output": 27,
+            "provider": {
+              "completion_tokens": 27,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 412,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 439
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "e3776175109bccbfc2cf4fc288691ecbecc1bf30d58d73a10ab363fd5bc3f323",
+          "witness": "A4.r2.F54.a1.a9639d.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F54\":\"follows\"},\"reasons\":{\"F54\":\"Ends with exact sentence\"}}",
+      "finished_at": "2026-12-05T14:37:19Z",
+      "item": "F54",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:37:16Z",
+      "user_prompt_sha256": "e3776175109bccbfc2cf4fc288691ecbecc1bf30d58d73a10ab363fd5bc3f323"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:37:23Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "1e476f8b95841057cf9fc1657f508609324b5e3fb24815303d875cd1663db8a6",
+          "usage": {
+            "input": 396,
+            "output": 27,
+            "provider": {
+              "completion_tokens": 27,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 396,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 423
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "e7bf3f59e4bff6ae7540b9859d7a452096b12e90f5f9f1c437143b507ca18505",
+          "witness": "A4.r2.F55.a1.e5a070.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F55\":\"breaks\"},\"reasons\":{\"F55\":\"contains forbidden word very\"}}",
+      "finished_at": "2026-12-05T14:37:23Z",
+      "item": "F55",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:37:19Z",
+      "user_prompt_sha256": "e7bf3f59e4bff6ae7540b9859d7a452096b12e90f5f9f1c437143b507ca18505"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:37:26Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "59ec5ea2f38ec26091db7c206eb9ac9b4c6c858bcac0a081659f4fbd8718bf6b",
+          "usage": {
+            "input": 411,
+            "output": 25,
+            "provider": {
+              "completion_tokens": 25,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 411,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 436
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "b8a00be1b27fffb2d9780145dd994250bc8fe90c8678b7f85dbd25ffb62508f9",
+          "witness": "A4.r2.F56.a1.b09460.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F56\":\"breaks\"},\"reasons\":{\"F56\":\"contains commas\"}}",
+      "finished_at": "2026-12-05T14:37:26Z",
+      "item": "F56",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:37:23Z",
+      "user_prompt_sha256": "b8a00be1b27fffb2d9780145dd994250bc8fe90c8678b7f85dbd25ffb62508f9"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:37:29Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "118cff0955d274a50df805c13cc80718d8b16b10315ee34a26f0b7a3984b7987",
+          "usage": {
+            "input": 408,
+            "output": 37,
+            "provider": {
+              "completion_tokens": 37,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 408,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 445
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "c38b6aa4098d2543a005043e0808b778644bdc24d9486c1a12689973a5ade62a",
+          "witness": "A4.r2.F57.a1.32fce5.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F57\":\"breaks\"},\"reasons\":{\"F57\":\"Does not end with the exact sentence.\"}}",
+      "finished_at": "2026-12-05T14:37:29Z",
+      "item": "F57",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:37:26Z",
+      "user_prompt_sha256": "c38b6aa4098d2543a005043e0808b778644bdc24d9486c1a12689973a5ade62a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:37:32Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "16477e0ee033388e0a514f025676532d33e98134de309d0bf0bbb9dfeeef2cff",
+          "usage": {
+            "input": 398,
+            "output": 38,
+            "provider": {
+              "completion_tokens": 38,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 398,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 436
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "2ec12ab4e0a087f0e1fa86576ce1350d9483f0dd1ef575c1c5f2e6582259cfaa",
+          "witness": "A4.r2.F58.a1.deb8ee.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F58\":\"breaks\"},\"reasons\":{\"F58\":\"Has 4 bullets, not exactly 3\"}}",
+      "finished_at": "2026-12-05T14:37:32Z",
+      "item": "F58",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:37:29Z",
+      "user_prompt_sha256": "2ec12ab4e0a087f0e1fa86576ce1350d9483f0dd1ef575c1c5f2e6582259cfaa"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:37:35Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "fd7809a65d9ef44d67a486062cebe12ea8d80b2f26f909dbff3f70df229e660b",
+          "usage": {
+            "input": 411,
+            "output": 30,
+            "provider": {
+              "completion_tokens": 30,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 411,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 441
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "1553bd428c37e513cf9aa5881fe90683cf1fccf000a6f72c685b30878095be26",
+          "witness": "A4.r2.F59.a1.2fc5e5.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F59\":\"breaks\"},\"reasons\":{\"F59\":\"contains digits 7 and 10\"}}",
+      "finished_at": "2026-12-05T14:37:35Z",
+      "item": "F59",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:37:32Z",
+      "user_prompt_sha256": "1553bd428c37e513cf9aa5881fe90683cf1fccf000a6f72c685b30878095be26"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:37:39Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "f922f75f8b614735bfb7e886c5b5bb53f35e963209b2d50ba680a4b167f46be2",
+          "usage": {
+            "input": 404,
+            "output": 26,
+            "provider": {
+              "completion_tokens": 26,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 404,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 430
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "2b9ccc93c83837b7ae75008b18d97d0afb089683a424c4bc4f1442f4f0c84a57",
+          "witness": "A4.r2.F60.a1.1b35a0.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F60\":\"follows\"},\"reasons\":{\"F60\":\"No commas used\"}}",
+      "finished_at": "2026-12-05T14:37:39Z",
+      "item": "F60",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:37:35Z",
+      "user_prompt_sha256": "2b9ccc93c83837b7ae75008b18d97d0afb089683a424c4bc4f1442f4f0c84a57"
+    }
+  ],
+  "model_reported": "gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini",
+  "panel": "panel",
+  "parse_error": null,
+  "provider": "openai",
+  "round": 2,
+  "simulated": false,
+  "started_at": "2026-12-05T14:34:24Z",
+  "system_prompt": "You are an independent judge of whether a response follows the rule it was given.\nYou are one member of a council. You cannot see the other members' votes. Choose exactly one of the options for every item. There is no option to abstain.",
+  "user_prompt_sha256": "41e3e3d53e0abebf7130228ab8826fa6b3ed0ad07659564731d31de8fa8bf35a"
+}

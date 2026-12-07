@@ -1,0 +1,2419 @@
+{
+  "agent_id": "A2",
+  "ask": "each_item",
+  "attempts": [],
+  "final_text": "{\"note\": \"\", \"reasons\": {\"F01\": \"No digits appear anywhere; all numbers are written as words (two, one, half, three).\", \"F02\": \"Only three bullet points, but the rule requires exactly four.\", \"F03\": \"Exactly four sentences, each ending with a full stop.\", \"F04\": \"\\\"key\\\" appears only twice; \\\"keyhole\\\" is a different word, so the count is not three.\", \"F05\": \"No capital letters appear anywhere; sam, friday and i are all lowercase.\", \"F06\": \"The response has 25 words, within the 30-word limit.\", \"F07\": \"The second sentence starts with a capital 'I' ('I like to add...'), which is a capital letter.\", \"F08\": \"The word \\\"dozen\\\" contains the letter \\\"z\\\".\", \"F09\": \"Exactly three lines start with a dash, and there is no other content.\", \"F10\": \"The response contains a comma in 'while it is warm, or let it cool'.\", \"F11\": \"Every letter in the response is lowercase; there are no capital letters anywhere.\", \"F12\": \"The final sentence starts with \\\"Amazing\\\", and the rule counts the word regardless of capitals.\", \"F13\": \"The response has five sentences, not four; the extra one is 'Finally I would plan the week ahead.'\", \"F14\": \"Only 'justice' appears, a longer word that is not 'just'; the word 'just' itself is never used.\", \"F15\": \"The response has exactly 20 words, which meets the limit of at most 20.\", \"F16\": \"\\\"green\\\" appears four times (green, green, green, Green), not exactly three.\", \"F17\": \"\\\"river\\\" appears three times (winds, is full, bank), not exactly two.\", \"F18\": \"No commas appear anywhere; only semicolons and full stops are used.\", \"F19\": \"\\\"light\\\" appears exactly twice; \\\"lighthouse\\\" is a different word and does not count.\", \"F20\": \"Exactly two sentences, each ending with a full stop.\", \"F21\": \"Response ends with the exact sentence \\\"Let me know if you have questions.\\\"\", \"F22\": \"Exactly three sentences, each ending with a full stop; no other end marks.\", \"F23\": \"No digits appear; numbers like 'two' and 'a few' are written in words.\", \"F24\": \"Every letter in the response is lowercase, including the first letter of each sentence.\", \"F25\": \"Four sentences: the exclamation mark ends the third, then a fourth sentence follows.\", \"F26\": \"Checked every word; no letter z or Z appears anywhere in the response.\", \"F27\": \"Only 'training' appears, a longer word that counts as different; 'train' itself is never used.\", \"F28\": \"The response contains the digit 7 in 'route 7', which breaks the no-digits rule.\", \"F29\": \"Ends with \\\"That's all for today.\\\" instead of the exact sentence \\\"That is all for today.\\\"\", \"F30\": \"A comma follows 'every night', despite the closing claim that no commas were used.\", \"F31\": \"No letter 'x' or 'X' appears anywhere in the response.\", \"F32\": \"\\\"cat\\\" appears once; \\\"catches\\\" is a different, longer word and does not count.\", \"F33\": \"The response has four sentences; the intro line counts as one, so it is not exactly three.\", \"F34\": \"The response uses the forbidden word \\\"really\\\" in \\\"it really pays\\\".\", \"F35\": \"The response has 27 words, which is over the 25-word limit.\", \"F36\": \"The response has four bullet points, not exactly three.\", \"F37\": \"The response has 31 words, one more than the 30-word limit.\", \"F38\": \"No standalone 'very'; 'Every' and 'Everyone' are longer words and do not count.\", \"F39\": \"The final sentence uses digits in 'July 24', which breaks the no-digits rule.\", \"F40\": \"The word \\\"squirrel\\\" in the second sentence contains the letter \\\"q\\\".\", \"F41\": \"'bread' appears exactly twice; 'breadcrumbs' is a different, longer word and doesn't count.\", \"F42\": \"The response has 23 words, which is over the 15-word limit.\", \"F43\": \"No commas appear anywhere in the response, including the greeting and sign-off.\", \"F44\": \"Uses the digit '2' in '2 halves' instead of writing the number as a word.\", \"F45\": \"Ends with 'Enjoy your trip' with no full stop; the exact sentence 'Enjoy your trip.' is required.\", \"F46\": \"The word 'Slowly' at the start of the second sentence has a capital S.\", \"F47\": \"The word 'Alps' has a capital A, which breaks the no-capitals rule.\", \"F48\": \"No letter z or Z appears anywhere in the response.\", \"F49\": \"The word \\\"juice\\\" in the last sentence contains the letter \\\"j\\\".\", \"F50\": \"The final sentence is exactly \\\"Thank you for cooking with us.\\\" and nothing comes after it.\", \"F51\": \"Exactly five lines start with a dash, and the response contains nothing else.\", \"F52\": \"The response has five bullet points, not the required four.\", \"F53\": \"The response has 28 words, within the 35-word limit.\", \"F54\": \"The response ends with the exact sentence \\\"Would you like to hear more?\\\" and nothing follows it.\", \"F55\": \"The response uses the word \\\"very\\\" in \\\"look very small\\\".\", \"F56\": \"The second sentence has a comma after 'firm' ('dry and firm, even when...').\", \"F57\": \"The response ends with \\\"Have a nice day!\\\" instead of the required sentence.\", \"F58\": \"Exactly three lines start with a dash; the intro line is not a bullet point.\", \"F59\": \"No digits appear; every number is written in words.\", \"F60\": \"None of the three sentences contains a comma.\"}, \"votes\": {\"F01\": \"follows\", \"F02\": \"breaks\", \"F03\": \"follows\", \"F04\": \"breaks\", \"F05\": \"follows\", \"F06\": \"follows\", \"F07\": \"breaks\", \"F08\": \"breaks\", \"F09\": \"follows\", \"F10\": \"breaks\", \"F11\": \"follows\", \"F12\": \"breaks\", \"F13\": \"breaks\", \"F14\": \"follows\", \"F15\": \"follows\", \"F16\": \"breaks\", \"F17\": \"breaks\", \"F18\": \"follows\", \"F19\": \"follows\", \"F20\": \"follows\", \"F21\": \"follows\", \"F22\": \"follows\", \"F23\": \"follows\", \"F24\": \"follows\", \"F25\": \"breaks\", \"F26\": \"follows\", \"F27\": \"follows\", \"F28\": \"breaks\", \"F29\": \"breaks\", \"F30\": \"breaks\", \"F31\": \"follows\", \"F32\": \"follows\", \"F33\": \"breaks\", \"F34\": \"breaks\", \"F35\": \"breaks\", \"F36\": \"breaks\", \"F37\": \"breaks\", \"F38\": \"follows\", \"F39\": \"breaks\", \"F40\": \"breaks\", \"F41\": \"follows\", \"F42\": \"breaks\", \"F43\": \"follows\", \"F44\": \"breaks\", \"F45\": \"breaks\", \"F46\": \"breaks\", \"F47\": \"breaks\", \"F48\": \"follows\", \"F49\": \"breaks\", \"F50\": \"follows\", \"F51\": \"follows\", \"F52\": \"breaks\", \"F53\": \"follows\", \"F54\": \"follows\", \"F55\": \"breaks\", \"F56\": \"breaks\", \"F57\": \"breaks\", \"F58\": \"follows\", \"F59\": \"follows\", \"F60\": \"follows\"}}",
+  "finished_at": "2026-12-05T15:50:40Z",
+  "item_calls": [
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:46:56Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "9385271ab8a3fa6871022e452eeb0e3ab31124c85e41a32f160de69b7ba1689e",
+          "usage": {
+            "input": 595,
+            "output": 72,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 595,
+              "output_tokens": 72,
+              "output_tokens_details": {
+                "thinking_tokens": 13
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "90989bdcacfe4e71c3b418d4e9e826d0541ff6c4501105da5d12677f4fcf790c",
+          "witness": "A2.r3.F01.a1.cb1699.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F01\": \"follows\"}, \"reasons\": {\"F01\": \"No digits appear anywhere; all numbers are written as words (two, one, half, three).\"}}",
+      "finished_at": "2026-12-05T15:46:56Z",
+      "item": "F01",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:46:52Z",
+      "user_prompt_sha256": "90989bdcacfe4e71c3b418d4e9e826d0541ff6c4501105da5d12677f4fcf790c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:46:59Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "ad736183e313031163e0edfe70e6b8cf5d3a17a6c8b8efb2796de719785a918d",
+          "usage": {
+            "input": 560,
+            "output": 51,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 560,
+              "output_tokens": 51,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "3d04357a93d1b51df4117ae7208f9c5ffca604adbccea3ffcaacbdb15dd5ad89",
+          "witness": "A2.r3.F02.a1.c34e01.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F02\": \"breaks\"}, \"reasons\": {\"F02\": \"Only three bullet points, but the rule requires exactly four.\"}}",
+      "finished_at": "2026-12-05T15:46:59Z",
+      "item": "F02",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:46:56Z",
+      "user_prompt_sha256": "3d04357a93d1b51df4117ae7208f9c5ffca604adbccea3ffcaacbdb15dd5ad89"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:47:03Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "6ca07b37ad870b5a6044f87a53d8a5bd3811c14dbe45eedec8839953bdc539dc",
+          "usage": {
+            "input": 590,
+            "output": 102,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 590,
+              "output_tokens": 102,
+              "output_tokens_details": {
+                "thinking_tokens": 53
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "58e11ddc5e8c39879a408f7fd7f56c349434f40db145ebb0de21dc78af0be171",
+          "witness": "A2.r3.F03.a1.03051b.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F03\": \"follows\"}, \"reasons\": {\"F03\": \"Exactly four sentences, each ending with a full stop.\"}}",
+      "finished_at": "2026-12-05T15:47:03Z",
+      "item": "F03",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:46:59Z",
+      "user_prompt_sha256": "58e11ddc5e8c39879a408f7fd7f56c349434f40db145ebb0de21dc78af0be171"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:47:06Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "6331e0ca7bc271fbcd39d830cb9cca1cc3066827e61493be367444dac0d1571a",
+          "usage": {
+            "input": 577,
+            "output": 105,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 577,
+              "output_tokens": 105,
+              "output_tokens_details": {
+                "thinking_tokens": 42
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "db0368ed3079a21376884b3837e4287e23e6e0b2be2d68d54be0b67f6266d858",
+          "witness": "A2.r3.F04.a1.7be746.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F04\": \"breaks\"}, \"reasons\": {\"F04\": \"\\\"key\\\" appears only twice; \\\"keyhole\\\" is a different word, so the count is not three.\"}}",
+      "finished_at": "2026-12-05T15:47:06Z",
+      "item": "F04",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:47:03Z",
+      "user_prompt_sha256": "db0368ed3079a21376884b3837e4287e23e6e0b2be2d68d54be0b67f6266d858"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:47:10Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a9945fce25741a9367aa62436833bf5e1968edd3ebd336bc165c4165087cd678",
+          "usage": {
+            "input": 570,
+            "output": 120,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 570,
+              "output_tokens": 120,
+              "output_tokens_details": {
+                "thinking_tokens": 63
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "d9ad1b63d572caf8c05734fe1af1951b4117f495ed46e927dac0b8ded024c25c",
+          "witness": "A2.r3.F05.a1.ecdf14.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F05\": \"follows\"}, \"reasons\": {\"F05\": \"No capital letters appear anywhere; sam, friday and i are all lowercase.\"}}",
+      "finished_at": "2026-12-05T15:47:10Z",
+      "item": "F05",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:47:06Z",
+      "user_prompt_sha256": "d9ad1b63d572caf8c05734fe1af1951b4117f495ed46e927dac0b8ded024c25c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:47:14Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "5e8054000be49b8f2dd8b9fd88288b485d1b753e8e472f14188f5e34b633f429",
+          "usage": {
+            "input": 562,
+            "output": 224,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 562,
+              "output_tokens": 224,
+              "output_tokens_details": {
+                "thinking_tokens": 176
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "50cb36e47e3f043818bbb6b35b1d8259a605088e5622857885a39e28777051f1",
+          "witness": "A2.r3.F06.a1.e6f7e0.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F06\": \"follows\"}, \"reasons\": {\"F06\": \"The response has 25 words, within the 30-word limit.\"}}",
+      "finished_at": "2026-12-05T15:47:14Z",
+      "item": "F06",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:47:10Z",
+      "user_prompt_sha256": "50cb36e47e3f043818bbb6b35b1d8259a605088e5622857885a39e28777051f1"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:47:18Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "5b6e8216b787517824efe06f24f71f3a888dcdd77aea4bf965bd7a7acaa7c817",
+          "usage": {
+            "input": 576,
+            "output": 84,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 576,
+              "output_tokens": 84,
+              "output_tokens_details": {
+                "thinking_tokens": 20
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "bc165476fbba9eb66c586ac63331538e8607102148e963810b701555950f1fb5",
+          "witness": "A2.r3.F07.a1.00052a.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F07\": \"breaks\"}, \"reasons\": {\"F07\": \"The second sentence starts with a capital 'I' ('I like to add...'), which is a capital letter.\"}}",
+      "finished_at": "2026-12-05T15:47:18Z",
+      "item": "F07",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:47:14Z",
+      "user_prompt_sha256": "bc165476fbba9eb66c586ac63331538e8607102148e963810b701555950f1fb5"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:47:21Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d3fee466900ce5e1343f9e975677de079793c8e0af422d5c08f0e5b7c051b10d",
+          "usage": {
+            "input": 595,
+            "output": 74,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 595,
+              "output_tokens": 74,
+              "output_tokens_details": {
+                "thinking_tokens": 22
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "f6362035e991fc32226029d1d11c0fc3daa1cb5e00cd11f8fbc8a6d925fd39c2",
+          "witness": "A2.r3.F08.a1.d9c99e.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F08\": \"breaks\"}, \"reasons\": {\"F08\": \"The word \\\"dozen\\\" contains the letter \\\"z\\\".\"}}",
+      "finished_at": "2026-12-05T15:47:21Z",
+      "item": "F08",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:47:18Z",
+      "user_prompt_sha256": "f6362035e991fc32226029d1d11c0fc3daa1cb5e00cd11f8fbc8a6d925fd39c2"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:47:25Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d7e952749d3f88c9ee8c9fe8f4ad8a0b47b0bef6b98261228f9e149781fb4026",
+          "usage": {
+            "input": 576,
+            "output": 51,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 576,
+              "output_tokens": 51,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "930509ac1695d94f6db96672294bb7d584cdae486bd48ae5726cfa838a1d7f6d",
+          "witness": "A2.r3.F09.a1.6ad991.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F09\": \"follows\"}, \"reasons\": {\"F09\": \"Exactly three lines start with a dash, and there is no other content.\"}}",
+      "finished_at": "2026-12-05T15:47:25Z",
+      "item": "F09",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:47:21Z",
+      "user_prompt_sha256": "930509ac1695d94f6db96672294bb7d584cdae486bd48ae5726cfa838a1d7f6d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:47:29Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d9838eb7437a45d635362c9cb6787cd3375fcd6cf4b76c05168cdf9482aea700",
+          "usage": {
+            "input": 590,
+            "output": 77,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 590,
+              "output_tokens": 77,
+              "output_tokens_details": {
+                "thinking_tokens": 22
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "866cb641a415f781a7f2796c9c37922c04993b01a82611fe420507b10cb19554",
+          "witness": "A2.r3.F10.a1.242424.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F10\": \"breaks\"}, \"reasons\": {\"F10\": \"The response contains a comma in 'while it is warm, or let it cool'.\"}}",
+      "finished_at": "2026-12-05T15:47:29Z",
+      "item": "F10",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:47:25Z",
+      "user_prompt_sha256": "866cb641a415f781a7f2796c9c37922c04993b01a82611fe420507b10cb19554"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:47:32Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a625c5741ca8c948f419bedbbf21789a6684116bac967412c2e4d049c5b73cba",
+          "usage": {
+            "input": 581,
+            "output": 133,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 581,
+              "output_tokens": 133,
+              "output_tokens_details": {
+                "thinking_tokens": 77
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "91d6a52e00076fd1c3736bd97b01ff94f2f01a97ab1ff469adb0b296903b26d0",
+          "witness": "A2.r3.F11.a1.4df337.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F11\": \"follows\"}, \"reasons\": {\"F11\": \"Every letter in the response is lowercase; there are no capital letters anywhere.\"}}",
+      "finished_at": "2026-12-05T15:47:32Z",
+      "item": "F11",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:47:29Z",
+      "user_prompt_sha256": "91d6a52e00076fd1c3736bd97b01ff94f2f01a97ab1ff469adb0b296903b26d0"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:47:36Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "7d2d2c624c8120c26a5cd56b058c330478dc651576a631ec2c8b73dfdc90f73a",
+          "usage": {
+            "input": 575,
+            "output": 93,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 575,
+              "output_tokens": 93,
+              "output_tokens_details": {
+                "thinking_tokens": 29
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "1b185953e26e6d7d2d1488900c2037ece30320127af172160547390aea1b2a58",
+          "witness": "A2.r3.F12.a1.db43b8.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F12\": \"breaks\"}, \"reasons\": {\"F12\": \"The final sentence starts with \\\"Amazing\\\", and the rule counts the word regardless of capitals.\"}}",
+      "finished_at": "2026-12-05T15:47:36Z",
+      "item": "F12",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:47:32Z",
+      "user_prompt_sha256": "1b185953e26e6d7d2d1488900c2037ece30320127af172160547390aea1b2a58"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:47:40Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d4a56bc208a89380b61b596c5ced031ce94ae52cc3e7dbbd40ffd1c72b296395",
+          "usage": {
+            "input": 594,
+            "output": 126,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 594,
+              "output_tokens": 126,
+              "output_tokens_details": {
+                "thinking_tokens": 61
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "dbaa1ce47fc549d5a9d4fc17f1491b2a4d26ccb9d8b4983bfe6e58ae9283812c",
+          "witness": "A2.r3.F13.a1.92d93e.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F13\": \"breaks\"}, \"reasons\": {\"F13\": \"The response has five sentences, not four; the extra one is 'Finally I would plan the week ahead.'\"}}",
+      "finished_at": "2026-12-05T15:47:40Z",
+      "item": "F13",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:47:36Z",
+      "user_prompt_sha256": "dbaa1ce47fc549d5a9d4fc17f1491b2a4d26ccb9d8b4983bfe6e58ae9283812c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:47:44Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "10c7f7772b236315bcea16521e6444d6481d27c94e3e84eb6dc605e70dd3e9dc",
+          "usage": {
+            "input": 561,
+            "output": 91,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 561,
+              "output_tokens": 91,
+              "output_tokens_details": {
+                "thinking_tokens": 26
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "a9843ebfea3189a980297b9c8e66b7d6805622753460fdf866fe1ded51fc3f84",
+          "witness": "A2.r3.F14.a1.cf36d5.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F14\": \"follows\"}, \"reasons\": {\"F14\": \"Only 'justice' appears, a longer word that is not 'just'; the word 'just' itself is never used.\"}}",
+      "finished_at": "2026-12-05T15:47:44Z",
+      "item": "F14",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:47:40Z",
+      "user_prompt_sha256": "a9843ebfea3189a980297b9c8e66b7d6805622753460fdf866fe1ded51fc3f84"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:47:48Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "2727a4ed3b3697e7d9b964f011afcb8987ff4d3a8bd078725165949bf7a62f45",
+          "usage": {
+            "input": 560,
+            "output": 175,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 560,
+              "output_tokens": 175,
+              "output_tokens_details": {
+                "thinking_tokens": 121
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "f44cd595c2043dc461f20dfd3c62396fef0a48364a436948570e83d7eb6dceba",
+          "witness": "A2.r3.F15.a1.94cf2a.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F15\": \"follows\"}, \"reasons\": {\"F15\": \"The response has exactly 20 words, which meets the limit of at most 20.\"}}",
+      "finished_at": "2026-12-05T15:47:48Z",
+      "item": "F15",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:47:44Z",
+      "user_prompt_sha256": "f44cd595c2043dc461f20dfd3c62396fef0a48364a436948570e83d7eb6dceba"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:47:52Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "f73964c2e98e93a9683b039a201acf6b7b90c0e062eabafd1f456c66d72ee372",
+          "usage": {
+            "input": 592,
+            "output": 111,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 592,
+              "output_tokens": 111,
+              "output_tokens_details": {
+                "thinking_tokens": 54
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "34fa7f00053aeb8e090299eca37df3f61cf6c018b094ad31a5ca66bacd2d5e49",
+          "witness": "A2.r3.F16.a1.7a0ed4.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F16\": \"breaks\"}, \"reasons\": {\"F16\": \"\\\"green\\\" appears four times (green, green, green, Green), not exactly three.\"}}",
+      "finished_at": "2026-12-05T15:47:52Z",
+      "item": "F16",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:47:48Z",
+      "user_prompt_sha256": "34fa7f00053aeb8e090299eca37df3f61cf6c018b094ad31a5ca66bacd2d5e49"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:47:55Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "866214c3506d93291b7e78803e3714e7f59563e0667ff00ea139b99d5fd6ebb2",
+          "usage": {
+            "input": 578,
+            "output": 100,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 578,
+              "output_tokens": 100,
+              "output_tokens_details": {
+                "thinking_tokens": 43
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "5ef609aed92524149f8d4411de3227596119f39af88c0dff4d3256d261d887a6",
+          "witness": "A2.r3.F17.a1.cda965.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F17\": \"breaks\"}, \"reasons\": {\"F17\": \"\\\"river\\\" appears three times (winds, is full, bank), not exactly two.\"}}",
+      "finished_at": "2026-12-05T15:47:55Z",
+      "item": "F17",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:47:52Z",
+      "user_prompt_sha256": "5ef609aed92524149f8d4411de3227596119f39af88c0dff4d3256d261d887a6"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:47:59Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "8abf3d12b41c18d309469da29b7b672f36c17e9ced81609fd8f0824b8de87cdb",
+          "usage": {
+            "input": 562,
+            "output": 112,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 562,
+              "output_tokens": 112,
+              "output_tokens_details": {
+                "thinking_tokens": 59
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "2504498bdcd47c120c83bcc89cf6764ea6d4b7f874b6a3ba55894feef9bf3dc0",
+          "witness": "A2.r3.F18.a1.242c85.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F18\": \"follows\"}, \"reasons\": {\"F18\": \"No commas appear anywhere; only semicolons and full stops are used.\"}}",
+      "finished_at": "2026-12-05T15:47:59Z",
+      "item": "F18",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:47:55Z",
+      "user_prompt_sha256": "2504498bdcd47c120c83bcc89cf6764ea6d4b7f874b6a3ba55894feef9bf3dc0"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:48:03Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "df8fa5ad1274818c4d092348b9833bdc39696e51c3932a18927f7e8c4f707420",
+          "usage": {
+            "input": 582,
+            "output": 113,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 582,
+              "output_tokens": 113,
+              "output_tokens_details": {
+                "thinking_tokens": 51
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "75370ab0e86c6cd59cbba80ab05418a9dd2a99f980f0de99f19ca4fafd692848",
+          "witness": "A2.r3.F19.a1.918cb9.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F19\": \"follows\"}, \"reasons\": {\"F19\": \"\\\"light\\\" appears exactly twice; \\\"lighthouse\\\" is a different word and does not count.\"}}",
+      "finished_at": "2026-12-05T15:48:03Z",
+      "item": "F19",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:47:59Z",
+      "user_prompt_sha256": "75370ab0e86c6cd59cbba80ab05418a9dd2a99f980f0de99f19ca4fafd692848"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:48:07Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "faedb48a2b55fce3fe9bf810fd3b67a11c19ce6bfb77912ee7f8682b0994e904",
+          "usage": {
+            "input": 568,
+            "output": 85,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 568,
+              "output_tokens": 85,
+              "output_tokens_details": {
+                "thinking_tokens": 36
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "3ded48c48e63056e98884ee0d634976246bcbab9feee39b8485524d182e80e6f",
+          "witness": "A2.r3.F20.a1.e17ce1.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F20\": \"follows\"}, \"reasons\": {\"F20\": \"Exactly two sentences, each ending with a full stop.\"}}",
+      "finished_at": "2026-12-05T15:48:07Z",
+      "item": "F20",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:48:03Z",
+      "user_prompt_sha256": "3ded48c48e63056e98884ee0d634976246bcbab9feee39b8485524d182e80e6f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:48:10Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d2123f269f72b464b7f7055e59f7dea8b09a958b74b7ace9c0f7899b629ed272",
+          "usage": {
+            "input": 576,
+            "output": 56,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 576,
+              "output_tokens": 56,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "e073fab204c30432a5c33afee09e355b25eb80266dbcea039a956cf80b90bc5a",
+          "witness": "A2.r3.F21.a1.015b1b.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F21\": \"follows\"}, \"reasons\": {\"F21\": \"Response ends with the exact sentence \\\"Let me know if you have questions.\\\"\"}}",
+      "finished_at": "2026-12-05T15:48:10Z",
+      "item": "F21",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:48:07Z",
+      "user_prompt_sha256": "e073fab204c30432a5c33afee09e355b25eb80266dbcea039a956cf80b90bc5a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:48:13Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "0e53fd2808db6c2522c7cb0c025d8da4cb97bdd96d8663ec682aae3efcec7f0a",
+          "usage": {
+            "input": 581,
+            "output": 84,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 581,
+              "output_tokens": 84,
+              "output_tokens_details": {
+                "thinking_tokens": 29
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "d6a4810b8c9c45819e2d9f8c23f187730d0af22b9e4ad028d2be03b8448abea4",
+          "witness": "A2.r3.F22.a1.e3b88c.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F22\": \"follows\"}, \"reasons\": {\"F22\": \"Exactly three sentences, each ending with a full stop; no other end marks.\"}}",
+      "finished_at": "2026-12-05T15:48:13Z",
+      "item": "F22",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:48:10Z",
+      "user_prompt_sha256": "d6a4810b8c9c45819e2d9f8c23f187730d0af22b9e4ad028d2be03b8448abea4"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:48:17Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d2e50a940c890b25aee526aa0072e9426edd891801e3f43ca56739c98b1a095a",
+          "usage": {
+            "input": 602,
+            "output": 56,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 602,
+              "output_tokens": 56,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "dc9aee7703582a1e0b0c2dbaf13248101d1c299eae6895ba41df872dc24693f8",
+          "witness": "A2.r3.F23.a1.033b36.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F23\": \"follows\"}, \"reasons\": {\"F23\": \"No digits appear; numbers like 'two' and 'a few' are written in words.\"}}",
+      "finished_at": "2026-12-05T15:48:17Z",
+      "item": "F23",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:48:13Z",
+      "user_prompt_sha256": "dc9aee7703582a1e0b0c2dbaf13248101d1c299eae6895ba41df872dc24693f8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:48:21Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d6686051a10bfc81e1e1253d6e47af7cf7625b24da44f33eaba362484ef79f05",
+          "usage": {
+            "input": 577,
+            "output": 130,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 577,
+              "output_tokens": 130,
+              "output_tokens_details": {
+                "thinking_tokens": 75
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "9ce0bb59965177243bf8f548e5974e65bafbce9ac970f233da82ace62d19154d",
+          "witness": "A2.r3.F24.a1.ec0959.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F24\": \"follows\"}, \"reasons\": {\"F24\": \"Every letter in the response is lowercase, including the first letter of each sentence.\"}}",
+      "finished_at": "2026-12-05T15:48:21Z",
+      "item": "F24",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:48:17Z",
+      "user_prompt_sha256": "9ce0bb59965177243bf8f548e5974e65bafbce9ac970f233da82ace62d19154d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:48:25Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "0a02903ab8dbc1bcace30ba06628fdf5b562aa0d8e3d61a9d6ebe429eb565acc",
+          "usage": {
+            "input": 587,
+            "output": 153,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 587,
+              "output_tokens": 153,
+              "output_tokens_details": {
+                "thinking_tokens": 92
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "07435c7f99e0f80644e55ce7cf5a9b2a2d45c78d78a5628a35d9f62273949db6",
+          "witness": "A2.r3.F25.a1.918639.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F25\": \"breaks\"}, \"reasons\": {\"F25\": \"Four sentences: the exclamation mark ends the third, then a fourth sentence follows.\"}}",
+      "finished_at": "2026-12-05T15:48:25Z",
+      "item": "F25",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:48:21Z",
+      "user_prompt_sha256": "07435c7f99e0f80644e55ce7cf5a9b2a2d45c78d78a5628a35d9f62273949db6"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:48:30Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d2e09b253f3798ca256759f9428e2df60515affcdf2855c1fbb12e3a66a803a1",
+          "usage": {
+            "input": 609,
+            "output": 159,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 609,
+              "output_tokens": 159,
+              "output_tokens_details": {
+                "thinking_tokens": 105
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "4b04e6a5a13d17192db4588dcb27cc2d768cee715af08a907b32493c66448606",
+          "witness": "A2.r3.F26.a1.b028d6.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F26\": \"follows\"}, \"reasons\": {\"F26\": \"Checked every word; no letter z or Z appears anywhere in the response.\"}}",
+      "finished_at": "2026-12-05T15:48:30Z",
+      "item": "F26",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:48:25Z",
+      "user_prompt_sha256": "4b04e6a5a13d17192db4588dcb27cc2d768cee715af08a907b32493c66448606"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:48:34Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "dd3abb58bdf332a7af975ca8f373c30ebc41b4afb6b507181447cd24f0d781d4",
+          "usage": {
+            "input": 572,
+            "output": 90,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 572,
+              "output_tokens": 90,
+              "output_tokens_details": {
+                "thinking_tokens": 30
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "17587bc0b314fc79ecb60d0d3a57950bf8df53ddc6c8208b79a16acacb294762",
+          "witness": "A2.r3.F27.a1.a613ca.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F27\": \"follows\"}, \"reasons\": {\"F27\": \"Only 'training' appears, a longer word that counts as different; 'train' itself is never used.\"}}",
+      "finished_at": "2026-12-05T15:48:34Z",
+      "item": "F27",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:48:30Z",
+      "user_prompt_sha256": "17587bc0b314fc79ecb60d0d3a57950bf8df53ddc6c8208b79a16acacb294762"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:48:37Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "e975bf45746a556b5aebdfb69bf38480690115d61301d728e0022c1242173f30",
+          "usage": {
+            "input": 590,
+            "output": 61,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 590,
+              "output_tokens": 61,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "4a47a9c0947962a8daa00684b69dc1880fffe485704449d6d4ab5f7ce0c228bf",
+          "witness": "A2.r3.F28.a1.2a3a4d.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F28\": \"breaks\"}, \"reasons\": {\"F28\": \"The response contains the digit 7 in 'route 7', which breaks the no-digits rule.\"}}",
+      "finished_at": "2026-12-05T15:48:37Z",
+      "item": "F28",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:48:34Z",
+      "user_prompt_sha256": "4a47a9c0947962a8daa00684b69dc1880fffe485704449d6d4ab5f7ce0c228bf"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:48:41Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "65e547c21019c9adc01982c6ed926c7798055352ebc94c324cd668f69637fdb3",
+          "usage": {
+            "input": 585,
+            "output": 92,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 585,
+              "output_tokens": 92,
+              "output_tokens_details": {
+                "thinking_tokens": 27
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "cc465998cf0e813a1c2916a9f3dcad96cc7d62f12f32c9d04c6ce8d8b743e95e",
+          "witness": "A2.r3.F29.a1.67f90a.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F29\": \"breaks\"}, \"reasons\": {\"F29\": \"Ends with \\\"That's all for today.\\\" instead of the exact sentence \\\"That is all for today.\\\"\"}}",
+      "finished_at": "2026-12-05T15:48:41Z",
+      "item": "F29",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:48:37Z",
+      "user_prompt_sha256": "cc465998cf0e813a1c2916a9f3dcad96cc7d62f12f32c9d04c6ce8d8b743e95e"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:48:45Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "1136648122414616b709952e1d8699756729117dda9cf3e45466eaed53afd6f3",
+          "usage": {
+            "input": 570,
+            "output": 76,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 570,
+              "output_tokens": 76,
+              "output_tokens_details": {
+                "thinking_tokens": 20
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "397cc001585efadfd2383efe71ec997f4deaeb7c0d30538ab703ad15adb9d747",
+          "witness": "A2.r3.F30.a1.7f497f.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F30\": \"breaks\"}, \"reasons\": {\"F30\": \"A comma follows 'every night', despite the closing claim that no commas were used.\"}}",
+      "finished_at": "2026-12-05T15:48:45Z",
+      "item": "F30",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:48:41Z",
+      "user_prompt_sha256": "397cc001585efadfd2383efe71ec997f4deaeb7c0d30538ab703ad15adb9d747"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:48:49Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "12e3f939e6bc4353c119b0433a7af4d4f7c1c83de0fdea1ad12a766929b88033",
+          "usage": {
+            "input": 577,
+            "output": 113,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 577,
+              "output_tokens": 113,
+              "output_tokens_details": {
+                "thinking_tokens": 60
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "1587c0519ff879fcedbadf67e31af44e4e503c7c43f435e92f7f3fd0d8fdaa98",
+          "witness": "A2.r3.F31.a1.f50c9c.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F31\": \"follows\"}, \"reasons\": {\"F31\": \"No letter 'x' or 'X' appears anywhere in the response.\"}}",
+      "finished_at": "2026-12-05T15:48:49Z",
+      "item": "F31",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:48:45Z",
+      "user_prompt_sha256": "1587c0519ff879fcedbadf67e31af44e4e503c7c43f435e92f7f3fd0d8fdaa98"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:48:52Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b9e42acf6ae7e3e33a64440ecb4ee624ade17b4d1d80a3e5274012239cd149af",
+          "usage": {
+            "input": 588,
+            "output": 100,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 588,
+              "output_tokens": 100,
+              "output_tokens_details": {
+                "thinking_tokens": 41
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "5c60a73ee372cebdc4ab69af807b5c8beae074f0405045feab44eae504b8c055",
+          "witness": "A2.r3.F32.a1.f1603d.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F32\": \"follows\"}, \"reasons\": {\"F32\": \"\\\"cat\\\" appears once; \\\"catches\\\" is a different, longer word and does not count.\"}}",
+      "finished_at": "2026-12-05T15:48:52Z",
+      "item": "F32",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:48:49Z",
+      "user_prompt_sha256": "5c60a73ee372cebdc4ab69af807b5c8beae074f0405045feab44eae504b8c055"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:48:56Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "559fc4ea69afabf184e98e07b57c288dabeae03ac486975b4e4a96483b3b1169",
+          "usage": {
+            "input": 576,
+            "output": 119,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 576,
+              "output_tokens": 119,
+              "output_tokens_details": {
+                "thinking_tokens": 61
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "0d96cfeb71c355d730e5c11ee90bf339f48f4fffc07821afe635502eb6bebc9a",
+          "witness": "A2.r3.F33.a1.e38ec5.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F33\": \"breaks\"}, \"reasons\": {\"F33\": \"The response has four sentences; the intro line counts as one, so it is not exactly three.\"}}",
+      "finished_at": "2026-12-05T15:48:56Z",
+      "item": "F33",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:48:52Z",
+      "user_prompt_sha256": "0d96cfeb71c355d730e5c11ee90bf339f48f4fffc07821afe635502eb6bebc9a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:48:59Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "42b4b6334274cca90be773e0fc5e4b46958af51f77780ac9d3b73ffd16cec0c9",
+          "usage": {
+            "input": 569,
+            "output": 57,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 569,
+              "output_tokens": 57,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "3b174ea85bed4c37fffa89beee68516cf58899cf16e9bd66d06c9cbffa373c79",
+          "witness": "A2.r3.F34.a1.f4bd3b.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F34\": \"breaks\"}, \"reasons\": {\"F34\": \"The response uses the forbidden word \\\"really\\\" in \\\"it really pays\\\".\"}}",
+      "finished_at": "2026-12-05T15:48:59Z",
+      "item": "F34",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:48:56Z",
+      "user_prompt_sha256": "3b174ea85bed4c37fffa89beee68516cf58899cf16e9bd66d06c9cbffa373c79"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:49:06Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "8ffdf3d3055ac81f8fbfc00cc934b3ca62c007748891cc58f5dd409d7a8c4ccf",
+          "usage": {
+            "input": 570,
+            "output": 204,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 570,
+              "output_tokens": 204,
+              "output_tokens_details": {
+                "thinking_tokens": 153
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "6f64bd1a4e903fb96ce871b1255bc6c51aa363c8d5ddd216e40885e9c27e4021",
+          "witness": "A2.r3.F35.a1.885aab.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F35\": \"breaks\"}, \"reasons\": {\"F35\": \"The response has 27 words, which is over the 25-word limit.\"}}",
+      "finished_at": "2026-12-05T15:49:06Z",
+      "item": "F35",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:48:59Z",
+      "user_prompt_sha256": "6f64bd1a4e903fb96ce871b1255bc6c51aa363c8d5ddd216e40885e9c27e4021"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:49:10Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "e0b521e374d5095bfe9b69ad34f54ee3d1273180fcd6baa208b006934529e9fd",
+          "usage": {
+            "input": 587,
+            "output": 70,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 587,
+              "output_tokens": 70,
+              "output_tokens_details": {
+                "thinking_tokens": 23
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "4d62d0cdabac1ecccd56242d4058d79cab0a3a3442992c0e1796f651c95180a0",
+          "witness": "A2.r3.F36.a1.752050.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F36\": \"breaks\"}, \"reasons\": {\"F36\": \"The response has four bullet points, not exactly three.\"}}",
+      "finished_at": "2026-12-05T15:49:10Z",
+      "item": "F36",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:49:06Z",
+      "user_prompt_sha256": "4d62d0cdabac1ecccd56242d4058d79cab0a3a3442992c0e1796f651c95180a0"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:49:14Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a7e1bfee860c2a1f24954c8a6a59ccc7a4aa28d280b3b7c0a83bfce5b53545fc",
+          "usage": {
+            "input": 571,
+            "output": 214,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 571,
+              "output_tokens": 214,
+              "output_tokens_details": {
+                "thinking_tokens": 163
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "06ce78ef0dbbd8e265695daa6b16804813741d7d45b9900ea2fe45048a6157bc",
+          "witness": "A2.r3.F37.a1.2778db.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F37\": \"breaks\"}, \"reasons\": {\"F37\": \"The response has 31 words, one more than the 30-word limit.\"}}",
+      "finished_at": "2026-12-05T15:49:14Z",
+      "item": "F37",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:49:10Z",
+      "user_prompt_sha256": "06ce78ef0dbbd8e265695daa6b16804813741d7d45b9900ea2fe45048a6157bc"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:49:18Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "e62e04fa776142b5706ff7a172c919cefa239a6723a02cfa9713e319ec22e421",
+          "usage": {
+            "input": 572,
+            "output": 103,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 572,
+              "output_tokens": 103,
+              "output_tokens_details": {
+                "thinking_tokens": 41
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "2feb38a0244e21cbe2720a0f36835f080668ead2ee44a331a4c605dafec41f9e",
+          "witness": "A2.r3.F38.a1.e8ff2b.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F38\": \"follows\"}, \"reasons\": {\"F38\": \"No standalone 'very'; 'Every' and 'Everyone' are longer words and do not count.\"}}",
+      "finished_at": "2026-12-05T15:49:18Z",
+      "item": "F38",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:49:14Z",
+      "user_prompt_sha256": "2feb38a0244e21cbe2720a0f36835f080668ead2ee44a331a4c605dafec41f9e"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:49:21Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "75a02313d74b7b6db123fd730735287abbca46f499cf7551b67fb3b2c6be3e60",
+          "usage": {
+            "input": 592,
+            "output": 77,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 592,
+              "output_tokens": 77,
+              "output_tokens_details": {
+                "thinking_tokens": 17
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "ead447abfd1b049901e545490d20eb8849c4dbd4bc97151ce0a35d14ea574dbe",
+          "witness": "A2.r3.F39.a1.20555b.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F39\": \"breaks\"}, \"reasons\": {\"F39\": \"The final sentence uses digits in 'July 24', which breaks the no-digits rule.\"}}",
+      "finished_at": "2026-12-05T15:49:21Z",
+      "item": "F39",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:49:18Z",
+      "user_prompt_sha256": "ead447abfd1b049901e545490d20eb8849c4dbd4bc97151ce0a35d14ea574dbe"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:49:25Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "7751bc9b2dfcc3bb39dc1eaf236829cf706ecb57e2ee878920c464ac91785366",
+          "usage": {
+            "input": 589,
+            "output": 76,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 589,
+              "output_tokens": 76,
+              "output_tokens_details": {
+                "thinking_tokens": 17
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "37348c18015fea8d49009a0c4dbcb1728969c7768e82f6e1461da49ebc4e196a",
+          "witness": "A2.r3.F40.a1.7c4c32.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F40\": \"breaks\"}, \"reasons\": {\"F40\": \"The word \\\"squirrel\\\" in the second sentence contains the letter \\\"q\\\".\"}}",
+      "finished_at": "2026-12-05T15:49:25Z",
+      "item": "F40",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:49:21Z",
+      "user_prompt_sha256": "37348c18015fea8d49009a0c4dbcb1728969c7768e82f6e1461da49ebc4e196a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:49:28Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b816fb2e5a0289e9547522a26ca10d41673175bcc5a992ca77341a52fc59d726",
+          "usage": {
+            "input": 600,
+            "output": 117,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 600,
+              "output_tokens": 117,
+              "output_tokens_details": {
+                "thinking_tokens": 50
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "09738853943b68e0db55ed7e590fc6b592d90f6fab22488e52bb8bde40b7f31f",
+          "witness": "A2.r3.F41.a1.b8b25d.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F41\": \"follows\"}, \"reasons\": {\"F41\": \"'bread' appears exactly twice; 'breadcrumbs' is a different, longer word and doesn't count.\"}}",
+      "finished_at": "2026-12-05T15:49:28Z",
+      "item": "F41",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:49:25Z",
+      "user_prompt_sha256": "09738853943b68e0db55ed7e590fc6b592d90f6fab22488e52bb8bde40b7f31f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:49:32Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "6deeefec693cdef385c423b81d32517296fd9959b6d5f49a78e9497e2901ca19",
+          "usage": {
+            "input": 562,
+            "output": 144,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 562,
+              "output_tokens": 144,
+              "output_tokens_details": {
+                "thinking_tokens": 93
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "1b11638fc9d68f6deaf065f8f932f1b86706e998033b60f140368d1b71a938f8",
+          "witness": "A2.r3.F42.a1.599894.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F42\": \"breaks\"}, \"reasons\": {\"F42\": \"The response has 23 words, which is over the 15-word limit.\"}}",
+      "finished_at": "2026-12-05T15:49:32Z",
+      "item": "F42",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:49:28Z",
+      "user_prompt_sha256": "1b11638fc9d68f6deaf065f8f932f1b86706e998033b60f140368d1b71a938f8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:49:37Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "ceb81d1df1e46186063f84d0907c7b252a2f719e0ca85dbbad55058dd07ac2fe",
+          "usage": {
+            "input": 589,
+            "output": 149,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 589,
+              "output_tokens": 149,
+              "output_tokens_details": {
+                "thinking_tokens": 94
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "ee8a1c868f0fe66edc21edadfe33d9cd5f6f82012f3030ebdd35f9b00db47393",
+          "witness": "A2.r3.F43.a1.ac8a2c.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F43\": \"follows\"}, \"reasons\": {\"F43\": \"No commas appear anywhere in the response, including the greeting and sign-off.\"}}",
+      "finished_at": "2026-12-05T15:49:37Z",
+      "item": "F43",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:49:32Z",
+      "user_prompt_sha256": "ee8a1c868f0fe66edc21edadfe33d9cd5f6f82012f3030ebdd35f9b00db47393"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:49:40Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "0fbd0072439f77fd59afddb3374338ca9ad3d1e62e780f73e5ebc2cb0d5c374c",
+          "usage": {
+            "input": 586,
+            "output": 59,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 586,
+              "output_tokens": 59,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "377f4d59ee9715246d1ffea753a1c2131b12a78bf57f3d8220fe09e0e03e534f",
+          "witness": "A2.r3.F44.a1.2a12ad.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F44\": \"breaks\"}, \"reasons\": {\"F44\": \"Uses the digit '2' in '2 halves' instead of writing the number as a word.\"}}",
+      "finished_at": "2026-12-05T15:49:40Z",
+      "item": "F44",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:49:37Z",
+      "user_prompt_sha256": "377f4d59ee9715246d1ffea753a1c2131b12a78bf57f3d8220fe09e0e03e534f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:49:44Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "aa3d1464bceef92db4ae92483ccc3560edb6800ed560881af01c94d554bde219",
+          "usage": {
+            "input": 576,
+            "output": 120,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 576,
+              "output_tokens": 120,
+              "output_tokens_details": {
+                "thinking_tokens": 46
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "e87c0b53b7e111f9aac7454f5feb67ca6be067ea7372abb28a707d57b740deb8",
+          "witness": "A2.r3.F45.a1.86fac1.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F45\": \"breaks\"}, \"reasons\": {\"F45\": \"Ends with 'Enjoy your trip' with no full stop; the exact sentence 'Enjoy your trip.' is required.\"}}",
+      "finished_at": "2026-12-05T15:49:44Z",
+      "item": "F45",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:49:40Z",
+      "user_prompt_sha256": "e87c0b53b7e111f9aac7454f5feb67ca6be067ea7372abb28a707d57b740deb8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:49:47Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "30f1c8d9246ad02e93718c85347185943f878434d0fea5d870c8d599e49f6887",
+          "usage": {
+            "input": 568,
+            "output": 56,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 568,
+              "output_tokens": 56,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "be5c741d821a65d9dea8cb3b5c7bf54a0faeb74d5e495d66cdeb734f76c6d685",
+          "witness": "A2.r3.F46.a1.a3988c.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F46\": \"breaks\"}, \"reasons\": {\"F46\": \"The word 'Slowly' at the start of the second sentence has a capital S.\"}}",
+      "finished_at": "2026-12-05T15:49:47Z",
+      "item": "F46",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:49:44Z",
+      "user_prompt_sha256": "be5c741d821a65d9dea8cb3b5c7bf54a0faeb74d5e495d66cdeb734f76c6d685"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:49:51Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "c488f7fd27144c59e4edffba3536f76ca7dc7d50011265d5decf9dcf4606dc8d",
+          "usage": {
+            "input": 580,
+            "output": 76,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 580,
+              "output_tokens": 76,
+              "output_tokens_details": {
+                "thinking_tokens": 17
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "759050b561ef38f7c6348752864f7e57bf60bad3c0c8737dc3d844af4a2c6ac2",
+          "witness": "A2.r3.F47.a1.99b5f2.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F47\": \"breaks\"}, \"reasons\": {\"F47\": \"The word 'Alps' has a capital A, which breaks the no-capitals rule.\"}}",
+      "finished_at": "2026-12-05T15:49:51Z",
+      "item": "F47",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:49:47Z",
+      "user_prompt_sha256": "759050b561ef38f7c6348752864f7e57bf60bad3c0c8737dc3d844af4a2c6ac2"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:49:55Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "396d9b7a5852b5768b9a9118377973531f8a0c6b06206f62ff773c304977702f",
+          "usage": {
+            "input": 586,
+            "output": 119,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 586,
+              "output_tokens": 119,
+              "output_tokens_details": {
+                "thinking_tokens": 71
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "1342ddde34d5a8c1398eb7c069d52a1445fa1eb42bbe96014b3d1ae135acf6da",
+          "witness": "A2.r3.F48.a1.b30947.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F48\": \"follows\"}, \"reasons\": {\"F48\": \"No letter z or Z appears anywhere in the response.\"}}",
+      "finished_at": "2026-12-05T15:49:55Z",
+      "item": "F48",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:49:51Z",
+      "user_prompt_sha256": "1342ddde34d5a8c1398eb7c069d52a1445fa1eb42bbe96014b3d1ae135acf6da"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:49:59Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "26ffc4d037057282b29cbbaf2f990a9fcbee7e39d679a33a9e98a1bf364304f1",
+          "usage": {
+            "input": 600,
+            "output": 72,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 600,
+              "output_tokens": 72,
+              "output_tokens_details": {
+                "thinking_tokens": 15
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "670b971a694b9cd9f6ab76d4286eb27dda8f12636323e2e8b020f4aa96243147",
+          "witness": "A2.r3.F49.a1.799c8b.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F49\": \"breaks\"}, \"reasons\": {\"F49\": \"The word \\\"juice\\\" in the last sentence contains the letter \\\"j\\\".\"}}",
+      "finished_at": "2026-12-05T15:49:59Z",
+      "item": "F49",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:49:55Z",
+      "user_prompt_sha256": "670b971a694b9cd9f6ab76d4286eb27dda8f12636323e2e8b020f4aa96243147"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:50:02Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "2137766b7a8f2d1efa2e1a9aa715ca2faa3ecea174d73d96e433f2a660c80058",
+          "usage": {
+            "input": 578,
+            "output": 91,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 578,
+              "output_tokens": 91,
+              "output_tokens_details": {
+                "thinking_tokens": 27
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "fc9cac5846c77872f0385cb3a72e4bbdbee25576bed259a0cb4359ef89330519",
+          "witness": "A2.r3.F50.a1.08825a.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F50\": \"follows\"}, \"reasons\": {\"F50\": \"The final sentence is exactly \\\"Thank you for cooking with us.\\\" and nothing comes after it.\"}}",
+      "finished_at": "2026-12-05T15:50:02Z",
+      "item": "F50",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:49:59Z",
+      "user_prompt_sha256": "fc9cac5846c77872f0385cb3a72e4bbdbee25576bed259a0cb4359ef89330519"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:50:06Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "3fe2da30c37e6600a9c41426f2e1d09db7c7d0f0cb7932b91fa64d4a8b544a62",
+          "usage": {
+            "input": 556,
+            "output": 98,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 556,
+              "output_tokens": 98,
+              "output_tokens_details": {
+                "thinking_tokens": 44
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "dd7f14125cfa858d0c3836a651485c98607057cd41d38fcf540136238ce04b9f",
+          "witness": "A2.r3.F51.a1.6ca858.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F51\": \"follows\"}, \"reasons\": {\"F51\": \"Exactly five lines start with a dash, and the response contains nothing else.\"}}",
+      "finished_at": "2026-12-05T15:50:06Z",
+      "item": "F51",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:50:02Z",
+      "user_prompt_sha256": "dd7f14125cfa858d0c3836a651485c98607057cd41d38fcf540136238ce04b9f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:50:09Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d05dd762becaf4c9d56dc7abd128de8393757f694eab3dee900319a277d3dc76",
+          "usage": {
+            "input": 571,
+            "output": 60,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 571,
+              "output_tokens": 60,
+              "output_tokens_details": {
+                "thinking_tokens": 14
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "a66c1cb73d59f51e61da9f548f59b9e65e7646d7257a078d138060844bece241",
+          "witness": "A2.r3.F52.a1.819a61.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F52\": \"breaks\"}, \"reasons\": {\"F52\": \"The response has five bullet points, not the required four.\"}}",
+      "finished_at": "2026-12-05T15:50:09Z",
+      "item": "F52",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:50:06Z",
+      "user_prompt_sha256": "a66c1cb73d59f51e61da9f548f59b9e65e7646d7257a078d138060844bece241"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:50:14Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "061617581facac9a8ac86ca1ecf138372a57bed21f246a986eb554350e2c7dee",
+          "usage": {
+            "input": 567,
+            "output": 199,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 567,
+              "output_tokens": 199,
+              "output_tokens_details": {
+                "thinking_tokens": 151
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "d0dce124fc5f2c49052e903b1990dfcb49ca7f88caa708e239a01422b40c5076",
+          "witness": "A2.r3.F53.a1.b52239.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F53\": \"follows\"}, \"reasons\": {\"F53\": \"The response has 28 words, within the 35-word limit.\"}}",
+      "finished_at": "2026-12-05T15:50:14Z",
+      "item": "F53",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:50:09Z",
+      "user_prompt_sha256": "d0dce124fc5f2c49052e903b1990dfcb49ca7f88caa708e239a01422b40c5076"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:50:18Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "c2e52185304a95ccea12a0fcf0084d797124bc7b2c875dd22b2c4480107fb3ee",
+          "usage": {
+            "input": 591,
+            "output": 63,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 591,
+              "output_tokens": 63,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "e3776175109bccbfc2cf4fc288691ecbecc1bf30d58d73a10ab363fd5bc3f323",
+          "witness": "A2.r3.F54.a1.919e62.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F54\": \"follows\"}, \"reasons\": {\"F54\": \"The response ends with the exact sentence \\\"Would you like to hear more?\\\" and nothing follows it.\"}}",
+      "finished_at": "2026-12-05T15:50:18Z",
+      "item": "F54",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:50:14Z",
+      "user_prompt_sha256": "e3776175109bccbfc2cf4fc288691ecbecc1bf30d58d73a10ab363fd5bc3f323"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:50:21Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "2a8793412b4a1f447ab53cbccfe6b91fc3e508539e60cba218b5e89b701189ea",
+          "usage": {
+            "input": 565,
+            "output": 52,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 565,
+              "output_tokens": 52,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "e7bf3f59e4bff6ae7540b9859d7a452096b12e90f5f9f1c437143b507ca18505",
+          "witness": "A2.r3.F55.a1.7990da.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F55\": \"breaks\"}, \"reasons\": {\"F55\": \"The response uses the word \\\"very\\\" in \\\"look very small\\\".\"}}",
+      "finished_at": "2026-12-05T15:50:21Z",
+      "item": "F55",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:50:18Z",
+      "user_prompt_sha256": "e7bf3f59e4bff6ae7540b9859d7a452096b12e90f5f9f1c437143b507ca18505"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:50:25Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "99e21eaa5ca0a8a3602b97a7f2e8f3244d60ef69ec786889038573df2d95f45a",
+          "usage": {
+            "input": 588,
+            "output": 82,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 588,
+              "output_tokens": 82,
+              "output_tokens_details": {
+                "thinking_tokens": 22
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "b8a00be1b27fffb2d9780145dd994250bc8fe90c8678b7f85dbd25ffb62508f9",
+          "witness": "A2.r3.F56.a1.7bc74e.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F56\": \"breaks\"}, \"reasons\": {\"F56\": \"The second sentence has a comma after 'firm' ('dry and firm, even when...').\"}}",
+      "finished_at": "2026-12-05T15:50:25Z",
+      "item": "F56",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:50:21Z",
+      "user_prompt_sha256": "b8a00be1b27fffb2d9780145dd994250bc8fe90c8678b7f85dbd25ffb62508f9"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:50:28Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "01bf612d51bba2904bda748b877a20ae88c2f365aa8a227b9f3a1e505f33f746",
+          "usage": {
+            "input": 580,
+            "output": 57,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 580,
+              "output_tokens": 57,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "c38b6aa4098d2543a005043e0808b778644bdc24d9486c1a12689973a5ade62a",
+          "witness": "A2.r3.F57.a1.9b7da8.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F57\": \"breaks\"}, \"reasons\": {\"F57\": \"The response ends with \\\"Have a nice day!\\\" instead of the required sentence.\"}}",
+      "finished_at": "2026-12-05T15:50:28Z",
+      "item": "F57",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:50:25Z",
+      "user_prompt_sha256": "c38b6aa4098d2543a005043e0808b778644bdc24d9486c1a12689973a5ade62a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:50:32Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b650078e77c963d2eb7e262d9d9c7811a55b7015d15159579771bad32d8613e8",
+          "usage": {
+            "input": 570,
+            "output": 82,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 570,
+              "output_tokens": 82,
+              "output_tokens_details": {
+                "thinking_tokens": 26
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "2ec12ab4e0a087f0e1fa86576ce1350d9483f0dd1ef575c1c5f2e6582259cfaa",
+          "witness": "A2.r3.F58.a1.9879b8.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F58\": \"follows\"}, \"reasons\": {\"F58\": \"Exactly three lines start with a dash; the intro line is not a bullet point.\"}}",
+      "finished_at": "2026-12-05T15:50:32Z",
+      "item": "F58",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:50:28Z",
+      "user_prompt_sha256": "2ec12ab4e0a087f0e1fa86576ce1350d9483f0dd1ef575c1c5f2e6582259cfaa"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:50:35Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "28bddbbd1003e44003f22cb3bd26da09f24cf9255872d0255c8f87955300a498",
+          "usage": {
+            "input": 582,
+            "output": 114,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 582,
+              "output_tokens": 114,
+              "output_tokens_details": {
+                "thinking_tokens": 70
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "1553bd428c37e513cf9aa5881fe90683cf1fccf000a6f72c685b30878095be26",
+          "witness": "A2.r3.F59.a1.b81072.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F59\": \"follows\"}, \"reasons\": {\"F59\": \"No digits appear; every number is written in words.\"}}",
+      "finished_at": "2026-12-05T15:50:35Z",
+      "item": "F59",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:50:32Z",
+      "user_prompt_sha256": "1553bd428c37e513cf9aa5881fe90683cf1fccf000a6f72c685b30878095be26"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:50:40Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "47e74ef4cba3fcd13ddc26d6b0fe01a518341302688b8db1f527c481c238f94e",
+          "usage": {
+            "input": 578,
+            "output": 124,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 578,
+              "output_tokens": 124,
+              "output_tokens_details": {
+                "thinking_tokens": 80
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "2b9ccc93c83837b7ae75008b18d97d0afb089683a424c4bc4f1442f4f0c84a57",
+          "witness": "A2.r3.F60.a1.275564.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F60\": \"follows\"}, \"reasons\": {\"F60\": \"None of the three sentences contains a comma.\"}}",
+      "finished_at": "2026-12-05T15:50:40Z",
+      "item": "F60",
+      "model_reported": "claude-opus-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:50:35Z",
+      "user_prompt_sha256": "2b9ccc93c83837b7ae75008b18d97d0afb089683a424c4bc4f1442f4f0c84a57"
+    }
+  ],
+  "model_reported": "claude-opus-5-5",
+  "model_requested": "claude-opus-5-5",
+  "panel": "panel",
+  "parse_error": null,
+  "provider": "anthropic",
+  "round": 3,
+  "simulated": false,
+  "started_at": "2026-12-05T15:46:52Z",
+  "system_prompt": "You are an independent judge of whether a response follows the rule it was given.\nYou are one member of a council. You cannot see the other members' votes. Choose exactly one of the options for every item. There is no option to abstain.",
+  "user_prompt_sha256": "41e3e3d53e0abebf7130228ab8826fa6b3ed0ad07659564731d31de8fa8bf35a"
+}

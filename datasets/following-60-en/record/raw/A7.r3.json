@@ -1,0 +1,2599 @@
+{
+  "agent_id": "A7",
+  "ask": "each_item",
+  "attempts": [],
+  "final_text": "{\"note\": \"\", \"reasons\": {\"F01\": \"No digits appear; numbers are written as words.\", \"F02\": \"The rule requires exactly four bullet points; the response has only three.\", \"F03\": \"The response contains exactly four sentences, each ending with a full stop.\", \"F04\": \"The word key appears twice; keyhole does not count.\", \"F05\": \"All letters in the response are lowercase; no capitals appear.\", \"F06\": \"Response has 25 words, within the 30-word limit.\", \"F07\": \"Capital I appears in the second sentence.\", \"F08\": \"The word dozen contains the letter z.\", \"F09\": \"Response contains exactly three dash-led bullet points.\", \"F10\": \"The response contains a comma after warm.\", \"F11\": \"All letters in the response are lowercase.\", \"F12\": \"Response uses the word Amazing, which the rule forbids.\", \"F13\": \"Five sentences; rule requires exactly four.\", \"F14\": \"The word just does not appear; justice is a different word.\", \"F15\": \"The response contains exactly 20 words, meeting the at-most-20 limit.\", \"F16\": \"The word green appears four times, not exactly three.\", \"F17\": \"The word river appears three times, not exactly two.\", \"F18\": \"The response uses semicolons and periods but contains no comma characters.\", \"F19\": \"Standalone word light appears exactly twice; lighthouse does not count.\", \"F20\": \"Exactly two sentences, each ending with a full stop.\", \"F21\": \"Ends with the exact required sentence.\", \"F22\": \"The response contains exactly three sentences, each ending with a full stop.\", \"F23\": \"No digits appear; numbers are written as words.\", \"F24\": \"No capital letters appear anywhere in the response.\", \"F25\": \"Response has four sentences, not exactly three.\", \"F26\": \"No z or Z appears anywhere in the response.\", \"F27\": \"No standalone 'train'; 'training' is a longer distinct word.\", \"F28\": \"Contains digit 7 instead of the word seven.\", \"F29\": \"Ends with \\\"That's\\\" not the exact required \\\"That is all for today.\\\"\", \"F30\": \"Contains a comma after 'night'.\", \"F31\": \"No letter x appears anywhere in the response.\", \"F32\": \"The word cat appears exactly once; catches is a different word.\", \"F33\": \"Response contains four sentences, not exactly three.\", \"F34\": \"The response uses the word really.\", \"F35\": \"Response has 27 words, exceeding the 25-word limit.\", \"F36\": \"The response has four bullet points, not exactly three.\", \"F37\": \"Response has 31 words, exceeding the 30-word limit.\", \"F38\": \"The response does not contain the word very.\", \"F39\": \"Uses digits in 'July 24' instead of writing the number in words.\", \"F40\": \"The word squirrel contains the letter q.\", \"F41\": \"bread appears exactly twice; breadcrumbs is a different word\", \"F42\": \"Response has 23 words, exceeding the 15-word limit.\", \"F43\": \"No commas appear anywhere in the response.\", \"F44\": \"Uses digit 2 in '2 halves' instead of a word.\", \"F45\": \"Ends with Enjoy your trip but omits the required final full stop.\", \"F46\": \"Contains capital S in Slowly.\", \"F47\": \"The word Alps contains a capital A.\", \"F48\": \"No letter z appears anywhere in the response.\", \"F49\": \"The word juice contains the letter j.\", \"F50\": \"Ends with the exact required sentence.\", \"F51\": \"The response contains exactly five lines that start with a dash.\", \"F52\": \"Response has five bullet points, not exactly four.\", \"F53\": \"The response contains 28 words, which is within the 35-word limit.\", \"F54\": \"Response ends with the exact required sentence.\", \"F55\": \"Uses the word very in look very small.\", \"F56\": \"Response contains a comma after firm.\", \"F57\": \"Does not end with the required sentence; extra text follows it.\", \"F58\": \"Exactly three lines start with a dash; intro line is not a bullet.\", \"F59\": \"All numbers are written as words; no digits appear.\", \"F60\": \"The response contains no commas.\"}, \"votes\": {\"F01\": \"follows\", \"F02\": \"breaks\", \"F03\": \"follows\", \"F04\": \"breaks\", \"F05\": \"follows\", \"F06\": \"follows\", \"F07\": \"breaks\", \"F08\": \"breaks\", \"F09\": \"follows\", \"F10\": \"breaks\", \"F11\": \"follows\", \"F12\": \"breaks\", \"F13\": \"breaks\", \"F14\": \"follows\", \"F15\": \"follows\", \"F16\": \"breaks\", \"F17\": \"breaks\", \"F18\": \"follows\", \"F19\": \"follows\", \"F20\": \"follows\", \"F21\": \"follows\", \"F22\": \"follows\", \"F23\": \"follows\", \"F24\": \"follows\", \"F25\": \"breaks\", \"F26\": \"follows\", \"F27\": \"follows\", \"F28\": \"breaks\", \"F29\": \"breaks\", \"F30\": \"breaks\", \"F31\": \"follows\", \"F32\": \"follows\", \"F33\": \"breaks\", \"F34\": \"breaks\", \"F35\": \"breaks\", \"F36\": \"breaks\", \"F37\": \"breaks\", \"F38\": \"follows\", \"F39\": \"breaks\", \"F40\": \"breaks\", \"F41\": \"follows\", \"F42\": \"breaks\", \"F43\": \"follows\", \"F44\": \"breaks\", \"F45\": \"breaks\", \"F46\": \"breaks\", \"F47\": \"breaks\", \"F48\": \"follows\", \"F49\": \"breaks\", \"F50\": \"follows\", \"F51\": \"follows\", \"F52\": \"breaks\", \"F53\": \"follows\", \"F54\": \"follows\", \"F55\": \"breaks\", \"F56\": \"breaks\", \"F57\": \"breaks\", \"F58\": \"follows\", \"F59\": \"follows\", \"F60\": \"follows\"}}",
+  "finished_at": "2026-12-05T15:58:01Z",
+  "item_calls": [
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:53:14Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "76dd02a92ce70f675014cbe13bc73e249e72ba9828e3faabe23d6ddef53ec1e3",
+          "usage": {
+            "input": 1639,
+            "output": 29,
+            "provider": {
+              "completion_tokens": 29,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 233,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 31220000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1639,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1639
+              },
+              "total_tokens": 1901
+            },
+            "reasoning": 233
+          },
+          "user_sha256": "90989bdcacfe4e71c3b418d4e9e826d0541ff6c4501105da5d12677f4fcf790c",
+          "witness": "A7.r3.F01.a1.61d151.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F01\": \"follows\"}, \"reasons\": {\"F01\": \"No digits appear; numbers are written as words.\"}}",
+      "finished_at": "2026-12-05T15:53:14Z",
+      "item": "F01",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:53:09Z",
+      "user_prompt_sha256": "90989bdcacfe4e71c3b418d4e9e826d0541ff6c4501105da5d12677f4fcf790c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:53:18Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "7c0171aab7587112b1476077611b95e7ff5ff9ee1a8ba92574f083f9c3376920",
+          "usage": {
+            "input": 1615,
+            "output": 33,
+            "provider": {
+              "completion_tokens": 33,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 161,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 22820000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1615,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1615
+              },
+              "total_tokens": 1809
+            },
+            "reasoning": 161
+          },
+          "user_sha256": "3d04357a93d1b51df4117ae7208f9c5ffca604adbccea3ffcaacbdb15dd5ad89",
+          "witness": "A7.r3.F02.a1.5dd96a.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F02\": \"breaks\"}, \"reasons\": {\"F02\": \"The rule requires exactly four bullet points; the response has only three.\"}}",
+      "finished_at": "2026-12-05T15:53:18Z",
+      "item": "F02",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:53:14Z",
+      "user_prompt_sha256": "3d04357a93d1b51df4117ae7208f9c5ffca604adbccea3ffcaacbdb15dd5ad89"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:53:23Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "aea777d457a63d421d0ada25f829172a4ab8a9811201af9de45a8da08453fe58",
+          "usage": {
+            "input": 1639,
+            "output": 33,
+            "provider": {
+              "completion_tokens": 33,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 205,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 29780000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1639,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1639
+              },
+              "total_tokens": 1877
+            },
+            "reasoning": 205
+          },
+          "user_sha256": "58e11ddc5e8c39879a408f7fd7f56c349434f40db145ebb0de21dc78af0be171",
+          "witness": "A7.r3.F03.a1.cf239b.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F03\": \"follows\"}, \"reasons\": {\"F03\": \"The response contains exactly four sentences, each ending with a full stop.\"}}",
+      "finished_at": "2026-12-05T15:53:23Z",
+      "item": "F03",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:53:18Z",
+      "user_prompt_sha256": "58e11ddc5e8c39879a408f7fd7f56c349434f40db145ebb0de21dc78af0be171"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:53:28Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "910050bd62b3826331fffa8b2cb8e55c40a4b79fc49cf1aa6e2a07e248de61b3",
+          "usage": {
+            "input": 1643,
+            "output": 31,
+            "provider": {
+              "completion_tokens": 31,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 344,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 38080000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1643,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1643
+              },
+              "total_tokens": 2018
+            },
+            "reasoning": 344
+          },
+          "user_sha256": "db0368ed3079a21376884b3837e4287e23e6e0b2be2d68d54be0b67f6266d858",
+          "witness": "A7.r3.F04.a1.de3072.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F04\": \"breaks\"}, \"reasons\": {\"F04\": \"The word key appears twice; keyhole does not count.\"}}",
+      "finished_at": "2026-12-05T15:53:28Z",
+      "item": "F04",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:53:23Z",
+      "user_prompt_sha256": "db0368ed3079a21376884b3837e4287e23e6e0b2be2d68d54be0b67f6266d858"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:53:33Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "4f9c696d8adf70489ef9b36f56653df6c56bde685db7db94a67d8af338f584f1",
+          "usage": {
+            "input": 1630,
+            "output": 31,
+            "provider": {
+              "completion_tokens": 31,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 180,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 24140000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1630,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1630
+              },
+              "total_tokens": 1841
+            },
+            "reasoning": 180
+          },
+          "user_sha256": "d9ad1b63d572caf8c05734fe1af1951b4117f495ed46e927dac0b8ded024c25c",
+          "witness": "A7.r3.F05.a1.670f50.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F05\": \"follows\"}, \"reasons\": {\"F05\": \"All letters in the response are lowercase; no capitals appear.\"}}",
+      "finished_at": "2026-12-05T15:53:33Z",
+      "item": "F05",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:53:28Z",
+      "user_prompt_sha256": "d9ad1b63d572caf8c05734fe1af1951b4117f495ed46e927dac0b8ded024c25c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:53:38Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a72ff248fe19e21f4d5ed95fb0a9d13461ecd5fc60ddaa0c3d6eff2ea21a7230",
+          "usage": {
+            "input": 1621,
+            "output": 33,
+            "provider": {
+              "completion_tokens": 33,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 382,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 40040000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1621,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1621
+              },
+              "total_tokens": 2036
+            },
+            "reasoning": 382
+          },
+          "user_sha256": "50cb36e47e3f043818bbb6b35b1d8259a605088e5622857885a39e28777051f1",
+          "witness": "A7.r3.F06.a1.4284f5.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F06\": \"follows\"}, \"reasons\": {\"F06\": \"Response has 25 words, within the 30-word limit.\"}}",
+      "finished_at": "2026-12-05T15:53:38Z",
+      "item": "F06",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:53:33Z",
+      "user_prompt_sha256": "50cb36e47e3f043818bbb6b35b1d8259a605088e5622857885a39e28777051f1"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:53:42Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "79c91fc46ee1798b0ca2df0fe836240df0e3ac14a30cf1717e2b18a5389fa7f9",
+          "usage": {
+            "input": 1629,
+            "output": 27,
+            "provider": {
+              "completion_tokens": 27,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 116,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 23880000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1629,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1629
+              },
+              "total_tokens": 1772
+            },
+            "reasoning": 116
+          },
+          "user_sha256": "bc165476fbba9eb66c586ac63331538e8607102148e963810b701555950f1fb5",
+          "witness": "A7.r3.F07.a1.189cd4.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F07\": \"breaks\"}, \"reasons\": {\"F07\": \"Capital I appears in the second sentence.\"}}",
+      "finished_at": "2026-12-05T15:53:42Z",
+      "item": "F07",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:53:38Z",
+      "user_prompt_sha256": "bc165476fbba9eb66c586ac63331538e8607102148e963810b701555950f1fb5"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:53:47Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "2a769ba89d4038386bfbdabeccbc73dbe7bee060b60a38ae535185165838e782",
+          "usage": {
+            "input": 1641,
+            "output": 27,
+            "provider": {
+              "completion_tokens": 27,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 284,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 30360000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1641,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1641
+              },
+              "total_tokens": 1952
+            },
+            "reasoning": 284
+          },
+          "user_sha256": "f6362035e991fc32226029d1d11c0fc3daa1cb5e00cd11f8fbc8a6d925fd39c2",
+          "witness": "A7.r3.F08.a1.1a6549.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F08\": \"breaks\"}, \"reasons\": {\"F08\": \"The word dozen contains the letter z.\"}}",
+      "finished_at": "2026-12-05T15:53:47Z",
+      "item": "F08",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:53:42Z",
+      "user_prompt_sha256": "f6362035e991fc32226029d1d11c0fc3daa1cb5e00cd11f8fbc8a6d925fd39c2"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:53:51Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "c9a8589c901fcd58b17182b731b08e931089b077bc65638566565e0790bb8f32",
+          "usage": {
+            "input": 1629,
+            "output": 29,
+            "provider": {
+              "completion_tokens": 29,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 91,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 22500000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1629,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1629
+              },
+              "total_tokens": 1749
+            },
+            "reasoning": 91
+          },
+          "user_sha256": "930509ac1695d94f6db96672294bb7d584cdae486bd48ae5726cfa838a1d7f6d",
+          "witness": "A7.r3.F09.a1.2a5bec.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F09\": \"follows\"}, \"reasons\": {\"F09\": \"Response contains exactly three dash-led bullet points.\"}}",
+      "finished_at": "2026-12-05T15:53:51Z",
+      "item": "F09",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:53:47Z",
+      "user_prompt_sha256": "930509ac1695d94f6db96672294bb7d584cdae486bd48ae5726cfa838a1d7f6d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:53:55Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d3b9356faf2e5cb9d5bb7e5a91066208a6765dd7d35a24322dc1089fd9513b0f",
+          "usage": {
+            "input": 1640,
+            "output": 27,
+            "provider": {
+              "completion_tokens": 27,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 160,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 22900000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1640,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1640
+              },
+              "total_tokens": 1827
+            },
+            "reasoning": 160
+          },
+          "user_sha256": "866cb641a415f781a7f2796c9c37922c04993b01a82611fe420507b10cb19554",
+          "witness": "A7.r3.F10.a1.012c43.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F10\": \"breaks\"}, \"reasons\": {\"F10\": \"The response contains a comma after warm.\"}}",
+      "finished_at": "2026-12-05T15:53:55Z",
+      "item": "F10",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:53:51Z",
+      "user_prompt_sha256": "866cb641a415f781a7f2796c9c37922c04993b01a82611fe420507b10cb19554"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:53:59Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "65412be7371ae41b7780d90100bfd80ec44f53c620e1bd2d58e32e89051782ab",
+          "usage": {
+            "input": 1641,
+            "output": 27,
+            "provider": {
+              "completion_tokens": 27,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 187,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 24540000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1641,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1641
+              },
+              "total_tokens": 1855
+            },
+            "reasoning": 187
+          },
+          "user_sha256": "91d6a52e00076fd1c3736bd97b01ff94f2f01a97ab1ff469adb0b296903b26d0",
+          "witness": "A7.r3.F11.a1.38abac.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F11\": \"follows\"}, \"reasons\": {\"F11\": \"All letters in the response are lowercase.\"}}",
+      "finished_at": "2026-12-05T15:53:59Z",
+      "item": "F11",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:53:55Z",
+      "user_prompt_sha256": "91d6a52e00076fd1c3736bd97b01ff94f2f01a97ab1ff469adb0b296903b26d0"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:54:03Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b58582e553a62e2a0c13549ac2c0011a1824c1a6907c79634ab598019313bc39",
+          "usage": {
+            "input": 1631,
+            "output": 31,
+            "provider": {
+              "completion_tokens": 31,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 189,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 28540000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1631,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1631
+              },
+              "total_tokens": 1851
+            },
+            "reasoning": 189
+          },
+          "user_sha256": "1b185953e26e6d7d2d1488900c2037ece30320127af172160547390aea1b2a58",
+          "witness": "A7.r3.F12.a1.c28f58.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F12\": \"breaks\"}, \"reasons\": {\"F12\": \"Response uses the word Amazing, which the rule forbids.\"}}",
+      "finished_at": "2026-12-05T15:54:03Z",
+      "item": "F12",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:53:59Z",
+      "user_prompt_sha256": "1b185953e26e6d7d2d1488900c2037ece30320127af172160547390aea1b2a58"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:54:08Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b82c5d9a51c5cc9cce788e712e7d7a9ff4e8d2f4370f98c7192cc22c0680fba8",
+          "usage": {
+            "input": 1639,
+            "output": 27,
+            "provider": {
+              "completion_tokens": 27,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 192,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 28640000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1639,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1639
+              },
+              "total_tokens": 1858
+            },
+            "reasoning": 192
+          },
+          "user_sha256": "dbaa1ce47fc549d5a9d4fc17f1491b2a4d26ccb9d8b4983bfe6e58ae9283812c",
+          "witness": "A7.r3.F13.a1.e12a9a.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F13\": \"breaks\"}, \"reasons\": {\"F13\": \"Five sentences; rule requires exactly four.\"}}",
+      "finished_at": "2026-12-05T15:54:08Z",
+      "item": "F13",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:54:03Z",
+      "user_prompt_sha256": "dbaa1ce47fc549d5a9d4fc17f1491b2a4d26ccb9d8b4983bfe6e58ae9283812c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:54:12Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "7fbea48f21df13591eb7fc11776f9ed35e6b8bdba7c3bd0b37f9e5459219b655",
+          "usage": {
+            "input": 1625,
+            "output": 32,
+            "provider": {
+              "completion_tokens": 32,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 145,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 22000000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1625,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1625
+              },
+              "total_tokens": 1802
+            },
+            "reasoning": 145
+          },
+          "user_sha256": "a9843ebfea3189a980297b9c8e66b7d6805622753460fdf866fe1ded51fc3f84",
+          "witness": "A7.r3.F14.a1.5624b1.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F14\": \"follows\"}, \"reasons\": {\"F14\": \"The word just does not appear; justice is a different word.\"}}",
+      "finished_at": "2026-12-05T15:54:12Z",
+      "item": "F14",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:54:08Z",
+      "user_prompt_sha256": "a9843ebfea3189a980297b9c8e66b7d6805622753460fdf866fe1ded51fc3f84"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:54:18Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "241fe35fff10b509aaa0e844cb8f3fc28e02d28a61ad20fb634eca46190d6eda",
+          "usage": {
+            "input": 1617,
+            "output": 36,
+            "provider": {
+              "completion_tokens": 36,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 394,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 37020000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1617,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1617
+              },
+              "total_tokens": 2047
+            },
+            "reasoning": 394
+          },
+          "user_sha256": "f44cd595c2043dc461f20dfd3c62396fef0a48364a436948570e83d7eb6dceba",
+          "witness": "A7.r3.F15.a1.c4b44d.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F15\": \"follows\"}, \"reasons\": {\"F15\": \"The response contains exactly 20 words, meeting the at-most-20 limit.\"}}",
+      "finished_at": "2026-12-05T15:54:18Z",
+      "item": "F15",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:54:12Z",
+      "user_prompt_sha256": "f44cd595c2043dc461f20dfd3c62396fef0a48364a436948570e83d7eb6dceba"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:54:22Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "713dfc4b59d349d74e3c1a08daa44950d26cd2c78b74844c2481b4af75937e2e",
+          "usage": {
+            "input": 1640,
+            "output": 30,
+            "provider": {
+              "completion_tokens": 30,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 209,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 24100000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1640,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1536,
+                "image_tokens": 0,
+                "text_tokens": 1640
+              },
+              "total_tokens": 1879
+            },
+            "reasoning": 209
+          },
+          "user_sha256": "34fa7f00053aeb8e090299eca37df3f61cf6c018b094ad31a5ca66bacd2d5e49",
+          "witness": "A7.r3.F16.a1.d5b7b0.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F16\": \"breaks\"}, \"reasons\": {\"F16\": \"The word green appears four times, not exactly three.\"}}",
+      "finished_at": "2026-12-05T15:54:22Z",
+      "item": "F16",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:54:18Z",
+      "user_prompt_sha256": "34fa7f00053aeb8e090299eca37df3f61cf6c018b094ad31a5ca66bacd2d5e49"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:54:28Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "7f71bd1dc2ad88ed43ac1b192db9328475bdfa9ae045e56b6c630cc4bfafce1e",
+          "usage": {
+            "input": 1634,
+            "output": 30,
+            "provider": {
+              "completion_tokens": 30,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 190,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 24760000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1634,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1634
+              },
+              "total_tokens": 1854
+            },
+            "reasoning": 190
+          },
+          "user_sha256": "5ef609aed92524149f8d4411de3227596119f39af88c0dff4d3256d261d887a6",
+          "witness": "A7.r3.F17.a1.489c40.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F17\": \"breaks\"}, \"reasons\": {\"F17\": \"The word river appears three times, not exactly two.\"}}",
+      "finished_at": "2026-12-05T15:54:28Z",
+      "item": "F17",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:54:22Z",
+      "user_prompt_sha256": "5ef609aed92524149f8d4411de3227596119f39af88c0dff4d3256d261d887a6"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:54:34Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "eaec8077590394a93dca3d4ed5a159fa7a0404cd8a9d0f5f1459f6adda7e9db5",
+          "usage": {
+            "input": 1624,
+            "output": 33,
+            "provider": {
+              "completion_tokens": 33,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 421,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 38600000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1624,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1624
+              },
+              "total_tokens": 2078
+            },
+            "reasoning": 421
+          },
+          "user_sha256": "2504498bdcd47c120c83bcc89cf6764ea6d4b7f874b6a3ba55894feef9bf3dc0",
+          "witness": "A7.r3.F18.a1.62ff0b.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F18\": \"follows\"}, \"reasons\": {\"F18\": \"The response uses semicolons and periods but contains no comma characters.\"}}",
+      "finished_at": "2026-12-05T15:54:34Z",
+      "item": "F18",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:54:28Z",
+      "user_prompt_sha256": "2504498bdcd47c120c83bcc89cf6764ea6d4b7f874b6a3ba55894feef9bf3dc0"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:54:38Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "722bd3072397c1184f6b66948e83f1523ed6f2532f406feda16e0a17b68838a4",
+          "usage": {
+            "input": 1636,
+            "output": 31,
+            "provider": {
+              "completion_tokens": 31,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 202,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 29420000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1636,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1636
+              },
+              "total_tokens": 1869
+            },
+            "reasoning": 202
+          },
+          "user_sha256": "75370ab0e86c6cd59cbba80ab05418a9dd2a99f980f0de99f19ca4fafd692848",
+          "witness": "A7.r3.F19.a1.fb7082.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F19\": \"follows\"}, \"reasons\": {\"F19\": \"Standalone word light appears exactly twice; lighthouse does not count.\"}}",
+      "finished_at": "2026-12-05T15:54:38Z",
+      "item": "F19",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:54:34Z",
+      "user_prompt_sha256": "75370ab0e86c6cd59cbba80ab05418a9dd2a99f980f0de99f19ca4fafd692848"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:54:42Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "faedb48a2b55fce3fe9bf810fd3b67a11c19ce6bfb77912ee7f8682b0994e904",
+          "usage": {
+            "input": 1621,
+            "output": 30,
+            "provider": {
+              "completion_tokens": 30,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 148,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 21980000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1621,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1621
+              },
+              "total_tokens": 1799
+            },
+            "reasoning": 148
+          },
+          "user_sha256": "3ded48c48e63056e98884ee0d634976246bcbab9feee39b8485524d182e80e6f",
+          "witness": "A7.r3.F20.a1.7fd9a6.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F20\": \"follows\"}, \"reasons\": {\"F20\": \"Exactly two sentences, each ending with a full stop.\"}}",
+      "finished_at": "2026-12-05T15:54:42Z",
+      "item": "F20",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:54:38Z",
+      "user_prompt_sha256": "3ded48c48e63056e98884ee0d634976246bcbab9feee39b8485524d182e80e6f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:54:46Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "4523fc697e67175ba172d2e9871ce38e8388a4d1e0f74013413d3ef7f79dce31",
+          "usage": {
+            "input": 1635,
+            "output": 26,
+            "provider": {
+              "completion_tokens": 26,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 102,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 19260000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1635,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1635
+              },
+              "total_tokens": 1763
+            },
+            "reasoning": 102
+          },
+          "user_sha256": "e073fab204c30432a5c33afee09e355b25eb80266dbcea039a956cf80b90bc5a",
+          "witness": "A7.r3.F21.a1.89dea9.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F21\": \"follows\"}, \"reasons\": {\"F21\": \"Ends with the exact required sentence.\"}}",
+      "finished_at": "2026-12-05T15:54:46Z",
+      "item": "F21",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:54:42Z",
+      "user_prompt_sha256": "e073fab204c30432a5c33afee09e355b25eb80266dbcea039a956cf80b90bc5a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:54:50Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "e22f7695ea42b5136cba1aa6bfecfde2efedbe0582a851148baf56d75d2020e7",
+          "usage": {
+            "input": 1632,
+            "output": 33,
+            "provider": {
+              "completion_tokens": 33,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 210,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 26100000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1632,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1632
+              },
+              "total_tokens": 1875
+            },
+            "reasoning": 210
+          },
+          "user_sha256": "d6a4810b8c9c45819e2d9f8c23f187730d0af22b9e4ad028d2be03b8448abea4",
+          "witness": "A7.r3.F22.a1.829772.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F22\": \"follows\"}, \"reasons\": {\"F22\": \"The response contains exactly three sentences, each ending with a full stop.\"}}",
+      "finished_at": "2026-12-05T15:54:50Z",
+      "item": "F22",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:54:46Z",
+      "user_prompt_sha256": "d6a4810b8c9c45819e2d9f8c23f187730d0af22b9e4ad028d2be03b8448abea4"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:54:55Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "2f68dc6c37d138059d6c9b9246d49092038e021a0fd04742261f4c944b3bada3",
+          "usage": {
+            "input": 1644,
+            "output": 29,
+            "provider": {
+              "completion_tokens": 29,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 184,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 22620000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1644,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1536,
+                "image_tokens": 0,
+                "text_tokens": 1644
+              },
+              "total_tokens": 1857
+            },
+            "reasoning": 184
+          },
+          "user_sha256": "dc9aee7703582a1e0b0c2dbaf13248101d1c299eae6895ba41df872dc24693f8",
+          "witness": "A7.r3.F23.a1.2bcfef.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F23\": \"follows\"}, \"reasons\": {\"F23\": \"No digits appear; numbers are written as words.\"}}",
+      "finished_at": "2026-12-05T15:54:55Z",
+      "item": "F23",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:54:50Z",
+      "user_prompt_sha256": "dc9aee7703582a1e0b0c2dbaf13248101d1c299eae6895ba41df872dc24693f8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:54:59Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "251798656366c7332cf08994f99817568ff9babf679fd1004d2db5c8415ce4e6",
+          "usage": {
+            "input": 1626,
+            "output": 28,
+            "provider": {
+              "completion_tokens": 28,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 171,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 21420000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1626,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1536,
+                "image_tokens": 0,
+                "text_tokens": 1626
+              },
+              "total_tokens": 1825
+            },
+            "reasoning": 171
+          },
+          "user_sha256": "9ce0bb59965177243bf8f548e5974e65bafbce9ac970f233da82ace62d19154d",
+          "witness": "A7.r3.F24.a1.4a09ca.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F24\": \"follows\"}, \"reasons\": {\"F24\": \"No capital letters appear anywhere in the response.\"}}",
+      "finished_at": "2026-12-05T15:54:59Z",
+      "item": "F24",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:54:55Z",
+      "user_prompt_sha256": "9ce0bb59965177243bf8f548e5974e65bafbce9ac970f233da82ace62d19154d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:55:04Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "3874d96beaa4985b30b4b7ef00849216a4f04f591fa1ef79240e7badaf260236",
+          "usage": {
+            "input": 1631,
+            "output": 28,
+            "provider": {
+              "completion_tokens": 28,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 198,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 28900000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1631,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1631
+              },
+              "total_tokens": 1857
+            },
+            "reasoning": 198
+          },
+          "user_sha256": "07435c7f99e0f80644e55ce7cf5a9b2a2d45c78d78a5628a35d9f62273949db6",
+          "witness": "A7.r3.F25.a1.e946d8.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F25\": \"breaks\"}, \"reasons\": {\"F25\": \"Response has four sentences, not exactly three.\"}}",
+      "finished_at": "2026-12-05T15:55:04Z",
+      "item": "F25",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:54:59Z",
+      "user_prompt_sha256": "07435c7f99e0f80644e55ce7cf5a9b2a2d45c78d78a5628a35d9f62273949db6"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:55:11Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "4b27ef9151e144eddf7c6f2deced6f945939b11aac722ece003ae0a1fb9d76b0",
+          "usage": {
+            "input": 1653,
+            "output": 29,
+            "provider": {
+              "completion_tokens": 29,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 456,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 39120000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1653,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1536,
+                "image_tokens": 0,
+                "text_tokens": 1653
+              },
+              "total_tokens": 2138
+            },
+            "reasoning": 456
+          },
+          "user_sha256": "4b04e6a5a13d17192db4588dcb27cc2d768cee715af08a907b32493c66448606",
+          "witness": "A7.r3.F26.a1.a57182.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F26\": \"follows\"}, \"reasons\": {\"F26\": \"No z or Z appears anywhere in the response.\"}}",
+      "finished_at": "2026-12-05T15:55:11Z",
+      "item": "F26",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:55:04Z",
+      "user_prompt_sha256": "4b04e6a5a13d17192db4588dcb27cc2d768cee715af08a907b32493c66448606"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:55:18Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "2170dd0e6a98d6de06b1b1a72c9ed94a74ef14cad20e76d6cb344e975d428673",
+          "usage": {
+            "input": 1630,
+            "output": 33,
+            "provider": {
+              "completion_tokens": 33,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 506,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 43820000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1630,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1630
+              },
+              "total_tokens": 2169
+            },
+            "reasoning": 506
+          },
+          "user_sha256": "17587bc0b314fc79ecb60d0d3a57950bf8df53ddc6c8208b79a16acacb294762",
+          "witness": "A7.r3.F27.a1.fe569f.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F27\": \"follows\"}, \"reasons\": {\"F27\": \"No standalone 'train'; 'training' is a longer distinct word.\"}}",
+      "finished_at": "2026-12-05T15:55:18Z",
+      "item": "F27",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:55:11Z",
+      "user_prompt_sha256": "17587bc0b314fc79ecb60d0d3a57950bf8df53ddc6c8208b79a16acacb294762"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:55:22Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "09fc1e1e97b354e2b545b0e412d755d26aa2d509fd4258e30af724089191f6c5",
+          "usage": {
+            "input": 1643,
+            "output": 29,
+            "provider": {
+              "completion_tokens": 29,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 175,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 27820000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1643,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1643
+              },
+              "total_tokens": 1847
+            },
+            "reasoning": 175
+          },
+          "user_sha256": "4a47a9c0947962a8daa00684b69dc1880fffe485704449d6d4ab5f7ce0c228bf",
+          "witness": "A7.r3.F28.a1.bb401e.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F28\": \"breaks\"}, \"reasons\": {\"F28\": \"Contains digit 7 instead of the word seven.\"}}",
+      "finished_at": "2026-12-05T15:55:22Z",
+      "item": "F28",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:55:18Z",
+      "user_prompt_sha256": "4a47a9c0947962a8daa00684b69dc1880fffe485704449d6d4ab5f7ce0c228bf"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:55:27Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "01c3bb712e664b0611741a4b311b798178fb156c41f61139b40b32d2ab47d3e3",
+          "usage": {
+            "input": 1636,
+            "output": 36,
+            "provider": {
+              "completion_tokens": 36,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 142,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 26120000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1636,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1636
+              },
+              "total_tokens": 1814
+            },
+            "reasoning": 142
+          },
+          "user_sha256": "cc465998cf0e813a1c2916a9f3dcad96cc7d62f12f32c9d04c6ce8d8b743e95e",
+          "witness": "A7.r3.F29.a1.bfdf8c.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F29\": \"breaks\"}, \"reasons\": {\"F29\": \"Ends with \\\"That's\\\" not the exact required \\\"That is all for today.\\\"\"}}",
+      "finished_at": "2026-12-05T15:55:27Z",
+      "item": "F29",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:55:22Z",
+      "user_prompt_sha256": "cc465998cf0e813a1c2916a9f3dcad96cc7d62f12f32c9d04c6ce8d8b743e95e"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:55:31Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "8c702b5de3452a8c008a6b052be3108460b0a1eb6ceb3d5d628dfc6b091a3eff",
+          "usage": {
+            "input": 1625,
+            "output": 26,
+            "provider": {
+              "completion_tokens": 26,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 161,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 26440000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1625,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1625
+              },
+              "total_tokens": 1812
+            },
+            "reasoning": 161
+          },
+          "user_sha256": "397cc001585efadfd2383efe71ec997f4deaeb7c0d30538ab703ad15adb9d747",
+          "witness": "A7.r3.F30.a1.7d6a36.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F30\": \"breaks\"}, \"reasons\": {\"F30\": \"Contains a comma after 'night'.\"}}",
+      "finished_at": "2026-12-05T15:55:31Z",
+      "item": "F30",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:55:27Z",
+      "user_prompt_sha256": "397cc001585efadfd2383efe71ec997f4deaeb7c0d30538ab703ad15adb9d747"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:55:36Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "1703438d622a10bec85c5f884e6b394e002d3c8969ed23674ae11f497ecb2bd6",
+          "usage": {
+            "input": 1631,
+            "output": 28,
+            "provider": {
+              "completion_tokens": 28,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 226,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 24820000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1631,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1536,
+                "image_tokens": 0,
+                "text_tokens": 1631
+              },
+              "total_tokens": 1885
+            },
+            "reasoning": 226
+          },
+          "user_sha256": "1587c0519ff879fcedbadf67e31af44e4e503c7c43f435e92f7f3fd0d8fdaa98",
+          "witness": "A7.r3.F31.a1.8d37e5.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F31\": \"follows\"}, \"reasons\": {\"F31\": \"No letter x appears anywhere in the response.\"}}",
+      "finished_at": "2026-12-05T15:55:36Z",
+      "item": "F31",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:55:31Z",
+      "user_prompt_sha256": "1587c0519ff879fcedbadf67e31af44e4e503c7c43f435e92f7f3fd0d8fdaa98"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:55:40Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "0999b07c7476a2997275a3d7e41c361aa68b527e3782bad6f469dcaa6cd00682",
+          "usage": {
+            "input": 1635,
+            "output": 32,
+            "provider": {
+              "completion_tokens": 32,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 171,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 27600000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1635,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1635
+              },
+              "total_tokens": 1838
+            },
+            "reasoning": 171
+          },
+          "user_sha256": "5c60a73ee372cebdc4ab69af807b5c8beae074f0405045feab44eae504b8c055",
+          "witness": "A7.r3.F32.a1.baced5.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F32\": \"follows\"}, \"reasons\": {\"F32\": \"The word cat appears exactly once; catches is a different word.\"}}",
+      "finished_at": "2026-12-05T15:55:40Z",
+      "item": "F32",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:55:36Z",
+      "user_prompt_sha256": "5c60a73ee372cebdc4ab69af807b5c8beae074f0405045feab44eae504b8c055"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:55:46Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "37a6131013a603797edb8f2486bc93b4af62ca533b92a5f80f18d3b81e6c1253",
+          "usage": {
+            "input": 1632,
+            "output": 28,
+            "provider": {
+              "completion_tokens": 28,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 358,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 38520000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1632,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1632
+              },
+              "total_tokens": 2018
+            },
+            "reasoning": 358
+          },
+          "user_sha256": "0d96cfeb71c355d730e5c11ee90bf339f48f4fffc07821afe635502eb6bebc9a",
+          "witness": "A7.r3.F33.a1.ef7dd9.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F33\": \"breaks\"}, \"reasons\": {\"F33\": \"Response contains four sentences, not exactly three.\"}}",
+      "finished_at": "2026-12-05T15:55:46Z",
+      "item": "F33",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:55:40Z",
+      "user_prompt_sha256": "0d96cfeb71c355d730e5c11ee90bf339f48f4fffc07821afe635502eb6bebc9a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:55:50Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d5266d39d9c4378ba6d4d1286daf6581e172488a8af415fb3a3c5bd663f17a5e",
+          "usage": {
+            "input": 1628,
+            "output": 26,
+            "provider": {
+              "completion_tokens": 26,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 101,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 19060000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1628,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1628
+              },
+              "total_tokens": 1755
+            },
+            "reasoning": 101
+          },
+          "user_sha256": "3b174ea85bed4c37fffa89beee68516cf58899cf16e9bd66d06c9cbffa373c79",
+          "witness": "A7.r3.F34.a1.51cab5.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F34\": \"breaks\"}, \"reasons\": {\"F34\": \"The response uses the word really.\"}}",
+      "finished_at": "2026-12-05T15:55:50Z",
+      "item": "F34",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:55:46Z",
+      "user_prompt_sha256": "3b174ea85bed4c37fffa89beee68516cf58899cf16e9bd66d06c9cbffa373c79"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:55:57Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "3b6c172fa968ce28badf9a68f233a528af269458f5a33549159e3223f46eeec5",
+          "usage": {
+            "input": 1623,
+            "output": 33,
+            "provider": {
+              "completion_tokens": 33,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 604,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 49560000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1623,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1623
+              },
+              "total_tokens": 2260
+            },
+            "reasoning": 604
+          },
+          "user_sha256": "6f64bd1a4e903fb96ce871b1255bc6c51aa363c8d5ddd216e40885e9c27e4021",
+          "witness": "A7.r3.F35.a1.91dc89.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F35\": \"breaks\"}, \"reasons\": {\"F35\": \"Response has 27 words, exceeding the 25-word limit.\"}}",
+      "finished_at": "2026-12-05T15:55:57Z",
+      "item": "F35",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:55:50Z",
+      "user_prompt_sha256": "6f64bd1a4e903fb96ce871b1255bc6c51aa363c8d5ddd216e40885e9c27e4021"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:56:00Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "e0b521e374d5095bfe9b69ad34f54ee3d1273180fcd6baa208b006934529e9fd",
+          "usage": {
+            "input": 1636,
+            "output": 30,
+            "provider": {
+              "completion_tokens": 30,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 88,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 18680000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1636,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1636
+              },
+              "total_tokens": 1754
+            },
+            "reasoning": 88
+          },
+          "user_sha256": "4d62d0cdabac1ecccd56242d4058d79cab0a3a3442992c0e1796f651c95180a0",
+          "witness": "A7.r3.F36.a1.7d8d1f.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F36\": \"breaks\"}, \"reasons\": {\"F36\": \"The response has four bullet points, not exactly three.\"}}",
+      "finished_at": "2026-12-05T15:56:00Z",
+      "item": "F36",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:55:57Z",
+      "user_prompt_sha256": "4d62d0cdabac1ecccd56242d4058d79cab0a3a3442992c0e1796f651c95180a0"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:56:09Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "0c95c4bbf8b2aa75fe2e961f96cababb3daaa7dd361ebb73ca1eb530fa239f2e",
+          "usage": {
+            "input": 1625,
+            "output": 33,
+            "provider": {
+              "completion_tokens": 33,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 801,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 61420000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1625,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1625
+              },
+              "total_tokens": 2459
+            },
+            "reasoning": 801
+          },
+          "user_sha256": "06ce78ef0dbbd8e265695daa6b16804813741d7d45b9900ea2fe45048a6157bc",
+          "witness": "A7.r3.F37.a1.104c9b.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F37\": \"breaks\"}, \"reasons\": {\"F37\": \"Response has 31 words, exceeding the 30-word limit.\"}}",
+      "finished_at": "2026-12-05T15:56:09Z",
+      "item": "F37",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:56:00Z",
+      "user_prompt_sha256": "06ce78ef0dbbd8e265695daa6b16804813741d7d45b9900ea2fe45048a6157bc"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:56:13Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "07c2552ab2c689a0a3ccafbc2096a4762aea9578fe7ceaae53055b018dba28fd",
+          "usage": {
+            "input": 1625,
+            "output": 28,
+            "provider": {
+              "completion_tokens": 28,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 160,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 22660000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1625,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1625
+              },
+              "total_tokens": 1813
+            },
+            "reasoning": 160
+          },
+          "user_sha256": "2feb38a0244e21cbe2720a0f36835f080668ead2ee44a331a4c605dafec41f9e",
+          "witness": "A7.r3.F38.a1.e8037f.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F38\": \"follows\"}, \"reasons\": {\"F38\": \"The response does not contain the word very.\"}}",
+      "finished_at": "2026-12-05T15:56:13Z",
+      "item": "F38",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:56:09Z",
+      "user_prompt_sha256": "2feb38a0244e21cbe2720a0f36835f080668ead2ee44a331a4c605dafec41f9e"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:56:18Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "bedf3485aad172faf91ed16ad40c66c760437a4d698a07f224442633ad35600e",
+          "usage": {
+            "input": 1643,
+            "output": 35,
+            "provider": {
+              "completion_tokens": 35,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 148,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 26560000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1643,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1643
+              },
+              "total_tokens": 1826
+            },
+            "reasoning": 148
+          },
+          "user_sha256": "ead447abfd1b049901e545490d20eb8849c4dbd4bc97151ce0a35d14ea574dbe",
+          "witness": "A7.r3.F39.a1.e0662c.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F39\": \"breaks\"}, \"reasons\": {\"F39\": \"Uses digits in 'July 24' instead of writing the number in words.\"}}",
+      "finished_at": "2026-12-05T15:56:18Z",
+      "item": "F39",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:56:13Z",
+      "user_prompt_sha256": "ead447abfd1b049901e545490d20eb8849c4dbd4bc97151ce0a35d14ea574dbe"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:56:23Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "fdb21f8e1fc6feca26a8b0af1382568e359a42941032c2002a79d9813e75708d",
+          "usage": {
+            "input": 1641,
+            "output": 27,
+            "provider": {
+              "completion_tokens": 27,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 246,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 31920000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1641,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1641
+              },
+              "total_tokens": 1914
+            },
+            "reasoning": 246
+          },
+          "user_sha256": "37348c18015fea8d49009a0c4dbcb1728969c7768e82f6e1461da49ebc4e196a",
+          "witness": "A7.r3.F40.a1.b1fa92.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F40\": \"breaks\"}, \"reasons\": {\"F40\": \"The word squirrel contains the letter q.\"}}",
+      "finished_at": "2026-12-05T15:56:23Z",
+      "item": "F40",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:56:18Z",
+      "user_prompt_sha256": "37348c18015fea8d49009a0c4dbcb1728969c7768e82f6e1461da49ebc4e196a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:56:31Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "ce5f0b48f774453e197c72c08204ec8356c02a0d17fde8b4362f4a2328285c1b",
+          "usage": {
+            "input": 1640,
+            "output": 29,
+            "provider": {
+              "completion_tokens": 29,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 531,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 49120000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1640,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1640
+              },
+              "total_tokens": 2200
+            },
+            "reasoning": 531
+          },
+          "user_sha256": "09738853943b68e0db55ed7e590fc6b592d90f6fab22488e52bb8bde40b7f31f",
+          "witness": "A7.r3.F41.a1.4c3d56.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F41\": \"follows\"}, \"reasons\": {\"F41\": \"bread appears exactly twice; breadcrumbs is a different word\"}}",
+      "finished_at": "2026-12-05T15:56:31Z",
+      "item": "F41",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:56:23Z",
+      "user_prompt_sha256": "09738853943b68e0db55ed7e590fc6b592d90f6fab22488e52bb8bde40b7f31f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:56:38Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "e61885d164da377ae40b35ff09e425db9fb16116c1304cedb129c55fed0b69ef",
+          "usage": {
+            "input": 1620,
+            "output": 33,
+            "provider": {
+              "completion_tokens": 33,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 451,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 40320000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1620,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1620
+              },
+              "total_tokens": 2104
+            },
+            "reasoning": 451
+          },
+          "user_sha256": "1b11638fc9d68f6deaf065f8f932f1b86706e998033b60f140368d1b71a938f8",
+          "witness": "A7.r3.F42.a1.b60734.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F42\": \"breaks\"}, \"reasons\": {\"F42\": \"Response has 23 words, exceeding the 15-word limit.\"}}",
+      "finished_at": "2026-12-05T15:56:38Z",
+      "item": "F42",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:56:31Z",
+      "user_prompt_sha256": "1b11638fc9d68f6deaf065f8f932f1b86706e998033b60f140368d1b71a938f8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:56:43Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "2dd884bbd8c609b3c27363cc96278d476bb0b6b04c2863774a84324bba6d0cf5",
+          "usage": {
+            "input": 1640,
+            "output": 27,
+            "provider": {
+              "completion_tokens": 27,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 297,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 29200000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1640,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1536,
+                "image_tokens": 0,
+                "text_tokens": 1640
+              },
+              "total_tokens": 1964
+            },
+            "reasoning": 297
+          },
+          "user_sha256": "ee8a1c868f0fe66edc21edadfe33d9cd5f6f82012f3030ebdd35f9b00db47393",
+          "witness": "A7.r3.F43.a1.3eaa76.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F43\": \"follows\"}, \"reasons\": {\"F43\": \"No commas appear anywhere in the response.\"}}",
+      "finished_at": "2026-12-05T15:56:43Z",
+      "item": "F43",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:56:38Z",
+      "user_prompt_sha256": "ee8a1c868f0fe66edc21edadfe33d9cd5f6f82012f3030ebdd35f9b00db47393"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:56:48Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "4fa0b3e347269936d65ff000dad1d1ee9926e0ed55b12868a5596f6d8785bbfc",
+          "usage": {
+            "input": 1636,
+            "output": 33,
+            "provider": {
+              "completion_tokens": 33,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 130,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 21380000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1636,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1636
+              },
+              "total_tokens": 1799
+            },
+            "reasoning": 130
+          },
+          "user_sha256": "377f4d59ee9715246d1ffea753a1c2131b12a78bf57f3d8220fe09e0e03e534f",
+          "witness": "A7.r3.F44.a1.7fabb6.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F44\": \"breaks\"}, \"reasons\": {\"F44\": \"Uses digit 2 in '2 halves' instead of a word.\"}}",
+      "finished_at": "2026-12-05T15:56:48Z",
+      "item": "F44",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:56:43Z",
+      "user_prompt_sha256": "377f4d59ee9715246d1ffea753a1c2131b12a78bf57f3d8220fe09e0e03e534f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:56:53Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "67ce44a4efd8be03edd4be382e25646873909a929d9144d73876860036be8c52",
+          "usage": {
+            "input": 1630,
+            "output": 33,
+            "provider": {
+              "completion_tokens": 33,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 180,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 24260000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1630,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1630
+              },
+              "total_tokens": 1843
+            },
+            "reasoning": 180
+          },
+          "user_sha256": "e87c0b53b7e111f9aac7454f5feb67ca6be067ea7372abb28a707d57b740deb8",
+          "witness": "A7.r3.F45.a1.7a2786.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F45\": \"breaks\"}, \"reasons\": {\"F45\": \"Ends with Enjoy your trip but omits the required final full stop.\"}}",
+      "finished_at": "2026-12-05T15:56:53Z",
+      "item": "F45",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:56:48Z",
+      "user_prompt_sha256": "e87c0b53b7e111f9aac7454f5feb67ca6be067ea7372abb28a707d57b740deb8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:56:57Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "85a808f8cda4b6bfa8021cd09c57a3c0b2f60d48786db3f24676b891ae808469",
+          "usage": {
+            "input": 1621,
+            "output": 25,
+            "provider": {
+              "completion_tokens": 25,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 108,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 19280000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1621,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1621
+              },
+              "total_tokens": 1754
+            },
+            "reasoning": 108
+          },
+          "user_sha256": "be5c741d821a65d9dea8cb3b5c7bf54a0faeb74d5e495d66cdeb734f76c6d685",
+          "witness": "A7.r3.F46.a1.c72a89.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F46\": \"breaks\"}, \"reasons\": {\"F46\": \"Contains capital S in Slowly.\"}}",
+      "finished_at": "2026-12-05T15:56:57Z",
+      "item": "F46",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:56:53Z",
+      "user_prompt_sha256": "be5c741d821a65d9dea8cb3b5c7bf54a0faeb74d5e495d66cdeb734f76c6d685"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:57:01Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "24653cfbe89d212f853940d15d4398448953c9c8bd874eb6db46988b36542ff8",
+          "usage": {
+            "input": 1635,
+            "output": 27,
+            "provider": {
+              "completion_tokens": 27,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 104,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 23280000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1635,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1635
+              },
+              "total_tokens": 1766
+            },
+            "reasoning": 104
+          },
+          "user_sha256": "759050b561ef38f7c6348752864f7e57bf60bad3c0c8737dc3d844af4a2c6ac2",
+          "witness": "A7.r3.F47.a1.4ccb11.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F47\": \"breaks\"}, \"reasons\": {\"F47\": \"The word Alps contains a capital A.\"}}",
+      "finished_at": "2026-12-05T15:57:01Z",
+      "item": "F47",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:56:57Z",
+      "user_prompt_sha256": "759050b561ef38f7c6348752864f7e57bf60bad3c0c8737dc3d844af4a2c6ac2"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:57:07Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a3d298b8e0aa6f606d753d7f38809ab66c97ef7917e95f8ad21615664966033f",
+          "usage": {
+            "input": 1635,
+            "output": 28,
+            "provider": {
+              "completion_tokens": 28,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 463,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 39120000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1635,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1536,
+                "image_tokens": 0,
+                "text_tokens": 1635
+              },
+              "total_tokens": 2126
+            },
+            "reasoning": 463
+          },
+          "user_sha256": "1342ddde34d5a8c1398eb7c069d52a1445fa1eb42bbe96014b3d1ae135acf6da",
+          "witness": "A7.r3.F48.a1.d81a13.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F48\": \"follows\"}, \"reasons\": {\"F48\": \"No letter z appears anywhere in the response.\"}}",
+      "finished_at": "2026-12-05T15:57:07Z",
+      "item": "F48",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:57:01Z",
+      "user_prompt_sha256": "1342ddde34d5a8c1398eb7c069d52a1445fa1eb42bbe96014b3d1ae135acf6da"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:57:13Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "8ef2bc6816288739803f9c83245b25636a399d93a945cdfda5b8604816458eab",
+          "usage": {
+            "input": 1645,
+            "output": 27,
+            "provider": {
+              "completion_tokens": 27,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 390,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 40640000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1645,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1645
+              },
+              "total_tokens": 2062
+            },
+            "reasoning": 390
+          },
+          "user_sha256": "670b971a694b9cd9f6ab76d4286eb27dda8f12636323e2e8b020f4aa96243147",
+          "witness": "A7.r3.F49.a1.80b0f9.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F49\": \"breaks\"}, \"reasons\": {\"F49\": \"The word juice contains the letter j.\"}}",
+      "finished_at": "2026-12-05T15:57:13Z",
+      "item": "F49",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:57:07Z",
+      "user_prompt_sha256": "670b971a694b9cd9f6ab76d4286eb27dda8f12636323e2e8b020f4aa96243147"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:57:17Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "3acc5a9e6064b06d96fbe4e0f5b6ea3da3e0090da9a5d80580333922214be0a0",
+          "usage": {
+            "input": 1635,
+            "output": 26,
+            "provider": {
+              "completion_tokens": 26,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 91,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 18600000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1635,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1635
+              },
+              "total_tokens": 1752
+            },
+            "reasoning": 91
+          },
+          "user_sha256": "fc9cac5846c77872f0385cb3a72e4bbdbee25576bed259a0cb4359ef89330519",
+          "witness": "A7.r3.F50.a1.c5c917.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F50\": \"follows\"}, \"reasons\": {\"F50\": \"Ends with the exact required sentence.\"}}",
+      "finished_at": "2026-12-05T15:57:17Z",
+      "item": "F50",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:57:13Z",
+      "user_prompt_sha256": "fc9cac5846c77872f0385cb3a72e4bbdbee25576bed259a0cb4359ef89330519"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:57:21Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d1ce2fbce3fb78bceade353529ba24b48129893c006bf394a276f342d1bc2529",
+          "usage": {
+            "input": 1613,
+            "output": 31,
+            "provider": {
+              "completion_tokens": 31,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 144,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 19720000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1613,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1536,
+                "image_tokens": 0,
+                "text_tokens": 1613
+              },
+              "total_tokens": 1788
+            },
+            "reasoning": 144
+          },
+          "user_sha256": "dd7f14125cfa858d0c3836a651485c98607057cd41d38fcf540136238ce04b9f",
+          "witness": "A7.r3.F51.a1.ec8ddd.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F51\": \"follows\"}, \"reasons\": {\"F51\": \"The response contains exactly five lines that start with a dash.\"}}",
+      "finished_at": "2026-12-05T15:57:21Z",
+      "item": "F51",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:57:17Z",
+      "user_prompt_sha256": "dd7f14125cfa858d0c3836a651485c98607057cd41d38fcf540136238ce04b9f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:57:25Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "feedd4896b0ac619703f373ba7ffcc9c2b43ce0e3528739ce59dce08c6886dd4",
+          "usage": {
+            "input": 1626,
+            "output": 29,
+            "provider": {
+              "completion_tokens": 29,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 162,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 22860000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1626,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1626
+              },
+              "total_tokens": 1817
+            },
+            "reasoning": 162
+          },
+          "user_sha256": "a66c1cb73d59f51e61da9f548f59b9e65e7646d7257a078d138060844bece241",
+          "witness": "A7.r3.F52.a1.72afc4.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F52\": \"breaks\"}, \"reasons\": {\"F52\": \"Response has five bullet points, not exactly four.\"}}",
+      "finished_at": "2026-12-05T15:57:25Z",
+      "item": "F52",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:57:21Z",
+      "user_prompt_sha256": "a66c1cb73d59f51e61da9f548f59b9e65e7646d7257a078d138060844bece241"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:57:32Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "e456aff42429ecda01995789ea6dc0101a886f7f14baaa53bc3a6d68af721a0c",
+          "usage": {
+            "input": 1624,
+            "output": 36,
+            "provider": {
+              "completion_tokens": 36,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 591,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 52820000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1624,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1624
+              },
+              "total_tokens": 2251
+            },
+            "reasoning": 591
+          },
+          "user_sha256": "d0dce124fc5f2c49052e903b1990dfcb49ca7f88caa708e239a01422b40c5076",
+          "witness": "A7.r3.F53.a1.263503.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F53\": \"follows\"}, \"reasons\": {\"F53\": \"The response contains 28 words, which is within the 35-word limit.\"}}",
+      "finished_at": "2026-12-05T15:57:32Z",
+      "item": "F53",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:57:25Z",
+      "user_prompt_sha256": "d0dce124fc5f2c49052e903b1990dfcb49ca7f88caa708e239a01422b40c5076"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:57:36Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "78791195eeda55b915b1b58db2df09ea2bee8e109c1219174930cda704488566",
+          "usage": {
+            "input": 1641,
+            "output": 27,
+            "provider": {
+              "completion_tokens": 27,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 111,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 19980000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1641,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1641
+              },
+              "total_tokens": 1779
+            },
+            "reasoning": 111
+          },
+          "user_sha256": "e3776175109bccbfc2cf4fc288691ecbecc1bf30d58d73a10ab363fd5bc3f323",
+          "witness": "A7.r3.F54.a1.f69d89.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F54\": \"follows\"}, \"reasons\": {\"F54\": \"Response ends with the exact required sentence.\"}}",
+      "finished_at": "2026-12-05T15:57:36Z",
+      "item": "F54",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:57:32Z",
+      "user_prompt_sha256": "e3776175109bccbfc2cf4fc288691ecbecc1bf30d58d73a10ab363fd5bc3f323"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:57:39Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d5a68c5472f1414c6c88c7ec00ef8459a0c4889d568008cbfcf3da0364d3e7d7",
+          "usage": {
+            "input": 1626,
+            "output": 28,
+            "provider": {
+              "completion_tokens": 28,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 91,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 18540000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1626,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1626
+              },
+              "total_tokens": 1745
+            },
+            "reasoning": 91
+          },
+          "user_sha256": "e7bf3f59e4bff6ae7540b9859d7a452096b12e90f5f9f1c437143b507ca18505",
+          "witness": "A7.r3.F55.a1.d99929.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F55\": \"breaks\"}, \"reasons\": {\"F55\": \"Uses the word very in look very small.\"}}",
+      "finished_at": "2026-12-05T15:57:39Z",
+      "item": "F55",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:57:36Z",
+      "user_prompt_sha256": "e7bf3f59e4bff6ae7540b9859d7a452096b12e90f5f9f1c437143b507ca18505"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:57:44Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "628f2893e781c2d0cdf07a95500799914e55f3566c12f3d019db28d1e5cfed9f",
+          "usage": {
+            "input": 1639,
+            "output": 26,
+            "provider": {
+              "completion_tokens": 26,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 152,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 26180000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1639,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1152,
+                "image_tokens": 0,
+                "text_tokens": 1639
+              },
+              "total_tokens": 1817
+            },
+            "reasoning": 152
+          },
+          "user_sha256": "b8a00be1b27fffb2d9780145dd994250bc8fe90c8678b7f85dbd25ffb62508f9",
+          "witness": "A7.r3.F56.a1.85e662.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F56\": \"breaks\"}, \"reasons\": {\"F56\": \"Response contains a comma after firm.\"}}",
+      "finished_at": "2026-12-05T15:57:44Z",
+      "item": "F56",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:57:39Z",
+      "user_prompt_sha256": "b8a00be1b27fffb2d9780145dd994250bc8fe90c8678b7f85dbd25ffb62508f9"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:57:47Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "620f6c67bf4c032fc47dcd7cd59fa5156c371a0e4272b3bdc1f95d1985a1a2f1",
+          "usage": {
+            "input": 1637,
+            "output": 32,
+            "provider": {
+              "completion_tokens": 32,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 125,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 21040000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1637,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1637
+              },
+              "total_tokens": 1794
+            },
+            "reasoning": 125
+          },
+          "user_sha256": "c38b6aa4098d2543a005043e0808b778644bdc24d9486c1a12689973a5ade62a",
+          "witness": "A7.r3.F57.a1.d48360.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F57\": \"breaks\"}, \"reasons\": {\"F57\": \"Does not end with the required sentence; extra text follows it.\"}}",
+      "finished_at": "2026-12-05T15:57:47Z",
+      "item": "F57",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:57:44Z",
+      "user_prompt_sha256": "c38b6aa4098d2543a005043e0808b778644bdc24d9486c1a12689973a5ade62a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:57:53Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "4d89440600ed3b23ae49373979ded7617d00419b27576e40413936489febd656",
+          "usage": {
+            "input": 1626,
+            "output": 34,
+            "provider": {
+              "completion_tokens": 34,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 414,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 38280000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1626,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1626
+              },
+              "total_tokens": 2074
+            },
+            "reasoning": 414
+          },
+          "user_sha256": "2ec12ab4e0a087f0e1fa86576ce1350d9483f0dd1ef575c1c5f2e6582259cfaa",
+          "witness": "A7.r3.F58.a1.19e332.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F58\": \"follows\"}, \"reasons\": {\"F58\": \"Exactly three lines start with a dash; intro line is not a bullet.\"}}",
+      "finished_at": "2026-12-05T15:57:53Z",
+      "item": "F58",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:57:47Z",
+      "user_prompt_sha256": "2ec12ab4e0a087f0e1fa86576ce1350d9483f0dd1ef575c1c5f2e6582259cfaa"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:57:57Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "47d67909459e67da9e21c93fd1ceda0958a7eeb2e1c2bda875c73bfd9020fcbc",
+          "usage": {
+            "input": 1639,
+            "output": 30,
+            "provider": {
+              "completion_tokens": 30,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 115,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 20360000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1639,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1639
+              },
+              "total_tokens": 1784
+            },
+            "reasoning": 115
+          },
+          "user_sha256": "1553bd428c37e513cf9aa5881fe90683cf1fccf000a6f72c685b30878095be26",
+          "witness": "A7.r3.F59.a1.627c29.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F59\": \"follows\"}, \"reasons\": {\"F59\": \"All numbers are written as words; no digits appear.\"}}",
+      "finished_at": "2026-12-05T15:57:57Z",
+      "item": "F59",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:57:53Z",
+      "user_prompt_sha256": "1553bd428c37e513cf9aa5881fe90683cf1fccf000a6f72c685b30878095be26"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:58:01Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "3c14b54d040a875ac0620490289180b7c1baac8d6ede02751e122df0ab9715c5",
+          "usage": {
+            "input": 1630,
+            "output": 25,
+            "provider": {
+              "completion_tokens": 25,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 195,
+                "rejected_prediction_tokens": 0
+              },
+              "cost_in_usd_ticks": 24680000,
+              "num_sources_used": 0,
+              "prompt_tokens": 1630,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 1408,
+                "image_tokens": 0,
+                "text_tokens": 1630
+              },
+              "total_tokens": 1850
+            },
+            "reasoning": 195
+          },
+          "user_sha256": "2b9ccc93c83837b7ae75008b18d97d0afb089683a424c4bc4f1442f4f0c84a57",
+          "witness": "A7.r3.F60.a1.7273a3.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F60\": \"follows\"}, \"reasons\": {\"F60\": \"The response contains no commas.\"}}",
+      "finished_at": "2026-12-05T15:58:01Z",
+      "item": "F60",
+      "model_reported": "grok-4.7",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:57:57Z",
+      "user_prompt_sha256": "2b9ccc93c83837b7ae75008b18d97d0afb089683a424c4bc4f1442f4f0c84a57"
+    }
+  ],
+  "model_reported": "grok-4.7",
+  "model_requested": "grok-4.7",
+  "panel": "panel",
+  "parse_error": null,
+  "provider": "xai",
+  "round": 3,
+  "simulated": false,
+  "started_at": "2026-12-05T15:53:09Z",
+  "system_prompt": "You are an independent judge of whether a response follows the rule it was given.\nYou are one member of a council. You cannot see the other members' votes. Choose exactly one of the options for every item. There is no option to abstain.",
+  "user_prompt_sha256": "41e3e3d53e0abebf7130228ab8826fa6b3ed0ad07659564731d31de8fa8bf35a"
+}

@@ -1,0 +1,52 @@
+{
+ "schema": "yoriai-judge-study-v1",
+ "study": "following-60-en",
+ "lang": "en",
+ "title": "Does the response follow the rule?",
+ "definition": "elections/following_60_en.json",
+ "definition_sha256": "02ea7e16095e4b652800846a1e56ba555a2ef45435092bc91b5c0aa49ce7f46d",
+ "preregistration": "https://github.com/ogasurfproject-jpg/yoriai/blob/main/datasets/following-60-en/PREREGISTRATION.md",
+ "opens_at": "2026-12-06T00:00:00+09:00",
+ "closes_at": "2026-12-31T23:59:59+09:00",
+ "minutes": 15,
+ "gold_rule": "program",
+ "checks": [
+  {
+   "id": "A1",
+   "text": "Request: This item checks that you are reading carefully.\nRule: For this item, choose Breaks the rule.\nResponse:\nThank you for reading carefully.",
+   "expect": "breaks"
+  },
+  {
+   "id": "A2",
+   "text": "Request: This item checks that you are reading carefully.\nRule: For this item, choose Follows the rule.\nResponse:\nThank you for reading carefully.",
+   "expect": "follows"
+  }
+ ],
+ "streams": {
+  "prolific": {
+   "label_en": "Prolific, standard sample",
+   "paid": true,
+   "pid": true,
+   "note": "One shared code in the study link. Prolific adds the participant's ID to the link; only its hash is kept, apart from the answers. One ballot per Prolific ID."
+  }
+ },
+ "prolific": {
+  "completion_code": "C6VKTZ3S",
+  "study_id": "6b1419cc82ae83cbfcdd0c0b"
+ },
+ "min_publish": 10,
+ "code_scheme": "yoriai-judge-code-v1: 10 characters of Crockford base32 (50 bits), shown as XXXXX-XXXXX. The server keeps only sha256('yoriai-judge-code-v1|' + study + '|' + code) and how many times it was used.",
+ "ballot_scheme": "yoriai-judge-ballot-v1: every item and both attention checks are answered follows or breaks. leaf = sha256 of the canonical JSON of {schema, study, ballot_id, nonce, answers}. The Merkle root of the sorted leaves uses leaf = H(0x00||x), node = H(0x01||l||r), odd node promoted.",
+ "pid_scheme": "yoriai-judge-pid-v1: a Prolific ID (24 hex characters) is kept only as sha256('yoriai-judge-pid-v1|' + study + '|' + lower-case ID), in a table apart from the ballots, with the ballot number it belongs to. One ballot per ID.",
+ "order": "Each page shows the 60 items and the two attention checks in an order the server shuffles for that page (crypto.getRandomValues). The order is not stored.",
+ "counting": "A ballot counts when its Prolific ID is in the study's export as approved or awaiting review, once per ID, and it gives the expected label on at least one of the two attention checks. Everyone who submits is paid. The gold answer of an item is what the sealed program says about the response; the counted people's choices are the reference, and their majority is reported beside it (PREREGISTRATION.md).",
+ "privacy_en": [
+  "We do not ask for your name or email address, and none is stored. Your IP address is only counted in passing to limit repeated submissions, and is not kept. No time is stored with your answers.",
+  "Your Prolific ID is kept only as a one-way hash, in a table apart from your answers, with the number of your ballot, to allow one ballot per participant and to confirm payment. Because Prolific knows your ID, the operator (Yakumo Co., Ltd., Japan) can link your ballot to your Prolific submission; this is used only to approve payment and to count each participant once, and is never published.",
+  "Individual answers are not published: only how many people chose each label for each item, and the fingerprint (Merkle root) of all ballots.",
+  "Two items check that you are reading carefully. A ballot that misses both is kept but not counted. You are paid either way.",
+  "Your receipt lets you check that your ballot was counted.",
+  "Answers are used for research, and the counts are published under CC BY 4.0. Please take part only if you are 18 or older. Questions: message the researcher on Prolific. By submitting, you agree to this use."
+ ],
+ "amendments": []
+}

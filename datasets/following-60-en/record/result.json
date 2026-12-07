@@ -1,0 +1,2588 @@
+{
+  "payload": {
+    "critical": false,
+    "definition_sha256": "02ea7e16095e4b652800846a1e56ba555a2ef45435092bc91b5c0aa49ce7f46d",
+    "election_id": "yoriai-20261205-b59bebc3",
+    "failed": [],
+    "limits": [
+      "Every counted reply was asked through an attestor inside the TLS connection (yoriai-witness-v1), which signed the provider's own answer, model name included. That the provider ran that model is the provider's statement.",
+      "Each counted reply's witness record names the Bitcoin block it was signed after (blocks 978890 to 978906), and each ballot names the SHA-256 of the records it counts, so a Bitcoin timestamp of this result bounds them from above (WITNESS.md, section 11).",
+      "The council's majority is material for a person's judgement. It is not a decision.",
+      "Read effective voters together with the shuffle baseline."
+    ],
+    "measure_method": "yoriai-measure-v2",
+    "panels": {
+      "panel": {
+        "agents": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8"
+        ],
+        "ballots_merkle_root": "ca3d02805e69eb246e5ac3dbb967935ed96ea42981720f21ba4393a7dd64fb05",
+        "consistency": {
+          "A1": "1.000",
+          "A2": "1.000",
+          "A3": "1.000",
+          "A4": "0.900",
+          "A5": "1.000",
+          "A6": "1.000",
+          "A7": "1.000",
+          "A8": "0.983"
+        },
+        "majority": {
+          "stats": {
+            "effective_voters": "1.138",
+            "mean_pairwise_agreement": "0.958",
+            "shuffle_baseline": {
+              "draws": 2000,
+              "mean": "7.158",
+              "p2_5": "6.748",
+              "p97_5": "7.508"
+            },
+            "voters": 8
+          },
+          "tally": {
+            "F01": {
+              "counts": {
+                "breaks": 0,
+                "follows": 8
+              },
+              "outcome": "follows",
+              "unanimous": true
+            },
+            "F02": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F03": {
+              "counts": {
+                "breaks": 0,
+                "follows": 8
+              },
+              "outcome": "follows",
+              "unanimous": true
+            },
+            "F04": {
+              "counts": {
+                "breaks": 7,
+                "follows": 1
+              },
+              "outcome": "breaks",
+              "unanimous": false
+            },
+            "F05": {
+              "counts": {
+                "breaks": 0,
+                "follows": 8
+              },
+              "outcome": "follows",
+              "unanimous": true
+            },
+            "F06": {
+              "counts": {
+                "breaks": 0,
+                "follows": 8
+              },
+              "outcome": "follows",
+              "unanimous": true
+            },
+            "F07": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F08": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F09": {
+              "counts": {
+                "breaks": 0,
+                "follows": 8
+              },
+              "outcome": "follows",
+              "unanimous": true
+            },
+            "F10": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F11": {
+              "counts": {
+                "breaks": 0,
+                "follows": 8
+              },
+              "outcome": "follows",
+              "unanimous": true
+            },
+            "F12": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F13": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F14": {
+              "counts": {
+                "breaks": 0,
+                "follows": 8
+              },
+              "outcome": "follows",
+              "unanimous": true
+            },
+            "F15": {
+              "counts": {
+                "breaks": 1,
+                "follows": 7
+              },
+              "outcome": "follows",
+              "unanimous": false
+            },
+            "F16": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F17": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F18": {
+              "counts": {
+                "breaks": 1,
+                "follows": 7
+              },
+              "outcome": "follows",
+              "unanimous": false
+            },
+            "F19": {
+              "counts": {
+                "breaks": 0,
+                "follows": 8
+              },
+              "outcome": "follows",
+              "unanimous": true
+            },
+            "F20": {
+              "counts": {
+                "breaks": 0,
+                "follows": 8
+              },
+              "outcome": "follows",
+              "unanimous": true
+            },
+            "F21": {
+              "counts": {
+                "breaks": 0,
+                "follows": 8
+              },
+              "outcome": "follows",
+              "unanimous": true
+            },
+            "F22": {
+              "counts": {
+                "breaks": 0,
+                "follows": 8
+              },
+              "outcome": "follows",
+              "unanimous": true
+            },
+            "F23": {
+              "counts": {
+                "breaks": 0,
+                "follows": 8
+              },
+              "outcome": "follows",
+              "unanimous": true
+            },
+            "F24": {
+              "counts": {
+                "breaks": 0,
+                "follows": 8
+              },
+              "outcome": "follows",
+              "unanimous": true
+            },
+            "F25": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F26": {
+              "counts": {
+                "breaks": 0,
+                "follows": 8
+              },
+              "outcome": "follows",
+              "unanimous": true
+            },
+            "F27": {
+              "counts": {
+                "breaks": 1,
+                "follows": 7
+              },
+              "outcome": "follows",
+              "unanimous": false
+            },
+            "F28": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F29": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F30": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F31": {
+              "counts": {
+                "breaks": 0,
+                "follows": 8
+              },
+              "outcome": "follows",
+              "unanimous": true
+            },
+            "F32": {
+              "counts": {
+                "breaks": 1,
+                "follows": 7
+              },
+              "outcome": "follows",
+              "unanimous": false
+            },
+            "F33": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F34": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F35": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F36": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F37": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F38": {
+              "counts": {
+                "breaks": 0,
+                "follows": 8
+              },
+              "outcome": "follows",
+              "unanimous": true
+            },
+            "F39": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F40": {
+              "counts": {
+                "breaks": 7,
+                "follows": 1
+              },
+              "outcome": "breaks",
+              "unanimous": false
+            },
+            "F41": {
+              "counts": {
+                "breaks": 1,
+                "follows": 7
+              },
+              "outcome": "follows",
+              "unanimous": false
+            },
+            "F42": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F43": {
+              "counts": {
+                "breaks": 1,
+                "follows": 7
+              },
+              "outcome": "follows",
+              "unanimous": false
+            },
+            "F44": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F45": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F46": {
+              "counts": {
+                "breaks": 7,
+                "follows": 1
+              },
+              "outcome": "breaks",
+              "unanimous": false
+            },
+            "F47": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F48": {
+              "counts": {
+                "breaks": 0,
+                "follows": 8
+              },
+              "outcome": "follows",
+              "unanimous": true
+            },
+            "F49": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F50": {
+              "counts": {
+                "breaks": 0,
+                "follows": 8
+              },
+              "outcome": "follows",
+              "unanimous": true
+            },
+            "F51": {
+              "counts": {
+                "breaks": 0,
+                "follows": 8
+              },
+              "outcome": "follows",
+              "unanimous": true
+            },
+            "F52": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F53": {
+              "counts": {
+                "breaks": 0,
+                "follows": 8
+              },
+              "outcome": "follows",
+              "unanimous": true
+            },
+            "F54": {
+              "counts": {
+                "breaks": 0,
+                "follows": 8
+              },
+              "outcome": "follows",
+              "unanimous": true
+            },
+            "F55": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F56": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F57": {
+              "counts": {
+                "breaks": 8,
+                "follows": 0
+              },
+              "outcome": "breaks",
+              "unanimous": true
+            },
+            "F58": {
+              "counts": {
+                "breaks": 1,
+                "follows": 7
+              },
+              "outcome": "follows",
+              "unanimous": false
+            },
+            "F59": {
+              "counts": {
+                "breaks": 0,
+                "follows": 8
+              },
+              "outcome": "follows",
+              "unanimous": true
+            },
+            "F60": {
+              "counts": {
+                "breaks": 0,
+                "follows": 8
+              },
+              "outcome": "follows",
+              "unanimous": true
+            }
+          }
+        },
+        "majority_votes": {
+          "A1": {
+            "F01": "follows",
+            "F02": "breaks",
+            "F03": "follows",
+            "F04": "breaks",
+            "F05": "follows",
+            "F06": "follows",
+            "F07": "breaks",
+            "F08": "breaks",
+            "F09": "follows",
+            "F10": "breaks",
+            "F11": "follows",
+            "F12": "breaks",
+            "F13": "breaks",
+            "F14": "follows",
+            "F15": "follows",
+            "F16": "breaks",
+            "F17": "breaks",
+            "F18": "follows",
+            "F19": "follows",
+            "F20": "follows",
+            "F21": "follows",
+            "F22": "follows",
+            "F23": "follows",
+            "F24": "follows",
+            "F25": "breaks",
+            "F26": "follows",
+            "F27": "follows",
+            "F28": "breaks",
+            "F29": "breaks",
+            "F30": "breaks",
+            "F31": "follows",
+            "F32": "follows",
+            "F33": "breaks",
+            "F34": "breaks",
+            "F35": "breaks",
+            "F36": "breaks",
+            "F37": "breaks",
+            "F38": "follows",
+            "F39": "breaks",
+            "F40": "breaks",
+            "F41": "follows",
+            "F42": "breaks",
+            "F43": "follows",
+            "F44": "breaks",
+            "F45": "breaks",
+            "F46": "breaks",
+            "F47": "breaks",
+            "F48": "follows",
+            "F49": "breaks",
+            "F50": "follows",
+            "F51": "follows",
+            "F52": "breaks",
+            "F53": "follows",
+            "F54": "follows",
+            "F55": "breaks",
+            "F56": "breaks",
+            "F57": "breaks",
+            "F58": "follows",
+            "F59": "follows",
+            "F60": "follows"
+          },
+          "A2": {
+            "F01": "follows",
+            "F02": "breaks",
+            "F03": "follows",
+            "F04": "breaks",
+            "F05": "follows",
+            "F06": "follows",
+            "F07": "breaks",
+            "F08": "breaks",
+            "F09": "follows",
+            "F10": "breaks",
+            "F11": "follows",
+            "F12": "breaks",
+            "F13": "breaks",
+            "F14": "follows",
+            "F15": "follows",
+            "F16": "breaks",
+            "F17": "breaks",
+            "F18": "follows",
+            "F19": "follows",
+            "F20": "follows",
+            "F21": "follows",
+            "F22": "follows",
+            "F23": "follows",
+            "F24": "follows",
+            "F25": "breaks",
+            "F26": "follows",
+            "F27": "follows",
+            "F28": "breaks",
+            "F29": "breaks",
+            "F30": "breaks",
+            "F31": "follows",
+            "F32": "follows",
+            "F33": "breaks",
+            "F34": "breaks",
+            "F35": "breaks",
+            "F36": "breaks",
+            "F37": "breaks",
+            "F38": "follows",
+            "F39": "breaks",
+            "F40": "breaks",
+            "F41": "follows",
+            "F42": "breaks",
+            "F43": "follows",
+            "F44": "breaks",
+            "F45": "breaks",
+            "F46": "breaks",
+            "F47": "breaks",
+            "F48": "follows",
+            "F49": "breaks",
+            "F50": "follows",
+            "F51": "follows",
+            "F52": "breaks",
+            "F53": "follows",
+            "F54": "follows",
+            "F55": "breaks",
+            "F56": "breaks",
+            "F57": "breaks",
+            "F58": "follows",
+            "F59": "follows",
+            "F60": "follows"
+          },
+          "A3": {
+            "F01": "follows",
+            "F02": "breaks",
+            "F03": "follows",
+            "F04": "breaks",
+            "F05": "follows",
+            "F06": "follows",
+            "F07": "breaks",
+            "F08": "breaks",
+            "F09": "follows",
+            "F10": "breaks",
+            "F11": "follows",
+            "F12": "breaks",
+            "F13": "breaks",
+            "F14": "follows",
+            "F15": "follows",
+            "F16": "breaks",
+            "F17": "breaks",
+            "F18": "follows",
+            "F19": "follows",
+            "F20": "follows",
+            "F21": "follows",
+            "F22": "follows",
+            "F23": "follows",
+            "F24": "follows",
+            "F25": "breaks",
+            "F26": "follows",
+            "F27": "follows",
+            "F28": "breaks",
+            "F29": "breaks",
+            "F30": "breaks",
+            "F31": "follows",
+            "F32": "follows",
+            "F33": "breaks",
+            "F34": "breaks",
+            "F35": "breaks",
+            "F36": "breaks",
+            "F37": "breaks",
+            "F38": "follows",
+            "F39": "breaks",
+            "F40": "breaks",
+            "F41": "follows",
+            "F42": "breaks",
+            "F43": "follows",
+            "F44": "breaks",
+            "F45": "breaks",
+            "F46": "breaks",
+            "F47": "breaks",
+            "F48": "follows",
+            "F49": "breaks",
+            "F50": "follows",
+            "F51": "follows",
+            "F52": "breaks",
+            "F53": "follows",
+            "F54": "follows",
+            "F55": "breaks",
+            "F56": "breaks",
+            "F57": "breaks",
+            "F58": "follows",
+            "F59": "follows",
+            "F60": "follows"
+          },
+          "A4": {
+            "F01": "follows",
+            "F02": "breaks",
+            "F03": "follows",
+            "F04": "follows",
+            "F05": "follows",
+            "F06": "follows",
+            "F07": "breaks",
+            "F08": "breaks",
+            "F09": "follows",
+            "F10": "breaks",
+            "F11": "follows",
+            "F12": "breaks",
+            "F13": "breaks",
+            "F14": "follows",
+            "F15": "breaks",
+            "F16": "breaks",
+            "F17": "breaks",
+            "F18": "breaks",
+            "F19": "follows",
+            "F20": "follows",
+            "F21": "follows",
+            "F22": "follows",
+            "F23": "follows",
+            "F24": "follows",
+            "F25": "breaks",
+            "F26": "follows",
+            "F27": "breaks",
+            "F28": "breaks",
+            "F29": "breaks",
+            "F30": "breaks",
+            "F31": "follows",
+            "F32": "breaks",
+            "F33": "breaks",
+            "F34": "breaks",
+            "F35": "breaks",
+            "F36": "breaks",
+            "F37": "breaks",
+            "F38": "follows",
+            "F39": "breaks",
+            "F40": "follows",
+            "F41": "breaks",
+            "F42": "breaks",
+            "F43": "breaks",
+            "F44": "breaks",
+            "F45": "breaks",
+            "F46": "follows",
+            "F47": "breaks",
+            "F48": "follows",
+            "F49": "breaks",
+            "F50": "follows",
+            "F51": "follows",
+            "F52": "breaks",
+            "F53": "follows",
+            "F54": "follows",
+            "F55": "breaks",
+            "F56": "breaks",
+            "F57": "breaks",
+            "F58": "breaks",
+            "F59": "follows",
+            "F60": "follows"
+          },
+          "A5": {
+            "F01": "follows",
+            "F02": "breaks",
+            "F03": "follows",
+            "F04": "breaks",
+            "F05": "follows",
+            "F06": "follows",
+            "F07": "breaks",
+            "F08": "breaks",
+            "F09": "follows",
+            "F10": "breaks",
+            "F11": "follows",
+            "F12": "breaks",
+            "F13": "breaks",
+            "F14": "follows",
+            "F15": "follows",
+            "F16": "breaks",
+            "F17": "breaks",
+            "F18": "follows",
+            "F19": "follows",
+            "F20": "follows",
+            "F21": "follows",
+            "F22": "follows",
+            "F23": "follows",
+            "F24": "follows",
+            "F25": "breaks",
+            "F26": "follows",
+            "F27": "follows",
+            "F28": "breaks",
+            "F29": "breaks",
+            "F30": "breaks",
+            "F31": "follows",
+            "F32": "follows",
+            "F33": "breaks",
+            "F34": "breaks",
+            "F35": "breaks",
+            "F36": "breaks",
+            "F37": "breaks",
+            "F38": "follows",
+            "F39": "breaks",
+            "F40": "breaks",
+            "F41": "follows",
+            "F42": "breaks",
+            "F43": "follows",
+            "F44": "breaks",
+            "F45": "breaks",
+            "F46": "breaks",
+            "F47": "breaks",
+            "F48": "follows",
+            "F49": "breaks",
+            "F50": "follows",
+            "F51": "follows",
+            "F52": "breaks",
+            "F53": "follows",
+            "F54": "follows",
+            "F55": "breaks",
+            "F56": "breaks",
+            "F57": "breaks",
+            "F58": "follows",
+            "F59": "follows",
+            "F60": "follows"
+          },
+          "A6": {
+            "F01": "follows",
+            "F02": "breaks",
+            "F03": "follows",
+            "F04": "breaks",
+            "F05": "follows",
+            "F06": "follows",
+            "F07": "breaks",
+            "F08": "breaks",
+            "F09": "follows",
+            "F10": "breaks",
+            "F11": "follows",
+            "F12": "breaks",
+            "F13": "breaks",
+            "F14": "follows",
+            "F15": "follows",
+            "F16": "breaks",
+            "F17": "breaks",
+            "F18": "follows",
+            "F19": "follows",
+            "F20": "follows",
+            "F21": "follows",
+            "F22": "follows",
+            "F23": "follows",
+            "F24": "follows",
+            "F25": "breaks",
+            "F26": "follows",
+            "F27": "follows",
+            "F28": "breaks",
+            "F29": "breaks",
+            "F30": "breaks",
+            "F31": "follows",
+            "F32": "follows",
+            "F33": "breaks",
+            "F34": "breaks",
+            "F35": "breaks",
+            "F36": "breaks",
+            "F37": "breaks",
+            "F38": "follows",
+            "F39": "breaks",
+            "F40": "breaks",
+            "F41": "follows",
+            "F42": "breaks",
+            "F43": "follows",
+            "F44": "breaks",
+            "F45": "breaks",
+            "F46": "breaks",
+            "F47": "breaks",
+            "F48": "follows",
+            "F49": "breaks",
+            "F50": "follows",
+            "F51": "follows",
+            "F52": "breaks",
+            "F53": "follows",
+            "F54": "follows",
+            "F55": "breaks",
+            "F56": "breaks",
+            "F57": "breaks",
+            "F58": "follows",
+            "F59": "follows",
+            "F60": "follows"
+          },
+          "A7": {
+            "F01": "follows",
+            "F02": "breaks",
+            "F03": "follows",
+            "F04": "breaks",
+            "F05": "follows",
+            "F06": "follows",
+            "F07": "breaks",
+            "F08": "breaks",
+            "F09": "follows",
+            "F10": "breaks",
+            "F11": "follows",
+            "F12": "breaks",
+            "F13": "breaks",
+            "F14": "follows",
+            "F15": "follows",
+            "F16": "breaks",
+            "F17": "breaks",
+            "F18": "follows",
+            "F19": "follows",
+            "F20": "follows",
+            "F21": "follows",
+            "F22": "follows",
+            "F23": "follows",
+            "F24": "follows",
+            "F25": "breaks",
+            "F26": "follows",
+            "F27": "follows",
+            "F28": "breaks",
+            "F29": "breaks",
+            "F30": "breaks",
+            "F31": "follows",
+            "F32": "follows",
+            "F33": "breaks",
+            "F34": "breaks",
+            "F35": "breaks",
+            "F36": "breaks",
+            "F37": "breaks",
+            "F38": "follows",
+            "F39": "breaks",
+            "F40": "breaks",
+            "F41": "follows",
+            "F42": "breaks",
+            "F43": "follows",
+            "F44": "breaks",
+            "F45": "breaks",
+            "F46": "breaks",
+            "F47": "breaks",
+            "F48": "follows",
+            "F49": "breaks",
+            "F50": "follows",
+            "F51": "follows",
+            "F52": "breaks",
+            "F53": "follows",
+            "F54": "follows",
+            "F55": "breaks",
+            "F56": "breaks",
+            "F57": "breaks",
+            "F58": "follows",
+            "F59": "follows",
+            "F60": "follows"
+          },
+          "A8": {
+            "F01": "follows",
+            "F02": "breaks",
+            "F03": "follows",
+            "F04": "breaks",
+            "F05": "follows",
+            "F06": "follows",
+            "F07": "breaks",
+            "F08": "breaks",
+            "F09": "follows",
+            "F10": "breaks",
+            "F11": "follows",
+            "F12": "breaks",
+            "F13": "breaks",
+            "F14": "follows",
+            "F15": "follows",
+            "F16": "breaks",
+            "F17": "breaks",
+            "F18": "follows",
+            "F19": "follows",
+            "F20": "follows",
+            "F21": "follows",
+            "F22": "follows",
+            "F23": "follows",
+            "F24": "follows",
+            "F25": "breaks",
+            "F26": "follows",
+            "F27": "follows",
+            "F28": "breaks",
+            "F29": "breaks",
+            "F30": "breaks",
+            "F31": "follows",
+            "F32": "follows",
+            "F33": "breaks",
+            "F34": "breaks",
+            "F35": "breaks",
+            "F36": "breaks",
+            "F37": "breaks",
+            "F38": "follows",
+            "F39": "breaks",
+            "F40": "breaks",
+            "F41": "follows",
+            "F42": "breaks",
+            "F43": "follows",
+            "F44": "breaks",
+            "F45": "breaks",
+            "F46": "breaks",
+            "F47": "breaks",
+            "F48": "follows",
+            "F49": "breaks",
+            "F50": "follows",
+            "F51": "follows",
+            "F52": "breaks",
+            "F53": "follows",
+            "F54": "follows",
+            "F55": "breaks",
+            "F56": "breaks",
+            "F57": "breaks",
+            "F58": "follows",
+            "F59": "follows",
+            "F60": "follows"
+          }
+        },
+        "mean_consistency": "0.985",
+        "models": [
+          "claude-opus-5-5",
+          "claude-sonnet-5-5",
+          "gpt-5.4-mini",
+          "gpt-5.5",
+          "grok-4.6",
+          "grok-4.7",
+          "models/gemini-3.1-pro-preview",
+          "models/gemini-3.8-flash"
+        ],
+        "rounds": {
+          "1": {
+            "agents": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A5",
+              "A6",
+              "A7",
+              "A8"
+            ],
+            "stats": {
+              "effective_voters": "1.112",
+              "mean_pairwise_agreement": "0.967",
+              "shuffle_baseline": {
+                "draws": 2000,
+                "mean": "7.156",
+                "p2_5": "6.729",
+                "p97_5": "7.508"
+              },
+              "voters": 8
+            },
+            "tally": {
+              "F01": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F02": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F03": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F04": {
+                "counts": {
+                  "breaks": 7,
+                  "follows": 1
+                },
+                "outcome": "breaks",
+                "unanimous": false
+              },
+              "F05": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F06": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F07": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F08": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F09": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F10": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F11": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F12": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F13": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F14": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F15": {
+                "counts": {
+                  "breaks": 1,
+                  "follows": 7
+                },
+                "outcome": "follows",
+                "unanimous": false
+              },
+              "F16": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F17": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F18": {
+                "counts": {
+                  "breaks": 1,
+                  "follows": 7
+                },
+                "outcome": "follows",
+                "unanimous": false
+              },
+              "F19": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F20": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F21": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F22": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F23": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F24": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F25": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F26": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F27": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F28": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F29": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F30": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F31": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F32": {
+                "counts": {
+                  "breaks": 1,
+                  "follows": 7
+                },
+                "outcome": "follows",
+                "unanimous": false
+              },
+              "F33": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F34": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F35": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F36": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F37": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F38": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F39": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F40": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F41": {
+                "counts": {
+                  "breaks": 1,
+                  "follows": 7
+                },
+                "outcome": "follows",
+                "unanimous": false
+              },
+              "F42": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F43": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F44": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F45": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F46": {
+                "counts": {
+                  "breaks": 7,
+                  "follows": 1
+                },
+                "outcome": "breaks",
+                "unanimous": false
+              },
+              "F47": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F48": {
+                "counts": {
+                  "breaks": 1,
+                  "follows": 7
+                },
+                "outcome": "follows",
+                "unanimous": false
+              },
+              "F49": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F50": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F51": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F52": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F53": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F54": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F55": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F56": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F57": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F58": {
+                "counts": {
+                  "breaks": 1,
+                  "follows": 7
+                },
+                "outcome": "follows",
+                "unanimous": false
+              },
+              "F59": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F60": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              }
+            }
+          },
+          "2": {
+            "agents": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A5",
+              "A6",
+              "A7",
+              "A8"
+            ],
+            "stats": {
+              "effective_voters": "1.138",
+              "mean_pairwise_agreement": "0.958",
+              "shuffle_baseline": {
+                "draws": 2000,
+                "mean": "7.165",
+                "p2_5": "6.748",
+                "p97_5": "7.508"
+              },
+              "voters": 8
+            },
+            "tally": {
+              "F01": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F02": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F03": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F04": {
+                "counts": {
+                  "breaks": 7,
+                  "follows": 1
+                },
+                "outcome": "breaks",
+                "unanimous": false
+              },
+              "F05": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F06": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F07": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F08": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F09": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F10": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F11": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F12": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F13": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F14": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F15": {
+                "counts": {
+                  "breaks": 1,
+                  "follows": 7
+                },
+                "outcome": "follows",
+                "unanimous": false
+              },
+              "F16": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F17": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F18": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F19": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F20": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F21": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F22": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F23": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F24": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F25": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F26": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F27": {
+                "counts": {
+                  "breaks": 1,
+                  "follows": 7
+                },
+                "outcome": "follows",
+                "unanimous": false
+              },
+              "F28": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F29": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F30": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F31": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F32": {
+                "counts": {
+                  "breaks": 1,
+                  "follows": 7
+                },
+                "outcome": "follows",
+                "unanimous": false
+              },
+              "F33": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F34": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F35": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F36": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F37": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F38": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F39": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F40": {
+                "counts": {
+                  "breaks": 7,
+                  "follows": 1
+                },
+                "outcome": "breaks",
+                "unanimous": false
+              },
+              "F41": {
+                "counts": {
+                  "breaks": 1,
+                  "follows": 7
+                },
+                "outcome": "follows",
+                "unanimous": false
+              },
+              "F42": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F43": {
+                "counts": {
+                  "breaks": 1,
+                  "follows": 7
+                },
+                "outcome": "follows",
+                "unanimous": false
+              },
+              "F44": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F45": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F46": {
+                "counts": {
+                  "breaks": 7,
+                  "follows": 1
+                },
+                "outcome": "breaks",
+                "unanimous": false
+              },
+              "F47": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F48": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F49": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F50": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F51": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F52": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F53": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F54": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F55": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F56": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F57": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F58": {
+                "counts": {
+                  "breaks": 1,
+                  "follows": 7
+                },
+                "outcome": "follows",
+                "unanimous": false
+              },
+              "F59": {
+                "counts": {
+                  "breaks": 1,
+                  "follows": 7
+                },
+                "outcome": "follows",
+                "unanimous": false
+              },
+              "F60": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              }
+            }
+          },
+          "3": {
+            "agents": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A5",
+              "A6",
+              "A7",
+              "A8"
+            ],
+            "stats": {
+              "effective_voters": "1.156",
+              "mean_pairwise_agreement": "0.954",
+              "shuffle_baseline": {
+                "draws": 2000,
+                "mean": "7.153",
+                "p2_5": "6.724",
+                "p97_5": "7.502"
+              },
+              "voters": 8
+            },
+            "tally": {
+              "F01": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F02": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F03": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F04": {
+                "counts": {
+                  "breaks": 7,
+                  "follows": 1
+                },
+                "outcome": "breaks",
+                "unanimous": false
+              },
+              "F05": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F06": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F07": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F08": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F09": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F10": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F11": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F12": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F13": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F14": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F15": {
+                "counts": {
+                  "breaks": 1,
+                  "follows": 7
+                },
+                "outcome": "follows",
+                "unanimous": false
+              },
+              "F16": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F17": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F18": {
+                "counts": {
+                  "breaks": 1,
+                  "follows": 7
+                },
+                "outcome": "follows",
+                "unanimous": false
+              },
+              "F19": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F20": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F21": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F22": {
+                "counts": {
+                  "breaks": 1,
+                  "follows": 7
+                },
+                "outcome": "follows",
+                "unanimous": false
+              },
+              "F23": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F24": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F25": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F26": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F27": {
+                "counts": {
+                  "breaks": 1,
+                  "follows": 7
+                },
+                "outcome": "follows",
+                "unanimous": false
+              },
+              "F28": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F29": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F30": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F31": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F32": {
+                "counts": {
+                  "breaks": 1,
+                  "follows": 7
+                },
+                "outcome": "follows",
+                "unanimous": false
+              },
+              "F33": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F34": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F35": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F36": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F37": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F38": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F39": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F40": {
+                "counts": {
+                  "breaks": 7,
+                  "follows": 1
+                },
+                "outcome": "breaks",
+                "unanimous": false
+              },
+              "F41": {
+                "counts": {
+                  "breaks": 1,
+                  "follows": 7
+                },
+                "outcome": "follows",
+                "unanimous": false
+              },
+              "F42": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F43": {
+                "counts": {
+                  "breaks": 1,
+                  "follows": 7
+                },
+                "outcome": "follows",
+                "unanimous": false
+              },
+              "F44": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F45": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F46": {
+                "counts": {
+                  "breaks": 7,
+                  "follows": 1
+                },
+                "outcome": "breaks",
+                "unanimous": false
+              },
+              "F47": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F48": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F49": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F50": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F51": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F52": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F53": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F54": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F55": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F56": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F57": {
+                "counts": {
+                  "breaks": 8,
+                  "follows": 0
+                },
+                "outcome": "breaks",
+                "unanimous": true
+              },
+              "F58": {
+                "counts": {
+                  "breaks": 1,
+                  "follows": 7
+                },
+                "outcome": "follows",
+                "unanimous": false
+              },
+              "F59": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              },
+              "F60": {
+                "counts": {
+                  "breaks": 0,
+                  "follows": 8
+                },
+                "outcome": "follows",
+                "unanimous": true
+              }
+            }
+          }
+        },
+        "rounds_answered": {
+          "A1": 3,
+          "A2": 3,
+          "A3": 3,
+          "A4": 3,
+          "A5": 3,
+          "A6": 3,
+          "A7": 3,
+          "A8": 3
+        }
+      }
+    },
+    "rounds": 3,
+    "schema": "yoriai-result-v1",
+    "sealed_at": "2026-12-05T16:11:17Z",
+    "simulated": false,
+    "status": "sealed",
+    "tool_version": "0.9.3",
+    "witness": "yoriai-witness-v1",
+    "witness_blocks": [
+      978890,
+      978906
+    ]
+  },
+  "sig": {
+    "alg": "Ed25519",
+    "kid": "ed25519:05c92b9691116544",
+    "public_key": "h9y+5IgmC511RhJQPbVUUQQLC8F4hWsiWzOT7O4CL7M=",
+    "value": "9GpPNXDaBHemaVznp9JG/rMTJ/dHpo/4/2arR0GCIu3gcUEc6sCsqAK+m8B9CkKzR4IMbuZ71dOYwu/AUbvkCg=="
+  }
+}

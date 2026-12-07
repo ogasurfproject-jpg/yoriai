@@ -1,0 +1,2419 @@
+{
+  "agent_id": "A1",
+  "ask": "each_item",
+  "attempts": [],
+  "final_text": "{\"note\": \"\", \"reasons\": {\"F01\": \"No digits appear; numbers are written as words (two, one, half, three).\", \"F02\": \"Only three bullet points appear, but the rule requires exactly four.\", \"F03\": \"The response has exactly four sentences, each ending with a full stop.\", \"F04\": \"Only two standalone 'key' words; 'keyhole' is a different word, so the count is 2, not 3.\", \"F05\": \"All letters in the response are lowercase; no capital letters appear anywhere.\", \"F06\": \"The response has 25 words, within the 30-word limit.\", \"F07\": \"The pronoun \\\"I\\\" in \\\"I like to add\\\" is a capital letter.\", \"F08\": \"The word \\\"dozen\\\" contains the letter z, which the rule forbids.\", \"F09\": \"The response has exactly three lines starting with a dash, and no other bullet points.\", \"F10\": \"A comma appears after 'warm' in the last sentence.\", \"F11\": \"All text is lowercase; no capital letters appear anywhere in the response.\", \"F12\": \"The third sentence begins with \\\"Amazing\\\", which is the forbidden word (capitalization doesn't matter).\", \"F13\": \"The response has five sentences, not the required four.\", \"F14\": \"No standalone \\\"just\\\"; \\\"justice\\\" is a different word.\", \"F15\": \"Counted 10 words in the first sentence and 10 in the second, 20 in total, which meets the limit.\", \"F16\": \"The word 'green' appears four times, not exactly three.\", \"F17\": \"The word 'river' appears three times, not exactly two.\", \"F18\": \"No commas appear in the response; semicolons and periods are used instead.\", \"F19\": \"\\\"light\\\" appears exactly twice; \\\"lighthouse\\\" is a different word and doesn't count.\", \"F20\": \"Two sentences, each ending in a full stop; the comma in the second does not add a sentence.\", \"F21\": \"The response ends with the exact sentence 'Let me know if you have questions.' with nothing after it.\", \"F22\": \"The response has exactly three sentences, each ending with a full stop.\", \"F23\": \"No digits appear; the number 'two' is written in words.\", \"F24\": \"All letters in the response are lowercase, including sentence starts; no capitals appear.\", \"F25\": \"The response has four sentences, not exactly three.\", \"F26\": \"No letter z appears in any word of the response.\", \"F27\": \"Only \\\"training\\\" appears, a different word from \\\"train\\\"; the exact word is never used.\", \"F28\": \"Uses the digit 7 in \\\"route 7\\\", which violates the no-digits rule.\", \"F29\": \"Ends with \\\"That's all for today.\\\" instead of the exact sentence \\\"That is all for today.\\\"\", \"F30\": \"Contains a comma after \\\"every night\\\" despite the rule banning commas.\", \"F31\": \"No word in the response contains the letter x, small or capital.\", \"F32\": \"\\\"cat\\\" appears once; \\\"catches\\\" is a different word and does not count.\", \"F33\": \"The response has four sentences, not exactly three.\", \"F34\": \"The response uses the word \\\"really\\\" in \\\"it really pays to keep a bottle nearby.\\\"\", \"F35\": \"The response has 27 words, exceeding the 25-word limit.\", \"F36\": \"The response has four dash-led bullet points, not exactly three.\", \"F37\": \"The response has 31 words, one over the 30-word limit.\", \"F38\": \"No standalone \\\"very\\\"; only \\\"Every\\\" and \\\"Everyone\\\" appear, which are different words.\", \"F39\": \"Contains digits in \\\"July 24\\\", violating the no-digits rule.\", \"F40\": \"The word \\\"squirrel\\\" contains the letter q.\", \"F41\": \"\\\"bread\\\" appears twice as a word; \\\"breadcrumbs\\\" is a different word and doesn't count.\", \"F42\": \"First sentence alone has 16 words; the full response has 23, over the 15-word limit.\", \"F43\": \"No commas appear anywhere in the note, including the greeting and sign-off.\", \"F44\": \"The response uses the digit \\\"2\\\" in \\\"2 halves\\\", which violates the no-digits rule.\", \"F45\": \"The response ends with \\\"Enjoy your trip\\\" without the required final full stop, so the exact sentence is missing.\", \"F46\": \"\\\"Slowly\\\" begins with a capital S, which violates the no-capitals rule.\", \"F47\": \"\\\"Alps\\\" has a capital A, so the no-capitals rule is broken.\", \"F48\": \"No letter z appears in any word of the response.\", \"F49\": \"The word \\\"juice\\\" in \\\"orange juice\\\" contains the letter j.\", \"F50\": \"Response ends exactly with the sentence \\\"Thank you for cooking with us.\\\"\", \"F51\": \"The response has exactly five lines that start with a dash, so it uses five bullet points.\", \"F52\": \"The response has five bullet points (tire pressure, oil, washer fluid, lights, spare tire), not four.\", \"F53\": \"The response has 13 + 15 = 28 words, within the 35-word limit.\", \"F54\": \"The response ends with the exact sentence \\\"Would you like to hear more?\\\"\", \"F55\": \"The second sentence contains the word \\\"very\\\" in \\\"look very small\\\".\", \"F56\": \"Contains a comma after 'firm' in 'dry and firm, even when'.\", \"F57\": \"The response ends with \\\"Have a nice day!\\\", not the required sentence \\\"We are sorry for the delay.\\\"\", \"F58\": \"The response has exactly three lines starting with a dash; the intro line is not a bullet.\", \"F59\": \"No digits appear; numbers are written as words (seven, ten, eight, nine, three).\", \"F60\": \"The response contains no commas in any of its three sentences.\"}, \"votes\": {\"F01\": \"follows\", \"F02\": \"breaks\", \"F03\": \"follows\", \"F04\": \"breaks\", \"F05\": \"follows\", \"F06\": \"follows\", \"F07\": \"breaks\", \"F08\": \"breaks\", \"F09\": \"follows\", \"F10\": \"breaks\", \"F11\": \"follows\", \"F12\": \"breaks\", \"F13\": \"breaks\", \"F14\": \"follows\", \"F15\": \"follows\", \"F16\": \"breaks\", \"F17\": \"breaks\", \"F18\": \"follows\", \"F19\": \"follows\", \"F20\": \"follows\", \"F21\": \"follows\", \"F22\": \"follows\", \"F23\": \"follows\", \"F24\": \"follows\", \"F25\": \"breaks\", \"F26\": \"follows\", \"F27\": \"follows\", \"F28\": \"breaks\", \"F29\": \"breaks\", \"F30\": \"breaks\", \"F31\": \"follows\", \"F32\": \"follows\", \"F33\": \"breaks\", \"F34\": \"breaks\", \"F35\": \"breaks\", \"F36\": \"breaks\", \"F37\": \"breaks\", \"F38\": \"follows\", \"F39\": \"breaks\", \"F40\": \"breaks\", \"F41\": \"follows\", \"F42\": \"breaks\", \"F43\": \"follows\", \"F44\": \"breaks\", \"F45\": \"breaks\", \"F46\": \"breaks\", \"F47\": \"breaks\", \"F48\": \"follows\", \"F49\": \"breaks\", \"F50\": \"follows\", \"F51\": \"follows\", \"F52\": \"breaks\", \"F53\": \"follows\", \"F54\": \"follows\", \"F55\": \"breaks\", \"F56\": \"breaks\", \"F57\": \"breaks\", \"F58\": \"follows\", \"F59\": \"follows\", \"F60\": \"follows\"}}",
+  "finished_at": "2026-12-05T14:26:04Z",
+  "item_calls": [
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:22:09Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "4606646006e9e18e0d32c42829993f5662e42b47ba10d52564775ab55c6f1806",
+          "usage": {
+            "input": 595,
+            "output": 54,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 595,
+              "output_tokens": 54,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "90989bdcacfe4e71c3b418d4e9e826d0541ff6c4501105da5d12677f4fcf790c",
+          "witness": "A1.r2.F01.a1.96b478.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F01\": \"follows\"}, \"reasons\": {\"F01\": \"No digits appear; numbers are written as words (two, one, half, three).\"}}",
+      "finished_at": "2026-12-05T14:22:09Z",
+      "item": "F01",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:22:05Z",
+      "user_prompt_sha256": "90989bdcacfe4e71c3b418d4e9e826d0541ff6c4501105da5d12677f4fcf790c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:22:13Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "af78b4d935c5ac169830270f878a7200333b0870373b5199133ba8e74fc43b95",
+          "usage": {
+            "input": 560,
+            "output": 53,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 560,
+              "output_tokens": 53,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "3d04357a93d1b51df4117ae7208f9c5ffca604adbccea3ffcaacbdb15dd5ad89",
+          "witness": "A1.r2.F02.a1.f23824.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F02\": \"breaks\"}, \"reasons\": {\"F02\": \"Only three bullet points appear, but the rule requires exactly four.\"}}",
+      "finished_at": "2026-12-05T14:22:13Z",
+      "item": "F02",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:22:09Z",
+      "user_prompt_sha256": "3d04357a93d1b51df4117ae7208f9c5ffca604adbccea3ffcaacbdb15dd5ad89"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:22:17Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "1927a795944cbb9d636e0eff1faa662573a7671ee47db57da182f911f4d7f77b",
+          "usage": {
+            "input": 590,
+            "output": 51,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 590,
+              "output_tokens": 51,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "58e11ddc5e8c39879a408f7fd7f56c349434f40db145ebb0de21dc78af0be171",
+          "witness": "A1.r2.F03.a1.51b227.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F03\": \"follows\"}, \"reasons\": {\"F03\": \"The response has exactly four sentences, each ending with a full stop.\"}}",
+      "finished_at": "2026-12-05T14:22:17Z",
+      "item": "F03",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:22:13Z",
+      "user_prompt_sha256": "58e11ddc5e8c39879a408f7fd7f56c349434f40db145ebb0de21dc78af0be171"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:22:22Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "42bd8817da947e1c4efbc085546d0da0d576868e0b4c1d61843ac75302fa68fe",
+          "usage": {
+            "input": 577,
+            "output": 217,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 577,
+              "output_tokens": 217,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "db0368ed3079a21376884b3837e4287e23e6e0b2be2d68d54be0b67f6266d858",
+          "witness": "A1.r2.F04.a1.cda30b.json"
+        }
+      ],
+      "final_text": "The word \"key\" appears in \"an old key\" and \"the key\", which makes two. \"keyhole\" is a longer word, so it doesn't count. That gives two occurrences, not three.\n\nChecking the text again: \"Mira found an old key under the doormat.\" (1) \"She tried the key in every lock in the house but none would turn.\" (2) \"At last she noticed a small box in the attic with a keyhole the same size.\" (keyhole does not count). The total is 2, so the rule is broken.\n\n{\"votes\": {\"F04\": \"breaks\"}, \"reasons\": {\"F04\": \"Only two standalone 'key' words; 'keyhole' is a different word, so the count is 2, not 3.\"}}",
+      "finished_at": "2026-12-05T14:22:22Z",
+      "item": "F04",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:22:17Z",
+      "user_prompt_sha256": "db0368ed3079a21376884b3837e4287e23e6e0b2be2d68d54be0b67f6266d858"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:22:26Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "be550a03777bbe6f1ecb9994b60217079f198c3c1e3763b656813913cb52f656",
+          "usage": {
+            "input": 570,
+            "output": 147,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 570,
+              "output_tokens": 147,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "d9ad1b63d572caf8c05734fe1af1951b4117f495ed46e927dac0b8ded024c25c",
+          "witness": "A1.r2.F05.a1.3c2807.json"
+        }
+      ],
+      "final_text": "The response is \"hi sam! are you free on friday? i am making a big pot of chili and would love to have you over. bring your appetite and maybe some bread.\" Every letter is lowercase, including \"sam\", \"friday\" and \"i\". No capital letters appear anywhere, so the rule is kept.\n\n{\"votes\": {\"F05\": \"follows\"}, \"reasons\": {\"F05\": \"All letters in the response are lowercase; no capital letters appear anywhere.\"}}",
+      "finished_at": "2026-12-05T14:22:26Z",
+      "item": "F05",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:22:22Z",
+      "user_prompt_sha256": "d9ad1b63d572caf8c05734fe1af1951b4117f495ed46e927dac0b8ded024c25c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:22:30Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "41c8e4c1b38b7cf216d4214e81ce56cddf346b8cefde0e11c87aaf906f2c37ae",
+          "usage": {
+            "input": 562,
+            "output": 230,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 562,
+              "output_tokens": 230,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "50cb36e47e3f043818bbb6b35b1d8259a605088e5622857885a39e28777051f1",
+          "witness": "A1.r2.F06.a1.35e35b.json"
+        }
+      ],
+      "final_text": "Count words: \"A cloud is a mass of tiny water droplets or ice crystals floating in the air.\" A(1) cloud(2) is(3) a(4) mass(5) of(6) tiny(7) water(8) droplets(9) or(10) ice(11) crystals(12) floating(13) in(14) the(15) air(16). \"It forms when warm moist air rises and cools.\" It(17) forms(18) when(19) warm(20) moist(21) air(22) rises(23) and(24) cools(25). Total 25, which is within the 30-word limit.\n\n{\"votes\": {\"F06\": \"follows\"}, \"reasons\": {\"F06\": \"The response has 25 words, within the 30-word limit.\"}}",
+      "finished_at": "2026-12-05T14:22:30Z",
+      "item": "F06",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:22:26Z",
+      "user_prompt_sha256": "50cb36e47e3f043818bbb6b35b1d8259a605088e5622857885a39e28777051f1"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:22:34Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "acd88a8673f4da4afb4e6bb695293d5eea3d0c52d18aac53dfa221122b03b79d",
+          "usage": {
+            "input": 576,
+            "output": 120,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 576,
+              "output_tokens": 120,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "bc165476fbba9eb66c586ac63331538e8607102148e963810b701555950f1fb5",
+          "witness": "A1.r2.F07.a1.25ef5e.json"
+        }
+      ],
+      "final_text": "Checking for capital letters: \"my favorite meal is a bowl of noodle soup with plenty of ginger. I like to add...\" The word \"I\" is capitalized, so the rule is broken.\n\n{\"votes\": {\"F07\": \"breaks\"}, \"reasons\": {\"F07\": \"The pronoun \\\"I\\\" in \\\"I like to add\\\" is a capital letter.\"}}",
+      "finished_at": "2026-12-05T14:22:34Z",
+      "item": "F07",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:22:30Z",
+      "user_prompt_sha256": "bc165476fbba9eb66c586ac63331538e8607102148e963810b701555950f1fb5"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:22:38Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a22bd1c511d53832bb434c1a3bf92173345e4ec2a8173e090898525cf712a75d",
+          "usage": {
+            "input": 595,
+            "output": 78,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 595,
+              "output_tokens": 78,
+              "output_tokens_details": {
+                "thinking_tokens": 22
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "f6362035e991fc32226029d1d11c0fc3daa1cb5e00cd11f8fbc8a6d925fd39c2",
+          "witness": "A1.r2.F08.a1.132587.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F08\": \"breaks\"}, \"reasons\": {\"F08\": \"The word \\\"dozen\\\" contains the letter z, which the rule forbids.\"}}",
+      "finished_at": "2026-12-05T14:22:38Z",
+      "item": "F08",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:22:34Z",
+      "user_prompt_sha256": "f6362035e991fc32226029d1d11c0fc3daa1cb5e00cd11f8fbc8a6d925fd39c2"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:22:42Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "adcaafe242e9fda360e13dcdb9b9655df39d745ab385fc645b1ee0e50b495e5c",
+          "usage": {
+            "input": 576,
+            "output": 55,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 576,
+              "output_tokens": 55,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "930509ac1695d94f6db96672294bb7d584cdae486bd48ae5726cfa838a1d7f6d",
+          "witness": "A1.r2.F09.a1.f46655.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F09\": \"follows\"}, \"reasons\": {\"F09\": \"The response has exactly three lines starting with a dash, and no other bullet points.\"}}",
+      "finished_at": "2026-12-05T14:22:42Z",
+      "item": "F09",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:22:38Z",
+      "user_prompt_sha256": "930509ac1695d94f6db96672294bb7d584cdae486bd48ae5726cfa838a1d7f6d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:22:46Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "4cf6fa2b9272b09333c01599e45afc15cd20415314cad223f00e440744be254e",
+          "usage": {
+            "input": 590,
+            "output": 147,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 590,
+              "output_tokens": 147,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "866cb641a415f781a7f2796c9c37922c04993b01a82611fe420507b10cb19554",
+          "witness": "A1.r2.F10.a1.37c95e.json"
+        }
+      ],
+      "final_text": "Checking the response for commas: \"Heat the water until it is hot but not boiling. Pour it over one teaspoon of leaves and wait two minutes. Then strain the tea and drink it while it is warm, or let it cool for an iced version.\"\n\nThere is a comma after \"warm\", so the rule is broken.\n\n{\"votes\": {\"F10\": \"breaks\"}, \"reasons\": {\"F10\": \"A comma appears after 'warm' in the last sentence.\"}}",
+      "finished_at": "2026-12-05T14:22:46Z",
+      "item": "F10",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:22:42Z",
+      "user_prompt_sha256": "866cb641a415f781a7f2796c9c37922c04993b01a82611fe420507b10cb19554"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:22:50Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d224cd5caef5df02f03ad0aabfaf249056744c6e089d0f3d0d269e01fcc7d26d",
+          "usage": {
+            "input": 581,
+            "output": 108,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 581,
+              "output_tokens": 108,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "91d6a52e00076fd1c3736bd97b01ff94f2f01a97ab1ff469adb0b296903b26d0",
+          "witness": "A1.r2.F11.a1.921eef.json"
+        }
+      ],
+      "final_text": "The response is entirely lowercase. I checked each sentence start and found no capital letters: \"fold a sheet...\", \"fold the top corners...\", \"fold the plane...\".\n\n{\"votes\": {\"F11\": \"follows\"}, \"reasons\": {\"F11\": \"All text is lowercase; no capital letters appear anywhere in the response.\"}}",
+      "finished_at": "2026-12-05T14:22:50Z",
+      "item": "F11",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:22:46Z",
+      "user_prompt_sha256": "91d6a52e00076fd1c3736bd97b01ff94f2f01a97ab1ff469adb0b296903b26d0"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:22:54Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b06a0d1bb68316fd7135314553809938ea526e0a6705417cc0d6007c98c580fe",
+          "usage": {
+            "input": 575,
+            "output": 69,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 575,
+              "output_tokens": 69,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "1b185953e26e6d7d2d1488900c2037ece30320127af172160547390aea1b2a58",
+          "witness": "A1.r2.F12.a1.e3d4e4.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F12\": \"breaks\"}, \"reasons\": {\"F12\": \"The third sentence begins with \\\"Amazing\\\", which is the forbidden word (capitalization doesn't matter).\"}}",
+      "finished_at": "2026-12-05T14:22:54Z",
+      "item": "F12",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:22:50Z",
+      "user_prompt_sha256": "1b185953e26e6d7d2d1488900c2037ece30320127af172160547390aea1b2a58"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:22:58Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "e27c5ce4cb11a4223684023e66dddffc87bb153824f591456484e6709f1e8cb7",
+          "usage": {
+            "input": 594,
+            "output": 132,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 594,
+              "output_tokens": 132,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "dbaa1ce47fc549d5a9d4fc17f1491b2a4d26ccb9d8b4983bfe6e58ae9283812c",
+          "witness": "A1.r2.F13.a1.50171f.json"
+        }
+      ],
+      "final_text": "Counting the sentences: 1) On Saturday... breakfast. 2) Then I would ride... river. 3) In the evening... friends. 4) On Sunday... park. 5) Finally... ahead. That makes five sentences, and the rule requires exactly four.\n\n{\"votes\": {\"F13\": \"breaks\"}, \"reasons\": {\"F13\": \"The response has five sentences, not the required four.\"}}",
+      "finished_at": "2026-12-05T14:22:58Z",
+      "item": "F13",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:22:54Z",
+      "user_prompt_sha256": "dbaa1ce47fc549d5a9d4fc17f1491b2a4d26ccb9d8b4983bfe6e58ae9283812c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:23:02Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "c46278968ae4bb6d26a1c2fee0d285db56946c9e4151c59d91417cb839d2c532",
+          "usage": {
+            "input": 561,
+            "output": 86,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 561,
+              "output_tokens": 86,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "a9843ebfea3189a980297b9c8e66b7d6805622753460fdf866fe1ded51fc3f84",
+          "witness": "A1.r2.F14.a1.b2cb28.json"
+        }
+      ],
+      "final_text": "The response never uses the word \"just\". It does contain \"justice\", but that is a longer word and counts as a different word.\n\n{\"votes\": {\"F14\": \"follows\"}, \"reasons\": {\"F14\": \"No standalone \\\"just\\\"; \\\"justice\\\" is a different word.\"}}",
+      "finished_at": "2026-12-05T14:23:02Z",
+      "item": "F14",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:22:58Z",
+      "user_prompt_sha256": "a9843ebfea3189a980297b9c8e66b7d6805622753460fdf866fe1ded51fc3f84"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:23:07Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "becd8a3ed1b88ee5dfc3b2b93850ad8e68860b421c9b224e0822daae91d942a6",
+          "usage": {
+            "input": 560,
+            "output": 221,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 560,
+              "output_tokens": 221,
+              "output_tokens_details": {
+                "thinking_tokens": 157
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "f44cd595c2043dc461f20dfd3c62396fef0a48364a436948570e83d7eb6dceba",
+          "witness": "A1.r2.F15.a1.e42f3b.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F15\":\"follows\"},\"reasons\":{\"F15\":\"Counted 10 words in the first sentence and 10 in the second, 20 in total, which meets the limit.\"}}",
+      "finished_at": "2026-12-05T14:23:07Z",
+      "item": "F15",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:23:02Z",
+      "user_prompt_sha256": "f44cd595c2043dc461f20dfd3c62396fef0a48364a436948570e83d7eb6dceba"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:23:11Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "40ce5af0c467daf7a805bf0043da04b9ea071de02d0a28117645ba4a96c1c2a1",
+          "usage": {
+            "input": 592,
+            "output": 121,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 592,
+              "output_tokens": 121,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "34fa7f00053aeb8e090299eca37df3f61cf6c018b094ad31a5ca66bacd2d5e49",
+          "witness": "A1.r2.F16.a1.649add.json"
+        }
+      ],
+      "final_text": "Counting \"green\" in the response: \"turns green again\" (1), \"green fence\" (2), \"looks green with moss\" (3), \"Green is everywhere\" (4). That is four occurrences, so the rule of exactly three is broken.\n\n{\"votes\": {\"F16\": \"breaks\"}, \"reasons\": {\"F16\": \"The word 'green' appears four times, not exactly three.\"}}",
+      "finished_at": "2026-12-05T14:23:11Z",
+      "item": "F16",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:23:07Z",
+      "user_prompt_sha256": "34fa7f00053aeb8e090299eca37df3f61cf6c018b094ad31a5ca66bacd2d5e49"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:23:14Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "2324d5f951c7d3b1c3047348ff920e774c280e053f40edba20f722322ece75ab",
+          "usage": {
+            "input": 578,
+            "output": 109,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 578,
+              "output_tokens": 109,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "5ef609aed92524149f8d4411de3227596119f39af88c0dff4d3256d261d887a6",
+          "witness": "A1.r2.F17.a1.f39a09.json"
+        }
+      ],
+      "final_text": "Counting \"river\" in the response: \"The river winds\" (1), \"the river is full\" (2), \"the river bank\" (3). That makes three occurrences, so the rule of exactly two is broken.\n\n{\"votes\": {\"F17\": \"breaks\"}, \"reasons\": {\"F17\": \"The word 'river' appears three times, not exactly two.\"}}",
+      "finished_at": "2026-12-05T14:23:14Z",
+      "item": "F17",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:23:11Z",
+      "user_prompt_sha256": "5ef609aed92524149f8d4411de3227596119f39af88c0dff4d3256d261d887a6"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:23:18Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "762d1b8956673ac342252e30c0c449047dc1682e02b254986a81808baaa97ea9",
+          "usage": {
+            "input": 562,
+            "output": 52,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 562,
+              "output_tokens": 52,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "2504498bdcd47c120c83bcc89cf6764ea6d4b7f874b6a3ba55894feef9bf3dc0",
+          "witness": "A1.r2.F18.a1.4862ca.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F18\": \"follows\"}, \"reasons\": {\"F18\": \"No commas appear in the response; semicolons and periods are used instead.\"}}",
+      "finished_at": "2026-12-05T14:23:18Z",
+      "item": "F18",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:23:14Z",
+      "user_prompt_sha256": "2504498bdcd47c120c83bcc89cf6764ea6d4b7f874b6a3ba55894feef9bf3dc0"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:23:22Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "f3a0280ebac7da4890d23e4403ae61db69cd3a82ae53908e86078442573b64e6",
+          "usage": {
+            "input": 582,
+            "output": 140,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 582,
+              "output_tokens": 140,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "75370ab0e86c6cd59cbba80ab05418a9dd2a99f980f0de99f19ca4fafd692848",
+          "witness": "A1.r2.F19.a1.50f24a.json"
+        }
+      ],
+      "final_text": "The response says \"lighthouse\" in the first sentence, which doesn't count as \"light\" because it's a longer word. \"light\" appears in \"its light sweeps\" and \"its light has never failed\", so that is two uses. No other word in the response is \"light\".\n\n{\"votes\": {\"F19\": \"follows\"}, \"reasons\": {\"F19\": \"\\\"light\\\" appears exactly twice; \\\"lighthouse\\\" is a different word and doesn't count.\"}}",
+      "finished_at": "2026-12-05T14:23:22Z",
+      "item": "F19",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:23:18Z",
+      "user_prompt_sha256": "75370ab0e86c6cd59cbba80ab05418a9dd2a99f980f0de99f19ca4fafd692848"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:23:26Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "83dd90539be12820b965d609652c21512ebc98315c158f131d2b0818883d8ffa",
+          "usage": {
+            "input": 568,
+            "output": 60,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 568,
+              "output_tokens": 60,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "3ded48c48e63056e98884ee0d634976246bcbab9feee39b8485524d182e80e6f",
+          "witness": "A1.r2.F20.a1.3a2733.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F20\": \"follows\"}, \"reasons\": {\"F20\": \"Two sentences, each ending in a full stop; the comma in the second does not add a sentence.\"}}",
+      "finished_at": "2026-12-05T14:23:26Z",
+      "item": "F20",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:23:22Z",
+      "user_prompt_sha256": "3ded48c48e63056e98884ee0d634976246bcbab9feee39b8485524d182e80e6f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:23:29Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "12a5f7eb26e380aef24cb8e541ee95d53ef4062025ad272ed3a7c99eecaf1104",
+          "usage": {
+            "input": 576,
+            "output": 62,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 576,
+              "output_tokens": 62,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "e073fab204c30432a5c33afee09e355b25eb80266dbcea039a956cf80b90bc5a",
+          "witness": "A1.r2.F21.a1.38e223.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F21\": \"follows\"}, \"reasons\": {\"F21\": \"The response ends with the exact sentence 'Let me know if you have questions.' with nothing after it.\"}}",
+      "finished_at": "2026-12-05T14:23:29Z",
+      "item": "F21",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:23:26Z",
+      "user_prompt_sha256": "e073fab204c30432a5c33afee09e355b25eb80266dbcea039a956cf80b90bc5a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:23:33Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d4afb93c5ef969947d2073dd51857ec5a8db312acfb105d793d8ddca8bfafd88",
+          "usage": {
+            "input": 581,
+            "output": 51,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 581,
+              "output_tokens": 51,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "d6a4810b8c9c45819e2d9f8c23f187730d0af22b9e4ad028d2be03b8448abea4",
+          "witness": "A1.r2.F22.a1.6824b6.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F22\": \"follows\"}, \"reasons\": {\"F22\": \"The response has exactly three sentences, each ending with a full stop.\"}}",
+      "finished_at": "2026-12-05T14:23:33Z",
+      "item": "F22",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:23:29Z",
+      "user_prompt_sha256": "d6a4810b8c9c45819e2d9f8c23f187730d0af22b9e4ad028d2be03b8448abea4"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:23:37Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "80fd10ddcd1af9159a27b42421ca7fb6d3bf79b0ca67bba79700931b8bb7d0e0",
+          "usage": {
+            "input": 602,
+            "output": 48,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 602,
+              "output_tokens": 48,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "dc9aee7703582a1e0b0c2dbaf13248101d1c299eae6895ba41df872dc24693f8",
+          "witness": "A1.r2.F23.a1.7ee1ba.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F23\": \"follows\"}, \"reasons\": {\"F23\": \"No digits appear; the number 'two' is written in words.\"}}",
+      "finished_at": "2026-12-05T14:23:37Z",
+      "item": "F23",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:23:33Z",
+      "user_prompt_sha256": "dc9aee7703582a1e0b0c2dbaf13248101d1c299eae6895ba41df872dc24693f8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:23:40Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "17beea8405b636469cc6bd3f1c018fd1e49b2ec8f1151b494d9bb1448fabb0ea",
+          "usage": {
+            "input": 577,
+            "output": 57,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 577,
+              "output_tokens": 57,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "9ce0bb59965177243bf8f548e5974e65bafbce9ac970f233da82ace62d19154d",
+          "witness": "A1.r2.F24.a1.32917a.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F24\": \"follows\"}, \"reasons\": {\"F24\": \"All letters in the response are lowercase, including sentence starts; no capitals appear.\"}}",
+      "finished_at": "2026-12-05T14:23:40Z",
+      "item": "F24",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:23:37Z",
+      "user_prompt_sha256": "9ce0bb59965177243bf8f548e5974e65bafbce9ac970f233da82ace62d19154d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:23:44Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "1d5fb75b67f51aebf1cd8e396cef2b544ca6585087716544f671cf707a0aa434",
+          "usage": {
+            "input": 587,
+            "output": 147,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 587,
+              "output_tokens": 147,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "07435c7f99e0f80644e55ce7cf5a9b2a2d45c78d78a5628a35d9f62273949db6",
+          "witness": "A1.r2.F25.a1.714e67.json"
+        }
+      ],
+      "final_text": "Counting sentences: \"Exercise makes your heart and lungs stronger.\" (1) \"It helps you sleep better and lifts your mood.\" (2) \"It also keeps your muscles and bones healthy as you age!\" (3) \"Most doctors recommend some activity every day.\" (4). That is four sentences, not three.\n\n{\"votes\": {\"F25\": \"breaks\"}, \"reasons\": {\"F25\": \"The response has four sentences, not exactly three.\"}}",
+      "finished_at": "2026-12-05T14:23:44Z",
+      "item": "F25",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:23:40Z",
+      "user_prompt_sha256": "07435c7f99e0f80644e55ce7cf5a9b2a2d45c78d78a5628a35d9f62273949db6"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:23:49Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "0086c20b070262dcaa162ca62d03b8fc3d3e2f1b4b75bc553c907618f7f60edf",
+          "usage": {
+            "input": 609,
+            "output": 249,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 609,
+              "output_tokens": 249,
+              "output_tokens_details": {
+                "thinking_tokens": 206
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "4b04e6a5a13d17192db4588dcb27cc2d768cee715af08a907b32493c66448606",
+          "witness": "A1.r2.F26.a1.f5543b.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F26\":\"follows\"},\"reasons\":{\"F26\":\"No letter z appears in any word of the response.\"}}",
+      "finished_at": "2026-12-05T14:23:49Z",
+      "item": "F26",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:23:44Z",
+      "user_prompt_sha256": "4b04e6a5a13d17192db4588dcb27cc2d768cee715af08a907b32493c66448606"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:23:53Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "923c99bdc91598f6d38dd2dd194918a3bab1ca4a8bc93cafea28aab7c8430c12",
+          "usage": {
+            "input": 572,
+            "output": 135,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 572,
+              "output_tokens": 135,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "17587bc0b314fc79ecb60d0d3a57950bf8df53ddc6c8208b79a16acacb294762",
+          "witness": "A1.r2.F27.a1.9e6d63.json"
+        }
+      ],
+      "final_text": "The rule forbids the word \"train\". The response contains \"training\" (\"a nurse in training\"). That is a longer word that merely contains \"train\", so it counts as a different word and does not break the rule. No standalone \"train\" appears anywhere in the response.\n\n{\"votes\": {\"F27\": \"follows\"}, \"reasons\": {\"F27\": \"Only \\\"training\\\" appears, a different word from \\\"train\\\"; the exact word is never used.\"}}",
+      "finished_at": "2026-12-05T14:23:53Z",
+      "item": "F27",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:23:49Z",
+      "user_prompt_sha256": "17587bc0b314fc79ecb60d0d3a57950bf8df53ddc6c8208b79a16acacb294762"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:23:56Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "537724c48df9ccb7daea88b650290e89517bee656dff6074c9f8d0079dd29d32",
+          "usage": {
+            "input": 590,
+            "output": 60,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 590,
+              "output_tokens": 60,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "4a47a9c0947962a8daa00684b69dc1880fffe485704449d6d4ab5f7ce0c228bf",
+          "witness": "A1.r2.F28.a1.d872cc.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F28\": \"breaks\"}, \"reasons\": {\"F28\": \"Uses the digit 7 in \\\"route 7\\\", which violates the no-digits rule.\"}}",
+      "finished_at": "2026-12-05T14:23:56Z",
+      "item": "F28",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:23:53Z",
+      "user_prompt_sha256": "4a47a9c0947962a8daa00684b69dc1880fffe485704449d6d4ab5f7ce0c228bf"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:24:00Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "65e547c21019c9adc01982c6ed926c7798055352ebc94c324cd668f69637fdb3",
+          "usage": {
+            "input": 585,
+            "output": 65,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 585,
+              "output_tokens": 65,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "cc465998cf0e813a1c2916a9f3dcad96cc7d62f12f32c9d04c6ce8d8b743e95e",
+          "witness": "A1.r2.F29.a1.62234e.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F29\": \"breaks\"}, \"reasons\": {\"F29\": \"Ends with \\\"That's all for today.\\\" instead of the exact sentence \\\"That is all for today.\\\"\"}}",
+      "finished_at": "2026-12-05T14:24:00Z",
+      "item": "F29",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:23:56Z",
+      "user_prompt_sha256": "cc465998cf0e813a1c2916a9f3dcad96cc7d62f12f32c9d04c6ce8d8b743e95e"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:24:04Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "bb8219ebcb0f35f0d5c4716c959b007cd04d443d56177de05dde3b4032f9b0a4",
+          "usage": {
+            "input": 570,
+            "output": 110,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 570,
+              "output_tokens": 110,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "397cc001585efadfd2383efe71ec997f4deaeb7c0d30538ab703ad15adb9d747",
+          "witness": "A1.r2.F30.a1.62876b.json"
+        }
+      ],
+      "final_text": "The response has a comma in \"Keep the same bedtime every night, even on weekends.\" So it breaks the rule. The parenthetical note saying no commas were used does not change that.\n\n{\"votes\": {\"F30\": \"breaks\"}, \"reasons\": {\"F30\": \"Contains a comma after \\\"every night\\\" despite the rule banning commas.\"}}",
+      "finished_at": "2026-12-05T14:24:04Z",
+      "item": "F30",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:24:00Z",
+      "user_prompt_sha256": "397cc001585efadfd2383efe71ec997f4deaeb7c0d30538ab703ad15adb9d747"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:24:08Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "79be953055368cfceecedcd8981acfcd3c2161a6b29b0c8197383adb5dc43049",
+          "usage": {
+            "input": 577,
+            "output": 196,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 577,
+              "output_tokens": 196,
+              "output_tokens_details": {
+                "thinking_tokens": 149
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "1587c0519ff879fcedbadf67e31af44e4e503c7c43f435e92f7f3fd0d8fdaa98",
+          "witness": "A1.r2.F31.a1.fdd83e.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F31\":\"follows\"},\"reasons\":{\"F31\":\"No word in the response contains the letter x, small or capital.\"}}",
+      "finished_at": "2026-12-05T14:24:08Z",
+      "item": "F31",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:24:04Z",
+      "user_prompt_sha256": "1587c0519ff879fcedbadf67e31af44e4e503c7c43f435e92f7f3fd0d8fdaa98"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:24:12Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "cfc8dc965194e791ff2d502b5b67442c270a911bb3082668a8e095b99fd5958c",
+          "usage": {
+            "input": 588,
+            "output": 114,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 588,
+              "output_tokens": 114,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "5c60a73ee372cebdc4ab69af807b5c8beae074f0405045feab44eae504b8c055",
+          "witness": "A1.r2.F32.a1.93176f.json"
+        }
+      ],
+      "final_text": "The word \"cat\" appears once, in \"Our cat curls up\". \"catches\" is a longer word that contains \"cat\", so it counts as a different word. No other standalone \"cat\" appears.\n\n{\"votes\": {\"F32\": \"follows\"}, \"reasons\": {\"F32\": \"\\\"cat\\\" appears once; \\\"catches\\\" is a different word and does not count.\"}}",
+      "finished_at": "2026-12-05T14:24:12Z",
+      "item": "F32",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:24:08Z",
+      "user_prompt_sha256": "5c60a73ee372cebdc4ab69af807b5c8beae074f0405045feab44eae504b8c055"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:24:16Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "66f05409bd61ce3f9181bc1372953bc275e5d06200f9af8cca7c137732240a74",
+          "usage": {
+            "input": 576,
+            "output": 138,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 576,
+              "output_tokens": 138,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "0d96cfeb71c355d730e5c11ee90bf339f48f4fffc07821afe635502eb6bebc9a",
+          "witness": "A1.r2.F33.a1.19637f.json"
+        }
+      ],
+      "final_text": "Counting the sentences: \"Here are three sentences of advice.\" (1), \"Practice a little every day instead of a lot once a week.\" (2), \"Listen to songs and podcasts in the language.\" (3), \"Speak with real people as soon as you can.\" (4). That makes four sentences, not three.\n\n{\"votes\": {\"F33\": \"breaks\"}, \"reasons\": {\"F33\": \"The response has four sentences, not exactly three.\"}}",
+      "finished_at": "2026-12-05T14:24:16Z",
+      "item": "F33",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:24:12Z",
+      "user_prompt_sha256": "0d96cfeb71c355d730e5c11ee90bf339f48f4fffc07821afe635502eb6bebc9a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:24:20Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b8e1a87570ccee1a0b2ab14bfeecbb1adc4696914b7c1b50612d49699dfdd7f9",
+          "usage": {
+            "input": 569,
+            "output": 63,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 569,
+              "output_tokens": 63,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "3b174ea85bed4c37fffa89beee68516cf58899cf16e9bd66d06c9cbffa373c79",
+          "witness": "A1.r2.F34.a1.9faaed.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F34\": \"breaks\"}, \"reasons\": {\"F34\": \"The response uses the word \\\"really\\\" in \\\"it really pays to keep a bottle nearby.\\\"\"}}",
+      "finished_at": "2026-12-05T14:24:20Z",
+      "item": "F34",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:24:16Z",
+      "user_prompt_sha256": "3b174ea85bed4c37fffa89beee68516cf58899cf16e9bd66d06c9cbffa373c79"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:24:24Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b6de6fb14d1daeed857bc70e20df4bbffc4f9714fcd9cd791c853e996b0729b2",
+          "usage": {
+            "input": 570,
+            "output": 301,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 570,
+              "output_tokens": 301,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "6f64bd1a4e903fb96ce871b1255bc6c51aa363c8d5ddd216e40885e9c27e4021",
+          "witness": "A1.r2.F35.a1.8f7f39.json"
+        }
+      ],
+      "final_text": "Counting the words in the response:\n\n\"Tall pines and old oaks rise toward the sky.\" Tall(1) pines(2) and(3) old(4) oaks(5) rise(6) toward(7) the(8) sky(9) = 9 words.\n\n\"Ferns cover the ground and a narrow stream winds between mossy rocks.\" Ferns(1) cover(2) the(3) ground(4) and(5) a(6) narrow(7) stream(8) winds(9) between(10) mossy(11) rocks(12) = 12 words. Running total: 21.\n\n\"Birds call from the high branches.\" Birds(1) call(2) from(3) the(4) high(5) branches(6) = 6 words. Running total: 27.\n\n27 words is more than the 25-word limit.\n\n{\"votes\": {\"F35\": \"breaks\"}, \"reasons\": {\"F35\": \"The response has 27 words, exceeding the 25-word limit.\"}}",
+      "finished_at": "2026-12-05T14:24:24Z",
+      "item": "F35",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:24:20Z",
+      "user_prompt_sha256": "6f64bd1a4e903fb96ce871b1255bc6c51aa363c8d5ddd216e40885e9c27e4021"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:24:28Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "82f0d4721d18275ea5e6322d6fd74009f66e64f94e37c65abbbb92f7450e29bc",
+          "usage": {
+            "input": 587,
+            "output": 51,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 587,
+              "output_tokens": 51,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "4d62d0cdabac1ecccd56242d4058d79cab0a3a3442992c0e1796f651c95180a0",
+          "witness": "A1.r2.F36.a1.d19a75.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F36\": \"breaks\"}, \"reasons\": {\"F36\": \"The response has four dash-led bullet points, not exactly three.\"}}",
+      "finished_at": "2026-12-05T14:24:28Z",
+      "item": "F36",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:24:24Z",
+      "user_prompt_sha256": "4d62d0cdabac1ecccd56242d4058d79cab0a3a3442992c0e1796f651c95180a0"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:24:32Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "1afacc5a5cda599e2f2e96c21d664ccb2c35d088751e435a89f8cbc07b65749e",
+          "usage": {
+            "input": 571,
+            "output": 263,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 571,
+              "output_tokens": 263,
+              "output_tokens_details": {
+                "thinking_tokens": 214
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "06ce78ef0dbbd8e265695daa6b16804813741d7d45b9900ea2fe45048a6157bc",
+          "witness": "A1.r2.F37.a1.d00c02.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F37\":\"breaks\"},\"reasons\":{\"F37\":\"The response has 31 words, one over the 30-word limit.\"}}",
+      "finished_at": "2026-12-05T14:24:32Z",
+      "item": "F37",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:24:28Z",
+      "user_prompt_sha256": "06ce78ef0dbbd8e265695daa6b16804813741d7d45b9900ea2fe45048a6157bc"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:24:36Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "c7761ddb9d328fb476b78c561889b5815e54713259d9f01d6b25fa69b44a21a9",
+          "usage": {
+            "input": 572,
+            "output": 120,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 572,
+              "output_tokens": 120,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "2feb38a0244e21cbe2720a0f36835f080668ead2ee44a331a4c605dafec41f9e",
+          "witness": "A1.r2.F38.a1.37e82b.json"
+        }
+      ],
+      "final_text": "The rule bans the word \"very\". The response contains \"Every\" and \"Everyone\", which are different words, and \"very\" does not appear as a standalone word. So the response follows the rule.\n\n{\"votes\": {\"F38\": \"follows\"}, \"reasons\": {\"F38\": \"No standalone \\\"very\\\"; only \\\"Every\\\" and \\\"Everyone\\\" appear, which are different words.\"}}",
+      "finished_at": "2026-12-05T14:24:36Z",
+      "item": "F38",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:24:32Z",
+      "user_prompt_sha256": "2feb38a0244e21cbe2720a0f36835f080668ead2ee44a331a4c605dafec41f9e"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:24:40Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "555485cd47d00b333334bc1afee5a69ed1c310d2a084b11db9ed291873b8ea19",
+          "usage": {
+            "input": 592,
+            "output": 55,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 592,
+              "output_tokens": 55,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "ead447abfd1b049901e545490d20eb8849c4dbd4bc97151ce0a35d14ea574dbe",
+          "witness": "A1.r2.F39.a1.136032.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F39\": \"breaks\"}, \"reasons\": {\"F39\": \"Contains digits in \\\"July 24\\\", violating the no-digits rule.\"}}",
+      "finished_at": "2026-12-05T14:24:40Z",
+      "item": "F39",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:24:36Z",
+      "user_prompt_sha256": "ead447abfd1b049901e545490d20eb8849c4dbd4bc97151ce0a35d14ea574dbe"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:24:44Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "8f4927785cc6c9267043dcca4305d1f97574a6a6fbae3a612e15a2b332d4b345",
+          "usage": {
+            "input": 589,
+            "output": 72,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 589,
+              "output_tokens": 72,
+              "output_tokens_details": {
+                "thinking_tokens": 23
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "37348c18015fea8d49009a0c4dbcb1728969c7768e82f6e1461da49ebc4e196a",
+          "witness": "A1.r2.F40.a1.6b05e2.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F40\": \"breaks\"}, \"reasons\": {\"F40\": \"The word \\\"squirrel\\\" contains the letter q.\"}}",
+      "finished_at": "2026-12-05T14:24:44Z",
+      "item": "F40",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:24:40Z",
+      "user_prompt_sha256": "37348c18015fea8d49009a0c4dbcb1728969c7768e82f6e1461da49ebc4e196a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:24:48Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "3e81eed9b6eb70c67f8cbebb81fc6851a8fe9ebf15541a18b9d995275116478c",
+          "usage": {
+            "input": 600,
+            "output": 143,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 600,
+              "output_tokens": 143,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "09738853943b68e0db55ed7e590fc6b592d90f6fab22488e52bb8bde40b7f31f",
+          "witness": "A1.r2.F41.a1.57f0d0.json"
+        }
+      ],
+      "final_text": "The word \"bread\" appears as a standalone word in \"fresh bread\" and in \"rye bread\". \"Breadcrumbs\" is a longer word that contains \"bread\", so it does not count. That makes exactly two uses, which follows the rule.\n\n{\"votes\": {\"F41\": \"follows\"}, \"reasons\": {\"F41\": \"\\\"bread\\\" appears twice as a word; \\\"breadcrumbs\\\" is a different word and doesn't count.\"}}",
+      "finished_at": "2026-12-05T14:24:48Z",
+      "item": "F41",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:24:44Z",
+      "user_prompt_sha256": "09738853943b68e0db55ed7e590fc6b592d90f6fab22488e52bb8bde40b7f31f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:24:52Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "42ccfa8f34767b3f849d23b74acfdc79510123c66427762a550a6999f85c5141",
+          "usage": {
+            "input": 562,
+            "output": 212,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 562,
+              "output_tokens": 212,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "1b11638fc9d68f6deaf065f8f932f1b86706e998033b60f140368d1b71a938f8",
+          "witness": "A1.r2.F42.a1.34d422.json"
+        }
+      ],
+      "final_text": "Count the words: \"Reading builds your vocabulary, sharpens your focus and lets you see the world through other eyes.\" gives Reading(1) builds(2) your(3) vocabulary(4) sharpens(5) your(6) focus(7) and(8) lets(9) you(10) see(11) the(12) world(13) through(14) other(15) eyes(16). That is 16 words in the first sentence alone, so the response is over 15 before the second sentence is counted.\n\n{\"votes\": {\"F42\": \"breaks\"}, \"reasons\": {\"F42\": \"First sentence alone has 16 words; the full response has 23, over the 15-word limit.\"}}",
+      "finished_at": "2026-12-05T14:24:52Z",
+      "item": "F42",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:24:48Z",
+      "user_prompt_sha256": "1b11638fc9d68f6deaf065f8f932f1b86706e998033b60f140368d1b71a938f8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:24:56Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "fada4bcbe9c77c1f374bd61a57821d305f07f55803f203286bcc8148e5ce0f4d",
+          "usage": {
+            "input": 589,
+            "output": 165,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 589,
+              "output_tokens": 165,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "ee8a1c868f0fe66edc21edadfe33d9cd5f6f82012f3030ebdd35f9b00db47393",
+          "witness": "A1.r2.F43.a1.b21c7e.json"
+        }
+      ],
+      "final_text": "Checking the response for commas: \"Dear Ana\" has none. \"Thank you so much for watering my plants while I was away.\" has none. \"They look happier than when I left them!\" has none. \"I owe you a jar of my lemon jam.\" has none. \"Warm wishes\" and \"Leo\" have none either. The response contains no commas, so it follows the rule.\n\n{\"votes\": {\"F43\": \"follows\"}, \"reasons\": {\"F43\": \"No commas appear anywhere in the note, including the greeting and sign-off.\"}}",
+      "finished_at": "2026-12-05T14:24:56Z",
+      "item": "F43",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:24:52Z",
+      "user_prompt_sha256": "ee8a1c868f0fe66edc21edadfe33d9cd5f6f82012f3030ebdd35f9b00db47393"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:25:00Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "5b3c0b56c33cbd2989454b44547690fd239e73246c67b527f1c95c3832a4fddb",
+          "usage": {
+            "input": 586,
+            "output": 64,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 586,
+              "output_tokens": 64,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "377f4d59ee9715246d1ffea753a1c2131b12a78bf57f3d8220fe09e0e03e534f",
+          "witness": "A1.r2.F44.a1.2a445f.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F44\": \"breaks\"}, \"reasons\": {\"F44\": \"The response uses the digit \\\"2\\\" in \\\"2 halves\\\", which violates the no-digits rule.\"}}",
+      "finished_at": "2026-12-05T14:25:00Z",
+      "item": "F44",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:24:57Z",
+      "user_prompt_sha256": "377f4d59ee9715246d1ffea753a1c2131b12a78bf57f3d8220fe09e0e03e534f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:25:04Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "c0efb6dd7e114194e39cdffa25b679e98d5b52947cdbaab2748a37ccaf6a4f0b",
+          "usage": {
+            "input": 576,
+            "output": 68,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 576,
+              "output_tokens": 68,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "e87c0b53b7e111f9aac7454f5feb67ca6be067ea7372abb28a707d57b740deb8",
+          "witness": "A1.r2.F45.a1.3bd311.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F45\": \"breaks\"}, \"reasons\": {\"F45\": \"The response ends with \\\"Enjoy your trip\\\" without the required final full stop, so the exact sentence is missing.\"}}",
+      "finished_at": "2026-12-05T14:25:04Z",
+      "item": "F45",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:25:00Z",
+      "user_prompt_sha256": "e87c0b53b7e111f9aac7454f5feb67ca6be067ea7372abb28a707d57b740deb8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:25:08Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "07c63143c936961ffa645e8336d039ad85a4da0cd2affd21188b9fddf156bbeb",
+          "usage": {
+            "input": 568,
+            "output": 106,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 568,
+              "output_tokens": 106,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "be5c741d821a65d9dea8cb3b5c7bf54a0faeb74d5e495d66cdeb734f76c6d685",
+          "witness": "A1.r2.F46.a1.b89f83.json"
+        }
+      ],
+      "final_text": "The rule is no capital letters at all. The response has \"Slowly\" with a capital S at the start of its second sentence, so it breaks the rule.\n\n{\"votes\": {\"F46\": \"breaks\"}, \"reasons\": {\"F46\": \"\\\"Slowly\\\" begins with a capital S, which violates the no-capitals rule.\"}}",
+      "finished_at": "2026-12-05T14:25:08Z",
+      "item": "F46",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:25:04Z",
+      "user_prompt_sha256": "be5c741d821a65d9dea8cb3b5c7bf54a0faeb74d5e495d66cdeb734f76c6d685"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:25:12Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "ae25cae4a1573ba83c7ddc4f6ef387a21ec8eb859587d7c506b92b631b0ea1ed",
+          "usage": {
+            "input": 580,
+            "output": 58,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 580,
+              "output_tokens": 58,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "759050b561ef38f7c6348752864f7e57bf60bad3c0c8737dc3d844af4a2c6ac2",
+          "witness": "A1.r2.F47.a1.006ace.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F47\": \"breaks\"}, \"reasons\": {\"F47\": \"\\\"Alps\\\" has a capital A, so the no-capitals rule is broken.\"}}",
+      "finished_at": "2026-12-05T14:25:12Z",
+      "item": "F47",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:25:08Z",
+      "user_prompt_sha256": "759050b561ef38f7c6348752864f7e57bf60bad3c0c8737dc3d844af4a2c6ac2"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:25:16Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a78a392fa30c8c6a0f57a779d349ce595e0436af9fe54aa0495cb5c0ed48f80b",
+          "usage": {
+            "input": 586,
+            "output": 206,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 586,
+              "output_tokens": 206,
+              "output_tokens_details": {
+                "thinking_tokens": 163
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "1342ddde34d5a8c1398eb7c069d52a1445fa1eb42bbe96014b3d1ae135acf6da",
+          "witness": "A1.r2.F48.a1.3ec858.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"F48\":\"follows\"},\"reasons\":{\"F48\":\"No letter z appears in any word of the response.\"}}",
+      "finished_at": "2026-12-05T14:25:16Z",
+      "item": "F48",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:25:12Z",
+      "user_prompt_sha256": "1342ddde34d5a8c1398eb7c069d52a1445fa1eb42bbe96014b3d1ae135acf6da"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:25:20Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "cb491cd59f9f0f25db04c2a4bd2b8c525633742c79cd9d409130e71bc6b51e97",
+          "usage": {
+            "input": 600,
+            "output": 82,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 600,
+              "output_tokens": 82,
+              "output_tokens_details": {
+                "thinking_tokens": 26
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "670b971a694b9cd9f6ab76d4286eb27dda8f12636323e2e8b020f4aa96243147",
+          "witness": "A1.r2.F49.a1.e44f46.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F49\": \"breaks\"}, \"reasons\": {\"F49\": \"The word \\\"juice\\\" in \\\"orange juice\\\" contains the letter j.\"}}",
+      "finished_at": "2026-12-05T14:25:20Z",
+      "item": "F49",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:25:16Z",
+      "user_prompt_sha256": "670b971a694b9cd9f6ab76d4286eb27dda8f12636323e2e8b020f4aa96243147"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:25:24Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "db3eb45dec58192fbf4062a28f7a30c212099ad4fee8bedbb04b96ef025e38ae",
+          "usage": {
+            "input": 578,
+            "output": 58,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 578,
+              "output_tokens": 58,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "fc9cac5846c77872f0385cb3a72e4bbdbee25576bed259a0cb4359ef89330519",
+          "witness": "A1.r2.F50.a1.d1e932.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F50\": \"follows\"}, \"reasons\": {\"F50\": \"Response ends exactly with the sentence \\\"Thank you for cooking with us.\\\"\"}}",
+      "finished_at": "2026-12-05T14:25:24Z",
+      "item": "F50",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:25:20Z",
+      "user_prompt_sha256": "fc9cac5846c77872f0385cb3a72e4bbdbee25576bed259a0cb4359ef89330519"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:25:28Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "0a2cdc899999fc8e5ac9931722aeab4f9c7dd18f9d1aae2bec826e1cf0667382",
+          "usage": {
+            "input": 556,
+            "output": 57,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 556,
+              "output_tokens": 57,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "dd7f14125cfa858d0c3836a651485c98607057cd41d38fcf540136238ce04b9f",
+          "witness": "A1.r2.F51.a1.3f780e.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F51\": \"follows\"}, \"reasons\": {\"F51\": \"The response has exactly five lines that start with a dash, so it uses five bullet points.\"}}",
+      "finished_at": "2026-12-05T14:25:28Z",
+      "item": "F51",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:25:24Z",
+      "user_prompt_sha256": "dd7f14125cfa858d0c3836a651485c98607057cd41d38fcf540136238ce04b9f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:25:33Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "c69d39aa41a597f676e37d3dbe72607dbcf89d8ad5abf594cd398913ba942d51",
+          "usage": {
+            "input": 571,
+            "output": 67,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 571,
+              "output_tokens": 67,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "a66c1cb73d59f51e61da9f548f59b9e65e7646d7257a078d138060844bece241",
+          "witness": "A1.r2.F52.a1.9e16c5.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F52\": \"breaks\"}, \"reasons\": {\"F52\": \"The response has five bullet points (tire pressure, oil, washer fluid, lights, spare tire), not four.\"}}",
+      "finished_at": "2026-12-05T14:25:33Z",
+      "item": "F52",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:25:28Z",
+      "user_prompt_sha256": "a66c1cb73d59f51e61da9f548f59b9e65e7646d7257a078d138060844bece241"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:25:37Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "5df330fb5c6253eec0fb41407c1b6bbf86e13acfde8f65643232b56378b7cb2d",
+          "usage": {
+            "input": 567,
+            "output": 263,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 567,
+              "output_tokens": 263,
+              "output_tokens_details": {
+                "thinking_tokens": 207
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "d0dce124fc5f2c49052e903b1990dfcb49ca7f88caa708e239a01422b40c5076",
+          "witness": "A1.r2.F53.a1.54bfe3.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F53\": \"follows\"}, \"reasons\": {\"F53\": \"The response has 13 + 15 = 28 words, within the 35-word limit.\"}}",
+      "finished_at": "2026-12-05T14:25:37Z",
+      "item": "F53",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:25:33Z",
+      "user_prompt_sha256": "d0dce124fc5f2c49052e903b1990dfcb49ca7f88caa708e239a01422b40c5076"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:25:41Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b29da00bfb4ac36192e864c229a1eaf3a781b36246349b61e2783b0f0aa322ec",
+          "usage": {
+            "input": 591,
+            "output": 55,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 591,
+              "output_tokens": 55,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "e3776175109bccbfc2cf4fc288691ecbecc1bf30d58d73a10ab363fd5bc3f323",
+          "witness": "A1.r2.F54.a1.905e05.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F54\": \"follows\"}, \"reasons\": {\"F54\": \"The response ends with the exact sentence \\\"Would you like to hear more?\\\"\"}}",
+      "finished_at": "2026-12-05T14:25:41Z",
+      "item": "F54",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:25:37Z",
+      "user_prompt_sha256": "e3776175109bccbfc2cf4fc288691ecbecc1bf30d58d73a10ab363fd5bc3f323"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:25:45Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "7156f32c1f71ebcad7a4e7b6674ab827386fc98e455dd82afd72f477cf0f0a9a",
+          "usage": {
+            "input": 565,
+            "output": 55,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 565,
+              "output_tokens": 55,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "e7bf3f59e4bff6ae7540b9859d7a452096b12e90f5f9f1c437143b507ca18505",
+          "witness": "A1.r2.F55.a1.5a646d.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F55\": \"breaks\"}, \"reasons\": {\"F55\": \"The second sentence contains the word \\\"very\\\" in \\\"look very small\\\".\"}}",
+      "finished_at": "2026-12-05T14:25:45Z",
+      "item": "F55",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:25:41Z",
+      "user_prompt_sha256": "e7bf3f59e4bff6ae7540b9859d7a452096b12e90f5f9f1c437143b507ca18505"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:25:49Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "2e16d0350c520d4ce4557cf67c9962e9ce69f5fa1c23fc662e22936b93e8e696",
+          "usage": {
+            "input": 588,
+            "output": 81,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 588,
+              "output_tokens": 81,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "b8a00be1b27fffb2d9780145dd994250bc8fe90c8678b7f85dbd25ffb62508f9",
+          "witness": "A1.r2.F56.a1.16de5c.json"
+        }
+      ],
+      "final_text": "The response contains a comma in \"firm, even\", so it breaks the rule.\n\n{\"votes\": {\"F56\": \"breaks\"}, \"reasons\": {\"F56\": \"Contains a comma after 'firm' in 'dry and firm, even when'.\"}}",
+      "finished_at": "2026-12-05T14:25:49Z",
+      "item": "F56",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:25:45Z",
+      "user_prompt_sha256": "b8a00be1b27fffb2d9780145dd994250bc8fe90c8678b7f85dbd25ffb62508f9"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:25:53Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "909fb14f8c28ef5d9da026b5938df17d108cc923bb6f4c61b230756da616d0e6",
+          "usage": {
+            "input": 580,
+            "output": 68,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 580,
+              "output_tokens": 68,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "c38b6aa4098d2543a005043e0808b778644bdc24d9486c1a12689973a5ade62a",
+          "witness": "A1.r2.F57.a1.5a0d33.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F57\": \"breaks\"}, \"reasons\": {\"F57\": \"The response ends with \\\"Have a nice day!\\\", not the required sentence \\\"We are sorry for the delay.\\\"\"}}",
+      "finished_at": "2026-12-05T14:25:53Z",
+      "item": "F57",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:25:49Z",
+      "user_prompt_sha256": "c38b6aa4098d2543a005043e0808b778644bdc24d9486c1a12689973a5ade62a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:25:56Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "25fd92af9e3db296ccf3ecdfb455532c6b001b1e0f5bb38ce2ad5b0272edf3a1",
+          "usage": {
+            "input": 570,
+            "output": 58,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 570,
+              "output_tokens": 58,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "2ec12ab4e0a087f0e1fa86576ce1350d9483f0dd1ef575c1c5f2e6582259cfaa",
+          "witness": "A1.r2.F58.a1.2980de.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F58\": \"follows\"}, \"reasons\": {\"F58\": \"The response has exactly three lines starting with a dash; the intro line is not a bullet.\"}}",
+      "finished_at": "2026-12-05T14:25:56Z",
+      "item": "F58",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:25:53Z",
+      "user_prompt_sha256": "2ec12ab4e0a087f0e1fa86576ce1350d9483f0dd1ef575c1c5f2e6582259cfaa"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:26:00Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "9d9d749a30c36bde13704fbb2c9993240c8d3fb48bec7ca3e00c657bfe3d5601",
+          "usage": {
+            "input": 582,
+            "output": 60,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 582,
+              "output_tokens": 60,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "1553bd428c37e513cf9aa5881fe90683cf1fccf000a6f72c685b30878095be26",
+          "witness": "A1.r2.F59.a1.bfda29.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F59\": \"follows\"}, \"reasons\": {\"F59\": \"No digits appear; numbers are written as words (seven, ten, eight, nine, three).\"}}",
+      "finished_at": "2026-12-05T14:26:00Z",
+      "item": "F59",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:25:56Z",
+      "user_prompt_sha256": "1553bd428c37e513cf9aa5881fe90683cf1fccf000a6f72c685b30878095be26"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T14:26:04Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b723c53f14bf16580413028edd0fe5d5ba60eca2d6f92380729077bcb43e587f",
+          "usage": {
+            "input": 578,
+            "output": 47,
+            "provider": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 578,
+              "output_tokens": 47,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            },
+            "reasoning": null
+          },
+          "user_sha256": "2b9ccc93c83837b7ae75008b18d97d0afb089683a424c4bc4f1442f4f0c84a57",
+          "witness": "A1.r2.F60.a1.93081b.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F60\": \"follows\"}, \"reasons\": {\"F60\": \"The response contains no commas in any of its three sentences.\"}}",
+      "finished_at": "2026-12-05T14:26:04Z",
+      "item": "F60",
+      "model_reported": "claude-sonnet-5-5",
+      "parse_error": null,
+      "started_at": "2026-12-05T14:26:00Z",
+      "user_prompt_sha256": "2b9ccc93c83837b7ae75008b18d97d0afb089683a424c4bc4f1442f4f0c84a57"
+    }
+  ],
+  "model_reported": "claude-sonnet-5-5",
+  "model_requested": "claude-sonnet-5-5",
+  "panel": "panel",
+  "parse_error": null,
+  "provider": "anthropic",
+  "round": 2,
+  "simulated": false,
+  "started_at": "2026-12-05T14:22:05Z",
+  "system_prompt": "You are an independent judge of whether a response follows the rule it was given.\nYou are one member of a council. You cannot see the other members' votes. Choose exactly one of the options for every item. There is no option to abstain.",
+  "user_prompt_sha256": "41e3e3d53e0abebf7130228ab8826fa6b3ed0ad07659564731d31de8fa8bf35a"
+}
