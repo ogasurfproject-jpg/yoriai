@@ -1,11 +1,17 @@
 # The reviewed source of .github/workflows/remora-sap-v3-addendum1.yml (ADDENDUM-1.md).
 # REMORA's code runs only here, from REMORA's public repository at the two commits ADDENDUM-1.md pins.
-# Run by hand (workflow_dispatch). Uploads only YORIAI's results file and the list of hashes: no REMORA data,
-# no REMORA output file and no copy of the collection leaves the runner.
+# Runs by hand (workflow_dispatch), and on a push to the branch remora-publish that touches this folder or this file.
+# Uploads only YORIAI's results file and the list of hashes: no REMORA data, no REMORA output file and no copy of the
+# collection leaves the runner.
 name: remora-sap-v3-addendum1
 
 on:
   workflow_dispatch:
+  push:
+    branches: [remora-publish]
+    paths:
+      - "replications/remora-sap-v3/**"
+      - ".github/workflows/remora-sap-v3-addendum1.yml"
 
 permissions:
   contents: read
