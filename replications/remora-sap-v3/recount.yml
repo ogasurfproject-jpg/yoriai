@@ -1,0 +1,36 @@
+# The recount of the REMORA SAP v3 measurement (replications/remora-sap-v3). Started by hand only.
+# Lives at .github/workflows/remora-sap-v3.yml; replications/remora-sap-v3/recount.yml is the reviewed source.
+# It downloads REMORA's two files at the commit that PLAN.md pins and measures them as PLAN.md fixes. REMORA's own
+# code (remora/canonical.py at that commit) runs here and nowhere else, and only if a right answer is not a JSON
+# boolean (PLAN.md, section 3). REMORA's files are not kept as artifacts: they stay in REMORA's repository.
+name: remora-sap-v3
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recount:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Download REMORA's two files at the pinned commit and measure them as PLAN.md fixes
+        run: python3 replications/remora-sap-v3/compute.py --download remora-data --out remora-sap-v3-results.json
+      - name: Compare with the published results, when there are any
+        run: |
+          if [ -f replications/remora-sap-v3/results.json ]; then
+            python3 replications/remora-sap-v3/compute.py --data remora-data --check
+          else
+            echo "No published results yet."
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: remora-sap-v3-results
+          path: remora-sap-v3-results.json
