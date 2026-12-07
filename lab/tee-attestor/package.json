@@ -1,0 +1,14 @@
+{
+  "name": "yoriai-lab-tee-attestor",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "YORIAI lab: the TEE attestor fork end to end with the client YORIAI's witness uses, and a checker for Google Confidential Space attestation tokens.",
+  "engines": { "node": ">=22.6" },
+  "dependencies": {
+    "@reclaimprotocol/attestor-core": "5.2.0",
+    "@reclaimprotocol/tls": "0.2.0",
+    "ethers": "6.17.0"
+  }
+}
