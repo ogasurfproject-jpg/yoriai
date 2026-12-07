@@ -14,7 +14,7 @@ The run fetches those commits, checks the SHA-256 of the collection before using
 ## 1. SAP v3's majority-dependent statistics, under both tallies
 
 - At A: `python experiments/sap_v3_round.py analyze`, the stored tally (a null counted as a label, a tie broken by the order of the votes). Its output is compared with `results/sap_v3_round_results.json` as committed at A, and every difference is listed.
-- At B: `python experiments/sap_v3_round.py analyze-corrected`, the corrected tally (a null is an abstention, a tie has no winner), on the same collection, with everything else unchanged.
+- At B: `python experiments/sap_v3_round.py analyze-corrected`, the corrected tally of #1301 (a null is an abstention; an answer wins only with more votes than the other answer and than the abstentions, and otherwise there is no winner), on the same collection, with everything else unchanged.
 
 Reported side by side, as REMORA's code writes them: p0 (the majority's accuracy on the development split); for each selection arm, the SGR and CRC certification on the risk-calibration split and the realized results on the test split; AURC and the paired bootstrap differences; the aggregation arm's McNemar tests; and the exact binomial against p0. YORIAI computes none of these numbers itself.
 
