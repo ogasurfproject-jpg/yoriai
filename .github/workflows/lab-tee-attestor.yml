@@ -4,9 +4,14 @@ name: lab tee attestor
 # (ogasurfproject-jpg/attestor-core at lab/tee-attestor/FORK_COMMIT) with the client YORIAI's
 # witness uses, and checks lab/tee-attestor/cs_token.mjs. See lab/tee-attestor/README.md.
 # The fork (AGPL-3.0) is fetched and run here only; nothing of it is copied into this repository.
-# Started by hand only (workflow_dispatch on lab/tee-attestor), so lab commits start nothing.
+# Starts when this workflow file itself changes on lab/tee-attestor, or by hand. Other commits to
+# the lab start nothing. (GitHub only accepts a dispatch for a workflow it has seen run, so the
+# first run comes from the push that changes this file.)
 
 on:
+  push:
+    branches: [lab/tee-attestor]
+    paths: ['.github/workflows/lab-tee-attestor.yml']
   workflow_dispatch: {}
 
 permissions:
