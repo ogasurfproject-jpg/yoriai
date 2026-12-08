@@ -132,7 +132,7 @@ It proves that an attestor pinned in `witness/attestors.json` signed this: throu
 
 It rests on these, and on nothing YORIAI says:
 
-- **The attestor does not side with the requester.** An attestor that did could sign anything. This is the trust that remains, moved from YORIAI to a named third party whose address is pinned. Adding attestors run by others narrows it. An attestor in an enclave (section 13) replaces it with trust in an image anyone can rebuild, in the hardware and in Google's attestation service.
+- **The attestor does not side with the requester.** An attestor that did could sign anything. This is the trust that remains, moved from YORIAI to a named third party whose address is pinned. Adding attestors run by others narrows it. An attestor in an enclave (section 13) replaces it with trust in an image anyone can rebuild, in the hardware it runs on and in Google: its attestation service and, on AMD SEV without SNP, its hosts.
 - **TLS and the public certificate system.** A certificate wrongly issued for the provider's host would mislead the attestor as it would mislead any client.
 - **The path between the attestor and the provider.** The requester knows the session keys, so a requester who also controlled the network between the attestor and the provider could pass off its own bytes as the provider's. attestor-core watches public routing announcements (BGP) for this; the requester never chooses that path.
 - **What the attestor reads of the request.** It checks the request line, `Host`, `Connection: close` and the whole body; the hidden part holds the key header and is not read. The model asked for, the system text and the question are all in the body.
@@ -263,14 +263,14 @@ The record keeps the attestation as the attestor sent it, beside the claim it do
   "source": "<the fork commit the image is built from>",
   "image_digests": ["sha256:<the image, rebuilt bit for bit from source>"],
   "audience": "https://reclaimprotocol.org",
-  "hardware": ["GCP_AMD_SEV", "GCP_AMD_SEV_ES", "GCP_AMD_SEV_SNP", "GCP_INTEL_TDX"],
+  "hardware": ["<the hardware its tokens name, such as GCP_INTEL_TDX>"],
   "root": "confidential_space_root.crt",
   "root_sha256": "148b293821bb0c6a317f413c8ba475814091cb22d49b9e3c94198db8e8f86c39",
   "added": "<date>"
 }
 ```
 
-`root` names a file next to the attestors file: Google's Confidential Space root certificate as Google serves it, at the `root_ca_uri` of `https://confidentialcomputing.googleapis.com/.well-known/attestation-pki-root`. `witness/confidential_space_root.crt` was fetched on 2026-12-08 from YORIAI's operator's computer and from a GitHub runner, the same bytes both times. Its DER has SHA-256 `148b2938…6c39` and SHA-1 `b9512074…2321`, the fingerprint Google prints in its Confidential Space documentation; it is valid until 2034-01-16, and Google rotates it every ten years. An image digest is listed only once the image has been rebuilt bit for bit from the named commit (`deploy/build.sh --verify` in the fork). `witness/enclave_entry.mjs` makes an entry from one record whose token names its signer: it checks the token against the root at its `iat`, requires the given image digest, confidential hardware, debugging off since boot and the `STABLE` image, and prints the entry only if the entry then admits that record. It writes nothing.
+`root` names a file next to the attestors file: Google's Confidential Space root certificate as Google serves it, at the `root_ca_uri` of `https://confidentialcomputing.googleapis.com/.well-known/attestation-pki-root`. `witness/confidential_space_root.crt` was fetched on 2026-12-08 from YORIAI's operator's computer and from a GitHub runner, the same bytes both times. Its DER has SHA-256 `148b2938…6c39` and SHA-1 `b9512074…2321`, the fingerprint Google prints in its Confidential Space documentation; it is valid until 2034-01-16, and Google rotates it every ten years. An image digest is listed only once the image has been rebuilt bit for bit from the named commit (`deploy/build.sh --verify` in the fork). `witness/enclave_entry.mjs` makes an entry from one record whose token names its signer: it checks the token against the root at its `iat`, requires the given image digest, confidential hardware, debugging off since boot and the `STABLE` image, and prints the entry only if the entry then admits that record. It writes nothing. The entry's `hardware` is only the hardware that record's token names: a record of the same image on other hardware fails until that hardware is added by hand, so the list says what every record the entry admits ran on.
 
 When a record carries `attestation`, check 3 holds if the signer is pinned or the attestation places it in a listed enclave, and a check named **enclave attestation** follows check 3. It must pass: a record whose attestation does not hold fails, even when its signer is pinned. The attestation holds for the signer when:
 
@@ -286,7 +286,7 @@ Certificates are read strictly: definite and minimal lengths, minimal integers, 
 
 For a signer it places in an enclave, a record rests on these instead of the first item of section 8, and on the other items as before:
 
-- **Google's attestation service, its root certificate, and the hardware.** AMD SEV-SNP or Intel TDX keeps the enclave's memory from the host; Google's service reports what the hardware measured.
+- **Google's attestation service, its root certificate, and the hardware the entry names.** Intel TDX and AMD SEV-SNP keep the host from reading or changing the enclave's memory, short of flaws in the hardware or its firmware. AMD SEV (`GCP_AMD_SEV`, and `GCP_AMD_SEV_ES`, which also hides the processor's registers) encrypts the memory but does not keep the host from changing it, so an entry that names it also rests on Google's hosts not tampering with the enclave. Google's service reports what was measured at boot.
 - **The image.** That the code at the listed commit creates the key inside and never lets it out, and that the listed digest was built from it. Anyone can read that code and rebuild the image.
 - **Nothing is revoked here.** If an image were found to let its key out, removing its digest from the list makes every record of it fail, since a record's own time is the caller's word; a Bitcoin timestamp of a record (section 11) shows that it existed before the finding.
 

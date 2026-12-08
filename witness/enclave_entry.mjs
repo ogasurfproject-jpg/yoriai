@@ -14,6 +14,8 @@
 //     hardware is confidential, debugging was off since boot, the image is the STABLE production one, its
 //     audience is Reclaim's, and its nonce names the record's signer;
 //   - the entry, once made, admits the record's attestation.
+// The entry names only the hardware the token names. A record of the same image on other hardware fails
+// until that hardware is added to the entry by hand, so the list says what every admitted record ran on.
 // Add the printed object to "enclaves" in witness/attestors.json; the root file must sit next to that file.
 
 import { existsSync, readFileSync } from 'node:fs'
@@ -94,6 +96,9 @@ console.log('  image_digest  ' + s.image_digest)
 console.log('  eat_nonce     ' + JSON.stringify(s.eat_nonce))
 console.log('  signer        ' + record.signer)
 if (!v.ok) fail('the token does not hold against ' + basename(rootPath) + ': ' + v.errors.join(', '))
+if (typeof s.hwmodel !== 'string' || !HARDWARE.includes(s.hwmodel)) {
+  fail('the token names no confidential hardware this checker knows: ' + JSON.stringify(s.hwmodel === undefined ? null : s.hwmodel))
+}
 
 const entry = {
   kind: ENCLAVE_KIND,
@@ -102,7 +107,7 @@ const entry = {
   source: opt.source,
   image_digests: [opt.digest],
   audience: RECLAIM_AUDIENCE,
-  hardware: HARDWARE,
+  hardware: [s.hwmodel],
   root: basename(rootPath),
   root_sha256: rootSha256(rootPem),
   added
