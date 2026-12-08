@@ -618,14 +618,15 @@ def _reference_witness():
         return None
 
 
-def check_receipt(rec, key=None, request=None, answer=None, measure=None, attestors=None):
+def check_receipt(rec, key=None, request=None, answer=None, measure=None, attestors=None, enclaves=()):
     """Checks a receipt on its own: its signature, its leaf, and that the leaf is in the signed head the receipt carries;
     with the request and the answer, also that they are the ones it committed to, and that the answer is what the
     measurement's specification gives for the request (computed again with python/yoriai_measure.py, or the function
     measure). An entry made since 0.23.0 also commits to the answer under a second salt, publish_salt, which is the only
     salt its publication shows (LOG.md, sections 2 and 9); with the answer, that commitment is checked last. key: the
-    log's public key (base64) to insist on. Returns (name, ok, why) for each check, in the order of js/log.js
-    checkReceipt."""
+    log's public key (base64) to insist on. attestors and enclaves: the attestor addresses and the enclave entries (with
+    root_pem) the checker pins, for the witness report of a request with witnesses (LOG.md section 5, check 10).
+    Returns (name, ok, why) for each check, in the order of js/log.js checkReceipt."""
     out = []
 
     def add(name, ok, why=None):
@@ -686,7 +687,7 @@ def check_receipt(rec, key=None, request=None, answer=None, measure=None, attest
         yw = _reference_witness()
         if isinstance(request.get("witnesses"), dict) and attestors is not None and yw is not None:
             try:
-                same = canonical(yw.witness_report(request["witnesses"], request.get("votes"), attestors)) == canonical(answer.get("witness"))
+                same = canonical(yw.witness_report(request["witnesses"], request.get("votes"), attestors, enclaves=enclaves or ())) == canonical(answer.get("witness"))
             except (ValueError, TypeError, KeyError, AttributeError):
                 same = False
             add("witness recomputed", same)
@@ -903,19 +904,22 @@ def cmd_verify(argv):
     fails = []
     measure = _reference_measure()
     attestors = None
+    enclaves = []
     yw = _reference_witness()
     if isinstance(request, dict) and isinstance(request.get("witnesses"), dict) and yw is not None:
         path = opts.get("--attestors") or yw.ATTESTORS_FILE
         try:
             attestors = yw.load_attestors(path)
+            enclaves = yw.load_enclaves(path)
         except (OSError, ValueError, KeyError, TypeError):
+            attestors, enclaves = None, []
             print("witness recomputed: not checked (no attestors at %s; give --attestors)" % path)
-    for name, ok, why in check_receipt(rec, key, request, answer, measure, attestors):
+    for name, ok, why in check_receipt(rec, key, request, answer, measure, attestors, enclaves):
         note = "" if key or "signature" not in name else " (no pinned key: this only shows the receipt is signed by the key it names)"
         if name == "answer recomputed" and ok:
             why = "the same as python/yoriai_measure.py gives for the request (yoriai-measure-v2)"
         if name == "witness recomputed":
-            why = ("the service's report on the witness records is the one python/yoriai_witness.py gives with the attestors pinned in %s" % os.path.relpath(path)) if ok \
+            why = ("the service's report on the witness records is the one python/yoriai_witness.py gives with the attestors and enclaves pinned in %s" % os.path.relpath(path)) if ok \
                 else "the service's report on the witness records differs from the one these attestors give"
         print("%s: %s%s" % (name, why, note))
         if not ok:

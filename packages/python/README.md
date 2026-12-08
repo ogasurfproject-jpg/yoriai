@@ -27,13 +27,13 @@ yoriai measure judgements.csv --gold gold.csv
 
 ## Nothing leaves your machine unless you ask
 
-`yoriai.measure(...)` runs the reference implementation in the package. `yoriai.measure(..., receipt=True)` and `yoriai measure ... --receipt` send the input to https://yoriai-ai.com, which measures it with the same code, records salted hashes of the input and the answer in a public append-only log (yoriai-log-v1, a Merkle tree like Certificate Transparency, its heads timestamped in Bitcoin), and returns a signed receipt. The package then checks the receipt itself: the signature against the log key it pins, the inclusion proof, the input and answer the receipt commits to, and the answer computed again. Anyone holding the receipt can check it later with `yoriai verify-receipt`.
+`yoriai.measure(...)` runs the reference implementation in the package. `yoriai.measure(..., receipt=True)` and `yoriai measure ... --receipt` send the input to https://yoriai-ai.com, which measures it with the same code, records salted hashes of the input and the answer in a public append-only log (yoriai-log-v1, a Merkle tree like Certificate Transparency, its heads timestamped in Bitcoin), and returns a signed receipt. The package then checks the receipt itself: the signature against the log key it pins, the inclusion proof, the input and answer the receipt commits to, and the answer computed again; when the input has witness records, also the service's report on them, computed again with the attestors and enclaves the package pins (WITNESS.md section 13). Anyone holding the receipt can check it later with `yoriai verify-receipt`.
 
 ## Check the package, not us
 
 ```
 yoriai provenance   # the commit the files come from; every SHA-256 checked
-yoriai selftest     # the repository's own conformance checkers: 120 measurement, 452 log, 213 witness, 54 select and 47 conversion vectors
+yoriai selftest     # the repository's own conformance checkers: 120 measurement, 454 log, 213 witness, 54 select and 47 conversion vectors
 ```
 
 The files under `yoriai/_repo` are the repository's own, byte for byte: the reference implementation, the conformance vectors and their checkers, the pinned log key and attestor addresses, and the three specifications. The package adds only `yoriai/__init__.py` and `yoriai/__main__.py`.

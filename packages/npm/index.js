@@ -40,10 +40,11 @@ export const listedEnclaves = () => (readJson("./ref/witness/attestors.json").en
 }));
 
 /** Checks a receipt of the public log: signature (against the pinned key unless key is given), leaf, inclusion in the
- * signed head, and with request and answer, the commitments and the answer computed again.
+ * signed head, and with request and answer, the commitments and the answer computed again; when the request has
+ * witnesses, also the service's report on them, computed again with the attestors and enclaves pinned in this package.
  * Returns [{ check, ok, why }]. */
 export async function verifyReceipt(receipt, { request = null, answer = null, key = null } = {}) {
-  const rows = await log.checkReceipt(receipt, { key: key ?? pinnedKey(), request, answer, attestors: pinnedAttestors() });
+  const rows = await log.checkReceipt(receipt, { key: key ?? pinnedKey(), request, answer, attestors: pinnedAttestors(), enclaves: listedEnclaves() });
   return rows.map((r) => (Array.isArray(r) ? { check: r[0], ok: !!r[1], why: r[2] } : r));
 }
 

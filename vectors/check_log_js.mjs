@@ -47,7 +47,15 @@ export async function run() {
     const attestors = c.attestors === "real"
       ? JSON.parse(readFileSync(new URL("../witness/attestors.json", import.meta.url), "utf8")).attestors.map((a) => a.address)
       : (c.attestors ?? null);
-    const got = (await L.checkReceipt(c.receipt, { key: c.key, request: c.request, answer: c.answer, attestors })).map(([n, ok]) => [n, ok]);
+    // the enclaves listed in witness/attestors.json, each with its root certificate as root_pem (WITNESS.md section 13)
+    const enclaves = c.enclaves === "real"
+      ? (JSON.parse(readFileSync(new URL("../witness/attestors.json", import.meta.url), "utf8")).enclaves || []).map((e) => ({
+        ...e,
+        root_pem: readFileSync(new URL("../witness/" + e.root, import.meta.url), "utf8"),
+        ...(e.ita && typeof e.ita === "object" ? { ita: { ...e.ita, root_pem: readFileSync(new URL("../witness/" + e.ita.root, import.meta.url), "utf8") } } : {}),
+      }))
+      : [];
+    const got = (await L.checkReceipt(c.receipt, { key: c.key, request: c.request, answer: c.answer, attestors, enclaves })).map(([n, ok]) => [n, ok]);
     if (JSON.stringify(got) !== JSON.stringify(c.expect)) bad.push("receipt: " + c.name);
   }
   // published answers (LOG.md, section 9): the entry in a signed head, and the answer and salt it committed to

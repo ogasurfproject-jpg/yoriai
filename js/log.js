@@ -294,7 +294,9 @@ const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 const publishSaltOk = (entry, doc) => (has(entry, "publish_commitment")
   ? typeof entry.publish_commitment === "string" && HASH.test(entry.publish_commitment) && typeof doc.publish_salt === "string" && SALT.test(doc.publish_salt)
   : !has(doc, "publish_salt"));
-export async function checkReceipt(rec, { key = null, request = null, answer = null, measure = referenceMeasure, attestors = null } = {}) {
+// attestors and enclaves: the attestor addresses and the enclave entries (with root_pem) the checker pins, for the witness
+// report of a request with witnesses (LOG.md section 5, check 10).
+export async function checkReceipt(rec, { key = null, request = null, answer = null, measure = referenceMeasure, attestors = null, enclaves = [] } = {}) {
   const out = [];
   const add = (name, ok, why) => out.push([name, !!ok, why || (ok ? "ok" : "differs")]);
   const r = isObj(rec) ? rec : {}, body = isObj(r.body) ? r.body : {}, inc = isObj(r.inclusion) ? r.inclusion : {}, h = isObj(inc.head) ? inc.head : {};
@@ -327,7 +329,7 @@ export async function checkReceipt(rec, { key = null, request = null, answer = n
     add("answer recomputed", same);
     if (isObj(request.witnesses) && Array.isArray(attestors)) {
       let again = false;
-      try { again = hex(canonical(witnessReport(request.witnesses, request.votes, attestors))) === hex(canonical(answer.witness)); } catch (e) { /* not canonical */ }
+      try { again = hex(canonical(witnessReport(request.witnesses, request.votes, attestors, null, Array.isArray(enclaves) ? enclaves : []))) === hex(canonical(answer.witness)); } catch (e) { /* not canonical */ }
       add("witness recomputed", again);
     }
   }

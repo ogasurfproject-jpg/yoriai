@@ -170,10 +170,16 @@ def compare(before, after):
 def verify_receipt(receipt, request=None, answer=None, key=None):
     """Checks a receipt of the public log on its own, against the log key pinned in this package (or key). With the
     request and the answer it also checks that they are the ones the receipt commits to, and computes the answer
-    again. Returns a list of {"check", "ok", "why"}, in the order of the reference checkers."""
+    again; when the request has witnesses, also the service's report on them, computed again with the attestors and
+    enclaves pinned in this package. Returns a list of {"check", "ok", "why"}, in the order of the reference checkers."""
     yl = _ref("yoriai_log")
     key = key or yl._pinned_key()
-    rows = yl.check_receipt(receipt, key=key, request=request, answer=answer)
+    attestors, enclaves = None, ()
+    if isinstance(request, dict) and isinstance(request.get("witnesses"), dict):
+        yw = _ref("yoriai_witness")
+        attestors = yw.load_attestors(yw.ATTESTORS_FILE)
+        enclaves = yw.load_enclaves(yw.ATTESTORS_FILE)
+    rows = yl.check_receipt(receipt, key=key, request=request, answer=answer, attestors=attestors, enclaves=enclaves)
     return [{"check": n, "ok": ok, "why": why} for n, ok, why in rows]
 
 

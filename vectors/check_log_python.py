@@ -56,11 +56,14 @@ def run():
             bad.append("nodes consistency %d/%d" % (c["first"], c["second"]))
     for c in doc["receipts"]:
         total += 1
-        att = c.get("attestors")
+        att, enc = c.get("attestors"), ()
         if att == "real":
             import yoriai_witness as yw
             att = yw.load_attestors(os.path.join(HERE, "..", "witness", "attestors.json"))
-        got = [[n, ok] for n, ok, _ in yl.check_receipt(c["receipt"], c["key"], c["request"], c["answer"], None, att)]
+        if c.get("enclaves") == "real":  # the enclaves listed in witness/attestors.json, with their roots (WITNESS.md section 13)
+            import yoriai_witness as yw
+            enc = yw.load_enclaves(os.path.join(HERE, "..", "witness", "attestors.json"))
+        got = [[n, ok] for n, ok, _ in yl.check_receipt(c["receipt"], c["key"], c["request"], c["answer"], None, att, enc)]
         if got != c["expect"]:
             bad.append("receipt: " + c["name"])
     # published answers (LOG.md, section 9): the entry in a signed head, and the answer and salt it committed to
