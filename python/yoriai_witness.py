@@ -340,6 +340,8 @@ def _attested_signer(w, c, ident, attestors, enclaves, add):
     has_att = "attestation" in w
     enc = None
     if has_att:
+        if HERE not in sys.path:  # also under python -I, which leaves this file's folder off the path
+            sys.path.insert(0, HERE)
         import yoriai_enclave as ye  # noqa: E402
         enc = ye.check_record_attestation(w["attestation"], signer, enclaves)
     attested = bool(enc and enc["ok"])
@@ -640,6 +642,8 @@ def load_attestors(path=ATTESTORS_FILE):
 def load_enclaves(path=ATTESTORS_FILE):
     """The enclave entries of an attestors file (section 13), each with its root certificate read from the file
     it names, next to the attestors file. A root that is not the certificate root_sha256 names is refused."""
+    if HERE not in sys.path:  # also under python -I, which leaves this file's folder off the path
+        sys.path.insert(0, HERE)
     import yoriai_enclave as ye  # noqa: E402
     return ye.load_enclaves(path)
 

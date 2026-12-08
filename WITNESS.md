@@ -307,4 +307,13 @@ For a signer it places in an enclave, a record rests on these instead of the fir
 - **The image.** That the code at the listed commit creates the key inside and never lets it out, and that the listed digest was built from it. Anyone can read that code and rebuild the image.
 - **Nothing is revoked here.** If an image were found to let its key out, removing its digest from the list makes every record of it fail, since a record's own time is the caller's word; a Bitcoin timestamp of a record (section 11) shows that it existed before the finding.
 
-As of 2026-12-08 the list holds no enclave: no image of the fork has run in Confidential Space yet. The lab on the branch `lab/tee-attestor` runs the fork with the witness's client and a stand-in token, and checks real tokens' shape against the pinned root.
+The lab on the branch `lab/tee-attestor` runs the fork with the witness's client and a stand-in token, and checks real tokens' shape against the pinned root.
+
+**The enclave listed.** Since 2026-12-08, `witness/attestors.json` lists one enclave: YORIAI's own attestor at `wss://attestor.yoriai-ai.com/ws`, operated by Yakumo Co., Ltd. on Google Confidential Space with Intel TDX. Its image, `sha256:ad5453d4bbe9fa2f1fa31ea7a426e69f102f1f866ffc60dbfd5f1045731987b0`, is built from commit `7d2cf6c77cdccc5e95da866a9a6ec6ffcc5c167f` of the fork `ogasurfproject-jpg/attestor-core` (branch `yoriai/ephemeral-signing-key`: upstream attestor-core 5.2.0 with the enclave mode, the signing key made at boot inside the enclave and never stored). The fork's workflow, run 48081205811, built it twice with the same bytes before copying it unchanged to `ghcr.io/ogasurfproject-jpg/attestor-core`. The entry was made by `witness/enclave_entry.mjs` from the record in [`witness/first-run-enclave/`](witness/first-run-enclave/): one question to Anthropic's smallest model, signed by the key the attestor made at that boot, with Google's token about the boot (hardware `GCP_INTEL_TDX`, debugging disabled since boot, issued 2026-12-08T14:38:44Z). The key changes at every boot; the entry pins the image, not a key. The entry does not name Intel's root yet: no token from Intel has been seen.
+
+```bash
+python3 python/yoriai_witness.py check witness/first-run-enclave/witness_anthropic.json --request witness/first-run-enclave/request_anthropic.json
+# WITNESS_VERIFIED anthropic said model claude-haiku-5-5 (reply msg_011ChpS1FeDY7FY36onYbpj3)
+```
+
+An earlier image of the same fork, `sha256:efa52a8a61f97ed5b603af1ab15dd50509e0209bbb50afa4f87fe1287df96fcf` (commit `765aa04`, built on upstream as of 2026-05-17), ran the same way and signed an empty body for the same question: the 5.2.0 client reveals the chunk framing of the reply and leaves it to the attestor to remove it (upstream #90), which that image did not do, so the body expression matched after the last blank line of the framed bytes. Its record fails **reply read**, and that image is not listed.
