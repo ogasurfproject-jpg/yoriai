@@ -1,0 +1,16 @@
+{
+ "witness": "yoriai-witness-v1",
+ "provider": "yoriai",
+ "attestor": "wss://attestor.reclaimprotocol.org/ws",
+ "claim": {
+  "provider": "http",
+  "parameters": "{\"body\":\"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":\\\"yw-1796773920377\\\",\\\"method\\\":\\\"tools/call\\\",\\\"params\\\":{\\\"name\\\":\\\"measure_effective_voters\\\",\\\"arguments\\\":{\\\"votes\\\":{\\\"only\\\":{\\\"q1\\\":\\\"yes\\\",\\\"q2\\\":\\\"no\\\"}}}}}\",\"headers\":{\"accept\":\"application/json\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://yoriai-ai.com/mcp\"}",
+  "owner": "0x7242ac5cac3822f22e7d435288d59b99b63fcaad",
+  "timestampS": 1796773921,
+  "context": "{\"extractedParameters\":{\"body\":\"{\\n \\\"jsonrpc\\\": \\\"2.0\\\",\\n \\\"id\\\": \\\"yw-1796773920377\\\",\\n \\\"result\\\": {\\n  \\\"content\\\": [\\n   {\\n    \\\"type\\\": \\\"text\\\",\\n    \\\"text\\\": \\\"{\\\\n \\\\\\\"error\\\\\\\": \\\\\\\"votes needs two or more voters\\\\\\\"\\\\n}\\\"\\n   }\\n  ],\\n  \\\"structuredContent\\\": {\\n   \\\"error\\\": \\\"votes needs two or more voters\\\"\\n  },\\n  \\\"isError\\\": true\\n }\\n}\"},\"providerHash\":\"0xaef2c38a845c68c5ba21527ba8669a2a856b8995ffe6fb80507951912da5753b\",\"yoriai\":{\"after_block\":{\"hash\":\"00000000000000000000737e7e8021e6aab9bbd9e180281bc82ed23100e4c812\",\"height\":979348}}}",
+  "identifier": "0xfef2dd58acd04bcf6627b87b596ae9d8b99ee49a35e362f98d5a9bf1a0694cf9",
+  "epoch": 1
+ },
+ "signature": "0xe7ad3551a8dd4e7ef1d72417e5cb24c9c49a389e29dd8e45e71f5b39926a8f5560fc9b6db88fe02f6bb0618596db7c5dbdb03c7ea0479d1856d1c7fb8cf332251c",
+ "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072"
+}

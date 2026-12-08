@@ -4289,7 +4289,7 @@
   }
  ],
  "service": {
-  "about": "Records of calls to the measurement service itself (WITNESS.md, section 12). The first 13 are signed with a test key whose address each case pins, over the MCP replies of the service's 0.23.0 code run in memory. The last four were made by witness/yoriai_service_witness.mjs through attestor-core (Reclaim Protocol) 5.2.0 run from source on a test machine with the test attestor's key, over the same code served on that machine; they name that endpoint. checks is what check_service_witness / checkServiceWitness give, with the reference measure; finding is what the service did.",
+  "about": "Records of calls to the measurement service itself (WITNESS.md, section 12). The first 13 are signed with a test key whose address each case pins, over the MCP replies of the service's 0.23.0 code run in memory. The last four were made by witness/yoriai_service_witness.mjs through attestor-core (Reclaim Protocol) 5.2.0 run from source on a test machine with the test attestor's key, over the same code served on that machine; they name that endpoint. checks is what check_service_witness / checkServiceWitness give, with the reference measure; finding is what the service did. The last two are the first real records of the live service at https://yoriai-ai.com/mcp, made through Reclaim Protocol's public attestor on 2026-12-09 (witness/first-run-service/), with its pinned address.",
   "cases": [
    {
     "name": "an answer, as the specification answers",
@@ -5371,6 +5371,144 @@
      ]
     ],
     "finding": "answered as the specification answers"
+   },
+   {
+    "name": "the live service: an answer, the first real record (2026-12-09)",
+    "record": {
+     "witness": "yoriai-witness-v1",
+     "provider": "yoriai",
+     "attestor": "wss://attestor.reclaimprotocol.org/ws",
+     "claim": {
+      "provider": "http",
+      "parameters": "{\"body\":\"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":\\\"yw-1796773917899\\\",\\\"method\\\":\\\"tools/call\\\",\\\"params\\\":{\\\"name\\\":\\\"measure_effective_voters\\\",\\\"arguments\\\":{\\\"votes\\\":{\\\"judge-a\\\":{\\\"q1\\\":\\\"yes\\\",\\\"q2\\\":\\\"no\\\",\\\"q3\\\":\\\"yes\\\"},\\\"judge-b\\\":{\\\"q1\\\":\\\"yes\\\",\\\"q2\\\":\\\"yes\\\",\\\"q3\\\":\\\"yes\\\"},\\\"judge-c\\\":{\\\"q1\\\":\\\"no\\\",\\\"q2\\\":\\\"no\\\",\\\"q3\\\":\\\"yes\\\"}},\\\"gold\\\":{\\\"q1\\\":\\\"yes\\\",\\\"q2\\\":\\\"no\\\",\\\"q3\\\":\\\"yes\\\"}}}}\",\"headers\":{\"accept\":\"application/json\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://yoriai-ai.com/mcp\"}",
+      "owner": "0x7242ac5cac3822f22e7d435288d59b99b63fcaad",
+      "timestampS": 1796773919,
+      "context": "{\"extractedParameters\":{\"body\":\"{\\n \\\"jsonrpc\\\": \\\"2.0\\\",\\n \\\"id\\\": \\\"yw-1796773917899\\\",\\n \\\"result\\\": {\\n  \\\"content\\\": [\\n   {\\n    \\\"type\\\": \\\"text\\\",\\n    \\\"text\\\": \\\"{\\\\n \\\\\\\"voters\\\\\\\": 3,\\\\n \\\\\\\"questions\\\\\\\": 3,\\\\n \\\\\\\"effective_voters\\\\\\\": \\\\\\\"2.455\\\\\\\",\\\\n \\\\\\\"mean_pairwise_agreement\\\\\\\": \\\\\\\"0.556\\\\\\\",\\\\n \\\\\\\"shuffle_baseline\\\\\\\": {\\\\n  \\\\\\\"mean\\\\\\\": \\\\\\\"2.176\\\\\\\",\\\\n  \\\\\\\"p2_5\\\\\\\": \\\\\\\"1.653\\\\\\\",\\\\n  \\\\\\\"p97_5\\\\\\\": \\\\\\\"2.455\\\\\\\",\\\\n  \\\\\\\"draws\\\\\\\": 2000\\\\n },\\\\n \\\\\\\"item_baseline\\\\\\\": {\\\\n  \\\\\\\"mean\\\\\\\": \\\\\\\"2.190\\\\\\\",\\\\n  \\\\\\\"p2_5\\\\\\\": \\\\\\\"1.653\\\\\\\",\\\\n  \\\\\\\"p97_5\\\\\\\": \\\\\\\"2.455\\\\\\\",\\\\n  \\\\\\\"draws\\\\\\\": 2000\\\\n },\\\\n \\\\\\\"effective_voters_answered\\\\\\\": \\\\\\\"2.455\\\\\\\",\\\\n \\\\\\\"abstain_rate\\\\\\\": \\\\\\\"0.000\\\\\\\",\\\\n \\\\\\\"reading\\\\\\\": \\\\\\\"2.455 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.176 (95% range 1.653 to 2.455). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.190 (95% range 1.653 to 2.455); that is what the questions alone explain, so this does not show that the voters depend on each other.\\\\\\\",\\\\n \\\\\\\"tally\\\\\\\": {\\\\n  \\\\\\\"q1\\\\\\\": {\\\\n   \\\\\\\"counts\\\\\\\": {\\\\n    \\\\\\\"no\\\\\\\": 1,\\\\n    \\\\\\\"yes\\\\\\\": 2\\\\n   },\\\\n   \\\\\\\"outcome\\\\\\\": \\\\\\\"yes\\\\\\\"\\\\n  },\\\\n  \\\\\\\"q2\\\\\\\": {\\\\n   \\\\\\\"counts\\\\\\\": {\\\\n    \\\\\\\"no\\\\\\\": 2,\\\\n    \\\\\\\"yes\\\\\\\": 1\\\\n   },\\\\n   \\\\\\\"outcome\\\\\\\": \\\\\\\"no\\\\\\\"\\\\n  },\\\\n  \\\\\\\"q3\\\\\\\": {\\\\n   \\\\\\\"counts\\\\\\\": {\\\\n    \\\\\\\"yes\\\\\\\": 3\\\\n   },\\\\n   \\\\\\\"outcome\\\\\\\": \\\\\\\"yes\\\\\\\"\\\\n  }\\\\n },\\\\n \\\\\\\"seed\\\\\\\": \\\\\\\"yoriai-mcp|c3112eadbf006b7dacb0c81d23099274c2aae97a9ae489556071b7ed2a799af5\\\\\\\",\\\\n \\\\\\\"measure_method\\\\\\\": \\\\\\\"yoriai-measure-v2\\\\\\\",\\\\n \\\\\\\"method\\\\\\\": \\\\\\\"participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors\\\\\\\",\\\\n \\\\\\\"tool\\\\\\\": \\\\\\\"YORIAI 0.16.0 (株式会社八工門)\\\\\\\",\\\\n \\\\\\\"gold\\\\\\\": {\\\\n  \\\\\\\"questions\\\\\\\": 3,\\\\n  \\\\\\\"accuracy\\\\\\\": {\\\\n   \\\\\\\"judge-a\\\\\\\": \\\\\\\"1.000\\\\\\\",\\\\n   \\\\\\\"judge-b\\\\\\\": \\\\\\\"0.667\\\\\\\",\\\\n   \\\\\\\"judge-c\\\\\\\": \\\\\\\"0.667\\\\\\\"\\\\n  },\\\\n  \\\\\\\"best_single_accuracy\\\\\\\": \\\\\\\"1.000\\\\\\\",\\\\n  \\\\\\\"majority_accuracy\\\\\\\": \\\\\\\"1.000\\\\\\\",\\\\n  \\\\\\\"split_questions\\\\\\\": 0,\\\\n  \\\\\\\"mean_error_phi\\\\\\\": \\\\\\\"-0.500\\\\\\\",\\\\n  \\\\\\\"pairs_used\\\\\\\": 1,\\\\n  \\\\\\\"kish_effective_voters\\\\\\\": null,\\\\n  \\\\\\\"method\\\\\\\": \\\\\\\"Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out\\\\\\\"\\\\n },\\\\n \\\\\\\"joint_errors\\\\\\\": {\\\\n  \\\\\\\"questions\\\\\\\": 3,\\\\n  \\\\\\\"all_wrong\\\\\\\": 0,\\\\n  \\\\\\\"all_wrong_share\\\\\\\": \\\\\\\"0.000\\\\\\\",\\\\n  \\\\\\\"pairs_possible\\\\\\\": 3,\\\\n  \\\\\\\"pairs_used\\\\\\\": 1,\\\\n  \\\\\\\"kish_above_voters\\\\\\\": false,\\\\n  \\\\\\\"method\\\\\\\": \\\\\\\"questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first\\\\\\\"\\\\n }\\\\n}\\\"\\n   }\\n  ],\\n  \\\"structuredContent\\\": {\\n   \\\"voters\\\": 3,\\n   \\\"questions\\\": 3,\\n   \\\"effective_voters\\\": \\\"2.455\\\",\\n   \\\"mean_pairwise_agreement\\\": \\\"0.556\\\",\\n   \\\"shuffle_baseline\\\": {\\n    \\\"mean\\\": \\\"2.176\\\",\\n    \\\"p2_5\\\": \\\"1.653\\\",\\n    \\\"p97_5\\\": \\\"2.455\\\",\\n    \\\"draws\\\": 2000\\n   },\\n   \\\"item_baseline\\\": {\\n    \\\"mean\\\": \\\"2.190\\\",\\n    \\\"p2_5\\\": \\\"1.653\\\",\\n    \\\"p97_5\\\": \\\"2.455\\\",\\n    \\\"draws\\\": 2000\\n   },\\n   \\\"effective_voters_answered\\\": \\\"2.455\\\",\\n   \\\"abstain_rate\\\": \\\"0.000\\\",\\n   \\\"reading\\\": \\\"2.455 of 3 voters' worth of independent judgement. If each voter kept its own mix of answers but answered without regard to the question, the number would be about 2.176 (95% range 1.653 to 2.455). If each question kept its own answers but they were dealt out among the voters at random, it would be about 2.190 (95% range 1.653 to 2.455); that is what the questions alone explain, so this does not show that the voters depend on each other.\\\",\\n   \\\"tally\\\": {\\n    \\\"q1\\\": {\\n     \\\"counts\\\": {\\n      \\\"no\\\": 1,\\n      \\\"yes\\\": 2\\n     },\\n     \\\"outcome\\\": \\\"yes\\\"\\n    },\\n    \\\"q2\\\": {\\n     \\\"counts\\\": {\\n      \\\"no\\\": 2,\\n      \\\"yes\\\": 1\\n     },\\n     \\\"outcome\\\": \\\"no\\\"\\n    },\\n    \\\"q3\\\": {\\n     \\\"counts\\\": {\\n      \\\"yes\\\": 3\\n     },\\n     \\\"outcome\\\": \\\"yes\\\"\\n    }\\n   },\\n   \\\"seed\\\": \\\"yoriai-mcp|c3112eadbf006b7dacb0c81d23099274c2aae97a9ae489556071b7ed2a799af5\\\",\\n   \\\"measure_method\\\": \\\"yoriai-measure-v2\\\",\\n   \\\"method\\\": \\\"participation ratio N^2 / sum(S_ij^2) of the cosine similarity of centred one-hot vote vectors; abstentions are zero vectors\\\",\\n   \\\"tool\\\": \\\"YORIAI 0.16.0 (株式会社八工門)\\\",\\n   \\\"gold\\\": {\\n    \\\"questions\\\": 3,\\n    \\\"accuracy\\\": {\\n     \\\"judge-a\\\": \\\"1.000\\\",\\n     \\\"judge-b\\\": \\\"0.667\\\",\\n     \\\"judge-c\\\": \\\"0.667\\\"\\n    },\\n    \\\"best_single_accuracy\\\": \\\"1.000\\\",\\n    \\\"majority_accuracy\\\": \\\"1.000\\\",\\n    \\\"split_questions\\\": 0,\\n    \\\"mean_error_phi\\\": \\\"-0.500\\\",\\n    \\\"pairs_used\\\": 1,\\n    \\\"kish_effective_voters\\\": null,\\n    \\\"method\\\": \\\"Kish effective number k / (1 + (k - 1) * mean phi) of the pairwise phi correlations of binary error vectors against the gold answers; abstentions are left out\\\"\\n   },\\n   \\\"joint_errors\\\": {\\n    \\\"questions\\\": 3,\\n    \\\"all_wrong\\\": 0,\\n    \\\"all_wrong_share\\\": \\\"0.000\\\",\\n    \\\"pairs_possible\\\": 3,\\n    \\\"pairs_used\\\": 1,\\n    \\\"kish_above_voters\\\": false,\\n    \\\"method\\\": \\\"questions: questions in gold that two or more voters answered; all_wrong: those on which every voter who answered is wrong. pairs_possible: voter pairs that answered at least one question in gold in common; pairs_used: those whose error phi is defined, as in gold. A pair drops out of the phi when one of the two is right on every shared question or wrong on every one, so when pairs_used is below pairs_possible, or kish_above_voters is true, the error correlation rests on few cases: read all_wrong and the accuracies first\\\"\\n   }\\n  },\\n  \\\"isError\\\": false\\n }\\n}\"},\"providerHash\":\"0x003086d84d5902c29e4f65b102d98345abd05df9c16dce4329623707953e44c1\",\"yoriai\":{\"after_block\":{\"hash\":\"00000000000000000000737e7e8021e6aab9bbd9e180281bc82ed23100e4c812\",\"height\":979348}}}",
+      "identifier": "0xca324a92db1ecc848bac3f231daac63f583ec74e17d9f9b6aa8a824653ec3775",
+      "epoch": 1
+     },
+     "signature": "0x1a04076b2ffe55c784acc09567a49ef8da4ec38ac80f4a898215eb82a364002568522f23f20e57e4155e59354f0fce2eb7f122439fb9844e3c8549dd5f62def61b",
+     "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072"
+    },
+    "attestors": [
+     "0x244897572368eadf65bfbc5aec98d8e5443a9072"
+    ],
+    "checks": [
+     [
+      "format",
+      true
+     ],
+     [
+      "identifier",
+      true
+     ],
+     [
+      "attestor signature",
+      true
+     ],
+     [
+      "parameters",
+      true
+     ],
+     [
+      "endpoint",
+      true
+     ],
+     [
+      "no key in claim",
+      true
+     ],
+     [
+      "whole request",
+      true
+     ],
+     [
+      "whole body",
+      true
+     ],
+     [
+      "service reply read",
+      true
+     ],
+     [
+      "answer recomputed",
+      true
+     ],
+     [
+      "after block",
+      true
+     ]
+    ],
+    "finding": "answered as the specification answers"
+   },
+   {
+    "name": "the live service: a refusal, the first real record (2026-12-09)",
+    "record": {
+     "witness": "yoriai-witness-v1",
+     "provider": "yoriai",
+     "attestor": "wss://attestor.reclaimprotocol.org/ws",
+     "claim": {
+      "provider": "http",
+      "parameters": "{\"body\":\"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":\\\"yw-1796773920377\\\",\\\"method\\\":\\\"tools/call\\\",\\\"params\\\":{\\\"name\\\":\\\"measure_effective_voters\\\",\\\"arguments\\\":{\\\"votes\\\":{\\\"only\\\":{\\\"q1\\\":\\\"yes\\\",\\\"q2\\\":\\\"no\\\"}}}}}\",\"headers\":{\"accept\":\"application/json\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://yoriai-ai.com/mcp\"}",
+      "owner": "0x7242ac5cac3822f22e7d435288d59b99b63fcaad",
+      "timestampS": 1796773921,
+      "context": "{\"extractedParameters\":{\"body\":\"{\\n \\\"jsonrpc\\\": \\\"2.0\\\",\\n \\\"id\\\": \\\"yw-1796773920377\\\",\\n \\\"result\\\": {\\n  \\\"content\\\": [\\n   {\\n    \\\"type\\\": \\\"text\\\",\\n    \\\"text\\\": \\\"{\\\\n \\\\\\\"error\\\\\\\": \\\\\\\"votes needs two or more voters\\\\\\\"\\\\n}\\\"\\n   }\\n  ],\\n  \\\"structuredContent\\\": {\\n   \\\"error\\\": \\\"votes needs two or more voters\\\"\\n  },\\n  \\\"isError\\\": true\\n }\\n}\"},\"providerHash\":\"0xaef2c38a845c68c5ba21527ba8669a2a856b8995ffe6fb80507951912da5753b\",\"yoriai\":{\"after_block\":{\"hash\":\"00000000000000000000737e7e8021e6aab9bbd9e180281bc82ed23100e4c812\",\"height\":979348}}}",
+      "identifier": "0xfef2dd58acd04bcf6627b87b596ae9d8b99ee49a35e362f98d5a9bf1a0694cf9",
+      "epoch": 1
+     },
+     "signature": "0xe7ad3551a8dd4e7ef1d72417e5cb24c9c49a389e29dd8e45e71f5b39926a8f5560fc9b6db88fe02f6bb0618596db7c5dbdb03c7ea0479d1856d1c7fb8cf332251c",
+     "signer": "0x244897572368eadf65bfbc5aec98d8e5443a9072"
+    },
+    "attestors": [
+     "0x244897572368eadf65bfbc5aec98d8e5443a9072"
+    ],
+    "checks": [
+     [
+      "format",
+      true
+     ],
+     [
+      "identifier",
+      true
+     ],
+     [
+      "attestor signature",
+      true
+     ],
+     [
+      "parameters",
+      true
+     ],
+     [
+      "endpoint",
+      true
+     ],
+     [
+      "no key in claim",
+      true
+     ],
+     [
+      "whole request",
+      true
+     ],
+     [
+      "whole body",
+      true
+     ],
+     [
+      "service reply read",
+      true
+     ],
+     [
+      "refusal read",
+      true
+     ],
+     [
+      "after block",
+      true
+     ]
+    ],
+    "finding": "refused as the specification refuses"
    }
   ]
  },
