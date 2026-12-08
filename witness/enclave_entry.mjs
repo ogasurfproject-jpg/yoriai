@@ -16,12 +16,16 @@
 //   - the entry, once made, admits the record's attestation.
 // Add the printed object to "enclaves" in witness/attestors.json; the root file must sit next to that file.
 
-import { readFileSync } from 'node:fs'
-import { basename } from 'node:path'
+import { existsSync, readFileSync } from 'node:fs'
+import { basename, dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-import {
+// In the repository the checker is js/enclave.js; on an operator's computer it may sit next to this file
+// (as witness.js does for yoriai_witness.mjs).
+const HERE = dirname(fileURLToPath(import.meta.url))
+const {
   checkRecordAttestation, checkToken, ENCLAVE_KIND, HARDWARE, RECLAIM_AUDIENCE, rootSha256, summary, tokenTime, verifyToken
-} from '../js/enclave.js'
+} = await import(existsSync(join(HERE, 'enclave.js')) ? join(HERE, 'enclave.js') : join(HERE, '..', 'js', 'enclave.js'))
 
 function fail (msg) {
   console.error('ENCLAVE_ENTRY_REFUSED: ' + msg)
@@ -51,7 +55,7 @@ if (!/^wss:\/\/[A-Za-z0-9.-]+(:[0-9]{1,5})?\/ws$/.test(opt.url)) fail('--url mus
 if (!opt.operator.trim()) fail('--operator is empty')
 const added = opt.added || tokyoDate()
 if (!/^\d{4}-\d{2}-\d{2}$/.test(added)) fail('--added must be YYYY-MM-DD')
-const rootPath = opt.root || new URL('./confidential_space_root.crt', import.meta.url).pathname
+const rootPath = opt.root || join(HERE, 'confidential_space_root.crt')
 
 let doc
 try {
