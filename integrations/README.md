@@ -65,7 +65,7 @@ A judge is named by its metric or classifier and its model, as `Correctness [GEv
 `from:` takes `promptfoo`, `inspect` or `deepeval`, as `--from` does:
 
 ```yaml
-      - uses: ogasurfproject-jpg/yoriai@v0.16.4
+      - uses: ogasurfproject-jpg/yoriai@v0.16.5
         with:
           votes: results.json
           from: promptfoo
