@@ -21,7 +21,10 @@ Secret Manager. Whoever generated it can sign outside the enclave with the same 
 is cached for minutes and is the same for every claim in that time, so it can be copied onto such a
 signature. The fork `ogasurfproject-jpg/attestor-core`, branch `yoriai/ephemeral-signing-key`, creates
 the key inside the enclave at every boot and never stores or logs it, fixes `ENCLAVE_MODE` in the image,
-and stops the deployer from turning on debug logging or turning off the BGP checks. Its
+and stops the deployer from turning on debug logging or turning off the BGP checks. It also runs without
+OPRF when the operator uploads none of the three OPRF secrets (so the operator puts no secret in), builds
+its image for linux/amd64 whatever the builder's platform, and pushes nothing unless a second build
+matches the first. Its
 `docs/gcp-confidential-space.md` says what changed and what a checker must require. `FORK_COMMIT` is
 the commit this lab runs.
 
