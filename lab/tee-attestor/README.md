@@ -84,6 +84,26 @@ carries in `src/server/utils/gcp-attestation.ts` (the same DER); and Google's en
 GitHub runner, on every run of this lab (`cs_root.mjs`, printed as `CS_ROOT_FETCHED`). A run that gets
 another certificate fails.
 
+## Intel Trust Authority's root, pinned
+
+On Intel TDX, the fork also asks Intel Trust Authority for a token about the same boot, with the same
+nonces. Intel signs its tokens with a key whose chain it serves at
+`https://portal.trustauthority.intel.com/certs`, a JSON Web Key Set: each key's `x5c` holds the signing
+certificate, "Intel Trust Authority ATS Signing CA" and last "Intel Trust Authority Root CA", and each
+key's `kid` is the SHA-384 of the signing certificate, a dot and the algorithm (PS384 or RS256).
+`intel_trust_authority_root.crt` is that root as Intel served it on 2026-12-08 at 11:07 UTC to the
+maintainer's browser, written as PEM:
+
+| | |
+|---|---|
+| certificate (DER) SHA-256 | `7091e89e9a17b939edc01f0a87b0c3863f2242299bf3c0ffd5ee4a217ff74f5f` |
+| subject | `CN=Intel Trust Authority Root CA, O=Intel Corporation, L=Santa Clara, ST=CA, C=US` |
+| valid | 2024-11-27 11:51:41 UTC to 2049-12-30 11:51:41 UTC, RSA 3072, signed by itself with SHA-512 |
+
+Every run of this lab on GitHub fetches the key set again from the runner (`ita_root.mjs`, printed as
+`ITA_ROOT_FETCHED`). A run that gets another root fails; a fetch that does not get through is printed
+and is not a failure.
+
 ## What it does not check
 
 A token Google signed, and the hardware. The lab's throwaway chain stands in for Google's below the
@@ -98,6 +118,8 @@ the run does not depend on a feed.
 | `cs_token.py` | The same checker in Python, standard library only. `--vectors`, `--root`, `--token`. |
 | `cs_root.mjs` | The pinned root's hashes, and the fetch from Google's PKI endpoint. |
 | `confidential_space_root.crt` | Google's Confidential Space Root CA, as Google served it. |
+| `ita_root.mjs` | Intel Trust Authority's pinned root, and the fetch of Intel's key set. |
+| `intel_trust_authority_root.crt` | Intel Trust Authority Root CA, as Intel served it, in PEM. |
 | `fuzz.mjs` | Tokens changed at random, from a seed, for asking both checkers. |
 | `wire.mjs` | Reads `claimAttestation` out of the attestor's raw answer. |
 | `run_lab.mjs` | The lab. `--checker-only` runs the fixture, the token cases, the root and the Python checker without attestors. |

@@ -15,6 +15,9 @@
 //      on every token here, error for error?
 //   5. Is confidential_space_root.crt the pinned certificate, and (on GitHub's runners, or with
 //      --fetch-root) does Google's PKI endpoint serve the same root to this machine?
+//   6. Is intel_trust_authority_root.crt the pinned certificate, and (same switch) does Intel Trust
+//      Authority serve the same root here? A fetch that does not get through is printed and is not a
+//      failure of the lab; a root that differs is.
 //
 // How: two attestors from the fork run here with throwaway keys. A gets mock_attestation.mjs in place
 // of the Confidential Space launcher, so it holds a token the lab made from a throwaway chain naming
@@ -38,6 +41,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 import { fetchRoot, PINNED_DER_SHA1, PINNED_DER_SHA256, PINNED_SUBJECT_CN, readPinnedRoot } from './cs_root.mjs'
+import { fetchItaRoot, PINNED_ITA_DER_SHA256, PINNED_ITA_SUBJECT_CN, readPinnedItaRoot } from './ita_root.mjs'
 import { checkClaimAttestation, ISSUER, parseCertDer, RECLAIM_AUDIENCE } from './cs_token.mjs'
 import { makeFuzzCases } from './fuzz.mjs'
 import { claimAnswers } from './wire.mjs'
@@ -381,6 +385,29 @@ try {
     report.cs_root_fetch = f
     console.log('CS_ROOT_FETCHED ' + (f.error ? 'error=' + f.error : 'root_ca_uri=' + f.root_ca_uri + ' der_sha256=' + f.der_sha256 + ' der_sha1=' + f.der_sha1 + ' file_sha256=' + f.file_sha256 + ' well_known_sha256=' + f.well_known_sha256))
     expect('Google\'s PKI endpoint, asked from here, serves the pinned root', f.matches_pin === true, f.error || { root_ca_uri: f.root_ca_uri, same_file_as_pinned: f.same_file_as_pinned })
+  }
+
+  // ---------- Intel Trust Authority's root, pinned ----------
+  try {
+    const p = readPinnedItaRoot()
+    expect('intel_trust_authority_root.crt is the pinned certificate', true, { der_sha256: p.der_sha256 })
+    expect('it is ' + PINNED_ITA_SUBJECT_CN + ', a CA, signed by itself, RSA 3072, valid now',
+      p.subject.split('\n').includes('CN=' + PINNED_ITA_SUBJECT_CN) && p.cert.ca && p.cert.checkIssued(p.cert) && p.cert.verify(p.cert.publicKey) &&
+      (p.cert.publicKey.asymmetricKeyDetails || {}).modulusLength === 3072 && p.cert.validFromDate <= NOW && NOW <= p.cert.validToDate,
+      { subject: p.subject, from: p.valid_from, to: p.valid_to })
+  } catch (e) {
+    expect('intel_trust_authority_root.crt is the pinned certificate', false, String(e.message || e))
+  }
+  if (FETCH) {
+    let g
+    try {
+      g = await fetchItaRoot()
+    } catch (e) {
+      g = { error: String(e && e.message ? e.message : e) }
+    }
+    report.ita_root_fetch = g
+    console.log('ITA_ROOT_FETCHED ' + (g.error ? 'error=' + g.error : 'status=' + g.status + ' body_bytes=' + g.body_bytes + ' body_sha256=' + g.body_sha256 + ' root_der_sha256=' + g.root_der_sha256.join(',') + ' kids_name_their_certificates=' + g.keys.every((k) => k.kid_names_the_signing_certificate) + ' pinned=' + PINNED_ITA_DER_SHA256))
+    if (!g.error) expect('Intel Trust Authority, asked from here, serves the pinned root', g.matches_pin === true, { root_der_sha256: g.root_der_sha256 })
   }
 
   // ---------- the Python checker, on every question above ----------
