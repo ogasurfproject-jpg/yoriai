@@ -1,0 +1,21 @@
+{
+  "title": "YORIAI: measuring how many independent votes a panel of AI judges casts",
+  "upload_type": "software",
+  "description": "<p>YORIAI measures how independent a panel of AI judges is. From the votes several models cast on the same questions, it computes the panel's effective number of votes and a baseline built from the questions themselves. The repository holds reference implementations in Python and JavaScript that agree on published test vectors, a verifier, and readers for promptfoo, Inspect AI and DeepEval results. This record archives one tagged release; its version is the release tag.</p>",
+  "creators": [
+    {
+      "name": "Oga, Toshikatsu",
+      "orcid": "0009-0000-9180-903X",
+      "affiliation": "Yakumo Co., Ltd."
+    }
+  ],
+  "license": "apache-2.0",
+  "keywords": [
+    "effective voters",
+    "AI evaluation",
+    "LLM-as-a-judge",
+    "multi-model agreement",
+    "independence",
+    "software"
+  ]
+}
