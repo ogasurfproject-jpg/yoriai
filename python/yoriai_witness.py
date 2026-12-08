@@ -327,7 +327,37 @@ def after_block_of(w):
     return {"height": ab["height"], "hash": ab["hash"]}
 
 
-def check_witness(w, attestors=(), expect=None, endpoints=None, time=True):
+def _attested_signer(w, c, ident, attestors, enclaves, add):
+    """Check 3 (attestor signature) and, when the record carries an attestation, the enclave attestation of
+    section 13: the address the signature recovers to, which holds when it is pinned in attestors or when the
+    attestation places that key in one of the enclaves. Returns the address."""
+    try:
+        sig = bytes.fromhex(w["signature"][2:] if w["signature"].startswith("0x") else w["signature"])
+        signer = recover_address(eip191_digest(claim_sign_data(dict(c, identifier=ident))), sig)
+    except Exception:
+        signer = None
+    pinned = [a.lower() for a in attestors]
+    has_att = "attestation" in w
+    enc = None
+    if has_att:
+        import yoriai_enclave as ye  # noqa: E402
+        enc = ye.check_record_attestation(w["attestation"], signer, enclaves)
+    attested = bool(enc and enc["ok"])
+    if signer is None:
+        why = "signature does not recover"
+    elif signer in pinned:
+        why = "signed by attestor " + signer
+    elif attested:
+        why = "signed by %s, a key the attestation places in a listed enclave" % signer
+    else:
+        why = "signed by %s, which is not a pinned attestor%s" % (signer, " and is not attested" if has_att else "")
+    add("attestor signature", signer is not None and (signer in pinned or attested), why)
+    if has_att:
+        add("enclave attestation", attested, enc["why"])
+    return signer
+
+
+def check_witness(w, attestors=(), expect=None, endpoints=None, time=True, enclaves=()):
     """Returns {"checks": [(name, ok, why)], "reply", "request", "signer", "after_block"}; ok for all checks means
     it holds. after_block is _NO_BLOCK when the record names no block, None when it names one in the wrong shape."""
     checks = []
@@ -352,20 +382,7 @@ def check_witness(w, attestors=(), expect=None, endpoints=None, time=True):
     if not add("identifier", same, "hash of provider, parameters and context" if same else "claim identifier differs from the hash of its contents"):
         return out
 
-    try:
-        sig = bytes.fromhex(w["signature"][2:] if w["signature"].startswith("0x") else w["signature"])
-        signer = recover_address(eip191_digest(claim_sign_data(dict(c, identifier=ident))), sig)
-    except Exception:
-        signer = None
-    out["signer"] = signer
-    pinned = [a.lower() for a in attestors]
-    if signer is None:
-        why = "signature does not recover"
-    elif signer in pinned:
-        why = "signed by attestor " + signer
-    else:
-        why = "signed by %s, which is not a pinned attestor" % signer
-    add("attestor signature", signer is not None and signer in pinned, why)
+    out["signer"] = _attested_signer(w, c, ident, attestors, enclaves, add)
 
     try:
         params = json.loads(c["parameters"])
@@ -469,7 +486,7 @@ def _service_canonical(obj):
     return yoriai_log.canonical(obj)
 
 
-def check_service_witness(w, attestors=(), endpoint=None, measure=None, time=True):
+def check_service_witness(w, attestors=(), endpoint=None, measure=None, time=True, enclaves=()):
     """Checks a record of a call to the measurement service itself (WITNESS.md, section 12): an attestor's signature
     over yoriai-ai.com's own TLS answer to a tools/call of measure_effective_voters or measure_with_receipt. Returns
     {"checks": [(name, ok, why)], "call", "reply", "finding", "signer", "after_block"}: call is {"id", "tool",
@@ -497,20 +514,7 @@ def check_service_witness(w, attestors=(), endpoint=None, measure=None, time=Tru
     same = ident == c["identifier"].lower()
     if not add("identifier", same, "hash of provider, parameters and context" if same else "claim identifier differs from the hash of its contents"):
         return out
-    try:
-        sig = bytes.fromhex(w["signature"][2:] if w["signature"].startswith("0x") else w["signature"])
-        signer = recover_address(eip191_digest(claim_sign_data(dict(c, identifier=ident))), sig)
-    except Exception:
-        signer = None
-    out["signer"] = signer
-    pinned = [a.lower() for a in attestors]
-    if signer is None:
-        why = "signature does not recover"
-    elif signer in pinned:
-        why = "signed by attestor " + signer
-    else:
-        why = "signed by %s, which is not a pinned attestor" % signer
-    add("attestor signature", signer is not None and signer in pinned, why)
+    out["signer"] = _attested_signer(w, c, ident, attestors, enclaves, add)
     try:
         params = json.loads(c["parameters"])
         ok_params = isinstance(params, dict) and isinstance(params.get("url"), str) and isinstance(params.get("method"), str)
@@ -590,7 +594,7 @@ def votes_in_reply(text):
     return {q: v for q, v in obj["votes"].items() if isinstance(v, str)}
 
 
-def witness_report(witnesses, votes, attestors, endpoints=None):
+def witness_report(witnesses, votes, attestors, endpoints=None, enclaves=()):
     """For each voter that sent records: every record checked (section 3), and the voter's votes compared with
     the votes in the replies its holding records signed. A voter is witnessed when every record it sent holds
     and every question it voted on has the same label (trimmed, lower case) in a signed reply."""
@@ -598,7 +602,7 @@ def witness_report(witnesses, votes, attestors, endpoints=None):
     for voter in sorted(witnesses):
         records, signed = [], {}
         for w in witnesses[voter] if isinstance(witnesses[voter], list) else []:
-            res = check_witness(w, attestors, None, endpoints, time=False)
+            res = check_witness(w, attestors, None, endpoints, time=False, enclaves=enclaves)
             failed = [n for n, ok, _ in res["checks"] if not ok]
             held = not failed
             req, rep = res["request"] or {}, res["reply"] or {}
@@ -631,6 +635,13 @@ def witness_report(witnesses, votes, attestors, endpoints=None):
 def load_attestors(path=ATTESTORS_FILE):
     with open(path, "r", encoding="utf-8") as f:
         return [a["address"].lower() for a in json.load(f)["attestors"]]
+
+
+def load_enclaves(path=ATTESTORS_FILE):
+    """The enclave entries of an attestors file (section 13), each with its root certificate read from the file
+    it names, next to the attestors file. A root that is not the certificate root_sha256 names is refused."""
+    import yoriai_enclave as ye  # noqa: E402
+    return ye.load_enclaves(path)
 
 
 # ---------------------------------------------------------------------------------------------
@@ -683,7 +694,7 @@ def cmd_service(argv):
         return 2
     with open(path, "r", encoding="utf-8") as f:
         w = json.load(f)
-    res = check_service_witness(w, load_attestors(att))
+    res = check_service_witness(w, load_attestors(att), enclaves=load_enclaves(att))
     for name, ok, why in res["checks"]:
         print("%-19s %s  %s" % (name, "ok " if ok else "BAD", why))
     if res["finding"]:
@@ -719,12 +730,13 @@ def main(argv):
     with open(args[0], "r", encoding="utf-8") as f:
         w = json.load(f)
     attestors = load_attestors(opts.get("attestors", ATTESTORS_FILE))
+    enclaves = load_enclaves(opts.get("attestors", ATTESTORS_FILE))
     expect = None
     if "request" in opts:
         with open(opts["request"], "r", encoding="utf-8") as f:
             r = json.load(f)
         expect = {k: r[k] for k in ("provider", "model", "system", "user") if k in r}
-    res = check_witness(w, attestors, expect)
+    res = check_witness(w, attestors, expect, enclaves=enclaves)
     for name, ok, why in res["checks"]:
         print("%-19s %s  %s" % (name, "ok " if ok else "BAD", why))
     ab = res["after_block"]

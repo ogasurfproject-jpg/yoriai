@@ -62,6 +62,7 @@ const JS = opts.js ? tilde(opts.js) : (existsSync(join(HERE, '..', 'js', 'witnes
 for (const f of ['witness.js', 'measure.js']) if (!existsSync(join(JS, f))) die('no ' + f + ' in ' + JS + ' (give the folder with --js)')
 const W = await import(join(JS, 'witness.js'))
 const M = await import(join(JS, 'measure.js'))
+const { attestationFor, captureFrames } = await import(join(HERE, 'claim_attestation.mjs'))
 if (typeof W.checkServiceWitness !== 'function') die(join(JS, 'witness.js') + ' has no checkServiceWitness (WITNESS.md, section 12): update the repository')
 if (typeof M.measure !== 'function') die(join(JS, 'measure.js') + ' has no measure')
 const ENDPOINT = opts.base ? String(opts.base).replace(/\/+$/, '') + '/mcp' : W.SERVICE_URL
@@ -129,6 +130,14 @@ function pinnedAttestors() {
   const f = opts.attestors ? tilde(opts.attestors) : join(HERE, 'attestors.json')
   try { return JSON.parse(readFileSync(f, 'utf8')).attestors.map((a) => a.address.toLowerCase()) } catch { return [] }
 }
+// The enclaves of the attestors file (WITNESS.md, section 13), each with its root certificate read from the
+// file it names, next to the attestors file. The checker refuses a root that is not the one root_sha256 names.
+function listedEnclaves() {
+  const f = opts.attestors ? tilde(opts.attestors) : join(HERE, 'attestors.json')
+  try {
+    return (JSON.parse(readFileSync(f, 'utf8')).enclaves || []).map((e) => ({ ...e, root_pem: readFileSync(join(dirname(f), e.root), 'utf8') }))
+  } catch { return [] }
+}
 
 // a quiet logger for the attestor client that keeps what TLS was spoken (YW_DEBUG=1 shows the rest)
 function makeLogger(seen, bindings = {}) {
@@ -161,6 +170,7 @@ async function call(tool, argsFile, outFile) {
   const { setCryptoImplementation } = await import('@reclaimprotocol/tls')
   const { webcryptoCrypto } = await import('@reclaimprotocol/tls/webcrypto')
   setCryptoImplementation(webcryptoCrypto)
+  const frames = captureFrames() // before the client loads: it keeps the attestation the client drops
   const { createClaimOnAttestor } = await import('@reclaimprotocol/attestor-core')
 
   const block = opts['no-time'] ? null : await tipBlock()
@@ -173,6 +183,7 @@ async function call(tool, argsFile, outFile) {
   let tls = {}
   const t0 = Date.now()
   for (let attempt = 0; attempt < 2; attempt++) {
+    frames.clear()
     tls = { redaction: mode }
     try {
       res = await createClaimOnAttestor({
@@ -218,6 +229,8 @@ async function call(tool, argsFile, outFile) {
     signature: '0x' + Buffer.from(res.signatures.claimSignature).toString('hex'),
     signer: String(res.signatures.attestorAddress || '').toLowerCase(),
   }
+  const attestation = attestationFor(frames.frames, record.signer) // an attestor in an enclave sends one (section 13)
+  if (attestation) record.attestation = attestation
   mkdirSync(dirname(resolve(outFile)), { recursive: true })
   writeFileSync(outFile + '.tmp', JSON.stringify(record, null, 1) + '\n')
   renameSync(outFile + '.tmp', outFile)
@@ -235,7 +248,7 @@ async function report(record, extra = {}) {
   const pinned = pinnedAttestors()
   const official = TEST ? { ok: false, why: 'test run', list: [] } : await officialAttestors()
   const allowed = [...new Set([...pinned, ...official.list])]
-  const res = W.checkServiceWitness(record, { attestors: allowed, endpoint: ENDPOINT, measure: M.measure })
+  const res = W.checkServiceWitness(record, { attestors: allowed, endpoint: ENDPOINT, measure: M.measure, enclaves: listedEnclaves() })
   const ok = res.checks.every((c) => c[1])
   const ts = record && record.claim && record.claim.timestampS
   const summary = {
@@ -244,6 +257,7 @@ async function report(record, extra = {}) {
     finding: res.finding,
     signer: res.signer,
     signer_pinned: pinned.includes(res.signer),
+    signer_attested: record.attestation === undefined ? null : !!(res.checks.find((c) => c[0] === 'enclave attestation') || [])[1],
     signer_in_official_list: official.ok ? official.list.includes(res.signer) : null,
     official_list: official.ok ? 'fetched' : 'not fetched: ' + official.why,
     time_utc: Number.isSafeInteger(ts) ? new Date(ts * 1000).toISOString() : null,

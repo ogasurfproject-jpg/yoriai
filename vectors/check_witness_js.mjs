@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import * as W from "../js/witness.js";
 import { measure } from "../js/measure.js";
+import * as E from "../js/enclave.js";
 
 export async function run() {
   const doc = JSON.parse(readFileSync(new URL("./witness-v1.json", import.meta.url), "utf8"));
@@ -40,6 +41,26 @@ export async function run() {
     const res = W.checkServiceWitness(c.record, { attestors: c.attestors, endpoint: c.endpoint || null, measure });
     if (JSON.stringify(res.checks.map(([n, ok]) => [n, ok])) !== JSON.stringify(c.checks) || res.finding !== c.finding) bad.push("service " + k);
   });
+  // attestors in an enclave (WITNESS.md, section 13): SHA-2 known answers, then the records
+  const enc = doc.enclave;
+  if (enc) {
+    const H = { sha256: E.sha256, sha384: E.sha384, sha512: E.sha512 };
+    enc.sha2.forEach(([alg, inp, out], k) => { total++; if (W.bytesToHex(H[alg](W.hexToBytes(inp))) !== out) bad.push("sha2 " + k); });
+    enc.cases.forEach((c, k) => {
+      total++;
+      const enclaves = "enclaves" in c ? c.enclaves : [enc.enclave];
+      const att = c.attestors === "test" ? [doc.test_attestor] : c.attestors;
+      let same;
+      if (c.kind === "service") {
+        const res = W.checkServiceWitness(c.record, { attestors: att, endpoint: c.endpoint || null, measure, enclaves });
+        same = JSON.stringify(res.checks.map(([n, ok]) => [n, ok])) === JSON.stringify(c.checks) && res.finding === c.finding;
+      } else {
+        const res = W.checkWitness(c.record, { attestors: att, expect: c.expect, endpoints: c.endpoints, enclaves });
+        same = JSON.stringify(res.checks.map(([n, ok]) => [n, ok])) === JSON.stringify(c.checks);
+      }
+      if (!same) bad.push("enclave " + k);
+    });
+  }
   return [total, bad];
 }
 

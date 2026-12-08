@@ -32,6 +32,7 @@ import { fileURLToPath } from 'node:url'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const W = await import(existsSync(join(HERE, 'witness.js')) ? join(HERE, 'witness.js') : join(HERE, '..', 'js', 'witness.js'))
+const { attestationFor, captureFrames } = await import(join(HERE, 'claim_attestation.mjs'))
 
 export const DEFAULT_ATTESTOR = 'wss://attestor.reclaimprotocol.org/ws'
 const UA = 'yoriai-witness/1 (+https://yoriai-ai.com)'
@@ -198,6 +199,14 @@ function pinnedAttestors() {
   const f = opts.attestors || join(HERE, 'attestors.json')
   try { return JSON.parse(readFileSync(f, 'utf8')).attestors.map((a) => a.address.toLowerCase()) } catch { return [] }
 }
+// The enclaves of the attestors file (WITNESS.md, section 13), each with its root certificate read from the
+// file it names, next to the attestors file. The checker refuses a root that is not the one root_sha256 names.
+function listedEnclaves() {
+  const f = opts.attestors || join(HERE, 'attestors.json')
+  try {
+    return (JSON.parse(readFileSync(f, 'utf8')).enclaves || []).map((e) => ({ ...e, root_pem: readFileSync(join(dirname(f), e.root), 'utf8') }))
+  } catch { return [] }
+}
 
 // ------------------------------------------------------------------------------------------
 // a quiet logger for the attestor client that keeps what TLS was spoken (YW_DEBUG=1 shows the rest)
@@ -232,6 +241,7 @@ async function ask(reqFile, outFile) {
   const { setCryptoImplementation } = await import('@reclaimprotocol/tls')
   const { webcryptoCrypto } = await import('@reclaimprotocol/tls/webcrypto')
   setCryptoImplementation(webcryptoCrypto)
+  const frames = captureFrames() // before the client loads: it keeps the attestation the client drops
   const { createClaimOnAttestor } = await import('@reclaimprotocol/attestor-core')
 
   const block = opts['no-time'] ? null : await tipBlock()
@@ -247,6 +257,7 @@ async function ask(reqFile, outFile) {
   for (let attempt = 0; attempt < 3; attempt++) {
     built = buildRequest(r, key, withFormat)
     tls = { redaction: mode }
+    frames.clear()
     try {
       res = await createClaimOnAttestor({
         name: 'http',
@@ -291,6 +302,8 @@ async function ask(reqFile, outFile) {
     signature: '0x' + Buffer.from(res.signatures.claimSignature).toString('hex'),
     signer: String(res.signatures.attestorAddress || '').toLowerCase(),
   }
+  const attestation = attestationFor(frames.frames, record.signer) // an attestor in an enclave sends one (section 13)
+  if (attestation) record.attestation = attestation
   if (record.claim.parameters.includes(key) || record.claim.context.includes(key)) die('the API key appears in the claim; not writing it', 4)
   mkdirSync(dirname(outFile) || '.', { recursive: true })
   writeFileSync(outFile + '.tmp', JSON.stringify(record, null, 1) + '\n')
@@ -311,7 +324,7 @@ async function report(record, r, extra = {}) {
   const allowed = [...new Set([...pinned, ...official.list, ...(TEST ? [record.signer] : [])])]
   const endpoints = opts.base ? Object.fromEntries(Object.entries(W.PROVIDER_URLS).map(([k, v]) => [k, testBase(v)])) : null
   const expect = r ? { provider: r.provider, model: r.model, system: r.system, user: r.user } : null
-  const res = W.checkWitness(record, { attestors: allowed, expect, endpoints })
+  const res = W.checkWitness(record, { attestors: allowed, expect, endpoints, enclaves: listedEnclaves() })
   const ok = res.checks.every((c) => c[1])
   const summary = {
     witness: ok ? 'ok' : 'failed',
@@ -322,6 +335,7 @@ async function report(record, r, extra = {}) {
     text: res.reply && res.reply.text,
     signer: res.signer,
     signer_pinned: pinned.includes(res.signer),
+    signer_attested: record.attestation === undefined ? null : !!(res.checks.find((c) => c[0] === 'enclave attestation') || [])[1],
     signer_in_official_list: official.ok ? official.list.includes(res.signer) : null,
     official_list: official.ok ? 'fetched' : 'not fetched: ' + official.why,
     time_utc: new Date(record.claim.timestampS * 1000).toISOString(),

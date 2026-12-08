@@ -1,5 +1,5 @@
 {
- "about": "Attestors whose signature a yoriai-witness-v1 record may carry. Each address was read from Reclaim Protocol's own sources on the date shown, from YORIAI's operator's computer and again from a second network. A checker accepts a witness only when the signer is listed here. To add an attestor, add its address with where it was read.",
+ "about": "Attestors whose signature a yoriai-witness-v1 record may carry. Each address was read from Reclaim Protocol's own sources on the date shown, from YORIAI's operator's computer and again from a second network. A checker accepts a witness only when the signer is listed here. To add an attestor, add its address with where it was read. An attestor that runs in an enclave and makes a new key at every boot is listed under enclaves by the image it runs, with the root certificate its tokens must chain to (WITNESS.md, section 13); none is listed yet.",
  "attestors": [
   {
    "address": "0x244897572368eadf65bfbc5aec98d8e5443a9072",
@@ -27,5 +27,6 @@
    ],
    "fetched": "2026-12-04"
   }
- ]
+ ],
+ "enclaves": []
 }

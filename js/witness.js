@@ -11,6 +11,8 @@
 // ran the model it names; that is the provider's own statement, now carried with its own TLS answer.
 // See WITNESS.md.
 
+import { checkRecordAttestation } from './enclave.js'
+
 export const WITNESS_VERSION = 'yoriai-witness-v1'
 export const BODY_REGEX = '\\r\\n\\r\\n(?<body>.*)$'
 
@@ -296,8 +298,9 @@ export function readReply(provider, js) {
 const isStr = (x) => typeof x === 'string'
 const isUint = (x) => Number.isSafeInteger(x) && x >= 0
 
-// checkWitness(w, {attestors, expect, endpoints}) -> {checks: [[name, ok, why]], reply, request}
+// checkWitness(w, {attestors, expect, endpoints, enclaves}) -> {checks: [[name, ok, why]], reply, request}
 //   attestors: list of pinned attestor addresses (lower case hex)
+//   enclaves: enclave entries of witness/attestors.json, each with its root as PEM text in root_pem (section 13)
 //   expect:    optional {provider, model, system, user, text, reported_model}
 //   endpoints: optional test override, {provider: url}; never used for real records
 // the Bitcoin block a record says the attestor signed it after (WITNESS.md, section 11):
@@ -312,7 +315,27 @@ export function afterBlockOf(w) {
   return { height: ab.height, hash: ab.hash }
 }
 
-export function checkWitness(w, { attestors = [], expect = null, endpoints = null, time = true } = {}) {
+// Check 3 (attestor signature) and, when the record carries an attestation, the enclave attestation of
+// section 13: the address the signature recovers to, which holds when it is pinned in attestors or when
+// the attestation places that key in one of the enclaves.
+function attestedSigner(w, c, id, attestors, enclaves, add) {
+  let signer = null
+  try { signer = recoverAddress(eip191Digest(claimSignData({ ...c, identifier: id })), hexToBytes(w.signature)) } catch (e) { signer = null }
+  const pinned = attestors.map((a) => a.toLowerCase())
+  const hasAtt = Object.prototype.hasOwnProperty.call(w, 'attestation')
+  const enc = hasAtt ? checkRecordAttestation(w.attestation, signer, enclaves) : null
+  const attested = !!(enc && enc.ok)
+  let why
+  if (!signer) why = 'signature does not recover'
+  else if (pinned.includes(signer)) why = 'signed by attestor ' + signer
+  else if (attested) why = 'signed by ' + signer + ', a key the attestation places in a listed enclave'
+  else why = 'signed by ' + signer + ', which is not a pinned attestor' + (hasAtt ? ' and is not attested' : '')
+  add('attestor signature', !!signer && (pinned.includes(signer) || attested), why)
+  if (hasAtt) add('enclave attestation', attested, enc.why)
+  return signer
+}
+
+export function checkWitness(w, { attestors = [], expect = null, endpoints = null, time = true, enclaves = [] } = {}) {
   const checks = []
   const add = (name, ok, why) => { checks.push([name, !!ok, why]); return !!ok }
   const out = { checks, reply: null, request: null, signer: null, afterBlock: undefined }
@@ -327,11 +350,7 @@ export function checkWitness(w, { attestors = [], expect = null, endpoints = nul
   try { id = claimIdentifier(c) } catch (e) { id = null }
   if (!add('identifier', id === c.identifier.toLowerCase(), id === c.identifier.toLowerCase() ? 'hash of provider, parameters and context' : 'claim identifier differs from the hash of its contents')) return out
 
-  let signer = null
-  try { signer = recoverAddress(eip191Digest(claimSignData({ ...c, identifier: id })), hexToBytes(w.signature)) } catch (e) { signer = null }
-  out.signer = signer
-  const pinned = attestors.map((a) => a.toLowerCase())
-  add('attestor signature', signer && pinned.includes(signer), signer ? (pinned.includes(signer) ? 'signed by attestor ' + signer : 'signed by ' + signer + ', which is not a pinned attestor') : 'signature does not recover')
+  out.signer = attestedSigner(w, c, id, attestors, enclaves, add)
 
   let params = null
   try { params = JSON.parse(c.parameters) } catch { params = null }
@@ -417,7 +436,7 @@ function jsonrpcResult(js, rid) {
 // yoriai-ai.com's own TLS answer to a tools/call of measure_effective_voters or measure_with_receipt. measure is the
 // function of js/measure.js; without it the answer is not computed again. Returns { checks: [[name, ok, why]], call,
 // reply, finding, signer, afterBlock }, as python/yoriai_witness.py check_service_witness.
-export function checkServiceWitness(w, { attestors = [], endpoint = null, measure = null, time = true } = {}) {
+export function checkServiceWitness(w, { attestors = [], endpoint = null, measure = null, time = true, enclaves = [] } = {}) {
   const checks = []
   const add = (name, ok, why) => { checks.push([name, !!ok, why]); return !!ok }
   const out = { checks, call: null, reply: null, finding: null, signer: null, afterBlock: undefined }
@@ -429,11 +448,7 @@ export function checkServiceWitness(w, { attestors = [], endpoint = null, measur
   let id = null
   try { id = claimIdentifier(c) } catch (e) { id = null }
   if (!add('identifier', id === c.identifier.toLowerCase(), id === c.identifier.toLowerCase() ? 'hash of provider, parameters and context' : 'claim identifier differs from the hash of its contents')) return out
-  let signer = null
-  try { signer = recoverAddress(eip191Digest(claimSignData({ ...c, identifier: id })), hexToBytes(w.signature)) } catch (e) { signer = null }
-  out.signer = signer
-  const pinned = attestors.map((a) => a.toLowerCase())
-  add('attestor signature', signer && pinned.includes(signer), signer ? (pinned.includes(signer) ? 'signed by attestor ' + signer : 'signed by ' + signer + ', which is not a pinned attestor') : 'signature does not recover')
+  out.signer = attestedSigner(w, c, id, attestors, enclaves, add)
   let params = null
   try { params = JSON.parse(c.parameters) } catch { params = null }
   if (!add('parameters', isObj(params) && isStr(params.url) && isStr(params.method), isObj(params) ? 'request parameters read' : 'parameters are not JSON')) return out
@@ -522,14 +537,14 @@ const sameLabel = (a, b) => typeof a === 'string' && typeof b === 'string' && la
 // and the voter's votes compared with the votes in the replies its holding records signed. A voter is witnessed
 // when every record it sent holds and every question it voted on has the same label in a signed reply.
 // endpoints is for tests only, as in checkWitness.
-export function witnessReport(witnesses, votes, attestors, endpoints = null) {
+export function witnessReport(witnesses, votes, attestors, endpoints = null, enclaves = []) {
   const voters = {}
   let witnessed = 0
   for (const voter of Object.keys(witnesses).sort(cpCmp)) {
     const records = []
     const signed = {}
     for (const w of Array.isArray(witnesses[voter]) ? witnesses[voter] : []) {
-      const res = checkWitness(w, { attestors, endpoints, time: false })
+      const res = checkWitness(w, { attestors, endpoints, time: false, enclaves })
       const failed = res.checks.filter((c) => !c[1]).map((c) => c[0])
       const held = failed.length === 0
       records.push({

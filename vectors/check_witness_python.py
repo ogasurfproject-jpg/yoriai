@@ -52,6 +52,26 @@ def run():
         res = yw.check_service_witness(c["record"], c["attestors"], endpoint=c.get("endpoint"))
         if [[n, ok] for n, ok, _ in res["checks"]] != c["checks"] or res["finding"] != c["finding"]:
             bad.append("service %d" % k)
+    # attestors in an enclave (WITNESS.md, section 13): SHA-2 known answers, then the records
+    enc = doc.get("enclave")
+    if enc:
+        import hashlib
+        for k, (alg, inp, out) in enumerate(enc["sha2"]):
+            total += 1
+            if hashlib.new(alg, bytes.fromhex(inp)).hexdigest() != out:
+                bad.append("sha2 %d" % k)
+        for k, c in enumerate(enc["cases"]):
+            total += 1
+            enclaves = c["enclaves"] if "enclaves" in c else [enc["enclave"]]
+            att = [doc["test_attestor"]] if c["attestors"] == "test" else c["attestors"]
+            if c["kind"] == "service":
+                res = yw.check_service_witness(c["record"], att, endpoint=c.get("endpoint"), enclaves=enclaves)
+                same = [[n, ok] for n, ok, _ in res["checks"]] == c["checks"] and res["finding"] == c["finding"]
+            else:
+                res = yw.check_witness(c["record"], att, c["expect"], c["endpoints"], enclaves=enclaves)
+                same = [[n, ok] for n, ok, _ in res["checks"]] == c["checks"]
+            if not same:
+                bad.append("enclave %d" % k)
     return total, bad
 
 

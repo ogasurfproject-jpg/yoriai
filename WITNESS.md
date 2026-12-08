@@ -11,11 +11,13 @@ Model providers do not sign their replies. A record that says "this model answer
 
 The protocol is Reclaim Protocol's [attestor-core](https://github.com/reclaimprotocol/attestor-core), version 5.2.0, and the attestor is Reclaim's public one. The record, the checks and the two checkers are YORIAI's.
 
-Two reference checkers follow this document and share no code with the attestor or with each other: `python/yoriai_witness.py` (standard library only) and `js/witness.js` (no dependencies). Keccak-256, secp256k1 key recovery and canonical JSON are written out in both. `vectors/witness-v1.json` holds 90 checks: Keccak-256 hashes, signer recoveries and canonical JSON from outside oracles, 46 records with the verdict of every check, nine reports on witnessed votes (section 10), and 17 records of calls to the measurement service itself (section 12). Eleven are real records signed by Reclaim's attestor: the first three (section 7), the four replies counted by the first witnessed council (section 9), and four from the full-size dry run of Issue 2's witnessed path, which name the Bitcoin block they were signed after (section 11). Nine were made against a test machine running attestor-core from source; the other twenty-six each change one thing, so that one check at a time fails, or show a change that must not matter. `vectors/check_python.py` and `vectors/check_js.mjs` run them.
+Two reference checkers follow this document and share no code with the attestor or with each other: `python/yoriai_witness.py` (standard library only) and `js/witness.js` (no dependencies). Keccak-256, secp256k1 key recovery and canonical JSON are written out in both. `vectors/witness-v1.json` holds 162 checks: Keccak-256 hashes, signer recoveries and canonical JSON from outside oracles, 46 records with the verdict of every check, nine reports on witnessed votes (section 10), 17 records of calls to the measurement service itself (section 12), and, for attestors in an enclave (section 13), 51 SHA-2 hashes from an outside oracle and 21 records. Eleven are real records signed by Reclaim's attestor: the first three (section 7), the four replies counted by the first witnessed council (section 9), and four from the full-size dry run of Issue 2's witnessed path, which name the Bitcoin block they were signed after (section 11). Nine were made against a test machine running attestor-core from source; the other twenty-six each change one thing, so that one check at a time fails, or show a change that must not matter. `vectors/check_python.py` and `vectors/check_js.mjs` run them.
 
 Revision of 2026-12-07 (YORIAI 0.16.5): a voter's label and the signed label are compared after the trimming and lower-casing of `yoriai-measure-v2` section 1. Before, the two checkers trimmed different characters (Python also removed U+001C to U+001F and U+0085, JavaScript also U+FEFF). One report fixes this; the earlier vectors did not change.
 
 Addition of 2026-12-07: section 12, records of calls to the measurement service itself, with 17 vectors and a caller that makes such a record. No earlier record or vector changed.
+
+Addition of 2026-12-08: section 13, attestors in an enclave. A record may carry the attestation its attestor sent; its signer then holds when the attestation places that key in an enclave the attestors file lists, and a check named enclave attestation follows check 3. `python/yoriai_enclave.py` and `js/enclave.js` check it; 72 vectors. A record without an attestation is checked exactly as before, and no earlier record or vector changed.
 
 Words: MUST and MUST NOT are normative. `keccak256` is Keccak-256 with the original Keccak padding (as Ethereum uses), not SHA3-256.
 
@@ -95,7 +97,7 @@ The system text and the question are read from the request the same way: Anthrop
 
 [`witness/attestors.json`](witness/attestors.json) pins the addresses a checker accepts, each with where and when it was read. On 2026-12-04 Reclaim Protocol listed three attestors at `https://api.reclaimprotocol.org/api/attestors` (read from YORIAI's operator's computer and again from a second network), and its public attestor at `wss://attestor.reclaimprotocol.org/ws` gave its own address at `/address`: `0x244897572368eadf65bfbc5aec98d8e5443a9072`, one of the three. The attestor needed no account.
 
-Another attestor, from Reclaim or anyone else, is added by adding its address with where it was read. A record names its signer, so a reader who trusts only some attestors can count only theirs.
+Another attestor, from Reclaim or anyone else, is added by adding its address with where it was read. A record names its signer, so a reader who trusts only some attestors can count only theirs. An attestor that runs in an enclave and makes a new key at every boot has no address to pin; the file lists its image instead (section 13).
 
 ## 6. The caller
 
@@ -130,7 +132,7 @@ It proves that an attestor pinned in `witness/attestors.json` signed this: throu
 
 It rests on these, and on nothing YORIAI says:
 
-- **The attestor does not side with the requester.** An attestor that did could sign anything. This is the trust that remains, moved from YORIAI to a named third party whose address is pinned. Adding attestors run by others narrows it; a hardware-attested attestor would narrow it further.
+- **The attestor does not side with the requester.** An attestor that did could sign anything. This is the trust that remains, moved from YORIAI to a named third party whose address is pinned. Adding attestors run by others narrows it. An attestor in an enclave (section 13) replaces it with trust in an image anyone can rebuild, in the hardware and in Google's attestation service.
 - **TLS and the public certificate system.** A certificate wrongly issued for the provider's host would mislead the attestor as it would mislead any client.
 - **The path between the attestor and the provider.** The requester knows the session keys, so a requester who also controlled the network between the attestor and the provider could pass off its own bytes as the provider's. attestor-core watches public routing announcements (BGP) for this; the requester never chooses that path.
 - **What the attestor reads of the request.** It checks the request line, `Host`, `Connection: close` and the whole body; the hidden part holds the key header and is not read. The model asked for, the system text and the question are all in the body.
@@ -240,3 +242,52 @@ node yoriai_service_witness.mjs check record.json                               
 `arguments.json` holds the tool's arguments as one JSON object. The caller names the newest Bitcoin block (section 11), writes the record, and checks it at once against the pinned attestors and Reclaim's own list. It asks `measure_with_receipt` once only, even after a failure, since a second try could write a second entry in the log.
 
 It rests on what section 8 lists, but for the provider's word for the model: here the service is the one whose answer is signed. A record of a refusal shows that the service refused that request at that time; it does not show that the service would refuse it again. The 17 records of section 12 in `vectors/witness-v1.json` are signed with test keys and pinned by their addresses. Thirteen were made over the answers of the service's own code run in memory, so that each check can be seen to pass and, one record at a time, to fail. Four were made by `witness/yoriai_service_witness.mjs` through attestor-core run from source on a test machine, over the same code served there, and name that endpoint: an answer, two refusals, and a `measure_with_receipt` whose votes hold `{{`.
+
+## 13. Attestors in an enclave
+
+Section 8 names the trust that remains: the attestor does not side with the requester. A pinned address says who signed, not what program held the key. An attestor run in Google Confidential Space can say more. attestor-core's `tee-attestor` branch attaches to each claim answer a token signed by Google's attestation service (`signatures.claimAttestation`, an `AttestationReport` of type `gcp`): which container image runs, on which confidential hardware, whether debugging is on, and, among its nonces, `attestor_public_key:` and the address of the key the attestor signs with. As published, that branch loads a signing key its operator made, so a token shows where one copy of the key is, not that there is no other. YORIAI's attestor runs an image built from the fork `ogasurfproject-jpg/attestor-core`, branch `yoriai/ephemeral-signing-key`, which creates the key inside the enclave at every boot and never writes, sends or logs it. A token from that image that names a key shows that every signature by that key was made inside that image on that hardware, whenever it was made.
+
+The record keeps the attestation as the attestor sent it, beside the claim it does not sign:
+
+```json
+"attestation": {"type": "gcp", "report": "<the token: a compact JWS, header.payload.signature>"}
+```
+
+`witness/attestors.json` holds, beside the pinned addresses, `enclaves`, each pinning an image rather than an address:
+
+```json
+{
+  "kind": "gcp-confidential-space",
+  "operator": "<who runs it>",
+  "url": "wss://<the attestor>/ws",
+  "source": "<the fork commit the image is built from>",
+  "image_digests": ["sha256:<the image, rebuilt bit for bit from source>"],
+  "audience": "https://reclaimprotocol.org",
+  "hardware": ["GCP_AMD_SEV", "GCP_AMD_SEV_ES", "GCP_AMD_SEV_SNP", "GCP_INTEL_TDX"],
+  "root": "confidential_space_root.crt",
+  "root_sha256": "148b293821bb0c6a317f413c8ba475814091cb22d49b9e3c94198db8e8f86c39",
+  "added": "<date>"
+}
+```
+
+`root` names a file next to the attestors file: Google's Confidential Space root certificate as Google serves it, at the `root_ca_uri` of `https://confidentialcomputing.googleapis.com/.well-known/attestation-pki-root`. `witness/confidential_space_root.crt` was fetched on 2026-12-08 from YORIAI's operator's computer and from a GitHub runner, the same bytes both times. Its DER has SHA-256 `148b2938…6c39` and SHA-1 `b9512074…2321`, the fingerprint Google prints in its Confidential Space documentation; it is valid until 2034-01-16, and Google rotates it every ten years. An image digest is listed only once the image has been rebuilt bit for bit from the named commit (`deploy/build.sh --verify` in the fork).
+
+When a record carries `attestation`, check 3 holds if the signer is pinned or the attestation places it in a listed enclave, and a check named **enclave attestation** follows check 3. It must pass: a record whose attestation does not hold fails, even when its signer is pinned. The attestation holds for the signer when:
+
+1. it is an object with a string `type` and a string `report`, and `type` is `gcp`;
+2. the report is a compact JWS whose header and payload are JSON objects, with `alg` `RS256`;
+3. its `iat` is a number from 0 to 253402300799. What follows is judged at that time, when Google says it issued the token, and not at `timestampS`, which is the caller's word (section 8). The key a token names never leaves the enclave, so a token shows where every signature by that key was made, whenever it was issued;
+4. each certificate of the `x5c` header is issued and signed by the next one (its issuer name equal to the next subject name byte for byte, the key identifiers matching, the issuer allowed to sign certificates), with RSA PKCS#1 v1.5 over SHA-256, SHA-384 or SHA-512; the last one is the entry's root, or is issued and signed by it; the root signs itself; every certificate is valid at `iat`, every issuer is a CA and the first is not; every key is RSA of 2048 bits or more, within OpenSSL's limits; and the first certificate's key signs the token;
+5. `exp` is present and not before `iat`, `nbf` is not after it, with 60 seconds of slack, and `iss` is `https://confidentialcomputing.googleapis.com`;
+6. `aud` is the entry's audience; `eat_nonce` holds `attestor_public_key:` and the signer's address (letter case aside); `swname` is `CONFIDENTIAL_SPACE`; `dbgstat` is `disabled-since-boot`; `hwmodel` is one of the entry's hardware; `submods.confidential_space.support_attributes` holds `STABLE`, the production image; and `submods.container.image_digest` is one of the entry's image digests;
+7. the root file is the certificate `root_sha256` names.
+
+Certificates are read strictly: definite and minimal lengths, minimal integers, no extension twice. One that cannot be read so is not accepted. The two checkers are `python/yoriai_enclave.py` (standard library only) and `js/enclave.js` (no dependencies; SHA-2 and RSA written out), called by `check_witness`, `check_service_witness` and `witness_report` and their JavaScript twins, given the enclaves (`load_enclaves` reads them with their roots). The member `enclave` of `vectors/witness-v1.json` holds 51 SHA-2 hashes of NIST's messages and of every length around the padding boundaries, from node's OpenSSL, and 21 records, made by `witness/make_enclave_vectors.mjs` with a throwaway certificate chain shaped like Google's and a throwaway attestor key: two records that already hold here (a model's reply and a call to the service), signed again with that key, and tokens that name it, or get one thing wrong each. Both checkers must give the listed checks. The vectors keep only the checks, but the two checkers also give the same reasons for refusing, in the same order: on these records, and, when they were written, on 9,000 tokens and 3,000 attestations changed at random.
+
+For a signer it places in an enclave, a record rests on these instead of the first item of section 8, and on the other items as before:
+
+- **Google's attestation service, its root certificate, and the hardware.** AMD SEV-SNP or Intel TDX keeps the enclave's memory from the host; Google's service reports what the hardware measured.
+- **The image.** That the code at the listed commit creates the key inside and never lets it out, and that the listed digest was built from it. Anyone can read that code and rebuild the image.
+- **Nothing is revoked here.** If an image were found to let its key out, removing its digest from the list makes every record of it fail, since a record's own time is the caller's word; a Bitcoin timestamp of a record (section 11) shows that it existed before the finding.
+
+As of 2026-12-08 the list holds no enclave: no image of the fork has run in Confidential Space yet. The lab on the branch `lab/tee-attestor` runs the fork with the witness's client and a stand-in token, and checks real tokens' shape against the pinned root.
