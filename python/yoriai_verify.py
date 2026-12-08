@@ -37,7 +37,7 @@ def _attestors(pub, given=None):
     return [], None
 
 
-def check_witnesses(pub, jid, raw, check, attestors, times=None, ballot=None):
+def check_witnesses(pub, jid, raw, check, attestors, times=None, ballot=None, enclaves=()):
     """Checks every attempt that names a witness record. Returns True when the reply each call ended with,
     the one the ballot counts, is witnessed and holds. times, when given, collects for the counted replies the
     Bitcoin blocks their records name (WITNESS.md, section 11). A ballot that names witness_sha256 must name the
@@ -64,7 +64,7 @@ def check_witnesses(pub, jid, raw, check, attestors, times=None, ballot=None):
                 check(name + " is published", False, repr(e)[:80])
                 all_final = False
                 continue
-            r = yw.check_witness(w, attestors, {"provider": raw.get("provider"), "model": raw.get("model_requested"), "system": raw.get("system_prompt")})
+            r = yw.check_witness(w, attestors, {"provider": raw.get("provider"), "model": raw.get("model_requested"), "system": raw.get("system_prompt")}, enclaves=enclaves)
             bad = [n for n, ok, _ in r["checks"] if not ok]
             if k == len(attempts) - 1:
                 final_sha.append(ac.sha256_hex(wb))
@@ -136,6 +136,10 @@ def verify_dir(pub, quiet=False, attestors_file=None):
     failed = set((f["agent_id"], f["round"]) for f in R.get("failed", []))
     witnessed = R.get("witness") == "yoriai-witness-v1"
     attestors, att_src = _attestors(pub, attestors_file)
+    enclaves = []
+    if att_src:
+        import yoriai_witness as yw_att
+        enclaves = yw_att.load_enclaves(att_src)
     if witnessed:
         check("the run is witnessed, and the attestors to accept are known", bool(attestors), "no attestors.json found")
         if not quiet and att_src:
@@ -181,7 +185,7 @@ def verify_dir(pub, quiet=False, attestors_file=None):
                     good = good and ac.sha256_hex((c.get("final_text") or "").encode("utf-8")) == (c.get("attempts") or [{}])[-1].get("text_sha256")
                 check("%s each item's own reply gives the ballot's vote and reason" % jid, good)
             if witnessed or any(a.get("witness") for c in [raw] + list(raw.get("item_calls") or []) for a in c.get("attempts") or []):
-                held = check_witnesses(pub, jid, raw, check, attestors, times, b)
+                held = check_witnesses(pub, jid, raw, check, attestors, times, b, enclaves)
                 if witnessed:
                     check("%s counted reply is witnessed" % jid, held)
             bal_all.append(bal)

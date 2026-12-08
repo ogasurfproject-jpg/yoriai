@@ -30,6 +30,14 @@ export const pinnedKey = () => readJson("./ref/log/key.json").public_key;
 
 /** The attestor addresses pinned in this package (ref/witness/attestors.json). */
 export const pinnedAttestors = () => readJson("./ref/witness/attestors.json").attestors.map((a) => a.address);
+/** The enclaves listed in this package (ref/witness/attestors.json, WITNESS.md section 13), each with its root
+ *  certificate (and Intel's, when the entry names it) read as root_pem, for witness.checkWitness(record, {attestors,
+ *  enclaves}). The checker refuses a root that is not the one root_sha256 names. */
+export const listedEnclaves = () => (readJson("./ref/witness/attestors.json").enclaves || []).map((e) => ({
+  ...e,
+  root_pem: readFileSync(new URL("./ref/witness/" + e.root, import.meta.url), "utf8"),
+  ...(e.ita && typeof e.ita === "object" ? { ita: { ...e.ita, root_pem: readFileSync(new URL("./ref/witness/" + e.ita.root, import.meta.url), "utf8") } } : {}),
+}));
 
 /** Checks a receipt of the public log: signature (against the pinned key unless key is given), leaf, inclusion in the
  * signed head, and with request and answer, the commitments and the answer computed again.

@@ -47,8 +47,10 @@ def main():
         sys.exit(__doc__)
     rec = args[0]
     out_json = args[args.index("--json") + 1] if "--json" in args else None
-    pinned = json.load(open(os.path.join(rec, "witness", "attestors.json"), encoding="utf-8"))["attestors"]
+    att_file = os.path.join(rec, "witness", "attestors.json")
+    pinned = json.load(open(att_file, encoding="utf-8"))["attestors"]
     pinned = [a["address"] if isinstance(a, dict) else a for a in pinned]
+    enclaves = yw.load_enclaves(att_file)
     rows = collections.Counter()
     failed, mismatched, total = [], [], 0
     for path in sorted(glob.glob(os.path.join(rec, "witness", "*.json"))):
@@ -56,7 +58,7 @@ def main():
         if "claim" not in w:
             continue
         total += 1
-        o = yw.check_witness(w, attestors=pinned, time=False)
+        o = yw.check_witness(w, attestors=pinned, time=False, enclaves=enclaves)
         bad = [c[0] for c in o["checks"] if not c[1]]
         if bad:
             failed.append({"record": os.path.basename(path), "failed_checks": bad})

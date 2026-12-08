@@ -177,14 +177,18 @@ def verify_receipt(receipt, request=None, answer=None, key=None):
     return [{"check": n, "ok": ok, "why": why} for n, ok, why in rows]
 
 
-def verify_witness(record, expect=None, attestors=None):
+def verify_witness(record, expect=None, attestors=None, enclaves=None):
     """Checks a witnessed model call (yoriai-witness-v1): the attestor's signature over the provider's own reply,
-    against the attestor addresses pinned in this package. expect: {"provider", "model", "system", "user"} to insist
-    on. Returns the reference checker's result: {"checks": [(name, ok, why)], "reply": ..., "after_block": ...}."""
+    against the attestor addresses and the enclaves (WITNESS.md, section 13) pinned in this package. expect:
+    {"provider", "model", "system", "user"} to insist on. attestors, a list of addresses, replaces the package's
+    list; the package's enclaves are then not read unless given as enclaves (entries with root_pem). Returns the
+    reference checker's result: {"checks": [(name, ok, why)], "reply": ..., "after_block": ...}."""
     yw = _ref("yoriai_witness")
     if attestors is None:
         attestors = yw.load_attestors(yw.ATTESTORS_FILE)
-    return yw.check_witness(record, attestors, expect)
+        if enclaves is None:
+            enclaves = yw.load_enclaves(yw.ATTESTORS_FILE)
+    return yw.check_witness(record, attestors, expect, enclaves=enclaves or ())
 
 
 def read_rows(path):
