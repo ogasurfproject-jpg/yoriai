@@ -33,6 +33,18 @@ issue leaf 'YORIAI lab test token signer' int "$leaf_ext"
 root oroot 'YORIAI lab outsider root'
 issue oleaf 'YORIAI lab outsider token signer' oroot "$leaf_ext"
 
+# Two signers the checkers must refuse although the chain is otherwise right: one certified with a
+# SHA-1 signature, one holding a 1024-bit key.
+openssl req -newkey rsa:2048 -nodes -sha256 -keyout sha1leaf.key -out sha1leaf.csr -subj "/CN=YORIAI lab SHA-1 signer" 2>/dev/null
+openssl x509 -req -sha1 -days 2 -in sha1leaf.csr -CA int.pem -CAkey int.key -set_serial "0x$(openssl rand -hex 8)" \
+  -extfile "$leaf_ext" -out sha1leaf.pem 2>/dev/null
+openssl req -newkey rsa:1024 -nodes -sha256 -keyout smallleaf.key -out smallleaf.csr -subj "/CN=YORIAI lab 1024-bit signer" 2>/dev/null
+openssl x509 -req -sha256 -days 2 -in smallleaf.csr -CA int.pem -CAkey int.key -set_serial "0x$(openssl rand -hex 8)" \
+  -extfile "$leaf_ext" -out smallleaf.pem 2>/dev/null
+rm -f sha1leaf.csr smallleaf.csr
+
 openssl verify -CAfile root.pem -untrusted int.pem leaf.pem >/dev/null
 openssl verify -CAfile oroot.pem oleaf.pem >/dev/null
+openssl x509 -in sha1leaf.pem -noout -text | grep -q 'Signature Algorithm: sha1WithRSAEncryption'
+openssl x509 -in smallleaf.pem -noout -text | grep -q 'Public-Key: (1024 bit)'
 echo "TEST_PKI_OK $out"
