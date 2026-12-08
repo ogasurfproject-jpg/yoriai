@@ -122,3 +122,33 @@ export function attestationFor(frames, signer) {
   }
   return null
 }
+
+// Intel Trust Authority's token about the same boot (section 13), with the certificates Intel serves for the
+// key that signed it: {report, x5c}, for record.attestation.ita. The fork's attestor serves its tokens at
+// https://<host>/tee/attestations ({gcp, ita}); Intel serves its keys' chains at the certs URL of its region,
+// the token's kid naming the key. Null when the attestor has no Intel token, when the token names another
+// signer (another boot), or when anything does not come through: the record is then made without it.
+const ITA_CERTS = ['https://portal.trustauthority.intel.com/certs', 'https://portal.eu.trustauthority.intel.com/certs']
+const part = (token, i) => JSON.parse(Buffer.from(token.split('.')[i], 'base64url').toString('utf8'))
+export async function itaFor (attestorUrl, signer, { fetchImpl = fetch, timeoutMs = 15000 } = {}) {
+  try {
+    const u = new URL(attestorUrl)
+    if (u.protocol !== 'wss:') return null
+    const got = await fetchImpl('https://' + u.host + '/tee/attestations', { signal: AbortSignal.timeout(timeoutMs) })
+    if (got.status !== 200) return null
+    const tokens = await got.json()
+    if (!tokens || typeof tokens.ita !== 'string' || tokens.ita.split('.').length !== 3) return null
+    const header = part(tokens.ita, 0)
+    const payload = part(tokens.ita, 1)
+    const want = 'attestor_public_key:' + String(signer).toLowerCase()
+    const nonces = Array.isArray(payload.eat_nonce) ? payload.eat_nonce : [payload.eat_nonce]
+    if (!nonces.some((n) => typeof n === 'string' && n.toLowerCase() === want)) return null
+    const certs = await fetchImpl(ITA_CERTS.includes(header.jku) ? header.jku : ITA_CERTS[0], { signal: AbortSignal.timeout(timeoutMs) })
+    if (certs.status !== 200) return null
+    const key = ((await certs.json()).keys || []).find((k) => k && k.kid === header.kid)
+    if (!key || !Array.isArray(key.x5c) || !key.x5c.every((c) => typeof c === 'string')) return null
+    return { report: tokens.ita, x5c: key.x5c }
+  } catch {
+    return null
+  }
+}

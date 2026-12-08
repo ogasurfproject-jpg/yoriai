@@ -62,7 +62,7 @@ const JS = opts.js ? tilde(opts.js) : (existsSync(join(HERE, '..', 'js', 'witnes
 for (const f of ['witness.js', 'measure.js']) if (!existsSync(join(JS, f))) die('no ' + f + ' in ' + JS + ' (give the folder with --js)')
 const W = await import(join(JS, 'witness.js'))
 const M = await import(join(JS, 'measure.js'))
-const { attestationFor, captureFrames } = await import(join(HERE, 'claim_attestation.mjs'))
+const { attestationFor, captureFrames, itaFor } = await import(join(HERE, 'claim_attestation.mjs'))
 if (typeof W.checkServiceWitness !== 'function') die(join(JS, 'witness.js') + ' has no checkServiceWitness (WITNESS.md, section 12): update the repository')
 if (typeof M.measure !== 'function') die(join(JS, 'measure.js') + ' has no measure')
 const ENDPOINT = opts.base ? String(opts.base).replace(/\/+$/, '') + '/mcp' : W.SERVICE_URL
@@ -135,7 +135,11 @@ function pinnedAttestors() {
 function listedEnclaves() {
   const f = opts.attestors ? tilde(opts.attestors) : join(HERE, 'attestors.json')
   try {
-    return (JSON.parse(readFileSync(f, 'utf8')).enclaves || []).map((e) => ({ ...e, root_pem: readFileSync(join(dirname(f), e.root), 'utf8') }))
+    return (JSON.parse(readFileSync(f, 'utf8')).enclaves || []).map((e) => ({
+      ...e,
+      root_pem: readFileSync(join(dirname(f), e.root), 'utf8'),
+      ...(e.ita && typeof e.ita === 'object' ? { ita: { ...e.ita, root_pem: readFileSync(join(dirname(f), e.ita.root), 'utf8') } } : {})
+    }))
   } catch { return [] }
 }
 
@@ -230,7 +234,11 @@ async function call(tool, argsFile, outFile) {
     signer: String(res.signatures.attestorAddress || '').toLowerCase(),
   }
   const attestation = attestationFor(frames.frames, record.signer) // an attestor in an enclave sends one (section 13)
-  if (attestation) record.attestation = attestation
+  if (attestation) {
+    const ita = await itaFor(attestorUrl, record.signer) // and, on Intel TDX, Intel's token about the same boot
+    if (ita) attestation.ita = ita
+    record.attestation = attestation
+  }
   mkdirSync(dirname(resolve(outFile)), { recursive: true })
   writeFileSync(outFile + '.tmp', JSON.stringify(record, null, 1) + '\n')
   renameSync(outFile + '.tmp', outFile)

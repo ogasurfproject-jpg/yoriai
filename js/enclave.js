@@ -15,6 +15,9 @@ export const RECLAIM_AUDIENCE = 'https://reclaimprotocol.org'
 export const HARDWARE = ['GCP_AMD_SEV', 'GCP_AMD_SEV_ES', 'GCP_AMD_SEV_SNP', 'GCP_INTEL_TDX']
 export const ATTESTATION_TYPES = ['gcp']
 export const ENCLAVE_KIND = 'gcp-confidential-space'
+export const ITA_ALGS = { PS384: 'sha384', RS256: 'sha256' }
+const PSS_SALT_LEN = 48 // RFC 7518 section 3.5: as long as the hash, SHA-384's 48 bytes
+const HASH_LEN = { sha256: 32, sha384: 48, sha512: 64 }
 const CERT_SIGNATURE_ALGORITHMS = { '1.2.840.113549.1.1.11': 'sha256', '1.2.840.113549.1.1.12': 'sha384', '1.2.840.113549.1.1.13': 'sha512' }
 const MIN_RSA_BITS = 2048
 const SKEW = 60
@@ -416,6 +419,45 @@ function rsaPkcs1Verify(n, e, hashName, message, signature) {
   return equal(em, concat(Uint8Array.of(0, 1), ps, Uint8Array.of(0), t))
 }
 
+function mgf1(seed, length, hashName) {
+  const parts = []
+  let have = 0
+  for (let c = 0; have < length; c++) {
+    const h = HASHES[hashName](concat(seed, Uint8Array.of((c >>> 24) & 255, (c >>> 16) & 255, (c >>> 8) & 255, c & 255)))
+    parts.push(h)
+    have += h.length
+  }
+  return concat(...parts).subarray(0, length)
+}
+
+// RSASSA-PSS-VERIFY of RFC 8017 (section 8.1.2 with EMSA-PSS-VERIFY, 9.1.2), MGF1 with the same hash and a
+// salt of exactly saltLen bytes.
+export function rsaPssVerify(n, e, hashName, message, signature, saltLen) {
+  if (!usableRsaKey(n, e)) return false
+  const k = Math.ceil(bitLength(n) / 8)
+  if (signature.length !== k) return false
+  const s = signature.length ? BigInt('0x' + bytesToHex(signature)) : 0n
+  if (s >= n) return false
+  const m = modPow(s, e, n)
+  const emBits = bitLength(n) - 1
+  const emLen = Math.ceil(emBits / 8)
+  if (bitLength(m) > emBits) return false
+  const em = hexOf(m.toString(16).padStart(emLen * 2, '0'))
+  const hLen = HASH_LEN[hashName]
+  if (emLen < hLen + saltLen + 2 || em[emLen - 1] !== 0xbc) return false
+  const dbLen = emLen - hLen - 1
+  const h = em.subarray(dbLen, dbLen + hLen)
+  const mask = mgf1(h, dbLen, hashName)
+  const db = new Uint8Array(dbLen)
+  for (let i = 0; i < dbLen; i++) db[i] = em[i] ^ mask[i]
+  db[0] &= 0xff >> (8 * emLen - emBits)
+  const psLen = emLen - hLen - saltLen - 2
+  for (let i = 0; i < psLen; i++) if (db[i] !== 0) return false
+  if (db[psLen] !== 1) return false
+  const salt = saltLen ? db.subarray(dbLen - saltLen) : new Uint8Array(0)
+  return equal(HASHES[hashName](concat(new Uint8Array(8), HASHES[hashName](message), salt)), h)
+}
+
 function signedBy(c, p) {
   if (!(c.signatureAlgorithm in CERT_SIGNATURE_ALGORITHMS) || !isRsa(p)) return false
   if (!issued(c, p) || !equal(c.outerAlg, c.innerAlg)) return false
@@ -444,6 +486,54 @@ function decodeToken(text) {
   return { header, payload, signature: fromB64url(parts[2]), signingInput: utf8(parts[0] + '.' + parts[1]) }
 }
 
+// The certificates of x5c (base64 DER, the signer's first), checked as a chain that ends at root, at time nowMs
+// (milliseconds). What fails is pushed onto errors; returns the certificates, none when x5c cannot be read.
+function x5cChain(x5c, root, nowMs, errors) {
+  if (!Array.isArray(x5c) || x5c.length === 0) {
+    errors.push('no_x5c')
+    return []
+  }
+  let certs
+  try {
+    certs = x5c.map((b) => {
+      if (typeof b !== 'string' || !B64.test(b)) throw new Error('x5c entry is not base64')
+      return parseCert(nodeB64(b, false))
+    })
+  } catch {
+    errors.push('x5c_unparsable')
+    return []
+  }
+  for (let i = 0; i + 1 < certs.length; i++) {
+    if (!signedBy(certs[i], certs[i + 1])) errors.push('chain_broken_at_' + i)
+  }
+  const last = certs[certs.length - 1]
+  const lastIsRoot = equal(last.der, root.der)
+  if (!lastIsRoot && !signedBy(last, root)) errors.push('untrusted_root')
+  if (!signedBy(root, root)) errors.push('pinned_root_not_self_signed')
+  const all = lastIsRoot ? certs : [...certs, root]
+  for (const c of all) {
+    if (!(c.notBefore <= nowMs && nowMs <= c.notAfter)) errors.push('certificate_out_of_time')
+  }
+  for (let i = 1; i < certs.length; i++) {
+    if (!isCa(certs[i])) errors.push('issuer_not_a_ca_at_' + i)
+  }
+  for (const c of all) {
+    if (!(c.signatureAlgorithm in CERT_SIGNATURE_ALGORITHMS)) errors.push('signature_algorithm_not_allowed')
+    if (!isRsa(c) || bitLength(c.n) < MIN_RSA_BITS || !usableRsaKey(c.n, c.e)) errors.push('key_not_rsa_2048')
+  }
+  if (isCa(certs[0])) errors.push('leaf_is_a_ca')
+  if (!isRsa(certs[0])) errors.push('leaf_key_not_rsa')
+  return certs
+}
+
+function timeErrors(payload, at, errors) {
+  const nowS = Math.floor(at)
+  if (typeof payload.exp !== 'number') errors.push('no_exp')
+  else if (nowS > payload.exp + SKEW) errors.push('expired')
+  if (typeof payload.nbf === 'number' && nowS + SKEW < payload.nbf) errors.push('not_yet_valid')
+  if (typeof payload.iat === 'number' && payload.iat > nowS + SKEW) errors.push('issued_in_the_future')
+}
+
 // The token's own checks, at time `at` (seconds): chain to the root, times, issuer. Errors as in
 // python/yoriai_enclave.py's verify_token.
 export function verifyToken(token, rootPem, at) {
@@ -457,51 +547,44 @@ export function verifyToken(token, rootPem, at) {
   const { header, payload, signature, signingInput } = t
   if (header.alg !== 'RS256') errors.push('alg_not_rs256')
   const root = parseCert(pemToDer(rootPem))
-  let certs = []
-  if (!Array.isArray(header.x5c) || header.x5c.length === 0) {
-    errors.push('no_x5c')
-  } else {
-    try {
-      certs = header.x5c.map((b) => {
-        if (typeof b !== 'string' || !B64.test(b)) throw new Error('x5c entry is not base64')
-        return parseCert(nodeB64(b, false))
-      })
-    } catch {
-      errors.push('x5c_unparsable')
-      certs = []
-    }
-  }
-  const nowMs = at * 1000
+  const certs = x5cChain(header.x5c, root, at * 1000, errors)
   if (certs.length) {
-    for (let i = 0; i + 1 < certs.length; i++) {
-      if (!signedBy(certs[i], certs[i + 1])) errors.push('chain_broken_at_' + i)
-    }
-    const last = certs[certs.length - 1]
-    const lastIsRoot = equal(last.der, root.der)
-    if (!lastIsRoot && !signedBy(last, root)) errors.push('untrusted_root')
-    if (!signedBy(root, root)) errors.push('pinned_root_not_self_signed')
-    const all = lastIsRoot ? certs : [...certs, root]
-    for (const c of all) {
-      if (!(c.notBefore <= nowMs && nowMs <= c.notAfter)) errors.push('certificate_out_of_time')
-    }
-    for (let i = 1; i < certs.length; i++) {
-      if (!isCa(certs[i])) errors.push('issuer_not_a_ca_at_' + i)
-    }
-    for (const c of all) {
-      if (!(c.signatureAlgorithm in CERT_SIGNATURE_ALGORITHMS)) errors.push('signature_algorithm_not_allowed')
-      if (!isRsa(c) || bitLength(c.n) < MIN_RSA_BITS || !usableRsaKey(c.n, c.e)) errors.push('key_not_rsa_2048')
-    }
     const leaf = certs[0]
-    if (isCa(leaf)) errors.push('leaf_is_a_ca')
-    if (!isRsa(leaf)) errors.push('leaf_key_not_rsa')
     if (!(isRsa(leaf) && rsaPkcs1Verify(leaf.n, leaf.e, 'sha256', signingInput, signature))) errors.push('bad_signature')
   }
-  const nowS = Math.floor(at)
-  if (typeof payload.exp !== 'number') errors.push('no_exp')
-  else if (nowS > payload.exp + SKEW) errors.push('expired')
-  if (typeof payload.nbf === 'number' && nowS + SKEW < payload.nbf) errors.push('not_yet_valid')
-  if (typeof payload.iat === 'number' && payload.iat > nowS + SKEW) errors.push('issued_in_the_future')
+  timeErrors(payload, at, errors)
   if (payload.iss !== ISSUER) errors.push('wrong_issuer')
+  return { ok: errors.length === 0, errors: [...new Set(errors)], payload }
+}
+
+// Intel Trust Authority's token, at time `at` (seconds): signed (PS384, or RS256) by the first certificate of
+// x5c, the certificates Intel serves for its key, which the record keeps beside the token; the token's kid
+// names that certificate (its SHA-384 in hex, a dot and alg); the chain ends at the pinned root; times as
+// Google's; iss the given issuer. Errors as in python/yoriai_enclave.py's verify_ita_token.
+export function verifyItaToken(token, x5c, rootPem, at, issuer) {
+  const errors = []
+  let t
+  try {
+    t = decodeToken(token)
+  } catch {
+    return { ok: false, errors: ['undecodable'] }
+  }
+  const { header, payload, signature, signingInput } = t
+  const alg = header.alg
+  if (!(typeof alg === 'string' && Object.prototype.hasOwnProperty.call(ITA_ALGS, alg))) errors.push('alg_not_allowed')
+  const root = parseCert(pemToDer(rootPem))
+  const certs = x5cChain(x5c, root, at * 1000, errors)
+  if (certs.length) {
+    const leaf = certs[0]
+    const kid = header.kid
+    if (!(typeof kid === 'string' && typeof alg === 'string' && kid === bytesToHex(sha384(leaf.der)) + '.' + alg)) errors.push('kid_does_not_name_the_certificate')
+    let good = false
+    if (alg === 'PS384') good = isRsa(leaf) && rsaPssVerify(leaf.n, leaf.e, 'sha384', signingInput, signature, PSS_SALT_LEN)
+    else if (alg === 'RS256') good = isRsa(leaf) && rsaPkcs1Verify(leaf.n, leaf.e, 'sha256', signingInput, signature)
+    if (!good) errors.push('bad_signature')
+  }
+  timeErrors(payload, at, errors)
+  if (typeof issuer !== 'string' || payload.iss !== issuer) errors.push('wrong_issuer')
   return { ok: errors.length === 0, errors: [...new Set(errors)], payload }
 }
 
@@ -521,11 +604,8 @@ export function summary(p) {
   }
 }
 
-// One token for one signer under one enclave entry, at time `at` (seconds).
-export function checkToken(token, signer, entry, at) {
-  const v = verifyToken(token, entry.root_pem, at)
-  const errors = [...v.errors]
-  const s = summary(v.payload || {})
+function claimErrors(s, signer, entry) {
+  const errors = []
   const audience = typeof entry.audience === 'string' ? entry.audience : RECLAIM_AUDIENCE
   const auds = Array.isArray(s.aud) ? s.aud : [s.aud]
   if (!auds.some((a) => typeof a === 'string' && a === audience)) errors.push('wrong_audience')
@@ -540,7 +620,36 @@ export function checkToken(token, signer, entry, at) {
   if (!Array.isArray(attrs) || !attrs.some((a) => a === 'STABLE')) errors.push('not_the_stable_production_image')
   const digests = Array.isArray(entry.image_digests) ? entry.image_digests : []
   if (typeof s.image_digest !== 'string' || !digests.includes(s.image_digest)) errors.push('image_not_allowed')
+  return errors
+}
+
+// One token for one signer under one enclave entry, at time `at` (seconds).
+export function checkToken(token, signer, entry, at) {
+  const v = verifyToken(token, entry.root_pem, at)
+  const s = summary(v.payload || {})
+  const errors = [...v.errors, ...claimErrors(s, signer, entry)]
   return { ok: errors.length === 0, errors: [...new Set(errors)], claims: s }
+}
+
+// Intel Trust Authority's token of a record ({report, x5c}) for its signer, under an entry that names Intel's
+// root (entry.ita: root_pem, root_sha256, issuer), at the time Intel issued it (its iat): {ok, errors, claims},
+// every error starting ita_.
+export function checkIta(ita, signer, entry) {
+  const spec = entry.ita
+  if (!isObject(spec) || typeof spec.root_pem !== 'string') return { ok: false, errors: ['ita_root_unreadable'] }
+  if (ita === undefined || ita === null) return { ok: false, errors: ['ita_missing'] }
+  if (!isObject(ita) || typeof ita.report !== 'string' || !Array.isArray(ita.x5c)) return { ok: false, errors: ['ita_shape'] }
+  let v, at
+  try {
+    if (typeof spec.root_sha256 === 'string' && rootSha256(spec.root_pem) !== spec.root_sha256) return { ok: false, errors: ['ita_root_not_the_pinned_one'] }
+    at = tokenTime(ita.report)
+    v = verifyItaToken(ita.report, ita.x5c, spec.root_pem, at === null ? 0 : at, spec.issuer)
+  } catch {
+    return { ok: false, errors: ['ita_root_unreadable'] }
+  }
+  const s = summary(v.payload || {})
+  const errors = [...v.errors, ...claimErrors(s, signer, entry), ...(at === null ? ['no_iat'] : [])]
+  return { ok: errors.length === 0, errors: [...new Set(errors)].map((x) => 'ita_' + x), claims: s }
 }
 
 export const rootSha256 = (rootPem) => bytesToHex(sha256(pemToDer(rootPem)))
@@ -580,9 +689,15 @@ export function checkRecordAttestation(attestation, signer, enclaves) {
     } catch {
       r = { ok: false, errors: ['root_unreadable'] }
     }
+    if (Object.prototype.hasOwnProperty.call(e, 'ita')) {
+      const ri = checkIta(attestation.ita, signer, e)
+      r = { ...r, ok: r.ok && ri.ok, errors: [...new Set([...r.errors, ...ri.errors])], ita: ri.claims === undefined ? null : ri.claims }
+    }
     if (r.ok) {
       const c = r.claims
-      return { ok: true, why: 'attested: image ' + c.image_digest + ' on ' + c.hwmodel + ', debugging ' + c.dbgstat + ', by a token Google issued at ' + c.iat, errors: [] }
+      let why = 'attested: image ' + c.image_digest + ' on ' + c.hwmodel + ', debugging ' + c.dbgstat + ', by a token Google issued at ' + c.iat
+      if (r.ita) why += ' and one Intel Trust Authority issued at ' + r.ita.iat
+      return { ok: true, why, errors: [] }
     }
     if (first === null) first = r.errors
   }

@@ -46,9 +46,13 @@ export async function run() {
   if (enc) {
     const H = { sha256: E.sha256, sha384: E.sha384, sha512: E.sha512 };
     enc.sha2.forEach(([alg, inp, out], k) => { total++; if (W.bytesToHex(H[alg](W.hexToBytes(inp))) !== out) bad.push("sha2 " + k); });
+    (enc.pss || []).forEach(([alg, n, e, m, sg, salt, ok], k) => {
+      total++;
+      if (E.rsaPssVerify(BigInt("0x" + n), BigInt("0x" + e), alg, W.hexToBytes(m), W.hexToBytes(sg), salt) !== ok) bad.push("pss " + k);
+    });
     enc.cases.forEach((c, k) => {
       total++;
-      const enclaves = "enclaves" in c ? c.enclaves : [enc.enclave];
+      const enclaves = "enclaves" in c ? (c.enclaves === "ita" ? [enc.enclave_ita] : c.enclaves) : [enc.enclave];
       const att = c.attestors === "test" ? [doc.test_attestor] : c.attestors;
       let same;
       if (c.kind === "service") {

@@ -23,6 +23,13 @@ What it requires of the token (a compact JWS of two JSON objects, RS256):
   - the entry's audience, a nonce attestor_public_key:<the signer>, swname CONFIDENTIAL_SPACE, dbgstat
     disabled-since-boot, hwmodel among the entry's hardware, the STABLE support attribute, and an image
     digest the entry lists.
+
+An entry may also name Intel Trust Authority's root (its "ita": root, root_sha256, issuer). A record from it must
+then carry Intel's token too ("ita" in the attestation: the token and the certificates Intel serves for its key),
+and that token is held to the same claims, at the time Intel issued it: signed with PS384 (RSASSA-PSS, SHA-384,
+MGF1 SHA-384, a 48-byte salt) or RS256 by the first certificate, whose SHA-384 the token's kid names; the chain
+ends at Intel's root under the same rules; iss is the entry's issuer. Google and Intel then each say, on their
+own, where the key was made.
 """
 
 import base64
@@ -45,6 +52,8 @@ CERT_SIGNATURE_ALGORITHMS = {
 }
 MIN_RSA_BITS = 2048
 RSA_ENCRYPTION = '1.2.840.113549.1.1.1'
+ITA_ALGS = {'PS384': 'sha384', 'RS256': 'sha256'}
+PSS_SALT_LEN = 48  # RFC 7518 section 3.5: as long as the hash, SHA-384's 48 bytes
 DIGEST_INFO = {
     'sha256': bytes.fromhex('3031300d060960864801650304020105000420'),
     'sha384': bytes.fromhex('3041300d060960864801650304020205000430'),
@@ -350,6 +359,46 @@ def rsa_pkcs1_verify(n, e, hash_name, message, signature):
     return em == b'\x00\x01' + b'\xff' * (k - len(t) - 3) + b'\x00' + t
 
 
+def mgf1(seed, length, hash_name):
+    out = b''
+    counter = 0
+    while len(out) < length:
+        out += hashlib.new(hash_name, seed + counter.to_bytes(4, 'big')).digest()
+        counter += 1
+    return out[:length]
+
+
+def rsa_pss_verify(n, e, hash_name, message, signature, salt_len):
+    """RSASSA-PSS-VERIFY of RFC 8017 (section 8.1.2 with EMSA-PSS-VERIFY, 9.1.2), MGF1 with the same hash and a
+    salt of exactly salt_len bytes."""
+    if not usable_rsa_key(n, e):
+        return False
+    k = (n.bit_length() + 7) // 8
+    if len(signature) != k:
+        return False
+    s = int.from_bytes(signature, 'big')
+    if s >= n:
+        return False
+    m = pow(s, e, n)
+    em_bits = n.bit_length() - 1
+    em_len = (em_bits + 7) // 8
+    if m.bit_length() > em_bits:
+        return False
+    em = m.to_bytes(em_len, 'big')
+    h_len = hashlib.new(hash_name).digest_size
+    if em_len < h_len + salt_len + 2 or em[-1] != 0xbc:
+        return False
+    db_len = em_len - h_len - 1
+    h = em[db_len:db_len + h_len]
+    db = bytearray(a ^ b for a, b in zip(em[:db_len], mgf1(h, db_len, hash_name)))
+    db[0] &= 0xff >> (8 * em_len - em_bits)
+    ps_len = em_len - h_len - salt_len - 2
+    if any(db[:ps_len]) or db[ps_len] != 1:
+        return False
+    salt = bytes(db[db_len - salt_len:]) if salt_len else b''
+    return hashlib.new(hash_name, b'\0' * 8 + hashlib.new(hash_name, message).digest() + salt).digest() == h
+
+
 def issued(child, parent):
     """X509_check_issued(parent, child) == X509_V_OK, with the names compared byte for byte."""
     if child.issuer_name != parent.subject_name:
@@ -402,6 +451,62 @@ def _utc(now):
     return datetime.fromtimestamp(now, tz=timezone.utc)
 
 
+def _x5c_chain(x5c, root, now, errors):
+    """The certificates of x5c (base64 DER, the signer's first), checked as a chain that ends at root, at time
+    now. What fails is appended to errors; returns the certificates, none when x5c cannot be read."""
+    if not isinstance(x5c, list) or len(x5c) == 0:
+        errors.append('no_x5c')
+        return []
+    certs = []
+    try:
+        for b in x5c:
+            if not isinstance(b, str) or not B64.fullmatch(b):
+                raise ValueError('x5c entry is not base64')
+            certs.append(Cert(node_b64(b, False)))
+    except Exception:  # noqa: BLE001
+        errors.append('x5c_unparsable')
+        return []
+    for i in range(len(certs) - 1):
+        if not signed_by(certs[i], certs[i + 1]):
+            errors.append('chain_broken_at_%d' % i)
+    last = certs[-1]
+    last_is_root = last.der == root.der
+    if not last_is_root and not signed_by(last, root):
+        errors.append('untrusted_root')
+    if not signed_by(root, root):
+        errors.append('pinned_root_not_self_signed')
+    chain = certs if last_is_root else certs + [root]
+    for c in chain:
+        if not c.within(now):
+            errors.append('certificate_out_of_time')
+    for i in range(1, len(certs)):
+        if not certs[i].ca:
+            errors.append('issuer_not_a_ca_at_%d' % i)
+    for c in chain:
+        if c.signature_algorithm not in CERT_SIGNATURE_ALGORITHMS:
+            errors.append('signature_algorithm_not_allowed')
+        if not rsa_big_enough(c):
+            errors.append('key_not_rsa_2048')
+    if certs[0].ca:
+        errors.append('leaf_is_a_ca')
+    if not certs[0].rsa:
+        errors.append('leaf_key_not_rsa')
+    return certs
+
+
+def _time_errors(payload, now, skew_seconds, errors):
+    now_s = math.floor(now.timestamp())
+    exp, nbf, iat = payload.get('exp'), payload.get('nbf'), payload.get('iat')
+    if not _num(exp):
+        errors.append('no_exp')
+    elif now_s > exp + skew_seconds:
+        errors.append('expired')
+    if _num(nbf) and now_s + skew_seconds < nbf:
+        errors.append('not_yet_valid')
+    if _num(iat) and iat > now_s + skew_seconds:
+        errors.append('issued_in_the_future')
+
+
 def verify_token(token, root_pem, now=None, skew_seconds=60):
     if not root_pem:
         raise ValueError('verify_token needs the pinned root certificate (root_pem)')
@@ -413,66 +518,52 @@ def verify_token(token, root_pem, now=None, skew_seconds=60):
         return {'ok': False, 'errors': ['undecodable'], 'detail': str(e)}
     if header.get('alg') != 'RS256':
         errors.append('alg_not_rs256')
-
     root = Cert(pem_to_der(root_pem))
-    certs = []
-    x5c = header.get('x5c')
-    if not isinstance(x5c, list) or len(x5c) == 0:
-        errors.append('no_x5c')
-    else:
-        try:
-            for b in x5c:
-                if not isinstance(b, str) or not B64.fullmatch(b):
-                    raise ValueError('x5c entry is not base64')
-                certs.append(Cert(node_b64(b, False)))
-        except Exception:  # noqa: BLE001
-            errors.append('x5c_unparsable')
-            certs = []
-
+    certs = _x5c_chain(header.get('x5c'), root, now, errors)
     if certs:
-        for i in range(len(certs) - 1):
-            if not signed_by(certs[i], certs[i + 1]):
-                errors.append('chain_broken_at_%d' % i)
-        last = certs[-1]
-        last_is_root = last.der == root.der
-        if not last_is_root and not signed_by(last, root):
-            errors.append('untrusted_root')
-        if not signed_by(root, root):
-            errors.append('pinned_root_not_self_signed')
-        chain = certs if last_is_root else certs + [root]
-        for c in chain:
-            if not c.within(now):
-                errors.append('certificate_out_of_time')
-        for i in range(1, len(certs)):
-            if not certs[i].ca:
-                errors.append('issuer_not_a_ca_at_%d' % i)
-        for c in chain:
-            if c.signature_algorithm not in CERT_SIGNATURE_ALGORITHMS:
-                errors.append('signature_algorithm_not_allowed')
-            if not rsa_big_enough(c):
-                errors.append('key_not_rsa_2048')
         leaf = certs[0]
-        if leaf.ca:
-            errors.append('leaf_is_a_ca')
-        if not leaf.rsa:
-            errors.append('leaf_key_not_rsa')
-        good = leaf.rsa and rsa_pkcs1_verify(leaf.n, leaf.e, 'sha256', signing_input, signature)
-        if not good:
+        if not (leaf.rsa and rsa_pkcs1_verify(leaf.n, leaf.e, 'sha256', signing_input, signature)):
             errors.append('bad_signature')
-
-    now_s = math.floor(now.timestamp())
-    exp, nbf, iat = payload.get('exp'), payload.get('nbf'), payload.get('iat')
-    if not _num(exp):
-        errors.append('no_exp')
-    elif now_s > exp + skew_seconds:
-        errors.append('expired')
-    if _num(nbf) and now_s + skew_seconds < nbf:
-        errors.append('not_yet_valid')
-    if _num(iat) and iat > now_s + skew_seconds:
-        errors.append('issued_in_the_future')
+    _time_errors(payload, now, skew_seconds, errors)
     if payload.get('iss') != ISSUER:
         errors.append('wrong_issuer')
+    return {'ok': not errors, 'errors': list(dict.fromkeys(errors)), 'header': header, 'payload': payload}
 
+
+def verify_ita_token(token, x5c, root_pem, now, issuer, skew_seconds=60):
+    """Intel Trust Authority's token, at time now: signed (PS384, or RS256) by the first certificate of x5c, the
+    certificates Intel serves for its key, which the record keeps beside the token; the token's kid names that
+    certificate (its SHA-384 in hex, a dot and alg); the chain ends at the pinned root; times as Google's; iss
+    the given issuer."""
+    if not root_pem:
+        raise ValueError('verify_ita_token needs the pinned root certificate (root_pem)')
+    now = _utc(now)
+    errors = []
+    try:
+        header, payload, signature, signing_input = decode_token(token)
+    except Exception as e:  # noqa: BLE001
+        return {'ok': False, 'errors': ['undecodable'], 'detail': str(e)}
+    alg = header.get('alg')
+    if not (isinstance(alg, str) and alg in ITA_ALGS):
+        errors.append('alg_not_allowed')
+    root = Cert(pem_to_der(root_pem))
+    certs = _x5c_chain(x5c, root, now, errors)
+    if certs:
+        leaf = certs[0]
+        kid = header.get('kid')
+        if not (isinstance(kid, str) and isinstance(alg, str) and kid == hashlib.sha384(leaf.der).hexdigest() + '.' + alg):
+            errors.append('kid_does_not_name_the_certificate')
+        if alg == 'PS384':
+            good = leaf.rsa and rsa_pss_verify(leaf.n, leaf.e, 'sha384', signing_input, signature, PSS_SALT_LEN)
+        elif alg == 'RS256':
+            good = leaf.rsa and rsa_pkcs1_verify(leaf.n, leaf.e, 'sha256', signing_input, signature)
+        else:
+            good = False
+        if not good:
+            errors.append('bad_signature')
+    _time_errors(payload, now, skew_seconds, errors)
+    if not isinstance(issuer, str) or payload.get('iss') != issuer:
+        errors.append('wrong_issuer')
     return {'ok': not errors, 'errors': list(dict.fromkeys(errors)), 'header': header, 'payload': payload}
 
 
@@ -501,12 +592,8 @@ ENCLAVE_KIND = 'gcp-confidential-space'
 SIGNER = re.compile(r'0x[0-9a-f]{40}')
 
 
-def check_token(token, signer, entry, at):
-    """One token for one signer under one enclave entry, at time `at` (seconds since 1970): {ok, errors,
-    claims}, the errors in the order js/enclave.js gives them."""
-    v = verify_token(token, entry['root_pem'], now=at)
-    errors = list(v['errors'])
-    s = summary(v.get('payload') or {})
+def _claim_errors(s, signer, entry):
+    errors = []
     audience = entry['audience'] if isinstance(entry.get('audience'), str) else RECLAIM_AUDIENCE
     auds = s['aud'] if isinstance(s['aud'], list) else [s['aud']]
     if not any(isinstance(a, str) and a == audience for a in auds):
@@ -529,7 +616,39 @@ def check_token(token, signer, entry, at):
     digests = entry['image_digests'] if isinstance(entry.get('image_digests'), list) else []
     if not isinstance(s['image_digest'], str) or s['image_digest'] not in [d for d in digests if isinstance(d, str)]:
         errors.append('image_not_allowed')
+    return errors
+
+
+def check_token(token, signer, entry, at):
+    """One token for one signer under one enclave entry, at time `at` (seconds since 1970): {ok, errors,
+    claims}, the errors in the order js/enclave.js gives them."""
+    v = verify_token(token, entry['root_pem'], now=at)
+    s = summary(v.get('payload') or {})
+    errors = list(v['errors']) + _claim_errors(s, signer, entry)
     return {'ok': not errors, 'errors': list(dict.fromkeys(errors)), 'claims': s}
+
+
+def check_ita(ita, signer, entry):
+    """Intel Trust Authority's token of a record ({report, x5c}) for its signer, under an entry that names Intel's
+    root (entry["ita"]: root_pem, root_sha256, issuer), at the time Intel issued it (its iat): {ok, errors,
+    claims}, every error starting ita_."""
+    spec = entry.get('ita')
+    if not isinstance(spec, dict) or not isinstance(spec.get('root_pem'), str):
+        return {'ok': False, 'errors': ['ita_root_unreadable']}
+    if ita is None:
+        return {'ok': False, 'errors': ['ita_missing']}
+    if not isinstance(ita, dict) or not isinstance(ita.get('report'), str) or not isinstance(ita.get('x5c'), list):
+        return {'ok': False, 'errors': ['ita_shape']}
+    try:
+        if isinstance(spec.get('root_sha256'), str) and root_sha256(spec['root_pem']) != spec['root_sha256']:
+            return {'ok': False, 'errors': ['ita_root_not_the_pinned_one']}
+        at = token_time(ita['report'])
+        v = verify_ita_token(ita['report'], ita['x5c'], spec['root_pem'], 0 if at is None else at, spec.get('issuer'))
+    except Exception:  # noqa: BLE001 - a root that cannot be read is one answer
+        return {'ok': False, 'errors': ['ita_root_unreadable']}
+    s = summary(v.get('payload') or {})
+    errors = list(v['errors']) + _claim_errors(s, signer, entry) + ([] if at is not None else ['no_iat'])
+    return {'ok': not errors, 'errors': ['ita_' + x for x in dict.fromkeys(errors)], 'claims': s}
 
 
 def root_sha256(root_pem):
@@ -575,10 +694,16 @@ def check_record_attestation(attestation, signer, enclaves):
                     r = {'ok': False, 'errors': list(dict.fromkeys(r['errors'] + ['no_iat'])), 'claims': r['claims']}
         except Exception:  # noqa: BLE001 - a root that cannot be read is one answer
             r = {'ok': False, 'errors': ['root_unreadable']}
+        if 'ita' in e:
+            ri = check_ita(attestation.get('ita'), signer, e)
+            r = dict(r, ok=r['ok'] and ri['ok'], errors=list(dict.fromkeys(r['errors'] + ri['errors'])), ita=ri.get('claims'))
         if r['ok']:
             c = r['claims']
-            return {'ok': True, 'why': 'attested: image %s on %s, debugging %s, by a token Google issued at %d' % (
-                c['image_digest'], c['hwmodel'], c['dbgstat'], c['iat']), 'errors': []}
+            why = 'attested: image %s on %s, debugging %s, by a token Google issued at %d' % (
+                c['image_digest'], c['hwmodel'], c['dbgstat'], c['iat'])
+            if r.get('ita') is not None:
+                why += ' and one Intel Trust Authority issued at %d' % r['ita']['iat']
+            return {'ok': True, 'why': why, 'errors': []}
         if first is None:
             first = r['errors']
     if first is None:
@@ -588,8 +713,8 @@ def check_record_attestation(attestation, signer, enclaves):
 
 def load_enclaves(attestors_path):
     """The enclave entries of an attestors file, each with its root certificate read as PEM text (root_pem) from
-    the file its "root" names, next to the attestors file. A root that is not the certificate root_sha256 names
-    is refused."""
+    the file its "root" names, next to the attestors file, and so for Intel's root when the entry names one
+    (its "ita"). A root that is not the certificate root_sha256 names is refused."""
     with open(attestors_path, 'r', encoding='utf-8') as f:
         doc = json.load(f)
     out = []
@@ -599,6 +724,13 @@ def load_enclaves(attestors_path):
             e['root_pem'] = f.read()
         if root_sha256(e['root_pem']) != e['root_sha256']:
             raise ValueError('%s is not the certificate root_sha256 names' % e['root'])
+        if isinstance(e.get('ita'), dict):
+            ita = dict(e['ita'])
+            with open(os_path_join(os_path_dirname(attestors_path), ita['root']), 'r', encoding='ascii') as f:
+                ita['root_pem'] = f.read()
+            if root_sha256(ita['root_pem']) != ita['root_sha256']:
+                raise ValueError('%s is not the certificate root_sha256 names' % ita['root'])
+            e['ita'] = ita
         out.append(e)
     return out
 

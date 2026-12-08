@@ -60,9 +60,14 @@ def run():
             total += 1
             if hashlib.new(alg, bytes.fromhex(inp)).hexdigest() != out:
                 bad.append("sha2 %d" % k)
+        import yoriai_enclave as ye
+        for k, (alg, n, e, m, sg, salt, ok) in enumerate(enc.get("pss", [])):
+            total += 1
+            if ye.rsa_pss_verify(int(n, 16), int(e, 16), alg, bytes.fromhex(m), bytes.fromhex(sg), salt) != ok:
+                bad.append("pss %d" % k)
         for k, c in enumerate(enc["cases"]):
             total += 1
-            enclaves = c["enclaves"] if "enclaves" in c else [enc["enclave"]]
+            enclaves = ([enc["enclave_ita"]] if c["enclaves"] == "ita" else c["enclaves"]) if "enclaves" in c else [enc["enclave"]]
             att = [doc["test_attestor"]] if c["attestors"] == "test" else c["attestors"]
             if c["kind"] == "service":
                 res = yw.check_service_witness(c["record"], att, endpoint=c.get("endpoint"), enclaves=enclaves)

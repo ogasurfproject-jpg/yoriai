@@ -32,7 +32,7 @@ import { fileURLToPath } from 'node:url'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const W = await import(existsSync(join(HERE, 'witness.js')) ? join(HERE, 'witness.js') : join(HERE, '..', 'js', 'witness.js'))
-const { attestationFor, captureFrames } = await import(join(HERE, 'claim_attestation.mjs'))
+const { attestationFor, captureFrames, itaFor } = await import(join(HERE, 'claim_attestation.mjs'))
 
 export const DEFAULT_ATTESTOR = 'wss://attestor.reclaimprotocol.org/ws'
 const UA = 'yoriai-witness/1 (+https://yoriai-ai.com)'
@@ -204,7 +204,11 @@ function pinnedAttestors() {
 function listedEnclaves() {
   const f = opts.attestors || join(HERE, 'attestors.json')
   try {
-    return (JSON.parse(readFileSync(f, 'utf8')).enclaves || []).map((e) => ({ ...e, root_pem: readFileSync(join(dirname(f), e.root), 'utf8') }))
+    return (JSON.parse(readFileSync(f, 'utf8')).enclaves || []).map((e) => ({
+      ...e,
+      root_pem: readFileSync(join(dirname(f), e.root), 'utf8'),
+      ...(e.ita && typeof e.ita === 'object' ? { ita: { ...e.ita, root_pem: readFileSync(join(dirname(f), e.ita.root), 'utf8') } } : {})
+    }))
   } catch { return [] }
 }
 
@@ -303,7 +307,11 @@ async function ask(reqFile, outFile) {
     signer: String(res.signatures.attestorAddress || '').toLowerCase(),
   }
   const attestation = attestationFor(frames.frames, record.signer) // an attestor in an enclave sends one (section 13)
-  if (attestation) record.attestation = attestation
+  if (attestation) {
+    const ita = await itaFor(attestorUrl, record.signer) // and, on Intel TDX, Intel's token about the same boot
+    if (ita) attestation.ita = ita
+    record.attestation = attestation
+  }
   if (record.claim.parameters.includes(key) || record.claim.context.includes(key)) die('the API key appears in the claim; not writing it', 4)
   mkdirSync(dirname(outFile) || '.', { recursive: true })
   writeFileSync(outFile + '.tmp', JSON.stringify(record, null, 1) + '\n')

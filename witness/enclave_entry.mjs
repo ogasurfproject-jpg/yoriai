@@ -4,7 +4,8 @@
 //
 //   node witness/enclave_entry.mjs --record <record.json> --digest sha256:<64 hex> \
 //        --source <fork commit, 40 hex> --url wss://<host>/ws --operator "<who runs it>" \
-//        [--root witness/confidential_space_root.crt] [--added YYYY-MM-DD]
+//        [--root witness/confidential_space_root.crt] [--ita-root witness/intel_trust_authority_root.crt]
+//        [--added YYYY-MM-DD]
 //
 // It writes nothing and needs no npm packages. It prints the token's facts and the entry, and ends with
 // ENCLAVE_ENTRY_OK only when:
@@ -13,10 +14,14 @@
 //   - its image digest is the one given (the digest the fork's CI rebuilt bit for bit at --source), its
 //     hardware is confidential, debugging was off since boot, the image is the STABLE production one, its
 //     audience is Reclaim's, and its nonce names the record's signer;
+//   - with --ita-root, the record also carries Intel Trust Authority's token about the same boot ("ita": the
+//     token and the certificates Intel serves for its key), and that token holds against Intel's root at the
+//     time Intel issued it, with the same claims; the entry then names Intel's root and the issuer the token
+//     gives, so every record it admits must carry Intel's token too;
 //   - the entry, once made, admits the record's attestation.
 // The entry names only the hardware the token names. A record of the same image on other hardware fails
 // until that hardware is added to the entry by hand, so the list says what every admitted record ran on.
-// Add the printed object to "enclaves" in witness/attestors.json; the root file must sit next to that file.
+// Add the printed object to "enclaves" in witness/attestors.json; the root files must sit next to that file.
 
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
@@ -26,7 +31,7 @@ import { fileURLToPath } from 'node:url'
 // (as witness.js does for yoriai_witness.mjs).
 const HERE = dirname(fileURLToPath(import.meta.url))
 const {
-  checkRecordAttestation, checkToken, ENCLAVE_KIND, HARDWARE, RECLAIM_AUDIENCE, rootSha256, summary, tokenTime, verifyToken
+  checkIta, checkRecordAttestation, checkToken, ENCLAVE_KIND, HARDWARE, RECLAIM_AUDIENCE, rootSha256, summary, tokenTime, verifyItaToken, verifyToken
 } = await import(existsSync(join(HERE, 'enclave.js')) ? join(HERE, 'enclave.js') : join(HERE, '..', 'js', 'enclave.js'))
 
 function fail (msg) {
@@ -35,7 +40,7 @@ function fail (msg) {
 }
 
 function args (argv) {
-  const known = new Set(['--record', '--digest', '--source', '--url', '--operator', '--root', '--added'])
+  const known = new Set(['--record', '--digest', '--source', '--url', '--operator', '--root', '--ita-root', '--added'])
   const out = {}
   for (let i = 0; i < argv.length; i += 2) {
     if (!known.has(argv[i]) || i + 1 >= argv.length) fail('usage: see the head of witness/enclave_entry.mjs (at ' + JSON.stringify(argv[i]) + ')')
@@ -100,6 +105,42 @@ if (typeof s.hwmodel !== 'string' || !HARDWARE.includes(s.hwmodel)) {
   fail('the token names no confidential hardware this checker knows: ' + JSON.stringify(s.hwmodel === undefined ? null : s.hwmodel))
 }
 
+let ita = null
+if (opt['ita-root']) {
+  let itaRootPem
+  try {
+    itaRootPem = readFileSync(opt['ita-root'], 'utf8')
+  } catch (e) {
+    fail('cannot read Intel\'s root certificate: ' + e.message)
+  }
+  const part = att.ita
+  if (!part || typeof part !== 'object' || typeof part.report !== 'string' || !Array.isArray(part.x5c)) fail('the record carries no token from Intel Trust Authority ("ita": {report, x5c})')
+  const iat = tokenTime(part.report)
+  if (iat === null) fail('Intel\'s token has no usable iat')
+  let iss
+  try {
+    iss = JSON.parse(Buffer.from(part.report.split('.')[1], 'base64url').toString('utf8')).iss
+  } catch {
+    fail('Intel\'s token cannot be read')
+  }
+  if (typeof iss !== 'string' || !iss) fail('Intel\'s token names no issuer')
+  const vi = verifyItaToken(part.report, part.x5c, itaRootPem, iat, iss)
+  const si = summary(vi.payload || {})
+  console.log('token, as Intel Trust Authority issued it:')
+  console.log('  iat           ' + iso(si.iat) + ' (' + si.iat + ')')
+  console.log('  exp           ' + iso(si.exp))
+  console.log('  iss           ' + si.iss)
+  console.log('  aud           ' + JSON.stringify(si.aud))
+  console.log('  hwmodel       ' + si.hwmodel)
+  console.log('  swname        ' + si.swname)
+  console.log('  dbgstat       ' + si.dbgstat)
+  console.log('  support       ' + JSON.stringify(si.support_attributes))
+  console.log('  image_digest  ' + si.image_digest)
+  console.log('  eat_nonce     ' + JSON.stringify(si.eat_nonce))
+  if (!vi.ok) fail('Intel\'s token does not hold against ' + basename(opt['ita-root']) + ': ' + vi.errors.join(', '))
+  ita = { root: basename(opt['ita-root']), root_sha256: rootSha256(itaRootPem), issuer: iss, root_pem: itaRootPem }
+}
+
 const entry = {
   kind: ENCLAVE_KIND,
   operator: opt.operator.trim(),
@@ -110,11 +151,16 @@ const entry = {
   hardware: [s.hwmodel],
   root: basename(rootPath),
   root_sha256: rootSha256(rootPem),
+  ...(ita ? { ita: { root: ita.root, root_sha256: ita.root_sha256, issuer: ita.issuer } } : {}),
   added
 }
-const withRoot = { ...entry, root_pem: rootPem }
+const withRoot = { ...entry, root_pem: rootPem, ...(ita ? { ita: { ...entry.ita, root_pem: ita.root_pem } } : {}) }
 const t = checkToken(att.report, record.signer, withRoot, at)
 if (!t.ok) fail('the token does not fit the entry: ' + t.errors.join(', '))
+if (ita) {
+  const ti = checkIta(att.ita, record.signer, withRoot)
+  if (!ti.ok) fail('Intel\'s token does not fit the entry: ' + ti.errors.join(', '))
+}
 const r = checkRecordAttestation(att, record.signer, [withRoot])
 if (!r.ok) fail('the entry does not admit the record: ' + r.why)
 

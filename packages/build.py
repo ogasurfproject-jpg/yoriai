@@ -16,7 +16,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPOSITORY = "https://github.com/ogasurfproject-jpg/yoriai"
-COMMON = ["log/key.json", "witness/attestors.json", "witness/confidential_space_root.crt", "SPEC.md", "LOG.md", "WITNESS.md", "SELECT.md", "CONVERT.md", "LICENSE",
+COMMON = ["log/key.json", "witness/attestors.json", "witness/confidential_space_root.crt", "witness/intel_trust_authority_root.crt", "SPEC.md", "LOG.md", "WITNESS.md", "SELECT.md", "CONVERT.md", "LICENSE",
           "vectors/measure-v2.json", "vectors/log-v1.json", "vectors/witness-v1.json", "vectors/select-v1.json", "vectors/convert-v1.json"]
 PYTHON = (sorted("python/" + os.path.basename(p) for p in glob.glob(os.path.join(ROOT, "python", "*.py")))
           + ["vectors/check_python.py", "vectors/check_log_python.py", "vectors/check_witness_python.py", "vectors/check_select_python.py",

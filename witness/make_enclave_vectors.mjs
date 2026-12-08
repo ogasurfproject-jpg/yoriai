@@ -7,12 +7,15 @@
 // time inside a throwaway certificate chain's validity, signs them again with a throwaway attestor key, and
 // attaches tokens shaped like Google Confidential Space's (PKI, RS256, x5c) from that chain: one that names
 // the key, and others that each get one thing wrong. Tokens are checked at the time they say Google issued
-// them (iat), not at the claim time. Every check result in the file is the Python
-// checker's; the JavaScript checker must give the same. The chain and the keys live for one run; only their
+// them (iat), not at the claim time. A second throwaway chain shaped like Intel Trust Authority's (RSA 3072,
+// certificates signed with SHA-512) signs tokens shaped like Intel's (PS384 or RS256, kid the signing
+// certificate's SHA-384), which records carry beside Google's for an entry that names Intel's root; and
+// RSASSA-PSS known answers come from node's OpenSSL. Every check result in the file is the Python
+// checker's; the JavaScript checker must give the same. The chains and the keys live for one run; only their
 // public parts and the signed records go into the vectors.
 
 import { execFileSync } from 'node:child_process'
-import { createHash, sign as rsaSign, X509Certificate } from 'node:crypto'
+import { constants as cryptoConstants, createHash, createPrivateKey, createPublicKey, sign as rsaSign, verify as rsaVerify, X509Certificate } from 'node:crypto'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -103,6 +106,26 @@ const der64 = (f) => new X509Certificate(pem(f)).raw.toString('base64')
 const notBefore = Math.ceil(new X509Certificate(pem('leaf.pem')).validFromDate.getTime() / 1000)
 const notAfter = Math.floor(new X509Certificate(pem('leaf.pem')).validToDate.getTime() / 1000)
 
+// ---------- a throwaway chain shaped like Intel Trust Authority's ----------
+writeFileSync(join(dir, 'ica.ext'), 'basicConstraints=critical,CA:TRUE,pathlen:0\nkeyUsage=critical,keyCertSign,cRLSign\nsubjectKeyIdentifier=hash\nauthorityKeyIdentifier=keyid\n')
+writeFileSync(join(dir, 'ileaf.ext'), 'basicConstraints=critical,CA:FALSE\nkeyUsage=digitalSignature,nonRepudiation,keyEncipherment,dataEncipherment\nsubjectKeyIdentifier=hash\nauthorityKeyIdentifier=keyid\n')
+function iroot (name, cn) {
+  ssl('req', '-x509', '-newkey', 'rsa:3072', '-nodes', '-sha512', '-days', '3650', '-keyout', name + '.key', '-out', name + '.pem', '-subj', '/CN=' + cn,
+    '-addext', 'basicConstraints=critical,CA:TRUE', '-addext', 'keyUsage=critical,keyCertSign,cRLSign')
+}
+function iissue (name, cn, issuer, ext) {
+  ssl('req', '-newkey', 'rsa:3072', '-nodes', '-sha512', '-keyout', name + '.key', '-out', name + '.csr', '-subj', '/CN=' + cn)
+  ssl('x509', '-req', '-sha512', '-days', '3650', '-in', name + '.csr', '-CA', issuer + '.pem', '-CAkey', issuer + '.key',
+    '-set_serial', '0x' + createHash('sha256').update(name).digest('hex').slice(0, 16), '-extfile', ext, '-out', name + '.pem')
+}
+iroot('iroot', 'YORIAI witness vectors test Intel-shaped root')
+iissue('iint', 'YORIAI witness vectors test Intel-shaped signing CA', 'iroot', 'ica.ext')
+iissue('ileaf', 'YORIAI witness vectors test Intel-shaped token signer', 'iint', 'ileaf.ext')
+iroot('oiroot', 'YORIAI witness vectors outsider Intel-shaped root')
+iissue('oileaf', 'YORIAI witness vectors outsider Intel-shaped token signer', 'oiroot', 'ileaf.ext')
+const iNotBefore = Math.ceil(new X509Certificate(pem('ileaf.pem')).validFromDate.getTime() / 1000)
+const iNotAfter = Math.floor(new X509Certificate(pem('ileaf.pem')).validToDate.getTime() / 1000)
+
 const DIGEST = 'sha256:' + createHash('sha256').update('YORIAI witness vectors test image').digest('hex')
 function token (address, over = {}, { key = 'leaf.key', x5c = ['leaf.pem', 'int.pem', 'root.pem'], iat } = {}) {
   const header = { alg: 'RS256', kid: 'yoriai-witness-vectors', typ: 'JWT', x5c: x5c.map(der64) }
@@ -128,6 +151,42 @@ function token (address, over = {}, { key = 'leaf.key', x5c = ['leaf.pem', 'int.
   const p = Buffer.from(JSON.stringify(payload)).toString('base64url')
   return h + '.' + p + '.' + rsaSign('sha256', Buffer.from(h + '.' + p), pem(key)).toString('base64url')
 }
+
+const ITA_ISSUER = 'Intel Trust Authority'
+const ITA_JKU = 'https://portal.trustauthority.intel.com/certs'
+const kidOf = (certFile, alg) => createHash('sha384').update(new X509Certificate(pem(certFile)).raw).digest('hex') + '.' + alg
+function itaToken (address, over = {}, { alg = 'PS384', key = 'ileaf.key', cert = 'ileaf.pem', iat, saltLength = 48, kid } = {}) {
+  const header = { alg, jku: ITA_JKU, kid: kid === undefined ? kidOf(cert, alg) : kid, typ: 'JWT' }
+  const payload = {
+    aud: RECLAIM_AUDIENCE,
+    iss: ITA_ISSUER,
+    iat,
+    nbf: iat,
+    exp: iat + 300,
+    eat_nonce: ['attestor_public_key:' + address, 'attestor_cert_hash:' + '5e'.repeat(32)],
+    hwmodel: 'GCP_INTEL_TDX',
+    swname: 'CONFIDENTIAL_SPACE',
+    swversion: ['260800'],
+    dbgstat: 'disabled-since-boot',
+    secboot: true,
+    submods: {
+      container: { image_reference: 'europe-docker.pkg.dev/yoriai/attestor@' + DIGEST, image_digest: DIGEST, restart_policy: 'Never' },
+      confidential_space: { support_attributes: ['LATEST', 'STABLE', 'USABLE'] }
+    },
+    ver: '2.0.0',
+    attester_type: 'TDX',
+    verifier_instance_ids: ['yoriai-witness-vectors'],
+    ...over
+  }
+  const h = Buffer.from(JSON.stringify(header)).toString('base64url')
+  const p = Buffer.from(JSON.stringify(payload)).toString('base64url')
+  const data = Buffer.from(h + '.' + p)
+  let sig = Buffer.alloc(0)
+  if (alg === 'PS384') sig = rsaSign('sha384', data, { key: pem(key), padding: cryptoConstants.RSA_PKCS1_PSS_PADDING, saltLength })
+  else if (alg === 'RS256') sig = rsaSign('sha256', data, pem(key))
+  return h + '.' + p + '.' + sig.toString('base64url')
+}
+const ix5c = ['ileaf.pem', 'iint.pem', 'iroot.pem'].map(der64)
 
 // ---------- the records ----------
 const T = notBefore + 600 // the claim time
@@ -193,13 +252,65 @@ provider('no enclave listed', 'The checker was given no enclave to check the tok
 provider('a root that is not the one its hash names', 'The entry\'s root_sha256 names another certificate.', { ...plain, attestation: att(good) },
   { enclaves: [{ ...enclave, root_sha256: '00'.repeat(32) }] })
 
+// Intel Trust Authority's token beside Google's, under an entry that names Intel's root (cases say "ita").
+const IT = T - 60 // when Intel issued its token in these records
+if (IT <= iNotBefore || IT >= iNotAfter) throw new Error('the Intel-shaped chain is not valid at the token time')
+const tdx = token(enclaveKey.address, { hwmodel: 'GCP_INTEL_TDX' }, { iat: T - 120 })
+const both = (itaPart, report = tdx) => ({ type: 'gcp', report, ita: itaPart })
+const itaGood = itaToken(enclaveKey.address, {}, { iat: IT })
+const ita = (report, x5c = ix5c) => ({ report, x5c })
+const enclaveIta = {
+  ...enclave,
+  hardware: ['GCP_INTEL_TDX'],
+  ita: { root_pem: pem('iroot.pem'), root_sha256: rootSha256(pem('iroot.pem')), issuer: ITA_ISSUER }
+}
+const I = { enclaves: 'ita' }
+provider('Intel\'s token beside Google\'s', 'The entry names Intel\'s root too: Google\'s token and Intel\'s (PS384, its kid the signing certificate) both name the key, from the listed image on TDX.',
+  { ...plain, attestation: both(ita(itaGood)) }, I)
+provider('an entry that asks for Intel\'s token, a record without it', 'Google\'s token holds, but the entry names Intel\'s root and the record carries no token from Intel.',
+  { ...plain, attestation: att(tdx) }, I)
+provider('Intel\'s token in RS256', 'Intel serves the same key for RS256; its kid ends .RS256.',
+  { ...plain, attestation: both(ita(itaToken(enclaveKey.address, {}, { iat: IT, alg: 'RS256' }))) }, I)
+provider('Intel\'s token naming another key', 'Intel\'s token is good but names a different signer.',
+  { ...plain, attestation: both(ita(itaToken(otherKey.address, {}, { iat: IT }))) }, I)
+provider('Intel\'s token from another chain', 'Signed by a certificate that does not lead to the listed Intel root.',
+  { ...plain, attestation: both(ita(itaToken(enclaveKey.address, {}, { iat: IT, key: 'oileaf.key', cert: 'oileaf.pem' }), ['oileaf.pem', 'oiroot.pem'].map(der64))) }, I)
+provider('Intel\'s token whose kid names another certificate', 'The kid is the SHA-384 of the signing CA, not of the certificate that signs.',
+  { ...plain, attestation: both(ita(itaToken(enclaveKey.address, {}, { iat: IT, kid: kidOf('iint.pem', 'PS384') }))) }, I)
+provider('Intel\'s token with a 32-byte salt', 'RSASSA-PSS with SHA-384 but a 32-byte salt; PS384 has a 48-byte one.',
+  { ...plain, attestation: both(ita(itaToken(enclaveKey.address, {}, { iat: IT, saltLength: 32 }))) }, I)
+provider('Intel\'s token changed after signing', 'The payload no longer matches the signature.',
+  { ...plain, attestation: both(ita((() => { const [h, p, sg] = itaGood.split('.'); const q = JSON.parse(Buffer.from(p, 'base64url')); q.dbgstat = 'enabled'; return h + '.' + Buffer.from(JSON.stringify(q)).toString('base64url') + '.' + sg })())) }, I)
+provider('Intel\'s token from another issuer', 'The iss is not the entry\'s issuer.',
+  { ...plain, attestation: both(ita(itaToken(enclaveKey.address, { iss: 'https://example.com' }, { iat: IT }))) }, I)
+provider('Intel\'s token for another image', 'Intel says another container image ran.',
+  { ...plain, attestation: both(ita(itaToken(enclaveKey.address, { submods: { container: { image_digest: 'sha256:' + '00'.repeat(32) }, confidential_space: { support_attributes: ['STABLE'] } } }, { iat: IT }))) }, I)
+provider('Intel\'s token for the debug image', 'Debugging on, by Intel\'s word, though Google\'s token says it is off.',
+  { ...plain, attestation: both(ita(itaToken(enclaveKey.address, { dbgstat: 'enabled' }, { iat: IT }))) }, I)
+provider('Intel\'s token issued after its certificate expired', 'Its iat is a day past the Intel-shaped signing certificate\'s end.',
+  { ...plain, attestation: both(ita(itaToken(enclaveKey.address, {}, { iat: iNotAfter + 86400 }))) }, I)
+provider('Intel\'s token without the certificates', 'The record keeps no certificate for Intel\'s key.',
+  { ...plain, attestation: both(ita(itaGood, [])) }, I)
+provider('Intel\'s token with alg none', 'No signature, and alg none.',
+  { ...plain, attestation: both(ita(itaToken(enclaveKey.address, {}, { iat: IT, alg: 'none' }))) }, I)
+provider('Intel\'s token not in its shape', 'The Intel part has no string report.',
+  { ...plain, attestation: both({ report: 7, x5c: ix5c }) }, I)
+provider('a bad Google token beside a good Intel token', 'Intel\'s token holds; Google\'s names another key. Both must hold.',
+  { ...plain, attestation: both(ita(itaGood), token(otherKey.address, { hwmodel: 'GCP_INTEL_TDX' }, { iat: T - 120 })) }, I)
+provider('an Intel root that is not the one its hash names', 'The entry\'s Intel root_sha256 names another certificate.',
+  { ...plain, attestation: both(ita(itaGood)) }, { enclaves: [{ ...enclaveIta, ita: { ...enclaveIta.ita, root_sha256: '00'.repeat(32) } }] })
+provider('Intel\'s token under an entry that does not name Intel', 'An entry without Intel\'s root reads Google\'s token only; the record\'s Intel token is not checked.',
+  { ...plain, attestation: both(ita(itaToken(otherKey.address, {}, { iat: IT }))) }, { enclaves: [{ ...enclave, hardware: ['GCP_INTEL_TDX'] }] })
+
 const svcPlain = signClaim(withTime(svcBase.record), enclaveKey)
 service('the service, through an attested key', 'A call to the measurement service (section 12), signed by the attested key.',
   { ...svcPlain, attestation: att(good) })
 service('the service, through a key no one places', 'The same call without the attestation.', svcPlain)
+service('the service, through a key Google and Intel both place', 'The call of section 12, with both tokens, under the entry that names Intel\'s root.',
+  { ...svcPlain, attestation: both(ita(itaGood)) }, I)
 
 // ---------- expected results, from the Python checker; the JavaScript checker must agree ----------
-writeFileSync(join(dir, 'cases.json'), JSON.stringify({ enclave, test_attestor: testAttestor, cases }))
+writeFileSync(join(dir, 'cases.json'), JSON.stringify({ enclave, enclave_ita: enclaveIta, test_attestor: testAttestor, cases }))
 const py = JSON.parse(execFileSync('python3', ['-I', '-c', `
 import json, sys
 sys.path.insert(0, ${JSON.stringify(join(ROOT, 'python'))})
@@ -207,7 +318,7 @@ import yoriai_witness as yw
 d = json.load(open(${JSON.stringify(join(dir, 'cases.json'))}))
 out = []
 for c in d['cases']:
-    enclaves = [d['enclave']] if c.get('enclaves') is None else c['enclaves']
+    enclaves = [d['enclave']] if c.get('enclaves') is None else ([d['enclave_ita']] if c['enclaves'] == 'ita' else c['enclaves'])
     att = [d['test_attestor']] if c['attestors'] == 'test' else c['attestors']
     if c['kind'] == 'service':
         r = yw.check_service_witness(c['record'], att, endpoint=c.get('endpoint'), enclaves=enclaves)
@@ -219,7 +330,7 @@ print(json.dumps(out))
 `], { encoding: 'utf8' }))
 let differ = 0
 cases.forEach((c, i) => {
-  const enclaves = c.enclaves === undefined ? [enclave] : c.enclaves
+  const enclaves = c.enclaves === undefined ? [enclave] : (c.enclaves === 'ita' ? [enclaveIta] : c.enclaves)
   const att = c.attestors === 'test' ? [testAttestor] : c.attestors
   const r = c.kind === 'service'
     ? checkServiceWitness(c.record, { attestors: att, endpoint: c.endpoint || null, measure, enclaves })
@@ -231,8 +342,7 @@ cases.forEach((c, i) => {
   if (c.kind === 'service') c.finding = py[i].finding
   if (c.enclaves === undefined) delete c.enclaves
 })
-rmSync(dir, { recursive: true, force: true })
-if (differ) { console.log('ENCLAVE_VECTORS_FAILED ' + differ); process.exit(1) }
+if (differ) { rmSync(dir, { recursive: true, force: true }); console.log('ENCLAVE_VECTORS_FAILED ' + differ); process.exit(1) }
 
 // SHA-2 known answers, from node:crypto (OpenSSL), for the hashes js/enclave.js writes out: the NIST
 // messages and the lengths around each padding boundary.
@@ -242,15 +352,41 @@ const inputs = ['', 'abc', 'abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnop
 for (const n of [55, 56, 63, 64, 65, 111, 112, 119, 120, 127, 128, 129, 1000]) inputs.push(Buffer.from(Array.from({ length: n }, (_, i) => (i * 7 + 3) & 0xff)))
 for (const alg of ['sha256', 'sha384', 'sha512']) for (const m of inputs) sha2.push([alg, m.toString('hex'), createHash(alg).update(m).digest('hex')])
 
+// RSASSA-PSS known answers, from node:crypto (OpenSSL): [hash, n, e, message, signature, salt length to require,
+// whether it verifies], all hex. A 3072-bit key (Intel's size) and a 2049-bit one, whose encoded message is a
+// byte shorter than the modulus.
+ssl('genpkey', '-algorithm', 'RSA', '-pkeyopt', 'rsa_keygen_bits:2049', '-out', 'k2049.key')
+const pss = []
+for (const kf of ['ileaf.key', 'k2049.key']) {
+  const key = createPrivateKey(readFileSync(join(dir, kf)))
+  const pub = createPublicKey(key)
+  const jwk = pub.export({ format: 'jwk' })
+  const n = Buffer.from(jwk.n, 'base64url').toString('hex')
+  const e = Buffer.from(jwk.e, 'base64url').toString('hex')
+  for (const [hash, salt] of [['sha384', 48], ['sha384', 0], ['sha256', 32], ['sha512', 64]]) {
+    const msg = Buffer.from('yoriai-witness-v1 section 13 RSASSA-PSS ' + kf + ' ' + hash + ' ' + salt)
+    const sig = rsaSign(hash, msg, { key, padding: cryptoConstants.RSA_PKCS1_PSS_PADDING, saltLength: salt })
+    const flipped = Buffer.from(sig); flipped[flipped.length - 1] ^= 1
+    const variants = [[msg, sig, salt], [Buffer.concat([msg, Buffer.from('.')]), sig, salt], [msg, flipped, salt], [msg, sig, salt === 48 ? 32 : 48]]
+    for (const [m, sg, want] of variants) {
+      const ok = rsaVerify(hash, m, { key: pub, padding: cryptoConstants.RSA_PKCS1_PSS_PADDING, saltLength: want }, sg)
+      pss.push([hash, n, e, m.toString('hex'), sg.toString('hex'), want, ok])
+    }
+  }
+}
+
 const section = {
-  about: 'WITNESS.md section 13: records signed by an attestor key that no list pins, carrying the token of an enclave (Google Confidential Space, PKI). The enclave entry here holds a throwaway test root; a real entry names Google\'s root, witness/confidential_space_root.crt. Each case is checked with check_witness (kind provider) or check_service_witness (kind service), against the pinned test_attestor (or the addresses the case lists) and the enclaves given (the entry below unless the case lists its own). For every case both checkers must give exactly the listed checks, in order.',
+  about: 'WITNESS.md section 13: records signed by an attestor key that no list pins, carrying the token of an enclave (Google Confidential Space, PKI). The enclave entry here holds a throwaway test root; a real entry names Google\'s root, witness/confidential_space_root.crt. Each case is checked with check_witness (kind provider) or check_service_witness (kind service), against the pinned test_attestor (or the addresses the case lists) and the enclaves given (the entry below unless the case lists its own). For every case both checkers must give exactly the listed checks, in order. A case whose enclaves is "ita" is checked against enclave_ita instead: the same entry on Intel TDX that also names a throwaway root shaped like Intel Trust Authority\'s (RSA 3072, certificates signed with SHA-512), so its records must carry Intel\'s token too (PS384 or RS256, its kid the SHA-384 of the signing certificate, beside the certificates Intel serves for its key). pss holds RSASSA-PSS answers from node\'s OpenSSL: [hash, n, e, message, signature, salt length to require, whether it verifies], all hex.',
   made_by: 'witness/make_enclave_vectors.mjs',
   sha2,
+  pss,
   enclave,
+  enclave_ita: enclaveIta,
   cases
 }
 // The file is Python's json.dumps(indent=1, ensure_ascii=False): written back the same way, only the new
 // member changes.
+rmSync(dir, { recursive: true, force: true })
 execFileSync('python3', ['-I', '-c', [
   'import json, sys',
   'f = sys.argv[1]',
