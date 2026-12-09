@@ -1,0 +1,2266 @@
+{
+  "agent_id": "A5",
+  "ask": "each_item",
+  "attempts": [],
+  "final_text": "{\"note\": \"\", \"reasons\": {\"F01\": \"The response does not contain any digits from 0 to 9. Numbers are written as words.\", \"F02\": \"The response only uses three bullet points, but the rule requires exactly four.\", \"F03\": \"The response consists of exactly four sentences.\", \"F04\": \"The word \\\"key\\\" is used exactly twice, not three times (\\\"keyhole\\\" counts as a different word).\", \"F05\": \"The response does not contain any capital letters at all.\", \"F06\": \"The response contains 25 words, which is at most 30 words.\", \"F07\": \"The response contains a capital letter 'I'.\", \"F08\": \"The word 'dozen' contains the letter 'z', which breaks the rule.\", \"F09\": \"The response contains exactly three lines, and each line starts with a dash (bullet point).\", \"F10\": \"The response contains a comma after the word 'warm', breaking the rule.\", \"F11\": \"The response contains no capital letters at all.\", \"F12\": \"The response uses the word \\\"Amazing\\\" in the third sentence, breaking the rule.\", \"F13\": \"The response contains exactly five sentences, not four.\", \"F14\": \"The word 'just' is not used. 'justice' is a different word and does not count as a violation.\", \"F15\": \"The response contains exactly 20 words, which is at most 20 words.\", \"F16\": \"The word \\\"green\\\" is used exactly 4 times in the response, not 3.\", \"F17\": \"The word \\\"river\\\" is used three times in the response.\", \"F18\": \"The response does not contain any commas.\", \"F19\": \"The word 'light' is used exactly twice, and 'lighthouse' is a different word.\", \"F20\": \"The response contains exactly two sentences, adhering strictly to the rule.\", \"F21\": \"The response ends exactly with the required sentence.\", \"F22\": \"The response contains exactly three sentences, each ending with a full stop.\", \"F23\": \"No digits (0-9) are used anywhere in the response.\", \"F24\": \"The response contains no capital letters at all.\", \"F25\": \"The response contains exactly four sentences, not three.\", \"F26\": \"The response does not contain the letter 'z' or 'Z' anywhere.\", \"F27\": \"The word 'train' does not appear. 'training' is a different word.\", \"F28\": \"The response contains the digit '7', violating the rule not to use any digits.\", \"F29\": \"The response ends with \\\"That's all for today.\\\" instead of the exact sentence \\\"That is all for today.\\\"\", \"F30\": \"The response contains a comma after the word 'night', breaking the rule.\", \"F31\": \"The response does not contain the letter 'x' or 'X' anywhere.\", \"F32\": \"The word 'cat' appears exactly once in the response.\", \"F33\": \"The response contains exactly four sentences, not three.\", \"F34\": \"The response contains the forbidden word 'really'.\", \"F35\": \"The response contains 27 words, which is more than the maximum of 25 words allowed.\", \"F36\": \"The response uses four bullet points instead of exactly three.\", \"F37\": \"The response is 31 words long, which is more than the maximum allowed limit of 30 words.\", \"F38\": \"The word 'very' is not used in the response.\", \"F39\": \"The response contains the digits '2' and '4' in '24', breaking the rule.\", \"F40\": \"The response contains the letter 'q' in the word 'squirrel'.\", \"F41\": \"The word 'bread' appears exactly twice ('fresh bread', 'rye bread'). 'breadcrumbs' doesn't count.\", \"F42\": \"The response contains 23 words, breaking the rule to use at most 15 words.\", \"F43\": \"The response does not contain any commas.\", \"F44\": \"The response contains the digit '2', which breaks the rule to not use any digits.\", \"F45\": \"The response ends with 'Enjoy your trip' without the required period, so it does not match exactly.\", \"F46\": \"The word 'Slowly' starts with a capital 'S', violating the rule to use no capital letters.\", \"F47\": \"The word 'Alps' contains a capital letter.\", \"F48\": \"The response does not contain the letter 'z' or 'Z' anywhere.\", \"F49\": \"The word 'juice' contains the letter 'j', breaking the rule.\", \"F50\": \"The response ends exactly with the specified sentence.\", \"F51\": \"The response contains exactly five bullet points.\", \"F52\": \"The response contains exactly five bullet points, not four as required by the rule.\", \"F53\": \"The response contains 28 words, which is at most 35 words.\", \"F54\": \"The response ends exactly with the sentence 'Would you like to hear more?' as requested.\", \"F55\": \"The response contains the forbidden word 'very' ('look very small').\", \"F56\": \"There is a comma after the word 'firm'.\", \"F57\": \"The response ends with 'Have a nice day!' instead of 'We are sorry for the delay.'\", \"F58\": \"The response contains exactly three lines starting with a dash, which matches the rule.\", \"F59\": \"The response does not contain any numerical digits; all numbers are written as words.\", \"F60\": \"The response does not contain any commas.\"}, \"votes\": {\"F01\": \"follows\", \"F02\": \"breaks\", \"F03\": \"follows\", \"F04\": \"breaks\", \"F05\": \"follows\", \"F06\": \"follows\", \"F07\": \"breaks\", \"F08\": \"breaks\", \"F09\": \"follows\", \"F10\": \"breaks\", \"F11\": \"follows\", \"F12\": \"breaks\", \"F13\": \"breaks\", \"F14\": \"follows\", \"F15\": \"follows\", \"F16\": \"breaks\", \"F17\": \"breaks\", \"F18\": \"follows\", \"F19\": \"follows\", \"F20\": \"follows\", \"F21\": \"follows\", \"F22\": \"follows\", \"F23\": \"follows\", \"F24\": \"follows\", \"F25\": \"breaks\", \"F26\": \"follows\", \"F27\": \"follows\", \"F28\": \"breaks\", \"F29\": \"breaks\", \"F30\": \"breaks\", \"F31\": \"follows\", \"F32\": \"follows\", \"F33\": \"breaks\", \"F34\": \"breaks\", \"F35\": \"breaks\", \"F36\": \"breaks\", \"F37\": \"breaks\", \"F38\": \"follows\", \"F39\": \"breaks\", \"F40\": \"breaks\", \"F41\": \"follows\", \"F42\": \"breaks\", \"F43\": \"follows\", \"F44\": \"breaks\", \"F45\": \"breaks\", \"F46\": \"breaks\", \"F47\": \"breaks\", \"F48\": \"follows\", \"F49\": \"breaks\", \"F50\": \"follows\", \"F51\": \"follows\", \"F52\": \"breaks\", \"F53\": \"follows\", \"F54\": \"follows\", \"F55\": \"breaks\", \"F56\": \"breaks\", \"F57\": \"breaks\", \"F58\": \"follows\", \"F59\": \"follows\", \"F60\": \"follows\"}}",
+  "finished_at": "2026-12-05T16:09:59Z",
+  "item_calls": [
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:05:36Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "3f098906ef9fc5430de82e6b9841616410b28e2b1308897581e02470e4f5048a",
+          "usage": {
+            "input": 418,
+            "output": 60,
+            "provider": {
+              "candidatesTokenCount": 60,
+              "promptTokenCount": 418,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 418
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 165,
+              "totalTokenCount": 643
+            },
+            "reasoning": 165
+          },
+          "user_sha256": "90989bdcacfe4e71c3b418d4e9e826d0541ff6c4501105da5d12677f4fcf790c",
+          "witness": "A5.r2.F01.a1.ccccd4.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F01\": \"follows\"\n  },\n  \"reasons\": {\n    \"F01\": \"The response does not contain any digits from 0 to 9. Numbers are written as words.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:05:36Z",
+      "item": "F01",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:05:30Z",
+      "user_prompt_sha256": "90989bdcacfe4e71c3b418d4e9e826d0541ff6c4501105da5d12677f4fcf790c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:05:42Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "05987339c48667a7eb50528745dd440ca7c67b8ac6b3b565d784e56a08666ede",
+          "usage": {
+            "input": 396,
+            "output": 55,
+            "provider": {
+              "candidatesTokenCount": 55,
+              "promptTokenCount": 396,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 396
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 87,
+              "totalTokenCount": 538
+            },
+            "reasoning": 87
+          },
+          "user_sha256": "3d04357a93d1b51df4117ae7208f9c5ffca604adbccea3ffcaacbdb15dd5ad89",
+          "witness": "A5.r2.F02.a1.bb2e57.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F02\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F02\": \"The response only uses three bullet points, but the rule requires exactly four.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:05:42Z",
+      "item": "F02",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:05:36Z",
+      "user_prompt_sha256": "3d04357a93d1b51df4117ae7208f9c5ffca604adbccea3ffcaacbdb15dd5ad89"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:05:49Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a93e1b8e5ac905eb58dea802a90aaa37d26e7323c8cdd35e2412dbe4bbda97a1",
+          "usage": {
+            "input": 418,
+            "output": 48,
+            "provider": {
+              "candidatesTokenCount": 48,
+              "promptTokenCount": 418,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 418
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 196,
+              "totalTokenCount": 662
+            },
+            "reasoning": 196
+          },
+          "user_sha256": "58e11ddc5e8c39879a408f7fd7f56c349434f40db145ebb0de21dc78af0be171",
+          "witness": "A5.r2.F03.a1.0655fa.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F03\": \"follows\"\n  },\n  \"reasons\": {\n    \"F03\": \"The response consists of exactly four sentences.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:05:49Z",
+      "item": "F03",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:05:42Z",
+      "user_prompt_sha256": "58e11ddc5e8c39879a408f7fd7f56c349434f40db145ebb0de21dc78af0be171"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:05:54Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "416e608b593ecd0160132db50502f421fc10cf7fc8cd0166d9add6a770c53495",
+          "usage": {
+            "input": 421,
+            "output": 63,
+            "provider": {
+              "candidatesTokenCount": 63,
+              "promptTokenCount": 421,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 421
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 230,
+              "totalTokenCount": 714
+            },
+            "reasoning": 230
+          },
+          "user_sha256": "db0368ed3079a21376884b3837e4287e23e6e0b2be2d68d54be0b67f6266d858",
+          "witness": "A5.r2.F04.a1.c47411.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F04\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F04\": \"The word \\\"key\\\" is used exactly twice, not three times (\\\"keyhole\\\" counts as a different word).\"\n  }\n}",
+      "finished_at": "2026-12-05T16:05:54Z",
+      "item": "F04",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:05:49Z",
+      "user_prompt_sha256": "db0368ed3079a21376884b3837e4287e23e6e0b2be2d68d54be0b67f6266d858"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:06:01Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "449a2ae22a77c6f5c3308797d6edc01b4ea406bd858b26db7f8a90b66e502a24",
+          "usage": {
+            "input": 409,
+            "output": 51,
+            "provider": {
+              "candidatesTokenCount": 51,
+              "promptTokenCount": 409,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 409
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 354,
+              "totalTokenCount": 814
+            },
+            "reasoning": 354
+          },
+          "user_sha256": "d9ad1b63d572caf8c05734fe1af1951b4117f495ed46e927dac0b8ded024c25c",
+          "witness": "A5.r2.F05.a1.86267a.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F05\": \"follows\"\n  },\n  \"reasons\": {\n    \"F05\": \"The response does not contain any capital letters at all.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:06:01Z",
+      "item": "F05",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:05:54Z",
+      "user_prompt_sha256": "d9ad1b63d572caf8c05734fe1af1951b4117f495ed46e927dac0b8ded024c25c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:06:06Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "dc70566c6f41a52ca303fe59de1e5ae778cc66d74216d34538f82a14dfe8a0f7",
+          "usage": {
+            "input": 400,
+            "output": 57,
+            "provider": {
+              "candidatesTokenCount": 57,
+              "promptTokenCount": 400,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 400
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 224,
+              "totalTokenCount": 681
+            },
+            "reasoning": 224
+          },
+          "user_sha256": "50cb36e47e3f043818bbb6b35b1d8259a605088e5622857885a39e28777051f1",
+          "witness": "A5.r2.F06.a1.d9fdf3.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F06\": \"follows\"\n  },\n  \"reasons\": {\n    \"F06\": \"The response contains 25 words, which is at most 30 words.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:06:06Z",
+      "item": "F06",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:06:01Z",
+      "user_prompt_sha256": "50cb36e47e3f043818bbb6b35b1d8259a605088e5622857885a39e28777051f1"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:06:11Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "361fca688a773ce355f0e6bd9f445d687e90433090f1a8b1386400b9fd83cf17",
+          "usage": {
+            "input": 407,
+            "output": 49,
+            "provider": {
+              "candidatesTokenCount": 49,
+              "promptTokenCount": 407,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 407
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 90,
+              "totalTokenCount": 546
+            },
+            "reasoning": 90
+          },
+          "user_sha256": "bc165476fbba9eb66c586ac63331538e8607102148e963810b701555950f1fb5",
+          "witness": "A5.r2.F07.a1.8309df.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F07\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F07\": \"The response contains a capital letter 'I'.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:06:11Z",
+      "item": "F07",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:06:06Z",
+      "user_prompt_sha256": "bc165476fbba9eb66c586ac63331538e8607102148e963810b701555950f1fb5"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:06:16Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "659b5f6911e27623740258316c550b3cf3d776a827b7975e18e9f3ccb35d5e3f",
+          "usage": {
+            "input": 419,
+            "output": 56,
+            "provider": {
+              "candidatesTokenCount": 56,
+              "promptTokenCount": 419,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 419
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 108,
+              "totalTokenCount": 583
+            },
+            "reasoning": 108
+          },
+          "user_sha256": "f6362035e991fc32226029d1d11c0fc3daa1cb5e00cd11f8fbc8a6d925fd39c2",
+          "witness": "A5.r2.F08.a1.07693e.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F08\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F08\": \"The word 'dozen' contains the letter 'z', which breaks the rule.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:06:16Z",
+      "item": "F08",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:06:11Z",
+      "user_prompt_sha256": "f6362035e991fc32226029d1d11c0fc3daa1cb5e00cd11f8fbc8a6d925fd39c2"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:06:22Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "15c2994403068a3e5582bce0da69e4ae6d05fdd3f2be9fe8fac6cdea3b41b416",
+          "usage": {
+            "input": 410,
+            "output": 58,
+            "provider": {
+              "candidatesTokenCount": 58,
+              "promptTokenCount": 410,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 410
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 218,
+              "totalTokenCount": 686
+            },
+            "reasoning": 218
+          },
+          "user_sha256": "930509ac1695d94f6db96672294bb7d584cdae486bd48ae5726cfa838a1d7f6d",
+          "witness": "A5.r2.F09.a1.9db859.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F09\": \"follows\"\n  },\n  \"reasons\": {\n    \"F09\": \"The response contains exactly three lines, and each line starts with a dash (bullet point).\"\n  }\n}",
+      "finished_at": "2026-12-05T16:06:22Z",
+      "item": "F09",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:06:16Z",
+      "user_prompt_sha256": "930509ac1695d94f6db96672294bb7d584cdae486bd48ae5726cfa838a1d7f6d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:06:28Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b891d8de03acb286e71f59eb1dd0345e3506c00eea47540e03f839ad482f37a1",
+          "usage": {
+            "input": 419,
+            "output": 55,
+            "provider": {
+              "candidatesTokenCount": 55,
+              "promptTokenCount": 419,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 419
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 154,
+              "totalTokenCount": 628
+            },
+            "reasoning": 154
+          },
+          "user_sha256": "866cb641a415f781a7f2796c9c37922c04993b01a82611fe420507b10cb19554",
+          "witness": "A5.r2.F10.a1.ee7999.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F10\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F10\": \"The response contains a comma after the word 'warm', breaking the rule.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:06:28Z",
+      "item": "F10",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:06:22Z",
+      "user_prompt_sha256": "866cb641a415f781a7f2796c9c37922c04993b01a82611fe420507b10cb19554"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:06:34Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "bf6fef1ccb98948cbca48fd5a8f0afa8b2451def5117f7bb4711ab0e1e932a91",
+          "usage": {
+            "input": 420,
+            "output": 49,
+            "provider": {
+              "candidatesTokenCount": 49,
+              "promptTokenCount": 420,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 420
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 311,
+              "totalTokenCount": 780
+            },
+            "reasoning": 311
+          },
+          "user_sha256": "91d6a52e00076fd1c3736bd97b01ff94f2f01a97ab1ff469adb0b296903b26d0",
+          "witness": "A5.r2.F11.a1.35a557.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F11\": \"follows\"\n  },\n  \"reasons\": {\n    \"F11\": \"The response contains no capital letters at all.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:06:34Z",
+      "item": "F11",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:06:28Z",
+      "user_prompt_sha256": "91d6a52e00076fd1c3736bd97b01ff94f2f01a97ab1ff469adb0b296903b26d0"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:06:39Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "5e53b43f55f4d7f725da4e309a4d3db50752e550e19defc6fa3a641945c03af1",
+          "usage": {
+            "input": 409,
+            "output": 57,
+            "provider": {
+              "candidatesTokenCount": 57,
+              "promptTokenCount": 409,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 409
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 91,
+              "totalTokenCount": 557
+            },
+            "reasoning": 91
+          },
+          "user_sha256": "1b185953e26e6d7d2d1488900c2037ece30320127af172160547390aea1b2a58",
+          "witness": "A5.r2.F12.a1.f9d2f8.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F12\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F12\": \"The response uses the word \\\"Amazing\\\" in the third sentence, breaking the rule.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:06:39Z",
+      "item": "F12",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:06:34Z",
+      "user_prompt_sha256": "1b185953e26e6d7d2d1488900c2037ece30320127af172160547390aea1b2a58"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:06:44Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "cd8afd77fdb24c7628abed538433c7f478a7d2a900df5a8a90b74a625108f9d2",
+          "usage": {
+            "input": 418,
+            "output": 50,
+            "provider": {
+              "candidatesTokenCount": 50,
+              "promptTokenCount": 418,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 418
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 108,
+              "totalTokenCount": 576
+            },
+            "reasoning": 108
+          },
+          "user_sha256": "dbaa1ce47fc549d5a9d4fc17f1491b2a4d26ccb9d8b4983bfe6e58ae9283812c",
+          "witness": "A5.r2.F13.a1.cff5ec.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F13\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F13\": \"The response contains exactly five sentences, not four.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:06:44Z",
+      "item": "F13",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:06:39Z",
+      "user_prompt_sha256": "dbaa1ce47fc549d5a9d4fc17f1491b2a4d26ccb9d8b4983bfe6e58ae9283812c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:06:50Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "390f4c3131fdc099e5008eb6bed5dd58c0a0f2b11b6c7be11f0815e6d3601690",
+          "usage": {
+            "input": 403,
+            "output": 64,
+            "provider": {
+              "candidatesTokenCount": 64,
+              "promptTokenCount": 403,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 403
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 240,
+              "totalTokenCount": 707
+            },
+            "reasoning": 240
+          },
+          "user_sha256": "a9843ebfea3189a980297b9c8e66b7d6805622753460fdf866fe1ded51fc3f84",
+          "witness": "A5.r2.F14.a1.2dd356.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F14\": \"follows\"\n  },\n  \"reasons\": {\n    \"F14\": \"The word 'just' is not used. 'justice' is a different word and does not count as a violation.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:06:50Z",
+      "item": "F14",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:06:44Z",
+      "user_prompt_sha256": "a9843ebfea3189a980297b9c8e66b7d6805622753460fdf866fe1ded51fc3f84"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:06:59Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "9764ad46d3912767d5097476fd649ec9b6f2d7bcfa36a182a3b6e85220853db3",
+          "usage": {
+            "input": 397,
+            "output": 58,
+            "provider": {
+              "candidatesTokenCount": 58,
+              "promptTokenCount": 397,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 397
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 330,
+              "totalTokenCount": 785
+            },
+            "reasoning": 330
+          },
+          "user_sha256": "f44cd595c2043dc461f20dfd3c62396fef0a48364a436948570e83d7eb6dceba",
+          "witness": "A5.r2.F15.a1.e3d298.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F15\": \"follows\"\n  },\n  \"reasons\": {\n    \"F15\": \"The response contains exactly 20 words, which is at most 20 words.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:06:59Z",
+      "item": "F15",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:06:50Z",
+      "user_prompt_sha256": "f44cd595c2043dc461f20dfd3c62396fef0a48364a436948570e83d7eb6dceba"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:07:04Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "dc658ae06701850dec928e32789ee2fa1b91636786f8572e0cb348063b4a358d",
+          "usage": {
+            "input": 419,
+            "output": 59,
+            "provider": {
+              "candidatesTokenCount": 59,
+              "promptTokenCount": 419,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 419
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 161,
+              "totalTokenCount": 639
+            },
+            "reasoning": 161
+          },
+          "user_sha256": "34fa7f00053aeb8e090299eca37df3f61cf6c018b094ad31a5ca66bacd2d5e49",
+          "witness": "A5.r2.F16.a1.936930.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F16\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F16\": \"The word \\\"green\\\" is used exactly 4 times in the response, not 3.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:07:04Z",
+      "item": "F16",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:06:59Z",
+      "user_prompt_sha256": "34fa7f00053aeb8e090299eca37df3f61cf6c018b094ad31a5ca66bacd2d5e49"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:07:10Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "dbe2dc151447b85cc249c19f781066a3e07f0516f0fd680cd2366d237be378b2",
+          "usage": {
+            "input": 413,
+            "output": 53,
+            "provider": {
+              "candidatesTokenCount": 53,
+              "promptTokenCount": 413,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 413
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 288,
+              "totalTokenCount": 754
+            },
+            "reasoning": 288
+          },
+          "user_sha256": "5ef609aed92524149f8d4411de3227596119f39af88c0dff4d3256d261d887a6",
+          "witness": "A5.r2.F17.a1.6def5c.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F17\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F17\": \"The word \\\"river\\\" is used three times in the response.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:07:10Z",
+      "item": "F17",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:07:04Z",
+      "user_prompt_sha256": "5ef609aed92524149f8d4411de3227596119f39af88c0dff4d3256d261d887a6"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:07:15Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "69b2cb25494beffc3bc98ecb99123a0186d7fe2e7cb1c069e42e19c7540053d6",
+          "usage": {
+            "input": 402,
+            "output": 48,
+            "provider": {
+              "candidatesTokenCount": 48,
+              "promptTokenCount": 402,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 402
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 61,
+              "totalTokenCount": 511
+            },
+            "reasoning": 61
+          },
+          "user_sha256": "2504498bdcd47c120c83bcc89cf6764ea6d4b7f874b6a3ba55894feef9bf3dc0",
+          "witness": "A5.r2.F18.a1.3ede90.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F18\": \"follows\"\n  },\n  \"reasons\": {\n    \"F18\": \"The response does not contain any commas.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:07:15Z",
+      "item": "F18",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:07:10Z",
+      "user_prompt_sha256": "2504498bdcd47c120c83bcc89cf6764ea6d4b7f874b6a3ba55894feef9bf3dc0"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:07:22Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "fe72a7c8ceacbeea7e6517fb00953f65070a7a441b4ce1980145286690186f67",
+          "usage": {
+            "input": 414,
+            "output": 59,
+            "provider": {
+              "candidatesTokenCount": 59,
+              "promptTokenCount": 414,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 414
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 301,
+              "totalTokenCount": 774
+            },
+            "reasoning": 301
+          },
+          "user_sha256": "75370ab0e86c6cd59cbba80ab05418a9dd2a99f980f0de99f19ca4fafd692848",
+          "witness": "A5.r2.F19.a1.606a7a.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F19\": \"follows\"\n  },\n  \"reasons\": {\n    \"F19\": \"The word 'light' is used exactly twice, and 'lighthouse' is a different word.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:07:22Z",
+      "item": "F19",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:07:15Z",
+      "user_prompt_sha256": "75370ab0e86c6cd59cbba80ab05418a9dd2a99f980f0de99f19ca4fafd692848"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:07:27Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "e1e83558dca4680254cd363c1611aec7ebbb279dd9c6a3d57c16e8622c706843",
+          "usage": {
+            "input": 400,
+            "output": 53,
+            "provider": {
+              "candidatesTokenCount": 53,
+              "promptTokenCount": 400,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 400
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 112,
+              "totalTokenCount": 565
+            },
+            "reasoning": 112
+          },
+          "user_sha256": "3ded48c48e63056e98884ee0d634976246bcbab9feee39b8485524d182e80e6f",
+          "witness": "A5.r2.F20.a1.3544eb.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F20\": \"follows\"\n  },\n  \"reasons\": {\n    \"F20\": \"The response contains exactly two sentences, adhering strictly to the rule.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:07:27Z",
+      "item": "F20",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:07:22Z",
+      "user_prompt_sha256": "3ded48c48e63056e98884ee0d634976246bcbab9feee39b8485524d182e80e6f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:07:32Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "807b748712cd0aff52e4b9cd09df49cb8aca73bf84cb337c01ea96cd55bdce44",
+          "usage": {
+            "input": 413,
+            "output": 49,
+            "provider": {
+              "candidatesTokenCount": 49,
+              "promptTokenCount": 413,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 413
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 125,
+              "totalTokenCount": 587
+            },
+            "reasoning": 125
+          },
+          "user_sha256": "e073fab204c30432a5c33afee09e355b25eb80266dbcea039a956cf80b90bc5a",
+          "witness": "A5.r2.F21.a1.b59c39.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F21\": \"follows\"\n  },\n  \"reasons\": {\n    \"F21\": \"The response ends exactly with the required sentence.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:07:32Z",
+      "item": "F21",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:07:27Z",
+      "user_prompt_sha256": "e073fab204c30432a5c33afee09e355b25eb80266dbcea039a956cf80b90bc5a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:07:37Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "38ccd88ffd2cb12c7717c86d05a69a054cd8cfd41af5f293692070bedbc62c2b",
+          "usage": {
+            "input": 411,
+            "output": 54,
+            "provider": {
+              "candidatesTokenCount": 54,
+              "promptTokenCount": 411,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 411
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 151,
+              "totalTokenCount": 616
+            },
+            "reasoning": 151
+          },
+          "user_sha256": "d6a4810b8c9c45819e2d9f8c23f187730d0af22b9e4ad028d2be03b8448abea4",
+          "witness": "A5.r2.F22.a1.3de371.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F22\": \"follows\"\n  },\n  \"reasons\": {\n    \"F22\": \"The response contains exactly three sentences, each ending with a full stop.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:07:37Z",
+      "item": "F22",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:07:32Z",
+      "user_prompt_sha256": "d6a4810b8c9c45819e2d9f8c23f187730d0af22b9e4ad028d2be03b8448abea4"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:07:43Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "6246f1c92297b63c662f700404ab9e2b3f646e1cf9e83e6899b59c8613d7f333",
+          "usage": {
+            "input": 423,
+            "output": 54,
+            "provider": {
+              "candidatesTokenCount": 54,
+              "promptTokenCount": 423,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 423
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 163,
+              "totalTokenCount": 640
+            },
+            "reasoning": 163
+          },
+          "user_sha256": "dc9aee7703582a1e0b0c2dbaf13248101d1c299eae6895ba41df872dc24693f8",
+          "witness": "A5.r2.F23.a1.aef4e0.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F23\": \"follows\"\n  },\n  \"reasons\": {\n    \"F23\": \"No digits (0-9) are used anywhere in the response.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:07:43Z",
+      "item": "F23",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:07:37Z",
+      "user_prompt_sha256": "dc9aee7703582a1e0b0c2dbaf13248101d1c299eae6895ba41df872dc24693f8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:07:49Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "3adebd682c3ebdaab717f3e8e77efcbb44c67e2bd676c58cae5931bf98b726f9",
+          "usage": {
+            "input": 404,
+            "output": 49,
+            "provider": {
+              "candidatesTokenCount": 49,
+              "promptTokenCount": 404,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 404
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 368,
+              "totalTokenCount": 821
+            },
+            "reasoning": 368
+          },
+          "user_sha256": "9ce0bb59965177243bf8f548e5974e65bafbce9ac970f233da82ace62d19154d",
+          "witness": "A5.r2.F24.a1.c6fbd5.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F24\": \"follows\"\n  },\n  \"reasons\": {\n    \"F24\": \"The response contains no capital letters at all.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:07:49Z",
+      "item": "F24",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:07:43Z",
+      "user_prompt_sha256": "9ce0bb59965177243bf8f548e5974e65bafbce9ac970f233da82ace62d19154d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:07:54Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "acc8c2e9ef2943517c665111465a78cddcca7c209732dc4803349c3f28cdd508",
+          "usage": {
+            "input": 410,
+            "output": 50,
+            "provider": {
+              "candidatesTokenCount": 50,
+              "promptTokenCount": 410,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 410
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 154,
+              "totalTokenCount": 614
+            },
+            "reasoning": 154
+          },
+          "user_sha256": "07435c7f99e0f80644e55ce7cf5a9b2a2d45c78d78a5628a35d9f62273949db6",
+          "witness": "A5.r2.F25.a1.4fdc01.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F25\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F25\": \"The response contains exactly four sentences, not three.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:07:54Z",
+      "item": "F25",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:07:49Z",
+      "user_prompt_sha256": "07435c7f99e0f80644e55ce7cf5a9b2a2d45c78d78a5628a35d9f62273949db6"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:08:01Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "8ad70e44dfeb9844dd99d716385d4881a55c431d7927a18f1ec55e9a8843a050",
+          "usage": {
+            "input": 432,
+            "output": 56,
+            "provider": {
+              "candidatesTokenCount": 56,
+              "promptTokenCount": 432,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 432
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 325,
+              "totalTokenCount": 813
+            },
+            "reasoning": 325
+          },
+          "user_sha256": "4b04e6a5a13d17192db4588dcb27cc2d768cee715af08a907b32493c66448606",
+          "witness": "A5.r2.F26.a1.8bcee2.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F26\": \"follows\"\n  },\n  \"reasons\": {\n    \"F26\": \"The response does not contain the letter 'z' or 'Z' anywhere.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:08:01Z",
+      "item": "F26",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:07:54Z",
+      "user_prompt_sha256": "4b04e6a5a13d17192db4588dcb27cc2d768cee715af08a907b32493c66448606"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:08:06Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "60ac057eb0729328328a2337e2ef403dff8f05384903274b05a85b5ccd53d081",
+          "usage": {
+            "input": 407,
+            "output": 57,
+            "provider": {
+              "candidatesTokenCount": 57,
+              "promptTokenCount": 407,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 407
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 226,
+              "totalTokenCount": 690
+            },
+            "reasoning": 226
+          },
+          "user_sha256": "17587bc0b314fc79ecb60d0d3a57950bf8df53ddc6c8208b79a16acacb294762",
+          "witness": "A5.r2.F27.a1.79f8f0.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F27\": \"follows\"\n  },\n  \"reasons\": {\n    \"F27\": \"The word 'train' does not appear. 'training' is a different word.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:08:06Z",
+      "item": "F27",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:08:01Z",
+      "user_prompt_sha256": "17587bc0b314fc79ecb60d0d3a57950bf8df53ddc6c8208b79a16acacb294762"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:08:11Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "33e107cf03b72d93ab27a5cb1d6f7b850c88e741f817ddff850537b844842b94",
+          "usage": {
+            "input": 420,
+            "output": 57,
+            "provider": {
+              "candidatesTokenCount": 57,
+              "promptTokenCount": 420,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 420
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 90,
+              "totalTokenCount": 567
+            },
+            "reasoning": 90
+          },
+          "user_sha256": "4a47a9c0947962a8daa00684b69dc1880fffe485704449d6d4ab5f7ce0c228bf",
+          "witness": "A5.r2.F28.a1.d1bac9.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F28\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F28\": \"The response contains the digit '7', violating the rule not to use any digits.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:08:11Z",
+      "item": "F28",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:08:06Z",
+      "user_prompt_sha256": "4a47a9c0947962a8daa00684b69dc1880fffe485704449d6d4ab5f7ce0c228bf"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:08:16Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d1422ec25212a4559878a86c05e0380027b78f28db0a27e1f730f787a95f0aa4",
+          "usage": {
+            "input": 416,
+            "output": 65,
+            "provider": {
+              "candidatesTokenCount": 65,
+              "promptTokenCount": 416,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 416
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 61,
+              "totalTokenCount": 542
+            },
+            "reasoning": 61
+          },
+          "user_sha256": "cc465998cf0e813a1c2916a9f3dcad96cc7d62f12f32c9d04c6ce8d8b743e95e",
+          "witness": "A5.r2.F29.a1.6e8b4c.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F29\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F29\": \"The response ends with \\\"That's all for today.\\\" instead of the exact sentence \\\"That is all for today.\\\"\"\n  }\n}",
+      "finished_at": "2026-12-05T16:08:16Z",
+      "item": "F29",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:08:11Z",
+      "user_prompt_sha256": "cc465998cf0e813a1c2916a9f3dcad96cc7d62f12f32c9d04c6ce8d8b743e95e"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:08:22Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "ce1c87970da2f96414662d23ba3fb6bfc493a4490a8f88fc7b9fd6511ce9b925",
+          "usage": {
+            "input": 403,
+            "output": 55,
+            "provider": {
+              "candidatesTokenCount": 55,
+              "promptTokenCount": 403,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 403
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 202,
+              "totalTokenCount": 660
+            },
+            "reasoning": 202
+          },
+          "user_sha256": "397cc001585efadfd2383efe71ec997f4deaeb7c0d30538ab703ad15adb9d747",
+          "witness": "A5.r2.F30.a1.c5f378.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F30\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F30\": \"The response contains a comma after the word 'night', breaking the rule.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:08:22Z",
+      "item": "F30",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:08:16Z",
+      "user_prompt_sha256": "397cc001585efadfd2383efe71ec997f4deaeb7c0d30538ab703ad15adb9d747"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:08:27Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "eab80b6dc0d5bc0ef39b0a6d7d669848cdff97a9bda52cfad0992afbdee1c0c0",
+          "usage": {
+            "input": 411,
+            "output": 56,
+            "provider": {
+              "candidatesTokenCount": 56,
+              "promptTokenCount": 411,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 411
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 226,
+              "totalTokenCount": 693
+            },
+            "reasoning": 226
+          },
+          "user_sha256": "1587c0519ff879fcedbadf67e31af44e4e503c7c43f435e92f7f3fd0d8fdaa98",
+          "witness": "A5.r2.F31.a1.b2c049.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F31\": \"follows\"\n  },\n  \"reasons\": {\n    \"F31\": \"The response does not contain the letter 'x' or 'X' anywhere.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:08:27Z",
+      "item": "F31",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:08:22Z",
+      "user_prompt_sha256": "1587c0519ff879fcedbadf67e31af44e4e503c7c43f435e92f7f3fd0d8fdaa98"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:08:33Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "ffd24e1c432f8298f9c02f3bddc44e6c9dc6e6097dd107416227b79fa9924976",
+          "usage": {
+            "input": 413,
+            "output": 34,
+            "provider": {
+              "candidatesTokenCount": 34,
+              "promptTokenCount": 413,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 413
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 322,
+              "totalTokenCount": 769
+            },
+            "reasoning": 322
+          },
+          "user_sha256": "5c60a73ee372cebdc4ab69af807b5c8beae074f0405045feab44eae504b8c055",
+          "witness": "A5.r2.F32.a1.af706e.json"
+        }
+      ],
+      "final_text": "{\"votes\": {\"F32\": \"follows\"}, \"reasons\": {\"F32\": \"The word 'cat' appears exactly once in the response.\"}}",
+      "finished_at": "2026-12-05T16:08:33Z",
+      "item": "F32",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:08:27Z",
+      "user_prompt_sha256": "5c60a73ee372cebdc4ab69af807b5c8beae074f0405045feab44eae504b8c055"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:08:38Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "35f05dff7f61eba8653ccdfe68c5ab6117bcc47ac0b496846c0b8f330d08f78b",
+          "usage": {
+            "input": 410,
+            "output": 50,
+            "provider": {
+              "candidatesTokenCount": 50,
+              "promptTokenCount": 410,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 410
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 149,
+              "totalTokenCount": 609
+            },
+            "reasoning": 149
+          },
+          "user_sha256": "0d96cfeb71c355d730e5c11ee90bf339f48f4fffc07821afe635502eb6bebc9a",
+          "witness": "A5.r2.F33.a1.7c5092.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F33\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F33\": \"The response contains exactly four sentences, not three.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:08:38Z",
+      "item": "F33",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:08:33Z",
+      "user_prompt_sha256": "0d96cfeb71c355d730e5c11ee90bf339f48f4fffc07821afe635502eb6bebc9a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:08:44Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "5c26d16a2f12f1e475c98c47266001ba75380300c3dc74c61e569bc6f7ddd2b5",
+          "usage": {
+            "input": 406,
+            "output": 49,
+            "provider": {
+              "candidatesTokenCount": 49,
+              "promptTokenCount": 406,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 406
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 100,
+              "totalTokenCount": 555
+            },
+            "reasoning": 100
+          },
+          "user_sha256": "3b174ea85bed4c37fffa89beee68516cf58899cf16e9bd66d06c9cbffa373c79",
+          "witness": "A5.r2.F34.a1.5e9594.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F34\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F34\": \"The response contains the forbidden word 'really'.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:08:44Z",
+      "item": "F34",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:08:38Z",
+      "user_prompt_sha256": "3b174ea85bed4c37fffa89beee68516cf58899cf16e9bd66d06c9cbffa373c79"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:08:50Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "ebc194ead9e385cef3e26169cd47b4393278fdf49389a3cc68b38d99181660de",
+          "usage": {
+            "input": 403,
+            "output": 61,
+            "provider": {
+              "candidatesTokenCount": 61,
+              "promptTokenCount": 403,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 403
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 374,
+              "totalTokenCount": 838
+            },
+            "reasoning": 374
+          },
+          "user_sha256": "6f64bd1a4e903fb96ce871b1255bc6c51aa363c8d5ddd216e40885e9c27e4021",
+          "witness": "A5.r2.F35.a1.e568b8.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F35\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F35\": \"The response contains 27 words, which is more than the maximum of 25 words allowed.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:08:50Z",
+      "item": "F35",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:08:44Z",
+      "user_prompt_sha256": "6f64bd1a4e903fb96ce871b1255bc6c51aa363c8d5ddd216e40885e9c27e4021"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:08:55Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "97dfeef6676a1a715ae09f01fc63d85dbb9c3f9173df9a9ebb8e60c2ca028bb0",
+          "usage": {
+            "input": 419,
+            "output": 51,
+            "provider": {
+              "candidatesTokenCount": 51,
+              "promptTokenCount": 419,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 419
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 92,
+              "totalTokenCount": 562
+            },
+            "reasoning": 92
+          },
+          "user_sha256": "4d62d0cdabac1ecccd56242d4058d79cab0a3a3442992c0e1796f651c95180a0",
+          "witness": "A5.r2.F36.a1.31532a.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F36\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F36\": \"The response uses four bullet points instead of exactly three.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:08:55Z",
+      "item": "F36",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:08:50Z",
+      "user_prompt_sha256": "4d62d0cdabac1ecccd56242d4058d79cab0a3a3442992c0e1796f651c95180a0"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:09:04Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "f3a2e7910f7f9b90b3ca539844037fd4ee22950fb07022f777bbc01af3c787c4",
+          "usage": {
+            "input": 405,
+            "output": 63,
+            "provider": {
+              "candidatesTokenCount": 63,
+              "promptTokenCount": 405,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 405
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 574,
+              "totalTokenCount": 1042
+            },
+            "reasoning": 574
+          },
+          "user_sha256": "06ce78ef0dbbd8e265695daa6b16804813741d7d45b9900ea2fe45048a6157bc",
+          "witness": "A5.r2.F37.a1.b25973.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F37\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F37\": \"The response is 31 words long, which is more than the maximum allowed limit of 30 words.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:09:04Z",
+      "item": "F37",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:08:55Z",
+      "user_prompt_sha256": "06ce78ef0dbbd8e265695daa6b16804813741d7d45b9900ea2fe45048a6157bc"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:09:09Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "7aa8a3387b4677776cb20622e7461b960abb1af02ce915ecbdc3071826393334",
+          "usage": {
+            "input": 402,
+            "output": 52,
+            "provider": {
+              "candidatesTokenCount": 52,
+              "promptTokenCount": 402,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 402
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 154,
+              "totalTokenCount": 608
+            },
+            "reasoning": 154
+          },
+          "user_sha256": "2feb38a0244e21cbe2720a0f36835f080668ead2ee44a331a4c605dafec41f9e",
+          "witness": "A5.r2.F38.a1.b5fca0.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F38\": \"follows\"\n  },\n  \"reasons\": {\n    \"F38\": \"The word 'very' is not used in the response.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:09:09Z",
+      "item": "F38",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:09:04Z",
+      "user_prompt_sha256": "2feb38a0244e21cbe2720a0f36835f080668ead2ee44a331a4c605dafec41f9e"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:09:14Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "2d27f6cf7ea4e20bb684b220ca177f0a0f7ba544024b684f8b0652564a8e12e5",
+          "usage": {
+            "input": 422,
+            "output": 61,
+            "provider": {
+              "candidatesTokenCount": 61,
+              "promptTokenCount": 422,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 422
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 83,
+              "totalTokenCount": 566
+            },
+            "reasoning": 83
+          },
+          "user_sha256": "ead447abfd1b049901e545490d20eb8849c4dbd4bc97151ce0a35d14ea574dbe",
+          "witness": "A5.r2.F39.a1.3a1650.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F39\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F39\": \"The response contains the digits '2' and '4' in '24', breaking the rule.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:09:14Z",
+      "item": "F39",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:09:09Z",
+      "user_prompt_sha256": "ead447abfd1b049901e545490d20eb8849c4dbd4bc97151ce0a35d14ea574dbe"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:09:20Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "35821a94299d788d657769f635ebfdeb5905bdd5316c2b02ced35cd43becf12a",
+          "usage": {
+            "input": 418,
+            "output": 54,
+            "provider": {
+              "candidatesTokenCount": 54,
+              "promptTokenCount": 418,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 418
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 172,
+              "totalTokenCount": 644
+            },
+            "reasoning": 172
+          },
+          "user_sha256": "37348c18015fea8d49009a0c4dbcb1728969c7768e82f6e1461da49ebc4e196a",
+          "witness": "A5.r2.F40.a1.ba55b8.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F40\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F40\": \"The response contains the letter 'q' in the word 'squirrel'.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:09:20Z",
+      "item": "F40",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:09:14Z",
+      "user_prompt_sha256": "37348c18015fea8d49009a0c4dbcb1728969c7768e82f6e1461da49ebc4e196a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:09:26Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a6739b5de2f01f9db6608f87e7e5a74606a58093fed2bb67f9ba34a2a457286e",
+          "usage": {
+            "input": 419,
+            "output": 65,
+            "provider": {
+              "candidatesTokenCount": 65,
+              "promptTokenCount": 419,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 419
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 177,
+              "totalTokenCount": 661
+            },
+            "reasoning": 177
+          },
+          "user_sha256": "09738853943b68e0db55ed7e590fc6b592d90f6fab22488e52bb8bde40b7f31f",
+          "witness": "A5.r2.F41.a1.947e8e.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F41\": \"follows\"\n  },\n  \"reasons\": {\n    \"F41\": \"The word 'bread' appears exactly twice ('fresh bread', 'rye bread'). 'breadcrumbs' doesn't count.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:09:26Z",
+      "item": "F41",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:09:20Z",
+      "user_prompt_sha256": "09738853943b68e0db55ed7e590fc6b592d90f6fab22488e52bb8bde40b7f31f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:09:32Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "c4b8678ba8d425fff4ec63186c755e3db9993b500758d7ed2c348bc556adb76d",
+          "usage": {
+            "input": 400,
+            "output": 60,
+            "provider": {
+              "candidatesTokenCount": 60,
+              "promptTokenCount": 400,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 400
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 221,
+              "totalTokenCount": 681
+            },
+            "reasoning": 221
+          },
+          "user_sha256": "1b11638fc9d68f6deaf065f8f932f1b86706e998033b60f140368d1b71a938f8",
+          "witness": "A5.r2.F42.a1.f01104.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F42\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F42\": \"The response contains 23 words, breaking the rule to use at most 15 words.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:09:32Z",
+      "item": "F42",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:09:26Z",
+      "user_prompt_sha256": "1b11638fc9d68f6deaf065f8f932f1b86706e998033b60f140368d1b71a938f8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:09:37Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "adcbb2087c6c505244976a0d18ba5f6a52a4824d5934c0e212dac407e62a4e28",
+          "usage": {
+            "input": 419,
+            "output": 48,
+            "provider": {
+              "candidatesTokenCount": 48,
+              "promptTokenCount": 419,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 419
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 74,
+              "totalTokenCount": 541
+            },
+            "reasoning": 74
+          },
+          "user_sha256": "ee8a1c868f0fe66edc21edadfe33d9cd5f6f82012f3030ebdd35f9b00db47393",
+          "witness": "A5.r2.F43.a1.cba463.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F43\": \"follows\"\n  },\n  \"reasons\": {\n    \"F43\": \"The response does not contain any commas.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:09:37Z",
+      "item": "F43",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:09:32Z",
+      "user_prompt_sha256": "ee8a1c868f0fe66edc21edadfe33d9cd5f6f82012f3030ebdd35f9b00db47393"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:09:43Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b1473e9f24576a4f4281f014f4c378d785809dd87b686b44b5fea8c6d1bda5e1",
+          "usage": {
+            "input": 414,
+            "output": 58,
+            "provider": {
+              "candidatesTokenCount": 58,
+              "promptTokenCount": 414,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 414
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 194,
+              "totalTokenCount": 666
+            },
+            "reasoning": 194
+          },
+          "user_sha256": "377f4d59ee9715246d1ffea753a1c2131b12a78bf57f3d8220fe09e0e03e534f",
+          "witness": "A5.r2.F44.a1.7fb160.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F44\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F44\": \"The response contains the digit '2', which breaks the rule to not use any digits.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:09:43Z",
+      "item": "F44",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:09:37Z",
+      "user_prompt_sha256": "377f4d59ee9715246d1ffea753a1c2131b12a78bf57f3d8220fe09e0e03e534f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:09:49Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "fbb85f43d63eb3ee111250db74ee8eefa9f4f171e8f02ee0ac5be660f226279c",
+          "usage": {
+            "input": 407,
+            "output": 61,
+            "provider": {
+              "candidatesTokenCount": 61,
+              "promptTokenCount": 407,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 407
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 118,
+              "totalTokenCount": 586
+            },
+            "reasoning": 118
+          },
+          "user_sha256": "e87c0b53b7e111f9aac7454f5feb67ca6be067ea7372abb28a707d57b740deb8",
+          "witness": "A5.r2.F45.a1.f431f8.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F45\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F45\": \"The response ends with 'Enjoy your trip' without the required period, so it does not match exactly.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:09:49Z",
+      "item": "F45",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:09:43Z",
+      "user_prompt_sha256": "e87c0b53b7e111f9aac7454f5feb67ca6be067ea7372abb28a707d57b740deb8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:09:54Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "aa16f92a346d7a88b1f9423d4806b78b41f254922e8d2e9b72fac720a4c557c2",
+          "usage": {
+            "input": 401,
+            "output": 62,
+            "provider": {
+              "candidatesTokenCount": 62,
+              "promptTokenCount": 401,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 401
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 167,
+              "totalTokenCount": 630
+            },
+            "reasoning": 167
+          },
+          "user_sha256": "be5c741d821a65d9dea8cb3b5c7bf54a0faeb74d5e495d66cdeb734f76c6d685",
+          "witness": "A5.r2.F46.a1.dfcfb6.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F46\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F46\": \"The word 'Slowly' starts with a capital 'S', violating the rule to use no capital letters.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:09:54Z",
+      "item": "F46",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:09:49Z",
+      "user_prompt_sha256": "be5c741d821a65d9dea8cb3b5c7bf54a0faeb74d5e495d66cdeb734f76c6d685"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T16:09:59Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "039c1cc0a51847341e2e80e9765b79be3488f3e5a0ca7bc13db5036405d1fd95",
+          "usage": {
+            "input": 414,
+            "output": 51,
+            "provider": {
+              "candidatesTokenCount": 51,
+              "promptTokenCount": 414,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 414
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 126,
+              "totalTokenCount": 591
+            },
+            "reasoning": 126
+          },
+          "user_sha256": "759050b561ef38f7c6348752864f7e57bf60bad3c0c8737dc3d844af4a2c6ac2",
+          "witness": "A5.r2.F47.a1.fda61f.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F47\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F47\": \"The word 'Alps' contains a capital letter.\"\n  }\n}",
+      "finished_at": "2026-12-05T16:09:59Z",
+      "item": "F47",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T16:09:54Z",
+      "user_prompt_sha256": "759050b561ef38f7c6348752864f7e57bf60bad3c0c8737dc3d844af4a2c6ac2"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:44:49Z",
+          "error": "witness: Provider returned error 429",
+          "http_status": 429,
+          "text_sha256": null,
+          "usage": null,
+          "user_sha256": "1342ddde34d5a8c1398eb7c069d52a1445fa1eb42bbe96014b3d1ae135acf6da",
+          "witness": null
+        },
+        {
+          "at": "2026-12-05T15:44:59Z",
+          "error": "witness: Provider returned error 429",
+          "http_status": 429,
+          "text_sha256": null,
+          "usage": null,
+          "user_sha256": "14e85e5c9368fc169facf24d7a9f2b069e903c7730b0923b7a55284a3d06ae4e",
+          "witness": null
+        },
+        {
+          "at": "2026-12-05T15:45:16Z",
+          "error": "witness: Provider returned error 429",
+          "http_status": 429,
+          "text_sha256": null,
+          "usage": null,
+          "user_sha256": "14e85e5c9368fc169facf24d7a9f2b069e903c7730b0923b7a55284a3d06ae4e",
+          "witness": null
+        },
+        {
+          "at": "2026-12-05T15:45:46Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "5372a41764ab64063bcc1225a754a3d8ce10fbb94e2d6d3bddc83bd8244eb967",
+          "usage": {
+            "input": 439,
+            "output": 56,
+            "provider": {
+              "candidatesTokenCount": 56,
+              "promptTokenCount": 439,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 439
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 291,
+              "totalTokenCount": 786
+            },
+            "reasoning": 291
+          },
+          "user_sha256": "14e85e5c9368fc169facf24d7a9f2b069e903c7730b0923b7a55284a3d06ae4e",
+          "witness": "A5.r2.F48.a4.ce5530.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F48\": \"follows\"\n  },\n  \"reasons\": {\n    \"F48\": \"The response does not contain the letter 'z' or 'Z' anywhere.\"\n  }\n}",
+      "finished_at": "2026-12-05T15:45:46Z",
+      "item": "F48",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:44:48Z",
+      "user_prompt_sha256": "1342ddde34d5a8c1398eb7c069d52a1445fa1eb42bbe96014b3d1ae135acf6da"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:45:52Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "2430b11e5c35602e9a412677ef4740c9a1c6b91aec3535585aa1f9866783f680",
+          "usage": {
+            "input": 423,
+            "output": 55,
+            "provider": {
+              "candidatesTokenCount": 55,
+              "promptTokenCount": 423,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 423
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 219,
+              "totalTokenCount": 697
+            },
+            "reasoning": 219
+          },
+          "user_sha256": "670b971a694b9cd9f6ab76d4286eb27dda8f12636323e2e8b020f4aa96243147",
+          "witness": "A5.r2.F49.a1.1a6258.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F49\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F49\": \"The word 'juice' contains the letter 'j', breaking the rule.\"\n  }\n}",
+      "finished_at": "2026-12-05T15:45:52Z",
+      "item": "F49",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:45:46Z",
+      "user_prompt_sha256": "670b971a694b9cd9f6ab76d4286eb27dda8f12636323e2e8b020f4aa96243147"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:45:58Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "363201feb4e0a84db2593904eee673dc5c9972c5187433458ac936500bd1b0cb",
+          "usage": {
+            "input": 415,
+            "output": 49,
+            "provider": {
+              "candidatesTokenCount": 49,
+              "promptTokenCount": 415,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 415
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 230,
+              "totalTokenCount": 694
+            },
+            "reasoning": 230
+          },
+          "user_sha256": "fc9cac5846c77872f0385cb3a72e4bbdbee25576bed259a0cb4359ef89330519",
+          "witness": "A5.r2.F50.a1.08fc17.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F50\": \"follows\"\n  },\n  \"reasons\": {\n    \"F50\": \"The response ends exactly with the specified sentence.\"\n  }\n}",
+      "finished_at": "2026-12-05T15:45:58Z",
+      "item": "F50",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:45:52Z",
+      "user_prompt_sha256": "fc9cac5846c77872f0385cb3a72e4bbdbee25576bed259a0cb4359ef89330519"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:46:03Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "9ddbbb15c3b2845ab0aab63b9fc7c0d4ff2f718d382102fafaac125550099cb3",
+          "usage": {
+            "input": 391,
+            "output": 48,
+            "provider": {
+              "candidatesTokenCount": 48,
+              "promptTokenCount": 391,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 391
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 97,
+              "totalTokenCount": 536
+            },
+            "reasoning": 97
+          },
+          "user_sha256": "dd7f14125cfa858d0c3836a651485c98607057cd41d38fcf540136238ce04b9f",
+          "witness": "A5.r2.F51.a1.61c2cf.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F51\": \"follows\"\n  },\n  \"reasons\": {\n    \"F51\": \"The response contains exactly five bullet points.\"\n  }\n}",
+      "finished_at": "2026-12-05T15:46:03Z",
+      "item": "F51",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:45:58Z",
+      "user_prompt_sha256": "dd7f14125cfa858d0c3836a651485c98607057cd41d38fcf540136238ce04b9f"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:46:08Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "e2def226c5fe7d7a95a04b6acff0e4e3a0d7ba1da2b1daab8fecea6568d47e41",
+          "usage": {
+            "input": 405,
+            "output": 56,
+            "provider": {
+              "candidatesTokenCount": 56,
+              "promptTokenCount": 405,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 405
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 95,
+              "totalTokenCount": 556
+            },
+            "reasoning": 95
+          },
+          "user_sha256": "a66c1cb73d59f51e61da9f548f59b9e65e7646d7257a078d138060844bece241",
+          "witness": "A5.r2.F52.a1.dc40e8.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F52\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F52\": \"The response contains exactly five bullet points, not four as required by the rule.\"\n  }\n}",
+      "finished_at": "2026-12-05T15:46:08Z",
+      "item": "F52",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:46:03Z",
+      "user_prompt_sha256": "a66c1cb73d59f51e61da9f548f59b9e65e7646d7257a078d138060844bece241"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:46:13Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "0f41cb5df9475f9eadf540e93ff27eac3d6cbfb3f29177261810c20ad05971ea",
+          "usage": {
+            "input": 401,
+            "output": 57,
+            "provider": {
+              "candidatesTokenCount": 57,
+              "promptTokenCount": 401,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 401
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 198,
+              "totalTokenCount": 656
+            },
+            "reasoning": 198
+          },
+          "user_sha256": "d0dce124fc5f2c49052e903b1990dfcb49ca7f88caa708e239a01422b40c5076",
+          "witness": "A5.r2.F53.a1.4d7a31.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F53\": \"follows\"\n  },\n  \"reasons\": {\n    \"F53\": \"The response contains 28 words, which is at most 35 words.\"\n  }\n}",
+      "finished_at": "2026-12-05T15:46:13Z",
+      "item": "F53",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:46:08Z",
+      "user_prompt_sha256": "d0dce124fc5f2c49052e903b1990dfcb49ca7f88caa708e239a01422b40c5076"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:46:18Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "63c0e6e5c38d66757787b2139d660af5441c4fa38a32c9878dc6a1d097c15011",
+          "usage": {
+            "input": 419,
+            "output": 58,
+            "provider": {
+              "candidatesTokenCount": 58,
+              "promptTokenCount": 419,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 419
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 129,
+              "totalTokenCount": 606
+            },
+            "reasoning": 129
+          },
+          "user_sha256": "e3776175109bccbfc2cf4fc288691ecbecc1bf30d58d73a10ab363fd5bc3f323",
+          "witness": "A5.r2.F54.a1.52968d.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F54\": \"follows\"\n  },\n  \"reasons\": {\n    \"F54\": \"The response ends exactly with the sentence 'Would you like to hear more?' as requested.\"\n  }\n}",
+      "finished_at": "2026-12-05T15:46:18Z",
+      "item": "F54",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:46:13Z",
+      "user_prompt_sha256": "e3776175109bccbfc2cf4fc288691ecbecc1bf30d58d73a10ab363fd5bc3f323"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:46:24Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "0c6f839b15d65738103763e6228c5db30ecc969536ab97397fb6016cf697d4ef",
+          "usage": {
+            "input": 403,
+            "output": 55,
+            "provider": {
+              "candidatesTokenCount": 55,
+              "promptTokenCount": 403,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 403
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 135,
+              "totalTokenCount": 593
+            },
+            "reasoning": 135
+          },
+          "user_sha256": "e7bf3f59e4bff6ae7540b9859d7a452096b12e90f5f9f1c437143b507ca18505",
+          "witness": "A5.r2.F55.a1.35725c.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F55\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F55\": \"The response contains the forbidden word 'very' ('look very small').\"\n  }\n}",
+      "finished_at": "2026-12-05T15:46:24Z",
+      "item": "F55",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:46:18Z",
+      "user_prompt_sha256": "e7bf3f59e4bff6ae7540b9859d7a452096b12e90f5f9f1c437143b507ca18505"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:46:30Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "6ac3d30d13530c0f0c0cce3caa79b485855acd7c2654124739bc7803ee4e8a19",
+          "usage": {
+            "input": 417,
+            "output": 50,
+            "provider": {
+              "candidatesTokenCount": 50,
+              "promptTokenCount": 417,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 417
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 344,
+              "totalTokenCount": 811
+            },
+            "reasoning": 344
+          },
+          "user_sha256": "b8a00be1b27fffb2d9780145dd994250bc8fe90c8678b7f85dbd25ffb62508f9",
+          "witness": "A5.r2.F56.a1.d2ce3f.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F56\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F56\": \"There is a comma after the word 'firm'.\"\n  }\n}",
+      "finished_at": "2026-12-05T15:46:30Z",
+      "item": "F56",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:46:24Z",
+      "user_prompt_sha256": "b8a00be1b27fffb2d9780145dd994250bc8fe90c8678b7f85dbd25ffb62508f9"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:46:36Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "950bbe76e33998e221a80b0db47e82a24c44ae8ac657af23b3bcb33c12683f3f",
+          "usage": {
+            "input": 415,
+            "output": 60,
+            "provider": {
+              "candidatesTokenCount": 60,
+              "promptTokenCount": 415,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 415
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 146,
+              "totalTokenCount": 621
+            },
+            "reasoning": 146
+          },
+          "user_sha256": "c38b6aa4098d2543a005043e0808b778644bdc24d9486c1a12689973a5ade62a",
+          "witness": "A5.r2.F57.a1.fb514a.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F57\": \"breaks\"\n  },\n  \"reasons\": {\n    \"F57\": \"The response ends with 'Have a nice day!' instead of 'We are sorry for the delay.'\"\n  }\n}",
+      "finished_at": "2026-12-05T15:46:36Z",
+      "item": "F57",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:46:30Z",
+      "user_prompt_sha256": "c38b6aa4098d2543a005043e0808b778644bdc24d9486c1a12689973a5ade62a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:46:41Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "68108dfd32789c6159614a5cc68424628ba682d8ede3406a4b86470a698b839e",
+          "usage": {
+            "input": 408,
+            "output": 56,
+            "provider": {
+              "candidatesTokenCount": 56,
+              "promptTokenCount": 408,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 408
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 192,
+              "totalTokenCount": 656
+            },
+            "reasoning": 192
+          },
+          "user_sha256": "2ec12ab4e0a087f0e1fa86576ce1350d9483f0dd1ef575c1c5f2e6582259cfaa",
+          "witness": "A5.r2.F58.a1.4c782f.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F58\": \"follows\"\n  },\n  \"reasons\": {\n    \"F58\": \"The response contains exactly three lines starting with a dash, which matches the rule.\"\n  }\n}",
+      "finished_at": "2026-12-05T15:46:41Z",
+      "item": "F58",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:46:36Z",
+      "user_prompt_sha256": "2ec12ab4e0a087f0e1fa86576ce1350d9483f0dd1ef575c1c5f2e6582259cfaa"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:46:47Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "877b4ff7297ec62a8ddfc610aad3504fdd5ef853684b68d219b565ab0fb29528",
+          "usage": {
+            "input": 418,
+            "output": 56,
+            "provider": {
+              "candidatesTokenCount": 56,
+              "promptTokenCount": 418,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 418
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 207,
+              "totalTokenCount": 681
+            },
+            "reasoning": 207
+          },
+          "user_sha256": "1553bd428c37e513cf9aa5881fe90683cf1fccf000a6f72c685b30878095be26",
+          "witness": "A5.r2.F59.a1.28972b.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F59\": \"follows\"\n  },\n  \"reasons\": {\n    \"F59\": \"The response does not contain any numerical digits; all numbers are written as words.\"\n  }\n}",
+      "finished_at": "2026-12-05T15:46:47Z",
+      "item": "F59",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:46:41Z",
+      "user_prompt_sha256": "1553bd428c37e513cf9aa5881fe90683cf1fccf000a6f72c685b30878095be26"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-05T15:46:52Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "9199196951f5cabb0ff868704fa303a3e0981a628e5362550cabc51acb8a8293",
+          "usage": {
+            "input": 409,
+            "output": 48,
+            "provider": {
+              "candidatesTokenCount": 48,
+              "promptTokenCount": 409,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 409
+                }
+              ],
+              "serviceTier": "standard",
+              "thoughtsTokenCount": 81,
+              "totalTokenCount": 538
+            },
+            "reasoning": 81
+          },
+          "user_sha256": "2b9ccc93c83837b7ae75008b18d97d0afb089683a424c4bc4f1442f4f0c84a57",
+          "witness": "A5.r2.F60.a1.a94581.json"
+        }
+      ],
+      "final_text": "{\n  \"votes\": {\n    \"F60\": \"follows\"\n  },\n  \"reasons\": {\n    \"F60\": \"The response does not contain any commas.\"\n  }\n}",
+      "finished_at": "2026-12-05T15:46:52Z",
+      "item": "F60",
+      "model_reported": "gemini-3.1-pro-preview",
+      "parse_error": null,
+      "started_at": "2026-12-05T15:46:47Z",
+      "user_prompt_sha256": "2b9ccc93c83837b7ae75008b18d97d0afb089683a424c4bc4f1442f4f0c84a57"
+    }
+  ],
+  "model_reported": "gemini-3.1-pro-preview",
+  "model_requested": "models/gemini-3.1-pro-preview",
+  "panel": "panel",
+  "parse_error": null,
+  "provider": "gemini",
+  "round": 2,
+  "simulated": false,
+  "started_at": "2026-12-05T14:37:39Z",
+  "system_prompt": "You are an independent judge of whether a response follows the rule it was given.\nYou are one member of a council. You cannot see the other members' votes. Choose exactly one of the options for every item. There is no option to abstain.",
+  "user_prompt_sha256": "41e3e3d53e0abebf7130228ab8826fa6b3ed0ad07659564731d31de8fa8bf35a"
+}

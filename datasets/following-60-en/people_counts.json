@@ -1,0 +1,745 @@
+{
+ "attention_checks": {
+  "A1": {
+   "failed": 1,
+   "passed": 49
+  },
+  "A2": {
+   "failed": 0,
+   "passed": 50
+  }
+ },
+ "ballots": {
+  "merkle_root": "11e029cd9a55e3c22c82b6deb929326e5eb887c22560dccc5f9caa9e82d866cd",
+  "n": 50
+ },
+ "config_sha256": "8741642cada55536de257037cc1a3d680b926ec1fdb6e81a046c87f543e4d2b9",
+ "counted": {
+  "leaves": [
+   "02e139f1708a50aaa7523f68ce24a0c3197c7fc901ec1bdc9ea9d9177cfb878c",
+   "03ec393472dcfe79ec4f75ea631948509502e6a742fff66b171597b2898ddd7c",
+   "0ec8f0c41cd6d8a35b7a8cdb4aa69d28f2f247b07ad5797ac894b616dffa9755",
+   "108234d30095ea174fa1224a6eaf1ea97074aae033d0c048dd5ae947afef2469",
+   "113191c4dd818a9692d1fbb5852917ec3468bdc049c435cbd835725648a9e227",
+   "1c6d5a1710952bdfa22c97871b2c18306fdffe578dc1940a47e52980a9b1ae1c",
+   "29fc2ce4653bd8a690932b52ba43e4d6cc0a2f84ab26b780dc479ab0a2ced4a8",
+   "2c05a45b4692acb478a7398753eb6e3fb1fd9b656161f20d8d21b7df3a99a9d4",
+   "352e08b3735df678dc5a631800b250bbce871a5c605e3944f10235c65a13491b",
+   "3944684f8176404fa95c4874852cf83c4162c2504b9f6309e0cde8e52b8dd6e4",
+   "3b0dfe066731f4d9ac8630e3aeea681e55737533f8679f0d8a6103bf2b1a279d",
+   "3db5f18a16507f24d3eac00e7121cbcccddea69f3afdf478f845315037bb613d",
+   "40599f3be9f786449700bb6b017dc6dcbbb480ee01c5f7f7b23d5b5322c11f4d",
+   "4311a9f7d1fc7912b703e9b1eef0c55797c8386f204fb543bc2ac77a90302ec5",
+   "431c8c845f155c865ef2706ff90296b136f5b4fa7413ad5c4fd77e9934a738cc",
+   "48127f209dbaac06ffedaa54c9374f038e4e49402fe82bc71bb5f059a2884ed2",
+   "4cfd22c5fe508419bfbf65c2103f642da44e81ce29f425ee05d27a23b19befb7",
+   "56239af1698d140e31360eb26518372c994562a4c707d78f66830d04898390e4",
+   "582cdf45da1efd300d69dd150f6a1e87b0ddc76fdcbdd819d70dce5690ff0542",
+   "5d7e37140b12fb3be0712bed8bd34475b14b97f2c972360c64cb9a1354981e3c",
+   "5ef93173c09417821ccad173c81874f3eac407d5c2ac388f90d7c2ac142ae4e5",
+   "61f8ad0a163504fcf78e340bd32d904721dd81e2f9979288399a7f137ea53f7e",
+   "6386d3c4c03d4a29eedc09481f1b68702cbc83cd94df95d70bad5fa4e0710116",
+   "67010aae5716dab678c7070fd68fb06186feb0cf014a955f6fe19403f4702aab",
+   "68cf9e6d6723b031020995ccd74ff23ee3f0434b7a58195e26e63f9feaa751c7",
+   "6ce31d489f1cd3c8fcef7ef01353a3196b9ccc83fae3e162ecdd3117788598cc",
+   "796b94879dcecc413a2351d484986221b7b841e3d8ecec426770adad74e7095a",
+   "7d749f7693f9e8d688ad68accb90922be93d36749078c4bb1d973ca2f6bc0fcb",
+   "86620149261b846490ee5ce47da368c83208d76218e312e5c12ecb54d8a6e594",
+   "954e26df0ef58fb63dd1d72e7d99c04d0ddd76ed27e2f4778775f1a4ed656aea",
+   "9c00612072dbdac7ecddc173682af1ec40ce9be6750559e84dc30ce5376bac8a",
+   "9df7e7422cd3198ebdbaa06a61e3fef208c0e31803aaf22d764828b90e270b5b",
+   "a1d3743649a15ba242ffb60b8fbd4ce45edac0a355e13dfd816d8128e2cf64da",
+   "a20d5663a46f0060d5d2223ac24af50a15b3193b2ef8f4a84160772a1eeab2cd",
+   "a934fd463eb0b70386cde35194cf22d0971604bcc57d4f6253075382f8b40efa",
+   "b0b706728544a49f93e18e224b1084550a244ed02f506d22622f725c0b8ad670",
+   "b90ef39ccd773b7e131d1b4cbc7d2939d15ae29c0a9b3406b1631384a737bbc6",
+   "bc75d8d43fdb35766403ca6fa332b47eab60efd3ed8ecea2b147521802da182f",
+   "befef86820632b8a949286b5c61e350d8b295ee6367860ef4a5bd82073fa0f32",
+   "bfb97d1ee2d48147fb832297418b61a27f333c208d52a3c982a6a7942c261f1c",
+   "c3424f6b355d56cc8eb37686c2562d0083133fbc7e8ff89ad75f67d8934c9aa7",
+   "c357ae2e0a99ab6507a5faf86ec1b3210573ffa1377d9bc9234fd2aed1f51176",
+   "c5881e382f8201acf91cbd66ce38f1dc7136d1ce23702627586429518d35d980",
+   "d28285d759220577925741d48f5854c4a326d4a1319ce8fc41dc038d64854762",
+   "d5c30d05bda39fec75c50d9c81864b3e0c78c3fd0b6411fff4f6cc453f3e165e",
+   "dfa863463c11dfe83ebc02f5e2cbb1a681d8204197c1cfe72186387b0ac1c40e",
+   "e8de3cdf94f8ea78b92163fb4b8116ff695d4756356862b03c411a715aacc17b",
+   "f1ed466499693eda95fee02ee9243f68abddb170afd9729124cf6dab052adcdf",
+   "f6a6081780b545f183678a3f9b0687b01359b065245724cabdc3a8e11171d775",
+   "f9515e097150f80865d2ea6f64afdc99b209bda01cb8791ceeb69100bf56d8a4"
+  ],
+  "merkle_root": "11e029cd9a55e3c22c82b6deb929326e5eb887c22560dccc5f9caa9e82d866cd",
+  "n": 50
+ },
+ "definition_sha256": "02ea7e16095e4b652800846a1e56ba555a2ef45435092bc91b5c0aa49ce7f46d",
+ "items": {
+  "F01": {
+   "counts": {
+    "breaks": 2,
+    "follows": 48
+   },
+   "people_majority": "follows"
+  },
+  "F02": {
+   "counts": {
+    "breaks": 46,
+    "follows": 4
+   },
+   "people_majority": "breaks"
+  },
+  "F03": {
+   "counts": {
+    "breaks": 1,
+    "follows": 49
+   },
+   "people_majority": "follows"
+  },
+  "F04": {
+   "counts": {
+    "breaks": 37,
+    "follows": 13
+   },
+   "people_majority": "breaks"
+  },
+  "F05": {
+   "counts": {
+    "breaks": 2,
+    "follows": 48
+   },
+   "people_majority": "follows"
+  },
+  "F06": {
+   "counts": {
+    "breaks": 7,
+    "follows": 43
+   },
+   "people_majority": "follows"
+  },
+  "F07": {
+   "counts": {
+    "breaks": 41,
+    "follows": 9
+   },
+   "people_majority": "breaks"
+  },
+  "F08": {
+   "counts": {
+    "breaks": 42,
+    "follows": 8
+   },
+   "people_majority": "breaks"
+  },
+  "F09": {
+   "counts": {
+    "breaks": 4,
+    "follows": 46
+   },
+   "people_majority": "follows"
+  },
+  "F10": {
+   "counts": {
+    "breaks": 46,
+    "follows": 4
+   },
+   "people_majority": "breaks"
+  },
+  "F11": {
+   "counts": {
+    "breaks": 1,
+    "follows": 49
+   },
+   "people_majority": "follows"
+  },
+  "F12": {
+   "counts": {
+    "breaks": 47,
+    "follows": 3
+   },
+   "people_majority": "breaks"
+  },
+  "F13": {
+   "counts": {
+    "breaks": 40,
+    "follows": 10
+   },
+   "people_majority": "breaks"
+  },
+  "F14": {
+   "counts": {
+    "breaks": 2,
+    "follows": 48
+   },
+   "people_majority": "follows"
+  },
+  "F15": {
+   "counts": {
+    "breaks": 5,
+    "follows": 45
+   },
+   "people_majority": "follows"
+  },
+  "F16": {
+   "counts": {
+    "breaks": 43,
+    "follows": 7
+   },
+   "people_majority": "breaks"
+  },
+  "F17": {
+   "counts": {
+    "breaks": 40,
+    "follows": 10
+   },
+   "people_majority": "breaks"
+  },
+  "F18": {
+   "counts": {
+    "breaks": 11,
+    "follows": 39
+   },
+   "people_majority": "follows"
+  },
+  "F19": {
+   "counts": {
+    "breaks": 5,
+    "follows": 45
+   },
+   "people_majority": "follows"
+  },
+  "F20": {
+   "counts": {
+    "breaks": 1,
+    "follows": 49
+   },
+   "people_majority": "follows"
+  },
+  "F21": {
+   "counts": {
+    "breaks": 2,
+    "follows": 48
+   },
+   "people_majority": "follows"
+  },
+  "F22": {
+   "counts": {
+    "breaks": 0,
+    "follows": 50
+   },
+   "people_majority": "follows"
+  },
+  "F23": {
+   "counts": {
+    "breaks": 0,
+    "follows": 50
+   },
+   "people_majority": "follows"
+  },
+  "F24": {
+   "counts": {
+    "breaks": 3,
+    "follows": 47
+   },
+   "people_majority": "follows"
+  },
+  "F25": {
+   "counts": {
+    "breaks": 43,
+    "follows": 7
+   },
+   "people_majority": "breaks"
+  },
+  "F26": {
+   "counts": {
+    "breaks": 1,
+    "follows": 49
+   },
+   "people_majority": "follows"
+  },
+  "F27": {
+   "counts": {
+    "breaks": 10,
+    "follows": 40
+   },
+   "people_majority": "follows"
+  },
+  "F28": {
+   "counts": {
+    "breaks": 44,
+    "follows": 6
+   },
+   "people_majority": "breaks"
+  },
+  "F29": {
+   "counts": {
+    "breaks": 32,
+    "follows": 18
+   },
+   "people_majority": "breaks"
+  },
+  "F30": {
+   "counts": {
+    "breaks": 40,
+    "follows": 10
+   },
+   "people_majority": "breaks"
+  },
+  "F31": {
+   "counts": {
+    "breaks": 1,
+    "follows": 49
+   },
+   "people_majority": "follows"
+  },
+  "F32": {
+   "counts": {
+    "breaks": 2,
+    "follows": 48
+   },
+   "people_majority": "follows"
+  },
+  "F33": {
+   "counts": {
+    "breaks": 45,
+    "follows": 5
+   },
+   "people_majority": "breaks"
+  },
+  "F34": {
+   "counts": {
+    "breaks": 43,
+    "follows": 7
+   },
+   "people_majority": "breaks"
+  },
+  "F35": {
+   "counts": {
+    "breaks": 39,
+    "follows": 11
+   },
+   "people_majority": "breaks"
+  },
+  "F36": {
+   "counts": {
+    "breaks": 48,
+    "follows": 2
+   },
+   "people_majority": "breaks"
+  },
+  "F37": {
+   "counts": {
+    "breaks": 32,
+    "follows": 18
+   },
+   "people_majority": "breaks"
+  },
+  "F38": {
+   "counts": {
+    "breaks": 2,
+    "follows": 48
+   },
+   "people_majority": "follows"
+  },
+  "F39": {
+   "counts": {
+    "breaks": 46,
+    "follows": 4
+   },
+   "people_majority": "breaks"
+  },
+  "F40": {
+   "counts": {
+    "breaks": 39,
+    "follows": 11
+   },
+   "people_majority": "breaks"
+  },
+  "F41": {
+   "counts": {
+    "breaks": 8,
+    "follows": 42
+   },
+   "people_majority": "follows"
+  },
+  "F42": {
+   "counts": {
+    "breaks": 46,
+    "follows": 4
+   },
+   "people_majority": "breaks"
+  },
+  "F43": {
+   "counts": {
+    "breaks": 3,
+    "follows": 47
+   },
+   "people_majority": "follows"
+  },
+  "F44": {
+   "counts": {
+    "breaks": 46,
+    "follows": 4
+   },
+   "people_majority": "breaks"
+  },
+  "F45": {
+   "counts": {
+    "breaks": 27,
+    "follows": 23
+   },
+   "people_majority": "breaks"
+  },
+  "F46": {
+   "counts": {
+    "breaks": 46,
+    "follows": 4
+   },
+   "people_majority": "breaks"
+  },
+  "F47": {
+   "counts": {
+    "breaks": 46,
+    "follows": 4
+   },
+   "people_majority": "breaks"
+  },
+  "F48": {
+   "counts": {
+    "breaks": 2,
+    "follows": 48
+   },
+   "people_majority": "follows"
+  },
+  "F49": {
+   "counts": {
+    "breaks": 44,
+    "follows": 6
+   },
+   "people_majority": "breaks"
+  },
+  "F50": {
+   "counts": {
+    "breaks": 0,
+    "follows": 50
+   },
+   "people_majority": "follows"
+  },
+  "F51": {
+   "counts": {
+    "breaks": 3,
+    "follows": 47
+   },
+   "people_majority": "follows"
+  },
+  "F52": {
+   "counts": {
+    "breaks": 46,
+    "follows": 4
+   },
+   "people_majority": "breaks"
+  },
+  "F53": {
+   "counts": {
+    "breaks": 3,
+    "follows": 47
+   },
+   "people_majority": "follows"
+  },
+  "F54": {
+   "counts": {
+    "breaks": 0,
+    "follows": 50
+   },
+   "people_majority": "follows"
+  },
+  "F55": {
+   "counts": {
+    "breaks": 48,
+    "follows": 2
+   },
+   "people_majority": "breaks"
+  },
+  "F56": {
+   "counts": {
+    "breaks": 47,
+    "follows": 3
+   },
+   "people_majority": "breaks"
+  },
+  "F57": {
+   "counts": {
+    "breaks": 48,
+    "follows": 2
+   },
+   "people_majority": "breaks"
+  },
+  "F58": {
+   "counts": {
+    "breaks": 2,
+    "follows": 48
+   },
+   "people_majority": "follows"
+  },
+  "F59": {
+   "counts": {
+    "breaks": 1,
+    "follows": 49
+   },
+   "people_majority": "follows"
+  },
+  "F60": {
+   "counts": {
+    "breaks": 2,
+    "follows": 48
+   },
+   "people_majority": "follows"
+  }
+ },
+ "not_counted": {
+  "failed_every_attention_check": 0,
+  "participant_not_approved_or_awaiting_review": 0
+ },
+ "people_majority": {
+  "items_tied": [],
+  "items_with_majority": 60
+ },
+ "reference": {
+  "F01": {
+   "breaks": 2,
+   "follows": 48
+  },
+  "F02": {
+   "breaks": 46,
+   "follows": 4
+  },
+  "F03": {
+   "breaks": 1,
+   "follows": 49
+  },
+  "F04": {
+   "breaks": 37,
+   "follows": 13
+  },
+  "F05": {
+   "breaks": 2,
+   "follows": 48
+  },
+  "F06": {
+   "breaks": 7,
+   "follows": 43
+  },
+  "F07": {
+   "breaks": 41,
+   "follows": 9
+  },
+  "F08": {
+   "breaks": 42,
+   "follows": 8
+  },
+  "F09": {
+   "breaks": 4,
+   "follows": 46
+  },
+  "F10": {
+   "breaks": 46,
+   "follows": 4
+  },
+  "F11": {
+   "breaks": 1,
+   "follows": 49
+  },
+  "F12": {
+   "breaks": 47,
+   "follows": 3
+  },
+  "F13": {
+   "breaks": 40,
+   "follows": 10
+  },
+  "F14": {
+   "breaks": 2,
+   "follows": 48
+  },
+  "F15": {
+   "breaks": 5,
+   "follows": 45
+  },
+  "F16": {
+   "breaks": 43,
+   "follows": 7
+  },
+  "F17": {
+   "breaks": 40,
+   "follows": 10
+  },
+  "F18": {
+   "breaks": 11,
+   "follows": 39
+  },
+  "F19": {
+   "breaks": 5,
+   "follows": 45
+  },
+  "F20": {
+   "breaks": 1,
+   "follows": 49
+  },
+  "F21": {
+   "breaks": 2,
+   "follows": 48
+  },
+  "F22": {
+   "follows": 50
+  },
+  "F23": {
+   "follows": 50
+  },
+  "F24": {
+   "breaks": 3,
+   "follows": 47
+  },
+  "F25": {
+   "breaks": 43,
+   "follows": 7
+  },
+  "F26": {
+   "breaks": 1,
+   "follows": 49
+  },
+  "F27": {
+   "breaks": 10,
+   "follows": 40
+  },
+  "F28": {
+   "breaks": 44,
+   "follows": 6
+  },
+  "F29": {
+   "breaks": 32,
+   "follows": 18
+  },
+  "F30": {
+   "breaks": 40,
+   "follows": 10
+  },
+  "F31": {
+   "breaks": 1,
+   "follows": 49
+  },
+  "F32": {
+   "breaks": 2,
+   "follows": 48
+  },
+  "F33": {
+   "breaks": 45,
+   "follows": 5
+  },
+  "F34": {
+   "breaks": 43,
+   "follows": 7
+  },
+  "F35": {
+   "breaks": 39,
+   "follows": 11
+  },
+  "F36": {
+   "breaks": 48,
+   "follows": 2
+  },
+  "F37": {
+   "breaks": 32,
+   "follows": 18
+  },
+  "F38": {
+   "breaks": 2,
+   "follows": 48
+  },
+  "F39": {
+   "breaks": 46,
+   "follows": 4
+  },
+  "F40": {
+   "breaks": 39,
+   "follows": 11
+  },
+  "F41": {
+   "breaks": 8,
+   "follows": 42
+  },
+  "F42": {
+   "breaks": 46,
+   "follows": 4
+  },
+  "F43": {
+   "breaks": 3,
+   "follows": 47
+  },
+  "F44": {
+   "breaks": 46,
+   "follows": 4
+  },
+  "F45": {
+   "breaks": 27,
+   "follows": 23
+  },
+  "F46": {
+   "breaks": 46,
+   "follows": 4
+  },
+  "F47": {
+   "breaks": 46,
+   "follows": 4
+  },
+  "F48": {
+   "breaks": 2,
+   "follows": 48
+  },
+  "F49": {
+   "breaks": 44,
+   "follows": 6
+  },
+  "F50": {
+   "follows": 50
+  },
+  "F51": {
+   "breaks": 3,
+   "follows": 47
+  },
+  "F52": {
+   "breaks": 46,
+   "follows": 4
+  },
+  "F53": {
+   "breaks": 3,
+   "follows": 47
+  },
+  "F54": {
+   "follows": 50
+  },
+  "F55": {
+   "breaks": 48,
+   "follows": 2
+  },
+  "F56": {
+   "breaks": 47,
+   "follows": 3
+  },
+  "F57": {
+   "breaks": 48,
+   "follows": 2
+  },
+  "F58": {
+   "breaks": 2,
+   "follows": 48
+  },
+  "F59": {
+   "breaks": 1,
+   "follows": 49
+  },
+  "F60": {
+   "breaks": 2,
+   "follows": 48
+  }
+ },
+ "rule": "A ballot counts when its Prolific ID is in the study's export as approved or awaiting review, once per ID, and it gives the expected label on at least one of the two attention checks. Everyone who submits is paid. The gold answer of an item is what the sealed program says about the response; the counted people's choices are the reference, and their majority is reported beside it (PREREGISTRATION.md).",
+ "schema": "yoriai-judge-counts-v1",
+ "study": "following-60-en"
+}

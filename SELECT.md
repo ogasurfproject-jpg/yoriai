@@ -101,6 +101,6 @@ As in `yoriai-measure-v2` section 7: every fractional number is a string with ex
 
 ## 7. What it does not claim
 
-- A best panel is best on these questions. `held_out` is a check on the same set of questions, not a promise about others.
+- A best panel is best on these questions. `held_out` is a check on the same set of questions, not a promise about others. [`datasets/people-sets/SELECT_ACROSS.md`](datasets/people-sets/SELECT_ACROSS.md) fixes in advance a check across YORIAI's three people sets, three kinds of question asked of the same eight models.
 - A majority is one way to combine judges; a panel can be worth keeping for reasons this does not measure.
 - On round 1 of grounding 60 the best single model matches the whole panel of eight. That is a finding about those 60 questions, written after the fact, and not a preregistered number of that dataset.

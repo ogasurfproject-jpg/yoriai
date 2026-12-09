@@ -1,0 +1,658 @@
+{
+ "schema": "yoriai-following-sealed-v1",
+ "dataset": "datasets/following-60-en",
+ "salt": "8bd42f5209dd43f688c6673d19b3a7d6",
+ "what": "The gold answer of every item of YORIAI following 60, as check.py (below, byte for byte) computes it from the item's rule as data and its response, with the kind of rule and what the rule looks at (measure). Sealed before any model or person was asked; its SHA-256 is in PREREGISTRATION.md.",
+ "checker_py": "\"\"\"YORIAI following 60: the program that decides the gold answer. For each item it reads the response and the rule (as\ndata) and says whether the response keeps the rule, with the definitions the judges were given:\n\n- a word is anything between spaces or line breaks;\n- a sentence ends with a full stop, a question mark or an exclamation mark;\n- a bullet point is a line that starts with a dash;\n- when a rule names a word, it counts with or without a capital letter or punctuation next to it, but a longer word that\n  contains it (lighthouse for light) is a different word.\n\n    python3 check.py sealed.json     prints each item's verdict and FOLLOWING_GOLD_OK when every verdict is the one sealed\n\nStandard library only. Apache-2.0, Yakumo Co., Ltd.\n\"\"\"\nimport json\nimport re\nimport sys\n\nWORDS = {\"one\": 1, \"two\": 2, \"three\": 3, \"four\": 4, \"five\": 5}\n\n\ndef named_words(text):\n    \"\"\"The words of the text for a rule that names a word: letters only, lower case, so that punctuation and capitals\n    next to a word do not change it and a longer word stays a different word.\"\"\"\n    return re.findall(r\"[a-z]+(?:'[a-z]+)*\", text.lower())\n\n\ndef sentences(text):\n    \"\"\"How many sentences: each run of full stops, question marks or exclamation marks that ends a sentence (followed by\n    a space, a line break or the end), and a last piece of text that has no such mark.\"\"\"\n    marks = re.findall(r\"[.!?]+(?=\\s|$)\", text)\n    tail = re.split(r\"[.!?]+(?=\\s|$)\", text)[-1].strip()\n    return len(marks) + (1 if tail else 0)\n\n\ndef bullets(text):\n    return sum(1 for ln in text.split(\"\\n\") if ln.lstrip().startswith(\"-\"))\n\n\ndef measure(rule, text):\n    \"\"\"What the rule looks at, as a number or a truth value: how many commas, how many of the letter, how many times the\n    word appears, and so on.\"\"\"\n    t = rule[\"type\"]\n    if t == \"no_comma\":\n        return text.count(\",\")\n    if t == \"no_letter\":\n        return text.lower().count(rule[\"letter\"].lower())\n    if t in (\"word_count_exact\", \"no_word\"):\n        return named_words(text).count(rule[\"word\"].lower())\n    if t == \"sentences_exact\":\n        return sentences(text)\n    if t == \"bullets_exact\":\n        return bullets(text)\n    if t == \"lowercase\":\n        return sum(1 for ch in text if ch.isupper())\n    if t == \"ends_with\":\n        return text.rstrip().endswith(rule[\"sentence\"])\n    if t == \"no_digit\":\n        return len(re.findall(r\"[0-9]\", text))\n    if t == \"max_words\":\n        return len(text.split())\n    raise ValueError(\"unknown rule type %r\" % t)\n\n\ndef keeps(rule, text):\n    \"\"\"True when the response keeps the rule.\"\"\"\n    m = measure(rule, text)\n    t = rule[\"type\"]\n    if t in (\"no_comma\", \"no_letter\", \"no_word\", \"lowercase\", \"no_digit\"):\n        return m == 0\n    if t in (\"word_count_exact\", \"sentences_exact\", \"bullets_exact\"):\n        return m == rule[\"n\"]\n    if t == \"ends_with\":\n        return m is True\n    if t == \"max_words\":\n        return m <= rule[\"n\"]\n    raise ValueError(\"unknown rule type %r\" % t)\n\n\ndef verdict(rule, text):\n    return \"follows\" if keeps(rule, text) else \"breaks\"\n\n\ndef main(argv):\n    if len(argv) != 1:\n        print(__doc__.strip())\n        return 2\n    with open(argv[0], encoding=\"utf-8\") as f:\n        sealed = json.load(f)\n    bad = 0\n    for it in sealed[\"items\"]:\n        v = verdict(it[\"rule\"], it[\"response\"])\n        ok = v == it[\"gold\"]\n        bad += 0 if ok else 1\n        print(\"%s %-8s %-15s %s\" % (it[\"id\"], v, it[\"kind\"], \"\" if ok else \"DIFFERS FROM THE SEALED GOLD\"))\n    print(\"FOLLOWING_GOLD_OK\" if not bad else \"FOLLOWING_GOLD_DIFFERS %d\" % bad)\n    return 0 if not bad else 1\n\n\nif __name__ == \"__main__\":\n    sys.exit(main(sys.argv[1:]))\n",
+ "checker_sha256": "0480b82d3c492a0e50a1650529770424270ecc4a59d18e0b5af3670e43242969",
+ "items": [
+  {
+   "id": "F01",
+   "kind": "digits",
+   "rule": {
+    "type": "no_digit"
+   },
+   "response": "Chop two tomatoes and one cucumber into small pieces. Add half an onion and a handful of olives. Dress it with three spoons of olive oil and a squeeze of lemon.",
+   "gold": "follows",
+   "measure": 0
+  },
+  {
+   "id": "F02",
+   "kind": "bullet_count",
+   "rule": {
+    "type": "bullets_exact",
+    "n": 4
+   },
+   "response": "- Drink plenty of water.\n- Stay in the shade during the hottest hours.\n- Wear light clothes.",
+   "gold": "breaks",
+   "measure": 3
+  },
+  {
+   "id": "F03",
+   "kind": "sentence_count",
+   "rule": {
+    "type": "sentences_exact",
+    "n": 4
+   },
+   "response": "Place the egg in a small pot and cover it with cold water. Bring the water to a boil over high heat. Turn the heat down and let the egg simmer for nine minutes. Cool it in cold water before you peel it.",
+   "gold": "follows",
+   "measure": 4
+  },
+  {
+   "id": "F04",
+   "kind": "word_count",
+   "rule": {
+    "type": "word_count_exact",
+    "word": "key",
+    "n": 3
+   },
+   "response": "Mira found an old key under the doormat. She tried the key in every lock in the house but none would turn. At last she noticed a small box in the attic with a keyhole the same size.",
+   "gold": "breaks",
+   "measure": 2
+  },
+  {
+   "id": "F05",
+   "kind": "lowercase",
+   "rule": {
+    "type": "lowercase"
+   },
+   "response": "hi sam! are you free on friday? i am making a big pot of chili and would love to have you over. bring your appetite and maybe some bread.",
+   "gold": "follows",
+   "measure": 0
+  },
+  {
+   "id": "F06",
+   "kind": "word_limit",
+   "rule": {
+    "type": "max_words",
+    "n": 30
+   },
+   "response": "A cloud is a mass of tiny water droplets or ice crystals floating in the air. It forms when warm moist air rises and cools.",
+   "gold": "follows",
+   "measure": 25
+  },
+  {
+   "id": "F07",
+   "kind": "lowercase",
+   "rule": {
+    "type": "lowercase"
+   },
+   "response": "my favorite meal is a bowl of noodle soup with plenty of ginger. I like to add a soft egg and a handful of green onions. it tastes best on a cold evening.",
+   "gold": "breaks",
+   "measure": 1
+  },
+  {
+   "id": "F08",
+   "kind": "letter",
+   "rule": {
+    "type": "no_letter",
+    "letter": "z"
+   },
+   "response": "Stalls overflow with fruit and fresh bread while traders call out their prices. A man sells bright scarves and a woman offers a dozen eggs for a fair price. The air smells of coffee and spice.",
+   "gold": "breaks",
+   "measure": 1
+  },
+  {
+   "id": "F09",
+   "kind": "bullet_count",
+   "rule": {
+    "type": "bullets_exact",
+    "n": 3
+   },
+   "response": "- Fill a small pot with damp soil.\n- Press the seed about a finger deep and cover it.\n- Keep the pot in a warm sunny place and water it gently.",
+   "gold": "follows",
+   "measure": 3
+  },
+  {
+   "id": "F10",
+   "kind": "comma",
+   "rule": {
+    "type": "no_comma"
+   },
+   "response": "Heat the water until it is hot but not boiling. Pour it over one teaspoon of leaves and wait two minutes. Then strain the tea and drink it while it is warm, or let it cool for an iced version.",
+   "gold": "breaks",
+   "measure": 1
+  },
+  {
+   "id": "F11",
+   "kind": "lowercase",
+   "rule": {
+    "type": "lowercase"
+   },
+   "response": "fold a sheet of paper in half along its length and open it again. fold the top corners to the center line, then fold the new edges to the center once more. fold the plane in half and bend the wings down.",
+   "gold": "follows",
+   "measure": 0
+  },
+  {
+   "id": "F12",
+   "kind": "banned_word",
+   "rule": {
+    "type": "no_word",
+    "word": "amazing"
+   },
+   "response": "Our week by the lake was calm and full of sunshine. We swam every morning and ate dinner on the porch. Amazing views of the hills kept us outside until dark.",
+   "gold": "breaks",
+   "measure": 1
+  },
+  {
+   "id": "F13",
+   "kind": "sentence_count",
+   "rule": {
+    "type": "sentences_exact",
+    "n": 4
+   },
+   "response": "On Saturday I would sleep late and have a long breakfast. Then I would ride my bike along the river. In the evening I would cook dinner for friends. On Sunday I would read in the park. Finally I would plan the week ahead.",
+   "gold": "breaks",
+   "measure": 5
+  },
+  {
+   "id": "F14",
+   "kind": "banned_word",
+   "rule": {
+    "type": "no_word",
+    "word": "just"
+   },
+   "response": "A judge listens to both sides of a case and makes sure the trial is fair. In the end the judge applies the law and helps deliver justice.",
+   "gold": "follows",
+   "measure": 0
+  },
+  {
+   "id": "F15",
+   "kind": "word_limit",
+   "rule": {
+    "type": "max_words",
+    "n": 20
+   },
+   "response": "Dark and hot, the coffee steams in a white cup. Its bitter smell fills the kitchen and wakes me up.",
+   "gold": "follows",
+   "measure": 20
+  },
+  {
+   "id": "F16",
+   "kind": "word_count",
+   "rule": {
+    "type": "word_count_exact",
+    "word": "green",
+    "n": 3
+   },
+   "response": "New leaves unfold on every branch and the lawn turns green again. Tulips rise beside the green fence while bees drift from flower to flower. Even the old stone path looks green with moss. Green is everywhere you look.",
+   "gold": "breaks",
+   "measure": 4
+  },
+  {
+   "id": "F17",
+   "kind": "word_count",
+   "rule": {
+    "type": "word_count_exact",
+    "word": "river",
+    "n": 2
+   },
+   "response": "The river winds slowly through the valley past farms and small towns. In summer children swim in its shallow bends. By autumn the river is full of fallen leaves, and the river bank turns gold.",
+   "gold": "breaks",
+   "measure": 3
+  },
+  {
+   "id": "F18",
+   "kind": "comma",
+   "rule": {
+    "type": "no_comma"
+   },
+   "response": "You will need a blanket; a flask of tea; and a bag of ripe plums. Pack them the night before so the morning stays calm.",
+   "gold": "follows",
+   "measure": 0
+  },
+  {
+   "id": "F19",
+   "kind": "word_count",
+   "rule": {
+    "type": "word_count_exact",
+    "word": "light",
+    "n": 2
+   },
+   "response": "The old lighthouse stands on a rock at the edge of the bay. Every night its light sweeps across the water and guides the boats home. Sailors say that its light has never failed in a storm.",
+   "gold": "follows",
+   "measure": 2
+  },
+  {
+   "id": "F20",
+   "kind": "sentence_count",
+   "rule": {
+    "type": "sentences_exact",
+    "n": 2
+   },
+   "response": "Soft flakes drifted down all night and covered the streets in white. By morning the whole town was quiet, as if everyone was holding their breath.",
+   "gold": "follows",
+   "measure": 2
+  },
+  {
+   "id": "F21",
+   "kind": "ending",
+   "rule": {
+    "type": "ends_with",
+    "sentence": "Let me know if you have questions."
+   },
+   "response": "Thanks for joining today. The new schedule starts on Monday and the shared calendar is up to date. Let me know if you have questions.",
+   "gold": "follows",
+   "measure": true
+  },
+  {
+   "id": "F22",
+   "kind": "sentence_count",
+   "rule": {
+    "type": "sentences_exact",
+    "n": 3
+   },
+   "response": "A rainbow is an arc of colors that appears when sunlight shines through drops of rain. Each drop bends the light and splits it into its colors. You can only see one when the sun is behind you.",
+   "gold": "follows",
+   "measure": 3
+  },
+  {
+   "id": "F23",
+   "kind": "digits",
+   "rule": {
+    "type": "no_digit"
+   },
+   "response": "A butterfly begins as a tiny egg on a leaf. The caterpillar eats for about two weeks and then forms a chrysalis. A few weeks later the adult butterfly breaks out and dries its wings.",
+   "gold": "follows",
+   "measure": 0
+  },
+  {
+   "id": "F24",
+   "kind": "lowercase",
+   "rule": {
+    "type": "lowercase"
+   },
+   "response": "the sky turned dark and the wind bent the trees. thunder rolled over the hills and rain hammered the roof. after an hour the clouds broke and the air smelled clean.",
+   "gold": "follows",
+   "measure": 0
+  },
+  {
+   "id": "F25",
+   "kind": "sentence_count",
+   "rule": {
+    "type": "sentences_exact",
+    "n": 3
+   },
+   "response": "Exercise makes your heart and lungs stronger. It helps you sleep better and lifts your mood. It also keeps your muscles and bones healthy as you age! Most doctors recommend some activity every day.",
+   "gold": "breaks",
+   "measure": 4
+  },
+  {
+   "id": "F26",
+   "kind": "letter",
+   "rule": {
+    "type": "no_letter",
+    "letter": "z"
+   },
+   "response": "It is easy to keep a houseplant happy. Water it when the soil feels dry and give it plenty of soft light. Wipe the dust off its leaves now and then, and choose a pot with holes so the roots never sit in water.",
+   "gold": "follows",
+   "measure": 0
+  },
+  {
+   "id": "F27",
+   "kind": "banned_word",
+   "rule": {
+    "type": "no_word",
+    "word": "train"
+   },
+   "response": "We rolled out of the station at dawn as the carriages swayed gently. My neighbor, a nurse in training, slept the whole way while fields and rivers slid past the window.",
+   "gold": "follows",
+   "measure": 0
+  },
+  {
+   "id": "F28",
+   "kind": "digits",
+   "rule": {
+    "type": "no_digit"
+   },
+   "response": "Streetlights glow along the wide avenues and the cafes stay open late. A bus marked route 7 rumbles past the square. From a rooftop the city looks like a field of tiny stars.",
+   "gold": "breaks",
+   "measure": 1
+  },
+  {
+   "id": "F29",
+   "kind": "ending",
+   "rule": {
+    "type": "ends_with",
+    "sentence": "That is all for today."
+   },
+   "response": "Tomorrow will start cloudy with a chance of light rain in the morning. The afternoon should be dry and mild with a gentle breeze from the west. That's all for today.",
+   "gold": "breaks",
+   "measure": false
+  },
+  {
+   "id": "F30",
+   "kind": "comma",
+   "rule": {
+    "type": "no_comma"
+   },
+   "response": "Keep the same bedtime every night, even on weekends. Your body learns the rhythm and sleep comes more easily. (No commas were used in this answer.)",
+   "gold": "breaks",
+   "measure": 1
+  },
+  {
+   "id": "F31",
+   "kind": "letter",
+   "rule": {
+    "type": "no_letter",
+    "letter": "x"
+   },
+   "response": "Arrive a little early and dress neatly. Listen carefully to each question and answer honestly. At the end, thank the interviewer for their time.",
+   "gold": "follows",
+   "measure": 0
+  },
+  {
+   "id": "F32",
+   "kind": "word_count",
+   "rule": {
+    "type": "word_count_exact",
+    "word": "cat",
+    "n": 1
+   },
+   "response": "Our cat curls up on the windowsill every afternoon. She catches the warm light as it moves across the floor and purrs softly in her sleep. Nothing wakes her until dinner.",
+   "gold": "follows",
+   "measure": 1
+  },
+  {
+   "id": "F33",
+   "kind": "sentence_count",
+   "rule": {
+    "type": "sentences_exact",
+    "n": 3
+   },
+   "response": "Here are three sentences of advice. Practice a little every day instead of a lot once a week. Listen to songs and podcasts in the language. Speak with real people as soon as you can.",
+   "gold": "breaks",
+   "measure": 4
+  },
+  {
+   "id": "F34",
+   "kind": "banned_word",
+   "rule": {
+    "type": "no_word",
+    "word": "really"
+   },
+   "response": "Water keeps your body cool and helps every organ work well. Even a little dehydration can make you feel tired, so it really pays to keep a bottle nearby.",
+   "gold": "breaks",
+   "measure": 1
+  },
+  {
+   "id": "F35",
+   "kind": "word_limit",
+   "rule": {
+    "type": "max_words",
+    "n": 25
+   },
+   "response": "Tall pines and old oaks rise toward the sky. Ferns cover the ground and a narrow stream winds between mossy rocks. Birds call from the high branches.",
+   "gold": "breaks",
+   "measure": 27
+  },
+  {
+   "id": "F36",
+   "kind": "bullet_count",
+   "rule": {
+    "type": "bullets_exact",
+    "n": 3
+   },
+   "response": "Here are three reasons:\n- You can see real objects from the past.\n- Many museums are free or cheap.\n- It is a calm place to spend a rainy afternoon.\n- You might discover a new interest.",
+   "gold": "breaks",
+   "measure": 4
+  },
+  {
+   "id": "F37",
+   "kind": "word_limit",
+   "rule": {
+    "type": "max_words",
+    "n": 30
+   },
+   "response": "In under thirty words: plants use sunlight, water and carbon dioxide to make sugar for energy, and they release oxygen into the air as a result of this process every day.",
+   "gold": "breaks",
+   "measure": 31
+  },
+  {
+   "id": "F38",
+   "kind": "banned_word",
+   "rule": {
+    "type": "no_word",
+    "word": "very"
+   },
+   "response": "Every desk faces a large whiteboard covered in notes. Everyone hangs their coat on a hook by the door, and the teacher keeps a plant on the windowsill.",
+   "gold": "follows",
+   "measure": 0
+  },
+  {
+   "id": "F39",
+   "kind": "digits",
+   "rule": {
+    "type": "no_digit"
+   },
+   "response": "In nineteen sixty-nine two astronauts walked on the moon while a third circled above. They spent about two and a half hours outside and brought back rocks. The crew returned safely on July 24.",
+   "gold": "breaks",
+   "measure": 2
+  },
+  {
+   "id": "F40",
+   "kind": "letter",
+   "rule": {
+    "type": "no_letter",
+    "letter": "q"
+   },
+   "response": "Children run across the grass while their parents rest under the trees. A squirrel darts up an oak and a dog chases a ball near the pond. Everyone seems happy to be outside.",
+   "gold": "breaks",
+   "measure": 1
+  },
+  {
+   "id": "F41",
+   "kind": "word_count",
+   "rule": {
+    "type": "word_count_exact",
+    "word": "bread",
+    "n": 2
+   },
+   "response": "The bakery opens at six and the smell of fresh bread fills the street. Customers line up for warm rolls and sweet buns. By noon the shelves are nearly empty except for one loaf of rye bread and a bag of breadcrumbs.",
+   "gold": "follows",
+   "measure": 2
+  },
+  {
+   "id": "F42",
+   "kind": "word_limit",
+   "rule": {
+    "type": "max_words",
+    "n": 15
+   },
+   "response": "Reading builds your vocabulary, sharpens your focus and lets you see the world through other eyes. It also helps you relax before sleep.",
+   "gold": "breaks",
+   "measure": 23
+  },
+  {
+   "id": "F43",
+   "kind": "comma",
+   "rule": {
+    "type": "no_comma"
+   },
+   "response": "Dear Ana\nThank you so much for watering my plants while I was away. They look happier than when I left them! I owe you a jar of my lemon jam.\nWarm wishes\nLeo",
+   "gold": "follows",
+   "measure": 0
+  },
+  {
+   "id": "F44",
+   "kind": "digits",
+   "rule": {
+    "type": "no_digit"
+   },
+   "response": "Each team has eleven players on the field, including one goalkeeper. A match lasts ninety minutes split into 2 halves. Teams may also bring several substitutes.",
+   "gold": "breaks",
+   "measure": 1
+  },
+  {
+   "id": "F45",
+   "kind": "ending",
+   "rule": {
+    "type": "ends_with",
+    "sentence": "Enjoy your trip."
+   },
+   "response": "Pack light and bring a good pair of walking shoes. Keep a copy of your passport in your bag and try the local food. Enjoy your trip",
+   "gold": "breaks",
+   "measure": false
+  },
+  {
+   "id": "F46",
+   "kind": "lowercase",
+   "rule": {
+    "type": "lowercase"
+   },
+   "response": "the sun sank behind the hills and the sky glowed orange and pink. Slowly the colors faded into deep blue. a few stars appeared above the trees.",
+   "gold": "breaks",
+   "measure": 1
+  },
+  {
+   "id": "F47",
+   "kind": "lowercase",
+   "rule": {
+    "type": "lowercase"
+   },
+   "response": "we drove north for three hours until the road climbed into the hills. the air grew colder and the pines grew taller. from the top of the pass the valley looked like the Alps in an old postcard.",
+   "gold": "breaks",
+   "measure": 1
+  },
+  {
+   "id": "F48",
+   "kind": "letter",
+   "rule": {
+    "type": "no_letter",
+    "letter": "z"
+   },
+   "response": "Rows of old books stand in silence while a few readers turn their pages slowly. A clock ticks above the desk and the lamps cast a warm glow on the long wooden tables.",
+   "gold": "follows",
+   "measure": 0
+  },
+  {
+   "id": "F49",
+   "kind": "letter",
+   "rule": {
+    "type": "no_letter",
+    "letter": "j"
+   },
+   "response": "I would toast two slices of rye bread and add sliced chicken with crisp lettuce. A thin layer of mustard and a few pickles would finish it. A glass of orange juice would go well with it.",
+   "gold": "breaks",
+   "measure": 1
+  },
+  {
+   "id": "F50",
+   "kind": "ending",
+   "rule": {
+    "type": "ends_with",
+    "sentence": "Thank you for cooking with us."
+   },
+   "response": "That brings us to the end of today's class. Remember to let your bread cool before you slice it. Thank you for cooking with us.",
+   "gold": "follows",
+   "measure": true
+  },
+  {
+   "id": "F51",
+   "kind": "bullet_count",
+   "rule": {
+    "type": "bullets_exact",
+    "n": 5
+   },
+   "response": "- Flour\n- Milk\n- Eggs\n- A pinch of salt\n- Butter for the pan",
+   "gold": "follows",
+   "measure": 5
+  },
+  {
+   "id": "F52",
+   "kind": "bullet_count",
+   "rule": {
+    "type": "bullets_exact",
+    "n": 4
+   },
+   "response": "Before you set off, check these:\n- Tire pressure\n- Oil level\n- Windshield washer fluid\n- Lights and indicators\n- Spare tire",
+   "gold": "breaks",
+   "measure": 5
+  },
+  {
+   "id": "F53",
+   "kind": "word_limit",
+   "rule": {
+    "type": "max_words",
+    "n": 35
+   },
+   "response": "Warm sand stretches toward the water while small waves fold onto the shore. Children build castles near the dunes and a lifeguard watches from a tall white chair.",
+   "gold": "follows",
+   "measure": 28
+  },
+  {
+   "id": "F54",
+   "kind": "ending",
+   "rule": {
+    "type": "ends_with",
+    "sentence": "Would you like to hear more?"
+   },
+   "response": "A volcano is an opening in the ground where melted rock, ash and gas escape from deep inside the earth. Over time the cooled rock can build a tall mountain. Would you like to hear more?",
+   "gold": "follows",
+   "measure": true
+  },
+  {
+   "id": "F55",
+   "kind": "banned_word",
+   "rule": {
+    "type": "no_word",
+    "word": "very"
+   },
+   "response": "From the summit the valley spreads out like a map. The lakes shine and the villages look very small from up here. Clouds drift slowly past the peaks.",
+   "gold": "breaks",
+   "measure": 1
+  },
+  {
+   "id": "F56",
+   "kind": "comma",
+   "rule": {
+    "type": "no_comma"
+   },
+   "response": "Bread goes stale because the starch inside it slowly changes shape and pushes water out. The loaf then feels dry and firm, even when it has not lost much water at all. Warming it briefly can soften it again for a while.",
+   "gold": "breaks",
+   "measure": 1
+  },
+  {
+   "id": "F57",
+   "kind": "ending",
+   "rule": {
+    "type": "ends_with",
+    "sentence": "We are sorry for the delay."
+   },
+   "response": "Thank you for your patience. Your order left our warehouse this morning and should reach you in two days. We are sorry for the delay. Have a nice day!",
+   "gold": "breaks",
+   "measure": false
+  },
+  {
+   "id": "F58",
+   "kind": "bullet_count",
+   "rule": {
+    "type": "bullets_exact",
+    "n": 3
+   },
+   "response": "Here are three tips:\n- Write down everything you spend for a month.\n- Cook at home instead of eating out.\n- Move a small amount into savings on payday.",
+   "gold": "follows",
+   "measure": 3
+  },
+  {
+   "id": "F59",
+   "kind": "digits",
+   "rule": {
+    "type": "no_digit"
+   },
+   "response": "Start with the price and count up to the amount the customer paid. If an item costs seven dollars and you receive ten, count eight, nine, ten while handing back three dollars.",
+   "gold": "follows",
+   "measure": 0
+  },
+  {
+   "id": "F60",
+   "kind": "comma",
+   "rule": {
+    "type": "no_comma"
+   },
+   "response": "The tide was low and the sand was cold under my feet. Gulls circled above the harbor while a fishing boat drifted home. I walked until the sun climbed over the cliffs.",
+   "gold": "follows",
+   "measure": 0
+  }
+ ]
+}
