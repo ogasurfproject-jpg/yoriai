@@ -1,0 +1,12 @@
+{
+  "note": "Merkle root of the sorted code hashes (leaf = H(0x00||x), node = H(0x01||l||r)). The hash is published after the close.",
+  "schema": "yoriai-judge-commitments-v1",
+  "streams": {
+    "prolific": {
+      "ballots_allowed": 120,
+      "codes": 1,
+      "merkle_root": "02ee1375bd3a1e023875c66d8105e2f4653edaf1c3b980c07895555655be04fc"
+    }
+  },
+  "study": "scope-60-en"
+}
