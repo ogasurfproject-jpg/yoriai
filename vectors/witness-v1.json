@@ -4289,7 +4289,7 @@
   }
  ],
  "service": {
-  "about": "Records of calls to the measurement service itself (WITNESS.md, section 12). The first 13 are signed with a test key whose address each case pins, over the MCP replies of the service's 0.23.0 code run in memory. The last four were made by witness/yoriai_service_witness.mjs through attestor-core (Reclaim Protocol) 5.2.0 run from source on a test machine with the test attestor's key, over the same code served on that machine; they name that endpoint. checks is what check_service_witness / checkServiceWitness give, with the reference measure; finding is what the service did. The last two are the first real records of the live service at https://yoriai-ai.com/mcp, made through Reclaim Protocol's public attestor on 2026-12-09 (witness/first-run-service/), with its pinned address.",
+  "about": "Records of calls to the measurement service itself (WITNESS.md, section 12). The first 13 are signed with a test key whose address each case pins, over the MCP replies of the service's 0.23.0 code run in memory. The last four were made by witness/yoriai_service_witness.mjs through attestor-core (Reclaim Protocol) 5.2.0 run from source on a test machine with the test attestor's key, over the same code served on that machine; they name that endpoint. checks is what check_service_witness / checkServiceWitness give, with the reference measure; finding is what the service did. The last two are the first real records of the live service at https://yoriai-ai.com/mcp, made through Reclaim Protocol's public attestor on 2026-12-09 (witness/first-run-service/), with its pinned address. The case after them has the body of the first case's signed context made empty, signed with the test key: whole body fails for it from 2026-12-09.",
   "cases": [
    {
     "name": "an answer, as the specification answers",
@@ -5509,11 +5509,72 @@
      ]
     ],
     "finding": "refused as the specification refuses"
+   },
+   {
+    "name": "the extracted body is empty, signed by the test key",
+    "record": {
+     "witness": "yoriai-witness-v1",
+     "provider": "yoriai",
+     "attestor": "wss://attestor.test/ws",
+     "claim": {
+      "provider": "http",
+      "parameters": "{\"body\":\"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":1,\\\"method\\\":\\\"tools/call\\\",\\\"params\\\":{\\\"name\\\":\\\"measure_effective_voters\\\",\\\"arguments\\\":{\\\"votes\\\":{\\\"judge-a\\\":{\\\"q1\\\":\\\"yes\\\",\\\"q2\\\":\\\"no\\\",\\\"q3\\\":\\\"yes\\\"},\\\"judge-b\\\":{\\\"q1\\\":\\\"yes\\\",\\\"q2\\\":\\\"yes\\\",\\\"q3\\\":\\\"yes\\\"},\\\"judge-c\\\":{\\\"q1\\\":\\\"no\\\",\\\"q2\\\":\\\"no\\\",\\\"q3\\\":\\\"yes\\\"}},\\\"gold\\\":{\\\"q1\\\":\\\"yes\\\",\\\"q2\\\":\\\"no\\\",\\\"q3\\\":\\\"yes\\\"}}}}\",\"headers\":{\"accept\":\"application/json\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://yoriai-ai.com/mcp\"}",
+      "owner": "0x7242ac5cac3822f22e7d435288d59b99b63fcaad",
+      "timestampS": 1796700000,
+      "context": "{\"extractedParameters\":{\"body\":\"\"},\"providerHash\":\"0x8ec8ed5ee00766a738a3c5e40cdce38f06885c58b2428f6563e3f85d2b785d58\",\"yoriai\":{\"after_block\":{\"height\":979123,\"hash\":\"14d25f25b08c486c52df3aa641b34aeb3eccdec1648b756d1b5d14937f7e5fed\"}}}",
+      "epoch": 1,
+      "identifier": "0x80afca26164d2a5467cf6ff56ac3923d69b9c4d265e697e1338f59131d96e1b3"
+     },
+     "signature": "0xd167a48a517276ddec5b18113f1d8d45dc05162db5b739e855c94d621ca5fd500ffa5a538ff6344a6f780449e2133567d09e7c34e622e2a4d65eafaaf34e41861c",
+     "signer": "0xa9b1d1303991f6fc10c4c2838280a13ccc1de8ea"
+    },
+    "attestors": [
+     "0xa9b1d1303991f6fc10c4c2838280a13ccc1de8ea"
+    ],
+    "checks": [
+     [
+      "format",
+      true
+     ],
+     [
+      "identifier",
+      true
+     ],
+     [
+      "attestor signature",
+      true
+     ],
+     [
+      "parameters",
+      true
+     ],
+     [
+      "endpoint",
+      true
+     ],
+     [
+      "no key in claim",
+      true
+     ],
+     [
+      "whole request",
+      true
+     ],
+     [
+      "whole body",
+      false
+     ],
+     [
+      "service reply read",
+      false
+     ]
+    ],
+    "finding": null
    }
   ]
  },
  "enclave": {
-  "about": "WITNESS.md section 13: records signed by an attestor key that no list pins, carrying the token of an enclave (Google Confidential Space, PKI). The enclave entry here holds a throwaway test root; a real entry names Google's root, witness/confidential_space_root.crt. Each case is checked with check_witness (kind provider) or check_service_witness (kind service), against the pinned test_attestor (or the addresses the case lists) and the enclaves given (the entry below unless the case lists its own). For every case both checkers must give exactly the listed checks, in order. A case whose enclaves is \"ita\" is checked against enclave_ita instead: the same entry on Intel TDX that also names a throwaway root shaped like Intel Trust Authority's (RSA 3072, certificates signed with SHA-512), so its records must carry Intel's token too (PS384 or RS256, its kid the SHA-384 of the signing certificate, beside the certificates Intel serves for its key). pss holds RSASSA-PSS answers from node's OpenSSL: [hash, n, e, message, signature, salt length to require, whether it verifies], all hex.",
+  "about": "WITNESS.md section 13: records signed by an attestor key that no list pins, carrying the token of an enclave (Google Confidential Space, PKI). The enclave entry here holds a throwaway test root; a real entry names Google's root, witness/confidential_space_root.crt. Each case is checked with check_witness (kind provider) or check_service_witness (kind service), against the pinned test_attestor (or the addresses the case lists) and the enclaves given (the entry below unless the case lists its own). For every case both checkers must give exactly the listed checks, in order. A case whose enclaves is \"ita\" is checked against enclave_ita instead: the same entry on Intel TDX that also names a throwaway root shaped like Intel Trust Authority's (RSA 3072, certificates signed with SHA-512), so its records must carry Intel's token too (PS384 or RS256, its kid the SHA-384 of the signing certificate, beside the certificates Intel serves for its key). pss holds RSASSA-PSS answers from node's OpenSSL: [hash, n, e, message, signature, salt length to require, whether it verifies], all hex. The last case is a record of section 3 with no attestation, signed by a key it pins with no enclave listed, whose extracted body is empty: whole body fails for it from 2026-12-09.",
   "made_by": "witness/make_enclave_vectors.mjs",
   "sha2": [
    [
@@ -9861,6 +9922,71 @@
      ]
     ],
     "finding": "answered as the specification answers"
+   },
+   {
+    "name": "a pinned key and no enclave: the extracted body is empty (section 3, check 8)",
+    "note": "The first real record from Anthropic (witness/first-run/) with the body in its signed context made empty, as an attestor that left the chunk framing of the reply in place extracted it (the image of commit 765aa04, WITNESS.md section 13), signed again with a test key pinned here, with no enclave listed. From 2026-12-09 whole body fails: the attestor signed no body. reply read stops.",
+    "kind": "provider",
+    "record": {
+     "witness": "yoriai-witness-v1",
+     "provider": "anthropic",
+     "attestor": "wss://attestor.reclaimprotocol.org/ws",
+     "claim": {
+      "provider": "http",
+      "parameters": "{\"body\":\"{\\\"model\\\":\\\"claude-haiku-5-5\\\",\\\"max_tokens\\\":300,\\\"system\\\":\\\"You answer with JSON only.\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Is 7 a prime number? Reply with JSON only: {\\\\\\\"answer\\\\\\\": \\\\\\\"yes\\\\\\\"} or {\\\\\\\"answer\\\\\\\": \\\\\\\"no\\\\\\\"}.\\\"}]}\",\"headers\":{\"anthropic-version\":\"2023-06-01\",\"content-type\":\"application/json\",\"user-agent\":\"yoriai-witness/1 (+https://yoriai-ai.com)\"},\"method\":\"POST\",\"responseMatches\":[{\"type\":\"regex\",\"value\":\"\\\\r\\\\n\\\\r\\\\n(?<body>.*)$\"}],\"responseRedactions\":[],\"url\":\"https://api.anthropic.com/v1/messages\"}",
+      "owner": "0x7242ac5cac3822f22e7d435288d59b99b63fcaad",
+      "timestampS": 1796375851,
+      "context": "{\"extractedParameters\":{\"body\":\"\"},\"providerHash\":\"0x3a98be5c1d8fad37140d5315c85c81a6af8be07640468ed415d6bb02580a77bb\"}",
+      "identifier": "0x92ba2c711532405b80fa6b767249c011e412be13c137c1ece2e828939d8ad144",
+      "epoch": 1
+     },
+     "signature": "0x88f994320c7df03aecc4ed19c81d3c5df9ca3c13a13028a211fb6d2ee881c5b1328c0d25180f572c453e42099061fbfbd916814a135e84ce52ec9344e4fc00111b",
+     "signer": "0xa9b1d1303991f6fc10c4c2838280a13ccc1de8ea"
+    },
+    "attestors": [
+     "0xa9b1d1303991f6fc10c4c2838280a13ccc1de8ea"
+    ],
+    "enclaves": [],
+    "endpoints": null,
+    "expect": null,
+    "checks": [
+     [
+      "format",
+      true
+     ],
+     [
+      "identifier",
+      true
+     ],
+     [
+      "attestor signature",
+      true
+     ],
+     [
+      "parameters",
+      true
+     ],
+     [
+      "endpoint",
+      true
+     ],
+     [
+      "no key in claim",
+      true
+     ],
+     [
+      "whole request",
+      true
+     ],
+     [
+      "whole body",
+      false
+     ],
+     [
+      "reply read",
+      false
+     ]
+    ]
    }
   ]
  }

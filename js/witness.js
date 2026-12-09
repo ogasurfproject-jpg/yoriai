@@ -335,6 +335,14 @@ function attestedSigner(w, c, id, attestors, enclaves, add) {
   return signer
 }
 
+// The body the attestor extracted with the pattern of section 2, as the signed context holds it, or null.
+function extractedBody(c) {
+  try {
+    const b = JSON.parse(c.context).extractedParameters.body
+    return typeof b === 'string' ? b : null
+  } catch { return null }
+}
+
 export function checkWitness(w, { attestors = [], expect = null, endpoints = null, time = true, enclaves = [] } = {}) {
   const checks = []
   const add = (name, ok, why) => { checks.push([name, !!ok, why]); return !!ok }
@@ -370,9 +378,12 @@ export function checkWitness(w, { attestors = [], expect = null, endpoints = nul
   add('whole request', wholeReq, wholeReq ? 'the attestor read the whole request but the key' : 'part of the signed request was hidden from the attestor')
 
   const rm = params.responseMatches || []
-  const whole = rm.length === 1 && rm[0].type === 'regex' && rm[0].value === BODY_REGEX && !rm[0].invert &&
+  const pattern = rm.length === 1 && rm[0].type === 'regex' && rm[0].value === BODY_REGEX && !rm[0].invert &&
     (params.responseRedactions || []).length === 0
-  add('whole body', whole, whole ? 'the attestor saw and signed the whole response body' : 'the claim covers only part of the response')
+  const signedBody = extractedBody(c)
+  const whole = pattern && signedBody !== null && signedBody.length > 0
+  add('whole body', whole, whole ? 'the attestor saw and signed the whole response body'
+    : pattern ? 'the attestor signed no body: the body it extracted is empty or missing' : 'the claim covers only part of the response')
 
   let ctx = null
   try { ctx = JSON.parse(c.context) } catch { ctx = null }
@@ -459,8 +470,11 @@ export function checkServiceWitness(w, { attestors = [], endpoint = null, measur
   const wholeReq = typeof params.body === 'string' && !params.body.includes('{{') && Object.keys(params.paramValues || {}).length === 0
   add('whole request', wholeReq, wholeReq ? 'the attestor read the whole request' : 'part of the signed request was hidden from the attestor')
   const rm = params.responseMatches || []
-  const whole = rm.length === 1 && rm[0].type === 'regex' && rm[0].value === BODY_REGEX && !rm[0].invert && (params.responseRedactions || []).length === 0
-  add('whole body', whole, whole ? 'the attestor saw and signed the whole response body' : 'the claim covers only part of the response')
+  const pattern = rm.length === 1 && rm[0].type === 'regex' && rm[0].value === BODY_REGEX && !rm[0].invert && (params.responseRedactions || []).length === 0
+  const signedBody = extractedBody(c)
+  const whole = pattern && signedBody !== null && signedBody.length > 0
+  add('whole body', whole, whole ? 'the attestor saw and signed the whole response body'
+    : pattern ? 'the attestor signed no body: the body it extracted is empty or missing' : 'the claim covers only part of the response')
   let call = null, reply = null
   try {
     call = jsonrpcCall(JSON.parse(params.body))

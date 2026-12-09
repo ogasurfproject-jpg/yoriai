@@ -359,6 +359,15 @@ def _attested_signer(w, c, ident, attestors, enclaves, add):
     return signer
 
 
+def _extracted_body(c):
+    """The body the attestor extracted with the pattern of section 2, as the signed context holds it, or None."""
+    try:
+        b = json.loads(c["context"])["extractedParameters"]["body"]
+    except Exception:
+        return None
+    return b if isinstance(b, str) else None
+
+
 def check_witness(w, attestors=(), expect=None, endpoints=None, time=True, enclaves=()):
     """Returns {"checks": [(name, ok, why)], "reply", "request", "signer", "after_block"}; ok for all checks means
     it holds. after_block is _NO_BLOCK when the record names no block, None when it names one in the wrong shape."""
@@ -407,9 +416,13 @@ def check_witness(w, attestors=(), expect=None, endpoints=None, time=True, encla
     add("whole request", whole_req, "the attestor read the whole request but the key" if whole_req else "part of the signed request was hidden from the attestor")
 
     rm = params.get("responseMatches") or []
-    whole = (len(rm) == 1 and rm[0].get("type") == "regex" and rm[0].get("value") == BODY_REGEX and not rm[0].get("invert")
-             and len(params.get("responseRedactions") or []) == 0)
-    add("whole body", whole, "the attestor saw and signed the whole response body" if whole else "the claim covers only part of the response")
+    pattern = (len(rm) == 1 and rm[0].get("type") == "regex" and rm[0].get("value") == BODY_REGEX and not rm[0].get("invert")
+               and len(params.get("responseRedactions") or []) == 0)
+    signed_body = _extracted_body(c)
+    whole = pattern and signed_body is not None and len(signed_body) > 0
+    add("whole body", whole, "the attestor saw and signed the whole response body" if whole
+        else "the attestor signed no body: the body it extracted is empty or missing" if pattern
+        else "the claim covers only part of the response")
 
     try:
         body_text = json.loads(c["context"])["extractedParameters"]["body"]
@@ -532,9 +545,13 @@ def check_service_witness(w, attestors=(), endpoint=None, measure=None, time=Tru
     whole_req = isinstance(params.get("body"), str) and "{{" not in params["body"] and not (params.get("paramValues") or {})
     add("whole request", whole_req, "the attestor read the whole request" if whole_req else "part of the signed request was hidden from the attestor")
     rm = params.get("responseMatches") or []
-    whole = (len(rm) == 1 and rm[0].get("type") == "regex" and rm[0].get("value") == BODY_REGEX and not rm[0].get("invert")
-             and len(params.get("responseRedactions") or []) == 0)
-    add("whole body", whole, "the attestor saw and signed the whole response body" if whole else "the claim covers only part of the response")
+    pattern = (len(rm) == 1 and rm[0].get("type") == "regex" and rm[0].get("value") == BODY_REGEX and not rm[0].get("invert")
+               and len(params.get("responseRedactions") or []) == 0)
+    signed_body = _extracted_body(c)
+    whole = pattern and signed_body is not None and len(signed_body) > 0
+    add("whole body", whole, "the attestor saw and signed the whole response body" if whole
+        else "the attestor signed no body: the body it extracted is empty or missing" if pattern
+        else "the claim covers only part of the response")
     try:
         call = _jsonrpc_call(json.loads(params["body"]))
         reply = _jsonrpc_result(json.loads(json.loads(c["context"])["extractedParameters"]["body"]), call["id"]) if call else None
