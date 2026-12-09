@@ -32,8 +32,12 @@ jobs:
         run: python3 datasets/grounding-60-en/compute.py --check
       - name: Following 60 recomputes every preregistered number from its signed record
         run: python3 datasets/following-60-en/compute.py --check
-      - name: The panels fixed for scope 60 recompute from grounding 60 and following 60
-        run: python3 datasets/people-sets/select_across.py
+      - name: Scope 60 recomputes every preregistered number from its signed record
+        run: python3 datasets/scope-60-en/compute.py --check
+      - name: The panels chosen on grounding 60 and following 60, counted on scope 60
+        run: python3 datasets/people-sets/select_across.py --check
+      - name: The three people sets read together
+        run: python3 datasets/people-sets/pooled.py --check
       - name: The packages build from this commit and pass their own selftest
         run: |
           python3 packages/build.py --out build-out
