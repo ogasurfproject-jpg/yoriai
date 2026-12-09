@@ -1,0 +1,883 @@
+{
+ "spec": "LOG.md section 11 (yoriai-log-v1 checkpoints and witness cosignatures)",
+ "formats": [
+  "c2sp.org/tlog-checkpoint@v1.1.0",
+  "c2sp.org/signed-note@v1.1.0",
+  "c2sp.org/tlog-cosignature@v1.1.0",
+  "c2sp.org/tlog-witness@v1.1.0"
+ ],
+ "note": "TEST KEYS ONLY: every seed in this file is public and fixed; none is a key of the service or of any witness.",
+ "origin": "yoriai-ai.com/log",
+ "vkeys": [
+  {
+   "name": "yoriai-ai.com/log",
+   "type": 1,
+   "public_key": "7EHsrPGA5MbFbHzJ//Xqjrfizo6x7+QOy/offbDvntc=",
+   "vkey": "yoriai-ai.com/log+8a8e0406+AexB7KzxgOTGxWx8yf/16o634s6Ose/kDsv6H32w757X",
+   "what": "the service's log key (log/key.json); a public key, no seed"
+  },
+  {
+   "name": "yoriai-ai.com/log",
+   "type": 1,
+   "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+   "vkey": "yoriai-ai.com/log+967d170e+AQOhB7/zzhC+HXDdGOdLwJln5NYwm6UNXx3chmQSVTG4",
+   "what": "the test log key"
+  },
+  {
+   "name": "w1.witness.test.invalid",
+   "type": 4,
+   "public_key": "N4+TQC6kKeEidkny45n3YTW6v4POtu5FKwQygHdIQos=",
+   "vkey": "w1.witness.test.invalid+4087ab61+BDePk0AupCnhInZJ8uOZ92E1ur+DzrbuRSsEMoB3SEKL",
+   "what": "a test witness key"
+  },
+  {
+   "name": "w2.witness.test.invalid",
+   "type": 4,
+   "public_key": "vjuQaDcUA15KuiiKjJKJpJhcWFzCJ+hRFaj7t9fXLEw=",
+   "vkey": "w2.witness.test.invalid+31aa77b7+BL47kGg3FANeSrooioySiaSYXFhcwifoURWo+7fX1yxM",
+   "what": "a test witness key"
+  },
+  {
+   "name": "w3.witness.test.invalid",
+   "type": 4,
+   "public_key": "8ViarYGpv382X9P0BtBAGECOkbDIqCyq0C5Xge0atJE=",
+   "vkey": "w3.witness.test.invalid+02017770+BPFYmq2Bqb9/Nl/T9AbQQBhAjpGwyKgsqtAuV4HtGrSR",
+   "what": "a test witness key"
+  }
+ ],
+ "test_keys": {
+  "log_seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "other_log_seed_hex": "f71d2fef1bce3a8db790e07d08805242186f14a2067feb8200348c292287cb33",
+  "witnesses": [
+   {
+    "name": "w1.witness.test.invalid",
+    "seed_hex": "318d56af4bfa5d39d29d648df2d5806bb556d4e7bff3c2e8e2665ad4ac55c53e",
+    "vkey": "w1.witness.test.invalid+4087ab61+BDePk0AupCnhInZJ8uOZ92E1ur+DzrbuRSsEMoB3SEKL"
+   },
+   {
+    "name": "w2.witness.test.invalid",
+    "seed_hex": "433fb34b5f7085ff91822c6b0af1d53a9aa072c0f5cb4cfcb937985d8777fcf5",
+    "vkey": "w2.witness.test.invalid+31aa77b7+BL47kGg3FANeSrooioySiaSYXFhcwifoURWo+7fX1yxM"
+   },
+   {
+    "name": "w3.witness.test.invalid",
+    "seed_hex": "5ece72d129d3da2ec8f2a08f9ad0b0363b2a22fdfab876a59dc57909b69c9b12",
+    "vkey": "w3.witness.test.invalid+02017770+BPFYmq2Bqb9/Nl/T9AbQQBhAjpGwyKgsqtAuV4HtGrSR"
+   }
+  ]
+ },
+ "pinned": [
+  {
+   "name": "w1.witness.test.invalid",
+   "vkey": "w1.witness.test.invalid+4087ab61+BDePk0AupCnhInZJ8uOZ92E1ur+DzrbuRSsEMoB3SEKL"
+  },
+  {
+   "name": "w2.witness.test.invalid",
+   "vkey": "w2.witness.test.invalid+31aa77b7+BL47kGg3FANeSrooioySiaSYXFhcwifoURWo+7fX1yxM"
+  }
+ ],
+ "log_vkey": "yoriai-ai.com/log+967d170e+AQOhB7/zzhC+HXDdGOdLwJln5NYwm6UNXx3chmQSVTG4",
+ "signing": {
+  "size": 7,
+  "root": "8bec2c54a71c99a5d896e76d9b772a6d9cf462a30ed488ffd5314722c841de8d",
+  "time": 1765324800,
+  "checkpoint_text": "yoriai-ai.com/log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n",
+  "checkpoint": "yoriai-ai.com/log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 yoriai-ai.com/log ln0XDgbv3Bt3vCnnm0t/lFOi5JdmtwuKeG5gCPKHxCSSBbc4qkiK5Tha/I/bYkvd3nwbMZuH6rcxfpGIfuGCP+Rd/Qk=\n",
+  "cosignature_lines": [
+   "\u2014 w1.witness.test.invalid QIerYQAAAABpOLgAvpAs4a7iherIXiyLVbdl0eGx7X9JcvVjyUH/ijsu79Pn1ZSzP5Ey3DMFWmSFjYsYZXgN5A9CMFwOOUio9qJVDg==\n",
+   "\u2014 w2.witness.test.invalid Map3twAAAABpOLgAkEWhp/uK4adF8mgWdu9jo8uVc5Gi92Qy8Nv48uHdCwoakjwtelTfIZExw0D1ejwqdm47L5zM01zPCcBIAEDoDA==\n"
+  ],
+  "add_checkpoint_body": "old 5\ngBPNzkreD3blBwyLhK5tzP6jWxS06Mg2FK+w9xooZOk=\nTQjdOrWs1sFYK1nyGP4PgVuB4qoC2rOItfXa8uR608c=\nNj3C5LLVN9l0Urr+5dbk1+5OuPVt1WG/Cs7b59zuTe4=\ntP+gDeqsqC3/u1hgNjpFt/+Q313GRGbplSdZJvl8SpA=\n\nyoriai-ai.com/log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 yoriai-ai.com/log ln0XDgbv3Bt3vCnnm0t/lFOi5JdmtwuKeG5gCPKHxCSSBbc4qkiK5Tha/I/bYkvd3nwbMZuH6rcxfpGIfuGCP+Rd/Qk=\n"
+ },
+ "cases": [
+  {
+   "name": "two pinned witnesses cosign size 7; the receipt's head is of size 5",
+   "head": {
+    "size": 5,
+    "root": "a2b59cb000b92d8fbdf89e63379dac6354468d8cb05fe3721972a24055785dd4"
+   },
+   "witnessed": {
+    "checkpoint": "yoriai-ai.com/log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 yoriai-ai.com/log ln0XDgbv3Bt3vCnnm0t/lFOi5JdmtwuKeG5gCPKHxCSSBbc4qkiK5Tha/I/bYkvd3nwbMZuH6rcxfpGIfuGCP+Rd/Qk=\n\u2014 w1.witness.test.invalid QIerYQAAAABpOLgAvpAs4a7iherIXiyLVbdl0eGx7X9JcvVjyUH/ijsu79Pn1ZSzP5Ey3DMFWmSFjYsYZXgN5A9CMFwOOUio9qJVDg==\n\u2014 w2.witness.test.invalid Map3twAAAABpOLgAkEWhp/uK4adF8mgWdu9jo8uVc5Gi92Qy8Nv48uHdCwoakjwtelTfIZExw0D1ejwqdm47L5zM01zPCcBIAEDoDA==\n",
+    "consistency": {
+     "first": 5,
+     "second": 7,
+     "proof": [
+      "8013cdce4ade0f76e5070c8b84ae6dccfea35b14b4e8c83614afb0f71a2864e9",
+      "4d08dd3ab5acd6c1582b59f218fe0f815b81e2aa02dab388b5f5daf2e47ad3c7",
+      "363dc2e4b2d537d97452bafee5d6e4d7ee4eb8f56dd561bf0acedbe7dcee4dee",
+      "b4ffa00deaaca82dffbb5860363a45b7ff90df5dc64466e995275926f97c4a90"
+     ]
+    }
+   },
+   "expect": {
+    "status": "witnessed",
+    "cosigners": [
+     "w1.witness.test.invalid",
+     "w2.witness.test.invalid"
+    ]
+   }
+  },
+  {
+   "name": "the checkpoint is of the head's own size (empty proof)",
+   "head": {
+    "size": 7,
+    "root": "8bec2c54a71c99a5d896e76d9b772a6d9cf462a30ed488ffd5314722c841de8d"
+   },
+   "witnessed": {
+    "checkpoint": "yoriai-ai.com/log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 yoriai-ai.com/log ln0XDgbv3Bt3vCnnm0t/lFOi5JdmtwuKeG5gCPKHxCSSBbc4qkiK5Tha/I/bYkvd3nwbMZuH6rcxfpGIfuGCP+Rd/Qk=\n\u2014 w2.witness.test.invalid Map3twAAAABpOLgAkEWhp/uK4adF8mgWdu9jo8uVc5Gi92Qy8Nv48uHdCwoakjwtelTfIZExw0D1ejwqdm47L5zM01zPCcBIAEDoDA==\n",
+    "consistency": {
+     "first": 7,
+     "second": 7,
+     "proof": []
+    }
+   },
+   "expect": {
+    "status": "witnessed",
+    "cosigners": [
+     "w2.witness.test.invalid"
+    ]
+   }
+  },
+  {
+   "name": "a cosignature of a witness the checker does not pin is ignored",
+   "head": {
+    "size": 5,
+    "root": "a2b59cb000b92d8fbdf89e63379dac6354468d8cb05fe3721972a24055785dd4"
+   },
+   "witnessed": {
+    "checkpoint": "yoriai-ai.com/log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 yoriai-ai.com/log ln0XDgbv3Bt3vCnnm0t/lFOi5JdmtwuKeG5gCPKHxCSSBbc4qkiK5Tha/I/bYkvd3nwbMZuH6rcxfpGIfuGCP+Rd/Qk=\n\u2014 w3.witness.test.invalid AgF3cAAAAABpOLgA4kjEv+Qf3BKhwStEnFD4Qwv0s5wHc2rmJDF0A/9m62TwbeF0FEFOWCgh+W9pcpXciQlc8mB0j06r9WL1V6z/Cg==\n",
+    "consistency": {
+     "first": 5,
+     "second": 7,
+     "proof": [
+      "8013cdce4ade0f76e5070c8b84ae6dccfea35b14b4e8c83614afb0f71a2864e9",
+      "4d08dd3ab5acd6c1582b59f218fe0f815b81e2aa02dab388b5f5daf2e47ad3c7",
+      "363dc2e4b2d537d97452bafee5d6e4d7ee4eb8f56dd561bf0acedbe7dcee4dee",
+      "b4ffa00deaaca82dffbb5860363a45b7ff90df5dc64466e995275926f97c4a90"
+     ]
+    }
+   },
+   "expect": {
+    "status": "pending",
+    "cosigners": []
+   }
+  },
+  {
+   "name": "one pinned and one unpinned witness",
+   "head": {
+    "size": 5,
+    "root": "a2b59cb000b92d8fbdf89e63379dac6354468d8cb05fe3721972a24055785dd4"
+   },
+   "witnessed": {
+    "checkpoint": "yoriai-ai.com/log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 yoriai-ai.com/log ln0XDgbv3Bt3vCnnm0t/lFOi5JdmtwuKeG5gCPKHxCSSBbc4qkiK5Tha/I/bYkvd3nwbMZuH6rcxfpGIfuGCP+Rd/Qk=\n\u2014 w3.witness.test.invalid AgF3cAAAAABpOLgA4kjEv+Qf3BKhwStEnFD4Qwv0s5wHc2rmJDF0A/9m62TwbeF0FEFOWCgh+W9pcpXciQlc8mB0j06r9WL1V6z/Cg==\n\u2014 w1.witness.test.invalid QIerYQAAAABpOLgAvpAs4a7iherIXiyLVbdl0eGx7X9JcvVjyUH/ijsu79Pn1ZSzP5Ey3DMFWmSFjYsYZXgN5A9CMFwOOUio9qJVDg==\n",
+    "consistency": {
+     "first": 5,
+     "second": 7,
+     "proof": [
+      "8013cdce4ade0f76e5070c8b84ae6dccfea35b14b4e8c83614afb0f71a2864e9",
+      "4d08dd3ab5acd6c1582b59f218fe0f815b81e2aa02dab388b5f5daf2e47ad3c7",
+      "363dc2e4b2d537d97452bafee5d6e4d7ee4eb8f56dd561bf0acedbe7dcee4dee",
+      "b4ffa00deaaca82dffbb5860363a45b7ff90df5dc64466e995275926f97c4a90"
+     ]
+    }
+   },
+   "expect": {
+    "status": "witnessed",
+    "cosigners": [
+     "w1.witness.test.invalid"
+    ]
+   }
+  },
+  {
+   "name": "the cosignature is over another root",
+   "head": {
+    "size": 5,
+    "root": "a2b59cb000b92d8fbdf89e63379dac6354468d8cb05fe3721972a24055785dd4"
+   },
+   "witnessed": {
+    "checkpoint": "yoriai-ai.com/log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 yoriai-ai.com/log ln0XDgbv3Bt3vCnnm0t/lFOi5JdmtwuKeG5gCPKHxCSSBbc4qkiK5Tha/I/bYkvd3nwbMZuH6rcxfpGIfuGCP+Rd/Qk=\n\u2014 w1.witness.test.invalid QIerYQAAAABpOLgA1ybDXEXBAqkWTpWdwHS4ikcMF5NuMlcAay0ioNS935G4R8hJLb6eWPoNylosz3jZZxZfXgGt7PJF3rIdOkLyCA==\n",
+    "consistency": {
+     "first": 5,
+     "second": 7,
+     "proof": [
+      "8013cdce4ade0f76e5070c8b84ae6dccfea35b14b4e8c83614afb0f71a2864e9",
+      "4d08dd3ab5acd6c1582b59f218fe0f815b81e2aa02dab388b5f5daf2e47ad3c7",
+      "363dc2e4b2d537d97452bafee5d6e4d7ee4eb8f56dd561bf0acedbe7dcee4dee",
+      "b4ffa00deaaca82dffbb5860363a45b7ff90df5dc64466e995275926f97c4a90"
+     ]
+    }
+   },
+   "expect": {
+    "status": "failed",
+    "cosigners": []
+   }
+  },
+  {
+   "name": "the time field of the cosignature is changed",
+   "head": {
+    "size": 5,
+    "root": "a2b59cb000b92d8fbdf89e63379dac6354468d8cb05fe3721972a24055785dd4"
+   },
+   "witnessed": {
+    "checkpoint": "yoriai-ai.com/log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 yoriai-ai.com/log ln0XDgbv3Bt3vCnnm0t/lFOi5JdmtwuKeG5gCPKHxCSSBbc4qkiK5Tha/I/bYkvd3nwbMZuH6rcxfpGIfuGCP+Rd/Qk=\n\u2014 w1.witness.test.invalid QIerYQAAAABpOLgBvpAs4a7iherIXiyLVbdl0eGx7X9JcvVjyUH/ijsu79Pn1ZSzP5Ey3DMFWmSFjYsYZXgN5A9CMFwOOUio9qJVDg==\n",
+    "consistency": {
+     "first": 5,
+     "second": 7,
+     "proof": [
+      "8013cdce4ade0f76e5070c8b84ae6dccfea35b14b4e8c83614afb0f71a2864e9",
+      "4d08dd3ab5acd6c1582b59f218fe0f815b81e2aa02dab388b5f5daf2e47ad3c7",
+      "363dc2e4b2d537d97452bafee5d6e4d7ee4eb8f56dd561bf0acedbe7dcee4dee",
+      "b4ffa00deaaca82dffbb5860363a45b7ff90df5dc64466e995275926f97c4a90"
+     ]
+    }
+   },
+   "expect": {
+    "status": "failed",
+    "cosigners": []
+   }
+  },
+  {
+   "name": "the cosignature line names a pinned witness with another key id",
+   "head": {
+    "size": 5,
+    "root": "a2b59cb000b92d8fbdf89e63379dac6354468d8cb05fe3721972a24055785dd4"
+   },
+   "witnessed": {
+    "checkpoint": "yoriai-ai.com/log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 yoriai-ai.com/log ln0XDgbv3Bt3vCnnm0t/lFOi5JdmtwuKeG5gCPKHxCSSBbc4qkiK5Tha/I/bYkvd3nwbMZuH6rcxfpGIfuGCP+Rd/Qk=\n\u2014 w1.witness.test.invalid v4erYQAAAABpOLgAvpAs4a7iherIXiyLVbdl0eGx7X9JcvVjyUH/ijsu79Pn1ZSzP5Ey3DMFWmSFjYsYZXgN5A9CMFwOOUio9qJVDg==\n",
+    "consistency": {
+     "first": 5,
+     "second": 7,
+     "proof": [
+      "8013cdce4ade0f76e5070c8b84ae6dccfea35b14b4e8c83614afb0f71a2864e9",
+      "4d08dd3ab5acd6c1582b59f218fe0f815b81e2aa02dab388b5f5daf2e47ad3c7",
+      "363dc2e4b2d537d97452bafee5d6e4d7ee4eb8f56dd561bf0acedbe7dcee4dee",
+      "b4ffa00deaaca82dffbb5860363a45b7ff90df5dc64466e995275926f97c4a90"
+     ]
+    }
+   },
+   "expect": {
+    "status": "pending",
+    "cosigners": []
+   },
+   "note": "signed-note: a line whose key id is not the pinned one is a signature of an unknown key and is ignored"
+  },
+  {
+   "name": "a cosignature cut to 64 bytes",
+   "head": {
+    "size": 5,
+    "root": "a2b59cb000b92d8fbdf89e63379dac6354468d8cb05fe3721972a24055785dd4"
+   },
+   "witnessed": {
+    "checkpoint": "yoriai-ai.com/log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 yoriai-ai.com/log ln0XDgbv3Bt3vCnnm0t/lFOi5JdmtwuKeG5gCPKHxCSSBbc4qkiK5Tha/I/bYkvd3nwbMZuH6rcxfpGIfuGCP+Rd/Qk=\n\u2014 w1.witness.test.invalid QIerYb6QLOGu4oXqyF4si1W3ZdHhse1/SXL1Y8lB/4o7Lu/T59WUsz+RMtwzBVpkhY2LGGV4DeQPQjBcDjlIqPaiVQ4=\n",
+    "consistency": {
+     "first": 5,
+     "second": 7,
+     "proof": [
+      "8013cdce4ade0f76e5070c8b84ae6dccfea35b14b4e8c83614afb0f71a2864e9",
+      "4d08dd3ab5acd6c1582b59f218fe0f815b81e2aa02dab388b5f5daf2e47ad3c7",
+      "363dc2e4b2d537d97452bafee5d6e4d7ee4eb8f56dd561bf0acedbe7dcee4dee",
+      "b4ffa00deaaca82dffbb5860363a45b7ff90df5dc64466e995275926f97c4a90"
+     ]
+    }
+   },
+   "expect": {
+    "status": "failed",
+    "cosigners": []
+   }
+  },
+  {
+   "name": "split view: a cosigned checkpoint of the head's size with another root",
+   "head": {
+    "size": 7,
+    "root": "8bec2c54a71c99a5d896e76d9b772a6d9cf462a30ed488ffd5314722c841de8d"
+   },
+   "witnessed": {
+    "checkpoint": "yoriai-ai.com/log\n7\nCt3qhD4cRQwRhLodKootvVfij9phxK418Sbz4rNrEw8=\n\n\u2014 yoriai-ai.com/log ln0XDvrKdpxTQQLTLA+phfrGLMt5m+LX6vfSBvzNHlX6QmZsWNUv4/+A8ummSBvfLJM3MNL84fh8igYyFJYf9wfn9Ak=\n\u2014 w1.witness.test.invalid QIerYQAAAABpOLgA1ybDXEXBAqkWTpWdwHS4ikcMF5NuMlcAay0ioNS935G4R8hJLb6eWPoNylosz3jZZxZfXgGt7PJF3rIdOkLyCA==\n\u2014 w2.witness.test.invalid Map3twAAAABpOLgAmgXycYNHyuudJDKNjh+ZK7xtaACmPGSBh5dfQ+v4j0qqrqTQsMYLc49nQ1M2ncocKqy5OpC0XHAGM6/xZmnGDg==\n",
+    "consistency": {
+     "first": 7,
+     "second": 7,
+     "proof": []
+    }
+   },
+   "expect": {
+    "status": "failed",
+    "cosigners": []
+   }
+  },
+  {
+   "name": "split view: a larger cosigned checkpoint that does not extend the head",
+   "head": {
+    "size": 5,
+    "root": "a2b59cb000b92d8fbdf89e63379dac6354468d8cb05fe3721972a24055785dd4"
+   },
+   "witnessed": {
+    "checkpoint": "yoriai-ai.com/log\n7\nCt3qhD4cRQwRhLodKootvVfij9phxK418Sbz4rNrEw8=\n\n\u2014 yoriai-ai.com/log ln0XDvrKdpxTQQLTLA+phfrGLMt5m+LX6vfSBvzNHlX6QmZsWNUv4/+A8ummSBvfLJM3MNL84fh8igYyFJYf9wfn9Ak=\n\u2014 w1.witness.test.invalid QIerYQAAAABpOLgA1ybDXEXBAqkWTpWdwHS4ikcMF5NuMlcAay0ioNS935G4R8hJLb6eWPoNylosz3jZZxZfXgGt7PJF3rIdOkLyCA==\n",
+    "consistency": {
+     "first": 5,
+     "second": 7,
+     "proof": [
+      "8013cdce4ade0f76e5070c8b84ae6dccfea35b14b4e8c83614afb0f71a2864e9",
+      "4d08dd3ab5acd6c1582b59f218fe0f815b81e2aa02dab388b5f5daf2e47ad3c7",
+      "363dc2e4b2d537d97452bafee5d6e4d7ee4eb8f56dd561bf0acedbe7dcee4dee",
+      "b4ffa00deaaca82dffbb5860363a45b7ff90df5dc64466e995275926f97c4a90"
+     ]
+    }
+   },
+   "expect": {
+    "status": "failed",
+    "cosigners": []
+   }
+  },
+  {
+   "name": "a checkpoint with no cosignature",
+   "head": {
+    "size": 5,
+    "root": "a2b59cb000b92d8fbdf89e63379dac6354468d8cb05fe3721972a24055785dd4"
+   },
+   "witnessed": {
+    "checkpoint": "yoriai-ai.com/log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 yoriai-ai.com/log ln0XDgbv3Bt3vCnnm0t/lFOi5JdmtwuKeG5gCPKHxCSSBbc4qkiK5Tha/I/bYkvd3nwbMZuH6rcxfpGIfuGCP+Rd/Qk=\n",
+    "consistency": {
+     "first": 5,
+     "second": 7,
+     "proof": [
+      "8013cdce4ade0f76e5070c8b84ae6dccfea35b14b4e8c83614afb0f71a2864e9",
+      "4d08dd3ab5acd6c1582b59f218fe0f815b81e2aa02dab388b5f5daf2e47ad3c7",
+      "363dc2e4b2d537d97452bafee5d6e4d7ee4eb8f56dd561bf0acedbe7dcee4dee",
+      "b4ffa00deaaca82dffbb5860363a45b7ff90df5dc64466e995275926f97c4a90"
+     ]
+    }
+   },
+   "expect": {
+    "status": "pending",
+    "cosigners": []
+   }
+  },
+  {
+   "name": "no cosigned checkpoint at all",
+   "head": {
+    "size": 5,
+    "root": "a2b59cb000b92d8fbdf89e63379dac6354468d8cb05fe3721972a24055785dd4"
+   },
+   "witnessed": null,
+   "expect": {
+    "status": "pending",
+    "cosigners": []
+   }
+  },
+  {
+   "name": "the newest cosigned checkpoint is older than the head",
+   "head": {
+    "size": 8,
+    "root": "07c3c58972353617b67214e393b92f9b6febde2150a10bf8eba59d72557d3761"
+   },
+   "witnessed": {
+    "checkpoint": "yoriai-ai.com/log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 yoriai-ai.com/log ln0XDgbv3Bt3vCnnm0t/lFOi5JdmtwuKeG5gCPKHxCSSBbc4qkiK5Tha/I/bYkvd3nwbMZuH6rcxfpGIfuGCP+Rd/Qk=\n\u2014 w1.witness.test.invalid QIerYQAAAABpOLgAvpAs4a7iherIXiyLVbdl0eGx7X9JcvVjyUH/ijsu79Pn1ZSzP5Ey3DMFWmSFjYsYZXgN5A9CMFwOOUio9qJVDg==\n",
+    "consistency": null
+   },
+   "expect": {
+    "status": "pending",
+    "cosigners": []
+   }
+  },
+  {
+   "name": "a hash of the consistency proof changed",
+   "head": {
+    "size": 5,
+    "root": "a2b59cb000b92d8fbdf89e63379dac6354468d8cb05fe3721972a24055785dd4"
+   },
+   "witnessed": {
+    "checkpoint": "yoriai-ai.com/log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 yoriai-ai.com/log ln0XDgbv3Bt3vCnnm0t/lFOi5JdmtwuKeG5gCPKHxCSSBbc4qkiK5Tha/I/bYkvd3nwbMZuH6rcxfpGIfuGCP+Rd/Qk=\n\u2014 w1.witness.test.invalid QIerYQAAAABpOLgAvpAs4a7iherIXiyLVbdl0eGx7X9JcvVjyUH/ijsu79Pn1ZSzP5Ey3DMFWmSFjYsYZXgN5A9CMFwOOUio9qJVDg==\n",
+    "consistency": {
+     "first": 5,
+     "second": 7,
+     "proof": [
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "4d08dd3ab5acd6c1582b59f218fe0f815b81e2aa02dab388b5f5daf2e47ad3c7",
+      "363dc2e4b2d537d97452bafee5d6e4d7ee4eb8f56dd561bf0acedbe7dcee4dee",
+      "b4ffa00deaaca82dffbb5860363a45b7ff90df5dc64466e995275926f97c4a90"
+     ]
+    }
+   },
+   "expect": {
+    "status": "failed",
+    "cosigners": []
+   }
+  },
+  {
+   "name": "the consistency proof is from another size",
+   "head": {
+    "size": 5,
+    "root": "a2b59cb000b92d8fbdf89e63379dac6354468d8cb05fe3721972a24055785dd4"
+   },
+   "witnessed": {
+    "checkpoint": "yoriai-ai.com/log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 yoriai-ai.com/log ln0XDgbv3Bt3vCnnm0t/lFOi5JdmtwuKeG5gCPKHxCSSBbc4qkiK5Tha/I/bYkvd3nwbMZuH6rcxfpGIfuGCP+Rd/Qk=\n\u2014 w1.witness.test.invalid QIerYQAAAABpOLgAvpAs4a7iherIXiyLVbdl0eGx7X9JcvVjyUH/ijsu79Pn1ZSzP5Ey3DMFWmSFjYsYZXgN5A9CMFwOOUio9qJVDg==\n",
+    "consistency": {
+     "first": 4,
+     "second": 7,
+     "proof": [
+      "492717ad8a78b8bfa936542b8b41dc7df78ea2e0328a9c8b5ec41c501a752167"
+     ]
+    }
+   },
+   "expect": {
+    "status": "failed",
+    "cosigners": []
+   }
+  },
+  {
+   "name": "another origin",
+   "head": {
+    "size": 5,
+    "root": "a2b59cb000b92d8fbdf89e63379dac6354468d8cb05fe3721972a24055785dd4"
+   },
+   "witnessed": {
+    "checkpoint": "example.com/another-log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 example.com/another-log 4dpCArxltx7q9K6QT08YTdARzuiKG95Flk5h7GV3WtIndixTyUdK9ji2AFRoBbRHIZzvtIkwBHMMEgkAJ73f8Ca/Bwo=\n\u2014 w1.witness.test.invalid QIerYQAAAABpOLgAfs38gHIKY/M8DMQWRpQLaf4qf/GhdcAgYgVs4ZR33BQ8z/WkstFibQzYg6Dywf2QJTLT/ah0SpDdIwDnl12MDw==\n",
+    "consistency": {
+     "first": 5,
+     "second": 7,
+     "proof": [
+      "8013cdce4ade0f76e5070c8b84ae6dccfea35b14b4e8c83614afb0f71a2864e9",
+      "4d08dd3ab5acd6c1582b59f218fe0f815b81e2aa02dab388b5f5daf2e47ad3c7",
+      "363dc2e4b2d537d97452bafee5d6e4d7ee4eb8f56dd561bf0acedbe7dcee4dee",
+      "b4ffa00deaaca82dffbb5860363a45b7ff90df5dc64466e995275926f97c4a90"
+     ]
+    }
+   },
+   "expect": {
+    "status": "failed",
+    "cosigners": []
+   }
+  },
+  {
+   "name": "the log's signature does not verify",
+   "head": {
+    "size": 5,
+    "root": "a2b59cb000b92d8fbdf89e63379dac6354468d8cb05fe3721972a24055785dd4"
+   },
+   "witnessed": {
+    "checkpoint": "yoriai-ai.com/log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 yoriai-ai.com/log ln0XDgbv3Bt3vCjnm0t/lFOi5JdmtwuKeG5gCPKHxCSSBbc4qkiK5Tha/I/bYkvd3nwbMZuH6rcxfpGIfuGCP+Rd/Qk=\n\u2014 w1.witness.test.invalid QIerYQAAAABpOLgAvpAs4a7iherIXiyLVbdl0eGx7X9JcvVjyUH/ijsu79Pn1ZSzP5Ey3DMFWmSFjYsYZXgN5A9CMFwOOUio9qJVDg==\n",
+    "consistency": {
+     "first": 5,
+     "second": 7,
+     "proof": [
+      "8013cdce4ade0f76e5070c8b84ae6dccfea35b14b4e8c83614afb0f71a2864e9",
+      "4d08dd3ab5acd6c1582b59f218fe0f815b81e2aa02dab388b5f5daf2e47ad3c7",
+      "363dc2e4b2d537d97452bafee5d6e4d7ee4eb8f56dd561bf0acedbe7dcee4dee",
+      "b4ffa00deaaca82dffbb5860363a45b7ff90df5dc64466e995275926f97c4a90"
+     ]
+    }
+   },
+   "expect": {
+    "status": "failed",
+    "cosigners": []
+   }
+  },
+  {
+   "name": "signed by another key under the log's name only",
+   "head": {
+    "size": 5,
+    "root": "a2b59cb000b92d8fbdf89e63379dac6354468d8cb05fe3721972a24055785dd4"
+   },
+   "witnessed": {
+    "checkpoint": "yoriai-ai.com/log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 yoriai-ai.com/log Vbu0noK1k1l6h8TKw9/y8RAmHLNd2H2r3I8mKRs9wz+bJ6otjn8cit3KG55UKMJQg1nBGA7NwBv2dYXpx2FernHAhAM=\n\u2014 w1.witness.test.invalid QIerYQAAAABpOLgAvpAs4a7iherIXiyLVbdl0eGx7X9JcvVjyUH/ijsu79Pn1ZSzP5Ey3DMFWmSFjYsYZXgN5A9CMFwOOUio9qJVDg==\n",
+    "consistency": {
+     "first": 5,
+     "second": 7,
+     "proof": [
+      "8013cdce4ade0f76e5070c8b84ae6dccfea35b14b4e8c83614afb0f71a2864e9",
+      "4d08dd3ab5acd6c1582b59f218fe0f815b81e2aa02dab388b5f5daf2e47ad3c7",
+      "363dc2e4b2d537d97452bafee5d6e4d7ee4eb8f56dd561bf0acedbe7dcee4dee",
+      "b4ffa00deaaca82dffbb5860363a45b7ff90df5dc64466e995275926f97c4a90"
+     ]
+    }
+   },
+   "expect": {
+    "status": "failed",
+    "cosigners": []
+   }
+  },
+  {
+   "name": "a signature line in base64 that is not canonical",
+   "head": {
+    "size": 5,
+    "root": "a2b59cb000b92d8fbdf89e63379dac6354468d8cb05fe3721972a24055785dd4"
+   },
+   "witnessed": {
+    "checkpoint": "yoriai-ai.com/log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 yoriai-ai.com/log ln0XDgbv3Bt3vCnnm0t/lFOi5JdmtwuKeG5gCPKHxCSSBbc4qkiK5Tha/I/bYkvd3nwbMZuH6rcxfpGIfuGCP+Rd/Qk=\n\u2014 w1.witness.test.invalid QIerYQAAAABpOLgAvpAs4a7iherIXiyLVbdl0eGx7X9JcvVjyUH/ijsu79Pn1ZSzP5Ey3DMFWmSFjYsYZXgN5A9CMFwOOUio9qJVDh==\n",
+    "consistency": {
+     "first": 5,
+     "second": 7,
+     "proof": [
+      "8013cdce4ade0f76e5070c8b84ae6dccfea35b14b4e8c83614afb0f71a2864e9",
+      "4d08dd3ab5acd6c1582b59f218fe0f815b81e2aa02dab388b5f5daf2e47ad3c7",
+      "363dc2e4b2d537d97452bafee5d6e4d7ee4eb8f56dd561bf0acedbe7dcee4dee",
+      "b4ffa00deaaca82dffbb5860363a45b7ff90df5dc64466e995275926f97c4a90"
+     ]
+    }
+   },
+   "expect": {
+    "status": "failed",
+    "cosigners": []
+   }
+  },
+  {
+   "name": "a checkpoint with a size line of leading zeroes",
+   "head": {
+    "size": 5,
+    "root": "a2b59cb000b92d8fbdf89e63379dac6354468d8cb05fe3721972a24055785dd4"
+   },
+   "witnessed": {
+    "checkpoint": "yoriai-ai.com/log\n07\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 yoriai-ai.com/log ln0XDgbv3Bt3vCnnm0t/lFOi5JdmtwuKeG5gCPKHxCSSBbc4qkiK5Tha/I/bYkvd3nwbMZuH6rcxfpGIfuGCP+Rd/Qk=\n\u2014 w1.witness.test.invalid QIerYQAAAABpOLgAvpAs4a7iherIXiyLVbdl0eGx7X9JcvVjyUH/ijsu79Pn1ZSzP5Ey3DMFWmSFjYsYZXgN5A9CMFwOOUio9qJVDg==\n",
+    "consistency": {
+     "first": 5,
+     "second": 7,
+     "proof": [
+      "8013cdce4ade0f76e5070c8b84ae6dccfea35b14b4e8c83614afb0f71a2864e9",
+      "4d08dd3ab5acd6c1582b59f218fe0f815b81e2aa02dab388b5f5daf2e47ad3c7",
+      "363dc2e4b2d537d97452bafee5d6e4d7ee4eb8f56dd561bf0acedbe7dcee4dee",
+      "b4ffa00deaaca82dffbb5860363a45b7ff90df5dc64466e995275926f97c4a90"
+     ]
+    }
+   },
+   "expect": {
+    "status": "failed",
+    "cosigners": []
+   }
+  }
+ ],
+ "split_views": [
+  {
+   "name": "the same size, two roots",
+   "a": "yoriai-ai.com/log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 yoriai-ai.com/log ln0XDgbv3Bt3vCnnm0t/lFOi5JdmtwuKeG5gCPKHxCSSBbc4qkiK5Tha/I/bYkvd3nwbMZuH6rcxfpGIfuGCP+Rd/Qk=\n",
+   "b": "yoriai-ai.com/log\n7\nCt3qhD4cRQwRhLodKootvVfij9phxK418Sbz4rNrEw8=\n\n\u2014 yoriai-ai.com/log ln0XDvrKdpxTQQLTLA+phfrGLMt5m+LX6vfSBvzNHlX6QmZsWNUv4/+A8ummSBvfLJM3MNL84fh8igYyFJYf9wfn9Ak=\n",
+   "split": true
+  },
+  {
+   "name": "two sizes",
+   "a": "yoriai-ai.com/log\n6\nAY98qxfMrBBevOy80/9TuYHQi5xP+UhnXbJLev5ftEY=\n\n\u2014 yoriai-ai.com/log ln0XDnQefAReElQl0i4DcY7PiEsw7ocr9D52hZ4wTUn5veKsIbShqx/X3DQF/3qvnDDsqqrg9/s+TNAnh/EhmrgsoAc=\n",
+   "b": "yoriai-ai.com/log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 yoriai-ai.com/log ln0XDgbv3Bt3vCnnm0t/lFOi5JdmtwuKeG5gCPKHxCSSBbc4qkiK5Tha/I/bYkvd3nwbMZuH6rcxfpGIfuGCP+Rd/Qk=\n",
+   "split": false
+  },
+  {
+   "name": "the same checkpoint twice",
+   "a": "yoriai-ai.com/log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 yoriai-ai.com/log ln0XDgbv3Bt3vCnnm0t/lFOi5JdmtwuKeG5gCPKHxCSSBbc4qkiK5Tha/I/bYkvd3nwbMZuH6rcxfpGIfuGCP+Rd/Qk=\n",
+   "b": "yoriai-ai.com/log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 yoriai-ai.com/log ln0XDgbv3Bt3vCnnm0t/lFOi5JdmtwuKeG5gCPKHxCSSBbc4qkiK5Tha/I/bYkvd3nwbMZuH6rcxfpGIfuGCP+Rd/Qk=\n\u2014 w1.witness.test.invalid QIerYQAAAABpOLgAvpAs4a7iherIXiyLVbdl0eGx7X9JcvVjyUH/ijsu79Pn1ZSzP5Ey3DMFWmSFjYsYZXgN5A9CMFwOOUio9qJVDg==\n",
+   "split": false
+  },
+  {
+   "name": "one of the two not signed by the log",
+   "a": "yoriai-ai.com/log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 yoriai-ai.com/log ln0XDgbv3Bt3vCnnm0t/lFOi5JdmtwuKeG5gCPKHxCSSBbc4qkiK5Tha/I/bYkvd3nwbMZuH6rcxfpGIfuGCP+Rd/Qk=\n",
+   "b": "yoriai-ai.com/log\n7\nCt3qhD4cRQwRhLodKootvVfij9phxK418Sbz4rNrEw8=\n\n\u2014 yoriai-ai.com/log Vbu0nmlSqoL/fM/QKHofWWkivJ1KsJqnXBzKhZtmGCCcujnDClmijz/TQ8tm7K/UVP1LtPIl0cZ6cvluTAwuHNY3ww8=\n",
+   "split": false
+  }
+ ],
+ "receipts": [
+  {
+   "name": "a receipt with no witnessed member: no check 12",
+   "receipt": {
+    "log": "yoriai-log-v1",
+    "index": 4,
+    "body": {
+     "log": "yoriai-log-v1",
+     "issued_at": "2026-12-10T00:00:04Z",
+     "input_commitment": "05133bc6fed27897227ce0f1684b30eb941286ba332fdc574b5460c6e910f47a",
+     "output_commitment": "8630d049f19748a061563debf1bf3fd35942fcdf527a6b5829f6e340248af8af",
+     "measure_method": "yoriai-measure-v2",
+     "version": "0.25.0"
+    },
+    "leaf_hash": "8013cdce4ade0f76e5070c8b84ae6dccfea35b14b4e8c83614afb0f71a2864e9",
+    "salt": "00000000000000000000000000000005",
+    "inclusion": {
+     "size": 5,
+     "path": [
+      "b4ffa00deaaca82dffbb5860363a45b7ff90df5dc64466e995275926f97c4a90"
+     ],
+     "head": {
+      "log": "yoriai-log-v1",
+      "size": 5,
+      "root": "a2b59cb000b92d8fbdf89e63379dac6354468d8cb05fe3721972a24055785dd4",
+      "issued_at": "2026-12-10T00:01:00Z",
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:56475aa75463474c",
+       "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+       "value": "njfAeqH72jmSb1hdg6BgGm0cybRxJJ7p319XKCMGdSivYpBhMQS+4NlAgv6Tz8k7IGRU5LyehIO3uTG56P3+AA=="
+      }
+     }
+    },
+    "sig": {
+     "alg": "Ed25519",
+     "kid": "ed25519:56475aa75463474c",
+     "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+     "value": "/7+LLTHnZtmBkwyga1FePi4IVwm+eDDbw/cubawNSDbyNCBYrxGQ4E/DTgzWP1zGVjXUdW54MDo/n9yNNr9LDg=="
+    }
+   },
+   "key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+   "expect": [
+    [
+     "format",
+     true
+    ],
+    [
+     "receipt signature",
+     true
+    ],
+    [
+     "leaf hash",
+     true
+    ],
+    [
+     "head signature",
+     true
+    ],
+    [
+     "inclusion",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "a receipt with a cosigned checkpoint",
+   "receipt": {
+    "log": "yoriai-log-v1",
+    "index": 4,
+    "body": {
+     "log": "yoriai-log-v1",
+     "issued_at": "2026-12-10T00:00:04Z",
+     "input_commitment": "05133bc6fed27897227ce0f1684b30eb941286ba332fdc574b5460c6e910f47a",
+     "output_commitment": "8630d049f19748a061563debf1bf3fd35942fcdf527a6b5829f6e340248af8af",
+     "measure_method": "yoriai-measure-v2",
+     "version": "0.25.0"
+    },
+    "leaf_hash": "8013cdce4ade0f76e5070c8b84ae6dccfea35b14b4e8c83614afb0f71a2864e9",
+    "salt": "00000000000000000000000000000005",
+    "inclusion": {
+     "size": 5,
+     "path": [
+      "b4ffa00deaaca82dffbb5860363a45b7ff90df5dc64466e995275926f97c4a90"
+     ],
+     "head": {
+      "log": "yoriai-log-v1",
+      "size": 5,
+      "root": "a2b59cb000b92d8fbdf89e63379dac6354468d8cb05fe3721972a24055785dd4",
+      "issued_at": "2026-12-10T00:01:00Z",
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:56475aa75463474c",
+       "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+       "value": "njfAeqH72jmSb1hdg6BgGm0cybRxJJ7p319XKCMGdSivYpBhMQS+4NlAgv6Tz8k7IGRU5LyehIO3uTG56P3+AA=="
+      }
+     }
+    },
+    "sig": {
+     "alg": "Ed25519",
+     "kid": "ed25519:56475aa75463474c",
+     "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+     "value": "/7+LLTHnZtmBkwyga1FePi4IVwm+eDDbw/cubawNSDbyNCBYrxGQ4E/DTgzWP1zGVjXUdW54MDo/n9yNNr9LDg=="
+    },
+    "witnessed": {
+     "checkpoint": "yoriai-ai.com/log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 yoriai-ai.com/log ln0XDgbv3Bt3vCnnm0t/lFOi5JdmtwuKeG5gCPKHxCSSBbc4qkiK5Tha/I/bYkvd3nwbMZuH6rcxfpGIfuGCP+Rd/Qk=\n\u2014 w1.witness.test.invalid QIerYQAAAABpOLgAvpAs4a7iherIXiyLVbdl0eGx7X9JcvVjyUH/ijsu79Pn1ZSzP5Ey3DMFWmSFjYsYZXgN5A9CMFwOOUio9qJVDg==\n\u2014 w2.witness.test.invalid Map3twAAAABpOLgAkEWhp/uK4adF8mgWdu9jo8uVc5Gi92Qy8Nv48uHdCwoakjwtelTfIZExw0D1ejwqdm47L5zM01zPCcBIAEDoDA==\n",
+     "consistency": {
+      "first": 5,
+      "second": 7,
+      "proof": [
+       "8013cdce4ade0f76e5070c8b84ae6dccfea35b14b4e8c83614afb0f71a2864e9",
+       "4d08dd3ab5acd6c1582b59f218fe0f815b81e2aa02dab388b5f5daf2e47ad3c7",
+       "363dc2e4b2d537d97452bafee5d6e4d7ee4eb8f56dd561bf0acedbe7dcee4dee",
+       "b4ffa00deaaca82dffbb5860363a45b7ff90df5dc64466e995275926f97c4a90"
+      ]
+     }
+    }
+   },
+   "key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+   "expect": [
+    [
+     "format",
+     true
+    ],
+    [
+     "receipt signature",
+     true
+    ],
+    [
+     "leaf hash",
+     true
+    ],
+    [
+     "head signature",
+     true
+    ],
+    [
+     "inclusion",
+     true
+    ],
+    [
+     "witnessed",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "a receipt with a checkpoint not yet cosigned: pending, not a failure",
+   "receipt": {
+    "log": "yoriai-log-v1",
+    "index": 4,
+    "body": {
+     "log": "yoriai-log-v1",
+     "issued_at": "2026-12-10T00:00:04Z",
+     "input_commitment": "05133bc6fed27897227ce0f1684b30eb941286ba332fdc574b5460c6e910f47a",
+     "output_commitment": "8630d049f19748a061563debf1bf3fd35942fcdf527a6b5829f6e340248af8af",
+     "measure_method": "yoriai-measure-v2",
+     "version": "0.25.0"
+    },
+    "leaf_hash": "8013cdce4ade0f76e5070c8b84ae6dccfea35b14b4e8c83614afb0f71a2864e9",
+    "salt": "00000000000000000000000000000005",
+    "inclusion": {
+     "size": 5,
+     "path": [
+      "b4ffa00deaaca82dffbb5860363a45b7ff90df5dc64466e995275926f97c4a90"
+     ],
+     "head": {
+      "log": "yoriai-log-v1",
+      "size": 5,
+      "root": "a2b59cb000b92d8fbdf89e63379dac6354468d8cb05fe3721972a24055785dd4",
+      "issued_at": "2026-12-10T00:01:00Z",
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:56475aa75463474c",
+       "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+       "value": "njfAeqH72jmSb1hdg6BgGm0cybRxJJ7p319XKCMGdSivYpBhMQS+4NlAgv6Tz8k7IGRU5LyehIO3uTG56P3+AA=="
+      }
+     }
+    },
+    "sig": {
+     "alg": "Ed25519",
+     "kid": "ed25519:56475aa75463474c",
+     "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+     "value": "/7+LLTHnZtmBkwyga1FePi4IVwm+eDDbw/cubawNSDbyNCBYrxGQ4E/DTgzWP1zGVjXUdW54MDo/n9yNNr9LDg=="
+    },
+    "witnessed": {
+     "checkpoint": "yoriai-ai.com/log\n7\ni+wsVKccmaXYludtm3cqbZz0YqMO1Ij/1TFHIshB3o0=\n\n\u2014 yoriai-ai.com/log ln0XDgbv3Bt3vCnnm0t/lFOi5JdmtwuKeG5gCPKHxCSSBbc4qkiK5Tha/I/bYkvd3nwbMZuH6rcxfpGIfuGCP+Rd/Qk=\n",
+     "consistency": {
+      "first": 5,
+      "second": 7,
+      "proof": [
+       "8013cdce4ade0f76e5070c8b84ae6dccfea35b14b4e8c83614afb0f71a2864e9",
+       "4d08dd3ab5acd6c1582b59f218fe0f815b81e2aa02dab388b5f5daf2e47ad3c7",
+       "363dc2e4b2d537d97452bafee5d6e4d7ee4eb8f56dd561bf0acedbe7dcee4dee",
+       "b4ffa00deaaca82dffbb5860363a45b7ff90df5dc64466e995275926f97c4a90"
+      ]
+     }
+    }
+   },
+   "key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+   "expect": [
+    [
+     "format",
+     true
+    ],
+    [
+     "receipt signature",
+     true
+    ],
+    [
+     "leaf hash",
+     true
+    ],
+    [
+     "head signature",
+     true
+    ],
+    [
+     "inclusion",
+     true
+    ],
+    [
+     "witnessed",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "a receipt with a split view",
+   "receipt": {
+    "log": "yoriai-log-v1",
+    "index": 4,
+    "body": {
+     "log": "yoriai-log-v1",
+     "issued_at": "2026-12-10T00:00:04Z",
+     "input_commitment": "05133bc6fed27897227ce0f1684b30eb941286ba332fdc574b5460c6e910f47a",
+     "output_commitment": "8630d049f19748a061563debf1bf3fd35942fcdf527a6b5829f6e340248af8af",
+     "measure_method": "yoriai-measure-v2",
+     "version": "0.25.0"
+    },
+    "leaf_hash": "8013cdce4ade0f76e5070c8b84ae6dccfea35b14b4e8c83614afb0f71a2864e9",
+    "salt": "00000000000000000000000000000005",
+    "inclusion": {
+     "size": 5,
+     "path": [
+      "b4ffa00deaaca82dffbb5860363a45b7ff90df5dc64466e995275926f97c4a90"
+     ],
+     "head": {
+      "log": "yoriai-log-v1",
+      "size": 5,
+      "root": "a2b59cb000b92d8fbdf89e63379dac6354468d8cb05fe3721972a24055785dd4",
+      "issued_at": "2026-12-10T00:01:00Z",
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:56475aa75463474c",
+       "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+       "value": "njfAeqH72jmSb1hdg6BgGm0cybRxJJ7p319XKCMGdSivYpBhMQS+4NlAgv6Tz8k7IGRU5LyehIO3uTG56P3+AA=="
+      }
+     }
+    },
+    "sig": {
+     "alg": "Ed25519",
+     "kid": "ed25519:56475aa75463474c",
+     "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+     "value": "/7+LLTHnZtmBkwyga1FePi4IVwm+eDDbw/cubawNSDbyNCBYrxGQ4E/DTgzWP1zGVjXUdW54MDo/n9yNNr9LDg=="
+    },
+    "witnessed": {
+     "checkpoint": "yoriai-ai.com/log\n7\nCt3qhD4cRQwRhLodKootvVfij9phxK418Sbz4rNrEw8=\n\n\u2014 yoriai-ai.com/log ln0XDvrKdpxTQQLTLA+phfrGLMt5m+LX6vfSBvzNHlX6QmZsWNUv4/+A8ummSBvfLJM3MNL84fh8igYyFJYf9wfn9Ak=\n\u2014 w1.witness.test.invalid QIerYQAAAABpOLgA1ybDXEXBAqkWTpWdwHS4ikcMF5NuMlcAay0ioNS935G4R8hJLb6eWPoNylosz3jZZxZfXgGt7PJF3rIdOkLyCA==\n",
+     "consistency": {
+      "first": 5,
+      "second": 7,
+      "proof": [
+       "8013cdce4ade0f76e5070c8b84ae6dccfea35b14b4e8c83614afb0f71a2864e9",
+       "4d08dd3ab5acd6c1582b59f218fe0f815b81e2aa02dab388b5f5daf2e47ad3c7",
+       "363dc2e4b2d537d97452bafee5d6e4d7ee4eb8f56dd561bf0acedbe7dcee4dee",
+       "b4ffa00deaaca82dffbb5860363a45b7ff90df5dc64466e995275926f97c4a90"
+      ]
+     }
+    }
+   },
+   "key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+   "expect": [
+    [
+     "format",
+     true
+    ],
+    [
+     "receipt signature",
+     true
+    ],
+    [
+     "leaf hash",
+     true
+    ],
+    [
+     "head signature",
+     true
+    ],
+    [
+     "inclusion",
+     true
+    ],
+    [
+     "witnessed",
+     false
+    ]
+   ]
+  }
+ ]
+}

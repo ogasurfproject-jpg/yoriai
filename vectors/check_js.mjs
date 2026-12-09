@@ -16,6 +16,9 @@ console.log(`javascript: ${doc.cases.length - bad.length} of ${doc.cases.length}
 const { run } = await import("./check_log_js.mjs"); // the measurement log (yoriai-log-v1)
 const [logTotal, logBad] = await run();
 console.log(`javascript log: ${logTotal - logBad.length} of ${logTotal} vectors match`);
+const { run: runLogWitness } = await import("./check_log_witness_js.mjs"); // the log's checkpoints and witness cosignatures (LOG.md section 11)
+const [lwTotal, lwBad] = await runLogWitness();
+console.log(`javascript log witness: ${lwTotal - lwBad.length} of ${lwTotal} vectors match`);
 const { run: runWitness } = await import("./check_witness_js.mjs"); // which model answered (yoriai-witness-v1)
 const [witTotal, witBad] = await runWitness();
 console.log(`javascript witness: ${witTotal - witBad.length} of ${witTotal} vectors match`);
@@ -25,6 +28,6 @@ console.log(`javascript select: ${selTotal - selBad.length} of ${selTotal} vecto
 const { run: runConvert } = await import("./check_convert_js.mjs"); // the votes from promptfoo, Inspect AI and DeepEval (yoriai-convert-v1)
 const [conTotal, conBad] = await runConvert();
 console.log(`javascript convert: ${conTotal - conBad.length} of ${conTotal} vectors match`);
-const failed = bad.length || logBad.length || witBad.length || selBad.length || conBad.length;
-console.log(failed ? "VECTORS_FAIL " + [...bad.slice(0, 10), ...logBad.slice(0, 10), ...witBad.slice(0, 10), ...selBad.map((k) => "select " + k).slice(0, 10), ...conBad.map((k) => "convert " + k).slice(0, 10)].join(" ") : "VECTORS_PASS");
+const failed = bad.length || logBad.length || lwBad.length || witBad.length || selBad.length || conBad.length;
+console.log(failed ? "VECTORS_FAIL " + [...bad.slice(0, 10), ...logBad.slice(0, 10), ...lwBad.slice(0, 10), ...witBad.slice(0, 10), ...selBad.map((k) => "select " + k).slice(0, 10), ...conBad.map((k) => "convert " + k).slice(0, 10)].join(" ") : "VECTORS_PASS");
 process.exit(failed ? 1 : 0);

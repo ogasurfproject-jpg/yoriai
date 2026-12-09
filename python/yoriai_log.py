@@ -19,6 +19,14 @@ cannot later change, drop or backdate an entry without the change showing in a p
       and the salt shown with it (publish_salt, for an entry made since 0.23.0) are the ones the entry committed to,
       that the log today still holds it, its anchor in Bitcoin and the block it was made after. The request is not
       published, so the answer cannot be computed again from it.
+      verify also checks "witnessed" (LOG.md, section 11): offline, when the receipt carries a cosigned checkpoint
+      (receipt.witnessed); with --live, the log's newest cosigned checkpoint (GET /log/checkpoint) and the consistency
+      proof from the receipt's head to it. The witnesses are pinned in log/witnesses.json (--witnesses overrides it).
+      --save-witnessed OUT.json writes the answer with that checkpoint and proof in its receipt, so that it can be
+      checked offline later, without the log.
+  python3 yoriai_log.py checkpoint FILE|--live https://yoriai-ai.com [--witnesses WITNESSES.json]
+      checks a checkpoint (GET /log/checkpoint): the log's signature and the cosignatures of the pinned witnesses.
+  python3 yoriai_log.py vkey [--key PUBLIC_KEY]          the log's vkey (signed-note) under the origin yoriai-ai.com/log
   python3 yoriai_log.py commit REQUEST.json SALT_HEX             the input commitment a receipt carries
   python3 yoriai_log.py consistency OLD.json [--live https://yoriai-ai.com]   the log only grew since an old head
       OLD.json is a head, a receipt or an answer with a receipt.
@@ -29,6 +37,7 @@ key they name, which proves nothing about who signed.
 
 Standard library only. Python 3.9 or later. Apache-2.0, Yakumo Co., Ltd.
 """
+import base64
 import hashlib
 import json
 import os
@@ -618,7 +627,7 @@ def _reference_witness():
         return None
 
 
-def check_receipt(rec, key=None, request=None, answer=None, measure=None, attestors=None, enclaves=()):
+def check_receipt(rec, key=None, request=None, answer=None, measure=None, attestors=None, enclaves=(), witnesses=None, log_vkey=None):
     """Checks a receipt on its own: its signature, its leaf, and that the leaf is in the signed head the receipt carries;
     with the request and the answer, also that they are the ones it committed to, and that the answer is what the
     measurement's specification gives for the request (computed again with python/yoriai_measure.py, or the function
@@ -626,6 +635,9 @@ def check_receipt(rec, key=None, request=None, answer=None, measure=None, attest
     salt its publication shows (LOG.md, sections 2 and 9); with the answer, that commitment is checked last. key: the
     log's public key (base64) to insist on. attestors and enclaves: the attestor addresses and the enclave entries (with
     root_pem) the checker pins, for the witness report of a request with witnesses (LOG.md section 5, check 10).
+    witnesses: the witnesses the checker pins ([{name, vkey}], log/witnesses.json); with them, a receipt that carries a
+    cosigned checkpoint (receipt["witnessed"], LOG.md section 11) is also checked against them, last (check 12). log_vkey
+    defaults to the vkey of key (or of the key the head names) under the origin yoriai-ai.com/log.
     Returns (name, ok, why) for each check, in the order of js/log.js checkReceipt."""
     out = []
 
@@ -697,6 +709,15 @@ def check_receipt(rec, key=None, request=None, answer=None, measure=None, attest
         except (ValueError, TypeError, KeyError, AttributeError):
             pc = False
         add("publish commitment", pc)
+    if "witnessed" in r and isinstance(witnesses, list):
+        lv = log_vkey
+        try:
+            if not lv:
+                lv = vkey_of(ORIGIN, ac.unb64(key or (hsig.get("public_key") or "")))
+        except (ValueError, TypeError):
+            lv = None
+        w = check_witnessed(h, r.get("witnessed"), lv, witnesses)
+        add("witnessed", w["status"] != "failed", ("pending: " + w["why"]) if w["status"] == "pending" else w["why"])
     return out
 
 
@@ -761,6 +782,225 @@ def check_publication(pub, proof, key=None):
 def anchor_digest(head):
     """What a head's anchor in Bitcoin commits to: SHA-256 of the canonical bytes of the head's payload."""
     return sha256(canonical(head_payload(head)))
+
+
+# ---------------------------------------------------------------------------
+# Checkpoints and witness cosignatures (LOG.md, section 11). The log also signs its heads as C2SP checkpoints, with the
+# same Ed25519 key: c2sp.org/tlog-checkpoint@v1.1.0 (origin, size, root; no extension lines), c2sp.org/signed-note@v1.1.0
+# (key type 0x01), c2sp.org/tlog-cosignature@v1.1.0 (Ed25519 checkpoint cosignatures, key type 0x04), and the
+# add-checkpoint call of c2sp.org/tlog-witness. A checkpoint's text starts with the origin line and the JSON payloads this
+# key signs start with "{", so a signature of one kind can never be read as one of the other. Only Ed25519 cosignatures
+# are read here; other signature lines are ignored.
+# ---------------------------------------------------------------------------
+ORIGIN = "yoriai-ai.com/log"
+WITNESSES_FILE = os.path.join(HERE, "..", "log", "witnesses.json")
+NOTE_DASH = "\u2014"  # the first character of a signed-note signature line, U+2014
+_B64RE = re.compile(r"(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?")
+
+
+def _unb64_strict(s):
+    if not isinstance(s, str) or not _B64RE.fullmatch(s):
+        raise ValueError("not base64")
+    b = base64.b64decode(s)
+    if base64.b64encode(b).decode("ascii") != s:
+        raise ValueError("base64 not in its canonical form")
+    return b
+
+
+# a key or cosigner name: 1 to 255 bytes, no space (Unicode's White_Space), no "+" and no control character
+_NAME_BAD = re.compile("[\u0000-\u0020\u007f-\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff+]")
+
+
+def _name_ok(n):
+    return isinstance(n, str) and len(n) > 0 and len(n.encode("utf-8")) <= 255 and not _NAME_BAD.search(n)
+
+
+def note_key_id(name, typ, pub):
+    return sha256(name.encode("utf-8") + bytes([0x0A, typ]) + pub)[:4]
+
+
+def vkey_of(name, pub, typ=0x01):
+    """The verifier key (vkey) of signed-note: <name>+<key id in hex>+<base64 of the type byte and the public key>."""
+    return "%s+%s+%s" % (name, note_key_id(name, typ, pub).hex(), base64.b64encode(bytes([typ]) + pub).decode("ascii"))
+
+
+def parse_vkey(v):
+    m = re.fullmatch(r"([^+]+)\+([0-9a-f]{8})\+([A-Za-z0-9+/=]+)", v) if isinstance(v, str) else None
+    if not m or not _name_ok(m.group(1)):
+        raise ValueError("not a vkey")
+    raw = _unb64_strict(m.group(3))
+    if len(raw) != 33 or raw[0] not in (0x01, 0x04):
+        raise ValueError("only Ed25519 keys are read here (type 0x01 for a log, 0x04 for a witness)")
+    pub = raw[1:]
+    if note_key_id(m.group(1), raw[0], pub).hex() != m.group(2):
+        raise ValueError("the key id does not match the key")
+    return {"name": m.group(1), "type": raw[0], "id": m.group(2), "pub": pub}
+
+
+def checkpoint_text(origin, size, root):
+    return "%s\n%d\n%s\n" % (origin, size, base64.b64encode(root).decode("ascii"))
+
+
+def parse_checkpoint(text):
+    if not isinstance(text, str) or not text.endswith("\n"):
+        raise ValueError("a checkpoint ends with a newline")
+    lines = text[:-1].split("\n")
+    if len(lines) < 3:
+        raise ValueError("a checkpoint has an origin, a size and a root")
+    origin, size, root, ext = lines[0], lines[1], lines[2], lines[3:]
+    if not origin:
+        raise ValueError("empty origin line")
+    if not re.fullmatch(r"(0|[1-9][0-9]{0,15})", size) or int(size) > SAFE:
+        raise ValueError("the size line is not a whole number")
+    r = _unb64_strict(root)
+    if len(r) != 32:
+        raise ValueError("the root is not 32 bytes")
+    if any(x == "" for x in ext):
+        raise ValueError("an empty extension line")
+    return {"origin": origin, "size": int(size), "root": r, "ext": ext}
+
+
+def parse_note(note):
+    """A signed note: the text, a blank line, then signature lines "<U+2014> <name> <base64(key id || signature)>"."""
+    if not isinstance(note, str) or len(note) > 1048576:
+        raise ValueError("not a note")
+    if any((ord(ch) < 0x20 and ch != "\n") or ord(ch) == 0x7F or 0xD800 <= ord(ch) <= 0xDFFF for ch in note):
+        raise ValueError("a control character in the note")
+    i = note.rfind("\n\n")
+    if i < 0 or not note.endswith("\n"):
+        raise ValueError("no signature block")
+    text, lines = note[:i + 1], note[i + 2:-1].split("\n")
+    if len(lines) > 100:
+        raise ValueError("too many signatures")
+    sigs = []
+    for line in lines:
+        m = re.fullmatch("\u2014 ([^ ]+) ([A-Za-z0-9+/=]+)", line)
+        if not m or not _name_ok(m.group(1)):
+            raise ValueError("a malformed signature line")
+        raw = _unb64_strict(m.group(2))
+        if len(raw) < 5:
+            raise ValueError("a signature line too short")
+        sigs.append({"name": m.group(1), "id": raw[:4].hex(), "sig": raw[4:], "line": line + "\n"})
+    return text, sigs
+
+
+def sign_checkpoint(seed, origin, size, root):
+    """The log's checkpoint of size and root, as a signed note under its key (32-byte Ed25519 seed)."""
+    pub = ac.ed25519_public(seed)
+    text = checkpoint_text(origin, size, root)
+    sig = ac.ed25519_sign(seed, text.encode("utf-8"))
+    return "%s\n%s %s %s\n" % (text, NOTE_DASH, origin, base64.b64encode(note_key_id(origin, 0x01, pub) + sig).decode("ascii"))
+
+
+def cosigned_message(time_, text):
+    return ("cosignature/v1\ntime %d\n" % time_).encode("utf-8") + text.encode("utf-8")
+
+
+def cosign_line(seed, name, text, time_):
+    """What a witness gives back for a checkpoint: one cosignature line (used by the tests and the vectors, with test keys)."""
+    pub = ac.ed25519_public(seed)
+    sig = ac.ed25519_sign(seed, cosigned_message(time_, text))
+    return "%s %s %s\n" % (NOTE_DASH, name, base64.b64encode(note_key_id(name, 0x04, pub) + time_.to_bytes(8, "big") + sig).decode("ascii"))
+
+
+def check_checkpoint(note, log_vkey, witnesses=(), origin=ORIGIN):
+    """Checks a checkpoint note: its origin, the log's signature under log_vkey, and the cosignature of every pinned witness
+    (witnesses: [{name, vkey}]) that signed it. A line that names a pinned witness and its key id but does not verify fails
+    the whole note, as signed-note asks; lines of other keys are ignored. Returns a dict: ok, why, origin, size, root,
+    text, cosigners [{name, time}], ignored."""
+    def fail(why):
+        return {"ok": False, "why": why, "cosigners": []}
+    try:
+        text, sigs = parse_note(note)
+        cp = parse_checkpoint(text)
+    except ValueError as e:
+        return fail("malformed checkpoint: %s" % e)
+    if cp["origin"] != origin:
+        return fail("the origin is %s, not %s" % (json.dumps(cp["origin"][:80], ensure_ascii=False), origin))
+    try:
+        lk = parse_vkey(log_vkey)
+    except ValueError as e:
+        return fail("the log's vkey: %s" % e)
+    if lk["type"] != 0x01 or lk["name"] != origin:
+        return fail("the log's vkey is not an Ed25519 key named " + origin)
+    tb = text.encode("utf-8")
+    mine = [x for x in sigs if x["name"] == lk["name"] and x["id"] == lk["id"]]
+    if not mine:
+        return fail("no signature of the log's key")
+    for x in mine:
+        if len(x["sig"]) != 64 or not ac.ed25519_verify(lk["pub"], tb, x["sig"]):
+            return fail("the log's signature does not verify")
+    cosigners, used = [], len(mine)
+    for w in witnesses or ():
+        try:
+            wk = parse_vkey(w.get("vkey"))
+        except ValueError as e:
+            return fail("the pinned vkey of %s: %s" % (str(w.get("name"))[:80], e))
+        if wk["type"] != 0x04 or wk["name"] != w.get("name"):
+            return fail("the pinned vkey of %s is not an Ed25519 cosignature key of that name" % str(w.get("name"))[:80])
+        lines = [x for x in sigs if x["name"] == wk["name"] and x["id"] == wk["id"]]
+        last = None
+        for x in lines:
+            if len(x["sig"]) != 72:
+                return fail("the cosignature of %s is not 8 + 64 bytes" % wk["name"])
+            t = int.from_bytes(x["sig"][:8], "big")
+            if t > SAFE or not ac.ed25519_verify(wk["pub"], cosigned_message(t, text), x["sig"][8:]):
+                return fail("the cosignature of %s does not verify" % wk["name"])
+            last = t if last is None else max(last, t)
+        used += len(lines)
+        if last is not None:
+            cosigners.append({"name": wk["name"], "time": last})
+    return {"ok": True, "why": "ok", "origin": cp["origin"], "size": cp["size"], "root": cp["root"], "text": text,
+            "cosigners": cosigners, "ignored": len(sigs) - used}
+
+
+def split_view(note_a, note_b, log_vkey, origin=ORIGIN):
+    """Two checkpoints of the same origin and size with different roots, both signed by the log: a split view."""
+    a, b = check_checkpoint(note_a, log_vkey, (), origin), check_checkpoint(note_b, log_vkey, (), origin)
+    return a["ok"] and b["ok"] and a["size"] == b["size"] and a["root"] != b["root"]
+
+
+def check_witnessed(head, witnessed, log_vkey, witnesses, origin=ORIGIN, min_cosigners=1):
+    """The "witnessed" check of a receipt's head (LOG.md, section 11). head: {size, root} from the receipt; witnessed:
+    {checkpoint, consistency: {first, second, proof}} as GET /log/checkpoint and GET /log/consistency give them, or None.
+    status: "witnessed", "pending" (no cosigned checkpoint of the head's size or more yet; not a failure) or "failed"."""
+    def out(status, why, **extra):
+        d = {"status": status, "why": why, "cosigners": [], "count": 0}
+        d.update(extra)
+        return d
+    if not isinstance(head, dict) or not _whole(head.get("size")) or not _hash(head.get("root")):
+        return out("failed", "the receipt carries no head")
+    if not isinstance(witnessed, dict) or not isinstance(witnessed.get("checkpoint"), str):
+        return out("pending", "no cosigned checkpoint yet")
+    c = check_checkpoint(witnessed["checkpoint"], log_vkey, witnesses, origin)
+    if not c["ok"]:
+        return out("failed", c["why"])
+    if c["size"] < head["size"]:
+        return out("pending", "the newest cosigned checkpoint is of size %d, older than the receipt's head (%d)" % (c["size"], head["size"]))
+    q = witnessed.get("consistency") if isinstance(witnessed.get("consistency"), dict) else {}
+    try:
+        proof = q.get("proof")
+        cons = (q.get("first") == head["size"] and q.get("second") == c["size"] and _whole(q.get("first")) and _whole(q.get("second"))
+                and isinstance(proof, list) and len(proof) <= 64 and all(_hash(x) for x in proof)
+                and verify_consistency(head["size"], c["size"], bytes.fromhex(head["root"]), c["root"], [bytes.fromhex(x) for x in proof]))
+    except (ValueError, TypeError):
+        cons = False
+    if not cons:
+        return out("failed", "the checkpoint of size %d is not consistent with the receipt's head of size %d" % (c["size"], head["size"]), size=c["size"])
+    names = [x["name"] for x in c["cosigners"]]
+    if len(names) < min_cosigners:
+        return out("pending", "the checkpoint of size %d has %d cosignature%s of a pinned witness; %d needed"
+                   % (c["size"], len(names), "" if len(names) == 1 else "s", min_cosigners), size=c["size"])
+    return {"status": "witnessed", "why": "cosigned by %d pinned witness%s (%s) at size %d"
+            % (len(names), "" if len(names) == 1 else "es", ", ".join(names), c["size"]),
+            "size": c["size"], "cosigners": c["cosigners"], "count": len(names)}
+
+
+def load_witnesses(path=None):
+    """The pinned witnesses ([{name, vkey}]) and the log's vkey from log/witnesses.json."""
+    with open(path or WITNESSES_FILE, encoding="utf-8") as f:
+        d = json.load(f)
+    return [{"name": w["name"], "vkey": w["vkey"]} for w in d["witnesses"]], d.get("log_vkey"), d.get("policy", {}).get("min_cosigners", 1)
 
 
 # ---------------------------------------------------------------------------
@@ -894,6 +1134,68 @@ def check_after_block(body):
     return ok
 
 
+def check_live_witnessed(rec, base, log_vkey, pinned, min_cos, doc, save=None, whole_answer=True):
+    """The "witnessed" check against the live log: its newest cosigned checkpoint and the consistency proof from the
+    receipt's head to it. Prints what it finds and returns "witnessed", "pending" or "failed". With save, writes doc (the
+    answer, or the receipt alone) with receipt.witnessed added, for checking offline later."""
+    head = rec["inclusion"]["head"]
+    got = _get_bytes(base + "/log/checkpoint")
+    if not got:
+        print("witnessed: pending (the log has no cosigned checkpoint yet)")
+        return "pending"
+    note = got.decode("utf-8", "replace")
+    c = check_checkpoint(note, log_vkey, pinned)
+    if c["ok"] and c["size"] >= head["size"]:
+        p = _get(base + "/log/consistency?first=%d&second=%d" % (head["size"], c["size"]))
+        bundle = {"checkpoint": note, "consistency": {"first": p.get("first"), "second": p.get("second"), "proof": p.get("proof")}}
+    else:
+        bundle = {"checkpoint": note, "consistency": None}
+    w = check_witnessed(head, bundle, log_vkey, pinned, ORIGIN, min_cos)
+    print("witnessed: %s%s" % ("" if w["status"] == "witnessed" else w["status"] + ": ", w["why"]))
+    for x in w["cosigners"]:
+        print("  cosigned by %s at %s" % (x["name"], _utc(x["time"])))
+    if save and w["status"] == "witnessed":
+        out = json.loads(json.dumps(doc))
+        r = out["receipt"] if whole_answer and isinstance(out.get("receipt"), dict) else out
+        r["witnessed"] = bundle
+        with open(save, "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, indent=1)
+        print("witnessed: the checkpoint and the proof written into the receipt in %s (verify it offline later)" % save)
+    return w["status"]
+
+
+def cmd_checkpoint(argv):
+    opts = _opts(argv)
+    try:
+        pinned, pinned_vkey, min_cos = load_witnesses(opts.get("--witnesses"))
+    except (OSError, ValueError, KeyError, TypeError):
+        print("no pinned witnesses at %s; give --witnesses" % (opts.get("--witnesses") or WITNESSES_FILE))
+        return 2
+    key = opts.get("--key") or _pinned_key()
+    log_vkey = vkey_of(ORIGIN, ac.unb64(key)) if key else pinned_vkey
+    if argv[0] == "--live":
+        got = _get_bytes(opts["--live"].rstrip("/") + "/log/checkpoint")
+        if not got:
+            print("CHECKPOINT_NONE the log has no cosigned checkpoint yet")
+            return 1
+        note = got.decode("utf-8", "replace")
+    else:
+        with open(argv[0], encoding="utf-8", newline="") as f:
+            note = f.read()
+    c = check_checkpoint(note, log_vkey, pinned)
+    if not c["ok"]:
+        print("checkpoint: %s" % c["why"])
+        print("CHECKPOINT_FAILED")
+        return 1
+    print("checkpoint: %s, size %d, root %s, signed by the log (%s)" % (c["origin"], c["size"], c["root"].hex(), log_vkey))
+    for x in c["cosigners"]:
+        print("  cosigned by %s at %s" % (x["name"], _utc(x["time"])))
+    print("%d of %d pinned witnesses cosigned it; %d other signature line%s ignored"
+          % (len(c["cosigners"]), len(pinned), c["ignored"], "" if c["ignored"] == 1 else "s"))
+    print("CHECKPOINT_COSIGNED" if len(c["cosigners"]) >= min_cos else "CHECKPOINT_NOT_COSIGNED")
+    return 0
+
+
 def cmd_verify(argv):
     rec, answer = _receipt_of(_load(argv[0]))
     opts = _opts(argv)
@@ -914,7 +1216,13 @@ def cmd_verify(argv):
         except (OSError, ValueError, KeyError, TypeError):
             attestors, enclaves = None, []
             print("witness recomputed: not checked (no attestors at %s; give --attestors)" % path)
-    for name, ok, why in check_receipt(rec, key, request, answer, measure, attestors, enclaves):
+    try:
+        pinned, pinned_vkey, min_cos = load_witnesses(opts.get("--witnesses"))
+    except (OSError, ValueError, KeyError, TypeError):
+        pinned, pinned_vkey, min_cos = None, None, 1
+        print("witnessed: not checked (no pinned witnesses at %s; give --witnesses)" % (opts.get("--witnesses") or WITNESSES_FILE))
+    log_vkey = vkey_of(ORIGIN, ac.unb64(key)) if key else None
+    for name, ok, why in check_receipt(rec, key, request, answer, measure, attestors, enclaves, pinned, log_vkey):
         note = "" if key or "signature" not in name else " (no pinned key: this only shows the receipt is signed by the key it names)"
         if name == "answer recomputed" and ok:
             why = "the same as python/yoriai_measure.py gives for the request (yoriai-measure-v2)"
@@ -951,7 +1259,20 @@ def cmd_verify(argv):
             fails.append("time anchor")
         if check_after_block(rec["body"]) is False:
             fails.append("after block")
+    witnessed = None
+    if "--live" in opts and not fails and pinned is not None:
+        witnessed = check_live_witnessed(rec, opts["--live"].rstrip("/"), log_vkey or vkey_of(ORIGIN, ac.unb64(rec["inclusion"]["head"]["sig"]["public_key"])),
+                                         pinned, min_cos, answer if answer is not None else rec, opts.get("--save-witnessed"), answer is not None)
+        if witnessed == "failed":
+            fails.append("witnessed")
+    elif isinstance(rec.get("witnessed"), dict) and pinned is not None and not fails:
+        w = check_witnessed(rec["inclusion"]["head"], rec["witnessed"], log_vkey or vkey_of(ORIGIN, ac.unb64(rec["inclusion"]["head"]["sig"]["public_key"])), pinned, ORIGIN, min_cos)
+        witnessed = w["status"]
     print("RECEIPT_VERIFIED" if not fails else "RECEIPT_FAILED " + ", ".join(fails))
+    if witnessed == "witnessed":
+        print("WITNESSED")
+    elif witnessed == "pending":
+        print("WITNESS_PENDING")
     if anchored and anchored.startswith("anchored:"):
         print("ANCHORED_IN_BITCOIN block " + anchored.split(":")[1])
     elif anchored == "pending":
@@ -1098,6 +1419,22 @@ def selftest():
     assert d2 == d and ots_file(d2, n2) == f and [k for k, w, m in ots_walk(n2)] == ["pending", "bitcoin"]
     assert ots_calendar_ok("https://alice.btc.calendar.opentimestamps.org") and not ots_calendar_ok("https://evil.example/calendar.opentimestamps.org")
     assert canonical({"a": 3.0, "b": -0.0}) == b'{"a":3,"b":0}'
+    # checkpoints and cosignatures (LOG.md, section 11): the log's checkpoint, a test witness's cosignature, a split view
+    wseed = sha256(b"yoriai selftest witness (TEST ONLY)")
+    wv = vkey_of("witness.test.invalid/selftest", ac.ed25519_public(wseed), 0x04)
+    lv = vkey_of(ORIGIN, ac.ed25519_public(seed))
+    cpn = sign_checkpoint(seed, ORIGIN, 4, mth(ls))
+    cosigned = cpn + cosign_line(wseed, "witness.test.invalid/selftest", checkpoint_text(ORIGIN, 4, mth(ls)), 1765000000)
+    wl = [{"name": "witness.test.invalid/selftest", "vkey": wv}]
+    c = check_checkpoint(cosigned, lv, wl)
+    assert c["ok"] and c["size"] == 4 and [x["name"] for x in c["cosigners"]] == ["witness.test.invalid/selftest"]
+    assert not check_checkpoint(cosigned.replace("\n4\n", "\n5\n"), lv, wl)["ok"]
+    hd = {"size": 3, "root": mth(ls[:3]).hex()}
+    wit = {"checkpoint": cosigned, "consistency": {"first": 3, "second": 4, "proof": [x.hex() for x in consistency_proof(3, ls)]}}
+    assert check_witnessed(hd, wit, lv, wl)["status"] == "witnessed"
+    assert check_witnessed(hd, None, lv, wl)["status"] == "pending"
+    assert check_witnessed(dict(hd, root="00" * 32), wit, lv, wl)["status"] == "failed"
+    assert split_view(cpn, sign_checkpoint(seed, ORIGIN, 4, mth(ls[:3] + [ls[0]])), lv)
     print("LOG_SELFTEST_PASS")
     return 0
 
@@ -1113,6 +1450,16 @@ if __name__ == "__main__":
         sys.exit(cmd_consistency(a[1:]))
     if a[:1] == ["published"] and len(a) >= 2:
         sys.exit(cmd_published(a[1:]))
+    if a[:1] == ["checkpoint"] and len(a) >= 2:
+        sys.exit(cmd_checkpoint(a[1:]))
+    if a[:1] == ["vkey"]:
+        o = _opts(a)
+        k = o.get("--key") or _pinned_key()
+        if not k:
+            print("no key: give --key PUBLIC_KEY")
+            sys.exit(2)
+        print(vkey_of(ORIGIN, ac.unb64(k)))
+        sys.exit(0)
     if a[:1] == ["selftest"]:
         sys.exit(selftest())
     print(__doc__)

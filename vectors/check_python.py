@@ -19,6 +19,9 @@ print("python: %d of %d vectors match" % (len(doc["cases"]) - len(bad), len(doc[
 import check_log_python  # noqa: E402  the measurement log (yoriai-log-v1)
 log_total, log_bad = check_log_python.run()
 print("python log: %d of %d vectors match" % (log_total - len(log_bad), log_total))
+import check_log_witness_python  # noqa: E402  the log's checkpoints and witness cosignatures (LOG.md section 11)
+lw_total, lw_bad = check_log_witness_python.run()
+print("python log witness: %d of %d vectors match" % (lw_total - len(lw_bad), lw_total))
 import check_witness_python  # noqa: E402  which model answered (yoriai-witness-v1)
 wit_total, wit_bad = check_witness_python.run()
 print("python witness: %d of %d vectors match" % (wit_total - len(wit_bad), wit_total))
@@ -32,6 +35,6 @@ import yoriai_verify  # noqa: E402  the witnessed council record, checked from e
 rec_ok = yoriai_verify.verify_dir(os.path.join(HERE, "..", "records", "witnessed-council-20261204", "publish"), quiet=True,
                                   attestors_file=os.path.join(HERE, "..", "witness", "attestors.json"))
 print("python record: records/witnessed-council-20261204 %s" % ("verifies" if rec_ok else "DOES NOT VERIFY"))
-failed = bad or log_bad or wit_bad or sel_bad or con_bad or not rec_ok
-print("VECTORS_PASS" if not failed else "VECTORS_FAIL %s %s %s %s %s %s" % (bad[:10], log_bad[:10], wit_bad[:10], sel_bad[:10], con_bad[:10], "" if rec_ok else "record"))
+failed = bad or log_bad or lw_bad or wit_bad or sel_bad or con_bad or not rec_ok
+print("VECTORS_PASS" if not failed else "VECTORS_FAIL %s %s %s %s %s %s %s" % (bad[:10], log_bad[:10], lw_bad[:10], wit_bad[:10], sel_bad[:10], con_bad[:10], "" if rec_ok else "record"))
 sys.exit(1 if failed else 0)

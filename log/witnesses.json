@@ -1,0 +1,23 @@
+{
+ "log": "yoriai-log-v1",
+ "origin": "yoriai-ai.com/log",
+ "log_vkey": "yoriai-ai.com/log+8a8e0406+AexB7KzxgOTGxWx8yf/16o634s6Ose/kDsv6H32w757X",
+ "formats": ["c2sp.org/tlog-checkpoint@v1.1.0", "c2sp.org/signed-note@v1.1.0", "c2sp.org/tlog-cosignature@v1.1.0 (Ed25519, key type 0x04)", "c2sp.org/tlog-witness add-checkpoint (the request of v0.1.0 to v1.1.0)"],
+ "list": "witness-network.org staging, https://staging.witness-network.org/log-list-10qps-4klogs.1 (asked for; not yet listed)",
+ "policy": { "min_cosigners": 1, "send": "only when the log has grown; to each witness at most once an hour; while a witness answers 403 or 404, at most once a day" },
+ "source": { "fetched_at": "2026-12-09T16:51:13Z to 2026-12-09T16:52:18Z", "table": "https://witness-network.org/witness-tables (sha256 f6cf850b0cf61f1e9f1d99508fb88815e6b5be2fe30b2fa8a244bbeeea86cf03)", "note": "each witness's vkey and URL as its operator's page gave them, with that page's sha256" },
+ "witnesses": [
+  { "name": "witness.gdbsecurity.com", "operator": "GDB Security", "vkey": "witness.gdbsecurity.com+a1398f73+BAbIijGonVIk3ikDac+KKlSm1ELHOzcddhjjB6zB4BNf",
+    "add_checkpoint": "https://witness.gdbsecurity.com/add-checkpoint", "about": "https://witness.gdbsecurity.com/about", "about_sha256": "65681fa5021ea786bc072c30879c1633a61926d211f071d5c688eb6310bf35d7", "url_from": "stated on the about page" },
+  { "name": "witness.navigli.sunlight.geomys.org", "operator": "Geomys", "vkey": "witness.navigli.sunlight.geomys.org+a3e00fe2+BNy/co4C1Hn1p+INwJrfUlgz7W55dSZReusH/GhUhJ/G",
+    "add_checkpoint": "https://witness.navigli.sunlight.geomys.org/add-checkpoint", "about": "https://navigli.sunlight.geomys.org/", "about_sha256": "41480d907c90066fd4705f5cc5bd4bffbdc155516433afff98524afafea1a553", "url_from": "the submission prefix on the page, with add-checkpoint as tlog-witness puts it" },
+  { "name": "krabbel.ct.ipng.ch", "operator": "IPng Networks GmbH", "vkey": "krabbel.ct.ipng.ch+4b10dbd8+BO4sLOtnhktlqMCejDx9C5LDd+/xZxbmBb6BP9ZD2Def",
+    "add_checkpoint": null, "about": "https://ipng.ch/s/ct/", "about_sha256": "50b8a3a2e10813d632d9fb5b3e4d678470014144cdcab21e592f571d5bba1d53", "vkey_from": "https://ipng.ch/assets/ct/krabbel-ed25519.pub.vkey (sha256 1641d381a1bf7c96426687484fda9d4c4ef82f358e1d50d6e773d5c1d52e9664)", "url_from": "not stated on the page; nothing is sent to this witness until its operator states the URL" },
+  { "name": "markovianprotocol.com/witness", "operator": "Markovian Protocol", "vkey": "markovianprotocol.com/witness+41b8827f+BJKLl8rBYM0oUxSaWh9rjTldTprEpYj/SWVIGgacA9XC",
+    "add_checkpoint": "https://witness.markovianprotocol.com/add-checkpoint", "about": "https://witness.markovianprotocol.com/about", "about_sha256": "f3600691bc85e1bc04e83a6c8e0cd1d96b71c2c9774187626d5c55460cf80869", "url_from": "stated on the about page" },
+  { "name": "witness.stagemole.eu", "operator": "Mullvad VPN AB", "vkey": "witness.stagemole.eu+67f7aea0+BEqSG3yu9YrmcM3BHvQYTxwFj3uSWakQepafafpUqklv",
+    "add_checkpoint": "https://witness.stagemole.eu/add-checkpoint", "about": "https://witness.stagemole.eu/about", "about_sha256": "3f7a1a02f0c5709923e3f69f3f0e7e5a83182886d9e31504bc9df94a6183f8c5", "url_from": "stated on the about page" },
+  { "name": "staging.witness.transparency.goog/ring-any-bells", "operator": "TrustFabric (Google)", "vkey": "staging.witness.transparency.goog/ring-any-bells+2e1a8dc9+BG5JTpLc3FJtwzgh1Uv+Qelz9qeOH2bfWjS1s0s+y4rL",
+    "add_checkpoint": "https://staging.witness.transparency.goog/ring-any-bells/add-checkpoint", "about": "https://transparency.dev/witnesses/", "about_sha256": "30d9b70b592b1d8429673b95a4ef4c6d6aed05a7df1b581bf7e95368054a79dd", "url_from": "the url on the page, with add-checkpoint as tlog-witness puts it" }
+ ]
+}

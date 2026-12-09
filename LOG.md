@@ -13,6 +13,8 @@ The entry holds no request and no answer, only salted commitments to them. The t
 
 Two reference implementations follow this document: `python/yoriai_log.py` and `js/log.js`. The file `vectors/log-v1.json` holds 454 checks: canonical bytes, a commitment, the roots of the trees of every size from 0 to 13 with every inclusion and consistency proof in them, the same tree built from stored subtrees as the service keeps it, two signatures, 27 receipts (valid ones and altered ones, five of them with witness records, two of these signed by an attestor in a listed enclave, and nine with a publish commitment) with the verdict of each check, 21 published answers (section 9, valid ones and altered ones, seven of them with a publish commitment) with the verdict of each check, and OpenTimestamps proofs: two real ones from `anchors/`, the calendars' answers joined into one proof, and a proof completed with a calendar's answer. An implementation conforms when it gives the same bytes, hashes and verdicts for all of them. `vectors/check_python.py` and `vectors/check_js.mjs` run them.
 
+Revision of 2026-12-10, in force from version 0.25.0 of the service: the log also signs its heads as C2SP checkpoints, with the same key, and asks witnesses of the witness network to cosign them (section 11). A receipt kept with a cosigned checkpoint gains check 12, **witnessed**. `vectors/log-witness-v1.json` holds 37 more checks, made with test keys only. Every earlier vector is unchanged.
+
 Revision of 2026-12-09: receipt check 10 also reads the enclaves listed in the attestors file (WITNESS.md section 13), as the service does from version 0.24.0. A report on records that carry no attestation does not change. Earlier versions of the service read no enclaves, so a receipt one of them gave for a record that only a listed enclave admits fails this check where that enclave is pinned. Every earlier vector is unchanged; the 2 new ones follow them.
 
 Revision of 2026-12-07 (YORIAI 0.16.5): an entry made since version 0.23.0 of the service also carries `publish_commitment`, under a publish salt drawn apart from the salt, and publishing such an entry shows the publish salt and never the salt (sections 2, 5, 8, 9 and 10; receipt check 11). Before, a publication showed the salt, which opened the entry's input commitment to guessing (section 9). Entries made before 0.23.0 are unchanged and publish as they did. Every earlier vector is unchanged; the 14 new ones follow them.
@@ -61,7 +63,7 @@ A service MAY keep the tree as its complete subtrees: the subtree of level l and
 
 ## 4. Signatures and heads
 
-Signatures are Ed25519 over the canonical bytes of a payload, in the object used by the council records ([SPEC.md](SPEC.md), section 9): `{"alg": "Ed25519", "kid": "ed25519:<first 16 hex digits of SHA-256(public key)>", "public_key": "<base64>", "value": "<base64>"}`. The log's public key is pinned in [`log/key.json`](log/key.json). A log has one key; a new key would be a new log.
+Signatures are Ed25519 over the canonical bytes of a payload, in the object used by the council records ([SPEC.md](SPEC.md), section 9): `{"alg": "Ed25519", "kid": "ed25519:<first 16 hex digits of SHA-256(public key)>", "public_key": "<base64>", "value": "<base64>"}`. The log's public key is pinned in [`log/key.json`](log/key.json). A log has one key; a new key would be a new log. The same key also signs the log's checkpoints (section 11). It signs two kinds of bytes: the canonical JSON of a payload, which starts with `{`, and the text of a checkpoint, which starts with its origin line `yoriai-ai.com/log`. No sequence of bytes is both, so a signature of one kind cannot be taken for a signature of the other.
 
 - The receipt payload is `{"log", "index", "body", "leaf_hash"}`: the log's name, the entry's position from 0, the entry, and its leaf hash.
 - A head is `{"log", "size", "root", "issued_at", "sig"}`, and its payload is the head without `sig`. A head of size s says that the root of the first s entries is `root`. The service signs heads of the current size, and on request of any smaller size.
@@ -91,6 +93,7 @@ The service signs the receipt and the head of the log as it stands just after th
 9. **answer recomputed**, when both are at hand: the measurement computed again from the request by an implementation of [SPEC.md](SPEC.md) (`python/yoriai_measure.py`, `js/measure.js`) equals the answer, member for member, `tool`, `receipt` and `witness` left out. The specification fixes every digit, so this shows the answer is the right one for the request.
 10. **witness recomputed**, when both are at hand and the request has `witnesses`: the report computed again from the request's `witnesses` and `votes` with the attestors and the enclaves the checker pins (`witness/attestors.json`, or `--attestors`; WITNESS.md section 13), by an implementation of WITNESS.md section 10 (`python/yoriai_witness.py`, `js/witness.js`), equals the answer's `witness`. A checker that pins other attestors or enclaves sees this check fail where its pinned ones and the service's differ. Versions of the service before 0.24.0 read no enclaves.
 11. **publish commitment**, when the answer is at hand and `body` has `publish_commitment`: section 2's `publish_commitment` from the answer and `publish_salt` equals `body.publish_commitment`.
+12. **witnessed**, when the receipt carries `witnessed` (a cosigned checkpoint and a consistency proof, kept with it; section 11) and the checker pins witnesses: section 11's check from the receipt's head. A check that finds no cosigned checkpoint large enough is pending, not failed.
 
 A receipt is valid when every check made passes. Without a pinned key, checks 2 and 4 only show that the receipt is signed by the key it names.
 
@@ -99,6 +102,7 @@ With the service reachable (`python3 python/yoriai_log.py verify answer.json --r
 - **the log only grew**: a consistency proof from `inclusion.size` to the current size verifies against the receipt's head and the current signed head (RFC 9162, section 2.1.4.2). An entry of the older tree is in every tree consistent with it.
 - **time anchor**: section 6, completed by asking the calendars and checked against Bitcoin by two block explorers, never by the service.
 - **after block**: the block at `after_block.height` has `after_block.hash`.
+- **witnessed**: section 11, against the log's newest cosigned checkpoint (`GET /log/checkpoint`) and a consistency proof from the receipt's head to it. `--save-witnessed OUT.json` writes the answer with both in `receipt.witnessed`, so that check 12 can be made later without the log.
 
 ## 6. Anchors in Bitcoin
 
@@ -125,6 +129,7 @@ Between the two, `issued_at` is the service's word; outside them, nothing depend
 - `GET /log/anchor/<size>`: the anchor of the head of that size as the calendars answered it; `GET /log/anchor?from=<size>`: the first anchored head of that size or more.
 - The MCP tool `verify_receipt` (since 0.19.0) takes a receipt, and optionally the request and the answer, and runs the checks of section 5 on the service with the log's key, then checks that the log there still holds the entry and that its current size only grew from the receipt's head (section 3); it answers with that signed head. It keeps nothing of what it is sent. It shows that the log the service serves agrees with the receipt, not that the service is honest, and it does not complete the anchor: `python/yoriai_log.py verify --live` does both on the holder's own machine.
 - The MCP tool `read_measurement_log` (since 0.20.0) gives what `GET /log`, `/log/entry/<index>`, `/log/proof/<index>`, `/log/consistency` and `/log/published` give: with no arguments the size, the key, a signed head of the current size, the newest kept heads and the published answers; with `index` the entry, its leaf hash, its inclusion proof and its publication; with `first` a consistency proof. It writes nothing.
+- `GET /log/checkpoint`: the newest checkpoint cosigned by at least one witness (section 11), as `text/plain`; `?size=<size>` one of the newest 30 kept. `GET /log` names the origin, the vkey, the pinned witnesses and how often the service sends. The MCP tool `verify_receipt` also reports `witnessed`.
 - On each UTC day the log grows, its first receipt keeps a signed head of the log as it stood before (`kept_heads`, the last 30).
 - At most 5,000 receipts a day (UTC) and 500,000 entries in this log.
 - For each entry the service keeps the entry (section 2), the tree's subtrees (section 3) and the anchor of its head as the calendars answered it: no request, no answer, no salt, no publish salt, no address. When the receipt's holder publishes the answer (section 9), it also keeps that answer, the salt the publication shows (the publish salt, for an entry with `publish_commitment`) and the time of the publication.
@@ -158,5 +163,39 @@ A valid publication shows that the service made this answer, at this position in
 | The entry is in the log at its position, and the log only grew since | RFC 9162 proofs against the live log |
 | It was made after Bitcoin block `after_block` and before the block of its anchor | Bitcoin's chain, read from two independent explorers or one's own node |
 | Its publication (an entry with `publish_commitment`) shows the answer and nothing more of the request than the answer itself tells | SHA-256; the salt and the publish salt drawn apart |
+| With check 12: the log that holds the entry is the log the cosigning witnesses saw, so the service did not show this holder a log of its own | Section 11: that the witnesses keep their rule and do not act with the service |
 
 A rewrite of the log shows against any receipt or head anyone kept, and every receipt carries its own anchor, so the person holding a receipt needs nothing else.
+
+## 11. Witnesses
+
+The proofs of section 5 show that the log only grew, as the service shows it to the person checking. They do not show that everyone is shown the same log. A service could keep two logs and show each person the one that agrees with their receipts (a split view); only people who compare their heads would see it. A witness closes this gap. It is a third party that keeps, for each log it follows, the newest checkpoint it has cosigned, and cosigns a new checkpoint only when a consistency proof shows that the new one extends it. A witness that keeps this rule cosigns at most one root for each size of the log, so two people who each hold a checkpoint cosigned by the same witness hold views of one log.
+
+**Formats.** The service follows c2sp.org/tlog-checkpoint@v1.1.0, c2sp.org/signed-note@v1.1.0, c2sp.org/tlog-cosignature@v1.1.0 (Ed25519 checkpoint cosignatures, `cosignature/v1`) and the add-checkpoint call of c2sp.org/tlog-witness@v1.1.0. The request a log sends is the same in tlog-witness v0.1.0, v1.0.0 and v1.1.0; the one difference a log meets is that v0.1.0 and v1.0.0 answer 409 where v1.1.0 answers 422, to a checkpoint of the size already cosigned with another root. The service treats both as a refusal. Of the staging witnesses, TrustFabric's page names tlog-witness@v0.1.0 and the others name c2sp.org/tlog-witness without a version.
+
+- The origin is `yoriai-ai.com/log`. It does not change.
+- A checkpoint's text is the origin, the size and the base64 of the root, each on its own line, with no extension lines. The root and the size are those of section 3, so a checkpoint of size s has the root of every head of size s.
+- The checkpoint is a signed note under the log's key of section 4, key type 0x01. Its verifier key is `yoriai-ai.com/log+8a8e0406+AexB7KzxgOTGxWx8yf/16o634s6Ose/kDsv6H32w757X`, computed from `log/key.json` (`python3 python/yoriai_log.py vkey`).
+- A signature line starts with the character U+2014 and a space, as signed-note fixes.
+- A witness's cosignature is a further signature line under the witness's name and key (type 0x04): the 4-byte key id, the time of the cosignature as 8 bytes (seconds since 1970, big-endian) and an Ed25519 signature over `cosignature/v1`, `time <seconds>` and the checkpoint's text. Cosignatures of other kinds (for example ML-DSA-44) are kept by no checker here and are ignored.
+
+**Which witnesses.** The pinned witnesses are in [`log/witnesses.json`](log/witnesses.json): for each, its name, its verifier key, the URL its operator gives for add-checkpoint, and the page and the SHA-256 of the page the key and the URL were read from. They are the witnesses of the witness network's staging table (witness-network.org) that follow the list the log asked to be on. The witness network has no production table yet. The list changes only with this file; a witness's key is never changed in place.
+
+**What the service does.** Once an hour a scheduled run, apart from every request, signs a checkpoint of the log's current size and sends it to each pinned witness that has an add-checkpoint URL, with a consistency proof from the size that witness last cosigned. It sends to a witness only when the log has grown since that witness last cosigned it, and at most once an hour. While a witness answers 403 or 404 (it does not know the log yet), it tries that witness at most once a day. On 409 it makes a proof from the size the witness gives and sends once more. It keeps the cosignatures that verify under the pinned keys, merges those of one size into one note, and keeps the newest 30 checkpoints. Nothing in a measurement or a receipt waits for a witness or depends on its answer.
+
+**The check (receipt check 12, and `verify --live`).** Given a receipt's head (size s, root r), a checkpoint and a consistency proof, the receipt is:
+
+- **witnessed** when the checkpoint's origin is `yoriai-ai.com/log`; the log's signature verifies under the verifier key above; every signature line that has the name and key id of a pinned witness verifies, and at least one does; its size n is at least s; and the proof shows that the tree of size s with root r extends to the checkpoint (RFC 9162, section 2.1.4.2). The checker prints the names of the witnesses that cosigned and their number.
+- **pending** when there is no checkpoint of size s or more, or it has no cosignature of a pinned witness. This is like an anchor that Bitcoin has not taken yet: not a failure.
+- **failed** when the origin differs, the log's signature is missing or does not verify, a line under a pinned witness's name and key id does not verify, or the consistency proof does not verify.
+
+A signature line whose name or key id is not a pinned witness's is ignored, as signed-note says. A checker MUST reject base64 that is not in its canonical form (signed-note@v1.1.0); `golang.org/x/mod/sumdb/note` reads it leniently, and this is the one place where the vectors and that library differ.
+
+**What a witnessed receipt shows, and what it rests on.**
+
+- It shows that the witnesses named saw this log grow to the checkpoint's size, and that the receipt's entry is in it. If the service showed this holder a log of its own, each witness named would have had to cosign two different roots for one size, against its own rule.
+- It rests on the witnesses: that each keeps its rule and its state, and that none of them works with the service against the people checking. The witnesses here are run by others than the service; their operators say on their own pages how they run them. They are on the witness network's staging table, which says its witnesses try to keep things stable but cannot promise much.
+- The witnesses may stop, lose their state or change their keys. A checkpoint they cosigned before stays checkable with the keys pinned at the time.
+- The time of a cosignature is the witness's clock. It says the witness had seen the checkpoint by then; Bitcoin (section 7) remains the bound that does not rest on any clock.
+- One cosignature is enough for **witnessed**; the checker says how many there are, and a person may ask for more.
+- It does not show that the entries are true, or anything about a measurement beyond sections 5 to 10.
