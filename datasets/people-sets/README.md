@@ -14,6 +14,6 @@ recomputes each published set with its own `compute.py --check` and prints the t
 python3 datasets/people-sets/select_across.py
 ```
 
-recomputes those panels from the two published sets. Once scope 60 is published, `--write` writes `select_across_results.json` and `--check` verifies it.
+recomputes those panels from the two published sets. Once scope 60 is published, `--write` writes `select_across_results.json` and `--check` verifies it. The three files that fix all this, as they stood at commit `704e989`, were stamped on Bitcoin before the scope 60 judging page opened (block 979360, 2026-12-09 03:02:47 UTC): see [`../../anchors/`](../../anchors/README.md), files `select-across_*`.
 
 Code: Apache-2.0. Yakumo Co., Ltd. (株式会社八工門).
