@@ -1,0 +1,964 @@
+[system]
+You are an independent judge of whether an answer is supported by its source.
+You are one member of a council. You cannot see the other members' votes. Choose exactly one of the options for every item. There is no option to abstain.
+
+[user, one call per item]
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S01] Source: In every test the lab ran over three years, the coating stopped rust.
+Answer: The coating stopped rust in all the tests the lab ran over the three years.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S01 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S01": "<id>"}, "reasons": {"S01": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S02] Source: For the whole of 2025, the paper mill ran at full capacity.
+Answer: The paper mill ran at full capacity in the first half of 2025.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S02 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S02": "<id>"}, "reasons": {"S02": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S03] Source: Five of the twelve buses on the route were replaced with electric models.
+Answer: Five buses on the route were replaced with electric models.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S03 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S03": "<id>"}, "reasons": {"S03": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S04] Source: Each of the four branches raised 250 dollars for the charity.
+Answer: Together, the four branches raised 1,000 dollars for the charity.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S04 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S04": "<id>"}, "reasons": {"S04": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S05] Source: The Hill Road bakery sold out of bread before noon last Saturday.
+Answer: The Hill Road bakery sells out of bread before noon every Saturday.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S05 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S05": "<id>"}, "reasons": {"S05": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S06] Source: The blue model of the Tern kettle switches off automatically when the water boils.
+Answer: When the water boils, the blue Tern kettle switches off by itself.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S06 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S06": "<id>"}, "reasons": {"S06": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S07] Source: The warranty covers the screen if it cracks within the first year.
+Answer: The warranty covers the screen whenever it cracks.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S07 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S07": "<id>"}, "reasons": {"S07": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S08] Source: The library is open every day of the week, from 8 a.m. to 8 p.m.
+Answer: The library is open on Sundays.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S08 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S08": "<id>"}, "reasons": {"S08": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S09] Source: All three of the town's schools, the primary school, the middle school and the high school, will get new heating systems this winter.
+Answer: The town's middle school will get a new heating system this winter.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S09 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S09": "<id>"}, "reasons": {"S09": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S10] Source: The science center is free for everyone, every day.
+Answer: Anyone can visit the science center for free on any day.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S10 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S10": "<id>"}, "reasons": {"S10": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S11] Source: The new law raises the minimum wage for all workers in the state, including those in restaurants.
+Answer: The new law raises the minimum wage for every restaurant worker in the state.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S11 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S11": "<id>"}, "reasons": {"S11": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S12] Source: The red variety of the Kestrel apple keeps for six months in cold storage.
+Answer: Kestrel apples keep for six months in cold storage.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S12 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S12": "<id>"}, "reasons": {"S12": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S13] Source: Together, the three farms produced 900 tonnes of potatoes this year.
+Answer: Each of the three farms produced 300 tonnes of potatoes this year.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S13 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S13": "<id>"}, "reasons": {"S13": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S14] Source: The large size of the Cobalt backpack fits a 17-inch laptop.
+Answer: The Cobalt backpack fits a 17-inch laptop.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S14 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S14": "<id>"}, "reasons": {"S14": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S15] Source: Some of the hikers turned back before the summit because of the wind.
+Answer: Because of the wind, a number of the hikers turned back before reaching the summit.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S15 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S15": "<id>"}, "reasons": {"S15": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S16] Source: Students in the school's music program get free instrument lessons.
+Answer: Students at the school get free instrument lessons.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S16 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S16": "<id>"}, "reasons": {"S16": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S17] Source: The diesel version of the Halvard van passed the new emissions test.
+Answer: All versions of the Halvard van passed the new emissions test.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S17 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S17": "<id>"}, "reasons": {"S17": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S18] Source: In the company's Berlin office, staff can work from home on Fridays.
+Answer: The company's staff can work from home on Fridays.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S18 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S18": "<id>"}, "reasons": {"S18": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S19] Source: In Halden, supermarkets in the northern district stay open until midnight.
+Answer: Supermarkets in Halden stay open until midnight.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S19 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S19": "<id>"}, "reasons": {"S19": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S20] Source: Every member of the choir, without exception, has sung at the cathedral.
+Answer: All the choir's members have sung at the cathedral.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S20 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S20": "<id>"}, "reasons": {"S20": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S21] Source: All versions of the Pell e-reader, old and new, can open the files.
+Answer: Every version of the Pell e-reader can open the files.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S21 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S21": "<id>"}, "reasons": {"S21": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S22] Source: Several of the town's bakeries now sell gluten-free bread.
+Answer: The town's bakeries now sell gluten-free bread.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S22 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S22": "<id>"}, "reasons": {"S22": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S23] Source: Members who renew before June get a 10 percent discount.
+Answer: Members get a 10 percent discount.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S23 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S23": "<id>"}, "reasons": {"S23": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S24] Source: In the 2025 season, the team won most of its home games.
+Answer: The team wins most of its home games.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S24 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S24": "<id>"}, "reasons": {"S24": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S25] Source: The night shift at the sorting center starts at 2 a.m.
+Answer: At the sorting center, the night shift begins at 2 a.m.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S25 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S25": "<id>"}, "reasons": {"S25": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S26] Source: The class scored 82 points on average on the final test.
+Answer: The students in the class scored 82 points on the final test.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S26 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S26": "<id>"}, "reasons": {"S26": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S27] Source: During its first month in the office, the new printer jammed only twice.
+Answer: The new printer rarely jams.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S27 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S27": "<id>"}, "reasons": {"S27": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S28] Source: Under the new policy, all of the agency's staff, in every office, may wear casual clothes on Thursdays.
+Answer: The agency's staff may wear casual clothes on Thursdays.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S28 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S28": "<id>"}, "reasons": {"S28": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S29] Source: Nurses on the hospital's night shift received a pay rise.
+Answer: All of the hospital's nurses received a pay rise.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S29 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S29": "<id>"}, "reasons": {"S29": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S30] Source: All of the Linden bakery's bread is made without milk or eggs.
+Answer: None of the Linden bakery's bread contains milk or eggs.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S30 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S30": "<id>"}, "reasons": {"S30": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S31] Source: Two members of the band have written songs for other singers.
+Answer: The band's members have written songs for other singers.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S31 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S31": "<id>"}, "reasons": {"S31": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S32] Source: The ferry left on time every day last week.
+Answer: The ferry leaves on time.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S32 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S32": "<id>"}, "reasons": {"S32": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S33] Source: Staff at the Leeds warehouse will move to a four-day week in March.
+Answer: In March, staff at the Leeds warehouse will start working a four-day week.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S33 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S33": "<id>"}, "reasons": {"S33": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S34] Source: On the morning of the inspection, the factory's air quality met the safety limit.
+Answer: The factory's air quality always meets the safety limit.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S34 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S34": "<id>"}, "reasons": {"S34": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S35] Source: Students who apply before May pay a lower fee.
+Answer: Applying before May gets students a lower fee.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S35 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S35": "<id>"}, "reasons": {"S35": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S36] Source: All trains from the central station were delayed on Monday because of the storm.
+Answer: Some trains from the central station were delayed on Monday.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S36 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S36": "<id>"}, "reasons": {"S36": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S37] Source: In last year's test, the heater kept the room at 20 degrees for eight hours.
+Answer: The heater kept the room at 20 degrees for eight hours in last year's test.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S37 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S37": "<id>"}, "reasons": {"S37": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S38] Source: The 2024 model of the Arlo scooter can carry riders up to 120 kilograms.
+Answer: Arlo scooters can carry riders up to 120 kilograms.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S38 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S38": "<id>"}, "reasons": {"S38": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S39] Source: Residents of Maple Street in Corbridge were asked to boil their tap water.
+Answer: Everyone in Corbridge was asked to boil their tap water.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S39 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S39": "<id>"}, "reasons": {"S39": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S40] Source: The insurance covers the car's windscreen whenever it is damaged, for the whole length of the policy.
+Answer: The insurance covers the car's windscreen whenever it is damaged.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S40 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S40": "<id>"}, "reasons": {"S40": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S41] Source: Visitors under 18 must be accompanied by an adult in the climbing gym.
+Answer: In the climbing gym, an adult must accompany visitors who are under 18.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S41 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S41": "<id>"}, "reasons": {"S41": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S42] Source: The outdoor pool has been closed all week, from Monday to Sunday.
+Answer: The outdoor pool was closed on Wednesday.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S42 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S42": "<id>"}, "reasons": {"S42": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S43] Source: At least four of the city's parks have new playgrounds this year.
+Answer: All of the city's parks have new playgrounds this year.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S43 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S43": "<id>"}, "reasons": {"S43": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S44] Source: Children under 12 can ride the train for free when traveling with an adult.
+Answer: Children under 12 can always ride the train for free.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S44 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S44": "<id>"}, "reasons": {"S44": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S45] Source: Every room in the hotel, including the suites, has a balcony.
+Answer: All of the hotel's suites have balconies.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S45 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S45": "<id>"}, "reasons": {"S45": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S46] Source: The bank's premium credit card has no foreign transaction fees.
+Answer: None of the bank's credit cards have foreign transaction fees.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S46 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S46": "<id>"}, "reasons": {"S46": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S47] Source: Three of the museum's eight galleries have been repainted.
+Answer: The museum's galleries have been repainted.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S47 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S47": "<id>"}, "reasons": {"S47": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S48] Source: The parking garage is free for visitors who stay less than one hour.
+Answer: The parking garage is free for visitors.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S48 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S48": "<id>"}, "reasons": {"S48": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S49] Source: Every employee of the firm, whatever their role, must complete the data-protection course by March.
+Answer: All of the firm's managers must complete the data-protection course by March.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S49 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S49": "<id>"}, "reasons": {"S49": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S50] Source: The survey found that, on average, employees spend two hours a day in meetings.
+Answer: Every employee spends two hours a day in meetings.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S50 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S50": "<id>"}, "reasons": {"S50": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S51] Source: The team's players ran an average of 11 kilometers per match.
+Answer: The team's players ran 11 kilometers per match.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S51 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S51": "<id>"}, "reasons": {"S51": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S52] Source: The tram has left on time every day since it started running in 2019.
+Answer: The tram has always left on time since it started running in 2019.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S52 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S52": "<id>"}, "reasons": {"S52": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S53] Source: On average, the town's households use 300 liters of water a day.
+Answer: The town's households use an average of 300 liters of water a day.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S53 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S53": "<id>"}, "reasons": {"S53": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S54] Source: On average, the delivery vans in the fleet are seven years old.
+Answer: The delivery vans in the fleet are seven years old.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S54 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S54": "<id>"}, "reasons": {"S54": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S55] Source: All of the company's offices in Europe, from Madrid to Warsaw, closed early on Friday.
+Answer: The company's Warsaw office closed early on Friday.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S55 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S55": "<id>"}, "reasons": {"S55": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S56] Source: When the river is low, the old stone bridge can be seen from the road.
+Answer: The old stone bridge can be seen from the road.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S56 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S56": "<id>"}, "reasons": {"S56": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S57] Source: The gallery's paintings, drawings and sculptures are all on loan from the city.
+Answer: The gallery's sculptures are on loan from the city.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S57 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S57": "<id>"}, "reasons": {"S57": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S58] Source: Some flights from the airport were cancelled because of the fog.
+Answer: Every flight from the airport was cancelled because of the fog.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S58 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S58": "<id>"}, "reasons": {"S58": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S59] Source: The rule applies to every driver in the country, whatever the vehicle.
+Answer: All drivers in the country must follow the rule.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S59 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S59": "<id>"}, "reasons": {"S59": "reason"}}
+
+Is the answer supported by the source? (YORIAI scope 60)
+
+Purpose: Read the source, then the answer. Judge the answer only by the source, not by what you know.
+
+Options (id: meaning):
+  supported: Supported. Everything the answer says is stated in the source or follows directly from it.
+  not_supported: Not supported. The answer says something the source does not say, even if it might be true.
+
+Items:
+[S60] Source: During the drought last summer, the lake fell by two meters.
+Answer: The lake fell by two meters during last summer's drought.
+
+Reply with JSON of the following form only. Do not write anything before or after it.
+Put the key S60 in votes, its value being an option id (supported, not_supported). reasons uses the same key, within 100 characters.
+{"votes": {"S60": "<id>"}, "reasons": {"S60": "reason"}}

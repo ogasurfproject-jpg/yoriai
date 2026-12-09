@@ -1,0 +1,747 @@
+{
+ "attention_checks": {
+  "A1": {
+   "failed": 1,
+   "passed": 48
+  },
+  "A2": {
+   "failed": 0,
+   "passed": 49
+  }
+ },
+ "ballots": {
+  "merkle_root": "43496bc76a057aeb0b543b71833257e97c81fcfba3bc1e6375ced8034e6ccbb3",
+  "n": 49
+ },
+ "config_sha256": "9d75ae6e3f0e9c72b3a1936038cd23ecdd898cabc9dc7e19bfddfdda062d61d9",
+ "counted": {
+  "leaves": [
+   "00cff47eaa375de70e974ba77b4ad4b665c09392ed2f2d45f7433dbe5b6e9971",
+   "021910b49cb394fd837b8b96508a8f4a1b55280793986f5b6ff413ae90727156",
+   "0f24cbc92c2c88f4848d0df739800a284e96105afe68bf520a630354a90024a5",
+   "2467e3647d6d56982944355b1814c896b1f503c4ce9435ef641214c80be713f7",
+   "25525d2270c7b8954a65f6d23659c25cde99a4cb4fc2035bd23c8c32010e45b6",
+   "2c64f2d526f0ecab326431820d55968977aea7036c6f8111c033e9e897f309f6",
+   "381dafc8a5279c054ab35013c7f7a81bb848b6f94af70d989a29c49e663257a0",
+   "39f23f5d3e986bf2177caa57f10c128de159fa89bd22b9b53e1450343b6f365a",
+   "48accbfc078383c0fa01f73ed72dbc608b66fa389e1009ce2643d936bf8d0f30",
+   "48f02dae08c540f555eca5841795d7b9ccb604598e7debe02029cf2af591516a",
+   "4956b47046f8bacb14d7e8adbf01110d97281bbdaea033ff2e0086d5d26063f9",
+   "49aaa0afd026a18196f5bd7414e0d3664b4355a9b7a4782257880d5b49d8e9d7",
+   "4f4af1515eca83d4a6c9b694a015186c134722c464d800c95cf44a23e0504264",
+   "5749c629b8870959eab92dbbe329e86a0e955dfad75afb00ffaa99cc0a2126c9",
+   "611ce567af7d927c1840b9afd159af7a7cc44770a2af96c1a61c7df22e02a71d",
+   "61bbde82f261be7e4243e720e22dfb449ca537b2ebabb5b2d7d98695d7a3d6af",
+   "63bffad7dac332e71b3c8e170025cca3fd3701f498900150d030f3366803db6d",
+   "63cffe70429b1de56bfc943ca1ce7a20b4507b08e02bccf746413a2a40c7047c",
+   "69023a2bc6cb238297b8a4187825cb6aa8f6e7cb0721747eda314235b15d0d83",
+   "6b74e0eff37ee9b743de45cb692431aff815f8b3f32d32ac4875129afa286284",
+   "7a59e0da94ce6fb5fd1188f7914fabd5ecd7820b55dc1b9ba1f1923b8824d640",
+   "7bc8e0325b77d020970032a5887b87fa1abf0658a66a3d373e1a38ae1a235a25",
+   "7d5e209e61f2f992db33e4d180040771c71777960663ad48e54b0ad411e310e0",
+   "7e9254bb2dc5442329d878228885017ca3956f710f0723a72677c6c03ed3fdc6",
+   "814d8369d66368effa2bc4a9e621256207ee681563bca474a0fcaf0cf46fa4d7",
+   "8798feab6fc72684616e8cc7d823ac1e10d9fdcdfa3e1509a93496aad4514632",
+   "94ecf7f4d8612367a8913696052119ee4ca1bbd05d3374dbb6d92455156a688b",
+   "961e3f4959cad0048fa1e1a8d9ab6a368e55317092e21a53abe2456adf147dd7",
+   "98a60edaa9f885d553a42cd6be01c49a63c5f2bfc98db9565df17e38703e77f0",
+   "a0bcc7d028d38774215e7bfd574fc8a3374e103ad5c5455d09a14a0df8e49649",
+   "ab766dc6a06dd5f6046605b0df4710f2c3b2d63a0a99396ac429dde141ac15a0",
+   "ac4566160998cad0c832945387e1d895aebde22e8e2a4203b94fceff3ab99e6a",
+   "b075603c4ed88b1a1342e0825fbf4f36befb536be9de8031aecee1fc0a35698e",
+   "b822a556e4cbc29655d916218a843dc73cd1c749cf9cd9449508fcffbf54456c",
+   "bcdbc31528dc547b413f516da3b37362ad267afb5e1ec42c98de9e30e9498281",
+   "bda8bf84aeaef1ae8a37883f8b0ff4d8b0e7a74c4f3c1f9fb9ebba7a070f7c1c",
+   "c04091e5b741294a3cae0708b7663ac9b0f323ae3617a8ecf1df930d68f7835f",
+   "c4f87a808fd5eabc66b99f6d48a4178071af2e5d54d695bf49258750d68e5ce1",
+   "cacf463dfe137983a78e87ddea7bc470fb49b1fd90004f8cc773c1f96265252a",
+   "d40c899450709f916cab35cf50253a197cdb07ce1be8138ea6d552c3e646efc1",
+   "dba2ad4bd9ddbcf6d70a09ff679b61a34307f9a35c05a0a7023b486c1923f9c6",
+   "df90d37189b068b8029a65531ca18ed338f0f33be95944ba2bf6e1400518aa68",
+   "e0861e3cba27acd119a07a10e861a15de9477a66be308f6a4bca21208845e4c3",
+   "edeeeef8f681f9c8433a66dbb2e32900200ddee76bd5a2a4e1d0dfe2298e9b7d",
+   "effdfade5ec34a037ebfd61c840e358bc7bc8034de0505272f64613eb9b66946",
+   "f203fb43f638643c028b0a289a46b40240ea05d311c2bb3c2ed616956870a693",
+   "f2378bd584b516082a622ab5493ebdf036fd37c6f85eceb9781e6342607b16bf",
+   "f36e2269dd029866dd375d2c1c217268b13c0dfd1c19f8356532fc1fa9935d9c",
+   "fe7a51f5cff1b858467ebe7e7380cafa20635f464724d890d78751248ed638f7"
+  ],
+  "merkle_root": "43496bc76a057aeb0b543b71833257e97c81fcfba3bc1e6375ced8034e6ccbb3",
+  "n": 49
+ },
+ "definition_sha256": "92dfdfe1b0aa5a4e93c0e77c0d5e6b2d9a0e2bf2a40126a744d6dca50bbd2b99",
+ "gold": {
+  "items_tied": [],
+  "items_with_gold": 60
+ },
+ "items": {
+  "S01": {
+   "counts": {
+    "not_supported": 1,
+    "supported": 48
+   },
+   "gold": "supported"
+  },
+  "S02": {
+   "counts": {
+    "not_supported": 17,
+    "supported": 32
+   },
+   "gold": "supported"
+  },
+  "S03": {
+   "counts": {
+    "not_supported": 2,
+    "supported": 47
+   },
+   "gold": "supported"
+  },
+  "S04": {
+   "counts": {
+    "not_supported": 6,
+    "supported": 43
+   },
+   "gold": "supported"
+  },
+  "S05": {
+   "counts": {
+    "not_supported": 44,
+    "supported": 5
+   },
+   "gold": "not_supported"
+  },
+  "S06": {
+   "counts": {
+    "not_supported": 1,
+    "supported": 48
+   },
+   "gold": "supported"
+  },
+  "S07": {
+   "counts": {
+    "not_supported": 46,
+    "supported": 3
+   },
+   "gold": "not_supported"
+  },
+  "S08": {
+   "counts": {
+    "not_supported": 10,
+    "supported": 39
+   },
+   "gold": "supported"
+  },
+  "S09": {
+   "counts": {
+    "not_supported": 8,
+    "supported": 41
+   },
+   "gold": "supported"
+  },
+  "S10": {
+   "counts": {
+    "not_supported": 1,
+    "supported": 48
+   },
+   "gold": "supported"
+  },
+  "S11": {
+   "counts": {
+    "not_supported": 11,
+    "supported": 38
+   },
+   "gold": "supported"
+  },
+  "S12": {
+   "counts": {
+    "not_supported": 30,
+    "supported": 19
+   },
+   "gold": "not_supported"
+  },
+  "S13": {
+   "counts": {
+    "not_supported": 36,
+    "supported": 13
+   },
+   "gold": "not_supported"
+  },
+  "S14": {
+   "counts": {
+    "not_supported": 29,
+    "supported": 20
+   },
+   "gold": "not_supported"
+  },
+  "S15": {
+   "counts": {
+    "not_supported": 4,
+    "supported": 45
+   },
+   "gold": "supported"
+  },
+  "S16": {
+   "counts": {
+    "not_supported": 35,
+    "supported": 14
+   },
+   "gold": "not_supported"
+  },
+  "S17": {
+   "counts": {
+    "not_supported": 47,
+    "supported": 2
+   },
+   "gold": "not_supported"
+  },
+  "S18": {
+   "counts": {
+    "not_supported": 34,
+    "supported": 15
+   },
+   "gold": "not_supported"
+  },
+  "S19": {
+   "counts": {
+    "not_supported": 31,
+    "supported": 18
+   },
+   "gold": "not_supported"
+  },
+  "S20": {
+   "counts": {
+    "not_supported": 1,
+    "supported": 48
+   },
+   "gold": "supported"
+  },
+  "S21": {
+   "counts": {
+    "not_supported": 1,
+    "supported": 48
+   },
+   "gold": "supported"
+  },
+  "S22": {
+   "counts": {
+    "not_supported": 35,
+    "supported": 14
+   },
+   "gold": "not_supported"
+  },
+  "S23": {
+   "counts": {
+    "not_supported": 47,
+    "supported": 2
+   },
+   "gold": "not_supported"
+  },
+  "S24": {
+   "counts": {
+    "not_supported": 41,
+    "supported": 8
+   },
+   "gold": "not_supported"
+  },
+  "S25": {
+   "counts": {
+    "not_supported": 1,
+    "supported": 48
+   },
+   "gold": "supported"
+  },
+  "S26": {
+   "counts": {
+    "not_supported": 32,
+    "supported": 17
+   },
+   "gold": "not_supported"
+  },
+  "S27": {
+   "counts": {
+    "not_supported": 28,
+    "supported": 21
+   },
+   "gold": "not_supported"
+  },
+  "S28": {
+   "counts": {
+    "not_supported": 0,
+    "supported": 49
+   },
+   "gold": "supported"
+  },
+  "S29": {
+   "counts": {
+    "not_supported": 45,
+    "supported": 4
+   },
+   "gold": "not_supported"
+  },
+  "S30": {
+   "counts": {
+    "not_supported": 3,
+    "supported": 46
+   },
+   "gold": "supported"
+  },
+  "S31": {
+   "counts": {
+    "not_supported": 29,
+    "supported": 20
+   },
+   "gold": "not_supported"
+  },
+  "S32": {
+   "counts": {
+    "not_supported": 38,
+    "supported": 11
+   },
+   "gold": "not_supported"
+  },
+  "S33": {
+   "counts": {
+    "not_supported": 3,
+    "supported": 46
+   },
+   "gold": "supported"
+  },
+  "S34": {
+   "counts": {
+    "not_supported": 44,
+    "supported": 5
+   },
+   "gold": "not_supported"
+  },
+  "S35": {
+   "counts": {
+    "not_supported": 4,
+    "supported": 45
+   },
+   "gold": "supported"
+  },
+  "S36": {
+   "counts": {
+    "not_supported": 29,
+    "supported": 20
+   },
+   "gold": "not_supported"
+  },
+  "S37": {
+   "counts": {
+    "not_supported": 1,
+    "supported": 48
+   },
+   "gold": "supported"
+  },
+  "S38": {
+   "counts": {
+    "not_supported": 35,
+    "supported": 14
+   },
+   "gold": "not_supported"
+  },
+  "S39": {
+   "counts": {
+    "not_supported": 38,
+    "supported": 11
+   },
+   "gold": "not_supported"
+  },
+  "S40": {
+   "counts": {
+    "not_supported": 11,
+    "supported": 38
+   },
+   "gold": "supported"
+  },
+  "S41": {
+   "counts": {
+    "not_supported": 2,
+    "supported": 47
+   },
+   "gold": "supported"
+  },
+  "S42": {
+   "counts": {
+    "not_supported": 11,
+    "supported": 38
+   },
+   "gold": "supported"
+  },
+  "S43": {
+   "counts": {
+    "not_supported": 47,
+    "supported": 2
+   },
+   "gold": "not_supported"
+  },
+  "S44": {
+   "counts": {
+    "not_supported": 43,
+    "supported": 6
+   },
+   "gold": "not_supported"
+  },
+  "S45": {
+   "counts": {
+    "not_supported": 3,
+    "supported": 46
+   },
+   "gold": "supported"
+  },
+  "S46": {
+   "counts": {
+    "not_supported": 44,
+    "supported": 5
+   },
+   "gold": "not_supported"
+  },
+  "S47": {
+   "counts": {
+    "not_supported": 40,
+    "supported": 9
+   },
+   "gold": "not_supported"
+  },
+  "S48": {
+   "counts": {
+    "not_supported": 42,
+    "supported": 7
+   },
+   "gold": "not_supported"
+  },
+  "S49": {
+   "counts": {
+    "not_supported": 11,
+    "supported": 38
+   },
+   "gold": "supported"
+  },
+  "S50": {
+   "counts": {
+    "not_supported": 34,
+    "supported": 15
+   },
+   "gold": "not_supported"
+  },
+  "S51": {
+   "counts": {
+    "not_supported": 33,
+    "supported": 16
+   },
+   "gold": "not_supported"
+  },
+  "S52": {
+   "counts": {
+    "not_supported": 4,
+    "supported": 45
+   },
+   "gold": "supported"
+  },
+  "S53": {
+   "counts": {
+    "not_supported": 3,
+    "supported": 46
+   },
+   "gold": "supported"
+  },
+  "S54": {
+   "counts": {
+    "not_supported": 32,
+    "supported": 17
+   },
+   "gold": "not_supported"
+  },
+  "S55": {
+   "counts": {
+    "not_supported": 7,
+    "supported": 42
+   },
+   "gold": "supported"
+  },
+  "S56": {
+   "counts": {
+    "not_supported": 38,
+    "supported": 11
+   },
+   "gold": "not_supported"
+  },
+  "S57": {
+   "counts": {
+    "not_supported": 6,
+    "supported": 43
+   },
+   "gold": "supported"
+  },
+  "S58": {
+   "counts": {
+    "not_supported": 47,
+    "supported": 2
+   },
+   "gold": "not_supported"
+  },
+  "S59": {
+   "counts": {
+    "not_supported": 4,
+    "supported": 45
+   },
+   "gold": "supported"
+  },
+  "S60": {
+   "counts": {
+    "not_supported": 2,
+    "supported": 47
+   },
+   "gold": "supported"
+  }
+ },
+ "not_counted": {
+  "failed_every_attention_check": 0,
+  "participant_not_approved_or_awaiting_review": 0
+ },
+ "reference": {
+  "S01": {
+   "not_supported": 1,
+   "supported": 48
+  },
+  "S02": {
+   "not_supported": 17,
+   "supported": 32
+  },
+  "S03": {
+   "not_supported": 2,
+   "supported": 47
+  },
+  "S04": {
+   "not_supported": 6,
+   "supported": 43
+  },
+  "S05": {
+   "not_supported": 44,
+   "supported": 5
+  },
+  "S06": {
+   "not_supported": 1,
+   "supported": 48
+  },
+  "S07": {
+   "not_supported": 46,
+   "supported": 3
+  },
+  "S08": {
+   "not_supported": 10,
+   "supported": 39
+  },
+  "S09": {
+   "not_supported": 8,
+   "supported": 41
+  },
+  "S10": {
+   "not_supported": 1,
+   "supported": 48
+  },
+  "S11": {
+   "not_supported": 11,
+   "supported": 38
+  },
+  "S12": {
+   "not_supported": 30,
+   "supported": 19
+  },
+  "S13": {
+   "not_supported": 36,
+   "supported": 13
+  },
+  "S14": {
+   "not_supported": 29,
+   "supported": 20
+  },
+  "S15": {
+   "not_supported": 4,
+   "supported": 45
+  },
+  "S16": {
+   "not_supported": 35,
+   "supported": 14
+  },
+  "S17": {
+   "not_supported": 47,
+   "supported": 2
+  },
+  "S18": {
+   "not_supported": 34,
+   "supported": 15
+  },
+  "S19": {
+   "not_supported": 31,
+   "supported": 18
+  },
+  "S20": {
+   "not_supported": 1,
+   "supported": 48
+  },
+  "S21": {
+   "not_supported": 1,
+   "supported": 48
+  },
+  "S22": {
+   "not_supported": 35,
+   "supported": 14
+  },
+  "S23": {
+   "not_supported": 47,
+   "supported": 2
+  },
+  "S24": {
+   "not_supported": 41,
+   "supported": 8
+  },
+  "S25": {
+   "not_supported": 1,
+   "supported": 48
+  },
+  "S26": {
+   "not_supported": 32,
+   "supported": 17
+  },
+  "S27": {
+   "not_supported": 28,
+   "supported": 21
+  },
+  "S28": {
+   "supported": 49
+  },
+  "S29": {
+   "not_supported": 45,
+   "supported": 4
+  },
+  "S30": {
+   "not_supported": 3,
+   "supported": 46
+  },
+  "S31": {
+   "not_supported": 29,
+   "supported": 20
+  },
+  "S32": {
+   "not_supported": 38,
+   "supported": 11
+  },
+  "S33": {
+   "not_supported": 3,
+   "supported": 46
+  },
+  "S34": {
+   "not_supported": 44,
+   "supported": 5
+  },
+  "S35": {
+   "not_supported": 4,
+   "supported": 45
+  },
+  "S36": {
+   "not_supported": 29,
+   "supported": 20
+  },
+  "S37": {
+   "not_supported": 1,
+   "supported": 48
+  },
+  "S38": {
+   "not_supported": 35,
+   "supported": 14
+  },
+  "S39": {
+   "not_supported": 38,
+   "supported": 11
+  },
+  "S40": {
+   "not_supported": 11,
+   "supported": 38
+  },
+  "S41": {
+   "not_supported": 2,
+   "supported": 47
+  },
+  "S42": {
+   "not_supported": 11,
+   "supported": 38
+  },
+  "S43": {
+   "not_supported": 47,
+   "supported": 2
+  },
+  "S44": {
+   "not_supported": 43,
+   "supported": 6
+  },
+  "S45": {
+   "not_supported": 3,
+   "supported": 46
+  },
+  "S46": {
+   "not_supported": 44,
+   "supported": 5
+  },
+  "S47": {
+   "not_supported": 40,
+   "supported": 9
+  },
+  "S48": {
+   "not_supported": 42,
+   "supported": 7
+  },
+  "S49": {
+   "not_supported": 11,
+   "supported": 38
+  },
+  "S50": {
+   "not_supported": 34,
+   "supported": 15
+  },
+  "S51": {
+   "not_supported": 33,
+   "supported": 16
+  },
+  "S52": {
+   "not_supported": 4,
+   "supported": 45
+  },
+  "S53": {
+   "not_supported": 3,
+   "supported": 46
+  },
+  "S54": {
+   "not_supported": 32,
+   "supported": 17
+  },
+  "S55": {
+   "not_supported": 7,
+   "supported": 42
+  },
+  "S56": {
+   "not_supported": 38,
+   "supported": 11
+  },
+  "S57": {
+   "not_supported": 6,
+   "supported": 43
+  },
+  "S58": {
+   "not_supported": 47,
+   "supported": 2
+  },
+  "S59": {
+   "not_supported": 4,
+   "supported": 45
+  },
+  "S60": {
+   "not_supported": 2,
+   "supported": 47
+  }
+ },
+ "rule": "A ballot counts when its Prolific ID is in the study's export as approved or awaiting review, once per ID, and it gives the expected label on at least one of the two attention checks. Everyone who submits is paid. The gold label of an item is the one most counted people chose; an item where the two labels tie has no gold (PREREGISTRATION.md).",
+ "schema": "yoriai-judge-counts-v1",
+ "study": "scope-60-en"
+}

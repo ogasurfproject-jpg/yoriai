@@ -1,0 +1,67 @@
+{
+ "failed": [],
+ "matched": 1440,
+ "mismatched": [],
+ "record": "datasets/scope-60-en/record",
+ "schema": "yoriai-served-v1",
+ "table": [
+  {
+   "calls": 180,
+   "provider": "anthropic",
+   "reported": "claude-opus-5-5",
+   "requested": "claude-opus-5-5",
+   "rule": "same name"
+  },
+  {
+   "calls": 180,
+   "provider": "anthropic",
+   "reported": "claude-sonnet-5-5",
+   "requested": "claude-sonnet-5-5",
+   "rule": "same name"
+  },
+  {
+   "calls": 180,
+   "provider": "gemini",
+   "reported": "gemini-3.1-pro-preview",
+   "requested": "models/gemini-3.1-pro-preview",
+   "rule": "Gemini request path names it"
+  },
+  {
+   "calls": 180,
+   "provider": "gemini",
+   "reported": "gemini-3.8-flash",
+   "requested": "models/gemini-3.8-flash",
+   "rule": "Gemini request path names it"
+  },
+  {
+   "calls": 180,
+   "provider": "openai",
+   "reported": "gpt-5.4-mini-2026-03-17",
+   "requested": "gpt-5.4-mini",
+   "rule": "dated snapshot of the alias asked for"
+  },
+  {
+   "calls": 180,
+   "provider": "openai",
+   "reported": "gpt-5.5-2026-04-23",
+   "requested": "gpt-5.5",
+   "rule": "dated snapshot of the alias asked for"
+  },
+  {
+   "calls": 180,
+   "provider": "xai",
+   "reported": "grok-4.6",
+   "requested": "grok-4.6",
+   "rule": "same name"
+  },
+  {
+   "calls": 180,
+   "provider": "xai",
+   "reported": "grok-4.7",
+   "requested": "grok-4.7",
+   "rule": "same name"
+  }
+ ],
+ "verified": 1440,
+ "witness_records": 1440
+}

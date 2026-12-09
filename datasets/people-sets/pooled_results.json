@@ -1,0 +1,270 @@
+{
+ "note": "No pooled p-value: the sets differ in task, gold rule and panel. Three of three in one direction would happen one time in eight if each set were a coin flip.",
+ "preregistration": "datasets/people-sets/PREREGISTRATION.md",
+ "schema": "yoriai-people-sets-pooled-v1",
+ "sets": {
+  "following-60-en": {
+   "models": {
+    "A1": "claude-sonnet-5-5",
+    "A2": "claude-opus-5-5",
+    "A3": "gpt-5.5",
+    "A4": "gpt-5.4-mini",
+    "A5": "models/gemini-3.1-pro-preview",
+    "A6": "models/gemini-3.8-flash",
+    "A7": "grok-4.7",
+    "A8": "grok-4.6"
+   },
+   "rounds": {
+    "1": {
+     "C1": true,
+     "C2": null,
+     "E": "1.112",
+     "J": {
+      "all_wrong": 0,
+      "items_with_gold": 60
+     },
+     "P": {
+      "mean": "1.951",
+      "p2_5": "1.643",
+      "p97_5": "2.295"
+     },
+     "phi": null,
+     "phi_explained": {
+      "mean": null,
+      "p2_5": null,
+      "p97_5": null
+     }
+    },
+    "2": {
+     "C1": true,
+     "C2": null,
+     "E": "1.138",
+     "J": {
+      "all_wrong": 0,
+      "items_with_gold": 60
+     },
+     "P": {
+      "mean": "1.929",
+      "p2_5": "1.648",
+      "p97_5": "2.298"
+     },
+     "phi": null,
+     "phi_explained": {
+      "mean": null,
+      "p2_5": null,
+      "p97_5": null
+     }
+    },
+    "3": {
+     "C1": true,
+     "C2": false,
+     "E": "1.156",
+     "J": {
+      "all_wrong": 0,
+      "items_with_gold": 60
+     },
+     "P": {
+      "mean": "1.930",
+      "p2_5": "1.656",
+      "p97_5": "2.244"
+     },
+     "phi": "-0.058",
+     "phi_explained": {
+      "mean": "-0.017",
+      "p2_5": "-0.058",
+      "p97_5": "0.291"
+     }
+    }
+   }
+  },
+  "grounding-60-en": {
+   "models": {
+    "A1": "claude-sonnet-5-5",
+    "A2": "claude-opus-5-5",
+    "A3": "gpt-5.5",
+    "A4": "gpt-5.4-mini",
+    "A5": "models/gemini-3.1-pro-preview",
+    "A6": "models/gemini-3.8-flash",
+    "A7": "grok-4.7",
+    "A8": "grok-4.6"
+   },
+   "rounds": {
+    "1": {
+     "C1": true,
+     "C2": true,
+     "E": "1.092",
+     "J": {
+      "all_wrong": 1,
+      "items_with_gold": 59
+     },
+     "P": {
+      "mean": "2.296",
+      "p2_5": "1.958",
+      "p97_5": "2.648"
+     },
+     "phi": "0.699",
+     "phi_explained": {
+      "mean": "0.616",
+      "p2_5": "0.588",
+      "p97_5": "0.643"
+     }
+    },
+    "2": {
+     "C1": true,
+     "C2": true,
+     "E": "1.094",
+     "J": {
+      "all_wrong": 1,
+      "items_with_gold": 59
+     },
+     "P": {
+      "mean": "2.292",
+      "p2_5": "1.973",
+      "p97_5": "2.636"
+     },
+     "phi": "0.650",
+     "phi_explained": {
+      "mean": "0.568",
+      "p2_5": "0.539",
+      "p97_5": "0.607"
+     }
+    },
+    "3": {
+     "C1": true,
+     "C2": true,
+     "E": "1.092",
+     "J": {
+      "all_wrong": 1,
+      "items_with_gold": 59
+     },
+     "P": {
+      "mean": "2.285",
+      "p2_5": "1.992",
+      "p97_5": "2.665"
+     },
+     "phi": "0.669",
+     "phi_explained": {
+      "mean": "0.532",
+      "p2_5": "0.502",
+      "p97_5": "0.595"
+     }
+    }
+   }
+  },
+  "scope-60-en": {
+   "models": {
+    "A1": "claude-sonnet-5-5",
+    "A2": "claude-opus-5-5",
+    "A3": "gpt-5.5",
+    "A4": "gpt-5.4-mini",
+    "A5": "models/gemini-3.1-pro-preview",
+    "A6": "models/gemini-3.8-flash",
+    "A7": "grok-4.7",
+    "A8": "grok-4.6"
+   },
+   "rounds": {
+    "1": {
+     "C1": true,
+     "C2": true,
+     "E": "1.272",
+     "J": {
+      "all_wrong": 1,
+      "items_with_gold": 60
+     },
+     "P": {
+      "mean": "2.770",
+      "p2_5": "2.331",
+      "p97_5": "3.292"
+     },
+     "phi": "0.545",
+     "phi_explained": {
+      "mean": "0.293",
+      "p2_5": "0.230",
+      "p97_5": "0.419"
+     }
+    },
+    "2": {
+     "C1": true,
+     "C2": true,
+     "E": "1.289",
+     "J": {
+      "all_wrong": 1,
+      "items_with_gold": 60
+     },
+     "P": {
+      "mean": "2.762",
+      "p2_5": "2.318",
+      "p97_5": "3.352"
+     },
+     "phi": "0.549",
+     "phi_explained": {
+      "mean": "0.320",
+      "p2_5": "0.257",
+      "p97_5": "0.447"
+     }
+    },
+    "3": {
+     "C1": true,
+     "C2": true,
+     "E": "1.272",
+     "J": {
+      "all_wrong": 1,
+      "items_with_gold": 60
+     },
+     "P": {
+      "mean": "2.778",
+      "p2_5": "2.309",
+      "p97_5": "3.371"
+     },
+     "phi": "0.565",
+     "phi_explained": {
+      "mean": "0.335",
+      "p2_5": "0.273",
+      "p97_5": "0.461"
+     }
+    }
+   }
+  }
+ },
+ "verdict": {
+  "1": {
+   "C1_held": 3,
+   "C1_measurable": 3,
+   "C1_not_held_in": [],
+   "C2_held": 2,
+   "C2_measurable": 2,
+   "C2_not_held_in": [],
+   "not_measurable": [
+    "following-60-en"
+   ],
+   "sets_published": 3,
+   "text": "C1 held in 3 of 3 measurable sets and C2 in 2 of 2."
+  },
+  "2": {
+   "C1_held": 3,
+   "C1_measurable": 3,
+   "C1_not_held_in": [],
+   "C2_held": 2,
+   "C2_measurable": 2,
+   "C2_not_held_in": [],
+   "not_measurable": [
+    "following-60-en"
+   ],
+   "sets_published": 3,
+   "text": "C1 held in 3 of 3 measurable sets and C2 in 2 of 2."
+  },
+  "3": {
+   "C1_held": 3,
+   "C1_measurable": 3,
+   "C1_not_held_in": [],
+   "C2_held": 2,
+   "C2_measurable": 3,
+   "C2_not_held_in": [
+    "following-60-en"
+   ],
+   "not_measurable": [],
+   "sets_published": 3,
+   "text": "C1 held in 3 of 3 measurable sets and C2 in 2 of 3."
+  }
+ }
+}

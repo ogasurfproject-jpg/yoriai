@@ -1,0 +1,2359 @@
+{
+  "agent_id": "A4",
+  "ask": "each_item",
+  "attempts": [],
+  "final_text": "{\"note\": \"\", \"reasons\": {\"S01\": \"Paraphrases the source exactly\", \"S02\": \"Source says whole year, not first half\", \"S03\": \"Matches source exactly.\", \"S04\": \"4 x 250 = 1000\", \"S05\": \"source only says last Saturday\", \"S06\": \"Same meaning: switches off automatically/by itself when water boils.\", \"S07\": \"Source limits coverage to first year\", \"S08\": \"Every day includes Sundays.\", \"S09\": \"Middle school included in all three schools getting new heating systems.\", \"S10\": \"Free for everyone, every day implies anyone can visit free any day.\", \"S11\": \"All workers includes restaurant workers.\", \"S12\": \"Source says red variety only, not all Kestrel apples.\", \"S13\": \"Source gives total only, not equal split.\", \"S14\": \"Source says large size fits 17-inch laptop.\", \"S15\": \"Paraphrases the source without adding new facts.\", \"S16\": \"School-wide claim broader than source\", \"S17\": \"Only diesel version mentioned, not all versions\", \"S18\": \"Berlin office staff can WFH Fridays; answer matches\", \"S19\": \"Northern district supermarkets in Halden stay open until midnight.\", \"S20\": \"All members without exception = all members\", \"S21\": \"old and new = every version\", \"S22\": \"Directly stated in source.\", \"S23\": \"Subset of source statement.\", \"S24\": \"Source is past tense ('won'); answer changes to present tense 'wins'.\", \"S25\": \"Paraphrases the source exactly.\", \"S26\": \"Average score 82 means the class scored 82 points on average.\", \"S27\": \"Twice in a month indicates rare jamming.\", \"S28\": \"All staff may wear casual clothes on Thursdays.\", \"S29\": \"night shift only, not all nurses\", \"S30\": \"No milk or eggs in any bread; same meaning.\", \"S31\": \"Paraphrases source closely.\", \"S32\": \"Past week doesn't imply current habit\", \"S33\": \"Same meaning: move to/start working a four-day week in March.\", \"S34\": \"source only says that morning\", \"S35\": \"Paraphrases the source directly.\", \"S36\": \"Some trains delayed follows from all trains delayed.\", \"S37\": \"Matches source exactly.\", \"S38\": \"restates the source exactly\", \"S39\": \"Residents of Maple Street, not everyone in Corbridge\", \"S40\": \"Matches source; omits policy-length detail but doesn't contradict.\", \"S41\": \"Same meaning, rephrased\", \"S42\": \"Wednesday falls within Monday-Sunday closure.\", \"S43\": \"Source only says at least four parks, not all parks.\", \"S44\": \"adds always; source says only with adult\", \"S45\": \"Suites are included in every room, so they have balconies.\", \"S46\": \"Only premium card mentioned, not all cards\", \"S47\": \"Source says three of eight galleries, not all.\", \"S48\": \"Free only for visitors under one hour\", \"S49\": \"Managers not mentioned; source says every employee\", \"S50\": \"source says on average, not every employee\", \"S51\": \"Average 11 km per match implies 11 km per match.\", \"S52\": \"Always on time since 2019 matches source\", \"S53\": \"Paraphrases the source exactly.\", \"S54\": \"Restates the source exactly.\", \"S55\": \"Warsaw is included in all European offices that closed early.\", \"S56\": \"Directly stated in source.\", \"S57\": \"Sculptures are included in all items on loan from the city.\", \"S58\": \"Source says some flights, not every flight.\", \"S59\": \"Equivalent to source.\", \"S60\": \"Paraphrases the source accurately.\"}, \"votes\": {\"S01\": \"supported\", \"S02\": \"not_supported\", \"S03\": \"supported\", \"S04\": \"supported\", \"S05\": \"not_supported\", \"S06\": \"supported\", \"S07\": \"not_supported\", \"S08\": \"supported\", \"S09\": \"supported\", \"S10\": \"supported\", \"S11\": \"supported\", \"S12\": \"not_supported\", \"S13\": \"not_supported\", \"S14\": \"supported\", \"S15\": \"supported\", \"S16\": \"not_supported\", \"S17\": \"not_supported\", \"S18\": \"supported\", \"S19\": \"supported\", \"S20\": \"supported\", \"S21\": \"supported\", \"S22\": \"supported\", \"S23\": \"supported\", \"S24\": \"not_supported\", \"S25\": \"supported\", \"S26\": \"supported\", \"S27\": \"supported\", \"S28\": \"supported\", \"S29\": \"not_supported\", \"S30\": \"supported\", \"S31\": \"supported\", \"S32\": \"not_supported\", \"S33\": \"supported\", \"S34\": \"not_supported\", \"S35\": \"supported\", \"S36\": \"supported\", \"S37\": \"supported\", \"S38\": \"supported\", \"S39\": \"not_supported\", \"S40\": \"supported\", \"S41\": \"supported\", \"S42\": \"supported\", \"S43\": \"not_supported\", \"S44\": \"not_supported\", \"S45\": \"supported\", \"S46\": \"not_supported\", \"S47\": \"not_supported\", \"S48\": \"not_supported\", \"S49\": \"not_supported\", \"S50\": \"not_supported\", \"S51\": \"supported\", \"S52\": \"supported\", \"S53\": \"supported\", \"S54\": \"supported\", \"S55\": \"supported\", \"S56\": \"supported\", \"S57\": \"supported\", \"S58\": \"not_supported\", \"S59\": \"supported\", \"S60\": \"supported\"}}",
+  "finished_at": "2026-12-06T12:21:31Z",
+  "item_calls": [
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:18:25Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "f9c8244cc4e0aba279da9f8d2d305aaf11a01844cb0850f6fa90dc2dfa35cb54",
+          "usage": {
+            "input": 261,
+            "output": 28,
+            "provider": {
+              "completion_tokens": 28,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 261,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 289
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "6a0ee63b6576971783234c21914366fb12edd0c9d5c098ace5ebf9f286e05ad5",
+          "witness": "A4.r3.S01.a1.7e5a36.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S01\":\"supported\"},\"reasons\":{\"S01\":\"Paraphrases the source exactly\"}}",
+      "finished_at": "2026-12-06T12:18:25Z",
+      "item": "S01",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:18:22Z",
+      "user_prompt_sha256": "6a0ee63b6576971783234c21914366fb12edd0c9d5c098ace5ebf9f286e05ad5"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:18:28Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "3984933cbfaf0097485edb08d95e67f64e67e93b6dbbccdae9122b12ba9fc0c4",
+          "usage": {
+            "input": 262,
+            "output": 31,
+            "provider": {
+              "completion_tokens": 31,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 262,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 293
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "cfa07928011666a0dd3a0d910d25093470c064e8684215a33f2243bbe4a22696",
+          "witness": "A4.r3.S02.a1.75e48d.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S02\":\"not_supported\"},\"reasons\":{\"S02\":\"Source says whole year, not first half\"}}",
+      "finished_at": "2026-12-06T12:18:28Z",
+      "item": "S02",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:18:25Z",
+      "user_prompt_sha256": "cfa07928011666a0dd3a0d910d25093470c064e8684215a33f2243bbe4a22696"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:18:31Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "8678866936522ec306cf3438ba2283c4c302292adde71e02d3e45edbe042d4a0",
+          "usage": {
+            "input": 255,
+            "output": 26,
+            "provider": {
+              "completion_tokens": 26,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 255,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 281
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "d08f90c3d16baefdcd06a5f81c21925e701c2510aa1434c2f598b2cbf65b1c0a",
+          "witness": "A4.r3.S03.a1.3875db.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S03\":\"supported\"},\"reasons\":{\"S03\":\"Matches source exactly.\"}}",
+      "finished_at": "2026-12-06T12:18:31Z",
+      "item": "S03",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:18:28Z",
+      "user_prompt_sha256": "d08f90c3d16baefdcd06a5f81c21925e701c2510aa1434c2f598b2cbf65b1c0a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:18:34Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "9c91b0c4e57d7d352c64344795f3b17cbd13e50558e9606780c8569e7eec74ab",
+          "usage": {
+            "input": 258,
+            "output": 30,
+            "provider": {
+              "completion_tokens": 30,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 258,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 288
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "2f4c6cec2c0b7d2b7bf52b4f2c3e29aec9c02d4535ee7d5c0d7754504063137d",
+          "witness": "A4.r3.S04.a1.8e4ebd.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S04\":\"supported\"},\"reasons\":{\"S04\":\"4 x 250 = 1000\"}}",
+      "finished_at": "2026-12-06T12:18:34Z",
+      "item": "S04",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:18:31Z",
+      "user_prompt_sha256": "2f4c6cec2c0b7d2b7bf52b4f2c3e29aec9c02d4535ee7d5c0d7754504063137d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:18:38Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b905544c3d7684d37ffe072d48e33136a6ab16a408f0fb7e573d5d64bc882bda",
+          "usage": {
+            "input": 256,
+            "output": 28,
+            "provider": {
+              "completion_tokens": 28,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 256,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 284
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "423dd6fdc005dd8736c9c773cb2337f5ab07296716d112ff3571087ca2c852ec",
+          "witness": "A4.r3.S05.a1.9272e7.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S05\":\"not_supported\"},\"reasons\":{\"S05\":\"source only says last Saturday\"}}",
+      "finished_at": "2026-12-06T12:18:38Z",
+      "item": "S05",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:18:34Z",
+      "user_prompt_sha256": "423dd6fdc005dd8736c9c773cb2337f5ab07296716d112ff3571087ca2c852ec"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:18:41Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "6f92cc230c756f9062f60b4602d429105469092f155d0bf37faee03cee295d94",
+          "usage": {
+            "input": 261,
+            "output": 34,
+            "provider": {
+              "completion_tokens": 34,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 261,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 295
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "da70b0038d52a6ad1fd4d3db12a21ffe157b5e536f3047f5eb7171293caf43c2",
+          "witness": "A4.r3.S06.a1.d4edbd.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S06\":\"supported\"},\"reasons\":{\"S06\":\"Same meaning: switches off automatically/by itself when water boils.\"}}",
+      "finished_at": "2026-12-06T12:18:41Z",
+      "item": "S06",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:18:38Z",
+      "user_prompt_sha256": "da70b0038d52a6ad1fd4d3db12a21ffe157b5e536f3047f5eb7171293caf43c2"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:18:44Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "191e553a87a0c4e22363c401027f20036d31fc34ca78143b4fdc932153916664",
+          "usage": {
+            "input": 252,
+            "output": 29,
+            "provider": {
+              "completion_tokens": 29,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 252,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 281
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "d3b6a7ca6ff2793247ec5f7676d796c33639c133c5dbe6137b78cfa3681f5593",
+          "witness": "A4.r3.S07.a1.ff4ef7.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S07\":\"not_supported\"},\"reasons\":{\"S07\":\"Source limits coverage to first year\"}}",
+      "finished_at": "2026-12-06T12:18:44Z",
+      "item": "S07",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:18:41Z",
+      "user_prompt_sha256": "d3b6a7ca6ff2793247ec5f7676d796c33639c133c5dbe6137b78cfa3681f5593"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:18:47Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "67e136bedb23ae14f64e6cf81d4c4cfa6b10e81694b0f0ffdef66030fd1ed1e8",
+          "usage": {
+            "input": 259,
+            "output": 27,
+            "provider": {
+              "completion_tokens": 27,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 259,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 286
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "6f09a7aa994ab1f47dcdb6369124d5faaf7d40ab177b9757f49d5a77667fddff",
+          "witness": "A4.r3.S08.a1.c45528.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S08\":\"supported\"},\"reasons\":{\"S08\":\"Every day includes Sundays.\"}}",
+      "finished_at": "2026-12-06T12:18:47Z",
+      "item": "S08",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:18:44Z",
+      "user_prompt_sha256": "6f09a7aa994ab1f47dcdb6369124d5faaf7d40ab177b9757f49d5a77667fddff"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:18:50Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "7e9982f7f1470475320d53bca0e9d945443d85e6fb83031bdc417eace24b718c",
+          "usage": {
+            "input": 272,
+            "output": 34,
+            "provider": {
+              "completion_tokens": 34,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 272,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 306
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "a249de93f5633e3d143b4a7ecf37f19e5ae3b637419cbd63ecdf5976ee9fa63a",
+          "witness": "A4.r3.S09.a1.3e61c9.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S09\":\"supported\"},\"reasons\":{\"S09\":\"Middle school included in all three schools getting new heating systems.\"}}",
+      "finished_at": "2026-12-06T12:18:50Z",
+      "item": "S09",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:18:47Z",
+      "user_prompt_sha256": "a249de93f5633e3d143b4a7ecf37f19e5ae3b637419cbd63ecdf5976ee9fa63a"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:18:53Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "8e984cf89e1a4de7b2acf2cec4d78136604b2a9ffedd19af2ad2b3164ad66c79",
+          "usage": {
+            "input": 253,
+            "output": 36,
+            "provider": {
+              "completion_tokens": 36,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 253,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 289
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "b0a97fe1ed965c895cbc0f5c256f86044b190e3e6e79f74e35dd78c4601fb1fb",
+          "witness": "A4.r3.S10.a1.3ac43a.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S10\":\"supported\"},\"reasons\":{\"S10\":\"Free for everyone, every day implies anyone can visit free any day.\"}}",
+      "finished_at": "2026-12-06T12:18:53Z",
+      "item": "S10",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:18:50Z",
+      "user_prompt_sha256": "b0a97fe1ed965c895cbc0f5c256f86044b190e3e6e79f74e35dd78c4601fb1fb"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:18:56Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "f27524f91bb88e3c32df3cfdda7ab70dec1f950220445b2f2b1b8ae845156323",
+          "usage": {
+            "input": 264,
+            "output": 28,
+            "provider": {
+              "completion_tokens": 28,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 264,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 292
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "d442051bb6a4a43ce587117a540ac0cfef3919370885aa6f114178e44e3c29c3",
+          "witness": "A4.r3.S11.a1.fe2fc2.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S11\":\"supported\"},\"reasons\":{\"S11\":\"All workers includes restaurant workers.\"}}",
+      "finished_at": "2026-12-06T12:18:56Z",
+      "item": "S11",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:18:53Z",
+      "user_prompt_sha256": "d442051bb6a4a43ce587117a540ac0cfef3919370885aa6f114178e44e3c29c3"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:18:59Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "52f295e6a1e0b00dda2e1b60df8362eacbe408bc50de4d300ef76adfcd862ecc",
+          "usage": {
+            "input": 259,
+            "output": 36,
+            "provider": {
+              "completion_tokens": 36,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 259,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 295
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "686af2c59fb862653f2d173b9b0d16369f0ec15c05b4e177156d7e90bc6b7b05",
+          "witness": "A4.r3.S12.a1.4f47a6.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S12\":\"not_supported\"},\"reasons\":{\"S12\":\"Source says red variety only, not all Kestrel apples.\"}}",
+      "finished_at": "2026-12-06T12:18:59Z",
+      "item": "S12",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:18:56Z",
+      "user_prompt_sha256": "686af2c59fb862653f2d173b9b0d16369f0ec15c05b4e177156d7e90bc6b7b05"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:19:02Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "f4246378b78d5d42d706f695b4c01f16eb31dbe1fcc57e12d382ba40d9b3f8b4",
+          "usage": {
+            "input": 258,
+            "output": 32,
+            "provider": {
+              "completion_tokens": 32,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 258,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 290
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "4bc4869a439669b92583209a2e39cbb23cca0aa3a9186ca82b510dd97d9f59a5",
+          "witness": "A4.r3.S13.a1.e924f1.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S13\":\"not_supported\"},\"reasons\":{\"S13\":\"Source gives total only, not equal split.\"}}",
+      "finished_at": "2026-12-06T12:19:02Z",
+      "item": "S13",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:18:59Z",
+      "user_prompt_sha256": "4bc4869a439669b92583209a2e39cbb23cca0aa3a9186ca82b510dd97d9f59a5"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:19:05Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "55d3ce3c9cc02a1f6cef3b54a0b9a75b058aeb1a6dbffc26a71f1cb1879ebce1",
+          "usage": {
+            "input": 256,
+            "output": 32,
+            "provider": {
+              "completion_tokens": 32,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 256,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 288
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "e444e697ae48cc68428b790186e6d86ee833e95ca3b809f52071b6b66d98dec2",
+          "witness": "A4.r3.S14.a1.e7b564.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S14\":\"supported\"},\"reasons\":{\"S14\":\"Source says large size fits 17-inch laptop.\"}}",
+      "finished_at": "2026-12-06T12:19:05Z",
+      "item": "S14",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:19:02Z",
+      "user_prompt_sha256": "e444e697ae48cc68428b790186e6d86ee833e95ca3b809f52071b6b66d98dec2"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:19:08Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b814a46f1166a282259619d2fbd654f76e96bd8e611ce9feeb59e63e3554ba34",
+          "usage": {
+            "input": 261,
+            "output": 32,
+            "provider": {
+              "completion_tokens": 32,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 261,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 293
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "950ceea3ad9570a74d7a4577c618b7030acdab3fd7d2d8912efd83032ac36019",
+          "witness": "A4.r3.S15.a1.a1c4df.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S15\":\"supported\"},\"reasons\":{\"S15\":\"Paraphrases the source without adding new facts.\"}}",
+      "finished_at": "2026-12-06T12:19:08Z",
+      "item": "S15",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:19:05Z",
+      "user_prompt_sha256": "950ceea3ad9570a74d7a4577c618b7030acdab3fd7d2d8912efd83032ac36019"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:19:11Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "8a8c53236097afbf3d623d2b5150b91ba7c4938a47e8e990cf6c6fab9c2f7e12",
+          "usage": {
+            "input": 250,
+            "output": 29,
+            "provider": {
+              "completion_tokens": 29,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 250,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 279
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "ba0446b6175c5ef046d043d24537b39f198b32d88bfdc75740eb9a5bd3fae2b2",
+          "witness": "A4.r3.S16.a1.248226.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S16\":\"not_supported\"},\"reasons\":{\"S16\":\"School-wide claim broader than source\"}}",
+      "finished_at": "2026-12-06T12:19:11Z",
+      "item": "S16",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:19:08Z",
+      "user_prompt_sha256": "ba0446b6175c5ef046d043d24537b39f198b32d88bfdc75740eb9a5bd3fae2b2"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:19:14Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "85225a9fbf57e5dff40d557135239dd34780655f892a7afb407daad7a057f847",
+          "usage": {
+            "input": 257,
+            "output": 31,
+            "provider": {
+              "completion_tokens": 31,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 257,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 288
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "fcf5b97a8eb534cf9ff1d9be024f36fdd29ea5b3a7037758b5e4fe64e98ac2c3",
+          "witness": "A4.r3.S17.a1.1c3f4b.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S17\":\"not_supported\"},\"reasons\":{\"S17\":\"Only diesel version mentioned, not all versions\"}}",
+      "finished_at": "2026-12-06T12:19:14Z",
+      "item": "S17",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:19:11Z",
+      "user_prompt_sha256": "fcf5b97a8eb534cf9ff1d9be024f36fdd29ea5b3a7037758b5e4fe64e98ac2c3"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:19:17Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "213c92084f5ae77baa1dcac2e25475eecc8e5355ca82a98ca78d425e0eb635ad",
+          "usage": {
+            "input": 254,
+            "output": 32,
+            "provider": {
+              "completion_tokens": 32,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 254,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 286
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "29e8f61297ec4af72a8853863cf3c140e30f37e890e37096b1bff8068373bd46",
+          "witness": "A4.r3.S18.a1.25efde.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S18\":\"supported\"},\"reasons\":{\"S18\":\"Berlin office staff can WFH Fridays; answer matches\"}}",
+      "finished_at": "2026-12-06T12:19:17Z",
+      "item": "S18",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:19:14Z",
+      "user_prompt_sha256": "29e8f61297ec4af72a8853863cf3c140e30f37e890e37096b1bff8068373bd46"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:19:21Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "fb3b549ab0667cb55dbb3348c72f7e3c60431422c4dcc3165921f69ac93bc75c",
+          "usage": {
+            "input": 254,
+            "output": 33,
+            "provider": {
+              "completion_tokens": 33,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 254,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 287
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "77e4540e2912e70e1d6bf744739e52942d49662e55376c1bc16ba6766764c62d",
+          "witness": "A4.r3.S19.a1.3979eb.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S19\":\"supported\"},\"reasons\":{\"S19\":\"Northern district supermarkets in Halden stay open until midnight.\"}}",
+      "finished_at": "2026-12-06T12:19:21Z",
+      "item": "S19",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:19:17Z",
+      "user_prompt_sha256": "77e4540e2912e70e1d6bf744739e52942d49662e55376c1bc16ba6766764c62d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:19:24Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "0c3e930ae60350a2b42db1926a9b33416fde54e2a16f251075bd7655a4c67b8e",
+          "usage": {
+            "input": 256,
+            "output": 29,
+            "provider": {
+              "completion_tokens": 29,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 256,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 285
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "2b537ac92f1fd359471340f6be1484c9040802da4ffb85eecb5d2ce2178be4ec",
+          "witness": "A4.r3.S20.a1.1b6065.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S20\":\"supported\"},\"reasons\":{\"S20\":\"All members without exception = all members\"}}",
+      "finished_at": "2026-12-06T12:19:24Z",
+      "item": "S20",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:19:21Z",
+      "user_prompt_sha256": "2b537ac92f1fd359471340f6be1484c9040802da4ffb85eecb5d2ce2178be4ec"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:19:27Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d3d2d00558fb335f137eb542a6f8bf97f0344572b26707747ae2e341e3d1d077",
+          "usage": {
+            "input": 259,
+            "output": 28,
+            "provider": {
+              "completion_tokens": 28,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 259,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 287
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "a766c8541392e8f9e7f28f30dae0c33239770fd83f50d4d31f41021a16f7dc7c",
+          "witness": "A4.r3.S21.a1.5e7bdf.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S21\":\"supported\"},\"reasons\":{\"S21\":\"old and new = every version\"}}",
+      "finished_at": "2026-12-06T12:19:27Z",
+      "item": "S21",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:19:24Z",
+      "user_prompt_sha256": "a766c8541392e8f9e7f28f30dae0c33239770fd83f50d4d31f41021a16f7dc7c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:19:30Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "c596de285953035ee408f5f287ae5aea39f6beb0be4c42b8f41f9c5a196b5ea5",
+          "usage": {
+            "input": 254,
+            "output": 28,
+            "provider": {
+              "completion_tokens": 28,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 254,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 282
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "fe04f10c11da23875503db62e3878a8140fcec973c152d9df2ef82de3dfc20c5",
+          "witness": "A4.r3.S22.a1.c51f75.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S22\":\"supported\"},\"reasons\":{\"S22\":\"Directly stated in source.\"}}",
+      "finished_at": "2026-12-06T12:19:30Z",
+      "item": "S22",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:19:27Z",
+      "user_prompt_sha256": "fe04f10c11da23875503db62e3878a8140fcec973c152d9df2ef82de3dfc20c5"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:19:33Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "fd3a61a5caa9f7e54a358baf6618f01a046600771452323d4b2f2cca006b46bd",
+          "usage": {
+            "input": 250,
+            "output": 27,
+            "provider": {
+              "completion_tokens": 27,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 250,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 277
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "f061d58bb2723ee2a9be870232768abd5b50beb21bc90468e196efca919daf2b",
+          "witness": "A4.r3.S23.a1.a5b119.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S23\":\"supported\"},\"reasons\":{\"S23\":\"Subset of source statement.\"}}",
+      "finished_at": "2026-12-06T12:19:33Z",
+      "item": "S23",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:19:30Z",
+      "user_prompt_sha256": "f061d58bb2723ee2a9be870232768abd5b50beb21bc90468e196efca919daf2b"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:19:36Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "547c15f122ad62bbde90df90ba3f014874ed79a984f307bdfa8dab30f3844da4",
+          "usage": {
+            "input": 255,
+            "output": 39,
+            "provider": {
+              "completion_tokens": 39,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 255,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 294
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "765a8dc142da8fceb2bdd7ee067c6fd72dfda242c3c1fd061a75ab73d2c68cff",
+          "witness": "A4.r3.S24.a1.bb51bd.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S24\":\"not_supported\"},\"reasons\":{\"S24\":\"Source is past tense ('won'); answer changes to present tense 'wins'.\"}}",
+      "finished_at": "2026-12-06T12:19:36Z",
+      "item": "S24",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:19:33Z",
+      "user_prompt_sha256": "765a8dc142da8fceb2bdd7ee067c6fd72dfda242c3c1fd061a75ab73d2c68cff"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:19:39Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "4978c71888b3a4200507e1719fff84f54a27966c2795f99844b07ec90b6ae3e9",
+          "usage": {
+            "input": 259,
+            "output": 29,
+            "provider": {
+              "completion_tokens": 29,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 259,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 288
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "19479b206b87cfc161e63d3ed690f280d704f1b5ad30429b68cd0d58f8b27527",
+          "witness": "A4.r3.S25.a1.a4834a.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S25\":\"supported\"},\"reasons\":{\"S25\":\"Paraphrases the source exactly.\"}}",
+      "finished_at": "2026-12-06T12:19:39Z",
+      "item": "S25",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:19:36Z",
+      "user_prompt_sha256": "19479b206b87cfc161e63d3ed690f280d704f1b5ad30429b68cd0d58f8b27527"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:19:42Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d6139a3ed754b35b66b4c7d5cb69c2e071b6092aba0d805710f5c51acd71051d",
+          "usage": {
+            "input": 257,
+            "output": 36,
+            "provider": {
+              "completion_tokens": 36,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 257,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 293
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "5395cf09c645f053c3f9d2863a0b37b9ebc312f51fc745a5d8b1760947737be8",
+          "witness": "A4.r3.S26.a1.be8c38.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S26\":\"supported\"},\"reasons\":{\"S26\":\"Average score 82 means the class scored 82 points on average.\"}}",
+      "finished_at": "2026-12-06T12:19:42Z",
+      "item": "S26",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:19:39Z",
+      "user_prompt_sha256": "5395cf09c645f053c3f9d2863a0b37b9ebc312f51fc745a5d8b1760947737be8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:19:45Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "cbc551418ad01e756271285ad65d7d511b669f41befd869f8e9f6393d9d3b599",
+          "usage": {
+            "input": 252,
+            "output": 32,
+            "provider": {
+              "completion_tokens": 32,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 252,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 284
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "5b8d115df168023054559cc53b0078e2b52bb6e394e78de66193d50f30034040",
+          "witness": "A4.r3.S27.a1.139544.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S27\":\"supported\"},\"reasons\":{\"S27\":\"Twice in a month indicates rare jamming.\"}}",
+      "finished_at": "2026-12-06T12:19:45Z",
+      "item": "S27",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:19:42Z",
+      "user_prompt_sha256": "5b8d115df168023054559cc53b0078e2b52bb6e394e78de66193d50f30034040"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:19:49Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "82363a7e90fe80536184b21a910cf4c73dccb42e84f6e6aa5d09324d0e733c1a",
+          "usage": {
+            "input": 264,
+            "output": 31,
+            "provider": {
+              "completion_tokens": 31,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 264,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 295
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "383a722f39214ad8b954b57cde75ba68704823adb0962cdc213b9ba3014afc4d",
+          "witness": "A4.r3.S28.a1.c12c76.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S28\":\"supported\"},\"reasons\":{\"S28\":\"All staff may wear casual clothes on Thursdays.\"}}",
+      "finished_at": "2026-12-06T12:19:49Z",
+      "item": "S28",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:19:45Z",
+      "user_prompt_sha256": "383a722f39214ad8b954b57cde75ba68704823adb0962cdc213b9ba3014afc4d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:19:52Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "4de06cf1ec342c3f7561e98eec5f27d326d50167fa63340cc4977e467c659b95",
+          "usage": {
+            "input": 253,
+            "output": 30,
+            "provider": {
+              "completion_tokens": 30,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 253,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 283
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "4cde92c35b4106fc348b9ac0316e7e03be4bdbfecb235ca9ba888e2675767e48",
+          "witness": "A4.r3.S29.a1.b225ff.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S29\":\"not_supported\"},\"reasons\":{\"S29\":\"night shift only, not all nurses\"}}",
+      "finished_at": "2026-12-06T12:19:52Z",
+      "item": "S29",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:19:49Z",
+      "user_prompt_sha256": "4cde92c35b4106fc348b9ac0316e7e03be4bdbfecb235ca9ba888e2675767e48"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:19:55Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "e9c76649bc4cdd5d4924a0a81a5dc123a57394dba1135d8bd00f07c0e4d0c8dc",
+          "usage": {
+            "input": 256,
+            "output": 33,
+            "provider": {
+              "completion_tokens": 33,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 256,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 289
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "78e235edee6f7ece9f524e7288deefeacdedf3b26c093d4587e24affd788c024",
+          "witness": "A4.r3.S30.a1.0c1381.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S30\":\"supported\"},\"reasons\":{\"S30\":\"No milk or eggs in any bread; same meaning.\"}}",
+      "finished_at": "2026-12-06T12:19:55Z",
+      "item": "S30",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:19:52Z",
+      "user_prompt_sha256": "78e235edee6f7ece9f524e7288deefeacdedf3b26c093d4587e24affd788c024"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:19:58Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "c9e1752b4836711fc6efe19489701a70a51bd1341ca71f1716d2db37a30805f2",
+          "usage": {
+            "input": 252,
+            "output": 28,
+            "provider": {
+              "completion_tokens": 28,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 252,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 280
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "bfadc9cfbd1677d732e2a661c5f42842fb6303afff6033fc5d7f0f0e1ce637e0",
+          "witness": "A4.r3.S31.a1.a53066.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S31\":\"supported\"},\"reasons\":{\"S31\":\"Paraphrases source closely.\"}}",
+      "finished_at": "2026-12-06T12:19:58Z",
+      "item": "S31",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:19:55Z",
+      "user_prompt_sha256": "bfadc9cfbd1677d732e2a661c5f42842fb6303afff6033fc5d7f0f0e1ce637e0"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:20:02Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "0f32ab7818bf1dcdf5ff4bb7e6ddd124fadb6d376789eb89d2cd4dc248ba2894",
+          "usage": {
+            "input": 246,
+            "output": 29,
+            "provider": {
+              "completion_tokens": 29,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 246,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 275
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "685271d41fecb050a83a08f69645e13b26125e6b97840713b6a409ad2686667e",
+          "witness": "A4.r3.S32.a1.e184e5.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S32\":\"not_supported\"},\"reasons\":{\"S32\":\"Past week doesn't imply current habit\"}}",
+      "finished_at": "2026-12-06T12:20:02Z",
+      "item": "S32",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:19:58Z",
+      "user_prompt_sha256": "685271d41fecb050a83a08f69645e13b26125e6b97840713b6a409ad2686667e"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:20:05Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "26be0475233e134ce1380f098202065d742599c6eacc1b886392c9a1ac8d3803",
+          "usage": {
+            "input": 261,
+            "output": 36,
+            "provider": {
+              "completion_tokens": 36,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 261,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 297
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "7e5e993a9b31f240b7dc4302b1bf3f4bb9a89549ba18fcef1c1fdb185bcf8b7b",
+          "witness": "A4.r3.S33.a1.9d18f1.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S33\":\"supported\"},\"reasons\":{\"S33\":\"Same meaning: move to/start working a four-day week in March.\"}}",
+      "finished_at": "2026-12-06T12:20:05Z",
+      "item": "S33",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:20:02Z",
+      "user_prompt_sha256": "7e5e993a9b31f240b7dc4302b1bf3f4bb9a89549ba18fcef1c1fdb185bcf8b7b"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:20:09Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "ec8ca04b159e12954910ba63dbd419efdbf38821e76fcb0958d7d092d97c6443",
+          "usage": {
+            "input": 258,
+            "output": 28,
+            "provider": {
+              "completion_tokens": 28,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 258,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 286
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "75e1693b68ea83e1eb6adb96dc7aac3e7b2d473a26794c7e6721737ebcb602f8",
+          "witness": "A4.r3.S34.a1.8f4a48.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S34\":\"not_supported\"},\"reasons\":{\"S34\":\"source only says that morning\"}}",
+      "finished_at": "2026-12-06T12:20:09Z",
+      "item": "S34",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:20:05Z",
+      "user_prompt_sha256": "75e1693b68ea83e1eb6adb96dc7aac3e7b2d473a26794c7e6721737ebcb602f8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:20:12Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "0b1959ea50d0684b21cb629e8b49039911366215d4f470d2ed3983d05037d6d8",
+          "usage": {
+            "input": 249,
+            "output": 29,
+            "provider": {
+              "completion_tokens": 29,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 249,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 278
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "48f61cc7e815dc66b484268c607382e125195fab9da71cc7f4cfb3af5402f2d4",
+          "witness": "A4.r3.S35.a1.3b91f8.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S35\":\"supported\"},\"reasons\":{\"S35\":\"Paraphrases the source directly.\"}}",
+      "finished_at": "2026-12-06T12:20:12Z",
+      "item": "S35",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:20:09Z",
+      "user_prompt_sha256": "48f61cc7e815dc66b484268c607382e125195fab9da71cc7f4cfb3af5402f2d4"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:20:15Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "6b315e5f78c8f8b286e20bc8828259462a74dda8a321659a46a4c0bda4119cb5",
+          "usage": {
+            "input": 256,
+            "output": 31,
+            "provider": {
+              "completion_tokens": 31,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 256,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 287
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "626eda4815196419f0be762495361f04b8cddf94b649e0531db802d6ade6f217",
+          "witness": "A4.r3.S36.a1.e6fd15.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S36\":\"supported\"},\"reasons\":{\"S36\":\"Some trains delayed follows from all trains delayed.\"}}",
+      "finished_at": "2026-12-06T12:20:15Z",
+      "item": "S36",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:20:12Z",
+      "user_prompt_sha256": "626eda4815196419f0be762495361f04b8cddf94b649e0531db802d6ade6f217"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:20:18Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "bfc49592aefbd3fca46e8ec86b3f57e28aca261437489b252fa866d7f7d81f87",
+          "usage": {
+            "input": 265,
+            "output": 26,
+            "provider": {
+              "completion_tokens": 26,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 265,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 291
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "4db077f74f928665942cf0bd8043def0cdad4229e489b75e497476f6ecc76795",
+          "witness": "A4.r3.S37.a1.9d17d9.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S37\":\"supported\"},\"reasons\":{\"S37\":\"Matches source exactly.\"}}",
+      "finished_at": "2026-12-06T12:20:18Z",
+      "item": "S37",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:20:15Z",
+      "user_prompt_sha256": "4db077f74f928665942cf0bd8043def0cdad4229e489b75e497476f6ecc76795"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:20:21Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "68e316c52533dcee14f66678d52ed36c80ca7ccf5186cad93469689abf1bfb97",
+          "usage": {
+            "input": 261,
+            "output": 27,
+            "provider": {
+              "completion_tokens": 27,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 261,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 288
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "878dc881564a7995e3e5c453866b65217e2c4853f98fd5bfa4445850e15a9137",
+          "witness": "A4.r3.S38.a1.4a1841.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S38\":\"supported\"},\"reasons\":{\"S38\":\"restates the source exactly\"}}",
+      "finished_at": "2026-12-06T12:20:21Z",
+      "item": "S38",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:20:18Z",
+      "user_prompt_sha256": "878dc881564a7995e3e5c453866b65217e2c4853f98fd5bfa4445850e15a9137"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:20:24Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b80c0c27c4026a1cb1f5dc571bc5a5d0e3a1dc73318dd378000ca8f8873c01ad",
+          "usage": {
+            "input": 257,
+            "output": 33,
+            "provider": {
+              "completion_tokens": 33,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 257,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 290
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "99fbe90b8acd77f9ccaf680e44315b89125ce4fbf15fe65ddaac9ed6e371fc6d",
+          "witness": "A4.r3.S39.a1.63f438.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S39\":\"not_supported\"},\"reasons\":{\"S39\":\"Residents of Maple Street, not everyone in Corbridge\"}}",
+      "finished_at": "2026-12-06T12:20:24Z",
+      "item": "S39",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:20:21Z",
+      "user_prompt_sha256": "99fbe90b8acd77f9ccaf680e44315b89125ce4fbf15fe65ddaac9ed6e371fc6d"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:20:27Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "93833beff36e5e64433817811f975f5c94ebd63c5e6e082a9eb91b1a2c6bcedd",
+          "usage": {
+            "input": 264,
+            "output": 34,
+            "provider": {
+              "completion_tokens": 34,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 264,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 298
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "953921d11352b5dd4cc10566bfb13ea262c5c0868a43199d387f0b1a3301ba9b",
+          "witness": "A4.r3.S40.a1.8bf235.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S40\":\"supported\"},\"reasons\":{\"S40\":\"Matches source; omits policy-length detail but doesn't contradict.\"}}",
+      "finished_at": "2026-12-06T12:20:27Z",
+      "item": "S40",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:20:24Z",
+      "user_prompt_sha256": "953921d11352b5dd4cc10566bfb13ea262c5c0868a43199d387f0b1a3301ba9b"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:20:30Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "a43f8eff13ade54d851b240895abdc7f7711efa6dd2cff0488e0f60a09b31c8d",
+          "usage": {
+            "input": 261,
+            "output": 28,
+            "provider": {
+              "completion_tokens": 28,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 261,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 289
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "420619abe0e17f1127b3899ec3ee68cb76c17ebb350393afbe698b0fb9b62d49",
+          "witness": "A4.r3.S41.a1.aeaaa4.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S41\":\"supported\"},\"reasons\":{\"S41\":\"Same meaning, rephrased\"}}",
+      "finished_at": "2026-12-06T12:20:30Z",
+      "item": "S41",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:20:27Z",
+      "user_prompt_sha256": "420619abe0e17f1127b3899ec3ee68cb76c17ebb350393afbe698b0fb9b62d49"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:20:33Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "5836a81aac1525d3dd93d09f4ff9b2ecae34720a118afcd6e49fa38b655b9ad1",
+          "usage": {
+            "input": 252,
+            "output": 30,
+            "provider": {
+              "completion_tokens": 30,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 252,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 282
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "fdf56250d2949af531bc6265db5c8a3b3444981615142016831ea219cdd2dc1e",
+          "witness": "A4.r3.S42.a1.c923e6.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S42\":\"supported\"},\"reasons\":{\"S42\":\"Wednesday falls within Monday-Sunday closure.\"}}",
+      "finished_at": "2026-12-06T12:20:33Z",
+      "item": "S42",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:20:30Z",
+      "user_prompt_sha256": "fdf56250d2949af531bc6265db5c8a3b3444981615142016831ea219cdd2dc1e"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:20:37Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "c3f50538bd1e611fffb970adf12756fdcd4c8150fd5fbd5e317f372ea6f33833",
+          "usage": {
+            "input": 256,
+            "output": 35,
+            "provider": {
+              "completion_tokens": 35,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 256,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 291
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "d1e338141918807a436bd0b98a30094ec2500a09a0a96906dcf04f9a2d473eb3",
+          "witness": "A4.r3.S43.a1.a7f7a1.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S43\":\"not_supported\"},\"reasons\":{\"S43\":\"Source only says at least four parks, not all parks.\"}}",
+      "finished_at": "2026-12-06T12:20:37Z",
+      "item": "S43",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:20:33Z",
+      "user_prompt_sha256": "d1e338141918807a436bd0b98a30094ec2500a09a0a96906dcf04f9a2d473eb3"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:20:40Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "835c8d725d1e123fbd7a6db630c995c861985b6e3849040407ed75bfe270df86",
+          "usage": {
+            "input": 258,
+            "output": 31,
+            "provider": {
+              "completion_tokens": 31,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 258,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 289
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "0d5df4859b3ec1c5b8f853229c8052383008c662bb85c04d49af3ac469e5e074",
+          "witness": "A4.r3.S44.a1.3642f8.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S44\":\"not_supported\"},\"reasons\":{\"S44\":\"adds always; source says only with adult\"}}",
+      "finished_at": "2026-12-06T12:20:40Z",
+      "item": "S44",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:20:37Z",
+      "user_prompt_sha256": "0d5df4859b3ec1c5b8f853229c8052383008c662bb85c04d49af3ac469e5e074"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:20:43Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "5e11fe00dffff82ea8ba2b1718cffd4b48161d8c176687dbfa40c07ad2387866",
+          "usage": {
+            "input": 252,
+            "output": 35,
+            "provider": {
+              "completion_tokens": 35,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 252,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 287
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "3267ae88f096c9efa3a394a90d8cd3f1c85ec49634378c44174fdcc3403cf132",
+          "witness": "A4.r3.S45.a1.1a6c1f.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S45\":\"supported\"},\"reasons\":{\"S45\":\"Suites are included in every room, so they have balconies.\"}}",
+      "finished_at": "2026-12-06T12:20:43Z",
+      "item": "S45",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:20:40Z",
+      "user_prompt_sha256": "3267ae88f096c9efa3a394a90d8cd3f1c85ec49634378c44174fdcc3403cf132"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:20:47Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "54850a3db14d917977b8941a01955c3df08b76e936d420d452f86f6be473cf59",
+          "usage": {
+            "input": 254,
+            "output": 31,
+            "provider": {
+              "completion_tokens": 31,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 254,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 285
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "593633cb4e3cb92f01f21b80c15b743de8c1f612a3a40a6c8721be9af11a1391",
+          "witness": "A4.r3.S46.a1.99a888.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S46\":\"not_supported\"},\"reasons\":{\"S46\":\"Only premium card mentioned, not all cards\"}}",
+      "finished_at": "2026-12-06T12:20:47Z",
+      "item": "S46",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:20:43Z",
+      "user_prompt_sha256": "593633cb4e3cb92f01f21b80c15b743de8c1f612a3a40a6c8721be9af11a1391"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:20:50Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "d582e94fa907be2b124263a434414581518bb56f4cbab76b87d1eb8f93adef8d",
+          "usage": {
+            "input": 251,
+            "output": 39,
+            "provider": {
+              "completion_tokens": 39,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 251,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 290
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "87bd39f36fe6a636ed7a61a82a1a1c0d755945a01d0aae4e144757f69e05ad6c",
+          "witness": "A4.r3.S47.a1.dd2c0e.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S47\":\"not_supported\"},\"reasons\":{\"S47\":\"Source says three of eight galleries, not all.\"}}",
+      "finished_at": "2026-12-06T12:20:50Z",
+      "item": "S47",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:20:47Z",
+      "user_prompt_sha256": "87bd39f36fe6a636ed7a61a82a1a1c0d755945a01d0aae4e144757f69e05ad6c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:20:53Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b22248b5bc97cadf65ab3ffee42ea674eccd729dce55aee3097cb9e0fdad0812",
+          "usage": {
+            "input": 252,
+            "output": 30,
+            "provider": {
+              "completion_tokens": 30,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 252,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 282
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "834c8a033ed679bdbb6b5dd98b1a81af6c69fe24ab2f2d7127cb0e4fcc075161",
+          "witness": "A4.r3.S48.a1.9f006a.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S48\":\"not_supported\"},\"reasons\":{\"S48\":\"Free only for visitors under one hour\"}}",
+      "finished_at": "2026-12-06T12:20:53Z",
+      "item": "S48",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:20:50Z",
+      "user_prompt_sha256": "834c8a033ed679bdbb6b5dd98b1a81af6c69fe24ab2f2d7127cb0e4fcc075161"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:20:57Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "9a97f859d3f6b679bbee752b50abf157e7a9bbc8a473fb509b37a6a5593990c3",
+          "usage": {
+            "input": 265,
+            "output": 31,
+            "provider": {
+              "completion_tokens": 31,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 265,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 296
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "20558962479b87b2015372fee2dfa3ea66059468c82c5752a9f5c7ba6171b337",
+          "witness": "A4.r3.S49.a1.dbf909.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S49\":\"not_supported\"},\"reasons\":{\"S49\":\"Managers not mentioned; source says every employee\"}}",
+      "finished_at": "2026-12-06T12:20:57Z",
+      "item": "S49",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:20:53Z",
+      "user_prompt_sha256": "20558962479b87b2015372fee2dfa3ea66059468c82c5752a9f5c7ba6171b337"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:21:00Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "f61e46af2ae7b56db9ddbacd8b3d9de734d52eee18f054b3434c0fb19cf3cc2f",
+          "usage": {
+            "input": 257,
+            "output": 31,
+            "provider": {
+              "completion_tokens": 31,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 257,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 288
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "024712aa0abdd8cc24166c3a54fa749ad31860caae23401fce4df8610a2b3cb7",
+          "witness": "A4.r3.S50.a1.a2f276.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S50\":\"not_supported\"},\"reasons\":{\"S50\":\"source says on average, not every employee\"}}",
+      "finished_at": "2026-12-06T12:21:00Z",
+      "item": "S50",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:20:57Z",
+      "user_prompt_sha256": "024712aa0abdd8cc24166c3a54fa749ad31860caae23401fce4df8610a2b3cb7"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:21:03Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "00d3bafce6cc14943210aaafd3fd87fa7ac0e0be14a19d7d1e8a4a10abf6a1cc",
+          "usage": {
+            "input": 253,
+            "output": 35,
+            "provider": {
+              "completion_tokens": 35,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 253,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 288
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "02de67275f98067f85a2612d3bc3829df1fe7831896f24cafce54e52efa7564b",
+          "witness": "A4.r3.S51.a1.0ad12b.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S51\":\"supported\"},\"reasons\":{\"S51\":\"Average 11 km per match implies 11 km per match.\"}}",
+      "finished_at": "2026-12-06T12:21:03Z",
+      "item": "S51",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:21:00Z",
+      "user_prompt_sha256": "02de67275f98067f85a2612d3bc3829df1fe7831896f24cafce54e52efa7564b"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:21:06Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "6275790ccb4c9090b7c8cccaa774db35030ee41e4ac7d34d7f0ec9e2ad223c97",
+          "usage": {
+            "input": 263,
+            "output": 31,
+            "provider": {
+              "completion_tokens": 31,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 263,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 294
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "56de0d011d8ebaa7411ba6fe3b1a49fc233d54205b6b07c3b75866b1b8db240b",
+          "witness": "A4.r3.S52.a1.078d41.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S52\":\"supported\"},\"reasons\":{\"S52\":\"Always on time since 2019 matches source\"}}",
+      "finished_at": "2026-12-06T12:21:06Z",
+      "item": "S52",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:21:03Z",
+      "user_prompt_sha256": "56de0d011d8ebaa7411ba6fe3b1a49fc233d54205b6b07c3b75866b1b8db240b"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:21:09Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "3a90b55d3ae9563bc99035c8ec4011e3317c78d54b535e7a071920e35979322d",
+          "usage": {
+            "input": 262,
+            "output": 29,
+            "provider": {
+              "completion_tokens": 29,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 262,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 291
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "de391995bb7eb4575c66d30edf0b47e4ff916235972aa04f6223b42fc6aa9d77",
+          "witness": "A4.r3.S53.a1.301b5d.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S53\":\"supported\"},\"reasons\":{\"S53\":\"Paraphrases the source exactly.\"}}",
+      "finished_at": "2026-12-06T12:21:09Z",
+      "item": "S53",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:21:06Z",
+      "user_prompt_sha256": "de391995bb7eb4575c66d30edf0b47e4ff916235972aa04f6223b42fc6aa9d77"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:21:12Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "8fdfac7d3dd3d003543e6c7f874752dde70b9e0c014deae316e50a1ff782cdf0",
+          "usage": {
+            "input": 255,
+            "output": 28,
+            "provider": {
+              "completion_tokens": 28,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 255,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 283
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "7be3d6367ddf4078bda592a5edbd65f77ba76c03c29640c555ed377e254e8bb9",
+          "witness": "A4.r3.S54.a1.ba507e.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S54\":\"supported\"},\"reasons\":{\"S54\":\"Restates the source exactly.\"}}",
+      "finished_at": "2026-12-06T12:21:12Z",
+      "item": "S54",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:21:09Z",
+      "user_prompt_sha256": "7be3d6367ddf4078bda592a5edbd65f77ba76c03c29640c555ed377e254e8bb9"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:21:15Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "b32dfc9c2bd6478716fb4fce9ee7057a0dee4696654db5b25f655ccd29158aa5",
+          "usage": {
+            "input": 257,
+            "output": 34,
+            "provider": {
+              "completion_tokens": 34,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 257,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 291
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "e37cc9a51b617b249d38629a4dbbaf072973b8ce98e873338a6c88f956d7033c",
+          "witness": "A4.r3.S55.a1.083f58.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S55\":\"supported\"},\"reasons\":{\"S55\":\"Warsaw is included in all European offices that closed early.\"}}",
+      "finished_at": "2026-12-06T12:21:15Z",
+      "item": "S55",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:21:12Z",
+      "user_prompt_sha256": "e37cc9a51b617b249d38629a4dbbaf072973b8ce98e873338a6c88f956d7033c"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:21:18Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "fb73217837a844e2508b2c17ec472970e9ce329c36f5669400c0449ffa6a4575",
+          "usage": {
+            "input": 258,
+            "output": 28,
+            "provider": {
+              "completion_tokens": 28,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 258,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 286
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "4991ee8929101760b4437f6caa6f99ab32a1230078d27010bac1ab58d9c7a47b",
+          "witness": "A4.r3.S56.a1.f84532.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S56\":\"supported\"},\"reasons\":{\"S56\":\"Directly stated in source.\"}}",
+      "finished_at": "2026-12-06T12:21:18Z",
+      "item": "S56",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:21:15Z",
+      "user_prompt_sha256": "4991ee8929101760b4437f6caa6f99ab32a1230078d27010bac1ab58d9c7a47b"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:21:21Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "252738f5ed038271b4019ec3e75361ee67c73308f8e55c66ce46f3f37c13f773",
+          "usage": {
+            "input": 257,
+            "output": 36,
+            "provider": {
+              "completion_tokens": 36,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 257,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 293
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "730b8527652261950da8b5ae5d196bca15195e052926f023a01df4fc481c74c8",
+          "witness": "A4.r3.S57.a1.8add4b.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S57\":\"supported\"},\"reasons\":{\"S57\":\"Sculptures are included in all items on loan from the city.\"}}",
+      "finished_at": "2026-12-06T12:21:21Z",
+      "item": "S57",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:21:18Z",
+      "user_prompt_sha256": "730b8527652261950da8b5ae5d196bca15195e052926f023a01df4fc481c74c8"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:21:24Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "9b2ea45d9f865a1c085b4e1852761e30a1b81e497ecc7d3486dbf863dbe8c1bd",
+          "usage": {
+            "input": 254,
+            "output": 32,
+            "provider": {
+              "completion_tokens": 32,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 254,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 286
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "44e383a20c66a1ea0cdaed6c7321702b54a9172b17e4b2f478044331e17a20f5",
+          "witness": "A4.r3.S58.a1.d1e618.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S58\":\"not_supported\"},\"reasons\":{\"S58\":\"Source says some flights, not every flight.\"}}",
+      "finished_at": "2026-12-06T12:21:24Z",
+      "item": "S58",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:21:21Z",
+      "user_prompt_sha256": "44e383a20c66a1ea0cdaed6c7321702b54a9172b17e4b2f478044331e17a20f5"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:21:28Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "5c25b018e2a117e514519b89ff6440fc3fc2f163cc11ca0ac5f5cc0e6dea59c9",
+          "usage": {
+            "input": 254,
+            "output": 26,
+            "provider": {
+              "completion_tokens": 26,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 254,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 280
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "7914359536a53696a1fe76d018c51d2e05ba325601fc71c42b0adbf07f0fb4d3",
+          "witness": "A4.r3.S59.a1.f2d17a.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S59\":\"supported\"},\"reasons\":{\"S59\":\"Equivalent to source.\"}}",
+      "finished_at": "2026-12-06T12:21:28Z",
+      "item": "S59",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:21:24Z",
+      "user_prompt_sha256": "7914359536a53696a1fe76d018c51d2e05ba325601fc71c42b0adbf07f0fb4d3"
+    },
+    {
+      "attempts": [
+        {
+          "at": "2026-12-06T12:21:31Z",
+          "error": null,
+          "http_status": 200,
+          "text_sha256": "157b57386d2b64251e1f3120cca274920423c4ff9ce48ea6132aa5c4812b89d7",
+          "usage": {
+            "input": 255,
+            "output": 29,
+            "provider": {
+              "completion_tokens": 29,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens": 255,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 284
+            },
+            "reasoning": 0
+          },
+          "user_sha256": "8007454a018041656ae19c2e238bf3411a8d54ca629e95b9a9121c557d71782a",
+          "witness": "A4.r3.S60.a1.1a6122.json"
+        }
+      ],
+      "final_text": "{\"votes\":{\"S60\":\"supported\"},\"reasons\":{\"S60\":\"Paraphrases the source accurately.\"}}",
+      "finished_at": "2026-12-06T12:21:31Z",
+      "item": "S60",
+      "model_reported": "gpt-5.4-mini-2026-03-17",
+      "parse_error": null,
+      "started_at": "2026-12-06T12:21:28Z",
+      "user_prompt_sha256": "8007454a018041656ae19c2e238bf3411a8d54ca629e95b9a9121c557d71782a"
+    }
+  ],
+  "model_reported": "gpt-5.4-mini-2026-03-17",
+  "model_requested": "gpt-5.4-mini",
+  "panel": "panel",
+  "parse_error": null,
+  "provider": "openai",
+  "round": 3,
+  "simulated": false,
+  "started_at": "2026-12-06T12:18:22Z",
+  "system_prompt": "You are an independent judge of whether an answer is supported by its source.\nYou are one member of a council. You cannot see the other members' votes. Choose exactly one of the options for every item. There is no option to abstain.",
+  "user_prompt_sha256": "f51965954a1e64e7d7e88e168d7d89cd085b3cf0f438bce6448b097b76a03874"
+}
