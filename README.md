@@ -219,6 +219,10 @@ The panel is wrong together at least as much as the paper's. Without the labels,
 python3 python/yoriai_compare.py check --out records/compare-chaosnli-mnli-60-std     # COMPARE_VERIFIED
 ```
 
+## A joint replication with REMORA
+
+REMORA (Stian Skogbrott, Luftfiber AS) published a preregistered round of 1,231 BoolQ and TruthfulQA items answered by three models, along with its negative results. YORIAI committed an analysis plan before downloading the data for the measurement, then measured it with that plan. On the 965 items all three models answered, they hold 1.221 voters' worth of independent judgement, and all three are wrong on the same 54 items, where errors independent at each model's own rate would give about 1.1. Every difference from REMORA's stored analysis is listed with its reason; all of them come from how a missing answer is counted. The data's author saw the results before they were published. Plan, script, results, the order of events and one command that recounts it all in GitHub Actions: [`replications/remora-sap-v3/`](replications/remora-sap-v3/). The data's author then asked for more, and addendum 1 ran REMORA's own code on the same data in GitHub Actions. Over all 1,231 items, with a missing answer counted as not correct, the best single model (0.871) is right more often than the majority (0.838), and the correlation SAP v3 built but never fed (`rho_bar`) would have averaged at most 0.794 instead of 0.0: [`replications/remora-sap-v3/addendum-1/`](replications/remora-sap-v3/addendum-1/README.md).
+
 ## Grounding 60, with people
 
 [`datasets/grounding-60-en/`](datasets/grounding-60-en/) is YORIAI's own set of 60 source and answer pairs (CC BY 4.0): is the answer supported by the source, not supported, or contradicted? The questions, the protocol and every number were fixed before anyone was asked, the authors' intended labels were sealed, and the AI run and the seal were timestamped in Bitcoin before the people's judging page opened. Eight models from four providers answered every item three times, every call witnessed; 50 people on Prolific judged every item, and the label most of them chose is the gold.
@@ -318,6 +322,7 @@ Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evalua
 | `datasets/people-sets/` | how the three people sets are read together, fixed on 2026-12-06 before the people of following 60 and scope 60 are counted; `pooled.py` recomputes each set and prints the verdict |
 | `datasets/scope-60-en/` | the third set: 60 source and answer pairs, thirty of whose answers widen the source (CC BY 4.0), fixed on 2026-12-06 before any model or person is asked; the authors' intended labels and kinds are sealed until the people's judgements are in; the AI run sealed on 2026-12-06 (`commitment.json`) |
 | `records/compare-chaosnli-mnli-60-std/` | the ChaosNLI-MNLI council record and its signed comparison with Kohli 2026 |
+| `replications/remora-sap-v3/` | a joint replication with REMORA (SAP v3, 1,231 items, three models): the plan committed before the data was downloaded for the measurement, the script, the source of the recount workflow, the results and the order of events |
 | `records/witnessed-council-20261204/` | the first witnessed council: four models from four companies, every counted reply checked against its provider's TLS answer |
 | `anchors/` | OpenTimestamps proofs (Bitcoin) of Issue 1's keys, definition and result, of Issue 2's questions, the people's ballot settings and commitments, and the sealed forecast of the people's answers, and of the ChaosNLI record's keys and results |
 

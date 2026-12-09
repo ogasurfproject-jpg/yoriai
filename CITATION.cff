@@ -1,20 +1,38 @@
 cff-version: 1.2.0
-message: "If you use YORIAI or the AI Independence Index, please cite it."
-title: "YORIAI AI Independence Index, Issue 1 (2026-12)"
-type: dataset
+message: "If you use YORIAI, please cite the software as below. Cite an issue of the AI Independence Index, or a dataset, by its own entry under references."
+title: "YORIAI: effective voters of AI judge panels, with signed records anyone can recompute"
+type: software
 authors:
   - name: "Yakumo Co., Ltd."
   - family-names: "Oga"
     given-names: "Toshikatsu"
     orcid: "https://orcid.org/0009-0000-9180-903X"
-date-released: 2026-12-01
-version: "Issue 1, yoriai-index-v3 (2026-12-02)"
-url: "https://yoriai-ai.com/index/2026-12"
+abstract: "YORIAI measures how many independent judgements a panel of AI judges holds (effective voters, yoriai-measure-v2), against baselines that say what the questions alone explain, and with the right answers how often the judges are wrong together. Its records can be checked without trusting YORIAI: a public measurement log with signed receipts anchored in Bitcoin (yoriai-log-v1), model calls witnessed by a TLS attestor (yoriai-witness-v1), and people's judgements of the same questions as a reference. The reference implementations in Python and JavaScript agree on every conformance vector."
+url: "https://yoriai-ai.com"
 repository-code: "https://github.com/ogasurfproject-jpg/yoriai"
 license: Apache-2.0
 keywords:
   - effective voters
-  - AI evaluation
-  - multi-model agreement
   - LLM-as-a-judge
-  - independence
+  - AI evaluation
+  - inter-rater reliability
+  - multi-model agreement
+  - transparency log
+references:
+  - type: data
+    title: "YORIAI AI Independence Index, Issue 1 (2026-12)"
+    authors:
+      - name: "Yakumo Co., Ltd."
+      - family-names: "Oga"
+        given-names: "Toshikatsu"
+        orcid: "https://orcid.org/0009-0000-9180-903X"
+    date-released: 2026-12-01
+    version: "Issue 1, yoriai-index-v3 (2026-12-02)"
+    url: "https://yoriai-ai.com/index/2026-12"
+    license: Apache-2.0
+  - type: data
+    title: "grounding 60 (en): 60 source and answer pairs, eight models and 50 people"
+    authors:
+      - name: "Yakumo Co., Ltd."
+    url: "https://github.com/ogasurfproject-jpg/yoriai/tree/main/datasets/grounding-60-en"
+    license: CC-BY-4.0

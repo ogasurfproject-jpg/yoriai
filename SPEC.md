@@ -98,6 +98,8 @@ Run 2000 draws with one random stream and report `mean`, `p2_5`, `p97_5` and `dr
 
 Effective voters inside the 95% range of the item baseline do not show that the voters depend on each other. Below it, some voters agree with each other more than their questions explain.
 
+Inside the range does not rule out a blind spot the voters share on one kind of question either: with `gold`, measure each kind on its own and read its joint errors (section 6b). And with few voters and few labels the shuffle has little to deal out. With three voters and two labels, a question all three answered can only be unanimous or two against one, and the range can be the same to three decimals (as in [`replications/remora-sap-v3/`](replications/remora-sap-v3/)); then being inside it says little, and the joint errors say more.
+
 ## 5b. Effective voters over answered questions
 
 Section 3 counts an abstention as a zero vector, so a voter that abstains often looks less similar to everyone. `effective_voters_answered` compares each pair only where both answered:
