@@ -15,7 +15,12 @@ import { canonicalBytes, recordHash, sha256hex, startBoot } from '../core/enclav
 export const VERSION = '0.1.0-draft'
 export const PROVIDERS = {
   anthropic: { host: 'api.anthropic.com', path: '/v1/messages', key_header: 'x-api-key', key_format: 'raw', headers: [['anthropic-version', '2023-06-01'], ['content-type', 'application/json']] },
-  openai: { host: 'api.openai.com', path: '/v1/chat/completions', key_header: 'authorization', key_format: 'bearer', headers: [['content-type', 'application/json']] }
+  openai: { host: 'api.openai.com', path: '/v1/chat/completions', key_header: 'authorization', key_format: 'bearer', headers: [['content-type', 'application/json']] },
+  // Google's Gemini models through Google's own OpenAI-compatible path: one fixed path for every model (the model is in
+  // the body), and the key in a header. The native path names the model in the path, and its key may ride in the URL,
+  // where the record would keep it; neither is used.
+  gemini: { host: 'generativelanguage.googleapis.com', path: '/v1beta/openai/chat/completions', key_header: 'authorization', key_format: 'bearer', headers: [['content-type', 'application/json']] },
+  xai: { host: 'api.x.ai', path: '/v1/chat/completions', key_header: 'authorization', key_format: 'bearer', headers: [['content-type', 'application/json']] }
 }
 const MAX_RESPONSE = 8 * 1024 * 1024
 
@@ -43,9 +48,11 @@ export async function newestBlock (explorers) {
 // ---------- the log: append an entry, then wait for a cosigned checkpoint that includes it ----------
 export class LogClient {
   constructor ({ base, origin, vkey, witnesses, minCosigners = 1, pollMs = 60000, waitMs = 3 * 3600 * 1000 }) { Object.assign(this, { base, origin, vkey, witnesses, minCosigners, pollMs, waitMs }) }
-  async append (entry) {
-    const r = await fetch(`${this.base}/log/enclave`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ entry }), signal: AbortSignal.timeout(30000) })
-    if (r.status !== 200) throw new Error(`log append: HTTP ${r.status}`)
+  // The log takes an entry only with what shows where it came from (LOG.md section 12): the boot record, the record the
+  // entry names, and the boot's attestation.
+  async append (entry, { boot, record, attestation } = {}) {
+    const r = await fetch(`${this.base}/log/enclave`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ entry, boot, record, attestation }), signal: AbortSignal.timeout(30000) })
+    if (r.status !== 200) { let why = ''; try { why = String((await r.json()).error || '').slice(0, 200) } catch {} throw new Error(`log append: HTTP ${r.status}${why ? ': ' + why : ''}`) }
     const j = await r.json()
     if (!Number.isSafeInteger(j.index)) throw new Error('log append: no index')
     return j.index
@@ -53,7 +60,11 @@ export class LogClient {
 
   // One look: the newest checkpoint, checked against the pinned log key and witnesses, and an inclusion proof under it.
   async proofOnce (entry, index) {
-    const checkpoint = await getText(`${this.base}/log/checkpoint`, { trim: false })
+    // before any witness has cosigned, the log has no checkpoint to serve (404): not yet, not an error
+    const cr = await fetch(`${this.base}/log/checkpoint`, { signal: AbortSignal.timeout(20000), redirect: 'error' })
+    if (cr.status === 404) return null
+    if (cr.status !== 200) throw new Error(`${new URL(this.base).host}: HTTP ${cr.status}`)
+    const checkpoint = await cr.text()
     const c = await checkCheckpoint(checkpoint, { logVkey: this.vkey, witnesses: this.witnesses, origin: this.origin })
     if (!c.ok) throw new Error('the log served a checkpoint that does not hold: ' + c.why)
     if (c.size <= index || c.cosigners.length < this.minCosigners) return null
@@ -160,7 +171,7 @@ export class FetchEnclave {
     const id = randomBytes(16).toString('hex')
     const start = await this.chain.append('run_start', { run: id, plan, bundle_sha256: bundleSha, selection_block: selectionBlock, selected, block: now })
     const entry = logEntry('start', start)
-    const index = await this.log.append(entry)
+    const index = await this.log.append(entry, this.provenance(start))
     this.run = { id, plan, questions, texts: Object.fromEntries(questions.questions.map((q) => [q.id, q.text])), selected, start, entry, index, apiKey, open: null, calls: [], ended: false }
     return { run: id, selected, start, log_index: index }
   }
@@ -198,12 +209,13 @@ export class FetchEnclave {
     const end = await this.chain.append('run_end', { run: id, start_seq: r.start.seq, calls: r.calls.length, complete, block: await newestBlock(this.policy.explorers) })
     r.ended = true
     const entry = logEntry('end', end)
-    const index = await this.log.append(entry)
+    const index = await this.log.append(entry, this.provenance(end))
     r.end = { record: end, entry, index }
     return { end, log_index: index }
   }
 
   async endProof (id) { const r = this.mustRun(id, true); if (!r.end) throw httpError(409, 'not ended'); return { proof: await this.log.proofOnce(r.end.entry, r.end.index) } }
+  provenance (record) { return { boot: this.chain.records[0], record, attestation: this.attestations } }
   mustRun (id, ended = false) { if (!this.run || this.run.id !== id || (this.run.ended && !ended)) throw httpError(404, 'no such open run'); return this.run }
 
   listen () {

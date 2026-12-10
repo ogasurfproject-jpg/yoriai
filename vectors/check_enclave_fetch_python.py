@@ -15,7 +15,9 @@ def run():
     total, bad = 0, []
     for c in doc["cases"]:
         total += 1
-        r = F.check_bundle(c["bundle"], doc["policy"])
+        pol = dict(doc["policy"])
+        pol.update(c.get("policy_patch") or {})  # cases of a later provider carry their own test roots
+        r = F.check_bundle(c["bundle"], pol)
         if {"verdict": r["verdict"], "checks": [[a, b] for a, b, _ in r["checks"]]} != c["expect"]:
             bad.append(c["name"])
     for c in doc["real"]["sct"]:

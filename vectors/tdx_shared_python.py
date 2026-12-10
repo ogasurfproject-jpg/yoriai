@@ -1,6 +1,7 @@
 """Reads a vector file that refers to tdx-collateral-v1.json and to its own blobs (vectors made for the enclave checkers).
 A value {"blob": "<sha256>"} stands for the string kept once under "blobs" with that SHA-256; a policy's intel part
-{"root_ref": name, "collateral_ref": name} stands for the root and the collateral of that name in the shared file."""
+{"root_ref": name, "collateral_ref": name} stands for the root and the collateral of that name in the shared file, in the
+policy and in a case's policy_patch."""
 import hashlib, json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -27,8 +28,13 @@ def load(name):
         shared = json.load(f)
     blobs = doc.pop("blobs", {})
     doc = _resolve(doc, blobs)
-    intel = (doc.get("policy") or {}).get("intel")
-    if isinstance(intel, dict) and "root_ref" in intel:
-        doc["policy"]["intel"] = {"root_der_b64": shared["roots"][intel["root_ref"]]["der_b64"],
-                                  "collateral": shared["collaterals"][intel["collateral_ref"]]}
+    def intel_of(pol):
+        intel = (pol or {}).get("intel")
+        if isinstance(intel, dict) and "root_ref" in intel:
+            pol["intel"] = {"root_der_b64": shared["roots"][intel["root_ref"]]["der_b64"],
+                            "collateral": shared["collaterals"][intel["collateral_ref"]]}
+    intel_of(doc.get("policy"))
+    for c in doc.get("cases") or []:
+        if isinstance(c, dict) and isinstance(c.get("policy_patch"), dict):
+            intel_of(c["policy_patch"])  # a case with its own test roots: the same reading
     return doc, shared

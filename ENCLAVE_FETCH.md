@@ -47,6 +47,19 @@ Kinds and bodies:
 
 The request is written as `POST <path> HTTP/1.1`, then the headers in the order of `headers` except the last (`connection: close`), then the key header, then `connection: close`, a blank line and the body. Nothing of the key, nor any hash of it, is in a record.
 
+### The providers
+
+The program calls these providers, each at one fixed host and path, with the key in a header the record never keeps (`enclave/fetch/fetch_enclave.mjs`, `PROVIDERS`). A checker's policy pins the same host, path and key header for each provider it accepts.
+
+| `provider` | Host and path | Key | Since |
+|---|---|---|---|
+| `anthropic` | `api.anthropic.com` `/v1/messages` | `x-api-key` | 2026-12-10 |
+| `openai` | `api.openai.com` `/v1/chat/completions` | `authorization: Bearer` | 2026-12-10 |
+| `gemini` | `generativelanguage.googleapis.com` `/v1beta/openai/chat/completions` | `authorization: Bearer` | from the second image (not built yet) |
+| `xai` | `api.x.ai` `/v1/chat/completions` | `authorization: Bearer` | from the second image (not built yet) |
+
+Google's Gemini models are called through Google's own OpenAI-compatible path, where the model is named in the body: one path serves every model, so the policy can pin it, and the key travels only in a header. Google's native path names the model in the path and also accepts the key in the URL, where a record would keep it; the program does not use it, and a record that did would fail **tls** and **no_key** (vectors `gemini_native_path`, `gemini_key_in_url`).
+
 ## 3. What the enclave does, in order
 
 1. Boot (section 1); the boot record.

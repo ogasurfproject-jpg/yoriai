@@ -8,12 +8,12 @@ import { load } from "./tdx_shared_js.mjs";
 
 export async function run() {
   const { doc } = load("enclave-fetch-v1.json");
-  const P = { ...doc.policy, max_target: BigInt(doc.policy.max_target) };
+  const policyOf = (c) => { const p = { ...doc.policy, ...(c.policy_patch || {}) }; return { ...p, max_target: BigInt(p.max_target) }; }; // cases of a later provider carry their own test roots
   let total = 0;
   const bad = [];
   for (const c of doc.cases) {
     total++;
-    const r = await checkBundle(c.bundle, P);
+    const r = await checkBundle(c.bundle, policyOf(c));
     if (JSON.stringify({ verdict: r.verdict, checks: r.checks.map(([a, b]) => [a, b]) }) !== JSON.stringify(c.expect)) bad.push(c.name);
   }
   for (const c of doc.real.sct) {

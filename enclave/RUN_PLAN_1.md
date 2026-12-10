@@ -45,13 +45,20 @@ exactly as there), with `selection` filled in as below. Its `bundle_sha256` goes
 |---|---|---|---|
 | A1 claude-sonnet-5-5, A2 claude-opus-5-5 | Anthropic | enclave fetch | YORIAI's operator's Anthropic key, sealed to the boot |
 | A3 gpt-5.5, A4 gpt-5.4-mini | OpenAI | enclave fetch | the operator's OpenAI key, sealed |
-| A5 gemini-3.1-pro-preview, A6 gemini-3.8-flash | Google | enclave fetch, once the image calls Google | the operator's Google AI key, sealed |
-| A7 grok-4.7, A8 grok-4.6 | xAI | enclave fetch, once the image calls xAI | the operator's xAI key, sealed |
+| A5 gemini-3.1-pro-preview, A6 gemini-3.8-flash | Google | enclave fetch, second image (Google's OpenAI-compatible path) | the operator's Google AI key, sealed |
+| A7 grok-4.7, A8 grok-4.6 | xAI | enclave fetch, second image | the operator's xAI key, sealed |
 | one or two open-weights models (ATTESTED_JUDGE.md: Ministral 3 8B first, Qwen3 8B next) | none | attested judge | none |
 
-The eight are the panel of grounding 60. Today's image of the enclave fetch program calls Anthropic and OpenAI only.
-If Google and xAI are not added before the run, the run asks the four models it can, and says so; it does not ask the
-other four some other way and mix them in.
+The eight are the panel of grounding 60. The first image of the enclave fetch program
+(`ghcr.io/ogasurfproject-jpg/yoriai-enclave-fetch@sha256:7e72f5998839466c9b19ddbe1bb30ad7c3869cc7a8540ccfd8b6dbcd8c6a9314`,
+commit `c493c17`) calls Anthropic and OpenAI. The second, not built yet, also calls Google, through Google's own
+OpenAI-compatible path with the key in a header, and xAI (ENCLAVE_FETCH.md, the providers); the run uses it once it is
+built and listed in `enclave/programs.json`. If it is not, the run asks the four models the first image can, and says
+so; it does not ask the other four some other way and mix them in.
+
+Before each provider's run, one trial run asks one question of a separate one-question bundle, anchored and put in the
+log the same way, with one model of that provider. The real run starts only when the trial run's bundle holds; the
+trial runs are in the log and in the report like any other run.
 
 Every judge is asked every selected item once, with the instructions and labels of grounding 60, at temperature 0.
 
@@ -64,6 +71,10 @@ Every judge is asked every selected item once, with the instructions and labels 
 - Inside a run, a call that failed may be asked again; it is recorded with the next call number, and the report shows
   both. The first answer that came is the one counted.
 - No run is discarded for its results. The plan in the log lets a reader count every run of this plan.
+- No call is made before a checkpoint cosigned by a pinned witness includes the run's start (LOG.md section 11). While
+  no witness cosigns the log (before the witness network lists it), a run stops there: its start stays in the log
+  without an end, no provider is called, and no other run is started until the log is witnessed. There is no way
+  around this condition.
 
 ## 5. The end record
 

@@ -1,6 +1,7 @@
 // Reads a vector file that refers to tdx-collateral-v1.json and to its own blobs (vectors made for the enclave checkers).
 // A value {"blob": "<sha256>"} stands for the string kept once under "blobs" with that SHA-256; a policy's intel part
-// {"root_ref": name, "collateral_ref": name} stands for the root and the collateral of that name in the shared file.
+// {"root_ref": name, "collateral_ref": name} stands for the root and the collateral of that name in the shared file, in the
+// policy and in a case's policy_patch.
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 
@@ -23,7 +24,11 @@ export function load(name) {
   const shared = JSON.parse(readFileSync(new URL("./" + doc0.shared, import.meta.url), "utf8"));
   const { blobs = {}, ...rest } = doc0;
   const doc = resolve(rest, blobs);
-  const intel = doc.policy && doc.policy.intel;
-  if (intel && intel.root_ref) doc.policy.intel = { root_der_b64: shared.roots[intel.root_ref].der_b64, collateral: shared.collaterals[intel.collateral_ref] };
+  const intelOf = (pol) => {
+    const intel = pol && pol.intel;
+    if (intel && intel.root_ref) pol.intel = { root_der_b64: shared.roots[intel.root_ref].der_b64, collateral: shared.collaterals[intel.collateral_ref] };
+  };
+  intelOf(doc.policy);
+  for (const c of doc.cases || []) if (c && c.policy_patch) intelOf(c.policy_patch); // a case with its own test roots: the same reading
   return { doc, shared };
 }
