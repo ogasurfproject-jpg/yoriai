@@ -29,9 +29,11 @@ exactly as there), with `selection` filled in as below. Its `bundle_sha256` goes
 
 - `method`: `yoriai-enclave-select-v1`; `k`: 20 of the 60 items.
 - The order (ENCLAVE_FETCH.md, whole-run proof, steps 1 to 3):
-  1. When the bundle is final, `H` is written into it: the newest height at that time plus 36 (about six hours).
-  2. The plan (the bundle's `bundle_sha256` and its `selection`) is signed with the plan key and put in the log
-     (by the operator's script, which reads the key file), with the trial bundle's plan.
+  1. When the bundle is final, `H` is written into it: the newest height at that time plus 36 (about six hours). The
+     trial bundle gets the same `H`. The run config is written (section 3): its SHA-256 goes into the note of both
+     plans, `yoriai-run-plan-v1 sha256:<hex>`.
+  2. The plan (the bundle's `bundle_sha256`, its `selection` and that note) is signed with the plan key and put in
+     the log (by the operator's script, which reads the key file), with the trial bundle's plan.
   3. The script waits until a checkpoint holding both plans is cosigned by the pinned witnesses and keeps it
      (`plan_log.json`): the log keeps only its newest 30.
   4. Only then are the bundle, the trial bundle and this document stamped with OpenTimestamps (the stamp script), and
@@ -43,11 +45,16 @@ exactly as there), with `selection` filled in as below. Its `bundle_sha256` goes
 - Why this order: a stamp is free and nobody sees it until it is published, so stamping first would let YORIAI stamp
   many bundles with other heights or other `k`, and log only the one whose questions it likes once the blocks are
   known. A plan cosigned in the log before the block is public in the one log every reader sees.
-- A plan that turns out not to qualify (its cosignature came too late for its `H`, or its stamp's block `A` is not
-  below `H`) is void: a new plan with a new `H` is made. The void plan stays in the log, and it is still started,
-  opened and ended with no call on the day of the run (the operator's run settings list it), because the checker fails every
-  later run while a plan whose block has come was never started. A void plan's run asks nothing, so it costs only its
-  place in the log.
+- A plan cosigned in time cannot be withdrawn. Every later run whose block is not before its `H` fails while it is in
+  the log, unless it belongs to the same run config (check **plan_logged**): starting it with no call is not enough,
+  because that would let YORIAI log several plans and keep the one it likes. A plan is void only when the log shows it
+  was logged too late to be used: a cosigned checkpoint without it, from less than two hours and ten minutes before
+  its block. Such a plan is started, opened and ended with no call on the day of the run (the operator's run settings
+  list it), and a new plan with a new `H` is made.
+- So a plan that was logged in time but whose checkpoint was cosigned late (the witnesses stopped for hours), or whose
+  stamp's block `A` is not below `H`, cannot count and cannot be made void either: no later run of this log can then
+  be shown whole. The operator's script logs a plan only while the log's witnesses are cosigning, and `H` leaves
+  about four hours for the cosignature and the stamp.
 - What a miner can do: the block hash at `H` is chosen by whoever mines it. A miner who wanted other questions could
   throw away blocks it found and keep mining, at the cost of the reward of each block thrown away (3.125 bitcoin plus
   fees in December 2026). Each discarded block gives one more draw of 20 out of 60; nothing else is in reach. The run
@@ -72,19 +79,31 @@ commit `15cf505`) also calls Google, through Google's own OpenAI-compatible path
 four providers; no judge is asked some other way and mixed in.
 
 Before each provider's run, one trial run asks one question of a separate one-question bundle, anchored and put in the
-log the same way, with one model of that provider. The real run starts only when the trial run's bundle holds; the
-trial runs are in the log and in the report like any other run.
+log the same way, with one model of that provider. The real run asks its questions only when the trial run's bundle
+holds; when it does not, the real run is still started, opened and ended with no call, so the log shows that provider
+as started and incomplete rather than left out. The trial runs are in the log and in the report like any other run.
 
-Every judge is asked every selected item once, with the instructions and labels of grounding 60, at temperature 0.
+Every judge is asked every selected item once, with the instructions and labels of grounding 60, and with the fixed fields the council used for grounding 60 (no temperature set; the output limits and JSON reply types of each provider). Before the plans are logged, each model is sent the trial question once with these bodies, outside the enclave, so that a field a model refuses is found before it is fixed.
+The run config (`yoriai-run-config-v1`, ENCLAVE_FETCH.md section 6) fixes all of this before the block: the four
+providers, the two models of each (and the one of each trial), the system text and each item's user text (those of the
+council's calls of grounding 60), and the fixed fields of each body (output limits and reply types). Its SHA-256 is in
+both plans' note. The checker holds every call to it (check **run_config**) and asks every provider to start both
+plans (check **series**).
 
 ## 4. Redo rules
 
-- A run that stops before its end (the machine stops, the provider refuses, the operator stops it) stays in the log as
-  a start without an end, and in the report. It is not hidden or replaced.
-- After such a stop, a new run starts with the same plan and the same selection (the block `H` is fixed). The report
-  lists every run under the plan, in the order of their starts.
+- The first run of a plan and a provider that ends complete is the one that counts. No later run of that plan and
+  provider counts (check **series**).
+- A run that ends incomplete (a provider refused or failed some calls) may be followed by a new run of the same plan
+  and provider, with the same selection (the block `H` is fixed). The earlier run's records are published with the
+  later run's bundle, and its answers come first: for each item and judge, the first answer in the log is the one
+  counted.
+- A run that stops without an end (the machine stops, or the operator stops it) stays in the log as a start without an
+  end, and in the report. What it was answered cannot be shown, so no later run of that plan and provider counts: that
+  provider's result is reported as missing. It is not hidden or replaced.
 - Inside a run, a call that failed may be asked again; it is recorded with the next call number, and the report shows
-  both. The first answer that came is the one counted.
+  both. The first answer that came is the one counted, whatever its HTTP status: an answer with another status than
+  200 is a missing vote, and the report counts those.
 - No run is discarded for its results. The plan in the log lets a reader count every run of this plan.
 - No call is made before a checkpoint cosigned by a pinned witness includes the run's start (LOG.md section 11). While
   no witness cosigns the log (before the witness network lists it), a run stops there: its start stays in the log
@@ -96,9 +115,14 @@ Every judge is asked every selected item once, with the instructions and labels 
 - Each run ends with its `run_end` record put in the log and cosigned (LOG.md sections 11 and 12).
 - The bundles (every record of each boot, the attestations, the question bundle, the end proofs) are published with
   the report, and checked with `python/yoriai_enclave_fetch.py` and `js/enclave_fetch.js`.
-- The report lists: the plan and its anchor; block `H` and the items it selects; every run under the plan with its start
-  and end entries; for each judge, the answers; the comparison with the earlier calls of grounding 60; what was left
-  out and why.
+- The report lists: the plan and its anchor; the run config; block `H` and the items it selects; every run of every
+  provider under both plans, with its start and end entries and its checker's verdict; for each judge, the first
+  answers (`first_answers` of the checker); the comparison with the earlier calls of grounding 60; what was left out
+  and why.
+- What the checks cannot rule out, stated with the results: YORIAI holds the providers' API keys, so it could ask a
+  model the same thing outside the enclave before the run and then make a provider's run fail, or make single calls
+  fail (for instance by using up the key's rate limit). Such a run or call shows as incomplete, unended or failed in the
+  log and in the report: an answer can be made missing, not changed or chosen among several.
 
 ## 6. What it costs and who runs it
 
