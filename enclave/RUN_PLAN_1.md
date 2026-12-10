@@ -65,10 +65,11 @@ exactly as there), with `selection` filled in as below. Its `bundle_sha256` goes
 
 The eight are the panel of grounding 60. The first image of the enclave fetch program
 (`ghcr.io/ogasurfproject-jpg/yoriai-enclave-fetch@sha256:7e72f5998839466c9b19ddbe1bb30ad7c3869cc7a8540ccfd8b6dbcd8c6a9314`,
-commit `c493c17`) calls Anthropic and OpenAI. The second, not built yet, also calls Google, through Google's own
-OpenAI-compatible path with the key in a header, and xAI (ENCLAVE_FETCH.md, the providers); the run uses it once it is
-built and listed in `enclave/programs.json`. If it is not, the run asks the four models the first image can, and says
-so; it does not ask the other four some other way and mix them in.
+commit `c493c17`) calls Anthropic and OpenAI. The second
+(`ghcr.io/ogasurfproject-jpg/yoriai-enclave-fetch@sha256:076c812bbe8c2b9e1da9f5bc0d7be47edfcf5ea38bc426ba3ec6b2e665479315`,
+commit `15cf505`) also calls Google, through Google's own OpenAI-compatible path with the key in a header, and xAI
+(ENCLAVE_FETCH.md, the providers). It is built and listed in `enclave/programs.json`, and the run uses it for all
+four providers; no judge is asked some other way and mixed in.
 
 Before each provider's run, one trial run asks one question of a separate one-question bundle, anchored and put in the
 log the same way, with one model of that provider. The real run starts only when the trial run's bundle holds; the

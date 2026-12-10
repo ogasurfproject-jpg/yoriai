@@ -1,4 +1,22 @@
 {
- "about": "Enclave programs whose records the measurement log takes (LOG.md section 12). Each entry pins the program's images, the audience its tokens carry, the hardware and Google's root, as an entry of witness/attestors.json does. An image is added only after .github/workflows/enclave-image.yml built it twice with the same bytes and copied it unchanged. Empty until the first image of the enclave fetch program is built: until then the log takes no enclave entry.",
- "programs": []
+ "about": "Enclave programs whose records the measurement log takes (LOG.md section 12). Each entry pins the program's images, the audience its tokens carry, the hardware and Google's root, as an entry of witness/attestors.json does. An image is added only after .github/workflows/enclave-image.yml built it twice with the same bytes and copied it unchanged. The first entry, added on 2026-12-10, is the second image of the enclave fetch program, which calls all four providers; its first image, which calls two of them, was built and is not listed.",
+ "programs": [
+  {
+   "name": "enclave-fetch",
+   "kind": "gcp-confidential-space",
+   "image": "ghcr.io/ogasurfproject-jpg/yoriai-enclave-fetch",
+   "source": "15cf505c049e7af9d4c546077237364dccfc4329",
+   "image_digests": [
+    "sha256:076c812bbe8c2b9e1da9f5bc0d7be47edfcf5ea38bc426ba3ec6b2e665479315"
+   ],
+   "workflow_run": "48474318795",
+   "audience": "https://yoriai-ai.com/enclave-fetch",
+   "hardware": [
+    "GCP_INTEL_TDX"
+   ],
+   "root": "confidential_space_root.crt",
+   "root_sha256": "148b293821bb0c6a317f413c8ba475814091cb22d49b9e3c94198db8e8f86c39",
+   "added": "2026-12-10"
+  }
+ ]
 }

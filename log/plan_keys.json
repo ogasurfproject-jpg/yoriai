@@ -1,4 +1,11 @@
 {
- "about": "Ed25519 keys whose signature on a question bundle's plan the measurement log takes (LOG.md section 12), as the public half in base64 with its kid. Empty until YORIAI's operator makes the key: until then the log takes no plan.",
- "keys": []
+ "about": "Ed25519 keys whose signature on a question bundle's plan the measurement log takes (LOG.md section 12), as the public half in base64 with its kid. The first key was added on 2026-12-10.",
+ "keys": [
+  {
+   "public": "FnlAbvwyz3h2tv+Mnp9JnpJgt344pDlyud+zzt8FNFM=",
+   "kid": "ed25519:119aae9fe5e7aae0",
+   "holder": "YORIAI's operator",
+   "added": "2026-12-10"
+  }
+ ]
 }

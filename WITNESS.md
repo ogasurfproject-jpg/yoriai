@@ -379,7 +379,7 @@ An earlier image of the same fork, `sha256:efa52a8a61f97ed5b603af1ab15dd50509e02
 
 ## 14. Calls made by an enclave
 
-Status (2026-12-10): specified, and tested end to end on this repository's vectors and on made-up runs with throwaway keys. It is not running in production: no image of the program has been built yet, and no record of a real run exists.
+Status (2026-12-10): specified, and tested end to end on this repository's vectors and on made-up runs with throwaway keys. Its image is built: `ghcr.io/ogasurfproject-jpg/yoriai-enclave-fetch@sha256:076c812bbe8c2b9e1da9f5bc0d7be47edfcf5ea38bc426ba3ec6b2e665479315`, from commit `15cf505c049e7af9d4c546077237364dccfc4329` of this repository, built twice with the same bytes by `.github/workflows/enclave-image.yml` (run 48474318795) and listed in `enclave/programs.json`. No real run has been made yet, and no record of one exists.
 
 Section 8 names four things a witness of sections 1 to 13 rests on besides the attestor: the path between the attestor and the provider, the public certificate system, the time, and one answer at a time. A record of this section removes the first, narrows the second and third, and replaces the fourth with a whole run.
 
@@ -409,7 +409,7 @@ Related designs: Town Crier (Zhang et al., CCS 2016) had an SGX enclave call HTT
 
 ## 15. Attested weights
 
-Status (2026-12-10): specified, and tested end to end on this repository's vectors and on made-up runs with throwaway keys. It is not running in production: no image of the program has been built yet, and no record of a real run exists.
+Status (2026-12-10): specified, and tested end to end on this repository's vectors and on made-up runs with throwaway keys. It is not running in production: an image of the program was built twice with the same bytes (`ghcr.io/ogasurfproject-jpg/yoriai-enclave-judge@sha256:f352e126c80f6d4b7ada119ecb1d611078625d8e3f006833eddfd95362b8f95b`, commit `c493c17`, workflow run 48449794137) and is not listed in `enclave/programs.json`, and no record of a real run exists.
 
 Section 8 says which weights answered is the provider's word. For a model whose weights are published, YORIAI can run the model itself and show which weights answered. A record of this section does that. It does not reach closed models (Claude, GPT, Gemini): their weights cannot be shown from outside until their providers offer a proof of their own.
 

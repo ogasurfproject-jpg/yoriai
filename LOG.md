@@ -218,6 +218,6 @@ From version 0.26.0 (not deployed yet), the log also takes two kinds of entry th
 
 The same entry sent again answers with the index it already has. Entries of these two kinds count against their own limit, 200 a UTC day, not against the receipts'. `GET /log/inclusion?index=<i>&size=<size>` answers as `GET /log/proof/<i>?size=<size>`. `GET /log/entry/<i>` shows any entry. An entry of these kinds is not a measurement and is never published (section 9).
 
-While `enclave/programs.json` and `log/plan_keys.json` are empty, the service takes neither kind: no image of the enclave program has been built and no plan key made yet.
+From version 0.26.1, `enclave/programs.json` lists an image of the enclave fetch program (its second image, added 2026-12-10), so the service takes that image's run starts and ends, and `log/plan_keys.json` names one plan key (added 2026-12-10), so the service takes plans signed by it.
 
 What it rests on, beyond sections 10 and 11: that the service checks what it says before appending, which anyone can check again afterwards from the bundle (ENCLAVE_FETCH.md section 6); and Google's attestation service, Intel's root and the listed images, as in WITNESS.md sections 13 and 14. An entry shows that its record existed when the entry was appended; it says nothing about the run's other records, which the bundle carries.

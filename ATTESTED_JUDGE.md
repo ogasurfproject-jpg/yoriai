@@ -1,6 +1,6 @@
 # A judge with attested weights: yoriai-attested-judge-v1
 
-Status (2026-12-10): specified, and tested end to end on this repository's vectors and on made-up runs with throwaway keys. It is not running in production: no image of the program has been built yet, and no record of a real run exists.
+Status (2026-12-10): specified, and tested end to end on this repository's vectors and on made-up runs with throwaway keys. It is not running in production: an image of the program was built twice with the same bytes (`ghcr.io/ogasurfproject-jpg/yoriai-enclave-judge@sha256:f352e126c80f6d4b7ada119ecb1d611078625d8e3f006833eddfd95362b8f95b`, commit `c493c17`, workflow run 48449794137) and is not listed in `enclave/programs.json`, and no record of a real run exists.
 
 Records signed by the attested judge enclave. Shares the skeleton of `yoriai-enclave-fetch-v1` (ENCLAVE_FETCH.md): per-boot
 Ed25519 and X25519 keys, the keyset hash as the boot id, canonical JSON (LOG.md section 4: whole numbers only), the
