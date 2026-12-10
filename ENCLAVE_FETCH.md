@@ -84,7 +84,7 @@ The leaf hash is that of LOG.md section 2: SHA-256(0x00 ‖ canonical(entry)). T
 
 ## 6. Checks
 
-A bundle is `{"format": "yoriai-enclave-fetch-bundle-v1", "run", "attestation", "records", "questions", "end_proof"}`, with every record of the boot from seq 0 up to the run's end. A policy pins Google's root, the image digests, the hardware and the audience; optionally Intel's root and collateral; the providers; the CT log list and the SCTs needed; the log's origin, vkey, pinned witnesses and cosignatures needed; and the work floor of block headers. The checks, in this order:
+A bundle is `{"format": "yoriai-enclave-fetch-bundle-v1", "run", "attestation", "records", "questions", "end_proof", "plan_log"}`, with every record of the boot from seq 0 up to the run's end. `plan_log` is put together outside the enclave, from the log: `{"plan", "sig", "entries", "checkpoints", "starts"?}`, the plan the run follows as it was sent to the log (LOG.md section 12) with its signature, every entry of the log from index 0 in order, cosigned checkpoints of the log (one of the size of `entries`, and one that holds the plan from before the selection block), and, optionally, the `run_start` records of other runs that started plans of the same series. A policy pins Google's root, the image digests, the hardware and the audience; optionally Intel's root and collateral; the providers; the CT log list and the SCTs needed; the log's origin, vkey, pinned witnesses, cosignatures needed and plan keys (`log.plan_keys`, the public keys of `log/plan_keys.json`); and the work floor of block headers. The checks, in this order:
 
 | check | passes when |
 |---|---|
@@ -102,10 +102,13 @@ A bundle is `{"format": "yoriai-enclave-fetch-bundle-v1", "run", "attestation", 
 | start_logged | every opened run's `run_open` holds a proof that its start entry is in a checkpoint signed by the log and cosigned by enough pinned witnesses |
 | anchor | the question bundle is the plan's; its OpenTimestamps proof leads to the merkle root of the anchor block, a valid header, before the selection block |
 | selection | the plan's selection is the one fixed in the anchored bundle; the selected ids are those the selection block gives; the run started at or after that block; every call asks its question |
+| plan_logged | the plan is the run's (bundle and selection), signed by a pinned plan key, and its `question-plan` entry is in the log: `entries` hash to the root of every checkpoint given, one of them covers all of `entries`, and the run's start entry comes after the plan's; a checkpoint holding the plan carries cosignatures of at least the needed number of pinned witnesses whose time is 7,800 seconds or more before the time in the selection block's header (two hours that Bitcoin lets a block's time run ahead of the time it was mined, and ten minutes for the witness's clock); and every `question-plan` entry before the run's start whose selection height is at or below this run's was started: a `run_start` record of the bundle or of `starts` hashes to the `record_sha256` of a start entry in `entries` and names that plan's bundle and selection |
 | end_logged | the end entry is in a cosigned checkpoint (`pending` when the bundle has no proof yet, or the checkpoint no cosignature yet) |
 | complete | the run ended complete |
 
 Verdicts: `WHOLE_RUN_VERIFIED` (all pass), `WHOLE_RUN_PENDING` (only pending ones left), `RECORDS_VERIFIED` (the first twelve hold, the run is not shown whole), `FAILED`.
+
+Why **plan_logged** and not only **anchor**. An OpenTimestamps proof costs nothing and shows nobody anything until it is published. With **anchor** alone, a measurer could stamp many bundles in private, each with another selection height or another `k`, wait for the blocks, and then publish and log the one whose questions suit it; its proof would still lead to a block before the selection block. **plan_logged** closes this with the log and its witnesses: a witness cosigns at most one root for each size of the log (LOG.md section 11), so every plan that was public before the block is in the one log every reader sees, and its cosignature time shows it was there before the block could be known. A plan logged after the block fails; a plan logged before it and dropped is found among the entries, and fails every run of the series after it. The time compared is the selection block's own header time less two hours, because a block is accepted with a time up to two hours ahead of the clock of the node that receives it; a block whose time was set earlier only makes the test stricter. What remains rests on the witnesses (their keys and clocks, LOG.md section 11) and on the service's own checks when it appended the start entries named in `starts` (LOG.md section 12).
 
 ```
 python3 python/yoriai_enclave_fetch.py check BUNDLE.json POLICY.json
@@ -127,15 +130,15 @@ Write the bundle:
  "questions": [{"id": "q001", "text": "..."}, ...]}
 ```
 
-- `H` is a Bitcoin height not yet mined when the bundle is anchored. Proposal: the newest height at the time of stamping plus 12 (about two hours), so the stamp is in a block well before `H`.
+- `H` is a Bitcoin height not yet mined when the bundle is anchored. Proposal: the newest height at the time of writing the bundle plus 36 (about six hours), so that the plan's cosigned checkpoint comes more than two hours and ten minutes before block `H` (step 2, check **plan_logged**) and the stamp is in a block well before `H`.
 - `K` is how many questions the run asks. With `K` equal to the number of questions, the run asks all of them and the proof covers the whole set.
 - Compute `bundle_sha256` = SHA-256 of the canonical bytes (LOG.md section 1). Publish the bundle where readers can get it, or publish only the hash while the questions must stay sealed, and the bundle with the results.
 
-### 2. Anchor it in Bitcoin
+### 2. Put the plan in the log, then anchor the bundle in Bitcoin
 
-Stamp `bundle_sha256` with OpenTimestamps, as `anchors/` already does for the issues, and wait until the proof is complete. Keep the proof (`.ots`) and the header of the block it leads to (`height`, `hash`, the 80-byte header from two explorers that agree). The anchor block MUST be lower than `H`. A reader checks: the proof leads from `bundle_sha256` to the header's merkle root, the header is a valid block, and its height is below `H` (check **anchor**).
+Put the plan in the log before stamping, as an entry of kind `question-plan` (LOG.md section 12, from version 0.26.0 of the service, signed by a pinned plan key), and wait until a checkpoint holding it is cosigned by the pinned witnesses (with the hourly round of LOG.md section 11, up to about an hour). Keep that cosigned checkpoint: the log keeps only its newest 30. Its cosignature time has to be at least two hours and ten minutes before the time of block `H` (check **plan_logged**); with `H` the newest height plus 36 (about six hours), the plan has about four hours to be logged and cosigned. Every plan in the log by a plan key belongs to its series and has to be started once its block is mined: a measurer could otherwise log several plans and run only the one whose selection it likes. The stamp alone does not stop this, because a stamp is invisible until it is published.
 
-Also put the plan in the log, as an entry of kind `question-plan` (LOG.md section 12, from version 0.26.0 of the service, signed by a pinned plan key), so that every bundle registered for a series is listed, run or not. Without it, a measurer could anchor several bundles and run only the one whose selection it likes; with it, the unrun ones are visible.
+Then stamp `bundle_sha256` with OpenTimestamps, as `anchors/` already does for the issues, and wait until the proof is complete. Keep the proof (`.ots`) and the header of the block it leads to (`height`, `hash`, the 80-byte header from two explorers that agree). The anchor block MUST be lower than `H`. A reader checks: the proof leads from `bundle_sha256` to the header's merkle root, the header is a valid block, and its height is below `H` (check **anchor**).
 
 ### 3. Wait for the selection block
 
@@ -164,7 +167,7 @@ A reader checks **end_logged** (`pending` until a cosigned checkpoint covers it)
 
 ### 7. Publish and check
 
-Publish the bundle: `{"format": "yoriai-enclave-fetch-bundle-v1", "run", "attestation", "records" (from seq 0 to the run's end), "questions", "end_proof"}`. Readers run
+Publish the bundle: `{"format": "yoriai-enclave-fetch-bundle-v1", "run", "attestation", "records" (from seq 0 to the run's end), "questions", "end_proof", "plan_log"}`. `plan_log` holds the plan and its signature, every entry of the log from index 0 (`GET /log/entry/<i>`), the cosigned checkpoint kept in step 2 and a cosigned checkpoint of the log's size now, and the `run_start` records of the other runs of the series. Readers run
 
 ```
 python3 python/yoriai_enclave_fetch.py check bundle.json policy.json
@@ -175,7 +178,7 @@ and expect `WHOLE_RUN_VERIFIED`. The results the measurer reports are then read 
 
 ### 8. What a reader still has to look at
 
-- **Every start in the log.** The checker shows one run whole. A reader lists the log's `enclave-fetch` entries (proposal: `GET /log/entries?kind=enclave-fetch`) and counts starts without ends, and, with the plan entries of step 2, bundles without starts. Those are runs the measurer dropped; they are public, not hidden.
+- **Every start in the log.** The checker shows one run whole, and fails it when a plan before it was never started (**plan_logged**). A run that started and did not end, or ended and was not published, is not a failure of this run: a reader lists the log's `enclave-fetch` entries and counts starts without ends, and runs whose bundles were not published. Those are runs the measurer dropped; they are public, not hidden.
 - **The policy.** The image digests, Google's and Intel's roots, the CT log list, the log key and the witnesses are pinned in the reader's policy. A reader who does not trust a pin replaces it.
 - **The time between steps.** The blocks in the records bound each call from below; the witness cosignature times bound the start and the end from above.
 

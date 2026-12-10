@@ -1,8 +1,8 @@
 # The first whole run of the enclave fetch program: plan (draft)
 
-Status (2026-12-10): a draft. Nothing in it has run. This document is anchored in Bitcoin, and its plan put in the
-measurement log (LOG.md section 12), before the run starts; the version anchored is the one in force, and any change
-after that is a new plan with a new anchor.
+Status (2026-12-10): a draft. Nothing in it has run. Its plan is put in the measurement log (LOG.md section 12) and
+cosigned there, and then this document is anchored in Bitcoin, before the run starts (section 2); the version
+anchored is the one in force, and any change after that is a new plan with a new anchor.
 
 What the run is to show: for one measurement, that YORIAI chose neither the questions asked nor the answers reported,
 and that every call of the run is in the record (ENCLAVE_FETCH.md, whole-run proof). It is not a test of the models.
@@ -28,12 +28,26 @@ exactly as there), with `selection` filled in as below. Its `bundle_sha256` goes
 ## 2. The selection block
 
 - `method`: `yoriai-enclave-select-v1`; `k`: 20 of the 60 items.
-- When the bundle is final, it is stamped with OpenTimestamps and its plan is put in the log. Let `A` be the height of
-  the block the stamp is first confirmed in. The selection height is `H = A + 12`: about two hours later, and well past
-  the six confirmations that make the stamp final.
-- `H` is written into the bundle before it is stamped, so the plan fixes it: it is set to the newest height at stamping
-  plus 18, and the plan is valid only if `A + 12 <= H`, which a reader checks from the stamp's block. If the stamp is
-  confirmed later than that, the plan is void, and a new plan with a new `H` is anchored; the void one stays in the log.
+- The order (ENCLAVE_FETCH.md, whole-run proof, steps 1 to 3):
+  1. When the bundle is final, `H` is written into it: the newest height at that time plus 36 (about six hours).
+  2. The plan (the bundle's `bundle_sha256` and its `selection`) is signed with the plan key and put in the log
+     (by the operator's script, which reads the key file), with the trial bundle's plan.
+  3. The script waits until a checkpoint holding both plans is cosigned by the pinned witnesses and keeps it
+     (`plan_log.json`): the log keeps only its newest 30.
+  4. Only then are the bundle, the trial bundle and this document stamped with OpenTimestamps (the stamp script), and
+     the proofs waited for. The stamp's block `A` has to be below `H`.
+  5. Nothing more until block `H` is mined. The run script checks first, before any VM exists, that the kept
+     checkpoint's cosignature is at least two hours and ten minutes older than the time in block `H`'s header (check
+     **plan_logged**: Bitcoin lets a block's time run two hours ahead of the time it was mined, and ten minutes are
+     left for the witness's clock), and stops otherwise.
+- Why this order: a stamp is free and nobody sees it until it is published, so stamping first would let YORIAI stamp
+  many bundles with other heights or other `k`, and log only the one whose questions it likes once the blocks are
+  known. A plan cosigned in the log before the block is public in the one log every reader sees.
+- A plan that turns out not to qualify (its cosignature came too late for its `H`, or its stamp's block `A` is not
+  below `H`) is void: a new plan with a new `H` is made. The void plan stays in the log, and it is still started,
+  opened and ended with no call on the day of the run (the operator's run settings list it), because the checker fails every
+  later run while a plan whose block has come was never started. A void plan's run asks nothing, so it costs only its
+  place in the log.
 - What a miner can do: the block hash at `H` is chosen by whoever mines it. A miner who wanted other questions could
   throw away blocks it found and keep mining, at the cost of the reward of each block thrown away (3.125 bitcoin plus
   fees in December 2026). Each discarded block gives one more draw of 20 out of 60; nothing else is in reach. The run

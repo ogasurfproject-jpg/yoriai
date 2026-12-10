@@ -31,6 +31,11 @@ NONCE_PREFIX = 'yoriai_keyset:'
 KEM_SUITE = 'X25519-HKDF-SHA256-ChaCha20Poly1305'
 ZERO = '0' * 64
 SLACK = 7200
+PLAN_FORMAT = 'yoriai-question-plan-v1'
+# A plan counts only when a pinned witness cosigned a checkpoint holding it this long before the selection block's own
+# time: a block's time may be up to two hours ahead of the time it was mined (Bitcoin's MAX_FUTURE_BLOCK_TIME, 7200 s),
+# and ten minutes are left for the witness's clock. ENCLAVE_FETCH.md, section 6, plan_logged.
+PLAN_BEFORE = 7200 + 600
 HASH = re.compile(r'[0-9a-f]{64}')
 KINDS = ('boot', 'run_start', 'run_open', 'call', 'run_end')
 SECRET_HEADERS = ('authorization', 'x-api-key', 'x-goog-api-key', 'cookie', 'proxy-authorization', 'api-key')
@@ -68,6 +73,94 @@ def without_sig(r):
 def log_entry(phase, record):
     return {'log': 'yoriai-log-v1', 'kind': 'enclave-fetch', 'phase': phase, 'boot': record['boot'], 'seq': record['seq'],
             'record_sha256': record_hash(record)}
+
+
+def block_time(block):
+    return int.from_bytes(bytes.fromhex(block['header'])[68:72], 'little')
+
+
+def check_plan_log(bundle, run, starts, policy):
+    """plan_logged: the plan the run follows was in the log, under a checkpoint a pinned witness cosigned PLAN_BEFORE
+    seconds or more before the selection block's time, and every plan in the log before the run's start whose selection
+    block is not after this run's was started. Returns (status, detail, plans)."""
+    pl = bundle.get('plan_log')
+    rp = run['start']['body']['plan']
+    sb = run['start']['body']['selection_block']
+    lg = policy.get('log') or {}
+    keys = lg.get('plan_keys') or []
+    need = lg.get('min_cosigners') or 1
+    if not is_obj(pl):
+        return 'fail', 'the bundle carries no plan log: nothing shows the plan was public before its selection block', []
+    plan, sig, entries, notes = pl.get('plan'), pl.get('sig'), pl.get('entries'), pl.get('checkpoints')
+    if not (is_obj(plan) and plan.get('format') == PLAN_FORMAT and set(plan) <= {'format', 'bundle_sha256', 'selection', 'note'}
+            and is_obj(plan.get('selection')) and is_obj(sig)):
+        return 'fail', 'the plan log holds no %s plan with its signature' % PLAN_FORMAT, []
+    if plan.get('bundle_sha256') != rp.get('bundle_sha256') or canonical_text(plan['selection']) != canonical_text(rp.get('selection')):
+        return 'fail', 'the logged plan is not the plan the run started with', []
+    if sig.get('public_key') not in keys:
+        return 'fail', 'the plan is not signed by a pinned plan key', []
+    ok, why = YL.check_sig(plan, sig)
+    if not ok:
+        return 'fail', "the plan's signature: " + why, []
+    if not (isinstance(entries, list) and entries and all(is_obj(e) for e in entries) and isinstance(notes, list) and notes):
+        return 'fail', 'the plan log carries no entries of the log or no checkpoints', []
+    leaves = [YL.leaf_hash(e) for e in entries]
+    cps = []
+    for nt in notes:
+        cs = YL.check_checkpoint(nt, lg['vkey'], lg['witnesses'], lg['origin'])
+        if not cs['ok']:
+            return 'fail', 'a checkpoint of the plan log: ' + cs['why'], []
+        if not (1 <= cs['size'] <= len(entries)) or YL.mth(leaves[:cs['size']]) != cs['root']:
+            return 'fail', 'the entries of the plan log are not the log of the checkpoint of size %d' % cs['size'], []
+        cps.append(cs)
+    if max(c['size'] for c in cps) != len(entries):
+        return 'fail', 'no checkpoint covers all %d entries of the plan log' % len(entries), []
+    entry = {'log': 'yoriai-log-v1', 'kind': 'question-plan', 'plan_sha256': hexsha(YL.canonical(plan)),
+             'bundle_sha256': plan['bundle_sha256'], 'selection': plan['selection'], 'signer': sig.get('kid')}
+    canon = [YL.canonical(e) for e in entries]
+    try:
+        p = canon.index(YL.canonical(entry))
+        s_ix = canon.index(YL.canonical(log_entry('start', run['start'])))
+    except ValueError:
+        return 'fail', 'the plan entry or the run\'s start entry is not in the plan log', []
+    if s_ix < p:
+        return 'fail', 'the run started before its plan was in the log', []
+    t_h = block_time(sb)
+    best = None
+    for c in cps:
+        if c['size'] > p:
+            early = [x for x in c['cosigners'] if x['time'] + PLAN_BEFORE <= t_h]
+            if len(early) >= need and (best is None or early[0]['time'] < best[1]['time']):
+                best = (c, early[0])
+    if best is None:
+        return 'fail', 'no checkpoint holding the plan (index %d) was cosigned %d s or more before block %d (time %d): it may have been chosen after the block' % (
+            p, PLAN_BEFORE, sb['height'], t_h), []
+    started = {}
+    for r in starts:
+        try:
+            started[record_hash(r)] = r
+        except Exception:  # noqa: BLE001 - an unreadable record starts nothing
+            pass
+    logged_starts = {e.get('record_sha256') for e in entries[:len(entries)] if e.get('kind') == 'enclave-fetch' and e.get('phase') == 'start'}
+    plans = []
+    for i, e in enumerate(entries[:s_ix]):
+        if e.get('kind') != 'question-plan' or not is_obj(e.get('selection')) or not whole(e['selection'].get('height')):
+            continue
+        if e['selection']['height'] > sb['height']:
+            continue
+        runs_ = [h for h, r in started.items() if h in logged_starts and is_obj(r.get('body')) and is_obj(r['body'].get('plan'))
+                 and r['body']['plan'].get('bundle_sha256') == e.get('bundle_sha256')
+                 and canonical_text(r['body']['plan'].get('selection')) == canonical_text(e['selection'])]
+        plans.append({'index': i, 'plan_sha256': e.get('plan_sha256'), 'height': e['selection']['height'], 'k': e['selection'].get('k'),
+                      'signer': e.get('signer'), 'started': len(runs_)})
+    unrun = [x for x in plans if not x['started']]
+    if unrun:
+        u = unrun[0]
+        return 'fail', 'the plan at index %d (selection block %d, k %s) is in the log before this run and was never started: a plan may have been dropped after its block' % (
+            u['index'], u['height'], u['k']), plans
+    c, w = best
+    return 'pass', 'plan %s in the log at index %d, cosigned by %s at %d, %d s before block %d; %d plan(s) up to this run, every one started' % (
+        entry['plan_sha256'][:16], p, w['name'], w['time'], t_h - w['time'], sb['height'], len(plans)), plans
 
 
 def select_questions(ids, block_hash, k):
@@ -541,7 +634,14 @@ def _check_bundle(bundle, policy, state):
             st = ('fail', 'record %d does not ask its question' % badc['seq']) if badc else ('pass', '%d of %d questions selected by block %d, every call asks its question' % (s['k'], len(qb['questions']), s['height']))
     add('selection', st[0], st[1])
 
-    # 15. end logged, 16. complete
+    # 15. plan logged
+    if st[0] != 'pass':
+        add('plan_logged', 'fail', 'not checked: the selection does not hold')
+    else:
+        s_, d, facts['plans'] = check_plan_log(bundle, run, [x['start'] for x in runs] + [r for r in ((bundle.get('plan_log') or {}).get('starts') or []) if is_obj(r)], policy)
+        add('plan_logged', s_, d)
+
+    # 16. end logged, 17. complete
     if not run['end']:
         add('end_logged', 'fail', 'the run has no run_end in the records')
         add('complete', 'fail', 'the run did not end')

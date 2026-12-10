@@ -3,7 +3,7 @@
 // model provider itself. No dependencies beyond the public repo's js/ (log.js, enclave.js) and the raw TDX evidence
 // checker (yoriai_tdx.js, WITNESS.md section 13). Python twin: python/yoriai_enclave_fetch.py; both give the same checks, in
 // the same order, with the same statuses. Written new for YORIAI (Yakumo Co., Ltd.).
-import { canonical, checkCheckpoint, checkSig, leafHash, otsParseFile, otsWalk, verifyInclusion } from './log.js'
+import { canonical, checkCheckpoint, checkSig, leafHash, mth, otsParseFile, otsWalk, verifyInclusion } from './log.js'
 import { summary, verifyToken } from './enclave.js'
 import { verifyEvidenceForToken } from './yoriai_tdx.js'
 import { b64, checkHeader, checkScts, eq, hex, hostMatches, logIndex, MAX_TARGET, parseCert, sha256, unb64, unhex, verifyWithSpki } from './x509ct.js'
@@ -16,6 +16,11 @@ export const NONCE_PREFIX = 'yoriai_keyset:'
 export const KEM_SUITE = 'X25519-HKDF-SHA256-ChaCha20Poly1305'
 export const ZERO = '0'.repeat(64)
 export const SLACK = 7200 // seconds: Bitcoin lets a block's time run up to two hours ahead
+export const PLAN_FORMAT = 'yoriai-question-plan-v1'
+// A plan counts only when a pinned witness cosigned a checkpoint holding it this long before the selection block's own
+// time: a block's time may be up to two hours ahead of the time it was mined (Bitcoin's MAX_FUTURE_BLOCK_TIME, 7200 s),
+// and ten minutes are left for the witness's clock. ENCLAVE_FETCH.md, section 6, plan_logged.
+export const PLAN_BEFORE = 7200 + 600
 const enc = new TextEncoder()
 const HASH = /^[0-9a-f]{64}$/
 const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x)
@@ -28,6 +33,65 @@ export const recordHash = (r) => hex(sha256(canonical(r)))
 export const keysetHash = (ks) => hex(sha256(canonical(ks)))
 export const withoutSig = (r) => Object.fromEntries(Object.entries(r).filter(([k]) => k !== 'sig'))
 export const logEntry = (phase, record) => ({ log: 'yoriai-log-v1', kind: 'enclave-fetch', phase, boot: record.boot, seq: record.seq, record_sha256: recordHash(record) })
+export const blockTime = (b) => { const h = unhex(b.header); return (h[68] | (h[69] << 8) | (h[70] << 16) | (h[71] << 24)) >>> 0 }
+// plan_logged: the plan the run follows was in the log, under a checkpoint a pinned witness cosigned PLAN_BEFORE seconds
+// or more before the selection block's time, and every plan in the log before the run's start whose selection block is
+// not after this run's was started. Returns [status, detail, plans].
+export async function checkPlanLog (bundle, run, starts, policy) {
+  const pl = bundle.plan_log
+  const rp = run.start.body.plan
+  const sb = run.start.body.selection_block
+  const lg = policy.log || {}
+  const keys = lg.plan_keys || []
+  const need = lg.min_cosigners || 1
+  const ct = (v) => { try { return hex(canonical(v)) } catch { return null } }
+  if (!isObj(pl)) return ['fail', 'the bundle carries no plan log: nothing shows the plan was public before its selection block', []]
+  const { plan, sig, entries, checkpoints: notes } = pl
+  if (!(isObj(plan) && plan.format === PLAN_FORMAT && Object.keys(plan).every((k) => ['format', 'bundle_sha256', 'selection', 'note'].includes(k)) && isObj(plan.selection) && isObj(sig))) return ['fail', `the plan log holds no ${PLAN_FORMAT} plan with its signature`, []]
+  if (plan.bundle_sha256 !== rp.bundle_sha256 || ct(plan.selection) === null || ct(plan.selection) !== ct(rp.selection)) return ['fail', 'the logged plan is not the plan the run started with', []]
+  if (!keys.includes(sig.public_key)) return ['fail', 'the plan is not signed by a pinned plan key', []]
+  const [ok, why] = await checkSig(plan, sig)
+  if (!ok) return ['fail', "the plan's signature: " + why, []]
+  if (!(Array.isArray(entries) && entries.length && entries.every(isObj) && Array.isArray(notes) && notes.length)) return ['fail', 'the plan log carries no entries of the log or no checkpoints', []]
+  const leaves = entries.map((e) => leafHash(e))
+  const cps = []
+  for (const nt of notes) {
+    const cs = await checkCheckpoint(nt, { logVkey: lg.vkey, witnesses: lg.witnesses, origin: lg.origin })
+    if (!cs.ok) return ['fail', 'a checkpoint of the plan log: ' + cs.why, []]
+    if (!(cs.size >= 1 && cs.size <= entries.length) || !eq(mth(leaves.slice(0, cs.size)), cs.root)) return ['fail', `the entries of the plan log are not the log of the checkpoint of size ${cs.size}`, []]
+    cps.push(cs)
+  }
+  if (Math.max(...cps.map((c) => c.size)) !== entries.length) return ['fail', `no checkpoint covers all ${entries.length} entries of the plan log`, []]
+  const entry = { log: 'yoriai-log-v1', kind: 'question-plan', plan_sha256: hex(sha256(canonical(plan))), bundle_sha256: plan.bundle_sha256, selection: plan.selection, signer: sig.kid }
+  const canon = entries.map((e) => ct(e))
+  const p = canon.indexOf(ct(entry))
+  const sIx = canon.indexOf(ct(logEntry('start', run.start)))
+  if (p < 0 || sIx < 0) return ['fail', "the plan entry or the run's start entry is not in the plan log", []]
+  if (sIx < p) return ['fail', 'the run started before its plan was in the log', []]
+  const tH = blockTime(sb)
+  let best = null
+  for (const c of cps) {
+    if (c.size > p) {
+      const early = c.cosigners.filter((x) => x.time + PLAN_BEFORE <= tH)
+      if (early.length >= need && (best === null || early[0].time < best[1].time)) best = [c, early[0]]
+    }
+  }
+  if (best === null) return ['fail', `no checkpoint holding the plan (index ${p}) was cosigned ${PLAN_BEFORE} s or more before block ${sb.height} (time ${tH}): it may have been chosen after the block`, []]
+  const started = new Map()
+  for (const r of starts) { try { started.set(recordHash(r), r) } catch {} }
+  const loggedStarts = new Set(entries.filter((e) => e.kind === 'enclave-fetch' && e.phase === 'start').map((e) => e.record_sha256))
+  const plans = []
+  entries.slice(0, sIx).forEach((e, i) => {
+    if (e.kind !== 'question-plan' || !isObj(e.selection) || !Number.isSafeInteger(e.selection.height) || e.selection.height < 0) return
+    if (e.selection.height > sb.height) return
+    const runs = [...started.entries()].filter(([h, r]) => loggedStarts.has(h) && isObj(r.body) && isObj(r.body.plan) && r.body.plan.bundle_sha256 === e.bundle_sha256 && ct(r.body.plan.selection) === ct(e.selection))
+    plans.push({ index: i, plan_sha256: e.plan_sha256, height: e.selection.height, k: e.selection.k, signer: e.signer, started: runs.length })
+  })
+  const unrun = plans.filter((x) => !x.started)
+  if (unrun.length) return ['fail', `the plan at index ${unrun[0].index} (selection block ${unrun[0].height}, k ${unrun[0].k}) is in the log before this run and was never started: a plan may have been dropped after its block`, plans]
+  const [, w] = best
+  return ['pass', `plan ${entry.plan_sha256.slice(0, 16)} in the log at index ${p}, cosigned by ${w.name} at ${w.time}, ${tH - w.time} s before block ${sb.height}; ${plans.length} plan(s) up to this run, every one started`, plans]
+}
 export function selectQuestions (ids, blockHash, k) {
   const scored = ids.map((id) => [hex(sha256(enc.encode(SELECT_METHOD + '\n' + blockHash + '\n' + id))), id])
   scored.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0))
@@ -343,8 +407,16 @@ async function checkBundleInner (bundle, policy, state) {
       }
     }
     add('selection', st[0], st[1])
+    // 15. plan logged
+    if (st[0] !== 'pass') add('plan_logged', 'fail', 'not checked: the selection does not hold')
+    else {
+      const extra = isObj(bundle.plan_log) && Array.isArray(bundle.plan_log.starts) ? bundle.plan_log.starts.filter(isObj) : []
+      const [s2, d2, plans] = await checkPlanLog(bundle, run, runs.map((x) => x.start).concat(extra), policy)
+      facts.plans = plans
+      add('plan_logged', s2, d2)
+    }
   }
-  // 15. end logged
+  // 16. end logged
   {
     if (!run.end) add('end_logged', 'fail', 'the run has no run_end in the records')
     else { const [s, d] = await proofCheck(bundle.end_proof, run.end, 'end'); add('end_logged', s, d) }
