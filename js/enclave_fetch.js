@@ -80,10 +80,14 @@ export function configProblem (cfg) {
 const pairOf = (bundleSha, selection) => String(bundleSha) + ' ' + String(ctext(selection))
 const samePlan = (r, pair, provider = null) => isObj(r) && isObj(r.body) && isObj(r.body.plan) && pairOf(r.body.plan.bundle_sha256, r.body.plan.selection) === pair && (provider === null || r.body.plan.provider === provider)
 // plan_logged: the plan the run follows was in the log, under a checkpoint a pinned witness cosigned PLAN_BEFORE seconds
-// or more before the selection block's time; its note names the run config the plan log carries; and every plan in the
-// log before the run's start whose selection block is not after this run's either belongs to that run config or is
-// shown to have been logged too late to be used. Returns [status, detail, plans, context].
-export async function checkPlanLog (bundle, run, starts, policy) {
+// or more before the selection block's time; its note names the run config the plan log carries; every run started in
+// the log is shown; and every plan in the log before the run's start whose selection block is not after this run's
+// belongs to that run config, or is shown to have been logged too late to be used, or belongs to an earlier series (a
+// run config the plan log carries) that was closed before this run config's first plan entry: every provider of it
+// started every bundle of it, the last run of each ended, and nothing of it started later. The newest such series must
+// be complete: every run of it ended, every call is its config's body, and the answer that counts (the first) of every
+// model to every selected question of every bundle but the trial is HTTP 200. Returns [status, detail, plans, context, earlier series].
+export async function checkPlanLog (bundle, run, starts, policy, ownRuns = []) {
   const pl = bundle.plan_log
   const rp = run.start.body.plan
   const sb = run.start.body.selection_block
@@ -91,29 +95,29 @@ export async function checkPlanLog (bundle, run, starts, policy) {
   const keys = lg.plan_keys || []
   const need = lg.min_cosigners || 1
   const ct = ctext
-  if (!isObj(pl)) return ['fail', 'the bundle carries no plan log: nothing shows the plan was public before its selection block', [], null]
+  if (!isObj(pl)) return ['fail', 'the bundle carries no plan log: nothing shows the plan was public before its selection block', [], null, []]
   const { plan, sig, entries, checkpoints: notes } = pl
-  if (!(isObj(plan) && plan.format === PLAN_FORMAT && Object.keys(plan).every((k) => ['format', 'bundle_sha256', 'selection', 'note'].includes(k)) && isObj(plan.selection) && isObj(sig))) return ['fail', `the plan log holds no ${PLAN_FORMAT} plan with its signature`, [], null]
-  if (plan.bundle_sha256 !== rp.bundle_sha256 || ct(plan.selection) === null || ct(plan.selection) !== ct(rp.selection)) return ['fail', 'the logged plan is not the plan the run started with', [], null]
-  if (!keys.includes(sig.public_key)) return ['fail', 'the plan is not signed by a pinned plan key', [], null]
+  if (!(isObj(plan) && plan.format === PLAN_FORMAT && Object.keys(plan).every((k) => ['format', 'bundle_sha256', 'selection', 'note'].includes(k)) && isObj(plan.selection) && isObj(sig))) return ['fail', `the plan log holds no ${PLAN_FORMAT} plan with its signature`, [], null, []]
+  if (plan.bundle_sha256 !== rp.bundle_sha256 || ct(plan.selection) === null || ct(plan.selection) !== ct(rp.selection)) return ['fail', 'the logged plan is not the plan the run started with', [], null, []]
+  if (!keys.includes(sig.public_key)) return ['fail', 'the plan is not signed by a pinned plan key', [], null, []]
   const [ok, why] = await checkSig(plan, sig)
-  if (!ok) return ['fail', "the plan's signature: " + why, [], null]
-  if (!(Array.isArray(entries) && entries.length && entries.every(isObj) && Array.isArray(notes) && notes.length)) return ['fail', 'the plan log carries no entries of the log or no checkpoints', [], null]
+  if (!ok) return ['fail', "the plan's signature: " + why, [], null, []]
+  if (!(Array.isArray(entries) && entries.length && entries.every(isObj) && Array.isArray(notes) && notes.length)) return ['fail', 'the plan log carries no entries of the log or no checkpoints', [], null, []]
   const leaves = entries.map((e) => leafHash(e))
   const cps = []
   for (const nt of notes) {
     const cs = await checkCheckpoint(nt, { logVkey: lg.vkey, witnesses: lg.witnesses, origin: lg.origin })
-    if (!cs.ok) return ['fail', 'a checkpoint of the plan log: ' + cs.why, [], null]
-    if (!(cs.size >= 1 && cs.size <= entries.length) || !eq(mth(leaves.slice(0, cs.size)), cs.root)) return ['fail', `the entries of the plan log are not the log of the checkpoint of size ${cs.size}`, [], null]
+    if (!cs.ok) return ['fail', 'a checkpoint of the plan log: ' + cs.why, [], null, []]
+    if (!(cs.size >= 1 && cs.size <= entries.length) || !eq(mth(leaves.slice(0, cs.size)), cs.root)) return ['fail', `the entries of the plan log are not the log of the checkpoint of size ${cs.size}`, [], null, []]
     cps.push(cs)
   }
-  if (Math.max(...cps.map((c) => c.size)) !== entries.length) return ['fail', `no checkpoint covers all ${entries.length} entries of the plan log`, [], null]
+  if (Math.max(...cps.map((c) => c.size)) !== entries.length) return ['fail', `no checkpoint covers all ${entries.length} entries of the plan log`, [], null, []]
   const entry = { log: 'yoriai-log-v1', kind: 'question-plan', plan_sha256: hex(sha256(canonical(plan))), bundle_sha256: plan.bundle_sha256, selection: plan.selection, signer: sig.kid }
   const canon = entries.map((e) => ct(e))
   const p = canon.indexOf(ct(entry))
   const sIx = canon.indexOf(ct(logEntry('start', run.start)))
-  if (p < 0 || sIx < 0) return ['fail', "the plan entry or the run's start entry is not in the plan log", [], null]
-  if (sIx < p) return ['fail', 'the run started before its plan was in the log', [], null]
+  if (p < 0 || sIx < 0) return ['fail', "the plan entry or the run's start entry is not in the plan log", [], null, []]
+  if (sIx < p) return ['fail', 'the run started before its plan was in the log', [], null, []]
   const tH = blockTime(sb)
   let best = null
   for (const c of cps) {
@@ -122,21 +126,21 @@ export async function checkPlanLog (bundle, run, starts, policy) {
       if (early.length >= need && (best === null || early[0].time < best[1].time)) best = [c, early[0]]
     }
   }
-  if (best === null) return ['fail', `no checkpoint holding the plan (index ${p}) was cosigned ${PLAN_BEFORE} s or more before block ${sb.height} (time ${tH}): it may have been chosen after the block`, [], null]
+  if (best === null) return ['fail', `no checkpoint holding the plan (index ${p}) was cosigned ${PLAN_BEFORE} s or more before block ${sb.height} (time ${tH}): it may have been chosen after the block`, [], null, []]
   // the run config the plan's note names: the calls are fixed with the questions, before the block
   const cfg = pl.config
   const cwhy = configProblem(cfg)
-  if (cwhy) return ['fail', 'the run config of the plan log: ' + cwhy, [], null]
+  if (cwhy) return ['fail', 'the run config of the plan log: ' + cwhy, [], null, []]
   const note = NOTE_PREFIX + hex(sha256(canonical(cfg)))
-  if (plan.note !== note) return ['fail', `the plan's note does not name the run config of the plan log (${note.slice(0, 42)}...): the calls were not fixed with the questions`, [], null]
+  if (plan.note !== note) return ['fail', `the plan's note does not name the run config of the plan log (${note.slice(0, 42)}...): the calls were not fixed with the questions`, [], null, []]
   const byPair = new Map(cfg.bundles.map((b) => [pairOf(b.bundle_sha256, b.selection), b]))
   const mine = byPair.get(pairOf(plan.bundle_sha256, plan.selection))
-  if (!mine) return ['fail', 'the run config does not name the bundle and selection of the plan', [], null]
+  if (!mine) return ['fail', 'the run config does not name the bundle and selection of the plan', [], null, []]
   const prov = cfg.providers.find((x) => x.provider === rp.provider)
-  if (!prov) return ['fail', `the run config does not name the run's provider ${rp.provider}`, [], null]
+  if (!prov) return ['fail', `the run config does not name the run's provider ${rp.provider}`, [], null, []]
   const ids = bundle.questions.questions.map((q) => q.id).sort()
   const uk = Object.keys(mine.user_texts).sort()
-  if (uk.length !== ids.length || uk.some((k, i) => k !== ids[i])) return ['fail', "the run config's user texts are not one for each question of the bundle", [], null]
+  if (uk.length !== ids.length || uk.some((k, i) => k !== ids[i])) return ['fail', "the run config's user texts are not one for each question of the bundle", [], null, []]
   // every plan due by this run's block: of this run config, or shown to have been logged too late to be used
   const objs = new Map()
   for (const x of (Array.isArray(pl.plans) ? pl.plans.filter(isObj) : []).concat([plan])) { const t = ct(x); if (t !== null) objs.set(hex(sha256(unhex(t))), x) }
@@ -145,7 +149,28 @@ export async function checkPlanLog (bundle, run, starts, policy) {
   const loggedStarts = new Map()
   entries.forEach((e, i) => { if (e.kind === 'enclave-fetch' && e.phase === 'start' && !loggedStarts.has(e.record_sha256)) loggedStarts.set(e.record_sha256, i) })
   const shown = new Map([...started.entries()].filter(([h]) => loggedStarts.has(h)))
+  // every run started in the log is shown: an unshown one could be an earlier series' run made later
+  const chains = Array.isArray(pl.runs) ? pl.runs.filter((ch) => Array.isArray(ch) && ch.length && isObj(ch[0])) : []
+  for (const ch of chains) { try { const h = recordHash(ch[0]); if (loggedStarts.has(h) && !started.has(h)) { started.set(h, ch[0]); shown.set(h, ch[0]) } } catch {} }
+  for (const [h, i] of loggedStarts) if (!shown.has(h)) return ['fail', `the log holds a run start at index ${i} whose record the plan log does not show: an earlier series may have been left open`, [], null, []]
+  // the earlier run configs the plan log carries, by the note that names them
+  const prior = new Map()
+  for (const c of (Array.isArray(pl.configs) ? pl.configs : [])) {
+    const why = configProblem(c)
+    if (why) return ['fail', 'an earlier run config of the plan log: ' + why, [], null, []]
+    prior.set(NOTE_PREFIX + hex(sha256(canonical(c))), { config: c, plans: [] })
+  }
+  const loggedEnds = new Map()
+  entries.forEach((e, i) => { if (e.kind === 'enclave-fetch' && e.phase === 'end' && !loggedEnds.has(e.record_sha256)) loggedEnds.set(e.record_sha256, i) })
   const plans = []; const seen = new Set()
+  let firstMine = sIx
+  for (let i = 0; i < sIx; i++) {
+    const e = entries[i]
+    if (e.kind !== 'question-plan' || !isObj(e.selection)) continue
+    const po = objs.get(e.plan_sha256)
+    if (isObj(po) && po.note === note && byPair.has(pairOf(e.bundle_sha256, e.selection)) && pairOf(po.bundle_sha256, po.selection) === pairOf(e.bundle_sha256, e.selection)) { firstMine = i; break }
+  }
+  const series = new Set()
   for (let i = 0; i < sIx; i++) {
     const e = entries[i]
     if (e.kind !== 'question-plan' || !isObj(e.selection) || !Number.isSafeInteger(e.selection.height) || e.selection.height < 0) continue
@@ -170,19 +195,116 @@ export async function checkPlanLog (bundle, run, starts, policy) {
         const names = new Set(cps.filter((c) => c.size <= i).flatMap((c) => c.cosigners.filter((x) => x.time + PLAN_BEFORE > tq).map((x) => x.name)))
         if (names.size >= lg.witnesses.length - need + 1) { late = [null, tq, names.size]; break }
       }
-      if (!late) {
+      const ser = isObj(po) && pairOf(po.bundle_sha256, po.selection) === pair ? prior.get(po.note) : undefined
+      if (late) row.status = `void: ${late[2]} pinned witness(es) cosigned a tree without it less than ${PLAN_BEFORE} s before its block`
+      else if (ser && ser.config.bundles.some((b) => pairOf(b.bundle_sha256, b.selection) === pair) && i < firstMine) {
+        row.status = 'earlier series ' + po.note.slice(NOTE_PREFIX.length, NOTE_PREFIX.length + 16)
+        ser.plans.push(i); series.add(po.note)
+      } else {
         plans.push(row)
-        return ['fail', `the plan at index ${i} (selection block ${h}, k ${row.k}) is due by this run's block, is not of this run config, and nothing shows it was logged too late to be used: the questions may have been chosen among plans after the blocks`, plans, null]
+        return ['fail', `the plan at index ${i} (selection block ${h}, k ${row.k}) is due by this run's block, is not of this run config, nothing shows it was logged too late to be used, and it is not of an earlier run config the plan log carries logged before this one's plans: the questions may have been chosen among plans after the blocks`, plans, null, []]
       }
-      row.status = `void: ${late[2]} pinned witness(es) cosigned a tree without it less than ${PLAN_BEFORE} s before its block`
     }
     plans.push(row)
   }
   const missing = cfg.bundles.filter((b) => !seen.has(pairOf(b.bundle_sha256, b.selection))).map((b) => b.role)
-  if (missing.length) return ['fail', `the ${missing[0]} bundle of the run config has no plan in the log before this run`, plans, null]
+  if (missing.length) return ['fail', `the ${missing[0]} bundle of the run config has no plan in the log before this run`, plans, null, []]
+  // the earlier series, oldest first: each closed before this run config's first plan entry
+  const earlier = [...series].map((n) => ({ note: n, ...prior.get(n) })).sort((x, y) => Math.max(...x.plans) - Math.max(...y.plans))
+  const facts = []
+  for (const S of earlier) {
+    const st = seriesState(S.config, shown, loggedStarts, loggedEnds, ownRuns, chains, firstMine)
+    facts.push({ run_config: S.note.slice(NOTE_PREFIX.length), plans: S.plans.map((i) => ({ index: i, plan_sha256: entries[i].plan_sha256, height: entries[i].selection.height })), closed: st.closed, complete: st.complete, runs: st.runs, calls: st.calls, why: st.why })
+    if (!st.closed) return ['fail', `the earlier series ${S.note.slice(NOTE_PREFIX.length, NOTE_PREFIX.length + 16)} (plans at index ${S.plans.join(', ')}) was not closed before this run config's first plan (index ${firstMine}): ${st.why}; two series open at once could be chosen between after their blocks`, plans, null, facts]
+  }
+  if (facts.length && !facts[facts.length - 1].complete) return ['fail', `the series just before this one (${facts[facts.length - 1].run_config.slice(0, 16)}) was closed without being complete (${facts[facts.length - 1].why}): a series drawn again after an incomplete one counts only after a complete series between them`, plans, null, facts]
   const [, w] = best
   const ctx = { config: cfg, mine, provider: prov, entries, loggedStarts, shown, pair: pairOf(plan.bundle_sha256, plan.selection), startIndex: sIx }
-  return ['pass', `plan ${entry.plan_sha256.slice(0, 16)} in the log at index ${p}, cosigned by ${w.name} at ${w.time}, ${tH - w.time} s before block ${sb.height}; run config ${note.slice(NOTE_PREFIX.length, NOTE_PREFIX.length + 16)}; ${plans.length} plan(s) due by this block, none outside the run config but void ones`, plans, ctx]
+  return ['pass', `plan ${entry.plan_sha256.slice(0, 16)} in the log at index ${p}, cosigned by ${w.name} at ${w.time}, ${tH - w.time} s before block ${sb.height}; run config ${note.slice(NOTE_PREFIX.length, NOTE_PREFIX.length + 16)}; ${plans.length} plan(s) due by this block, none outside the run config but void ones and those of ${facts.length} earlier closed series (${facts.filter((x) => !x.complete).length} not complete)`, plans, ctx, facts]
+}
+// The state of an earlier series (run config) seen from index `before` of the log: closed (every provider started every
+// bundle of it, the last run of each ended before `before`, nothing of it started at or after `before`) and complete
+// (closed, every run of it ended, every call the body its config fixes, and for every bundle but the trial the answer
+// that counts, the first in log order, of every model to every question its runs selected is HTTP 200).
+function seriesState (cfg, shown, loggedStarts, loggedEnds, ownRuns, chains, before) {
+  const out = { closed: true, complete: true, runs: 0, calls: 0, why: '' }
+  const not = (closed, why) => { if (closed === false) out.closed = false; out.complete = false; if (!out.why) out.why = why }
+  for (const b of cfg.bundles) {
+    const pair = pairOf(b.bundle_sha256, b.selection)
+    for (const p of cfg.providers) {
+      const runs = [...shown.entries()].filter(([, r]) => samePlan(r, pair, p.provider)).map(([h, r]) => [loggedStarts.get(h), r]).sort((x, y) => x[0] - y[0])
+      out.runs += runs.length
+      if (!runs.length) { not(false, `provider ${p.provider} never started its ${b.role} plan`); continue }
+      if (runs.some(([i]) => i >= before)) not(false, `provider ${p.provider} started its ${b.role} plan after the next series' plans were logged`)
+      const ends = runs.map(([, r]) => chainOf(r, ownRuns, chains, new Set(loggedEnds.keys())))
+      const last = ends[ends.length - 1]
+      if (!last || loggedEnds.get(recordHash(last[last.length - 1])) >= before) { not(false, `the last run of provider ${p.provider} on its ${b.role} plan has no end in the log before the next series' plans`); continue }
+      if (ends.some((ch) => !ch)) { not(true, `a run of provider ${p.provider} on its ${b.role} plan never ended: what it was answered cannot be shown`); continue }
+      const calls = ends.flatMap((ch) => ch.filter((r) => r.kind === 'call'))
+      out.calls += calls.length
+      const got = new Map()
+      for (const c of calls) {
+        let body = null
+        try { body = bodyJson(requestText(c.body.request)) } catch {}
+        const user = isObj(body) && Object.prototype.hasOwnProperty.call(b.user_texts, c.body.question_id) ? b.user_texts[c.body.question_id] : undefined
+        if (!isObj(body) || !p.models[b.role].includes(body.model) || user === undefined || ctext(body) !== ctext(expectedBody(p.shape, p.fixed, body.model, b.system_text, user))) { not(true, `a call of provider ${p.provider} on its ${b.role} plan is not the body its run config fixes`); break }
+        const k = c.body.question_id + '\n' + body.model
+        if (c.body.sent === true && c.body.error === null && !got.has(k)) got.set(k, isObj(c.body.response) ? c.body.response.status : null)
+      }
+      if (b.role === 'trial') continue
+      for (const [, r] of runs) {
+        for (const q of r.body.selected || []) {
+          for (const m of p.models[b.role]) {
+            const k = q + '\n' + m
+            if (!got.has(k)) not(true, `model ${m} of provider ${p.provider} has no answer to question ${q} of its ${b.role} plan`)
+            else if (got.get(k) !== 200) not(true, `the answer that counts of model ${m} of provider ${p.provider} to question ${q} of its ${b.role} plan is HTTP ${got.get(k)}`)
+          }
+        }
+      }
+    }
+  }
+  return out
+}
+// For the operator's tools, before plans are logged and before a run: the series of the log seen from index `before`
+// (the size of the log when new plans are to be logged, or the index of the run config's first plan). `pl` is
+// {entries, configs, plans, starts, runs} as a plan log carries them. Returns {problems, series}: every plan entry
+// before `before` has to be of a config given, every start entry has to be shown, every series has to be closed, and
+// the newest complete; otherwise plans logged at `before` cannot count (check plan_logged).
+export function seriesOfLog (pl, before) {
+  const entries = Array.isArray(pl.entries) ? pl.entries : []
+  const problems = []
+  const configs = new Map()
+  for (const c of (Array.isArray(pl.configs) ? pl.configs : [])) {
+    const why = configProblem(c)
+    if (why) problems.push('a run config given: ' + why)
+    else configs.set(NOTE_PREFIX + hex(sha256(canonical(c))), { config: c, plans: [] })
+  }
+  const objs = new Map()
+  for (const x of (Array.isArray(pl.plans) ? pl.plans : [])) { try { objs.set(hex(sha256(canonical(x))), x) } catch {} }
+  const loggedStarts = new Map(); const loggedEnds = new Map()
+  entries.forEach((e, i) => {
+    if (!isObj(e) || e.kind !== 'enclave-fetch') return
+    const m = e.phase === 'start' ? loggedStarts : e.phase === 'end' ? loggedEnds : null
+    if (m && !m.has(e.record_sha256)) m.set(e.record_sha256, i)
+  })
+  const shown = new Map()
+  const chains = Array.isArray(pl.runs) ? pl.runs.filter((ch) => Array.isArray(ch) && ch.length && isObj(ch[0])) : []
+  for (const r of (Array.isArray(pl.starts) ? pl.starts : []).concat(chains.map((ch) => ch[0]))) { try { const h = recordHash(r); if (loggedStarts.has(h)) shown.set(h, r) } catch {} }
+  for (const [h, i] of loggedStarts) if (i < before && !shown.has(h)) problems.push(`the run start at index ${i} is not given (settings earlier_starts or earlier_runs)`)
+  entries.slice(0, before).forEach((e, i) => {
+    if (!isObj(e) || e.kind !== 'question-plan') return
+    const po = objs.get(e.plan_sha256)
+    const S = isObj(po) ? configs.get(po.note) : undefined
+    if (!S) problems.push(`the plan at index ${i} is not a plan of a run config given (settings earlier_configs and earlier_plans)`)
+    else S.plans.push(i)
+  })
+  const series = [...configs.entries()].filter(([, S]) => S.plans.length).sort((x, y) => Math.max(...x[1].plans) - Math.max(...y[1].plans)).map(([n, S]) => {
+    const st = seriesState(S.config, shown, loggedStarts, loggedEnds, [], chains, before)
+    return { run_config: n.slice(NOTE_PREFIX.length), plans: S.plans, closed: st.closed, complete: st.complete, runs: st.runs, calls: st.calls, why: st.why }
+  })
+  for (const x of series) if (!x.closed) problems.push(`the series ${x.run_config.slice(0, 16)} is not closed: ${x.why}`)
+  if (series.length && series[series.length - 1].closed && !series[series.length - 1].complete) problems.push(`the newest series ${series[series.length - 1].run_config.slice(0, 16)} is closed but not complete (${series[series.length - 1].why}): a complete series has to come before one that counts`)
+  return { problems, series }
 }
 // The records of an earlier run from its run_start to a run_end that is in the log, linked record to record by their
 // hashes (so the logged end fixes every record between), or null.
@@ -584,8 +706,10 @@ async function checkBundleInner (bundle, policy, state) {
     if (st[0] !== 'pass') add('plan_logged', 'fail', 'not checked: the selection does not hold')
     else {
       const extra = isObj(bundle.plan_log) && Array.isArray(bundle.plan_log.starts) ? bundle.plan_log.starts.filter(isObj) : []
-      const [s2, d2, plans, c2] = await checkPlanLog(bundle, run, runs.map((x) => x.start).concat(extra), policy)
+      const [s2, d2, plans, c2, prior] = await checkPlanLog(bundle, run, runs.map((x) => x.start).concat(extra), policy, runs)
       facts.plans = plans
+      facts.earlier_series = prior
+      facts.earlier_series_closed_incomplete = prior.filter((x) => x.closed && !x.complete).length
       ctx = c2
       add('plan_logged', s2, d2)
     }

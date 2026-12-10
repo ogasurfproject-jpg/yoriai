@@ -45,16 +45,23 @@ exactly as there), with `selection` filled in as below. Its `bundle_sha256` goes
 - Why this order: a stamp is free and nobody sees it until it is published, so stamping first would let YORIAI stamp
   many bundles with other heights or other `k`, and log only the one whose questions it likes once the blocks are
   known. A plan cosigned in the log before the block is public in the one log every reader sees.
-- A plan cosigned in time cannot be withdrawn. Every later run whose block is not before its `H` fails while it is in
-  the log, unless it belongs to the same run config (check **plan_logged**): starting it with no call is not enough,
-  because that would let YORIAI log several plans and keep the one it likes. A plan is void only when the log shows it
-  was logged too late to be used: a cosigned checkpoint without it, from less than two hours and ten minutes before
-  its block. Such a plan is started, opened and ended with no call on the day of the run (the operator's run settings
-  list it), and a new plan with a new `H` is made.
-- So a plan that was logged in time but whose checkpoint was cosigned late (the witnesses stopped for hours), or whose
-  stamp's block `A` is not below `H`, cannot count and cannot be made void either: no later run of this log can then
-  be shown whole. The operator's script logs a plan only while the log's witnesses are cosigning, and `H` leaves
-  about four hours for the cosignature and the stamp.
+- A plan cosigned in time cannot be withdrawn; its series is closed by running it. A later run whose block is not
+  before its `H` fails while the plan is in the log, unless the plan belongs to the same run config, was logged too
+  late to be used (a cosigned checkpoint without it, from less than two hours and ten minutes before its block), or
+  belongs to an earlier series that was closed before the later run config's first plan (check **plan_logged**,
+  earlier series). Closed means every provider of its run config started every bundle of it and its last run of each
+  ended in the log. Starting a plan with no call closes it but does not make it complete, so the series right after
+  it fails; one complete series in between restores the log. This keeps YORIAI from logging several plans and
+  keeping the one it likes, and from closing a series it dislikes with no calls and drawing again.
+- So the plans of this run are logged only after every run of any earlier series in the log has ended, and the
+  series before them has to be complete. A plan that was logged in time but whose checkpoint was cosigned late (the
+  witnesses stopped for hours), or whose stamp's block `A` is not below `H`, cannot count; it is still run to the end
+  with every answer and closed, and then it does not block the next plan. A provider that dropped out (calls never
+  sent, or failed without an answer) runs the same plan again until it has every answer; an answer with an HTTP
+  status other than 200 counts as given and is not replaced, and a trial's answers are not counted. A run lost with its VM (no end) is run again on a new boot to the end: that
+  closes the series, but its answers cannot all be shown, so one complete series has to come before the next one
+  counts. The operator's script logs a plan only while the log's witnesses are cosigning, and `H` leaves about four
+  hours for the cosignature and the stamp.
 - What a miner can do: the block hash at `H` is chosen by whoever mines it. A miner who wanted other questions could
   throw away blocks it found and keep mining, at the cost of the reward of each block thrown away (3.125 bitcoin plus
   fees in December 2026). Each discarded block gives one more draw of 20 out of 60; nothing else is in reach. The run
@@ -105,6 +112,11 @@ plans (check **series**).
   both. The first answer that came is the one counted, whatever its HTTP status: an answer with another status than
   200 is a missing vote, and the report counts those.
 - No run is discarded for its results. The plan in the log lets a reader count every run of this plan.
+- A redo also closes the series (section 2, check **plan_logged**, earlier series). The series is complete when the
+  answer that counts of every judge to every item of the real plan is HTTP 200; a redo after a run that ended without
+  some answers fills them, and then the next series may count. A redo after a run with no end closes the series but
+  cannot make it complete, and neither can a redo after an answer with another status than 200: the next series then
+  counts only after a complete series between them. A trial's answers are not counted for this.
 - No call is made before a checkpoint cosigned by a pinned witness includes the run's start (LOG.md section 11). While
   no witness cosigns the log (before the witness network lists it), a run stops there: its start stays in the log
   without an end, no provider is called, and no other run is started until the log is witnessed. There is no way

@@ -158,11 +158,15 @@ def _same_plan(record, pair, provider=None):
     return is_obj(p) and _pair(p.get('bundle_sha256'), p.get('selection')) == pair and (provider is None or p.get('provider') == provider)
 
 
-def check_plan_log(bundle, run, starts, policy):
+def check_plan_log(bundle, run, starts, policy, own_runs=()):
     """plan_logged: the plan the run follows was in the log, under a checkpoint a pinned witness cosigned PLAN_BEFORE
-    seconds or more before the selection block's time; its note names the run config the plan log carries; and every
-    plan in the log before the run's start whose selection block is not after this run's either belongs to that run
-    config or is shown to have been logged too late to be used. Returns (status, detail, plans, context)."""
+    seconds or more before the selection block's time; its note names the run config the plan log carries; every run
+    started in the log is shown; and every plan in the log before the run's start whose selection block is not after
+    this run's belongs to that run config, or is shown to have been logged too late to be used, or belongs to an earlier
+    series (a run config the plan log carries) that was closed before this run config's first plan entry: every provider
+    of it started every bundle of it, the last run of each ended, and nothing of it started later. The newest such series
+    must be complete: every run of it ended, every call is its config's body, and the answer that counts (the first) of
+    every model to every selected question of every bundle but the trial is HTTP 200. Returns (status, detail, plans, context, earlier series)."""
     pl = bundle.get('plan_log')
     rp = run['start']['body']['plan']
     sb = run['start']['body']['selection_block']
@@ -170,31 +174,31 @@ def check_plan_log(bundle, run, starts, policy):
     keys = lg.get('plan_keys') or []
     need = lg.get('min_cosigners') or 1
     if not is_obj(pl):
-        return 'fail', 'the bundle carries no plan log: nothing shows the plan was public before its selection block', [], None
+        return 'fail', 'the bundle carries no plan log: nothing shows the plan was public before its selection block', [], None, []
     plan, sig, entries, notes = pl.get('plan'), pl.get('sig'), pl.get('entries'), pl.get('checkpoints')
     if not (is_obj(plan) and plan.get('format') == PLAN_FORMAT and set(plan) <= {'format', 'bundle_sha256', 'selection', 'note'}
             and is_obj(plan.get('selection')) and is_obj(sig)):
-        return 'fail', 'the plan log holds no %s plan with its signature' % PLAN_FORMAT, [], None
+        return 'fail', 'the plan log holds no %s plan with its signature' % PLAN_FORMAT, [], None, []
     if plan.get('bundle_sha256') != rp.get('bundle_sha256') or canonical_text(plan['selection']) != canonical_text(rp.get('selection')):
-        return 'fail', 'the logged plan is not the plan the run started with', [], None
+        return 'fail', 'the logged plan is not the plan the run started with', [], None, []
     if sig.get('public_key') not in keys:
-        return 'fail', 'the plan is not signed by a pinned plan key', [], None
+        return 'fail', 'the plan is not signed by a pinned plan key', [], None, []
     ok, why = YL.check_sig(plan, sig)
     if not ok:
-        return 'fail', "the plan's signature: " + why, [], None
+        return 'fail', "the plan's signature: " + why, [], None, []
     if not (isinstance(entries, list) and entries and all(is_obj(e) for e in entries) and isinstance(notes, list) and notes):
-        return 'fail', 'the plan log carries no entries of the log or no checkpoints', [], None
+        return 'fail', 'the plan log carries no entries of the log or no checkpoints', [], None, []
     leaves = [YL.leaf_hash(e) for e in entries]
     cps = []
     for nt in notes:
         cs = YL.check_checkpoint(nt, lg['vkey'], lg['witnesses'], lg['origin'])
         if not cs['ok']:
-            return 'fail', 'a checkpoint of the plan log: ' + cs['why'], [], None
+            return 'fail', 'a checkpoint of the plan log: ' + cs['why'], [], None, []
         if not (1 <= cs['size'] <= len(entries)) or YL.mth(leaves[:cs['size']]) != cs['root']:
-            return 'fail', 'the entries of the plan log are not the log of the checkpoint of size %d' % cs['size'], [], None
+            return 'fail', 'the entries of the plan log are not the log of the checkpoint of size %d' % cs['size'], [], None, []
         cps.append(cs)
     if max(c['size'] for c in cps) != len(entries):
-        return 'fail', 'no checkpoint covers all %d entries of the plan log' % len(entries), [], None
+        return 'fail', 'no checkpoint covers all %d entries of the plan log' % len(entries), [], None, []
     entry = {'log': 'yoriai-log-v1', 'kind': 'question-plan', 'plan_sha256': hexsha(YL.canonical(plan)),
              'bundle_sha256': plan['bundle_sha256'], 'selection': plan['selection'], 'signer': sig.get('kid')}
     canon = [YL.canonical(e) for e in entries]
@@ -202,9 +206,9 @@ def check_plan_log(bundle, run, starts, policy):
         p = canon.index(YL.canonical(entry))
         s_ix = canon.index(YL.canonical(log_entry('start', run['start'])))
     except ValueError:
-        return 'fail', 'the plan entry or the run\'s start entry is not in the plan log', [], None
+        return 'fail', 'the plan entry or the run\'s start entry is not in the plan log', [], None, []
     if s_ix < p:
-        return 'fail', 'the run started before its plan was in the log', [], None
+        return 'fail', 'the run started before its plan was in the log', [], None, []
     t_h = block_time(sb)
     best = None
     for c in cps:
@@ -214,24 +218,24 @@ def check_plan_log(bundle, run, starts, policy):
                 best = (c, early[0])
     if best is None:
         return 'fail', 'no checkpoint holding the plan (index %d) was cosigned %d s or more before block %d (time %d): it may have been chosen after the block' % (
-            p, PLAN_BEFORE, sb['height'], t_h), [], None
+            p, PLAN_BEFORE, sb['height'], t_h), [], None, []
     # the run config the plan's note names: the calls are fixed with the questions, before the block
     cfg = pl.get('config')
     why = config_problem(cfg)
     if why:
-        return 'fail', 'the run config of the plan log: ' + why, [], None
+        return 'fail', 'the run config of the plan log: ' + why, [], None, []
     note = NOTE_PREFIX + hexsha(YL.canonical(cfg))
     if plan.get('note') != note:
-        return 'fail', "the plan's note does not name the run config of the plan log (%s...): the calls were not fixed with the questions" % note[:42], [], None
+        return 'fail', "the plan's note does not name the run config of the plan log (%s...): the calls were not fixed with the questions" % note[:42], [], None, []
     by_pair = {_pair(b['bundle_sha256'], b['selection']): b for b in cfg['bundles']}
     mine = by_pair.get(_pair(plan['bundle_sha256'], plan['selection']))
     if mine is None:
-        return 'fail', 'the run config does not name the bundle and selection of the plan', [], None
+        return 'fail', 'the run config does not name the bundle and selection of the plan', [], None, []
     prov = next((x for x in cfg['providers'] if x['provider'] == rp.get('provider')), None)
     if prov is None:
-        return 'fail', "the run config does not name the run's provider %s" % rp.get('provider'), [], None
+        return 'fail', "the run config does not name the run's provider %s" % rp.get('provider'), [], None, []
     if sorted(mine['user_texts']) != sorted(q['id'] for q in bundle['questions']['questions']):
-        return 'fail', "the run config's user texts are not one for each question of the bundle", [], None
+        return 'fail', "the run config's user texts are not one for each question of the bundle", [], None, []
     # every plan due by this run's block: of this run config, or shown to have been logged too late to be used
     objs = {}
     for x in [y for y in (pl.get('plans') if isinstance(pl.get('plans'), list) else []) if is_obj(y)] + [plan]:
@@ -249,14 +253,46 @@ def check_plan_log(bundle, run, starts, policy):
         if e.get('kind') == 'enclave-fetch' and e.get('phase') == 'start' and e.get('record_sha256') not in logged_starts:
             logged_starts[e.get('record_sha256')] = i
     shown = {h: r for h, r in started.items() if h in logged_starts}
-    plans, seen = [], set()
+    # every run started in the log is shown: an unshown one could be an earlier series' run made later
+    chains = [ch for ch in (pl.get('runs') if isinstance(pl.get('runs'), list) else []) if isinstance(ch, list) and ch and is_obj(ch[0])]
+    for ch in chains:
+        try:
+            h_ = record_hash(ch[0])
+        except Exception:  # noqa: BLE001 - an unreadable record starts nothing
+            continue
+        if h_ in logged_starts and h_ not in started:
+            started[h_] = ch[0]
+            shown[h_] = ch[0]
+    for h_, i in logged_starts.items():
+        if h_ not in shown:
+            return 'fail', 'the log holds a run start at index %d whose record the plan log does not show: an earlier series may have been left open' % i, [], None, []
+    # the earlier run configs the plan log carries, by the note that names them
+    prior = {}
+    for c_ in (pl.get('configs') if isinstance(pl.get('configs'), list) else []):
+        why = config_problem(c_)
+        if why:
+            return 'fail', 'an earlier run config of the plan log: ' + why, [], None, []
+        prior[NOTE_PREFIX + hexsha(YL.canonical(c_))] = {'config': c_, 'plans': []}
+    logged_ends = {}
+    for i, e in enumerate(entries):
+        if e.get('kind') == 'enclave-fetch' and e.get('phase') == 'end' and e.get('record_sha256') not in logged_ends:
+            logged_ends[e.get('record_sha256')] = i
+
+    def mine_of(e):
+        if e.get('kind') != 'question-plan' or not is_obj(e.get('selection')):
+            return False
+        pair = _pair(e.get('bundle_sha256'), e['selection'])
+        po = objs.get(e.get('plan_sha256'))
+        return is_obj(po) and po.get('note') == note and pair in by_pair and _pair(po.get('bundle_sha256'), po.get('selection')) == pair
+    first_mine = next((i for i, e in enumerate(entries[:s_ix]) if mine_of(e)), s_ix)
+    plans, seen, series = [], set(), []
     for i, e in enumerate(entries[:s_ix]):
         if e.get('kind') != 'question-plan' or not is_obj(e.get('selection')) or not whole(e['selection'].get('height')):
             continue
         h = e['selection']['height']
         pair = _pair(e.get('bundle_sha256'), e['selection'])
         po = objs.get(e.get('plan_sha256'))
-        mine_ = is_obj(po) and po.get('note') == note and pair in by_pair and _pair(po.get('bundle_sha256'), po.get('selection')) == pair
+        mine_ = mine_of(e)
         if mine_:
             seen.add(pair)
         if h > sb['height']:
@@ -277,22 +313,102 @@ def check_plan_log(bundle, run, starts, policy):
                 # the others are left to have done so only when all but need - 1 of the pinned witnesses show it.
                 names = {x['name'] for c in cps if c['size'] <= i for x in c['cosigners'] if x['time'] + PLAN_BEFORE > tq}
                 if len(names) >= len(lg['witnesses']) - need + 1:
-                    late = (min(c['size'] for c in cps if c['size'] <= i), tq, len(names))
+                    late = (None, tq, len(names))
                     break
-            if not late:
+            ser = prior.get(po.get('note')) if is_obj(po) and _pair(po.get('bundle_sha256'), po.get('selection')) == pair else None
+            if late:
+                row['status'] = 'void: %d pinned witness(es) cosigned a tree without it less than %d s before its block' % (late[2], PLAN_BEFORE)
+            elif ser and any(_pair(b_['bundle_sha256'], b_['selection']) == pair for b_ in ser['config']['bundles']) and i < first_mine:
+                row['status'] = 'earlier series ' + po['note'][len(NOTE_PREFIX):][:16]
+                ser['plans'].append(i)
+                if po['note'] not in series:
+                    series.append(po['note'])
+            else:
                 plans.append(row)
-                return 'fail', 'the plan at index %d (selection block %d, k %s) is due by this run\'s block, is not of this run config, and nothing shows it was logged too late to be used: the questions may have been chosen among plans after the blocks' % (
-                    i, h, row['k']), plans, None
-            row['status'] = 'void: %d pinned witness(es) cosigned a tree without it less than %d s before its block' % (late[2], PLAN_BEFORE)
+                return 'fail', 'the plan at index %d (selection block %d, k %s) is due by this run\'s block, is not of this run config, nothing shows it was logged too late to be used, and it is not of an earlier run config the plan log carries logged before this one\'s plans: the questions may have been chosen among plans after the blocks' % (
+                    i, h, row['k']), plans, None, []
         plans.append(row)
     missing = [b['role'] for b in cfg['bundles'] if _pair(b['bundle_sha256'], b['selection']) not in seen]
     if missing:
-        return 'fail', 'the %s bundle of the run config has no plan in the log before this run' % missing[0], plans, None
+        return 'fail', 'the %s bundle of the run config has no plan in the log before this run' % missing[0], plans, None, []
+    # the earlier series, oldest first: each closed before this run config's first plan entry
+    earlier = sorted(series, key=lambda n: max(prior[n]['plans']))
+    facts = []
+    for n in earlier:
+        st = _series_state(prior[n]['config'], shown, logged_starts, logged_ends, own_runs, chains, first_mine)
+        facts.append({'run_config': n[len(NOTE_PREFIX):], 'plans': [{'index': i, 'plan_sha256': entries[i]['plan_sha256'], 'height': entries[i]['selection']['height']} for i in prior[n]['plans']],
+                      'closed': st['closed'], 'complete': st['complete'], 'runs': st['runs'], 'calls': st['calls'], 'why': st['why']})
+        if not st['closed']:
+            return 'fail', "the earlier series %s (plans at index %s) was not closed before this run config's first plan (index %d): %s; two series open at once could be chosen between after their blocks" % (
+                n[len(NOTE_PREFIX):][:16], ', '.join(str(i) for i in prior[n]['plans']), first_mine, st['why']), plans, None, facts
+    if facts and not facts[-1]['complete']:
+        return 'fail', 'the series just before this one (%s) was closed without being complete (%s): a series drawn again after an incomplete one counts only after a complete series between them' % (
+            facts[-1]['run_config'][:16], facts[-1]['why']), plans, None, facts
     c, w = best
     ctx = {'config': cfg, 'mine': mine, 'provider': prov, 'entries': entries, 'logged_starts': logged_starts, 'shown': shown,
            'pair': _pair(plan['bundle_sha256'], plan['selection']), 'start_index': s_ix}
-    return 'pass', 'plan %s in the log at index %d, cosigned by %s at %d, %d s before block %d; run config %s; %d plan(s) due by this block, none outside the run config but void ones' % (
-        entry['plan_sha256'][:16], p, w['name'], w['time'], t_h - w['time'], sb['height'], note[len(NOTE_PREFIX):][:16], len(plans)), plans, ctx
+    return 'pass', 'plan %s in the log at index %d, cosigned by %s at %d, %d s before block %d; run config %s; %d plan(s) due by this block, none outside the run config but void ones and those of %d earlier closed series (%d not complete)' % (
+        entry['plan_sha256'][:16], p, w['name'], w['time'], t_h - w['time'], sb['height'], note[len(NOTE_PREFIX):][:16], len(plans), len(facts), sum(1 for x in facts if not x['complete'])), plans, ctx, facts
+
+
+def _series_state(cfg, shown, logged_starts, logged_ends, own_runs, chains, before):
+    """The state of an earlier series (run config) seen from index `before` of the log: closed (every provider started
+    every bundle of it, the last run of each ended before `before`, nothing of it started at or after `before`) and
+    complete (closed, every run of it ended, every call the body its config fixes, and for every bundle but the trial
+    the answer that counts, the first in log order, of every model to every question its runs selected is HTTP 200)."""
+    out = {'closed': True, 'complete': True, 'runs': 0, 'calls': 0, 'why': ''}
+
+    def no(closed, why):
+        if closed is False:
+            out['closed'] = False
+        out['complete'] = False
+        if not out['why']:
+            out['why'] = why
+    ends_set = set(logged_ends)
+    for b in cfg['bundles']:
+        pair = _pair(b['bundle_sha256'], b['selection'])
+        for p in cfg['providers']:
+            runs = sorted(((logged_starts[h], r) for h, r in shown.items() if _same_plan(r, pair, p['provider'])), key=lambda x: x[0])
+            out['runs'] += len(runs)
+            if not runs:
+                no(False, 'provider %s never started its %s plan' % (p['provider'], b['role']))
+                continue
+            if any(i >= before for i, _ in runs):
+                no(False, "provider %s started its %s plan after the next series' plans were logged" % (p['provider'], b['role']))
+            ends = [_chain_of(r, own_runs, chains, ends_set) for _, r in runs]
+            last = ends[-1]
+            if not last or logged_ends.get(record_hash(last[-1]), before) >= before:
+                no(False, "the last run of provider %s on its %s plan has no end in the log before the next series' plans" % (p['provider'], b['role']))
+                continue
+            if any(ch is None for ch in ends):
+                no(True, 'a run of provider %s on its %s plan never ended: what it was answered cannot be shown' % (p['provider'], b['role']))
+                continue
+            calls = [r for ch in ends for r in ch if r.get('kind') == 'call']
+            out['calls'] += len(calls)
+            got = {}
+            for c in calls:
+                try:
+                    body = body_json(request_text(c['body']['request']))
+                except Exception:  # noqa: BLE001 - an unreadable request is not the fixed body
+                    body = None
+                user = b['user_texts'].get(c['body'].get('question_id')) if is_obj(body) else None
+                if not is_obj(body) or body.get('model') not in p['models'][b['role']] or user is None or YL.canonical(body) != YL.canonical(expected_body(p['shape'], p['fixed'], body['model'], b['system_text'], user)):
+                    no(True, 'a call of provider %s on its %s plan is not the body its run config fixes' % (p['provider'], b['role']))
+                    break
+                rsp = c['body'].get('response')
+                k = (c['body'].get('question_id'), body['model'])
+                if c['body'].get('sent') is True and c['body'].get('error', 'missing') is None and k not in got:
+                    got[k] = rsp.get('status') if is_obj(rsp) else None
+            if b['role'] == 'trial':
+                continue
+            for _, r in runs:
+                for q in r['body'].get('selected') or []:
+                    for m in p['models'][b['role']]:
+                        if (q, m) not in got:
+                            no(True, 'model %s of provider %s has no answer to question %s of its %s plan' % (m, p['provider'], q, b['role']))
+                        elif got[(q, m)] != 200:
+                            no(True, 'the answer that counts of model %s of provider %s to question %s of its %s plan is HTTP %s' % (m, p['provider'], q, b['role'], got[(q, m)]))
+    return out
 
 
 def _chain_of(start, own_runs, chains, logged_ends):
@@ -871,7 +987,9 @@ def _check_bundle(bundle, policy, state):
         add('plan_logged', 'fail', 'not checked: the selection does not hold')
     else:
         extra = (bundle.get('plan_log') or {}).get('starts') if is_obj(bundle.get('plan_log')) else None
-        s_, d, facts['plans'], ctx = check_plan_log(bundle, run, [x['start'] for x in runs] + [r for r in (extra if isinstance(extra, list) else []) if is_obj(r)], policy)
+        s_, d, facts['plans'], ctx, prior = check_plan_log(bundle, run, [x['start'] for x in runs] + [r for r in (extra if isinstance(extra, list) else []) if is_obj(r)], policy, runs)
+        facts['earlier_series'] = prior
+        facts['earlier_series_closed_incomplete'] = sum(1 for x in prior if x['closed'] and not x['complete'])
         add('plan_logged', s_, d)
     if ctx is None:
         add('series', 'fail', 'not checked: plan_logged does not hold')
