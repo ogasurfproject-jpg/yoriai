@@ -30,5 +30,8 @@ LABEL "tee.launch_policy.log_redirect"="debugonly" \
       "org.opencontainers.image.licenses"="Apache-2.0" \
       "yoriai.ct_log_list.sha256"="946ad696a5d62effd5794ac7a3c8ef2f57644ca1412ba9a9128735c35403f4c7" \
       "yoriai.ct_log_list.fetched"="2026-12-09T17:29:34Z"
+# Confidential Space blocks every inbound port of the VM except those the workload image exposes (image version 230600
+# and later), so the port main.mjs listens on is exposed here; vectors/check_enclave_ports.py checks that the two agree.
+EXPOSE 8080/tcp
 WORKDIR /app
 ENTRYPOINT ["node", "/app/enclave/fetch/main.mjs"]
