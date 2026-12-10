@@ -1,0 +1,118 @@
+# Builds one of the enclave images (enclave/fetch or enclave/judge) twice from this commit, on two fresh BuildKit
+# builders, and compares the two OCI archives byte for byte. With push, and only after they match, copies the image
+# unchanged to ghcr.io/<owner>/yoriai-enclave-<image>:<tag> (skopeo --preserve-digests), then reads the registry back,
+# a few times with a pause, until it names the same digest. Anyone can rerun the build at the same commit and compare
+# the digest with the one Google's token names. Started by hand only.
+name: enclave-image
+
+on:
+  workflow_dispatch:
+    inputs:
+      image:
+        description: "Which image"
+        type: choice
+        options: [fetch, judge]
+        required: true
+      tag:
+        description: "Image tag (letters, digits, dot, underscore, dash)"
+        required: true
+        default: "v1"
+      push:
+        description: "Copy to ghcr.io after the two builds match"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: enclave-image-${{ inputs.image }}
+  cancel-in-progress: false
+
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ${{ inputs.image }}
+      TAG: ${{ inputs.tag }}
+      BUILDKIT: moby/buildkit:buildx-stable-1@sha256:0039c1d47e8748b5afea56f4e85f14febaf34452bd99d9552d2daa82262b5cc5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The inputs
+        run: |
+          set -euo pipefail
+          [[ "$IMAGE" == fetch || "$IMAGE" == judge ]] || { echo "not an image of this repository: $IMAGE"; exit 1; }
+          [[ "$TAG" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$ ]] || { echo "not a usable tag: $TAG"; exit 1; }
+          test -f "enclave/$IMAGE/Dockerfile"
+          echo "SOURCE_DATE_EPOCH=$(git log -1 --pretty=%ct)" >> "$GITHUB_ENV"
+      - name: The CT log list baked into the fetch image is the pinned one
+        if: ${{ inputs.image == 'fetch' }}
+        run: |
+          set -euo pipefail
+          echo "946ad696a5d62effd5794ac7a3c8ef2f57644ca1412ba9a9128735c35403f4c7  enclave/ct/log_list.json" | sha256sum -c -
+      - name: Build twice on two fresh builders, compare
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/img"
+          mkdir -p "$out"
+          for n in 1 2; do
+            docker buildx create --name "yoriai-$IMAGE-$n" --driver docker-container --driver-opt "image=$BUILDKIT" >/dev/null
+            docker buildx build --builder "yoriai-$IMAGE-$n" --no-cache --platform linux/amd64 \
+              --provenance=false --sbom=false \
+              --build-arg "SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH" \
+              -f "enclave/$IMAGE/Dockerfile" \
+              --output "type=oci,dest=$out/build-$n.tar,rewrite-timestamp=true" .
+            docker buildx rm "yoriai-$IMAGE-$n" >/dev/null
+          done
+          a="$(sha256sum "$out/build-1.tar" | cut -d' ' -f1)"
+          b="$(sha256sum "$out/build-2.tar" | cut -d' ' -f1)"
+          echo "build 1: $a"
+          echo "build 2: $b"
+          [[ "$a" == "$b" ]] || { echo "the two builds differ: nothing is pushed"; exit 1; }
+          mkdir -p "$out/oci" && tar -xf "$out/build-1.tar" -C "$out/oci"
+          digest="$(python3 -c 'import json,sys; m=json.load(open(sys.argv[1]))["manifests"]; assert len(m) == 1, m; print(m[0]["digest"])' "$out/oci/index.json")"
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "no single manifest digest in index.json"; exit 1; }
+          echo "$digest" > "$out/digest"
+          echo "image digest: $digest"
+      - name: Copy to ghcr.io, unchanged, and read it back
+        if: ${{ inputs.push }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACTOR: ${{ github.actor }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          command -v skopeo >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q skopeo; }
+          out="$RUNNER_TEMP/img"
+          ref="ghcr.io/${OWNER,,}/yoriai-enclave-$IMAGE:$TAG"
+          want="$(cat "$out/digest")"
+          printf '%s' "$GH_TOKEN" | skopeo login ghcr.io -u "$ACTOR" --password-stdin
+          skopeo copy --preserve-digests "oci:$out/oci" "docker://$ref"
+          got=""
+          for i in 1 2 3 4 5 6; do
+            got="sha256:$(skopeo inspect --raw "docker://$ref" | sha256sum | cut -d' ' -f1)" || got=""
+            echo "read back $i: ${got:-no answer}"
+            [[ "$got" == "$want" ]] && break
+            sleep 20
+          done
+          [[ "$got" == "$want" ]] || { echo "the registry has ${got:-nothing}, the build is $want"; exit 1; }
+          echo "PUSHED ghcr.io/${OWNER,,}/yoriai-enclave-$IMAGE@$want"
+      - name: Summary
+        if: always()
+        env:
+          PUSHED: ${{ inputs.push }}
+        run: |
+          {
+            echo "commit: $GITHUB_SHA"
+            echo "image: $IMAGE"
+            echo "tag: $TAG"
+            echo "SOURCE_DATE_EPOCH: ${SOURCE_DATE_EPOCH:-none}"
+            echo "digest: $(cat "$RUNNER_TEMP/img/digest" 2>/dev/null || echo none)"
+            echo "push asked: $PUSHED"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
