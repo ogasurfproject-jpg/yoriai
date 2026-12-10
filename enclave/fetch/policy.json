@@ -1,0 +1,42 @@
+{
+ "audience": "https://yoriai-ai.com/enclave-fetch",
+ "explorers": [
+  "https://mempool.space/api",
+  "https://blockstream.info/api"
+ ],
+ "minScts": 2,
+ "log": {
+  "base": "https://yoriai-ai.com",
+  "origin": "yoriai-ai.com/log",
+  "vkey": "yoriai-ai.com/log+8a8e0406+AexB7KzxgOTGxWx8yf/16o634s6Ose/kDsv6H32w757X",
+  "witnesses": [
+   {
+    "name": "witness.gdbsecurity.com",
+    "vkey": "witness.gdbsecurity.com+a1398f73+BAbIijGonVIk3ikDac+KKlSm1ELHOzcddhjjB6zB4BNf"
+   },
+   {
+    "name": "witness.navigli.sunlight.geomys.org",
+    "vkey": "witness.navigli.sunlight.geomys.org+a3e00fe2+BNy/co4C1Hn1p+INwJrfUlgz7W55dSZReusH/GhUhJ/G"
+   },
+   {
+    "name": "krabbel.ct.ipng.ch",
+    "vkey": "krabbel.ct.ipng.ch+4b10dbd8+BO4sLOtnhktlqMCejDx9C5LDd+/xZxbmBb6BP9ZD2Def"
+   },
+   {
+    "name": "markovianprotocol.com/witness",
+    "vkey": "markovianprotocol.com/witness+41b8827f+BJKLl8rBYM0oUxSaWh9rjTldTprEpYj/SWVIGgacA9XC"
+   },
+   {
+    "name": "witness.stagemole.eu",
+    "vkey": "witness.stagemole.eu+67f7aea0+BEqSG3yu9YrmcM3BHvQYTxwFj3uSWakQepafafpUqklv"
+   },
+   {
+    "name": "staging.witness.transparency.goog/ring-any-bells",
+    "vkey": "staging.witness.transparency.goog/ring-any-bells+2e1a8dc9+BG5JTpLc3FJtwzgh1Uv+Qelz9qeOH2bfWjS1s0s+y4rL"
+   }
+  ],
+  "minCosigners": 1,
+  "pollMs": 60000,
+  "waitMs": 10800000
+ }
+}

@@ -1,0 +1,60 @@
+{
+  "format": "yoriai-attested-judge-policy-v1",
+  "audience": "https://yoriai-ai.com/attested-judge",
+  "explorers": [
+    "https://mempool.space/api",
+    "https://blockstream.info/api"
+  ],
+  "block_refresh_s": 300,
+  "weights_path": "/tmp/weights/model.gguf",
+  "models": [
+    {
+      "name": "ministral-3-8b-instruct-2512-q4_k_m",
+      "url": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF/resolve/0102285ad796bd99af90f58de616092e5630e970/Ministral-3-8B-Instruct-2512-Q4_K_M.gguf",
+      "size": 5198911904,
+      "sha256": "33e7a72cf5e6e2cfc2f2847075acc013d68bba023e35310cef86b5cf8fdca761",
+      "license": "Apache-2.0",
+      "publisher": "mistralai"
+    },
+    {
+      "name": "qwen3-8b-q4_k_m",
+      "url": "https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/Qwen3-8B-Q4_K_M.gguf",
+      "size": 5027783488,
+      "sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+      "license": "Apache-2.0",
+      "publisher": "Qwen"
+    }
+  ],
+  "llama": {
+    "binary": "/app/bin/llama-server",
+    "port": 8091,
+    "commit": "9b4a75c47316f83f3d14ab8ac1189d9f459b7c26",
+    "server": {
+      "threads": 4,
+      "threads_batch": 4,
+      "ctx_size": 4096,
+      "batch_size": 2048,
+      "ubatch_size": 512,
+      "flash_attn": "off"
+    }
+  },
+  "generation": {
+    "request": {
+      "temperature": 0,
+      "top_k": 1,
+      "top_p": 1,
+      "min_p": 0,
+      "seed": 20261210,
+      "samplers": [
+        "top_k",
+        "temperature"
+      ],
+      "cache_prompt": false,
+      "n_probs": 0,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "max_tokens_cap": 512
+  }
+}

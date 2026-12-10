@@ -1,0 +1,81 @@
+# The first whole run of the enclave fetch program: plan (draft)
+
+Status (2026-12-10): a draft. Nothing in it has run. This document is anchored in Bitcoin, and its plan put in the
+measurement log (LOG.md section 12), before the run starts; the version anchored is the one in force, and any change
+after that is a new plan with a new anchor.
+
+What the run is to show: for one measurement, that YORIAI chose neither the questions asked nor the answers reported,
+and that every call of the run is in the record (ENCLAVE_FETCH.md, whole-run proof). It is not a test of the models.
+
+## 1. The question bundle
+
+Two candidates:
+
+| | Published bundle: grounding 60 (`datasets/grounding-60-en/questions.json`) | A new bundle |
+|---|---|---|
+| Ready | yes: 60 items, preregistered, with people's gold and the council's earlier answers | no: to be written, and its gold to be collected |
+| What a reader can compare | the enclave's answers with the 1,440 earlier calls through the attestor, item by item | nothing earlier |
+| Models may have seen it | possible (public since 2026-12) | no, if it stays sealed until the run |
+| Matters for this run | little: the run shows its own integrity, not the models' quality | |
+
+Proposal: the published bundle for this first run. The whole-run proof does not depend on the questions being
+secret, and the comparison with the earlier calls checks the new path against the old one. A new, sealed bundle suits a
+later run that measures the models.
+
+The bundle is the file in the format `yoriai-question-bundle-v1` made from `questions.json` (the item ids and texts
+exactly as there), with `selection` filled in as below. Its `bundle_sha256` goes in the plan.
+
+## 2. The selection block
+
+- `method`: `yoriai-enclave-select-v1`; `k`: 20 of the 60 items.
+- When the bundle is final, it is stamped with OpenTimestamps and its plan is put in the log. Let `A` be the height of
+  the block the stamp is first confirmed in. The selection height is `H = A + 12`: about two hours later, and well past
+  the six confirmations that make the stamp final.
+- `H` is written into the bundle before it is stamped, so the plan fixes it: it is set to the newest height at stamping
+  plus 18, and the plan is valid only if `A + 12 <= H`, which a reader checks from the stamp's block. If the stamp is
+  confirmed later than that, the plan is void, and a new plan with a new `H` is anchored; the void one stays in the log.
+- What a miner can do: the block hash at `H` is chosen by whoever mines it. A miner who wanted other questions could
+  throw away blocks it found and keep mining, at the cost of the reward of each block thrown away (3.125 bitcoin plus
+  fees in December 2026). Each discarded block gives one more draw of 20 out of 60; nothing else is in reach. The run
+  states this limit, and states the miner of block `H` as the block shows it.
+
+## 3. The judges
+
+| Judge | Provider | Path | Key |
+|---|---|---|---|
+| A1 claude-sonnet-5-5, A2 claude-opus-5-5 | Anthropic | enclave fetch | YORIAI's operator's Anthropic key, sealed to the boot |
+| A3 gpt-5.5, A4 gpt-5.4-mini | OpenAI | enclave fetch | the operator's OpenAI key, sealed |
+| A5 gemini-3.1-pro-preview, A6 gemini-3.8-flash | Google | enclave fetch, once the image calls Google | the operator's Google AI key, sealed |
+| A7 grok-4.7, A8 grok-4.6 | xAI | enclave fetch, once the image calls xAI | the operator's xAI key, sealed |
+| one or two open-weights models (ATTESTED_JUDGE.md: Ministral 3 8B first, Qwen3 8B next) | none | attested judge | none |
+
+The eight are the panel of grounding 60. Today's image of the enclave fetch program calls Anthropic and OpenAI only.
+If Google and xAI are not added before the run, the run asks the four models it can, and says so; it does not ask the
+other four some other way and mix them in.
+
+Every judge is asked every selected item once, with the instructions and labels of grounding 60, at temperature 0.
+
+## 4. Redo rules
+
+- A run that stops before its end (the machine stops, the provider refuses, the operator stops it) stays in the log as
+  a start without an end, and in the report. It is not hidden or replaced.
+- After such a stop, a new run starts with the same plan and the same selection (the block `H` is fixed). The report
+  lists every run under the plan, in the order of their starts.
+- Inside a run, a call that failed may be asked again; it is recorded with the next call number, and the report shows
+  both. The first answer that came is the one counted.
+- No run is discarded for its results. The plan in the log lets a reader count every run of this plan.
+
+## 5. The end record
+
+- Each run ends with its `run_end` record put in the log and cosigned (LOG.md sections 11 and 12).
+- The bundles (every record of each boot, the attestations, the question bundle, the end proofs) are published with
+  the report, and checked with `python/yoriai_enclave_fetch.py` and `js/enclave_fetch.js`.
+- The report lists: the plan and its anchor; block `H` and the items it selects; every run under the plan with its start
+  and end entries; for each judge, the answers; the comparison with the earlier calls of grounding 60; what was left
+  out and why.
+
+## 6. What it costs and who runs it
+
+One Confidential VM (c3-standard-4 or c3-standard-8, Intel TDX) for the hours of the run, deleted at the end, and the
+providers' calls: 20 items, 8 judges, one round. The operator's run script states the expected cost first and
+asks before it starts.

@@ -28,6 +28,18 @@ console.log(`javascript select: ${selTotal - selBad.length} of ${selTotal} vecto
 const { run: runConvert } = await import("./check_convert_js.mjs"); // the votes from promptfoo, Inspect AI and DeepEval (yoriai-convert-v1)
 const [conTotal, conBad] = await runConvert();
 console.log(`javascript convert: ${conTotal - conBad.length} of ${conTotal} vectors match`);
-const failed = bad.length || logBad.length || lwBad.length || witBad.length || selBad.length || conBad.length;
-console.log(failed ? "VECTORS_FAIL " + [...bad.slice(0, 10), ...logBad.slice(0, 10), ...lwBad.slice(0, 10), ...witBad.slice(0, 10), ...selBad.map((k) => "select " + k).slice(0, 10), ...conBad.map((k) => "convert " + k).slice(0, 10)].join(" ") : "VECTORS_PASS");
+const { run: runLogEntries } = await import("./check_log_entries_js.mjs"); // the entries the log takes besides receipts (LOG.md section 12)
+const [leTotal, leBad] = await runLogEntries();
+console.log(`javascript log entries: ${leTotal - leBad.length} of ${leTotal} vectors match`);
+const { run: runTdx } = await import("./check_tdx_js.mjs"); // raw TDX evidence checked against Intel's root (WITNESS.md section 13)
+const [tdxTotal, tdxBad] = await runTdx();
+console.log(`javascript tdx: ${tdxTotal - tdxBad.length} of ${tdxTotal} vectors match`);
+const { run: runEnclaveFetch } = await import("./check_enclave_fetch_js.mjs"); // calls made by an enclave (yoriai-enclave-fetch-v1)
+const [efTotal, efBad] = await runEnclaveFetch();
+console.log(`javascript enclave fetch: ${efTotal - efBad.length} of ${efTotal} vectors match`);
+const { run: runAttestedJudge } = await import("./check_attested_judge_js.mjs"); // a judge with attested weights (yoriai-attested-judge-v1)
+const [ajTotal, ajBad] = await runAttestedJudge();
+console.log(`javascript attested judge: ${ajTotal - ajBad.length} of ${ajTotal} vectors match`);
+const failed = bad.length || logBad.length || lwBad.length || witBad.length || selBad.length || conBad.length || leBad.length || tdxBad.length || efBad.length || ajBad.length;
+console.log(failed ? "VECTORS_FAIL " + [...bad.slice(0, 10), ...logBad.slice(0, 10), ...lwBad.slice(0, 10), ...witBad.slice(0, 10), ...selBad.map((k) => "select " + k).slice(0, 10), ...conBad.map((k) => "convert " + k).slice(0, 10), ...leBad.map((k) => "log entries " + k).slice(0, 10), ...tdxBad.map((k) => "tdx " + k).slice(0, 10), ...efBad.map((k) => "enclave fetch " + k).slice(0, 10), ...ajBad.map((k) => "attested judge " + k).slice(0, 10)].join(" ") : "VECTORS_PASS");
 process.exit(failed ? 1 : 0);

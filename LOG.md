@@ -13,6 +13,8 @@ The entry holds no request and no answer, only salted commitments to them. The t
 
 Two reference implementations follow this document: `python/yoriai_log.py` and `js/log.js`. The file `vectors/log-v1.json` holds 454 checks: canonical bytes, a commitment, the roots of the trees of every size from 0 to 13 with every inclusion and consistency proof in them, the same tree built from stored subtrees as the service keeps it, two signatures, 27 receipts (valid ones and altered ones, five of them with witness records, two of these signed by an attestor in a listed enclave, and nine with a publish commitment) with the verdict of each check, 21 published answers (section 9, valid ones and altered ones, seven of them with a publish commitment) with the verdict of each check, and OpenTimestamps proofs: two real ones from `anchors/`, the calendars' answers joined into one proof, and a proof completed with a calendar's answer. An implementation conforms when it gives the same bytes, hashes and verdicts for all of them. `vectors/check_python.py` and `vectors/check_js.mjs` run them.
 
+Addition of 2026-12-10, in force from version 0.26.0 of the service (not deployed yet): section 12, entries the log takes besides receipts (the start and end of an enclave's run, and a question bundle's plan), in the same tree, so the witnesses' checkpoints cover them. No receipt, head, proof or vector changes.
+
 Revision of 2026-12-10, in force from version 0.25.0 of the service: the log also signs its heads as C2SP checkpoints, with the same key, and asks witnesses of the witness network to cosign them (section 11). A receipt kept with a cosigned checkpoint gains check 12, **witnessed**. `vectors/log-witness-v1.json` holds 37 more checks, made with test keys only. Every earlier vector is unchanged.
 
 Revision of 2026-12-09: receipt check 10 also reads the enclaves listed in the attestors file (WITNESS.md section 13), as the service does from version 0.24.0. A report on records that carry no attestation does not change. Earlier versions of the service read no enclaves, so a receipt one of them gave for a record that only a listed enclave admits fails this check where that enclave is pinned. Every earlier vector is unchanged; the 2 new ones follow them.
@@ -199,3 +201,23 @@ A signature line whose name or key id is not a pinned witness's is ignored, as s
 - The time of a cosignature is the witness's clock. It says the witness had seen the checkpoint by then; Bitcoin (section 7) remains the bound that does not rest on any clock.
 - One cosignature is enough for **witnessed**; the checker says how many there are, and a person may ask for more.
 - It does not show that the entries are true, or anything about a measurement beyond sections 5 to 10.
+
+## 12. Entries besides receipts
+
+From version 0.26.0 (not deployed yet), the log also takes two kinds of entry that are not measurements. They go into the same tree as the receipts, so a checkpoint the witnesses cosign (section 11) covers them, and a reader can show that a run's start was in the log, cosigned by a third party, before the run's first call. Each has a member `kind`, which no receipt's entry has; the leaf hash is that of section 2, SHA-256(0x00 ‖ canonical(entry)). `vectors/log-entries-v1.json` holds one entry of each kind with its canonical bytes and leaf hash.
+
+**enclave-fetch**: `{"log": "yoriai-log-v1", "kind": "enclave-fetch", "phase": "start" or "end", "boot", "seq", "record_sha256"}`, the start or the end of a run of the enclave fetch program (ENCLAVE_FETCH.md, section 4). `POST /log/enclave` takes `{entry, boot, record, attestation}`: the entry, the program's boot record, the `run_start` or `run_end` record the entry names, and the boot's attestation (Google's token, and the raw TDX evidence when the boot record names it). The service appends the entry only when:
+
+1. the boot record is the boot's first record, its id is the hash of its keyset, and the record is a later record of that boot of the kind the phase names;
+2. the entry is the one the record gives;
+3. both records are signed by the boot's signing key;
+4. the token is the one the boot record names, and it places the boot's keyset in an image of a program listed in `enclave/programs.json` (the checks of ENCLAVE_FETCH.md section 6, attestation: Google's root, the audience, the keyset's nonce, Confidential Space, debugging disabled since boot, the hardware, the stable image, the image digest);
+5. when the boot record names raw evidence, the evidence is the one it names and holds for that token against Intel's root (`witness/intel_sgx_root_ca.der`; WITNESS.md section 13), with Intel's collateral read from Intel's public service at that time.
+
+**question-plan**: `{"log": "yoriai-log-v1", "kind": "question-plan", "plan_sha256", "bundle_sha256", "selection", "signer"}`. `POST /log/plan` takes `{plan, sig}`, a plan `{"format": "yoriai-question-plan-v1", "bundle_sha256", "selection": {"method", "height", "k"}, "note"?}` and a signature of LOG.md's form over its canonical bytes by a key listed in `log/plan_keys.json`. A plan in the log before the run shows which question bundle and which selection a series of runs was fixed to, so a measurer cannot anchor several bundles and run only the one that suits it without the others showing.
+
+The same entry sent again answers with the index it already has. Entries of these two kinds count against their own limit, 200 a UTC day, not against the receipts'. `GET /log/inclusion?index=<i>&size=<size>` answers as `GET /log/proof/<i>?size=<size>`. `GET /log/entry/<i>` shows any entry. An entry of these kinds is not a measurement and is never published (section 9).
+
+While `enclave/programs.json` and `log/plan_keys.json` are empty, the service takes neither kind: no image of the enclave program has been built and no plan key made yet.
+
+What it rests on, beyond sections 10 and 11: that the service checks what it says before appending, which anyone can check again afterwards from the bundle (ENCLAVE_FETCH.md section 6); and Google's attestation service, Intel's root and the listed images, as in WITNESS.md sections 13 and 14. An entry shows that its record existed when the entry was appended; it says nothing about the run's other records, which the bundle carries.

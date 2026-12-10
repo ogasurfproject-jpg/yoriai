@@ -1,0 +1,366 @@
+// SPDX-License-Identifier: Apache-2.0
+// YORIAI enclave fetch (draft, yoriai-enclave-fetch-v1): the checker of the records an enclave signs when it calls a
+// model provider itself. No dependencies beyond the public repo's js/ (log.js, enclave.js) and the raw TDX evidence
+// checker (yoriai_tdx.js, WITNESS.md section 13). Python twin: python/yoriai_enclave_fetch.py; both give the same checks, in
+// the same order, with the same statuses. Written new for YORIAI (Yakumo Co., Ltd.).
+import { canonical, checkCheckpoint, checkSig, leafHash, otsParseFile, otsWalk, verifyInclusion } from './log.js'
+import { summary, verifyToken } from './enclave.js'
+import { verifyEvidenceForToken } from './yoriai_tdx.js'
+import { b64, checkHeader, checkScts, eq, hex, hostMatches, logIndex, MAX_TARGET, parseCert, sha256, unb64, unhex, verifyWithSpki } from './x509ct.js'
+
+export const FORMAT = 'yoriai-enclave-fetch-v1'
+export const BUNDLE_FORMAT = 'yoriai-enclave-fetch-bundle-v1'
+export const QUESTIONS_FORMAT = 'yoriai-question-bundle-v1'
+export const SELECT_METHOD = 'yoriai-enclave-select-v1'
+export const NONCE_PREFIX = 'yoriai_keyset:'
+export const KEM_SUITE = 'X25519-HKDF-SHA256-ChaCha20Poly1305'
+export const ZERO = '0'.repeat(64)
+export const SLACK = 7200 // seconds: Bitcoin lets a block's time run up to two hours ahead
+const enc = new TextEncoder()
+const HASH = /^[0-9a-f]{64}$/
+const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x)
+const KINDS = ['boot', 'run_start', 'run_open', 'call', 'run_end']
+export const SECRET_HEADERS = ['authorization', 'x-api-key', 'x-goog-api-key', 'cookie', 'proxy-authorization', 'api-key']
+// Strings shaped like a provider's API key. A record MUST NOT hold one anywhere.
+export const KEY_PATTERNS = [/sk-ant-[A-Za-z0-9_-]{16,}/, /sk-(?:proj-)?[A-Za-z0-9_-]{20,}/, /AIza[0-9A-Za-z_-]{30,}/, /xai-[A-Za-z0-9]{20,}/, /Bearer\s+[A-Za-z0-9._~+/=-]{16,}/i]
+
+export const recordHash = (r) => hex(sha256(canonical(r)))
+export const keysetHash = (ks) => hex(sha256(canonical(ks)))
+export const withoutSig = (r) => Object.fromEntries(Object.entries(r).filter(([k]) => k !== 'sig'))
+export const logEntry = (phase, record) => ({ log: 'yoriai-log-v1', kind: 'enclave-fetch', phase, boot: record.boot, seq: record.seq, record_sha256: recordHash(record) })
+export function selectQuestions (ids, blockHash, k) {
+  const scored = ids.map((id) => [hex(sha256(enc.encode(SELECT_METHOD + '\n' + blockHash + '\n' + id))), id])
+  scored.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0))
+  return scored.slice(0, k).map((x) => x[1])
+}
+// every string inside a JSON value
+function strings (v, out = []) {
+  if (typeof v === 'string') out.push(v)
+  else if (Array.isArray(v)) v.forEach((x) => strings(x, out))
+  else if (isObj(v)) Object.entries(v).forEach(([k, x]) => { out.push(k); strings(x, out) })
+  return out
+}
+const utf8 = (b) => new TextDecoder('utf-8', { fatal: true }).decode(b)
+export function requestText (req) { return utf8(unb64(req.body_b64)) }
+// A request asks a question when one string of its JSON body holds the question's text.
+export function asksQuestion (bodyText, text) { try { return typeof text === 'string' && text.length > 0 && strings(JSON.parse(bodyText)).some((x) => x.includes(text)) } catch { return false } }
+
+function blockOk (b) { return isObj(b) && Number.isSafeInteger(b.height) && b.height >= 0 && HASH.test(b.hash || '') && typeof b.header === 'string' }
+const headerCheck = (b, maxTarget) => checkHeader(b, maxTarget)
+const canonicalText = (v) => { try { return hex(canonical(v)) } catch { return null } }
+const qOkOf = (qb) => isObj(qb) && qb.format === QUESTIONS_FORMAT && Array.isArray(qb.questions) && qb.questions.every((q) => isObj(q) && typeof q.id === 'string' && typeof q.text === 'string' && q.text.length > 0) && new Set(qb.questions.map((q) => q.id)).size === qb.questions.length
+function tokenPayload (t) {
+  try { const p = t.split('.')[1]; return JSON.parse(utf8(unb64(p.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - p.length % 4) % 4)))) } catch { return null }
+}
+
+// policy: { enclave: {root_pem, image_digests, hardware, audience}, intel: {root_der_b64, collateral} | null,
+//   evidence_required, providers: {name: {host, path, key_header}}, ct: {log_list, min_scts}, log: {origin, vkey,
+//   witnesses, min_cosigners}, max_target (BigInt, default MAX_TARGET) }
+export async function checkBundle (bundle, policy) {
+  const state = { checks: [], facts: {} }
+  try { return await checkBundleInner(bundle, policy, state) } catch (e) {
+    state.checks.push(['malformed', 'fail', 'the bundle cannot be read here: ' + String(e.message || e).slice(0, 120)])
+    return { verdict: 'FAILED', checks: state.checks, facts: state.facts }
+  }
+}
+async function checkBundleInner (bundle, policy, state) {
+  const checks = state.checks
+  const facts = state.facts
+  const add = (name, status, detail) => checks.push([name, status, detail])
+  const done = () => {
+    const recordsOk = checks.filter(([n]) => RECORD_CHECKS.includes(n)).every(([, s]) => s === 'pass' || s === 'skip')
+    const all = checks.every(([, s]) => s === 'pass' || s === 'skip')
+    const pending = !all && checks.every(([, s]) => s !== 'fail')
+    const verdict = all ? 'WHOLE_RUN_VERIFIED' : (recordsOk && pending ? 'WHOLE_RUN_PENDING' : (recordsOk ? 'RECORDS_VERIFIED' : 'FAILED'))
+    return { verdict, checks, facts }
+  }
+  const maxTarget = typeof policy.max_target === 'bigint' ? policy.max_target : MAX_TARGET
+
+  // 1. format
+  const recs = isObj(bundle) && Array.isArray(bundle.records) ? bundle.records : null
+  const fmtErr = []
+  if (!isObj(bundle) || bundle.format !== BUNDLE_FORMAT) fmtErr.push('not a ' + BUNDLE_FORMAT + ' bundle')
+  else if (!recs || !recs.length) fmtErr.push('no records')
+  else {
+    recs.forEach((r, i) => {
+      if (!isObj(r) || r.format !== FORMAT || !HASH.test(r.boot || '') || !Number.isSafeInteger(r.seq) || r.seq < 0 || !HASH.test(r.prev || '') || !KINDS.includes(r.kind) || !isObj(r.body) || !isObj(r.sig)) fmtErr.push(`record ${i} is not a ${FORMAT} record`)
+      else { try { canonical(r) } catch (e) { fmtErr.push(`record ${i} has no canonical bytes`) } }
+    })
+    if (!fmtErr.length && recs[0].kind !== 'boot') fmtErr.push('the first record is not the boot record')
+    if (!fmtErr.length && recs.some((r) => r.boot !== recs[0].boot)) fmtErr.push('records of more than one boot')
+  }
+  if (fmtErr.length) { add('format', 'fail', fmtErr[0]); return done() }
+  add('format', 'pass', `${recs.length} records of boot ${recs[0].boot.slice(0, 16)}`)
+  const boot = recs[0]
+  const ks = boot.body.keyset
+  facts.boot = boot.boot
+
+  // 2. attestation: Google's token names the keyset, under the pinned enclave entry
+  const att = isObj(bundle.attestation) ? bundle.attestation : {}
+  let payload = null
+  {
+    const errs = []
+    if (!isObj(ks) || typeof ks.sign !== 'string' || typeof ks.kem !== 'string' || ks.suite !== FORMAT || ks.kem_suite !== KEM_SUITE) errs.push('the boot record has no keyset')
+    else if (keysetHash(ks) !== boot.boot) errs.push('the boot id is not the hash of the keyset')
+    if (typeof att.gcp !== 'string') errs.push('no token')
+    else {
+      const tokHash = hex(sha256(enc.encode(att.gcp)))
+      if (!isObj(boot.body.attestation) || boot.body.attestation.token_sha256 !== tokHash) errs.push('the token is not the one the boot record names')
+      const tp = tokenPayload(att.gcp)
+      const iat = tp ? tp.iat : null
+      const v = verifyToken(att.gcp, policy.enclave.root_pem, Number.isSafeInteger(iat) ? iat : 0)
+      errs.push(...v.errors)
+      payload = v.payload || null
+      const s = summary(payload || {})
+      const auds = Array.isArray(s.aud) ? s.aud : [s.aud]
+      if (!auds.includes(policy.enclave.audience)) errs.push('wrong_audience')
+      const nonces = Array.isArray(s.eat_nonce) ? s.eat_nonce : (typeof s.eat_nonce === 'string' ? [s.eat_nonce] : [])
+      if (!nonces.includes(NONCE_PREFIX + boot.boot)) errs.push('nonce_does_not_name_the_keyset')
+      if (s.swname !== 'CONFIDENTIAL_SPACE') errs.push('not_confidential_space')
+      if (s.dbgstat !== 'disabled-since-boot') errs.push('debugging_not_disabled')
+      if (!(policy.enclave.hardware || []).includes(s.hwmodel)) errs.push('unknown_hardware')
+      if (!Array.isArray(s.support_attributes) || !s.support_attributes.includes('STABLE')) errs.push('not_the_stable_production_image')
+      if (!(policy.enclave.image_digests || []).includes(s.image_digest)) errs.push('image_not_allowed')
+      facts.token = { iat: s.iat, hwmodel: s.hwmodel, image_digest: s.image_digest }
+    }
+    const uniq = [...new Set(errs)]
+    add('attestation', uniq.length ? 'fail' : 'pass', uniq.length ? uniq.join(', ') : `Google's token names keyset ${boot.boot.slice(0, 16)} in image ${facts.token.image_digest}`)
+  }
+
+  // 3. evidence: the raw TDX quote to Intel's root (WITNESS.md section 13), when present
+  {
+    const named = isObj(boot.body.attestation) ? boot.body.attestation.evidence_sha256 : null
+    if (!isObj(att.evidence)) {
+      if (policy.evidence_required) add('evidence', 'fail', 'no raw evidence, and the policy requires it')
+      else add('evidence', 'skip', 'no raw evidence' + (isObj(boot.body.attestation) && boot.body.attestation.evidence_error ? ' (the launcher said: ' + String(boot.body.attestation.evidence_error).slice(0, 120) + ')' : ''))
+    } else if (named !== hex(sha256(canonical(att.evidence)))) add('evidence', 'fail', 'the evidence is not the one the boot record names')
+    else if (!policy.intel || !payload) add('evidence', 'fail', 'no Intel root in the policy, or no token to bind the evidence to')
+    else {
+      const v = verifyEvidenceForToken(att.evidence, payload, policy.intel.collateral, unb64(policy.intel.root_der_b64), payload.iat)
+      add('evidence', v.ok ? 'pass' : 'fail', v.ok ? `TD quote to Intel's root, TCB ${v.facts.tcb_status}, nonce and image match the token` : v.reasons.join(', '))
+    }
+  }
+
+  // 4. signatures
+  {
+    let bad = null
+    for (const r of recs) {
+      const [ok, why] = isObj(ks) ? await checkSig(withoutSig(r), r.sig, ks.sign) : [false, 'no keyset']
+      if (!ok) { bad = `record ${r.seq}: ${why}`; break }
+    }
+    add('signatures', bad ? 'fail' : 'pass', bad || `${recs.length} records signed by the boot's key`)
+  }
+
+  // 5. sequence and 6. chain
+  {
+    const skip = recs.findIndex((r, i) => r.seq !== i)
+    add('sequence', skip < 0 ? 'pass' : 'fail', skip < 0 ? `seq 0 to ${recs.length - 1}, none missing` : `record ${skip} has seq ${recs[skip].seq}, not ${skip}`)
+    let brk = null
+    if (boot.prev !== ZERO) brk = 'the boot record does not start the chain'
+    for (let i = 1; i < recs.length && !brk; i++) if (recs[i].prev !== recordHash(recs[i - 1])) brk = `record ${i} does not name the hash of record ${i - 1}`
+    add('chain', brk ? 'fail' : 'pass', brk || 'every record names the hash of the one before it')
+  }
+
+  // 7. no key
+  {
+    let leak = null
+    for (const r of recs) {
+      if (r.kind === 'call' && isObj(r.body.request)) {
+        const req = r.body.request
+        for (const h of Array.isArray(req.headers) ? req.headers : []) if (Array.isArray(h) && typeof h[0] === 'string' && SECRET_HEADERS.includes(h[0].toLowerCase())) leak = `record ${r.seq} keeps the header ${h[0]}`
+        let text = ''
+        try { text = requestText(req) } catch { leak = leak || `record ${r.seq}: the request body is not UTF-8 base64` }
+        for (const p of KEY_PATTERNS) if (!leak && p.test(text)) leak = `record ${r.seq}: the request body holds a string shaped like an API key`
+      }
+      for (const s of strings(r)) for (const p of KEY_PATTERNS) if (!leak && p.test(s)) leak = `record ${r.seq} holds a string shaped like an API key`
+      if (leak) break
+    }
+    add('no_key', leak ? 'fail' : 'pass', leak || 'no key header and nothing shaped like a key in any record')
+  }
+
+  // 8. blocks: real headers, heights never going back, times not before what the record could know
+    {
+    let prob = null
+    let last = -1; let floor = Number.isSafeInteger(facts.token && facts.token.iat) ? facts.token.iat : 0
+    for (const r of recs) {
+      const b = r.body.block
+      if (!blockOk(b)) { prob = `record ${r.seq} names no block`; break }
+      const c = headerCheck(b, maxTarget)
+      if (!c.ok) { prob = `record ${r.seq}: ${c.problems[0]}`; break }
+      if (b.height < last) { prob = `record ${r.seq} names block ${b.height}, older than block ${last} of an earlier record`; break }
+      if (c.time + SLACK < floor) { prob = `record ${r.seq} names block ${b.height} of time ${c.time}, more than two hours before ${floor}, a time the enclave had already seen`; break }
+      if (r.kind === 'boot' && Number.isSafeInteger(floor) && c.time > floor + SLACK) { prob = `the boot record names block ${b.height} of time ${c.time}, more than two hours after the token's time ${floor}`; break }
+      last = b.height
+      if (r.kind === 'run_open' && isObj(r.body.log)) {
+        const cs = await checkCheckpoint(r.body.log.checkpoint, { logVkey: policy.log.vkey, witnesses: policy.log.witnesses, origin: policy.log.origin })
+        if (cs.ok) for (const x of cs.cosigners) floor = Math.max(floor, x.time)
+      }
+    }
+    add('blocks', prob ? 'fail' : 'pass', prob || `every record names a Bitcoin block, heights ${recs[0].body.block.height} to ${last}`)
+  }
+
+  // 9. tls and 10. sct
+  const logs = logIndex(policy.ct.log_list)
+  const calls = recs.filter((r) => r.kind === 'call')
+  {
+    let tlsProb = null; let sctProb = null; let n = 0
+    const opsSeen = new Set()
+    for (const r of calls) {
+      const q = r.body.request; const t = r.body.tls
+      const prov = policy.providers[r.body.provider]
+      if (!prov) { tlsProb = `record ${r.seq}: provider ${String(r.body.provider).slice(0, 40)} is not in the policy`; break }
+      if (!isObj(q) || q.method !== 'POST' || q.host !== prov.host || q.path !== prov.path || q.key_header !== prov.key_header) { tlsProb = `record ${r.seq}: the request is not to ${prov.host}${prov.path}`; break }
+      if (r.body.sent !== true) continue // the request was never sent (its error is in the record), so no key left the enclave
+      if (!isObj(t) || t.servername !== prov.host || !['TLSv1.2', 'TLSv1.3'].includes(t.version) || !Array.isArray(t.chain_der_b64) || t.chain_der_b64.length < 2 || !t.chain_der_b64.every((x) => typeof x === 'string')) { tlsProb = `record ${r.seq}: no TLS session to ${prov.host} with a chain of two or more certificates`; break }
+      let certs
+      try { certs = t.chain_der_b64.map((x) => parseCert(unb64(x))) } catch (e) { tlsProb = `record ${r.seq}: a certificate cannot be read`; break }
+      const leaf = certs[0]
+      const time = blockOk(r.body.block) ? checkHeader(r.body.block, maxTarget).time : undefined
+      if (!Number.isSafeInteger(time)) { tlsProb = `record ${r.seq}: its block cannot be read`; break }
+      if (!hostMatches(leaf.san, prov.host)) { tlsProb = `record ${r.seq}: the certificate is not for ${prov.host}`; break }
+      let chainOk = true
+      for (let i = 0; i + 1 < certs.length; i++) if (!eq(certs[i].issuer, certs[i + 1].subject) || !certs[i + 1].ca || !verifyWithSpki(certs[i + 1].spki, certs[i].sigOid, certs[i].tbsBytes, certs[i].signature)) chainOk = false
+      if (!chainOk) { tlsProb = `record ${r.seq}: a certificate of the chain is not signed by the next one`; break }
+      if (leaf.notBefore > time + SLACK || leaf.notAfter + SLACK < time) { tlsProb = `record ${r.seq}: the certificate was not valid at the time of block ${r.body.block.height}`; break }
+      n++
+      if (!sctProb) {
+        const s = checkScts(leaf, certs[1], logs)
+        const min = policy.ct.min_scts || 2
+        if (s.valid.length < min) sctProb = `record ${r.seq}: ${s.valid.length} valid SCT${s.valid.length === 1 ? '' : 's'} from distinct listed logs, ${min} needed` + (s.problems.length ? ` (${s.problems[0]})` : '')
+        else s.valid.forEach((v) => opsSeen.add(v.operator))
+      }
+    }
+    add('tls', tlsProb ? 'fail' : 'pass', tlsProb || `${n} TLS sessions to the provider's host, chains signed link by link, certificates valid at their blocks`)
+    add('sct', sctProb ? 'fail' : (tlsProb ? 'fail' : 'pass'), sctProb || (tlsProb ? 'not checked: tls failed' : `every certificate has ${policy.ct.min_scts || 2} or more SCTs from distinct logs of the pinned list (operators: ${[...opsSeen].sort().join(', ')})`))
+  }
+
+  // 11. run structure, and 12. start logged
+  const runs = []
+  {
+    let prob = null; let cur = null
+    for (const r of recs.slice(1)) {
+      const b = r.body
+      if (r.kind === 'boot') { prob = `record ${r.seq} is a second boot record`; break }
+      if (r.kind === 'run_start') {
+        if (cur) { prob = `record ${r.seq} starts a run while run ${cur.id} is open`; break }
+        if (!/^[0-9a-f]{32}$/.test(b.run || '') || !isObj(b.plan) || !Array.isArray(b.selected) || !blockOk(b.selection_block)) { prob = `record ${r.seq}: a run start without run, plan, selected and selection block`; break }
+        cur = { id: b.run, start: r, open: null, calls: [], end: null }
+        runs.push(cur)
+        continue
+      }
+      if (!cur || b.run !== cur.id) { prob = `record ${r.seq} (${r.kind}) is outside an open run`; break }
+      if (r.kind === 'run_open') {
+        if (cur.open || cur.calls.length) { prob = `record ${r.seq}: a second run_open`; break }
+        if (b.start_seq !== cur.start.seq || b.start_hash !== recordHash(cur.start)) { prob = `record ${r.seq}: run_open does not name its run_start`; break }
+        cur.open = r
+      } else if (r.kind === 'call') {
+        if (!cur.open) { prob = `record ${r.seq}: a call before the run's start was logged`; break }
+        if (b.call_no !== cur.calls.length) { prob = `record ${r.seq}: call number ${b.call_no}, not ${cur.calls.length}`; break }
+        if (!cur.start.body.selected.includes(b.question_id)) { prob = `record ${r.seq}: question ${String(b.question_id).slice(0, 40)} was not selected`; break }
+        if (b.provider !== cur.start.body.plan.provider) { prob = `record ${r.seq}: another provider than the plan's`; break }
+        cur.calls.push(r)
+      } else if (r.kind === 'run_end') {
+        if (b.start_seq !== cur.start.seq || b.calls !== cur.calls.length || typeof b.complete !== 'boolean') { prob = `record ${r.seq}: run_end does not count its run`; break }
+        const answered = new Set(cur.calls.filter((c) => c.body.sent === true && c.body.error === null).map((c) => c.body.question_id))
+        const all = cur.start.body.selected.every((q) => answered.has(q))
+        if (b.complete !== all) { prob = `record ${r.seq}: run_end says complete ${b.complete}, the calls say ${all}`; break }
+        cur.end = r; cur = null
+      }
+    }
+    if (!prob && !runs.length) prob = 'no run in the records'
+    add('run', prob ? 'fail' : 'pass', prob || runs.map((x) => `run ${x.id.slice(0, 8)}: ${x.calls.length} calls${x.end ? (x.end.body.complete ? ', complete' : ', ended incomplete') : ', not ended'}`).join('; '))
+  }
+  const proofCheck = async (proof, record, phase) => {
+    if (!isObj(proof)) return ['pending', 'no proof']
+    const want = logEntry(phase, record)
+    if (!isObj(proof.entry) || hex(sha256(canonical(proof.entry))) !== hex(sha256(canonical(want)))) return ['fail', `the log entry is not the ${phase} entry of record ${record.seq}`]
+    const cs = await checkCheckpoint(proof.checkpoint, { logVkey: policy.log.vkey, witnesses: policy.log.witnesses, origin: policy.log.origin })
+    if (!cs.ok) return ['fail', 'the checkpoint: ' + cs.why]
+    let incl = false
+    try { incl = proof.size === cs.size && Number.isSafeInteger(proof.index) && Array.isArray(proof.path) && proof.path.every((x) => HASH.test(x)) && verifyInclusion(proof.index, proof.size, leafHash(proof.entry), proof.path.map(unhex), cs.root) } catch { incl = false }
+    if (!incl) return ['fail', `the entry is not in the checkpoint of size ${cs.size}`]
+    const need = policy.log.min_cosigners || 1
+    if (cs.cosigners.length < need) return ['pending', `in the log at index ${proof.index}, but the checkpoint has ${cs.cosigners.length} pinned cosignature(s), ${need} needed`]
+    return ['pass', `in the log at index ${proof.index}, checkpoint of size ${cs.size} cosigned by ${cs.cosigners.map((x) => x.name).join(', ')}`]
+  }
+  {
+    let st = ['pass', '']; const parts = []
+    for (const x of runs) {
+      if (!x.open) { if (x.calls.length || x.end) st = ['fail', `run ${x.id.slice(0, 8)} has no run_open`]; else parts.push(`run ${x.id.slice(0, 8)}: start not yet confirmed`); continue }
+      const [s, d] = await proofCheck(x.open.body.log, x.start, 'start')
+      if (s !== 'pass') { st = ['fail', `run ${x.id.slice(0, 8)}: the enclave went on without a cosigned proof: ${d}`]; break }
+      parts.push(`run ${x.id.slice(0, 8)}: ${d}`)
+    }
+    add('start_logged', st[0], st[0] === 'pass' ? parts.join('; ') : st[1])
+  }
+
+  // whole run: the run named by the bundle (or the only one)
+  const run = bundle.run === undefined ? (runs.length === 1 ? runs[0] : null) : runs.find((x) => x.id === bundle.run)
+  if (!run) { add('whole_run', 'fail', 'the bundle does not name one run of the records'); return done() }
+  const plan = run.start.body.plan
+  // 13. anchor: the question bundle was fixed in Bitcoin before the selection block
+  const qb = bundle.questions
+  {
+    let st = null
+    const qOk = qOkOf(qb)
+    if (!qOk) st = ['fail', 'the bundle carries no question bundle']
+    else if (hex(sha256(canonical(qb))) !== plan.bundle_sha256 || run.start.body.bundle_sha256 !== plan.bundle_sha256) st = ['fail', 'the question bundle is not the one the plan names']
+    else if (!isObj(plan.bundle_anchor) || !blockOk(plan.bundle_anchor.block)) st = ['fail', 'the plan has no Bitcoin anchor of the question bundle']
+    else {
+      const ab = plan.bundle_anchor.block
+      try {
+        const [digest, node] = otsParseFile(unb64(plan.bundle_anchor.ots_b64))
+        const hc = headerCheck(ab, maxTarget)
+        const root = hex(unhex(ab.header.slice(72, 136)))
+        if (hex(digest) !== plan.bundle_sha256) st = ['fail', 'the timestamp is of another digest']
+        else if (!hc.ok) st = ['fail', 'the anchor block: ' + hc.problems[0]]
+        else if (!otsWalk(node).some(([k, h, msg]) => k === 'bitcoin' && h === ab.height && hex(msg) === root)) st = ['fail', `the timestamp does not lead to the merkle root of block ${ab.height}`]
+        else if (!(ab.height < plan.selection.height)) st = ['fail', `the anchor block ${ab.height} is not before the selection block ${plan.selection.height}`]
+        else st = ['pass', `question bundle ${plan.bundle_sha256.slice(0, 16)} in Bitcoin block ${ab.height}, before selection block ${plan.selection.height}`]
+      } catch (e) { st = ['fail', 'the timestamp cannot be read: ' + String(e.message || e).slice(0, 80)] }
+    }
+    add('anchor', st[0], st[1])
+  }
+  // 14. selection: the questions came from the block, not from the measurer
+  {
+    let st
+    const sb = run.start.body.selection_block
+    const s = plan.selection
+    if (!qOkOf(qb)) st = ['fail', 'the bundle carries no question bundle']
+    else if (!blockOk(run.start.body.block)) st = ['fail', 'the run start names no block']
+    else if (!isObj(s) || s.method !== SELECT_METHOD || !Number.isSafeInteger(s.k) || s.k < 1 || !Number.isSafeInteger(s.height)) st = ['fail', 'the plan names no selection']
+    else if (JSON.stringify(canonicalText(qb.selection)) !== JSON.stringify(canonicalText(s))) st = ['fail', 'the selection is not the one fixed in the anchored question bundle']
+    else if (sb.height !== s.height || !headerCheck(sb, maxTarget).ok) st = ['fail', `the selection block is not a valid block ${s.height}`]
+    else if (run.start.body.block.height < s.height) st = ['fail', 'the run started before its selection block']
+    else if (!isObj(qb) || !Array.isArray(qb.questions) || s.k > qb.questions.length) st = ['fail', 'more questions to select than the bundle holds']
+    else {
+      const want = selectQuestions(qb.questions.map((q) => q.id), sb.hash, s.k)
+      if (JSON.stringify(want) !== JSON.stringify(run.start.body.selected)) st = ['fail', 'the selected questions are not those block ' + s.height + ' selects']
+      else {
+        const texts = Object.fromEntries(qb.questions.map((q) => [q.id, q.text]))
+        const bad = run.calls.find((c) => { try { return !asksQuestion(requestText(c.body.request), texts[c.body.question_id]) } catch { return true } })
+        st = bad ? ['fail', `record ${bad.seq} does not ask question ${bad.body.question_id}`] : ['pass', `${s.k} of ${qb.questions.length} questions selected by block ${s.height}, every call asks its question`]
+      }
+    }
+    add('selection', st[0], st[1])
+  }
+  // 15. end logged
+  {
+    if (!run.end) add('end_logged', 'fail', 'the run has no run_end in the records')
+    else { const [s, d] = await proofCheck(bundle.end_proof, run.end, 'end'); add('end_logged', s, d) }
+  }
+  // 16. complete
+  {
+    if (!run.end) add('complete', 'fail', 'the run did not end')
+    else {
+      const per = {}
+      run.calls.forEach((c) => { per[c.body.question_id] = (per[c.body.question_id] || 0) + 1 })
+      const retries = Object.values(per).reduce((t, n) => t + n - 1, 0)
+      facts.calls = run.calls.length; facts.retries = retries
+      add('complete', run.end.body.complete ? 'pass' : 'fail', `${run.calls.length} calls for ${run.start.body.selected.length} selected questions, ${retries} repeated, ${run.calls.filter((c) => c.body.error !== null).length} failed` + (run.end.body.complete ? '' : '; the run ended incomplete'))
+    }
+  }
+  return done()
+}
+export const RECORD_CHECKS = ['format', 'attestation', 'evidence', 'signatures', 'sequence', 'chain', 'no_key', 'blocks', 'tls', 'sct', 'run', 'start_logged']
+export { b64 }

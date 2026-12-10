@@ -1,0 +1,14 @@
+{
+  "audience": "https://yoriai-ai.com/enclave-fetch",
+  "explorers": ["https://mempool.space/api", "https://blockstream.info/api"],
+  "minScts": 2,
+  "log": {
+    "base": "https://yoriai-ai.com",
+    "origin": "yoriai-ai.com/log",
+    "vkey": "yoriai-ai.com/log+8a8e0406+AexB7KzxgOTGxWx8yf/16o634s6Ose/kDsv6H32w757X",
+    "witnesses": "<the pinned witnesses of log/witnesses.json (LOG.md section 11), as [{name, vkey}]>",
+    "minCosigners": 1,
+    "pollMs": 60000,
+    "waitMs": 10800000
+  }
+}
