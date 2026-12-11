@@ -73,8 +73,8 @@ exactly as there), with `selection` filled in as below. Its `bundle_sha256` goes
 |---|---|---|---|
 | A1 claude-sonnet-5-5, A2 claude-opus-5-5 | Anthropic | enclave fetch | YORIAI's operator's Anthropic key, sealed to the boot |
 | A3 gpt-5.5, A4 gpt-5.4-mini | OpenAI | enclave fetch | the operator's OpenAI key, sealed |
-| A5 gemini-3.1-pro-preview, A6 gemini-3.8-flash | Google | enclave fetch, second image (Google's OpenAI-compatible path) | the operator's Google AI key, sealed |
-| A7 grok-4.7, A8 grok-4.6 | xAI | enclave fetch, second image | the operator's xAI key, sealed |
+| A5 gemini-3.1-pro-preview, A6 gemini-3.8-flash | Google | enclave fetch, third image (Google's OpenAI-compatible path) | the operator's Google AI key, sealed |
+| A7 grok-4.7, A8 grok-4.6 | xAI | enclave fetch, third image | the operator's xAI key, sealed |
 | one or two open-weights models (ATTESTED_JUDGE.md: Ministral 3 8B first, Qwen3 8B next) | none | attested judge | none |
 
 The eight are the panel of grounding 60. The first image of the enclave fetch program
@@ -82,7 +82,10 @@ The eight are the panel of grounding 60. The first image of the enclave fetch pr
 commit `c493c17`) calls Anthropic and OpenAI. The second
 (`ghcr.io/ogasurfproject-jpg/yoriai-enclave-fetch@sha256:076c812bbe8c2b9e1da9f5bc0d7be47edfcf5ea38bc426ba3ec6b2e665479315`,
 commit `15cf505`) also calls Google, through Google's own OpenAI-compatible path with the key in a header, and xAI
-(ENCLAVE_FETCH.md, the providers). It is built and listed in `enclave/programs.json`, and the run uses it for all
+(ENCLAVE_FETCH.md, the providers). The third
+(`ghcr.io/ogasurfproject-jpg/yoriai-enclave-fetch@sha256:e27805134939ae1b5fac402ddd408188399380cbe562331593d8f05b8540dbba`,
+commit `0692edb`) is the second with port 8080 exposed, which Confidential Space needs before it lets a request in.
+It is built and listed in `enclave/programs.json`, and the run uses it for all
 four providers; no judge is asked some other way and mixed in.
 
 Before each provider's run, one trial run asks one question of a separate one-question bundle, anchored and put in the

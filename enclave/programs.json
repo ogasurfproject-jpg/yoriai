@@ -1,22 +1,22 @@
 {
- "about": "Enclave programs whose records the measurement log takes (LOG.md section 12). Each entry pins the program's images, the audience its tokens carry, the hardware and Google's root, as an entry of witness/attestors.json does. An image is added only after .github/workflows/enclave-image.yml built it twice with the same bytes and copied it unchanged. The first entry, added on 2026-12-10, is the second image of the enclave fetch program, which calls all four providers; its first image, which calls two of them, was built and is not listed.",
+ "about": "Enclave programs whose records the measurement log takes (LOG.md section 12). Each entry pins the program's images, the audience its tokens carry, the hardware and Google's root, as an entry of witness/attestors.json does. An image is added only after .github/workflows/enclave-image.yml built it twice with the same bytes and copied it unchanged. The entry, added on 2026-12-11, is the third image of the enclave fetch program, which calls all four providers and exposes port 8080, the port it serves on. Its second image (sha256:076c812bbe8c2b9e1da9f5bc0d7be47edfcf5ea38bc426ba3ec6b2e665479315, commit 15cf505), listed on 2026-12-10, was taken out on 2026-12-11 before any run was started with it: Confidential Space lets in only the ports a workload image exposes, and it exposed none. Its first image, which calls two providers, was built and never listed.",
  "programs": [
   {
    "name": "enclave-fetch",
    "kind": "gcp-confidential-space",
    "image": "ghcr.io/ogasurfproject-jpg/yoriai-enclave-fetch",
-   "source": "15cf505c049e7af9d4c546077237364dccfc4329",
+   "source": "0692edb3575460dabd21746cd7394a6aca396484",
    "image_digests": [
-    "sha256:076c812bbe8c2b9e1da9f5bc0d7be47edfcf5ea38bc426ba3ec6b2e665479315"
+    "sha256:e27805134939ae1b5fac402ddd408188399380cbe562331593d8f05b8540dbba"
    ],
-   "workflow_run": "48474318795",
+   "workflow_run": "48689915640",
    "audience": "https://yoriai-ai.com/enclave-fetch",
    "hardware": [
     "GCP_INTEL_TDX"
    ],
    "root": "confidential_space_root.crt",
    "root_sha256": "148b293821bb0c6a317f413c8ba475814091cb22d49b9e3c94198db8e8f86c39",
-   "added": "2026-12-10"
+   "added": "2026-12-11"
   }
  ]
 }

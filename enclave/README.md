@@ -11,7 +11,7 @@ The programs that run inside Google Confidential Space on Intel TDX. Their recor
 | `ct/` | Chrome's Certificate Transparency log list baked into the fetch image | |
 | `RUN_PLAN_1.md` | the plan of the first whole run (draft) | |
 
-Status (2026-12-10): the fetch image `sha256:076c812bbe8c2b9e1da9f5bc0d7be47edfcf5ea38bc426ba3ec6b2e665479315` (commit `15cf505`, workflow run 48474318795) is built and listed in `programs.json`. Neither program has made a real run yet.
+Status (2026-12-11): the fetch image `sha256:e27805134939ae1b5fac402ddd408188399380cbe562331593d8f05b8540dbba` (commit `0692edb`, workflow run 48689915640, the program's third image, the first that exposes port 8080) is built and listed in `programs.json`; the second, which exposed no port, was taken out before any run. Neither program has made a real run yet.
 
 ## Images
 
