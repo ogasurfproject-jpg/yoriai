@@ -68,8 +68,10 @@ export class Launcher {
     })
   }
 
+  // A PKI token: its header carries the certificate chain (x5c), which a reader checks against the pinned Confidential Space
+  // root (WITNESS.md section 13). The launcher's OIDC token carries no chain, and no pinned root can check it.
   async token (audience, nonces) {
-    const r = await this.post('/v1/token', { audience, token_type: 'OIDC', nonces })
+    const r = await this.post('/v1/token', { audience, token_type: 'PKI', nonces })
     if (r.status !== 200 || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(r.body.trim())) throw new Error(`launcher token: HTTP ${r.status}`)
     return r.body.trim()
   }

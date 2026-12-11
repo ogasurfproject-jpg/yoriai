@@ -19,7 +19,7 @@ The keyset is
 {"suite": "yoriai-enclave-fetch-v1", "sign": "<base64 Ed25519 public key>", "kem": "<base64 X25519 public key>", "kem_suite": "X25519-HKDF-SHA256-ChaCha20Poly1305"}
 ```
 
-and the boot id is the SHA-256 of its canonical bytes. The program asks the Confidential Space launcher for a token with the nonce `yoriai_keyset:<boot id>` (78 bytes), and for the raw TDX evidence (WITNESS.md section 13, "Evidence checked against Intel's root") with the same nonces, so the challenge is those nonces joined by a line feed. Another program may add nonces of its own after this one (the attested judge adds the SHA-256 of its weights).
+and the boot id is the SHA-256 of its canonical bytes. The program asks the Confidential Space launcher for a PKI token, the kind whose header carries its certificate chain (`x5c`), with the nonce `yoriai_keyset:<boot id>` (78 bytes), and for the raw TDX evidence (WITNESS.md section 13, "Evidence checked against Intel's root") with the same nonces, so the challenge is those nonces joined by a line feed. Another program may add nonces of its own after this one (the attested judge adds the SHA-256 of its weights).
 
 `GET /tee/attestations` serves
 
