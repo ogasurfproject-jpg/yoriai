@@ -111,3 +111,84 @@ export function readAnswer (bytes, shape) {
   out.votes = votesInReply(out.text)
   return out
 }
+
+// ---------------------------------------------------------------------------------------------
+// The votes of a run (ENCLAVE_FETCH.md section 7, "Counting the votes"): the rules below are those already in force,
+// copied here so a reader gets the same table: the first answer counts (RUN_PLAN_1.md section 4, the checker's
+// first_answers); a call asks one item; a vote is read as the council records read it (python/yoriai_core.py,
+// parse_choice_text, SPEC.md section 9); a missing vote goes to yoriai-measure-v2 as null, an abstention.
+// ---------------------------------------------------------------------------------------------
+// Python's str.strip() with no argument (the characters of js/witness.js's label trimming)
+const PY_STRIP = /^[\t\n\v\f\r\x1c-\x1f \x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\t\n\v\f\r\x1c-\x1f \x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+$/g
+const pyStrip = (s) => s.replace(PY_STRIP, '')
+function aliasMap (defn) {
+  const m = new Map()
+  for (const o of defn.options) {
+    for (const a of [o.id, o.label || '', ...(Array.isArray(o.aliases) ? o.aliases : [])]) {
+      if (a) { m.set(pyStrip(a).toLowerCase(), o.id); m.set(pyStrip(a), o.id) }
+    }
+  }
+  return m
+}
+
+// voteOfText(text, defn, qid) -> [option id or null, null or why]
+export function voteOfText (text, defn, qid) {
+  if (typeof text !== 'string') return [null, 'no text']
+  const s = pyStrip(text)
+  const a = s.indexOf('{'); const b = s.lastIndexOf('}')
+  if (a < 0 || b <= a) return [null, 'no JSON object in the reply']
+  let obj
+  try { obj = JSON.parse(s.slice(a, b + 1)) } catch { return [null, 'the reply is not valid JSON'] }
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj) || !obj.votes || typeof obj.votes !== 'object' || Array.isArray(obj.votes)) return [null, 'no votes object']
+  const v = Object.prototype.hasOwnProperty.call(obj.votes, qid) ? obj.votes[qid] : undefined
+  if (typeof v !== 'string') return [null, 'missing vote for ' + qid]
+  const amap = aliasMap(defn)
+  const o = amap.has(pyStrip(v).toLowerCase()) ? amap.get(pyStrip(v).toLowerCase()) : amap.get(pyStrip(v))
+  if (o === undefined) return [null, 'unknown option for ' + qid]
+  return [o, null]
+}
+
+const b64 = (s) => { const bin = atob(s); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u }
+
+// runVotes(calls, firstAnswers, selected, models, shape, defn) -> {votes, answers, missing}
+export function runVotes (calls, firstAnswers, selected, models, shape, defn) {
+  const by = new Map()
+  for (const c of calls) if (c && c.kind === 'call' && c.body && typeof c.body === 'object') by.set(c.body.run + '\n' + c.seq, c)
+  const first = new Map(firstAnswers.map((a) => [a.question_id + '\n' + a.model, a]))
+  const votes = {}; const answers = []; const missing = []
+  for (const m of models) {
+    votes[m] = {}
+    for (const q of selected) {
+      const a = first.get(q + '\n' + m)
+      if (!a) { votes[m][q] = null; missing.push({ question_id: q, model: m, why: 'no answer' }); continue }
+      const c = by.get(a.run + '\n' + a.seq)
+      const resp = (c && c.body && c.body.response) || {}
+      const r = readAnswer(typeof resp.raw_b64 === 'string' ? b64(resp.raw_b64) : new Uint8Array(0), shape)
+      let vote = null; let why = null
+      if (r.status !== null && r.status !== 200) why = 'HTTP ' + r.status
+      else if (r.problem) why = r.problem
+      else { const [v, err] = voteOfText(r.text, defn, q); vote = v; if (err) why = 'no vote: ' + err }
+      votes[m][q] = vote
+      answers.push({ question_id: q, model: m, run: a.run, seq: a.seq, status: r.status, framing: r.framing, vote, why })
+      if (why) missing.push({ question_id: q, model: m, why })
+    }
+  }
+  return { votes, answers, missing }
+}
+
+// bundleVotes(bundle, check, defn): the votes of a bundle checkBundle found WHOLE_RUN_VERIFIED
+export function bundleVotes (bundle, check, defn) {
+  if (!check || check.verdict !== 'WHOLE_RUN_VERIFIED') return { error: `the bundle is not WHOLE_RUN_VERIFIED (${check ? check.verdict : undefined}): no vote is read` }
+  const run = bundle.run
+  const start = bundle.records.find((r) => r.kind === 'run_start' && r.body.run === run)
+  const cfg = bundle.plan_log.config
+  const role = cfg.bundles.find((x) => x.bundle_sha256 === start.body.bundle_sha256).role
+  const prov = cfg.providers.find((p) => p.provider === start.body.plan.provider)
+  const selected = start.body.selected
+  const items = new Map(defn.items.map((it) => [it.id, it.text]))
+  const texts = new Map(bundle.questions.questions.map((q) => [q.id, q.text]))
+  for (const q of selected) if (items.get(q) !== texts.get(q)) return { error: `question ${q} of the bundle is not item ${q} of the definition` }
+  const calls = [...bundle.records, ...(bundle.plan_log.runs || []).filter(Array.isArray).flat()]
+  const out = runVotes(calls, (check.facts && check.facts.first_answers) || [], selected, prov.models[role], prov.shape, defn)
+  return { ...out, provider: prov.provider, role, run, selected }
+}

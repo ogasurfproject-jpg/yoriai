@@ -43,6 +43,9 @@ console.log(`javascript attested judge: ${ajTotal - ajBad.length} of ${ajTotal} 
 const { run: runEnclaveAnswer } = await import("./check_enclave_answer_js.mjs"); // reading the answers of enclave fetch calls (ENCLAVE_FETCH.md section 7)
 const [eaTotal, eaBad] = await runEnclaveAnswer();
 console.log(`javascript enclave answer: ${eaTotal - eaBad.length} of ${eaTotal} vectors match`);
-const failed = bad.length || logBad.length || lwBad.length || witBad.length || selBad.length || conBad.length || leBad.length || tdxBad.length || efBad.length || ajBad.length || eaBad.length;
-console.log(failed ? "VECTORS_FAIL " + [...bad.slice(0, 10), ...logBad.slice(0, 10), ...lwBad.slice(0, 10), ...witBad.slice(0, 10), ...selBad.map((k) => "select " + k).slice(0, 10), ...conBad.map((k) => "convert " + k).slice(0, 10), ...leBad.map((k) => "log entries " + k).slice(0, 10), ...tdxBad.map((k) => "tdx " + k).slice(0, 10), ...efBad.map((k) => "enclave fetch " + k).slice(0, 10), ...ajBad.map((k) => "attested judge " + k).slice(0, 10), ...eaBad.map((k) => "enclave answer " + k).slice(0, 10)].join(" ") : "VECTORS_PASS");
+const { run: runEnclaveVotes } = await import("./check_enclave_votes_js.mjs"); // the votes of enclave fetch runs (ENCLAVE_FETCH.md section 7)
+const [evTotal, evBad] = await runEnclaveVotes();
+console.log(`javascript enclave votes: ${evTotal - evBad.length} of ${evTotal} vectors match`);
+const failed = bad.length || logBad.length || lwBad.length || witBad.length || selBad.length || conBad.length || leBad.length || tdxBad.length || efBad.length || ajBad.length || eaBad.length || evBad.length;
+console.log(failed ? "VECTORS_FAIL " + [...bad.slice(0, 10), ...logBad.slice(0, 10), ...lwBad.slice(0, 10), ...witBad.slice(0, 10), ...selBad.map((k) => "select " + k).slice(0, 10), ...conBad.map((k) => "convert " + k).slice(0, 10), ...leBad.map((k) => "log entries " + k).slice(0, 10), ...tdxBad.map((k) => "tdx " + k).slice(0, 10), ...efBad.map((k) => "enclave fetch " + k).slice(0, 10), ...ajBad.map((k) => "attested judge " + k).slice(0, 10), ...eaBad.map((k) => "enclave answer " + k).slice(0, 10), ...evBad.map((k) => "enclave votes " + k).slice(0, 10)].join(" ") : "VECTORS_PASS");
 process.exit(failed ? 1 : 0);

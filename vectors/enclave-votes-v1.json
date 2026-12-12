@@ -1,0 +1,1011 @@
+{
+ "format": "yoriai-enclave-votes-vectors-v1",
+ "about": "The votes of enclave fetch runs: voteOfText and vote_of_text (one item of a reply text), runVotes and run_votes (the first answers of a run), bundleVotes and bundle_votes (a whole bundle of enclave-fetch-v1.json, checked first). ENCLAVE_FETCH.md section 7, Counting the votes.",
+ "definition": {
+  "options": [
+   {
+    "id": "supported",
+    "label": "Supported"
+   },
+   {
+    "id": "not_supported",
+    "label": "Not supported",
+    "aliases": [
+     "unsupported"
+    ]
+   },
+   {
+    "id": "contradicted",
+    "label": "Contradicted"
+   }
+  ],
+  "items": [
+   {
+    "id": "Q1",
+    "text": "one"
+   },
+   {
+    "id": "Q2",
+    "text": "two"
+   }
+  ]
+ },
+ "text_cases": [
+  {
+   "name": "id",
+   "text": "{\"votes\": {\"Q1\": \"supported\"}}",
+   "qid": "Q1",
+   "expect": [
+    "supported",
+    null
+   ]
+  },
+  {
+   "name": "label_trimmed_lower_cased",
+   "text": "{\"votes\": {\"Q1\": \" NOT SUPPORTED \"}}",
+   "qid": "Q1",
+   "expect": [
+    "not_supported",
+    null
+   ]
+  },
+  {
+   "name": "alias",
+   "text": "{\"votes\": {\"Q1\": \"Unsupported\"}}",
+   "qid": "Q1",
+   "expect": [
+    "not_supported",
+    null
+   ]
+  },
+  {
+   "name": "fenced",
+   "text": "```json\n{\"votes\": {\"Q1\": \"Contradicted\"}}\n```",
+   "qid": "Q1",
+   "expect": [
+    "contradicted",
+    null
+   ]
+  },
+  {
+   "name": "text_around",
+   "text": "My answer: {\"votes\": {\"Q1\": \"supported\"}} (done)",
+   "qid": "Q1",
+   "expect": [
+    "supported",
+    null
+   ]
+  },
+  {
+   "name": "ideographic_space_trimmed",
+   "text": "{\"votes\": {\"Q1\": \"\u3000supported\u3000\"}}",
+   "qid": "Q1",
+   "expect": [
+    "supported",
+    null
+   ]
+  },
+  {
+   "name": "no_json",
+   "text": "supported",
+   "qid": "Q1",
+   "expect": [
+    null,
+    "no JSON object in the reply"
+   ]
+  },
+  {
+   "name": "not_valid_json",
+   "text": "{\"votes\": {\"Q1\": supported}}",
+   "qid": "Q1",
+   "expect": [
+    null,
+    "the reply is not valid JSON"
+   ]
+  },
+  {
+   "name": "nan_is_not_json",
+   "text": "{\"votes\": {\"Q1\": \"supported\"}, \"x\": NaN}",
+   "qid": "Q1",
+   "expect": [
+    null,
+    "the reply is not valid JSON"
+   ]
+  },
+  {
+   "name": "votes_not_object",
+   "text": "{\"votes\": [\"supported\"]}",
+   "qid": "Q1",
+   "expect": [
+    null,
+    "no votes object"
+   ]
+  },
+  {
+   "name": "other_item_only",
+   "text": "{\"votes\": {\"Q2\": \"supported\"}}",
+   "qid": "Q1",
+   "expect": [
+    null,
+    "missing vote for Q1"
+   ]
+  },
+  {
+   "name": "vote_not_string",
+   "text": "{\"votes\": {\"Q1\": 1}}",
+   "qid": "Q1",
+   "expect": [
+    null,
+    "missing vote for Q1"
+   ]
+  },
+  {
+   "name": "unknown_option",
+   "text": "{\"votes\": {\"Q1\": \"maybe\"}}",
+   "qid": "Q1",
+   "expect": [
+    null,
+    "unknown option for Q1"
+   ]
+  }
+ ],
+ "run_cases": [
+  {
+   "name": "chat_mixed",
+   "about": "chat-completions: a vote by content-length; after a timed-out call, the next call is the first answer (the checker picks it) and gives the vote; a 429; a body that is not JSON; a question no call answered",
+   "shape": "chat-completions",
+   "selected": [
+    "Q1",
+    "Q2"
+   ],
+   "models": [
+    "m-a",
+    "m-b",
+    "m-c"
+   ],
+   "calls": [
+    {
+     "kind": "call",
+     "seq": 3,
+     "body": {
+      "run": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "question_id": "Q1",
+      "sent": true,
+      "error": null,
+      "response": {
+       "raw_b64": "SFRUUC8xLjEgMjAwIFgNCmNvbnRlbnQtbGVuZ3RoOiAxMzcNCg0KeyJpZCI6ImMiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IntcInZvdGVzXCI6IHtcIlExXCI6IFwiU3VwcG9ydGVkXCJ9fSJ9LCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XX0=",
+       "bytes": 176,
+       "status": 200
+      }
+     }
+    },
+    {
+     "kind": "call",
+     "seq": 4,
+     "body": {
+      "run": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "question_id": "Q2",
+      "sent": true,
+      "error": "timeout",
+      "response": null
+     }
+    },
+    {
+     "kind": "call",
+     "seq": 5,
+     "body": {
+      "run": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "question_id": "Q2",
+      "sent": true,
+      "error": null,
+      "response": {
+       "raw_b64": "SFRUUC8xLjEgMjAwIFgNCnRyYW5zZmVyLWVuY29kaW5nOiBjaHVua2VkDQoNCjhiDQp7ImlkIjoiYyIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50Ijoie1widm90ZXNcIjoge1wiUTJcIjogXCJ1bnN1cHBvcnRlZFwifX0ifSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV19DQowDQoNCg==",
+       "bytes": 196,
+       "status": 200
+      }
+     }
+    },
+    {
+     "kind": "call",
+     "seq": 6,
+     "body": {
+      "run": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "question_id": "Q1",
+      "sent": true,
+      "error": null,
+      "response": {
+       "raw_b64": "SFRUUC8xLjEgNDI5IFgNCmNvbnRlbnQtbGVuZ3RoOiAzNg0KDQp7ImVycm9yIjp7Im1lc3NhZ2UiOiJyYXRlIGxpbWl0ZWQifX0=",
+       "bytes": 74,
+       "status": 429
+      }
+     }
+    },
+    {
+     "kind": "call",
+     "seq": 7,
+     "body": {
+      "run": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "question_id": "Q2",
+      "sent": true,
+      "error": null,
+      "response": {
+       "raw_b64": "SFRUUC8xLjEgMjAwIFgNCmNvbnRlbnQtbGVuZ3RoOiAxNw0KDQo8aHRtbD5idXN5PC9odG1sPg==",
+       "bytes": 55,
+       "status": 200
+      }
+     }
+    },
+    {
+     "kind": "call",
+     "seq": 8,
+     "body": {
+      "run": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "question_id": "Q1",
+      "sent": true,
+      "error": null,
+      "response": {
+       "raw_b64": "SFRUUC8xLjEgMjAwIFgNCmNvbnRlbnQtbGVuZ3RoOiAxNDANCg0KeyJpZCI6ImMiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IntcInZvdGVzXCI6IHtcIlExXCI6IFwiY29udHJhZGljdGVkXCJ9fSJ9LCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XX0=",
+       "bytes": 179,
+       "status": 200
+      }
+     }
+    }
+   ],
+   "first_answers": [
+    {
+     "question_id": "Q1",
+     "model": "m-a",
+     "run": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "seq": 3,
+     "status": 200
+    },
+    {
+     "question_id": "Q2",
+     "model": "m-a",
+     "run": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "seq": 5,
+     "status": 200
+    },
+    {
+     "question_id": "Q1",
+     "model": "m-b",
+     "run": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "seq": 6,
+     "status": 429
+    },
+    {
+     "question_id": "Q2",
+     "model": "m-b",
+     "run": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "seq": 7,
+     "status": 200
+    },
+    {
+     "question_id": "Q1",
+     "model": "m-c",
+     "run": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "seq": 8,
+     "status": 200
+    }
+   ],
+   "expect": {
+    "votes": {
+     "m-a": {
+      "Q1": "supported",
+      "Q2": "not_supported"
+     },
+     "m-b": {
+      "Q1": null,
+      "Q2": null
+     },
+     "m-c": {
+      "Q1": "contradicted",
+      "Q2": null
+     }
+    },
+    "answers": [
+     {
+      "question_id": "Q1",
+      "model": "m-a",
+      "run": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "seq": 3,
+      "status": 200,
+      "framing": "content-length",
+      "vote": "supported",
+      "why": null
+     },
+     {
+      "question_id": "Q2",
+      "model": "m-a",
+      "run": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "seq": 5,
+      "status": 200,
+      "framing": "chunked",
+      "vote": "not_supported",
+      "why": null
+     },
+     {
+      "question_id": "Q1",
+      "model": "m-b",
+      "run": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "seq": 6,
+      "status": 429,
+      "framing": "content-length",
+      "vote": null,
+      "why": "HTTP 429"
+     },
+     {
+      "question_id": "Q2",
+      "model": "m-b",
+      "run": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "seq": 7,
+      "status": 200,
+      "framing": "content-length",
+      "vote": null,
+      "why": "the body is not UTF-8 JSON"
+     },
+     {
+      "question_id": "Q1",
+      "model": "m-c",
+      "run": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "seq": 8,
+      "status": 200,
+      "framing": "content-length",
+      "vote": "contradicted",
+      "why": null
+     }
+    ],
+    "missing": [
+     {
+      "question_id": "Q1",
+      "model": "m-b",
+      "why": "HTTP 429"
+     },
+     {
+      "question_id": "Q2",
+      "model": "m-b",
+      "why": "the body is not UTF-8 JSON"
+     },
+     {
+      "question_id": "Q2",
+      "model": "m-c",
+      "why": "no answer"
+     }
+    ]
+   }
+  },
+  {
+   "name": "anthropic_text_rules",
+   "about": "anthropic-messages: a fenced vote counts; an option the definition lacks, a reply for the other item only, a reply without JSON give no vote; an answer of an earlier run (another run id) is found",
+   "shape": "anthropic-messages",
+   "selected": [
+    "Q1",
+    "Q2"
+   ],
+   "models": [
+    "m-a",
+    "m-b"
+   ],
+   "calls": [
+    {
+     "kind": "call",
+     "seq": 2,
+     "body": {
+      "run": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "question_id": "Q1",
+      "sent": true,
+      "error": null,
+      "response": {
+       "raw_b64": "SFRUUC8xLjEgMjAwIFgNCnRyYW5zZmVyLWVuY29kaW5nOiBjaHVua2VkDQoNCjhjDQp7ImlkIjoibSIsInR5cGUiOiJtZXNzYWdlIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0IjoiYGBganNvblxue1widm90ZXNcIjoge1wiUTFcIjogXCJTdXBwb3J0ZWRcIn19XG5gYGAifV0sInN0b3BfcmVhc29uIjoiZW5kX3R1cm4ifQ0KMA0KDQo=",
+       "bytes": 197,
+       "status": 200
+      }
+     }
+    },
+    {
+     "kind": "call",
+     "seq": 9,
+     "body": {
+      "run": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "question_id": "Q2",
+      "sent": true,
+      "error": null,
+      "response": {
+       "raw_b64": "SFRUUC8xLjEgMjAwIFgNCmNvbnRlbnQtbGVuZ3RoOiAxMjINCg0KeyJpZCI6Im0iLCJ0eXBlIjoibWVzc2FnZSIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IntcInZvdGVzXCI6IHtcIlEyXCI6IFwibWF5YmVcIn19In1dLCJzdG9wX3JlYXNvbiI6ImVuZF90dXJuIn0=",
+       "bytes": 161,
+       "status": 200
+      }
+     }
+    },
+    {
+     "kind": "call",
+     "seq": 10,
+     "body": {
+      "run": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "question_id": "Q1",
+      "sent": true,
+      "error": null,
+      "response": {
+       "raw_b64": "SFRUUC8xLjEgMjAwIFgNCmNvbnRlbnQtbGVuZ3RoOiAxMjYNCg0KeyJpZCI6Im0iLCJ0eXBlIjoibWVzc2FnZSIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IntcInZvdGVzXCI6IHtcIlEyXCI6IFwic3VwcG9ydGVkXCJ9fSJ9XSwic3RvcF9yZWFzb24iOiJlbmRfdHVybiJ9",
+       "bytes": 165,
+       "status": 200
+      }
+     }
+    },
+    {
+     "kind": "call",
+     "seq": 11,
+     "body": {
+      "run": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "question_id": "Q2",
+      "sent": true,
+      "error": null,
+      "response": {
+       "raw_b64": "SFRUUC8xLjEgMjAwIFgNCmNvbnRlbnQtbGVuZ3RoOiAxMTQNCg0KeyJpZCI6Im0iLCJ0eXBlIjoibWVzc2FnZSIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IkkgdGhpbmsgaXQgaXMgc3VwcG9ydGVkLiJ9XSwic3RvcF9yZWFzb24iOiJlbmRfdHVybiJ9",
+       "bytes": 153,
+       "status": 200
+      }
+     }
+    }
+   ],
+   "first_answers": [
+    {
+     "question_id": "Q1",
+     "model": "m-a",
+     "run": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "seq": 2,
+     "status": 200
+    },
+    {
+     "question_id": "Q2",
+     "model": "m-a",
+     "run": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "seq": 9,
+     "status": 200
+    },
+    {
+     "question_id": "Q1",
+     "model": "m-b",
+     "run": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "seq": 10,
+     "status": 200
+    },
+    {
+     "question_id": "Q2",
+     "model": "m-b",
+     "run": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "seq": 11,
+     "status": 200
+    }
+   ],
+   "expect": {
+    "votes": {
+     "m-a": {
+      "Q1": "supported",
+      "Q2": null
+     },
+     "m-b": {
+      "Q1": null,
+      "Q2": null
+     }
+    },
+    "answers": [
+     {
+      "question_id": "Q1",
+      "model": "m-a",
+      "run": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "seq": 2,
+      "status": 200,
+      "framing": "chunked",
+      "vote": "supported",
+      "why": null
+     },
+     {
+      "question_id": "Q2",
+      "model": "m-a",
+      "run": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "seq": 9,
+      "status": 200,
+      "framing": "content-length",
+      "vote": null,
+      "why": "no vote: unknown option for Q2"
+     },
+     {
+      "question_id": "Q1",
+      "model": "m-b",
+      "run": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "seq": 10,
+      "status": 200,
+      "framing": "content-length",
+      "vote": null,
+      "why": "no vote: missing vote for Q1"
+     },
+     {
+      "question_id": "Q2",
+      "model": "m-b",
+      "run": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "seq": 11,
+      "status": 200,
+      "framing": "content-length",
+      "vote": null,
+      "why": "no vote: no JSON object in the reply"
+     }
+    ],
+    "missing": [
+     {
+      "question_id": "Q2",
+      "model": "m-a",
+      "why": "no vote: unknown option for Q2"
+     },
+     {
+      "question_id": "Q1",
+      "model": "m-b",
+      "why": "no vote: missing vote for Q1"
+     },
+     {
+      "question_id": "Q2",
+      "model": "m-b",
+      "why": "no vote: no JSON object in the reply"
+     }
+    ]
+   }
+  }
+ ],
+ "bundle_cases": [
+  {
+   "name": "whole_run",
+   "from": "cfg_whole_run_ok",
+   "definition": {
+    "options": [
+     {
+      "id": "yes",
+      "label": "Yes"
+     },
+     {
+      "id": "no",
+      "label": "No"
+     }
+    ],
+    "items": [
+     {
+      "id": "q01",
+      "text": "TEST question 1: is 3 a prime number?"
+     },
+     {
+      "id": "q02",
+      "text": "TEST question 2: is 5 a prime number?"
+     },
+     {
+      "id": "q03",
+      "text": "TEST question 3: is 7 a prime number?"
+     },
+     {
+      "id": "q04",
+      "text": "TEST question 4: is 9 a prime number?"
+     },
+     {
+      "id": "q05",
+      "text": "TEST question 5: is 11 a prime number?"
+     },
+     {
+      "id": "q06",
+      "text": "TEST question 6: is 13 a prime number?"
+     },
+     {
+      "id": "q07",
+      "text": "TEST question 7: is 15 a prime number?"
+     },
+     {
+      "id": "q08",
+      "text": "TEST question 8: is 17 a prime number?"
+     }
+    ]
+   },
+   "expect": {
+    "votes": {
+     "claude-test-a": {
+      "q07": null,
+      "q08": null,
+      "q03": null,
+      "q01": null
+     },
+     "claude-test-b": {
+      "q07": null,
+      "q08": null,
+      "q03": null,
+      "q01": null
+     }
+    },
+    "answers": [
+     {
+      "question_id": "q07",
+      "model": "claude-test-a",
+      "run": "6c4d4fa82ed0e232a42088db80b077a0",
+      "seq": 10,
+      "status": 200,
+      "framing": "content-length",
+      "vote": null,
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q08",
+      "model": "claude-test-a",
+      "run": "6c4d4fa82ed0e232a42088db80b077a0",
+      "seq": 12,
+      "status": 200,
+      "framing": "content-length",
+      "vote": null,
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q03",
+      "model": "claude-test-a",
+      "run": "6c4d4fa82ed0e232a42088db80b077a0",
+      "seq": 14,
+      "status": 200,
+      "framing": "content-length",
+      "vote": null,
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q01",
+      "model": "claude-test-a",
+      "run": "6c4d4fa82ed0e232a42088db80b077a0",
+      "seq": 16,
+      "status": 200,
+      "framing": "content-length",
+      "vote": null,
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q07",
+      "model": "claude-test-b",
+      "run": "6c4d4fa82ed0e232a42088db80b077a0",
+      "seq": 11,
+      "status": 200,
+      "framing": "content-length",
+      "vote": null,
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q08",
+      "model": "claude-test-b",
+      "run": "6c4d4fa82ed0e232a42088db80b077a0",
+      "seq": 13,
+      "status": 200,
+      "framing": "content-length",
+      "vote": null,
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q03",
+      "model": "claude-test-b",
+      "run": "6c4d4fa82ed0e232a42088db80b077a0",
+      "seq": 15,
+      "status": 200,
+      "framing": "content-length",
+      "vote": null,
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q01",
+      "model": "claude-test-b",
+      "run": "6c4d4fa82ed0e232a42088db80b077a0",
+      "seq": 17,
+      "status": 200,
+      "framing": "content-length",
+      "vote": null,
+      "why": "no vote: no votes object"
+     }
+    ],
+    "missing": [
+     {
+      "question_id": "q07",
+      "model": "claude-test-a",
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q08",
+      "model": "claude-test-a",
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q03",
+      "model": "claude-test-a",
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q01",
+      "model": "claude-test-a",
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q07",
+      "model": "claude-test-b",
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q08",
+      "model": "claude-test-b",
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q03",
+      "model": "claude-test-b",
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q01",
+      "model": "claude-test-b",
+      "why": "no vote: no votes object"
+     }
+    ],
+    "selected": [
+     "q07",
+     "q08",
+     "q03",
+     "q01"
+    ],
+    "provider": "anthropic",
+    "role": "run"
+   }
+  },
+  {
+   "name": "earlier_incomplete_run_first",
+   "from": "cfg_retry_after_incomplete",
+   "definition": {
+    "options": [
+     {
+      "id": "yes",
+      "label": "Yes"
+     },
+     {
+      "id": "no",
+      "label": "No"
+     }
+    ],
+    "items": [
+     {
+      "id": "q01",
+      "text": "TEST question 1: is 3 a prime number?"
+     },
+     {
+      "id": "q02",
+      "text": "TEST question 2: is 5 a prime number?"
+     },
+     {
+      "id": "q03",
+      "text": "TEST question 3: is 7 a prime number?"
+     },
+     {
+      "id": "q04",
+      "text": "TEST question 4: is 9 a prime number?"
+     },
+     {
+      "id": "q05",
+      "text": "TEST question 5: is 11 a prime number?"
+     },
+     {
+      "id": "q06",
+      "text": "TEST question 6: is 13 a prime number?"
+     },
+     {
+      "id": "q07",
+      "text": "TEST question 7: is 15 a prime number?"
+     },
+     {
+      "id": "q08",
+      "text": "TEST question 8: is 17 a prime number?"
+     }
+    ]
+   },
+   "about": "the earlier run of the plan ended incomplete; its answers come first (q07 of both models and q08 of claude-test-a), the rest from the later run",
+   "expect": {
+    "votes": {
+     "claude-test-a": {
+      "q07": null,
+      "q08": null,
+      "q03": null,
+      "q01": null
+     },
+     "claude-test-b": {
+      "q07": null,
+      "q08": null,
+      "q03": null,
+      "q01": null
+     }
+    },
+    "answers": [
+     {
+      "question_id": "q07",
+      "model": "claude-test-a",
+      "run": "fe5d2361760403e21d0c31767fadee28",
+      "seq": 10,
+      "status": 200,
+      "framing": "content-length",
+      "vote": null,
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q08",
+      "model": "claude-test-a",
+      "run": "fe5d2361760403e21d0c31767fadee28",
+      "seq": 12,
+      "status": 200,
+      "framing": "content-length",
+      "vote": null,
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q03",
+      "model": "claude-test-a",
+      "run": "90702b2a414f52a1339fd354eba2833b",
+      "seq": 20,
+      "status": 200,
+      "framing": "content-length",
+      "vote": null,
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q01",
+      "model": "claude-test-a",
+      "run": "90702b2a414f52a1339fd354eba2833b",
+      "seq": 22,
+      "status": 200,
+      "framing": "content-length",
+      "vote": null,
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q07",
+      "model": "claude-test-b",
+      "run": "fe5d2361760403e21d0c31767fadee28",
+      "seq": 11,
+      "status": 200,
+      "framing": "content-length",
+      "vote": null,
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q08",
+      "model": "claude-test-b",
+      "run": "90702b2a414f52a1339fd354eba2833b",
+      "seq": 19,
+      "status": 200,
+      "framing": "content-length",
+      "vote": null,
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q03",
+      "model": "claude-test-b",
+      "run": "90702b2a414f52a1339fd354eba2833b",
+      "seq": 21,
+      "status": 200,
+      "framing": "content-length",
+      "vote": null,
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q01",
+      "model": "claude-test-b",
+      "run": "90702b2a414f52a1339fd354eba2833b",
+      "seq": 23,
+      "status": 200,
+      "framing": "content-length",
+      "vote": null,
+      "why": "no vote: no votes object"
+     }
+    ],
+    "missing": [
+     {
+      "question_id": "q07",
+      "model": "claude-test-a",
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q08",
+      "model": "claude-test-a",
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q03",
+      "model": "claude-test-a",
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q01",
+      "model": "claude-test-a",
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q07",
+      "model": "claude-test-b",
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q08",
+      "model": "claude-test-b",
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q03",
+      "model": "claude-test-b",
+      "why": "no vote: no votes object"
+     },
+     {
+      "question_id": "q01",
+      "model": "claude-test-b",
+      "why": "no vote: no votes object"
+     }
+    ],
+    "selected": [
+     "q07",
+     "q08",
+     "q03",
+     "q01"
+    ],
+    "provider": "anthropic",
+    "role": "run"
+   }
+  },
+  {
+   "name": "definition_mismatch",
+   "from": "cfg_whole_run_ok",
+   "definition": {
+    "options": [
+     {
+      "id": "yes",
+      "label": "Yes"
+     },
+     {
+      "id": "no",
+      "label": "No"
+     }
+    ],
+    "items": [
+     {
+      "id": "q01",
+      "text": "TEST question 1: is 3 a prime number?"
+     },
+     {
+      "id": "q02",
+      "text": "TEST question 2: is 5 a prime number?"
+     },
+     {
+      "id": "q03",
+      "text": "another text"
+     },
+     {
+      "id": "q04",
+      "text": "TEST question 4: is 9 a prime number?"
+     },
+     {
+      "id": "q05",
+      "text": "TEST question 5: is 11 a prime number?"
+     },
+     {
+      "id": "q06",
+      "text": "TEST question 6: is 13 a prime number?"
+     },
+     {
+      "id": "q07",
+      "text": "TEST question 7: is 15 a prime number?"
+     },
+     {
+      "id": "q08",
+      "text": "TEST question 8: is 17 a prime number?"
+     }
+    ]
+   },
+   "expect": {
+    "error": "question q03 of the bundle is not item q03 of the definition"
+   }
+  }
+ ],
+ "bundle_failed_case": {
+  "from": "cfg_whole_run_ok",
+  "policy_change": "image_digests emptied",
+  "expect_error_prefix": "the bundle is not WHOLE_RUN_VERIFIED (FAILED)"
+ }
+}

@@ -14,6 +14,7 @@ twin of js/enclave_answer.js and gives the same results on vectors/enclave-answe
 
 read_answer never raises; what it cannot read is named in `problem` and the fields after it are None.
 Standard library only."""
+import base64
 import json
 import re
 
@@ -137,4 +138,105 @@ def read_answer(raw, shape):
         out["problem"] = ("no reply text in the %s shape" % shape) if h["status"] == 200 else "HTTP %d" % h["status"]
         return out
     out["votes"] = votes_in_reply(out["text"])
+    return out
+
+
+# ---------------------------------------------------------------------------------------------
+# The votes of a run (ENCLAVE_FETCH.md section 7, "Counting the votes"): the rules below are those already in force,
+# copied here so a reader gets the same table: the first answer counts (RUN_PLAN_1.md section 4, the checker's
+# first_answers); a call asks one item; a vote is read as the council records read it (python/yoriai_core.py,
+# parse_choice_text, SPEC.md section 9); a missing vote goes to yoriai-measure-v2 as null, an abstention.
+# ---------------------------------------------------------------------------------------------
+def _alias_map(defn):
+    m = {}
+    for o in defn["options"]:
+        for a in [o["id"], o.get("label", "")] + list(o.get("aliases", []) or []):
+            if a:
+                m[a.strip().lower()] = o["id"]
+                m[a.strip()] = o["id"]
+    return m
+
+
+def vote_of_text(text, defn, qid):
+    """-> (option id or None, None or why): the "votes" object of the JSON between the first { and the last } of the
+    reply text, its value for qid compared with each option's id, label and aliases, trimmed and lower-cased."""
+    if not isinstance(text, str):
+        return None, "no text"
+    s = text.strip()
+    a, b = s.find("{"), s.rfind("}")
+    if a < 0 or b <= a:
+        return None, "no JSON object in the reply"
+    try:
+        obj = json.loads(s[a:b + 1], parse_constant=_no_constants)
+    except ValueError:
+        return None, "the reply is not valid JSON"
+    if not isinstance(obj, dict) or not isinstance(obj.get("votes"), dict):
+        return None, "no votes object"
+    v = obj["votes"].get(qid)
+    if not isinstance(v, str):
+        return None, "missing vote for " + qid
+    amap = _alias_map(defn)
+    o = amap.get(v.strip().lower(), amap.get(v.strip()))
+    if o is None:
+        return None, "unknown option for " + qid
+    return o, None
+
+
+def run_votes(calls, first_answers, selected, models, shape, defn):
+    """The votes of one run's plan and provider.
+    calls: every call record the bundle holds (its records and plan_log.runs); first_answers: the checker's;
+    -> {"votes": {model: {question: option id or None}}, "answers": [...], "missing": [{question_id, model, why}]}."""
+    by = {}
+    for c in calls:
+        if isinstance(c, dict) and c.get("kind") == "call" and isinstance(c.get("body"), dict):
+            by[(c["body"].get("run"), c.get("seq"))] = c
+    first = {(a["question_id"], a["model"]): a for a in first_answers}
+    votes, answers, missing = {}, [], []
+    for m in models:
+        votes[m] = {}
+        for q in selected:
+            a = first.get((q, m))
+            if a is None:
+                votes[m][q] = None
+                missing.append({"question_id": q, "model": m, "why": "no answer"})
+                continue
+            c = by.get((a["run"], a["seq"]))
+            resp = (c or {}).get("body", {}).get("response") or {}
+            raw = base64.b64decode(resp.get("raw_b64") or "") if isinstance(resp.get("raw_b64"), str) else b""
+            r = read_answer(raw, shape)
+            vote, why = None, None
+            if r["status"] is not None and r["status"] != 200:
+                why = "HTTP %d" % r["status"]
+            elif r["problem"]:
+                why = r["problem"]
+            else:
+                vote, err = vote_of_text(r["text"], defn, q)
+                if err:
+                    why = "no vote: " + err
+            votes[m][q] = vote
+            answers.append({"question_id": q, "model": m, "run": a["run"], "seq": a["seq"], "status": r["status"], "framing": r["framing"], "vote": vote, "why": why})
+            if why:
+                missing.append({"question_id": q, "model": m, "why": why})
+    return {"votes": votes, "answers": answers, "missing": missing}
+
+
+def bundle_votes(bundle, check, defn):
+    """The votes of a bundle the checker found WHOLE_RUN_VERIFIED (check is check_bundle's result), with the definition
+    of its questions (an election file: options with id, label, aliases; items with id and text)."""
+    if not isinstance(check, dict) or check.get("verdict") != "WHOLE_RUN_VERIFIED":
+        return {"error": "the bundle is not WHOLE_RUN_VERIFIED (%s): no vote is read" % (check or {}).get("verdict")}
+    run = bundle["run"]
+    start = next(r for r in bundle["records"] if r.get("kind") == "run_start" and r["body"].get("run") == run)
+    cfg = bundle["plan_log"]["config"]
+    role = next(x["role"] for x in cfg["bundles"] if x["bundle_sha256"] == start["body"]["bundle_sha256"])
+    prov = next(p for p in cfg["providers"] if p["provider"] == start["body"]["plan"]["provider"])
+    selected = start["body"]["selected"]
+    items = {it["id"]: it.get("text") for it in defn["items"]}
+    texts = {q["id"]: q["text"] for q in bundle["questions"]["questions"]}
+    for q in selected:
+        if items.get(q) != texts.get(q):
+            return {"error": "question %s of the bundle is not item %s of the definition" % (q, q)}
+    calls = list(bundle["records"]) + [r for ch in (bundle["plan_log"].get("runs") or []) if isinstance(ch, list) for r in ch]
+    out = run_votes(calls, check["facts"].get("first_answers") or [], selected, prov["models"][role], prov["shape"], defn)
+    out.update({"provider": prov["provider"], "role": role, "run": run, "selected": selected})
     return out

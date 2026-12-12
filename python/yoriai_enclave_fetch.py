@@ -7,7 +7,13 @@ the same checks, in the same order, with the same statuses. Written new for YORI
 
     python3 yoriai_enclave_fetch.py check BUNDLE.json POLICY.json
 
-ends with WHOLE_RUN_VERIFIED, WHOLE_RUN_PENDING, RECORDS_VERIFIED or FAILED."""
+ends with WHOLE_RUN_VERIFIED, WHOLE_RUN_PENDING, RECORDS_VERIFIED or FAILED.
+
+    python3 yoriai_enclave_fetch.py votes BUNDLE.json POLICY.json DEFINITION.json
+
+prints, as JSON, the votes of a WHOLE_RUN_VERIFIED bundle and every missing vote with its reason (ENCLAVE_FETCH.md
+section 7, Counting the votes; python/yoriai_enclave_answer.py, bundle_votes). DEFINITION.json is the election file
+of the questions (for grounding 60, datasets/grounding-60-en/questions.json)."""
 
 import base64
 import hashlib
@@ -1018,6 +1024,19 @@ def _check_bundle(bundle, policy, state):
 
 
 def main(argv):
+    if len(argv) == 5 and argv[1] == 'votes':
+        # ENCLAVE_FETCH.md section 7, "Counting the votes": only a WHOLE_RUN_VERIFIED bundle gives votes
+        import yoriai_enclave_answer as EA
+        docs = []
+        for p in argv[2:5]:
+            with open(p, encoding='utf-8') as f:
+                docs.append(json.load(f))
+        bundle, policy, defn = docs
+        res = check_bundle(bundle, policy)
+        out = EA.bundle_votes(bundle, res, defn)
+        out['verdict'] = res['verdict']
+        print(json.dumps(out, indent=1, sort_keys=True, ensure_ascii=False))
+        return 1 if 'error' in out else 0
     if len(argv) != 4 or argv[1] != 'check':
         print(__doc__)
         return 2
