@@ -86,8 +86,8 @@ commit `15cf505`) also calls Google, through Google's own OpenAI-compatible path
 (`ghcr.io/ogasurfproject-jpg/yoriai-enclave-fetch@sha256:e27805134939ae1b5fac402ddd408188399380cbe562331593d8f05b8540dbba`,
 commit `0692edb`) is the second with port 8080 exposed, which Confidential Space needs before it lets a request in. The fourth
 (`ghcr.io/ogasurfproject-jpg/yoriai-enclave-fetch@sha256:7074777adbf88d81b28e741b877cf0268fef1f008747bf1dc7e5888247dd3f22`,
-commit `76864c5`) is the third asking the launcher for a PKI token, the kind whose certificate chain a reader checks against the
-pinned root.
+commit `76864c5`) is the first that asks the launcher for a PKI token, the kind whose certificate chain a reader checks
+against the pinned root.
 It is built and listed in `enclave/programs.json`, and the run uses it for all
 four providers; no judge is asked some other way and mixed in.
 
