@@ -201,7 +201,18 @@ python3 python/yoriai_enclave_fetch.py check bundle.json policy.json
 node -e "..."   # js/enclave_fetch.js, checkBundle(bundle, policy)
 ```
 
-and expect `WHOLE_RUN_VERIFIED`. The results the measurer reports are then read from the `response` of the calls in the records, by the published reading rules (WITNESS.md section 4), not taken from the measurer.
+and expect `WHOLE_RUN_VERIFIED`. The results the measurer reports are then read from the `response` of the calls in the records, by the rules below, not taken from the measurer.
+
+#### Reading the answers
+
+`response.raw_b64` holds every byte the server sent, so the body has to be taken out of the HTTP/1.1 message before it is read. `readAnswer(bytes, shape)` in `js/enclave_answer.js` and `read_answer(raw, shape)` in `python/yoriai_enclave_answer.py` do it the same way (vectors `enclave-answer-v1.json`):
+
+1. The status line is `HTTP/1.1 <three digits> `; the headers end at the first CRLF CRLF. Header names are compared lower-cased, values with spaces and tabs trimmed.
+2. The body: with `transfer-encoding: chunked`, the chunks joined, chunk extensions and trailers dropped, and nothing may follow the empty line after the last chunk; any other transfer-encoding is not read. With `content-length` and no transfer-encoding, exactly that many bytes, no more and no fewer. With neither, every byte up to the close. The providers send both kinds: on 2026-12-12 Anthropic and Google answered in chunks, OpenAI and xAI with `content-length`.
+3. The body is UTF-8 JSON (no byte order mark, no `NaN`). The reply text is read by the body shape of the run config, not by the provider's name: `anthropic-messages`, the `text` of every `content` part of type `text`, joined; `chat-completions`, `choices[0].message.content`. Gemini is called through Google's OpenAI-compatible path, so its answers are in the `chat-completions` shape; the Gemini row of WITNESS.md section 4 is for Google's native path and does not apply here.
+4. The votes are the `votes` object of the JSON between the first `{` and the last `}` of the reply text, string values only, as WITNESS.md section 10 and the council records read them. Text around the JSON is not read, so a reply that puts its JSON in a ```` ```json ```` fence gives the same votes as one without.
+
+A call whose answer cannot be read this way, or whose status is not 200, gives no votes; it is reported as such, not read in another way.
 
 ### 8. What a reader still has to look at
 

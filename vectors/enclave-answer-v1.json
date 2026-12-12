@@ -1,0 +1,386 @@
+{
+ "format": "yoriai-enclave-answer-vectors-v1",
+ "about": "Made-up answers of enclave fetch calls (response.raw_b64) and what readAnswer (js/enclave_answer.js) and read_answer (python/yoriai_enclave_answer.py) give for each. ENCLAVE_FETCH.md section 7, Reading the answers.",
+ "cases": [
+  {
+   "name": "anthropic_content_length",
+   "about": "Anthropic shape, content-length; the text parts are joined, other parts left out",
+   "shape": "anthropic-messages",
+   "raw_b64": "SFRUUC8xLjEgMjAwIE9LDQpjb250ZW50LXR5cGU6IGFwcGxpY2F0aW9uL2pzb24NCmNvbnRlbnQtbGVuZ3RoOiAyNjINCmNvbm5lY3Rpb246IGNsb3NlDQoNCnsiaWQiOiJtc2dfdGVzdCIsInR5cGUiOiJtZXNzYWdlIiwibW9kZWwiOiJ0ZXN0LW1vZGVsIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0Ijoie1widm90ZXNcIjoge1wiVDAxXCI6ICJ9LHsidHlwZSI6InRoaW5raW5nIiwidGhpbmtpbmciOiJ4In0seyJ0eXBlIjoidGV4dCIsInRleHQiOiJcInN1cHBvcnRlZFwifX0ifV0sInN0b3BfcmVhc29uIjoiZW5kX3R1cm4iLCJ1c2FnZSI6eyJpbnB1dF90b2tlbnMiOjEwLCJvdXRwdXRfdG9rZW5zIjo1fX0=",
+   "expect": {
+    "status": 200,
+    "framing": "content-length",
+    "problem": null,
+    "body_sha256": "2f5d522122da53370d3c493f7f2bf1da569854fe8cf1ead19a8fa872529b6986",
+    "text": "{\"votes\": {\"T01\": \"supported\"}}",
+    "votes": {
+     "T01": "supported"
+    }
+   }
+  },
+  {
+   "name": "anthropic_chunked",
+   "about": "Anthropic shape in chunks, as api.anthropic.com sent them on 2026-12-12",
+   "shape": "anthropic-messages",
+   "raw_b64": "SFRUUC8xLjEgMjAwIE9LDQpjb250ZW50LXR5cGU6IGFwcGxpY2F0aW9uL2pzb24NCnRyYW5zZmVyLWVuY29kaW5nOiBjaHVua2VkDQoNCjcNCnsiaWQiOiINCjI4DQptc2dfdGVzdCIsInR5cGUiOiJtZXNzYWdlIiwibW9kZWwiOiJ0ZXN0DQpjYg0KLW1vZGVsIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0Ijoie1widm90ZXNcIjoge1wiVDAxXCI6IFwic3VwcG9ydGVkXCJ9LCBcInJlYXNvbnNcIjoge1wiVDAxXCI6IFwiVGhlIHNvdXJjZSBzYXlzIHNvLlwifX0ifV0sInN0b3BfcmVhc29uIjoiZW5kX3R1cm4iLCJ1c2FnZSI6eyJpbnB1dF90b2tlbnMiOjEwLCJvdXRwdXRfdG9rZW5zIjo1fX0NCjANCg0K",
+   "expect": {
+    "status": 200,
+    "framing": "chunked",
+    "problem": null,
+    "body_sha256": "cae48561086135c5ae745881f57c157cfaf30ba254eb1c2d1d5324ee4bf09697",
+    "text": "{\"votes\": {\"T01\": \"supported\"}, \"reasons\": {\"T01\": \"The source says so.\"}}",
+    "votes": {
+     "T01": "supported"
+    }
+   }
+  },
+  {
+   "name": "chat_chunked_extensions",
+   "about": "chat-completions shape in three chunks, chunk extensions dropped",
+   "shape": "chat-completions",
+   "raw_b64": "SFRUUC8xLjEgMjAwIE9LDQpDb250ZW50LVR5cGU6IGFwcGxpY2F0aW9uL2pzb24NClRyYW5zZmVyLUVuY29kaW5nOiBDaHVua2VkDQoNCjE7bmFtZT12YWx1ZQ0Kew0KNjQ7bmFtZT12YWx1ZQ0KImlkIjoiY2hhdGNtcGwtdGVzdCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsIm1vZGVsIjoidGVzdC1tb2RlbCIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIg0KYzUNCjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50Ijoie1widm90ZXNcIjoge1wiVDAxXCI6IFwic3VwcG9ydGVkXCJ9LCBcInJlYXNvbnNcIjoge1wiVDAxXCI6IFwiVGhlIHNvdXJjZSBzYXlzIHNvLlwifX0ifSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjEwLCJjb21wbGV0aW9uX3Rva2VucyI6NX19DQowDQoNCg==",
+   "expect": {
+    "status": 200,
+    "framing": "chunked",
+    "problem": null,
+    "body_sha256": "8121c5842e995ed6d962212dfb62d9a2d2a7428e06cb2314a116c6243ed48a7b",
+    "text": "{\"votes\": {\"T01\": \"supported\"}, \"reasons\": {\"T01\": \"The source says so.\"}}",
+    "votes": {
+     "T01": "supported"
+    }
+   }
+  },
+  {
+   "name": "chat_chunked_trailer",
+   "about": "chunked with a trailer field after the last chunk",
+   "shape": "chat-completions",
+   "raw_b64": "SFRUUC8xLjEgMjAwIE9LDQp0cmFuc2Zlci1lbmNvZGluZzogY2h1bmtlZA0KDQozMg0KeyJpZCI6ImNoYXRjbXBsLXRlc3QiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCINCmY4DQptb2RlbCI6InRlc3QtbW9kZWwiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IntcInZvdGVzXCI6IHtcIlQwMVwiOiBcInN1cHBvcnRlZFwifSwgXCJyZWFzb25zXCI6IHtcIlQwMVwiOiBcIlRoZSBzb3VyY2Ugc2F5cyBzby5cIn19In0sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoxMCwiY29tcGxldGlvbl90b2tlbnMiOjV9fQ0KMA0KeC10cmFpbGVyOiAxDQoNCg==",
+   "expect": {
+    "status": 200,
+    "framing": "chunked",
+    "problem": null,
+    "body_sha256": "8121c5842e995ed6d962212dfb62d9a2d2a7428e06cb2314a116c6243ed48a7b",
+    "text": "{\"votes\": {\"T01\": \"supported\"}, \"reasons\": {\"T01\": \"The source says so.\"}}",
+    "votes": {
+     "T01": "supported"
+    }
+   }
+  },
+  {
+   "name": "chat_until_close",
+   "about": "no transfer-encoding and no content-length: the body is every byte up to the close",
+   "shape": "chat-completions",
+   "raw_b64": "SFRUUC8xLjEgMjAwIE9LDQpjb250ZW50LXR5cGU6IGFwcGxpY2F0aW9uL2pzb24NCmNvbm5lY3Rpb246IGNsb3NlDQoNCnsiaWQiOiJjaGF0Y21wbC10ZXN0Iiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwibW9kZWwiOiJ0ZXN0LW1vZGVsIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJ2b3Rlc1wiOiB7XCJUMDFcIjogXCJzdXBwb3J0ZWRcIn0sIFwicmVhc29uc1wiOiB7XCJUMDFcIjogXCJUaGUgc291cmNlIHNheXMgc28uXCJ9fSJ9LCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MTAsImNvbXBsZXRpb25fdG9rZW5zIjo1fX0=",
+   "expect": {
+    "status": 200,
+    "framing": "until close",
+    "problem": null,
+    "body_sha256": "8121c5842e995ed6d962212dfb62d9a2d2a7428e06cb2314a116c6243ed48a7b",
+    "text": "{\"votes\": {\"T01\": \"supported\"}, \"reasons\": {\"T01\": \"The source says so.\"}}",
+    "votes": {
+     "T01": "supported"
+    }
+   }
+  },
+  {
+   "name": "chat_fenced_json",
+   "about": "the reply text puts the JSON in a ```json fence, as gemini-3.8-flash did on 2026-12-12: the votes are read from the first { to the last }",
+   "shape": "chat-completions",
+   "raw_b64": "SFRUUC8xLjEgMjAwIE9LDQp0cmFuc2Zlci1lbmNvZGluZzogY2h1bmtlZA0KDQo0MA0KeyJpZCI6ImNoYXRjbXBsLXRlc3QiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCJtb2RlbCI6InRlc3QtbQ0KZjgNCm9kZWwiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6ImBgYGpzb25cbntcInZvdGVzXCI6IHtcIlQwMVwiOiBcInN1cHBvcnRlZFwifSwgXCJyZWFzb25zXCI6IHtcIlQwMVwiOiBcIlRoZSBzb3VyY2Ugc2F5cyBzby5cIn19XG5gYGAifSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjEwLCJjb21wbGV0aW9uX3Rva2VucyI6NX19DQowDQoNCg==",
+   "expect": {
+    "status": 200,
+    "framing": "chunked",
+    "problem": null,
+    "body_sha256": "d5ee471944f14feb8f1d56d8d39ea5d021ddfdef7a7106a72cfdb9d0e1343663",
+    "text": "```json\n{\"votes\": {\"T01\": \"supported\"}, \"reasons\": {\"T01\": \"The source says so.\"}}\n```",
+    "votes": {
+     "T01": "supported"
+    }
+   }
+  },
+  {
+   "name": "chunked_wins_over_content_length",
+   "about": "both transfer-encoding: chunked and content-length: the chunks are read (RFC 9112 section 6.3)",
+   "shape": "chat-completions",
+   "raw_b64": "SFRUUC8xLjEgMjAwIE9LDQpjb250ZW50LWxlbmd0aDogNQ0KdHJhbnNmZXItZW5jb2Rpbmc6IGNodW5rZWQNCg0KMWUNCnsiaWQiOiJjaGF0Y21wbC10ZXN0Iiwib2JqZWN0Ig0KMTBjDQo6ImNoYXQuY29tcGxldGlvbiIsIm1vZGVsIjoidGVzdC1tb2RlbCIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50Ijoie1widm90ZXNcIjoge1wiVDAxXCI6IFwic3VwcG9ydGVkXCJ9LCBcInJlYXNvbnNcIjoge1wiVDAxXCI6IFwiVGhlIHNvdXJjZSBzYXlzIHNvLlwifX0ifSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjEwLCJjb21wbGV0aW9uX3Rva2VucyI6NX19DQowDQoNCg==",
+   "expect": {
+    "status": 200,
+    "framing": "chunked",
+    "problem": null,
+    "body_sha256": "8121c5842e995ed6d962212dfb62d9a2d2a7428e06cb2314a116c6243ed48a7b",
+    "text": "{\"votes\": {\"T01\": \"supported\"}, \"reasons\": {\"T01\": \"The source says so.\"}}",
+    "votes": {
+     "T01": "supported"
+    }
+   }
+  },
+  {
+   "name": "text_without_votes",
+   "about": "a reply text with no JSON object: the text is read, the votes are empty",
+   "shape": "chat-completions",
+   "raw_b64": "SFRUUC8xLjEgMjAwIE9LDQpjb250ZW50LWxlbmd0aDogMjQ0DQoNCnsiaWQiOiJjaGF0Y21wbC10ZXN0Iiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwibW9kZWwiOiJ0ZXN0LW1vZGVsIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJJIHRoaW5rIHRoZSBhbnN3ZXIgaXMgc3VwcG9ydGVkLiJ9LCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MTAsImNvbXBsZXRpb25fdG9rZW5zIjo1fX0=",
+   "expect": {
+    "status": 200,
+    "framing": "content-length",
+    "problem": null,
+    "body_sha256": "98461f64628f5a0d91f53e33ed9c8ee6738295ce8fa458ef012662142ad0e355",
+    "text": "I think the answer is supported.",
+    "votes": {}
+   }
+  },
+  {
+   "name": "votes_strings_only",
+   "about": "only string values are votes",
+   "shape": "chat-completions",
+   "raw_b64": "SFRUUC8xLjEgMjAwIE9LDQpjb250ZW50LWxlbmd0aDogMjY1DQoNCnsiaWQiOiJjaGF0Y21wbC10ZXN0Iiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwibW9kZWwiOiJ0ZXN0LW1vZGVsIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJ2b3Rlc1wiOiB7XCJUMDFcIjogMSwgXCJUMDJcIjogXCJub3Rfc3VwcG9ydGVkXCJ9fSJ9LCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MTAsImNvbXBsZXRpb25fdG9rZW5zIjo1fX0=",
+   "expect": {
+    "status": 200,
+    "framing": "content-length",
+    "problem": null,
+    "body_sha256": "a9b5d594b88c1feeb547a482c07d65d2f9d756404ffb34f2c09d31e18b76890f",
+    "text": "{\"votes\": {\"T01\": 1, \"T02\": \"not_supported\"}}",
+    "votes": {
+     "T02": "not_supported"
+    }
+   }
+  },
+  {
+   "name": "http_429",
+   "about": "a refusal: the status is read, there is no reply text",
+   "shape": "anthropic-messages",
+   "raw_b64": "SFRUUC8xLjEgNDI5IEVycm9yDQpjb250ZW50LWxlbmd0aDogNzcNCg0KeyJ0eXBlIjoiZXJyb3IiLCJlcnJvciI6eyJ0eXBlIjoicmF0ZV9saW1pdF9lcnJvciIsIm1lc3NhZ2UiOiJyYXRlIGxpbWl0ZWQifX0=",
+   "expect": {
+    "status": 429,
+    "framing": "content-length",
+    "problem": "HTTP 429",
+    "body_sha256": null,
+    "text": null,
+    "votes": null
+   }
+  },
+  {
+   "name": "no_reply_text",
+   "about": "HTTP 200 without choices[0].message.content",
+   "shape": "chat-completions",
+   "raw_b64": "SFRUUC8xLjEgMjAwIE9LDQpjb250ZW50LWxlbmd0aDogMjMNCg0KeyJpZCI6IngiLCJjaG9pY2VzIjpbXX0=",
+   "expect": {
+    "status": 200,
+    "framing": "content-length",
+    "problem": "no reply text in the chat-completions shape",
+    "body_sha256": null,
+    "text": null,
+    "votes": null
+   }
+  },
+  {
+   "name": "shape_mismatch",
+   "about": "a chat-completions body read in the anthropic-messages shape: no reply text",
+   "shape": "anthropic-messages",
+   "raw_b64": "SFRUUC8xLjEgMjAwIE9LDQpjb250ZW50LWxlbmd0aDogMjk4DQoNCnsiaWQiOiJjaGF0Y21wbC10ZXN0Iiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwibW9kZWwiOiJ0ZXN0LW1vZGVsIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJ2b3Rlc1wiOiB7XCJUMDFcIjogXCJzdXBwb3J0ZWRcIn0sIFwicmVhc29uc1wiOiB7XCJUMDFcIjogXCJUaGUgc291cmNlIHNheXMgc28uXCJ9fSJ9LCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MTAsImNvbXBsZXRpb25fdG9rZW5zIjo1fX0=",
+   "expect": {
+    "status": 200,
+    "framing": "content-length",
+    "problem": "no reply text in the anthropic-messages shape",
+    "body_sha256": null,
+    "text": null,
+    "votes": null
+   }
+  },
+  {
+   "name": "other_transfer_encoding",
+   "about": "transfer-encoding other than chunked",
+   "shape": "chat-completions",
+   "raw_b64": "SFRUUC8xLjEgMjAwIE9LDQp0cmFuc2Zlci1lbmNvZGluZzogZ3ppcCwgY2h1bmtlZA0KDQowDQoNCg==",
+   "expect": {
+    "status": 200,
+    "framing": "transfer-encoding: gzip, chunked",
+    "problem": "a transfer-encoding other than chunked",
+    "body_sha256": null,
+    "text": null,
+    "votes": null
+   }
+  },
+  {
+   "name": "short_of_content_length",
+   "about": "fewer bytes than content-length (the connection closed early)",
+   "shape": "chat-completions",
+   "raw_b64": "SFRUUC8xLjEgMjAwIE9LDQpjb250ZW50LWxlbmd0aDogMzA4DQoNCnsiaWQiOiJjaGF0Y21wbC10ZXN0Iiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwibW9kZWwiOiJ0ZXN0LW1vZGVsIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJ2b3Rlc1wiOiB7XCJUMDFcIjogXCJzdXBwb3J0ZWRcIn0sIFwicmVhc29uc1wiOiB7XCJUMDFcIjogXCJUaGUgc291cmNlIHNheXMgc28uXCJ9fSJ9LCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MTAsImNvbXBsZXRpb25fdG9rZW5zIjo1fX0=",
+   "expect": {
+    "status": 200,
+    "framing": "content-length",
+    "problem": "the answer is shorter than its content-length",
+    "body_sha256": null,
+    "text": null,
+    "votes": null
+   }
+  },
+  {
+   "name": "bytes_after_content_length",
+   "about": "more bytes than content-length",
+   "shape": "chat-completions",
+   "raw_b64": "SFRUUC8xLjEgMjAwIE9LDQpjb250ZW50LWxlbmd0aDogMjk4DQoNCnsiaWQiOiJjaGF0Y21wbC10ZXN0Iiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwibW9kZWwiOiJ0ZXN0LW1vZGVsIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJ2b3Rlc1wiOiB7XCJUMDFcIjogXCJzdXBwb3J0ZWRcIn0sIFwicmVhc29uc1wiOiB7XCJUMDFcIjogXCJUaGUgc291cmNlIHNheXMgc28uXCJ9fSJ9LCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MTAsImNvbXBsZXRpb25fdG9rZW5zIjo1fX1Y",
+   "expect": {
+    "status": 200,
+    "framing": "content-length",
+    "problem": "bytes after the body",
+    "body_sha256": null,
+    "text": null,
+    "votes": null
+   }
+  },
+  {
+   "name": "two_content_lengths",
+   "about": "two different content-length values",
+   "shape": "chat-completions",
+   "raw_b64": "SFRUUC8xLjEgMjAwIE9LDQpjb250ZW50LWxlbmd0aDogMjk4DQpjb250ZW50LWxlbmd0aDogMw0KDQp7ImlkIjoiY2hhdGNtcGwtdGVzdCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsIm1vZGVsIjoidGVzdC1tb2RlbCIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50Ijoie1widm90ZXNcIjoge1wiVDAxXCI6IFwic3VwcG9ydGVkXCJ9LCBcInJlYXNvbnNcIjoge1wiVDAxXCI6IFwiVGhlIHNvdXJjZSBzYXlzIHNvLlwifX0ifSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjEwLCJjb21wbGV0aW9uX3Rva2VucyI6NX19",
+   "expect": {
+    "status": 200,
+    "framing": "content-length",
+    "problem": "a bad content-length",
+    "body_sha256": null,
+    "text": null,
+    "votes": null
+   }
+  },
+  {
+   "name": "ends_inside_a_chunk",
+   "about": "the answer stops inside a chunk",
+   "shape": "chat-completions",
+   "raw_b64": "SFRUUC8xLjEgMjAwIE9LDQp0cmFuc2Zlci1lbmNvZGluZzogY2h1bmtlZA0KDQo0MA0KeyJpZCI6ImNoYXRjbXBsLXRlc3Q=",
+   "expect": {
+    "status": 200,
+    "framing": "chunked",
+    "problem": "the answer ends inside a chunk",
+    "body_sha256": null,
+    "text": null,
+    "votes": null
+   }
+  },
+  {
+   "name": "no_last_chunk",
+   "about": "the chunks never reach the last (zero) chunk",
+   "shape": "chat-completions",
+   "raw_b64": "SFRUUC8xLjEgMjAwIE9LDQp0cmFuc2Zlci1lbmNvZGluZzogY2h1bmtlZA0KDQo1DQpoZWxsbw0K",
+   "expect": {
+    "status": 200,
+    "framing": "chunked",
+    "problem": "the answer ends inside the chunks",
+    "body_sha256": null,
+    "text": null,
+    "votes": null
+   }
+  },
+  {
+   "name": "bad_chunk_size",
+   "about": "a chunk size that is not hex",
+   "shape": "chat-completions",
+   "raw_b64": "SFRUUC8xLjEgMjAwIE9LDQp0cmFuc2Zlci1lbmNvZGluZzogY2h1bmtlZA0KDQp6eg0KaGVsbG8NCjANCg0K",
+   "expect": {
+    "status": 200,
+    "framing": "chunked",
+    "problem": "a bad chunk size",
+    "body_sha256": null,
+    "text": null,
+    "votes": null
+   }
+  },
+  {
+   "name": "chunk_without_crlf",
+   "about": "a chunk not followed by CRLF",
+   "shape": "chat-completions",
+   "raw_b64": "SFRUUC8xLjEgMjAwIE9LDQp0cmFuc2Zlci1lbmNvZGluZzogY2h1bmtlZA0KDQo1DQpoZWxsb1hYMA0KDQo=",
+   "expect": {
+    "status": 200,
+    "framing": "chunked",
+    "problem": "a chunk does not end with CRLF",
+    "body_sha256": null,
+    "text": null,
+    "votes": null
+   }
+  },
+  {
+   "name": "bytes_after_last_chunk",
+   "about": "bytes after the last chunk and its empty line",
+   "shape": "chat-completions",
+   "raw_b64": "SFRUUC8xLjEgMjAwIE9LDQp0cmFuc2Zlci1lbmNvZGluZzogY2h1bmtlZA0KDQoxZQ0KeyJpZCI6ImNoYXRjbXBsLXRlc3QiLCJvYmplY3QiDQoxMGMNCjoiY2hhdC5jb21wbGV0aW9uIiwibW9kZWwiOiJ0ZXN0LW1vZGVsIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJ2b3Rlc1wiOiB7XCJUMDFcIjogXCJzdXBwb3J0ZWRcIn0sIFwicmVhc29uc1wiOiB7XCJUMDFcIjogXCJUaGUgc291cmNlIHNheXMgc28uXCJ9fSJ9LCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MTAsImNvbXBsZXRpb25fdG9rZW5zIjo1fX0NCjANCg0KSFRUUC8xLjEgMjAwIE9LDQo=",
+   "expect": {
+    "status": 200,
+    "framing": "chunked",
+    "problem": "bytes after the last chunk",
+    "body_sha256": null,
+    "text": null,
+    "votes": null
+   }
+  },
+  {
+   "name": "no_status_line",
+   "about": "not an HTTP/1.1 status line",
+   "shape": "chat-completions",
+   "raw_b64": "SFRUUC8yIDIwMA0KY29udGVudC1sZW5ndGg6IDINCg0Ke30=",
+   "expect": {
+    "status": null,
+    "framing": null,
+    "problem": "no HTTP/1.1 status line",
+    "body_sha256": null,
+    "text": null,
+    "votes": null
+   }
+  },
+  {
+   "name": "headers_do_not_end",
+   "about": "the headers never end",
+   "shape": "chat-completions",
+   "raw_b64": "SFRUUC8xLjEgMjAwIE9LDQpjb250ZW50LXR5cGU6IGFwcGxpY2F0aW9uL2pzb24NCg==",
+   "expect": {
+    "status": 200,
+    "framing": null,
+    "problem": "the headers do not end",
+    "body_sha256": null,
+    "text": null,
+    "votes": null
+   }
+  },
+  {
+   "name": "body_with_bom",
+   "about": "a UTF-8 byte order mark before the JSON: not JSON",
+   "shape": "chat-completions",
+   "raw_b64": "SFRUUC8xLjEgMjAwIE9LDQpjb250ZW50LWxlbmd0aDogMzAxDQoNCu+7v3siaWQiOiJjaGF0Y21wbC10ZXN0Iiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwibW9kZWwiOiJ0ZXN0LW1vZGVsIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJ2b3Rlc1wiOiB7XCJUMDFcIjogXCJzdXBwb3J0ZWRcIn0sIFwicmVhc29uc1wiOiB7XCJUMDFcIjogXCJUaGUgc291cmNlIHNheXMgc28uXCJ9fSJ9LCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MTAsImNvbXBsZXRpb25fdG9rZW5zIjo1fX0=",
+   "expect": {
+    "status": 200,
+    "framing": "content-length",
+    "problem": "the body is not UTF-8 JSON",
+    "body_sha256": null,
+    "text": null,
+    "votes": null
+   }
+  },
+  {
+   "name": "body_with_nan",
+   "about": "NaN is not JSON",
+   "shape": "chat-completions",
+   "raw_b64": "SFRUUC8xLjEgMjAwIE9LDQpjb250ZW50LWxlbmd0aDogNTANCg0KeyJjaG9pY2VzIjpbeyJtZXNzYWdlIjp7ImNvbnRlbnQiOiJ7fSJ9fV0sIngiOk5hTn0=",
+   "expect": {
+    "status": 200,
+    "framing": "content-length",
+    "problem": "the body is not UTF-8 JSON",
+    "body_sha256": null,
+    "text": null,
+    "votes": null
+   }
+  },
+  {
+   "name": "body_not_utf8",
+   "about": "a byte that is not UTF-8",
+   "shape": "chat-completions",
+   "raw_b64": "SFRUUC8xLjEgMjAwIE9LDQpjb250ZW50LWxlbmd0aDogNDENCg0KeyJjaG9pY2VzIjpbeyJtZXNzYWdlIjp7ImNvbnRlbnQiOiL/In19XX0=",
+   "expect": {
+    "status": 200,
+    "framing": "content-length",
+    "problem": "the body is not UTF-8 JSON",
+    "body_sha256": null,
+    "text": null,
+    "votes": null
+   }
+  }
+ ]
+}

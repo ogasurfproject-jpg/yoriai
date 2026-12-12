@@ -20,17 +20,17 @@ REPOSITORY = "https://github.com/ogasurfproject-jpg/yoriai"
 # checkers. Their checkers, vectors and the CT log list the vectors read are.
 COMMON = ["log/key.json", "log/witnesses.json", "witness/attestors.json", "witness/confidential_space_root.crt", "witness/intel_trust_authority_root.crt", "witness/intel_sgx_root_ca.der", "SPEC.md", "LOG.md", "WITNESS.md", "SELECT.md", "CONVERT.md", "ENCLAVE_FETCH.md", "ATTESTED_JUDGE.md", "LICENSE",
           "vectors/measure-v2.json", "vectors/log-v1.json", "vectors/log-witness-v1.json", "vectors/witness-v1.json", "vectors/select-v1.json", "vectors/convert-v1.json",
-          "vectors/tdx-collateral-v1.json", "vectors/tdx-evidence-v1.json", "vectors/enclave-fetch-v1.json", "vectors/attested-judge-v1.json", "vectors/log-entries-v1.json", "enclave/ct/log_list.json"]
+          "vectors/tdx-collateral-v1.json", "vectors/tdx-evidence-v1.json", "vectors/enclave-fetch-v1.json", "vectors/attested-judge-v1.json", "vectors/log-entries-v1.json", "vectors/enclave-answer-v1.json", "enclave/ct/log_list.json"]
 PYTHON = (sorted("python/" + os.path.basename(p) for p in glob.glob(os.path.join(ROOT, "python", "*.py")))
           + ["vectors/check_python.py", "vectors/check_log_python.py", "vectors/check_log_witness_python.py", "vectors/check_witness_python.py", "vectors/check_select_python.py",
-             "vectors/check_convert_python.py", "vectors/check_tdx_python.py", "vectors/check_enclave_fetch_python.py", "vectors/check_attested_judge_python.py", "vectors/check_log_entries_python.py",
+             "vectors/check_convert_python.py", "vectors/check_tdx_python.py", "vectors/check_enclave_fetch_python.py", "vectors/check_attested_judge_python.py", "vectors/check_log_entries_python.py", "vectors/check_enclave_answer_python.py",
              "vectors/tdx_shared_python.py"]
           + sorted(os.path.relpath(p, ROOT).replace(os.sep, "/")
                    for p in glob.glob(os.path.join(ROOT, "records", "witnessed-council-20261204", "**", "*"), recursive=True)
                    if os.path.isfile(p)))
-NPM = ["js/measure.js", "js/log.js", "js/witness.js", "js/enclave.js", "js/select.js", "js/convert.js", "js/yoriai_tdx.js", "js/x509ct.js", "js/enclave_fetch.js", "js/attested_judge.js", "js/package.json",
+NPM = ["js/measure.js", "js/log.js", "js/witness.js", "js/enclave.js", "js/select.js", "js/convert.js", "js/yoriai_tdx.js", "js/x509ct.js", "js/enclave_fetch.js", "js/enclave_answer.js", "js/attested_judge.js", "js/package.json",
        "vectors/check_js.mjs", "vectors/check_log_js.mjs", "vectors/check_log_witness_js.mjs", "vectors/check_witness_js.mjs", "vectors/check_select_js.mjs",
-       "vectors/check_convert_js.mjs", "vectors/check_tdx_js.mjs", "vectors/check_enclave_fetch_js.mjs", "vectors/check_attested_judge_js.mjs", "vectors/check_log_entries_js.mjs", "vectors/tdx_shared_js.mjs"]
+       "vectors/check_convert_js.mjs", "vectors/check_tdx_js.mjs", "vectors/check_enclave_fetch_js.mjs", "vectors/check_attested_judge_js.mjs", "vectors/check_log_entries_js.mjs", "vectors/check_enclave_answer_js.mjs", "vectors/tdx_shared_js.mjs"]
 
 
 def git(*args):

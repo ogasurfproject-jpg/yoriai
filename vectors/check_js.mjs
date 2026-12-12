@@ -40,6 +40,9 @@ console.log(`javascript enclave fetch: ${efTotal - efBad.length} of ${efTotal} v
 const { run: runAttestedJudge } = await import("./check_attested_judge_js.mjs"); // a judge with attested weights (yoriai-attested-judge-v1)
 const [ajTotal, ajBad] = await runAttestedJudge();
 console.log(`javascript attested judge: ${ajTotal - ajBad.length} of ${ajTotal} vectors match`);
-const failed = bad.length || logBad.length || lwBad.length || witBad.length || selBad.length || conBad.length || leBad.length || tdxBad.length || efBad.length || ajBad.length;
-console.log(failed ? "VECTORS_FAIL " + [...bad.slice(0, 10), ...logBad.slice(0, 10), ...lwBad.slice(0, 10), ...witBad.slice(0, 10), ...selBad.map((k) => "select " + k).slice(0, 10), ...conBad.map((k) => "convert " + k).slice(0, 10), ...leBad.map((k) => "log entries " + k).slice(0, 10), ...tdxBad.map((k) => "tdx " + k).slice(0, 10), ...efBad.map((k) => "enclave fetch " + k).slice(0, 10), ...ajBad.map((k) => "attested judge " + k).slice(0, 10)].join(" ") : "VECTORS_PASS");
+const { run: runEnclaveAnswer } = await import("./check_enclave_answer_js.mjs"); // reading the answers of enclave fetch calls (ENCLAVE_FETCH.md section 7)
+const [eaTotal, eaBad] = await runEnclaveAnswer();
+console.log(`javascript enclave answer: ${eaTotal - eaBad.length} of ${eaTotal} vectors match`);
+const failed = bad.length || logBad.length || lwBad.length || witBad.length || selBad.length || conBad.length || leBad.length || tdxBad.length || efBad.length || ajBad.length || eaBad.length;
+console.log(failed ? "VECTORS_FAIL " + [...bad.slice(0, 10), ...logBad.slice(0, 10), ...lwBad.slice(0, 10), ...witBad.slice(0, 10), ...selBad.map((k) => "select " + k).slice(0, 10), ...conBad.map((k) => "convert " + k).slice(0, 10), ...leBad.map((k) => "log entries " + k).slice(0, 10), ...tdxBad.map((k) => "tdx " + k).slice(0, 10), ...efBad.map((k) => "enclave fetch " + k).slice(0, 10), ...ajBad.map((k) => "attested judge " + k).slice(0, 10), ...eaBad.map((k) => "enclave answer " + k).slice(0, 10)].join(" ") : "VECTORS_PASS");
 process.exit(failed ? 1 : 0);
