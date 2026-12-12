@@ -52,7 +52,7 @@ export async function run() {
     });
     enc.cases.forEach((c, k) => {
       total++;
-      const enclaves = "enclaves" in c ? (c.enclaves === "ita" ? [enc.enclave_ita] : c.enclaves) : [enc.enclave];
+      const enclaves = "enclaves" in c ? (c.enclaves === "ita" ? [enc.enclave_ita] : c.enclaves === "ita_only" ? [enc.enclave_ita_only] : c.enclaves) : [enc.enclave];
       const att = c.attestors === "test" ? [doc.test_attestor] : c.attestors;
       let same;
       if (c.kind === "service") {

@@ -13,8 +13,13 @@
 export const ISSUER = 'https://confidentialcomputing.googleapis.com'
 export const RECLAIM_AUDIENCE = 'https://reclaimprotocol.org'
 export const HARDWARE = ['GCP_AMD_SEV', 'GCP_AMD_SEV_ES', 'GCP_AMD_SEV_SNP', 'GCP_INTEL_TDX']
-export const ATTESTATION_TYPES = ['gcp']
+export const ATTESTATION_TYPES = ['gcp', 'ita']
 export const ENCLAVE_KIND = 'gcp-confidential-space'
+// An attestor whose boot has Intel Trust Authority as its one verifier (the Confidential Space launcher makes one
+// verifier client per boot, so such a boot has no token from Google): the entry's root is Intel's, it names the
+// issuer, and a record from it carries {"type": "ita", "report": <Intel's token>, "x5c": [...]}.
+export const ITA_ENCLAVE_KIND = 'gcp-confidential-space-ita'
+export const ITA_HARDWARE = ['INTEL_TDX'] // the hwmodel Intel's tokens give for the same hardware Google's call GCP_INTEL_TDX
 export const ITA_ALGS = { PS384: 'sha384', RS256: 'sha256' }
 const PSS_SALT_LEN = 48 // RFC 7518 section 3.5: as long as the hash, SHA-384's 48 bytes
 const HASH_LEN = { sha256: 32, sha384: 48, sha512: 64 }
@@ -674,8 +679,27 @@ export function checkRecordAttestation(attestation, signer, enclaves) {
   if (!ATTESTATION_TYPES.includes(attestation.type)) {
     return { ok: false, why: 'an attestation of type ' + JSON.stringify(attestation.type) + ', which this checker does not read', errors: ['attestation_type'] }
   }
+  if (attestation.type === 'ita' && !Array.isArray(attestation.x5c)) {
+    return { ok: false, why: 'an attestation of type "ita" is not {type, report, x5c}', errors: ['attestation_shape'] }
+  }
   if (typeof signer !== 'string' || !/^0x[0-9a-f]{40}$/.test(signer)) return { ok: false, why: 'no signer to attest', errors: ['no_signer'] }
   let first = null
+  if (attestation.type === 'ita') {
+    // Intel's token alone: only an entry of the Intel kind admits it, and such an entry admits nothing else.
+    for (const e of enclaves || []) {
+      if (!isObject(e) || e.kind !== ITA_ENCLAVE_KIND || typeof e.root_pem !== 'string') continue
+      const spec = { ...e, ita: { root_pem: e.root_pem, root_sha256: e.root_sha256, issuer: e.issuer } }
+      if (!Array.isArray(e.hardware)) spec.hardware = [...ITA_HARDWARE]
+      const r = checkIta({ report: attestation.report, x5c: attestation.x5c }, signer, spec)
+      if (r.ok) {
+        const c = r.claims
+        return { ok: true, why: 'attested: image ' + c.image_digest + ' on ' + c.hwmodel + ', debugging ' + c.dbgstat + ', by a token Intel Trust Authority issued at ' + c.iat, errors: [] }
+      }
+      if (first === null) first = r.errors
+    }
+    if (first === null) return { ok: false, why: 'no enclave is listed to check it against', errors: ['no_enclave'] }
+    return { ok: false, why: 'attestation refused: ' + first.join(', '), errors: first }
+  }
   for (const e of enclaves || []) {
     if (!isObject(e) || e.kind !== ENCLAVE_KIND || typeof e.root_pem !== 'string') continue
     let r

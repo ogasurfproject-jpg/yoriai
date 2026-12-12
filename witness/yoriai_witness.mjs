@@ -211,6 +211,18 @@ function listedEnclaves() {
     }))
   } catch { return [] }
 }
+// Whether the attestors file lists this attestor, by its url, under an entry of the Intel kind (section 13).
+// Only such an attestor is asked for Intel's token when it sends none with the claim.
+const ITA_KIND = 'gcp-confidential-space-ita'
+function listedForIntelAlone(attestorUrl) {
+  const f = opts.attestors || join(HERE, 'attestors.json')
+  try {
+    const want = new URL(attestorUrl).href
+    return (JSON.parse(readFileSync(f, 'utf8')).enclaves || []).some((e) => {
+      try { return !!e && e.kind === ITA_KIND && typeof e.url === 'string' && new URL(e.url).href === want } catch { return false }
+    })
+  } catch { return false }
+}
 
 // ------------------------------------------------------------------------------------------
 // a quiet logger for the attestor client that keeps what TLS was spoken (YW_DEBUG=1 shows the rest)
@@ -311,6 +323,12 @@ async function ask(reqFile, outFile) {
     const ita = await itaFor(attestorUrl, record.signer) // and, on Intel TDX, Intel's token about the same boot
     if (ita) attestation.ita = ita
     record.attestation = attestation
+  } else if (listedForIntelAlone(attestorUrl)) {
+    // A boot with Intel Trust Authority as its one verifier sends no token with the claim (the launcher makes one
+    // verifier client per boot); its attestor serves Intel's token, naming the signer, at /tee/attestations.
+    // Only an attestor listed under an entry of the Intel kind is asked: no other host gets a request here.
+    const ita = await itaFor(attestorUrl, record.signer)
+    if (ita) record.attestation = { type: 'ita', report: ita.report, x5c: ita.x5c }
   }
   if (record.claim.parameters.includes(key) || record.claim.context.includes(key)) die('the API key appears in the claim; not writing it', 4)
   mkdirSync(dirname(outFile) || '.', { recursive: true })

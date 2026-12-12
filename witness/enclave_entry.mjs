@@ -19,6 +19,11 @@
 //     time Intel issued it, with the same claims; the entry then names Intel's root and the issuer the token
 //     gives, so every record it admits must carry Intel's token too;
 //   - the entry, once made, admits the record's attestation.
+// A record whose attestor booted with Intel Trust Authority as its one verifier carries {type: "ita", report,
+// x5c} instead (the launcher makes one verifier client per boot, so that boot has no token from Google). For it
+// the entry is of the kind gcp-confidential-space-ita: its root is Intel's (--root, by default
+// witness/intel_trust_authority_root.crt), it names the issuer Intel's token gives, and the same claims are held,
+// the hardware being the one Intel's token names (INTEL_TDX for the machine Google's tokens call GCP_INTEL_TDX).
 // The entry names only the hardware the token names. A record of the same image on other hardware fails
 // until that hardware is added to the entry by hand, so the list says what every admitted record ran on.
 // Add the printed object to "enclaves" in witness/attestors.json; the root files must sit next to that file.
@@ -31,7 +36,8 @@ import { fileURLToPath } from 'node:url'
 // (as witness.js does for yoriai_witness.mjs).
 const HERE = dirname(fileURLToPath(import.meta.url))
 const {
-  checkIta, checkRecordAttestation, checkToken, ENCLAVE_KIND, HARDWARE, RECLAIM_AUDIENCE, rootSha256, summary, tokenTime, verifyItaToken, verifyToken
+  checkIta, checkRecordAttestation, checkToken, ENCLAVE_KIND, HARDWARE, ITA_ENCLAVE_KIND, ITA_HARDWARE, RECLAIM_AUDIENCE, rootSha256, summary, tokenTime,
+  verifyItaToken, verifyToken
 } = await import(existsSync(join(HERE, 'enclave.js')) ? join(HERE, 'enclave.js') : join(HERE, '..', 'js', 'enclave.js'))
 
 function fail (msg) {
@@ -62,7 +68,6 @@ if (!/^wss:\/\/[A-Za-z0-9.-]+(:[0-9]{1,5})?\/ws$/.test(opt.url)) fail('--url mus
 if (!opt.operator.trim()) fail('--operator is empty')
 const added = opt.added || tokyoDate()
 if (!/^\d{4}-\d{2}-\d{2}$/.test(added)) fail('--added must be YYYY-MM-DD')
-const rootPath = opt.root || join(HERE, 'confidential_space_root.crt')
 
 let doc
 try {
@@ -73,8 +78,74 @@ try {
 const record = doc && typeof doc === 'object' && doc.witness ? doc : (doc && doc.record) || null
 if (!record || typeof record !== 'object') fail('the file holds no witness record')
 const att = record.attestation
-if (!att || att.type !== 'gcp' || typeof att.report !== 'string') fail('the record carries no attestation of type gcp')
 if (typeof record.signer !== 'string' || !/^0x[0-9a-f]{40}$/.test(record.signer)) fail('the record names no signer')
+const iso = (t) => (typeof t === 'number' ? new Date(t * 1000).toISOString() : String(t))
+const show = (who, s) => {
+  console.log('token, as ' + who + ' issued it:')
+  console.log('  iat           ' + iso(s.iat) + ' (' + s.iat + ')')
+  console.log('  exp           ' + iso(s.exp))
+  console.log('  iss           ' + s.iss)
+  console.log('  aud           ' + JSON.stringify(s.aud))
+  console.log('  hwmodel       ' + s.hwmodel)
+  console.log('  swname        ' + s.swname)
+  console.log('  dbgstat       ' + s.dbgstat)
+  console.log('  support       ' + JSON.stringify(s.support_attributes))
+  console.log('  image_digest  ' + s.image_digest)
+  console.log('  eat_nonce     ' + JSON.stringify(s.eat_nonce))
+}
+
+if (att && att.type === 'ita') {
+  if (opt['ita-root']) fail('--ita-root is for a record that carries both tokens; for Intel\'s token alone, --root names Intel\'s root')
+  if (typeof att.report !== 'string' || !Array.isArray(att.x5c)) fail('the attestation of type ita is not {type, report, x5c}')
+  const itaRootPath = opt.root || join(HERE, 'intel_trust_authority_root.crt')
+  let itaRootPem
+  try {
+    itaRootPem = readFileSync(itaRootPath, 'utf8')
+  } catch (e) {
+    fail('cannot read Intel\'s root certificate: ' + e.message)
+  }
+  const iat = tokenTime(att.report)
+  if (iat === null) fail('Intel\'s token has no usable iat')
+  let iss
+  try {
+    iss = JSON.parse(Buffer.from(att.report.split('.')[1], 'base64url').toString('utf8')).iss
+  } catch {
+    fail('Intel\'s token cannot be read')
+  }
+  if (typeof iss !== 'string' || !iss) fail('Intel\'s token names no issuer')
+  const vi = verifyItaToken(att.report, att.x5c, itaRootPem, iat, iss)
+  const si = summary(vi.payload || {})
+  show('Intel Trust Authority', si)
+  console.log('  signer        ' + record.signer)
+  if (!vi.ok) fail('Intel\'s token does not hold against ' + basename(itaRootPath) + ': ' + vi.errors.join(', '))
+  if (typeof si.hwmodel !== 'string' || !ITA_HARDWARE.includes(si.hwmodel)) {
+    fail('Intel\'s token names no confidential hardware this checker knows: ' + JSON.stringify(si.hwmodel === undefined ? null : si.hwmodel))
+  }
+  const entry = {
+    kind: ITA_ENCLAVE_KIND,
+    operator: opt.operator.trim(),
+    url: opt.url,
+    source: opt.source,
+    image_digests: [opt.digest],
+    audience: RECLAIM_AUDIENCE,
+    hardware: [si.hwmodel],
+    root: basename(itaRootPath),
+    root_sha256: rootSha256(itaRootPem),
+    issuer: iss,
+    added
+  }
+  const withRoot = { ...entry, root_pem: itaRootPem }
+  const ti = checkIta({ report: att.report, x5c: att.x5c }, record.signer, { ...withRoot, ita: { root_pem: itaRootPem, root_sha256: entry.root_sha256, issuer: iss } })
+  if (!ti.ok) fail('Intel\'s token does not fit the entry: ' + ti.errors.join(', '))
+  const r = checkRecordAttestation(att, record.signer, [withRoot])
+  if (!r.ok) fail('the entry does not admit the record: ' + r.why)
+  console.log('entry for "enclaves" in witness/attestors.json:')
+  console.log(JSON.stringify(entry, null, 2))
+  console.log('ENCLAVE_ENTRY_OK ' + r.why)
+  process.exit(0)
+}
+if (!att || att.type !== 'gcp' || typeof att.report !== 'string') fail('the record carries no attestation of type gcp or ita')
+const rootPath = opt.root || join(HERE, 'confidential_space_root.crt')
 
 let rootPem
 try {
@@ -87,18 +158,7 @@ const at = tokenTime(att.report)
 if (at === null) fail('the token has no usable iat')
 const v = verifyToken(att.report, rootPem, at)
 const s = summary(v.payload || {})
-const iso = (t) => (typeof t === 'number' ? new Date(t * 1000).toISOString() : String(t))
-console.log('token, as Google issued it:')
-console.log('  iat           ' + iso(s.iat) + ' (' + s.iat + ')')
-console.log('  exp           ' + iso(s.exp))
-console.log('  iss           ' + s.iss)
-console.log('  aud           ' + JSON.stringify(s.aud))
-console.log('  hwmodel       ' + s.hwmodel)
-console.log('  swname        ' + s.swname)
-console.log('  dbgstat       ' + s.dbgstat)
-console.log('  support       ' + JSON.stringify(s.support_attributes))
-console.log('  image_digest  ' + s.image_digest)
-console.log('  eat_nonce     ' + JSON.stringify(s.eat_nonce))
+show('Google', s)
 console.log('  signer        ' + record.signer)
 if (!v.ok) fail('the token does not hold against ' + basename(rootPath) + ': ' + v.errors.join(', '))
 if (typeof s.hwmodel !== 'string' || !HARDWARE.includes(s.hwmodel)) {
@@ -126,17 +186,7 @@ if (opt['ita-root']) {
   if (typeof iss !== 'string' || !iss) fail('Intel\'s token names no issuer')
   const vi = verifyItaToken(part.report, part.x5c, itaRootPem, iat, iss)
   const si = summary(vi.payload || {})
-  console.log('token, as Intel Trust Authority issued it:')
-  console.log('  iat           ' + iso(si.iat) + ' (' + si.iat + ')')
-  console.log('  exp           ' + iso(si.exp))
-  console.log('  iss           ' + si.iss)
-  console.log('  aud           ' + JSON.stringify(si.aud))
-  console.log('  hwmodel       ' + si.hwmodel)
-  console.log('  swname        ' + si.swname)
-  console.log('  dbgstat       ' + si.dbgstat)
-  console.log('  support       ' + JSON.stringify(si.support_attributes))
-  console.log('  image_digest  ' + si.image_digest)
-  console.log('  eat_nonce     ' + JSON.stringify(si.eat_nonce))
+  show('Intel Trust Authority', si)
   if (!vi.ok) fail('Intel\'s token does not hold against ' + basename(opt['ita-root']) + ': ' + vi.errors.join(', '))
   ita = { root: basename(opt['ita-root']), root_sha256: rootSha256(itaRootPem), issuer: iss, root_pem: itaRootPem }
 }

@@ -67,7 +67,7 @@ def run():
                 bad.append("pss %d" % k)
         for k, c in enumerate(enc["cases"]):
             total += 1
-            enclaves = ([enc["enclave_ita"]] if c["enclaves"] == "ita" else c["enclaves"]) if "enclaves" in c else [enc["enclave"]]
+            enclaves = ([enc["enclave_ita"]] if c["enclaves"] == "ita" else [enc["enclave_ita_only"]] if c["enclaves"] == "ita_only" else c["enclaves"]) if "enclaves" in c else [enc["enclave"]]
             att = [doc["test_attestor"]] if c["attestors"] == "test" else c["attestors"]
             if c["kind"] == "service":
                 res = yw.check_service_witness(c["record"], att, endpoint=c.get("endpoint"), enclaves=enclaves)

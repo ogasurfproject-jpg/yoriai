@@ -587,8 +587,13 @@ def summary(p):
     }
 
 
-ATTESTATION_TYPES = ('gcp',)
+ATTESTATION_TYPES = ('gcp', 'ita')
 ENCLAVE_KIND = 'gcp-confidential-space'
+# An attestor whose boot has Intel Trust Authority as its one verifier (the Confidential Space launcher makes one
+# verifier client per boot, so such a boot has no token from Google): the entry's root is Intel's, it names the
+# issuer, and a record from it carries {"type": "ita", "report": <Intel's token>, "x5c": [...]}.
+ITA_ENCLAVE_KIND = 'gcp-confidential-space-ita'
+ITA_HARDWARE = ('INTEL_TDX',)  # the hwmodel Intel's tokens give for the same hardware Google's call GCP_INTEL_TDX
 SIGNER = re.compile(r'0x[0-9a-f]{40}')
 
 
@@ -678,9 +683,29 @@ def check_record_attestation(attestation, signer, enclaves):
     if attestation['type'] not in ATTESTATION_TYPES:
         return {'ok': False, 'why': 'an attestation of type %s, which this checker does not read' % json.dumps(attestation['type']),
                 'errors': ['attestation_type']}
+    if attestation['type'] == 'ita' and not isinstance(attestation.get('x5c'), list):
+        return {'ok': False, 'why': 'an attestation of type "ita" is not {type, report, x5c}', 'errors': ['attestation_shape']}
     if not isinstance(signer, str) or not SIGNER.fullmatch(signer):
         return {'ok': False, 'why': 'no signer to attest', 'errors': ['no_signer']}
     first = None
+    if attestation['type'] == 'ita':
+        # Intel's token alone: only an entry of the Intel kind admits it, and such an entry admits nothing else.
+        for e in enclaves or ():
+            if not isinstance(e, dict) or e.get('kind') != ITA_ENCLAVE_KIND or not isinstance(e.get('root_pem'), str):
+                continue
+            spec = dict(e, ita={'root_pem': e['root_pem'], 'root_sha256': e.get('root_sha256'), 'issuer': e.get('issuer')})
+            if not isinstance(e.get('hardware'), list):
+                spec['hardware'] = list(ITA_HARDWARE)
+            r = check_ita({'report': attestation['report'], 'x5c': attestation['x5c']}, signer, spec)
+            if r['ok']:
+                c = r['claims']
+                return {'ok': True, 'why': 'attested: image %s on %s, debugging %s, by a token Intel Trust Authority issued at %d' % (
+                    c['image_digest'], c['hwmodel'], c['dbgstat'], c['iat']), 'errors': []}
+            if first is None:
+                first = r['errors']
+        if first is None:
+            return {'ok': False, 'why': 'no enclave is listed to check it against', 'errors': ['no_enclave']}
+        return {'ok': False, 'why': 'attestation refused: ' + ', '.join(first), 'errors': first}
     for e in enclaves or ():
         if not isinstance(e, dict) or e.get('kind') != ENCLAVE_KIND or not isinstance(e.get('root_pem'), str):
             continue

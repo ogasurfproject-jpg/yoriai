@@ -22,7 +22,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { checkServiceWitness, checkWitness, claimSignData, eip191Digest, keccak256, recoverAddress } from '../js/witness.js'
-import { ENCLAVE_KIND, HARDWARE, ISSUER, RECLAIM_AUDIENCE, rootSha256 } from '../js/enclave.js'
+import { ENCLAVE_KIND, HARDWARE, ISSUER, ITA_ENCLAVE_KIND, RECLAIM_AUDIENCE, rootSha256 } from '../js/enclave.js'
 import { measure } from '../js/measure.js'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -302,15 +302,61 @@ provider('an Intel root that is not the one its hash names', 'The entry\'s Intel
 provider('Intel\'s token under an entry that does not name Intel', 'An entry without Intel\'s root reads Google\'s token only; the record\'s Intel token is not checked.',
   { ...plain, attestation: both(ita(itaToken(otherKey.address, {}, { iat: IT }))) }, { enclaves: [{ ...enclave, hardware: ['GCP_INTEL_TDX'] }] })
 
+// Intel Trust Authority's token alone ({type: "ita", report, x5c}), from a boot whose one verifier is Intel's: only an
+// entry of the Intel kind admits it, and its tokens name the hardware INTEL_TDX (cases say "ita_only").
+const enclaveItaOnly = {
+  ...enclave,
+  kind: ITA_ENCLAVE_KIND,
+  root_pem: pem('iroot.pem'),
+  root_sha256: rootSha256(pem('iroot.pem')),
+  issuer: ITA_ISSUER,
+  hardware: ['INTEL_TDX']
+}
+const O = { enclaves: 'ita_only' }
+const itaOnly = (report, x5c = ix5c) => ({ type: 'ita', report, x5c })
+const itaTdx = (address = enclaveKey.address, over = {}, opts = {}) => itaToken(address, { hwmodel: 'INTEL_TDX', ...over }, { iat: IT, ...opts })
+provider('Intel\'s token alone', 'A boot whose one verifier is Intel Trust Authority: the record carries Intel\'s token (PS384) and the certificates for its key, naming the signer, from the listed image on INTEL_TDX, under an entry of the Intel kind.',
+  { ...plain, attestation: itaOnly(itaTdx()) }, O)
+provider('Intel\'s token alone, in RS256', 'The same in RS256, as Intel\'s real tokens come.',
+  { ...plain, attestation: itaOnly(itaTdx(enclaveKey.address, {}, { alg: 'RS256' })) }, O)
+provider('Intel\'s token alone, under an entry that leaves hardware out', 'An entry of the Intel kind without hardware takes INTEL_TDX.',
+  { ...plain, attestation: itaOnly(itaTdx()) }, { enclaves: [(({ hardware, ...e }) => e)(enclaveItaOnly)] })
+provider('Intel\'s token alone, naming Google\'s hardware name', 'hwmodel GCP_INTEL_TDX is the name Google\'s tokens give; Intel\'s give INTEL_TDX.',
+  { ...plain, attestation: itaOnly(itaToken(enclaveKey.address, {}, { iat: IT })) }, O)
+provider('Intel\'s token alone, naming another key', 'Good, but it names a different signer.',
+  { ...plain, attestation: itaOnly(itaTdx(otherKey.address)) }, O)
+provider('Intel\'s token alone, from another chain', 'Signed by a certificate that does not lead to the listed Intel root.',
+  { ...plain, attestation: itaOnly(itaTdx(enclaveKey.address, {}, { key: 'oileaf.key', cert: 'oileaf.pem' }), ['oileaf.pem', 'oiroot.pem'].map(der64)) }, O)
+provider('Intel\'s token alone, for another image', 'Intel says another container image ran.',
+  { ...plain, attestation: itaOnly(itaTdx(enclaveKey.address, { submods: { container: { image_digest: 'sha256:' + '00'.repeat(32) }, confidential_space: { support_attributes: ['STABLE'] } } })) }, O)
+provider('Intel\'s token alone, for the debug image', 'Debugging on, by Intel\'s word.',
+  { ...plain, attestation: itaOnly(itaTdx(enclaveKey.address, { dbgstat: 'enabled' })) }, O)
+provider('Intel\'s token alone, from another issuer', 'The iss is not the entry\'s issuer.',
+  { ...plain, attestation: itaOnly(itaTdx(enclaveKey.address, { iss: 'https://example.com' })) }, O)
+provider('Intel\'s token alone, issued after its certificate expired', 'Its iat is a day past the Intel-shaped signing certificate\'s end.',
+  { ...plain, attestation: itaOnly(itaTdx(enclaveKey.address, {}, { iat: iNotAfter + 86400 })) }, O)
+provider('Intel\'s token alone, without the certificates in shape', 'The attestation of type ita has no list x5c.',
+  { ...plain, attestation: { type: 'ita', report: itaTdx() } }, O)
+provider('Intel\'s token alone, under Google\'s entry', 'An entry of Google\'s kind does not read a record of type ita, even one that names Intel\'s root.',
+  { ...plain, attestation: itaOnly(itaTdx()) }, { enclaves: [enclave, enclaveIta] })
+provider('Google\'s token under an entry of the Intel kind', 'An entry of the Intel kind admits nothing but Intel\'s token alone.',
+  { ...plain, attestation: att(tdx) }, O)
+provider('Intel\'s token alone, an Intel root that is not the one its hash names', 'The entry\'s root_sha256 names another certificate.',
+  { ...plain, attestation: itaOnly(itaTdx()) }, { enclaves: [{ ...enclaveItaOnly, root_sha256: '00'.repeat(32) }] })
+provider('Intel\'s token alone, under both kinds of entry', 'Google\'s entry first, then the Intel kind: the Intel kind admits it.',
+  { ...plain, attestation: itaOnly(itaTdx()) }, { enclaves: [enclave, enclaveItaOnly] })
+
 const svcPlain = signClaim(withTime(svcBase.record), enclaveKey)
 service('the service, through an attested key', 'A call to the measurement service (section 12), signed by the attested key.',
   { ...svcPlain, attestation: att(good) })
 service('the service, through a key no one places', 'The same call without the attestation.', svcPlain)
 service('the service, through a key Google and Intel both place', 'The call of section 12, with both tokens, under the entry that names Intel\'s root.',
   { ...svcPlain, attestation: both(ita(itaGood)) }, I)
+service('the service, through a key Intel alone places', 'The call of section 12, with Intel\'s token alone, under an entry of the Intel kind.',
+  { ...svcPlain, attestation: itaOnly(itaTdx()) }, O)
 
 // ---------- expected results, from the Python checker; the JavaScript checker must agree ----------
-writeFileSync(join(dir, 'cases.json'), JSON.stringify({ enclave, enclave_ita: enclaveIta, test_attestor: testAttestor, cases }))
+writeFileSync(join(dir, 'cases.json'), JSON.stringify({ enclave, enclave_ita: enclaveIta, enclave_ita_only: enclaveItaOnly, test_attestor: testAttestor, cases }))
 const py = JSON.parse(execFileSync('python3', ['-I', '-c', `
 import json, sys
 sys.path.insert(0, ${JSON.stringify(join(ROOT, 'python'))})
@@ -318,7 +364,7 @@ import yoriai_witness as yw
 d = json.load(open(${JSON.stringify(join(dir, 'cases.json'))}))
 out = []
 for c in d['cases']:
-    enclaves = [d['enclave']] if c.get('enclaves') is None else ([d['enclave_ita']] if c['enclaves'] == 'ita' else c['enclaves'])
+    enclaves = [d['enclave']] if c.get('enclaves') is None else ([d['enclave_ita']] if c['enclaves'] == 'ita' else [d['enclave_ita_only']] if c['enclaves'] == 'ita_only' else c['enclaves'])
     att = [d['test_attestor']] if c['attestors'] == 'test' else c['attestors']
     if c['kind'] == 'service':
         r = yw.check_service_witness(c['record'], att, endpoint=c.get('endpoint'), enclaves=enclaves)
@@ -330,7 +376,7 @@ print(json.dumps(out))
 `], { encoding: 'utf8' }))
 let differ = 0
 cases.forEach((c, i) => {
-  const enclaves = c.enclaves === undefined ? [enclave] : (c.enclaves === 'ita' ? [enclaveIta] : c.enclaves)
+  const enclaves = c.enclaves === undefined ? [enclave] : (c.enclaves === 'ita' ? [enclaveIta] : c.enclaves === 'ita_only' ? [enclaveItaOnly] : c.enclaves)
   const att = c.attestors === 'test' ? [testAttestor] : c.attestors
   const r = c.kind === 'service'
     ? checkServiceWitness(c.record, { attestors: att, endpoint: c.endpoint || null, measure, enclaves })
@@ -376,22 +422,31 @@ for (const kf of ['ileaf.key', 'k2049.key']) {
 }
 
 const section = {
-  about: 'WITNESS.md section 13: records signed by an attestor key that no list pins, carrying the token of an enclave (Google Confidential Space, PKI). The enclave entry here holds a throwaway test root; a real entry names Google\'s root, witness/confidential_space_root.crt. Each case is checked with check_witness (kind provider) or check_service_witness (kind service), against the pinned test_attestor (or the addresses the case lists) and the enclaves given (the entry below unless the case lists its own). For every case both checkers must give exactly the listed checks, in order. A case whose enclaves is "ita" is checked against enclave_ita instead: the same entry on Intel TDX that also names a throwaway root shaped like Intel Trust Authority\'s (RSA 3072, certificates signed with SHA-512), so its records must carry Intel\'s token too (PS384 or RS256, its kid the SHA-384 of the signing certificate, beside the certificates Intel serves for its key). pss holds RSASSA-PSS answers from node\'s OpenSSL: [hash, n, e, message, signature, salt length to require, whether it verifies], all hex.',
+  about: 'WITNESS.md section 13: records signed by an attestor key that no list pins, carrying the token of an enclave (Google Confidential Space, PKI). The enclave entry here holds a throwaway test root; a real entry names Google\'s root, witness/confidential_space_root.crt. Each case is checked with check_witness (kind provider) or check_service_witness (kind service), against the pinned test_attestor (or the addresses the case lists) and the enclaves given (the entry below unless the case lists its own). For every case both checkers must give exactly the listed checks, in order. A case whose enclaves is "ita" is checked against enclave_ita instead: the same entry on Intel TDX that also names a throwaway root shaped like Intel Trust Authority\'s (RSA 3072, certificates signed with SHA-512), so its records must carry Intel\'s token too (PS384 or RS256, its kid the SHA-384 of the signing certificate, beside the certificates Intel serves for its key). A case whose enclaves is "ita_only" is checked against enclave_ita_only: an entry of the kind gcp-confidential-space-ita, for a boot whose one verifier is Intel Trust Authority, whose root is the Intel-shaped one and whose hardware is INTEL_TDX, the name Intel\'s tokens give; its records carry {type: "ita", report, x5c}, Intel\'s token alone. pss holds RSASSA-PSS answers from node\'s OpenSSL: [hash, n, e, message, signature, salt length to require, whether it verifies], all hex.',
   made_by: 'witness/make_enclave_vectors.mjs',
   sha2,
   pss,
   enclave,
   enclave_ita: enclaveIta,
+  enclave_ita_only: enclaveItaOnly,
   cases
 }
 // The file is Python's json.dumps(indent=1, ensure_ascii=False): written back the same way, only the new
-// member changes.
+// member changes. Cases this file does not make (the last one, of section 3, written by hand) are kept after
+// the ones it makes, with the sentence of about that tells of them.
 rmSync(dir, { recursive: true, force: true })
 execFileSync('python3', ['-I', '-c', [
   'import json, sys',
   'f = sys.argv[1]',
   'd = json.load(open(f, encoding="utf-8"))',
-  'd["enclave"] = json.load(sys.stdin)',
+  'new = json.load(sys.stdin)',
+  'old = d.get("enclave") or {}',
+  'names = {c["name"] for c in new["cases"]}',
+  'kept = [c for c in old.get("cases", []) if c["name"] not in names]',
+  'new["cases"] += kept',
+  'i = old.get("about", "").find(" The last case")',
+  'new["about"] += old["about"][i:] if kept and i >= 0 else ""',
+  'd["enclave"] = new',
   'open(f, "w", encoding="utf-8").write(json.dumps(d, indent=1, ensure_ascii=False) + "\\n")'
 ].join('\n'), file], { input: JSON.stringify(section) })
 console.log('ENCLAVE_VECTORS_WRITTEN ' + cases.length + ' cases, the claim time ' + T + ', ' + file)
