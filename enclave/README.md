@@ -11,7 +11,7 @@ The programs that run inside Google Confidential Space on Intel TDX. Their recor
 | `ct/` | Chrome's Certificate Transparency log list baked into the fetch image | |
 | `RUN_PLAN_1.md` | the plan of the first whole run (draft) | |
 
-Status (2026-12-11): the fetch image `sha256:7074777adbf88d81b28e741b877cf0268fef1f008747bf1dc7e5888247dd3f22` (commit `76864c5`, workflow run 48802046773, the program's fourth image, the first that asks the launcher for a PKI token) is built and listed in `programs.json`; the second, which exposed no port, and the third, whose OIDC token carried no certificate chain, were taken out before any run. Neither program has made a real run yet.
+Status (2026-12-23): the fetch image `sha256:7074777adbf88d81b28e741b877cf0268fef1f008747bf1dc7e5888247dd3f22` (commit `76864c5`, workflow run 48802046773, the program's fourth image, the first that asks the launcher for a PKI token) is built and listed in `programs.json`; the second, which exposed no port, and the third, whose OIDC token carried no certificate chain, were taken out before any run. The fetch program has made three series of real runs with this image; the third counts ([`records/enclave-fetch-h981144-20261223_133544/`](../records/enclave-fetch-h981144-20261223_133544/)). The judge has made no real run yet.
 
 ## Images
 

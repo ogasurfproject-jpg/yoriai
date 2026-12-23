@@ -186,6 +186,29 @@ The first three records, from Anthropic, OpenAI and xAI on 2026-12-04, are in [`
 
 The time of a witnessed call no longer rests on the caller's clock. Each record now names the newest Bitcoin block when it was made, inside the context the attestor signs, so it was signed after that block; in a witnessed council every ballot names the SHA-256 of the records it counts, so a Bitcoin timestamp of the signed result bounds them from above (WITNESS.md, section 11). Issue 2 runs this way. The measurement service takes the records with the votes, as `witnesses`, and reports for each voter whether every record holds and every vote is the one in a signed reply; with a receipt, that report is committed in the log and computed again by `python/yoriai_log.py` (WITNESS.md, section 10).
 
+## A run whose measurer chose neither the questions nor the answers
+
+A benchmark asks its reader to trust the person who ran it: that the questions were not picked after a look at the answers, that no run was repeated until it came out well, that the answers were not edited. On 2026-12-23 YORIAI published a run in which each of those can be checked instead ([`records/enclave-fetch-h981144-20261223_133544/`](records/enclave-fetch-h981144-20261223_133544/)).
+
+- **The questions.** The plan, which names the SHA-256 of a set of 60 questions, was put in a public log, and six outside witnesses cosigned it 7 hours 44 minutes before a Bitcoin block was mined. The hash of that block, which nobody could know in advance, selected the 20 questions to ask.
+- **The calls.** A program in Google Confidential Space called Anthropic, OpenAI, Google and xAI itself. It signed all 164 calls into one chain, with every byte the providers sent back, and its image can be rebuilt byte for byte from this repository.
+- **The runs.** The start of each run was in the log, cosigned, before its first call. A run that is stopped, repeated or left out shows there.
+
+All 164 calls were answered, and all 8 bundles check as `WHOLE_RUN_VERIFIED`. Checking one needs no network, no account and no API key:
+
+```bash
+python3 python/yoriai_enclave_fetch.py check records/enclave-fetch-h981144-20261223_133544/publish/bundle_openai.json records/enclave-fetch-h981144-20261223_133544/publish/check_policy.json
+# the last line: WHOLE_RUN_VERIFIED
+```
+
+The policy there asks for the cosignatures of 3 of the 6 pinned witnesses. The bundles carry all six: set `min_cosigners` to 6 and every one still passes. More than half is what rules out two versions of the log shown to different witnesses ([`ENCLAVE_FETCH.md`](ENCLAVE_FETCH.md), section 8).
+
+**What the eight models answered.** They held 1.096 voters' worth of independent judgement. These 20 questions were easy for them: seven of the eight were right on all 19 that have a people's label, and judges who are all right agree. Dealing each question's answers out among the models at random gives 1.102, so nearly all of the number comes from the questions. It says that eight judges added almost nothing to one here; it does not say that they copy each other. All 160 votes are the same as those the same models gave in the three rounds of grounding 60, asked by another route.
+
+**It took three series.** [The first](records/enclave-fetch-h980799-20261219_20261220/) is published with its hole: one OpenAI run never ended, so OpenAI has no result there and was not asked again. By the rules fixed before it, a complete series then had to come between before another could count. That is [the second](records/enclave-fetch-h980948-20261221_103018/), and it is not counted. The third is the one above.
+
+**What still has to be trusted.** Google, whose token says which image ran; no Intel evidence came with this boot. The providers, for which model really answered. And the 20 questions come from one public set, so the numbers are about this run, not about AI models in general.
+
 ## Recompute Issue 1 yourself
 
 Two files, Python 3, no network after the download:
@@ -307,6 +330,9 @@ Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evalua
 | `WITNESS.md` | witness records: which model answered, checked against the provider's own TLS answer (`yoriai-witness-v1`) |
 | `python/yoriai_witness.py`, `js/witness.js` | check a witness record (Python standard library; JavaScript without dependencies) |
 | `witness/` | the caller that asks a model through the attestor (`yoriai_witness.mjs`), the caller that calls the measurement service through it (`yoriai_service_witness.mjs`), the pinned attestors, and the first records |
+| `ENCLAVE_FETCH.md` | calls made by an enclave: a whole run in which the measurer chose neither the questions nor the answers (`yoriai-enclave-fetch-v1`) |
+| `python/yoriai_enclave_fetch.py`, `js/enclave_fetch.js` | check such a run from its bundle (`WHOLE_RUN_VERIFIED`), and read its votes |
+| `enclave/` | the programs that run in the enclave, and how their images are rebuilt byte for byte |
 | `python/yoriai_verify.py` and its core | the verifier for signed council records |
 | `python/yoriai_index.py` | verify an index issue from its two files, or against the live site |
 | `python/yoriai_compare.py` | recompute and check a comparison with known answers |
@@ -327,6 +353,9 @@ Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evalua
 | `records/compare-chaosnli-mnli-60-std/` | the ChaosNLI-MNLI council record and its signed comparison with Kohli 2026 |
 | `replications/remora-sap-v3/` | a joint replication with REMORA (SAP v3, 1,231 items, three models): the plan committed before the data was downloaded for the measurement, the script, the source of the recount workflow, the results and the order of events |
 | `records/witnessed-council-20261204/` | the first witnessed council: four models from four companies, every counted reply checked against its provider's TLS answer |
+| `records/enclave-fetch-h980799-20261219_20261220/` | the first series of enclave runs, closed without being complete: one OpenAI run never ended |
+| `records/enclave-fetch-h980948-20261221_103018/` | the second series, the complete one that had to come between; not counted |
+| `records/enclave-fetch-h981144-20261223_133544/` | the third series, which counts: 8 bundles, each `WHOLE_RUN_VERIFIED`, and the votes |
 | `anchors/` | OpenTimestamps proofs (Bitcoin) of Issue 1's keys, definition and result, of Issue 2's questions, the people's ballot settings and commitments, and the sealed forecast of the people's answers, and of the ChaosNLI record's keys and results |
 
 The service that runs councils (choosing the models, putting the questions, collecting and signing the replies) is operated by Yakumo Co., Ltd. and is not part of this repository. Everything needed to check its output is.
@@ -346,6 +375,8 @@ AI 独立性指数の第 1 号では、4 社 8 体の AI が持っていた判�
 第 1 号には、同じ記録から 2 つの確かめも足しました(2026-12-02)。問いを引き直すと、実効票数の 95% の幅は 1.292〜2.346 で、1 号の数字は問いの選び方で大きく動きます。会社の札を 8 体に配り直す全 40,320 通りと比べると、同じ会社どうしの一致の高さ(0.932 対 0.885、差 0.046)は p 0.019 で偶然とは言いにくいものの、全体の実効票数を問いの性質で説明できる幅の外へ動かす程ではありません。
 
 ChaosNLI-MNLI の 60 組では、Kohli(2026)の聞き方にできるだけ合わせて(英語、標準の 3 ラベル、棄権なし、1 回に 1 組)4 社 8 体に答えさせ、同じ署名つきの票から両方の数字を出しました。誤りの相関は 0.498(95% 0.392〜0.602)で論文の 0.391 以上、9 人に換算した Kish の実効票数は 1.804 で論文の 2.18 より少なく、正解を使わない実効票数 2.095 も、問いの性質だけで説明できる幅(2.112〜2.141)より小さい値でした。8 体の多数決の正解率は、4 対 4 の同票を誤りと数えて 0.583、同票に正解が入っていれば正しいと数えても 0.650 で、いちばん良い 1 体(0.683)に届きませんでした。人の多数の答えで分けると盲点が見えます。人の多数が「含意」とした 29 組では、8 体の多数決が合っていたのは 11 組で、8 体がそろって外したのが 5 組ありました(100 人の票から 8 人を引いた場合の期待は約 0.02 組、`by_category.py` で計算し直せます)。各組の 100 人と比べると、8 体は独立した人の約 2.5 人分にあたります。誤りを、人にとっての難しさが同じくらいの組の中だけで入れ替えると、誤りの相関は 0.02 前後にしかならず、0.498 には一度も届きません。8 体がそろって外す組も 7 ではなく約 0.03 です。8 体の誤りの多くは少数の人も選んだ答えなので、盲点は「難しい組でつまずく」ことではなく「同じ少数派の読み方をそろって選ぶ」ことです(`with_people.py` で計算し直せます)。記録は `records/compare-chaosnli-mnli-60-std/` にあり、上のコマンド 1 つで計算し直せます。
+
+測った側が、問いも答えも選べない形の回も公開しました(2026-12-23、[`records/enclave-fetch-h981144-20261223_133544/`](records/enclave-fetch-h981144-20261223_133544/))。60 問の組の SHA-256 を名指しした計画を先に公開の台帳に載せ、外の証人 6 者が副署し、その 7 時間 44 分後に掘られた Bitcoin のブロックのハッシュが、聞く 20 問を決めました。4 社(Anthropic、OpenAI、Google、xAI)への 164 回の呼び出しは、Google Confidential Space の中のプログラムが自分で行い、返ってきたバイトを全部、1 本の鎖に署名して残しています。途中でやめた回、やり直した回、出さなかった回は台帳に見えます。8 つの束はどれも `WHOLE_RUN_VERIFIED` で、上の英語の節のコマンドで、網も鍵も無しに誰でも確かめられます。8 体の独立した判断は 1.096 人分でした。ただし、この 20 問は AI には易しく、人の答えがある 19 問に 8 体のうち 7 体は全問正解しています。そろって正しければ数は 1 に近づくので、互いに写し合っている証拠ではありません。ここまでに 3 回かかりました。1 回目は OpenAI の 1 つの run が終わらず、欠けたまま公開しています。2 回目は、先に決めた規則で間に挟む回で、数えません。残る前提は、どの image が動いたかを言う Google の札と、どのモデルが答えたかについての提供会社の言葉です。
 
 自前の問い grounding 60(`datasets/grounding-60-en/`、CC BY 4.0)では、「答えは出典に支持されるか、支持されないか、矛盾するか」の 60 組について、問いと数え方を先に固定し、作り手の意図した答えを封じ、AI の回しと封を人の判定が始まる前に Bitcoin に刻んでから、4 社 8 体の AI(呼び出しはすべて証人つき)と Prolific の 50 人に答えさせました。1 回目で 8 体が持っていた独立した判断は 1.092 人分で、50 人から引いた人なら約 1.191 人分にあたります(8 人なら 2.296 人分)。人の多数の答えに対して、いちばん良い 1 体は 59 問中 0.983、8 体の多数決は 0.966(同票は誤りとして数えた値)でした。8 体の外し方は、問いが人にとってどれだけ難しかったかで説明できる以上にそろっていました(誤りの相関 0.699、難しさで説明できる幅は 0.588〜0.643)。誤り 17 個のうち 12 個は出典の範囲を広げた問いに集まり、そこは人と作り手の答えも分かれた所です。`python3 datasets/grounding-60-en/compute.py --check` で、署名つきの記録からすべての数字を計算し直せます。
 
