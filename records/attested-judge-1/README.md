@@ -35,8 +35,19 @@ The program that computes these, `compute.py`, was in the repository before the 
 **1. Repeat.** Ministral 3 8B gave the same text on both machines for 60 of 60 questions. Qwen3 8B gave the same text on
 both machines for 60 of 60 questions.
 
-**2. Replay outside the enclave.** Not made yet. `.github/workflows/judge-replay.yml` does it on a GitHub-hosted runner, from
-the bundles in this folder, and the counts will be put here whatever they are.
+**2. Replay outside the enclave.** On machines of GitHub's, without any enclave, `.github/workflows/judge-replay.yml` fetched each
+file from its publisher, sent the recorded request bytes again and compared the texts (`replays/`, counted by `replays.py`):
+
+| bundle | llama-server | CPU | same text, of 60 | same vote, of 60 |
+|---|---|---|---|---|
+| `bundle_ministral_1.json` | the image's own | Intel Xeon 6975P-C | 60 | 60 |
+| `bundle_qwen3_1.json` | the image's own | AMD EPYC 9V74 | 60 | 60 |
+| `bundle_ministral_1.json` | the same commit, built there for AVX2 | AMD EPYC 9V74 | 42 | 59 |
+| `bundle_qwen3_1.json` | the same commit, built there for AVX2 | Intel Xeon Platinum 8573C | 50 | 60 |
+
+With the same program file every text came out the same, on Intel and on AMD. Built for other vector instructions, the same
+source gives other roundings and some of the texts come out differently. One vote of the 120 changed (Ministral, G31).
+The image's program can be rebuilt byte for byte, so using it asks for no trust in us.
 
 **3. Votes.** Every one of the 60 answers of both models could be read as a vote; none is missing.
 
@@ -82,6 +93,8 @@ same models at full precision, about larger ones, or about other questions.
 ```bash
 python3 records/attested-judge-1/compute.py --check
 # checks the four bundles and computes every number again; the last line: JUDGE_RESULTS_VERIFIED
+python3 records/attested-judge-1/replays.py --check
+# counts the replays again; the last line: JUDGE_REPLAYS_VERIFIED
 ```
 
 It uses this repository's files only: no network, no account, no key. To see that a file gives these answers without any
@@ -90,7 +103,8 @@ enclave, fetch it from its publisher and replay a bundle
 
 ## What still has to be trusted
 
-- Google, whose token says which image ran on which kind of machine.
+- Google, whose token says which image ran on which kind of machine. Whoever replays a bundle does not need the token to
+  know that this file gives these texts; the token says that they were given then, in that order, with nothing left out.
 - The publisher, for what went into the file. The SHA-256 shows which file answered, not how it was trained.
 - That we started no other boot. These starts are not in the measurement log. What limits the use of an unreported boot is
   that the questions, the files and the settings are fixed in the image and the answers are greedy: another boot should

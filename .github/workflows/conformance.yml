@@ -39,7 +39,7 @@ jobs:
       - name: The three people sets read together
         run: python3 datasets/people-sets/pooled.py --check
       - name: The attested judge's first runs check and recompute
-        run: python3 records/attested-judge-1/compute.py --check
+        run: python3 records/attested-judge-1/compute.py --check && python3 records/attested-judge-1/replays.py --check
       - name: The packages build from this commit and pass their own selftest
         run: |
           python3 packages/build.py --out build-out

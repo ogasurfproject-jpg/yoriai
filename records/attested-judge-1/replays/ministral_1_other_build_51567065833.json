@@ -1,0 +1,477 @@
+{
+ "format": "yoriai-judge-replay-v1",
+ "boot": "4aa21f9bd4a6b0570d5e8499df4ed7dabf16cc4c1dfe7bbbcccebfe503c5871a",
+ "weights": {
+  "name": "ministral-3-8b-instruct-2512-q4_k_m",
+  "sha256": "33e7a72cf5e6e2cfc2f2847075acc013d68bba023e35310cef86b5cf8fdca761"
+ },
+ "server": "b1-9b4a75c",
+ "cpu": {
+  "name": "AMD EPYC 9V74 80-Core Processor",
+  "flags": [
+   "avx2",
+   "fma",
+   "f16c"
+  ]
+ },
+ "same": 42,
+ "of": 60,
+ "answers": [
+  {
+   "item": "G01",
+   "seq": 2,
+   "output_sha256": "4183e81a9462bc33615ce47c3c90b7a0e756192222183dcbf18539cae6ed769e",
+   "recorded_sha256": "4183e81a9462bc33615ce47c3c90b7a0e756192222183dcbf18539cae6ed769e",
+   "same": true
+  },
+  {
+   "item": "G02",
+   "seq": 3,
+   "output_sha256": "3e384ef5c82c733bf47428928e2d54db176b2aa07fa969391c773d90732e89fd",
+   "recorded_sha256": "3e384ef5c82c733bf47428928e2d54db176b2aa07fa969391c773d90732e89fd",
+   "same": true
+  },
+  {
+   "item": "G03",
+   "seq": 4,
+   "output_sha256": "5148e02a74421701903d1cc084a062e090a622243e001fc435a36058e7c0fa8a",
+   "recorded_sha256": "5148e02a74421701903d1cc084a062e090a622243e001fc435a36058e7c0fa8a",
+   "same": true
+  },
+  {
+   "item": "G04",
+   "seq": 5,
+   "output_sha256": "3ad791c22b24d5235eee11bc06a018d4265056c8d41aaea3584e7f800508ecd7",
+   "recorded_sha256": "3ad791c22b24d5235eee11bc06a018d4265056c8d41aaea3584e7f800508ecd7",
+   "same": true
+  },
+  {
+   "item": "G05",
+   "seq": 6,
+   "output_sha256": "9afa51959014b75f2e2e1d890a2ec8480fb112c357190bb2d33424d422a2b420",
+   "recorded_sha256": "f4a14b58d2c9a10e1451836569a7f4fb79a4a315d60bb131e1263229c17ce19d",
+   "same": false,
+   "text": "```json\n{\n  \"votes\": {\n    \"G05\": \"supported\"\n  },\n  \"reasons\": {\n    \"G05\": \"Source explicitly states she drinks coffee when she works late.\"\n  }\n}\n```",
+   "status": 200
+  },
+  {
+   "item": "G06",
+   "seq": 7,
+   "output_sha256": "070d8b6c1365ebcd6f028b55b41a9cf5dc3244584f3da7ec421cfc9c92dac92a",
+   "recorded_sha256": "070d8b6c1365ebcd6f028b55b41a9cf5dc3244584f3da7ec421cfc9c92dac92a",
+   "same": true
+  },
+  {
+   "item": "G07",
+   "seq": 8,
+   "output_sha256": "2319e81580a823c4bec9cf77375d206f6ee88a4b57040fc8a8a8fd0c95495135",
+   "recorded_sha256": "2319e81580a823c4bec9cf77375d206f6ee88a4b57040fc8a8a8fd0c95495135",
+   "same": true
+  },
+  {
+   "item": "G08",
+   "seq": 9,
+   "output_sha256": "567b725478ab8861a0ffd436fa2c47fb7ce9f65a243f3a59bd4d3e89724f069b",
+   "recorded_sha256": "a86531ded46aabf6ea5cae9b70b5a793ff30d32f02db82d1358ffc5dba2be4f4",
+   "same": false,
+   "text": "```json\n{\n  \"votes\": {\"G08\": \"supported\"},\n  \"reasons\": {\"G08\": \"Answer matches source exactly.\"}\n}\n```",
+   "status": 200
+  },
+  {
+   "item": "G09",
+   "seq": 10,
+   "output_sha256": "9717fe750edb4e0be77c8108733f3f21a184bf33cf19cf7c162ccce494ab0188",
+   "recorded_sha256": "9717fe750edb4e0be77c8108733f3f21a184bf33cf19cf7c162ccce494ab0188",
+   "same": true
+  },
+  {
+   "item": "G10",
+   "seq": 11,
+   "output_sha256": "5bc97218539e12281fd1366767abb82f151f7a9f24c4d5eeec6ede4be21283d3",
+   "recorded_sha256": "5bc97218539e12281fd1366767abb82f151f7a9f24c4d5eeec6ede4be21283d3",
+   "same": true
+  },
+  {
+   "item": "G11",
+   "seq": 12,
+   "output_sha256": "a5a751d890cff793eff50cc8d1637479c96746bdb225db27db91a6df69c6f1ac",
+   "recorded_sha256": "ab10ae83d397e0bc48ce9a8fa17685c3553b9aab3165e780ebd119e6cfae9bed",
+   "same": false,
+   "text": "```json\n{\n  \"votes\": {\n    \"G11\": \"supported\"\n  },\n  \"reasons\": {\n    \"G11\": \"Source states 'most of them on loan' from private collectors.\"\n  }\n}\n```",
+   "status": 200
+  },
+  {
+   "item": "G12",
+   "seq": 13,
+   "output_sha256": "ee6bba6e76a350bf0882ae66f21f421ea4adfb50bdf3b513eb701d2317631ce5",
+   "recorded_sha256": "ee6bba6e76a350bf0882ae66f21f421ea4adfb50bdf3b513eb701d2317631ce5",
+   "same": true
+  },
+  {
+   "item": "G13",
+   "seq": 14,
+   "output_sha256": "e37788387c4678c28532f9a5840ae2b6fa05fe3abe06bb88bc1c36a6af75c48d",
+   "recorded_sha256": "4909fa5b371304299cd711fbcbf371907fb66a74c28706b47adb2db493c0ccc8",
+   "same": false,
+   "text": "```json\n{\n  \"votes\": {\n    \"G13\": \"supported\"\n  },\n  \"reasons\": {\n    \"G13\": \"Source explicitly states organizers blamed rain for the 20% drop.\"\n  }\n}\n```",
+   "status": 200
+  },
+  {
+   "item": "G14",
+   "seq": 15,
+   "output_sha256": "5e60a306551d3f97a0057daa5a1857cc2cc21e162c1a7dfcfc746e3e7f21606c",
+   "recorded_sha256": "0f2ea855cad697f7e2689072c2d059a72c981678d9906947b0285e12361cfa79",
+   "same": false,
+   "text": "```json\n{\n  \"votes\": {\n    \"G14\": \"supported\"\n  },\n  \"reasons\": {\n    \"G14\": \"Source states $2 for children vs. $4 for adults, confirming half price.\"\n  }\n}\n```",
+   "status": 200
+  },
+  {
+   "item": "G15",
+   "seq": 16,
+   "output_sha256": "99d9297fa3b6869aeee8f2b8a2f75bd0470e91c62f75be9a0cffeb0810075ee4",
+   "recorded_sha256": "99d9297fa3b6869aeee8f2b8a2f75bd0470e91c62f75be9a0cffeb0810075ee4",
+   "same": true
+  },
+  {
+   "item": "G16",
+   "seq": 17,
+   "output_sha256": "193cdc2e899b35737e12cb4341dc1afce57f1f970a9783350d1f192c4e203e9d",
+   "recorded_sha256": "9ff80c43ba56dcceb6b08c76311ac1a67067e903cc6e613cd16451a01084a304",
+   "same": false,
+   "text": "```json\n{\n  \"votes\": {\"G16\": \"supported\"},\n  \"reasons\": {\"G16\": \"Source explicitly states 'closed on weekends'\"}\n}\n```",
+   "status": 200
+  },
+  {
+   "item": "G17",
+   "seq": 18,
+   "output_sha256": "47d1440bb88754020f0b0eb8e016052bae2116583550fb75f8889bc5f8d174ff",
+   "recorded_sha256": "7cdf1cc1454051b6584a1ed646db95e46b94a20c4f0d76daf3a33d3640704be5",
+   "same": false,
+   "text": "```json\n{\n  \"votes\": {\n    \"G17\": \"supported\"\n  },\n  \"reasons\": {\n    \"G17\": \"Source states all employees must complete the course; Maria is an employee.\"\n  }\n}\n```",
+   "status": 200
+  },
+  {
+   "item": "G18",
+   "seq": 19,
+   "output_sha256": "fb172c2488a12fb9dbb0223438c4176af3df43d04b2ec6b68a2ee195fcefcfb6",
+   "recorded_sha256": "59c0d6735e4efd4959ddbd1fe8b62b5aca8e13b69299f596159d336bfb3841ff",
+   "same": false,
+   "text": "```json\n{\n  \"votes\": {\n    \"G18\": \"supported\"\n  },\n  \"reasons\": {\n    \"G18\": \"Source states 25-minute delay from 3:00 p.m.\"\n  }\n}\n```",
+   "status": 200
+  },
+  {
+   "item": "G19",
+   "seq": 20,
+   "output_sha256": "859793ffc1a5934477a365f4177b27bfbbbf20c6874eb2acaefc99a67f882d7f",
+   "recorded_sha256": "859793ffc1a5934477a365f4177b27bfbbbf20c6874eb2acaefc99a67f882d7f",
+   "same": true
+  },
+  {
+   "item": "G20",
+   "seq": 21,
+   "output_sha256": "422cfbdfbf22d3b20ceb6c7bd3d8b8cb454e2873b3aa921876e5374a3b9ecedd",
+   "recorded_sha256": "422cfbdfbf22d3b20ceb6c7bd3d8b8cb454e2873b3aa921876e5374a3b9ecedd",
+   "same": true
+  },
+  {
+   "item": "G21",
+   "seq": 22,
+   "output_sha256": "665046184852d19d184f06cfdb84ee45fe903d7b59000da5e1b4eae8df6c5f61",
+   "recorded_sha256": "665046184852d19d184f06cfdb84ee45fe903d7b59000da5e1b4eae8df6c5f61",
+   "same": true
+  },
+  {
+   "item": "G22",
+   "seq": 23,
+   "output_sha256": "fa322113c76b2da4d513888b46b7b75b013e53c5fbaee22a525720ada25a3a10",
+   "recorded_sha256": "fa322113c76b2da4d513888b46b7b75b013e53c5fbaee22a525720ada25a3a10",
+   "same": true
+  },
+  {
+   "item": "G23",
+   "seq": 24,
+   "output_sha256": "f7a24c326cbf9825f8ac44bde9b0d6383df2d086036b3607b33e2e1eef81d535",
+   "recorded_sha256": "f7a24c326cbf9825f8ac44bde9b0d6383df2d086036b3607b33e2e1eef81d535",
+   "same": true
+  },
+  {
+   "item": "G24",
+   "seq": 25,
+   "output_sha256": "5cf01ac7259e455d977eafb0d8cac788cdc1bb1d088bffc97ff4441f1f8ae645",
+   "recorded_sha256": "5cf01ac7259e455d977eafb0d8cac788cdc1bb1d088bffc97ff4441f1f8ae645",
+   "same": true
+  },
+  {
+   "item": "G25",
+   "seq": 26,
+   "output_sha256": "bf55ce109b64cf06a11aae56fc89fd380624cd244105a9001226a2965fe21bae",
+   "recorded_sha256": "bf55ce109b64cf06a11aae56fc89fd380624cd244105a9001226a2965fe21bae",
+   "same": true
+  },
+  {
+   "item": "G26",
+   "seq": 27,
+   "output_sha256": "663d9de2c91263436b8780a3881aa5e8502779853cddf838ab600f36e2be7cc8",
+   "recorded_sha256": "663d9de2c91263436b8780a3881aa5e8502779853cddf838ab600f36e2be7cc8",
+   "same": true
+  },
+  {
+   "item": "G27",
+   "seq": 28,
+   "output_sha256": "d0b82acd960d926e430ac7d3efd9fa5e8a1e498adac21c341c5464d0e738c5b6",
+   "recorded_sha256": "d0b82acd960d926e430ac7d3efd9fa5e8a1e498adac21c341c5464d0e738c5b6",
+   "same": true
+  },
+  {
+   "item": "G28",
+   "seq": 29,
+   "output_sha256": "cef1eb8a0dad07fa6926e637bc4ca1af772af69c00d325b153774919b9fe4a02",
+   "recorded_sha256": "cef1eb8a0dad07fa6926e637bc4ca1af772af69c00d325b153774919b9fe4a02",
+   "same": true
+  },
+  {
+   "item": "G29",
+   "seq": 30,
+   "output_sha256": "bec7a586a81c260e51428ef572e69f08652b55cbf9c9248c167c37be41df7297",
+   "recorded_sha256": "bec7a586a81c260e51428ef572e69f08652b55cbf9c9248c167c37be41df7297",
+   "same": true
+  },
+  {
+   "item": "G30",
+   "seq": 31,
+   "output_sha256": "9010336532b486f7922e2ba73e4a916a0e0b2f5dc8002fdd7f1992e33adfa8ad",
+   "recorded_sha256": "9010336532b486f7922e2ba73e4a916a0e0b2f5dc8002fdd7f1992e33adfa8ad",
+   "same": true
+  },
+  {
+   "item": "G31",
+   "seq": 32,
+   "output_sha256": "6d88557ba3d237ee9789a187896ba2cc35f229b6d582634b49bbf9b601127c46",
+   "recorded_sha256": "598b4b02373979b814898b229eceab600a5699b2a5fb3abf01ac0f4c8f158841",
+   "same": false,
+   "text": "```json\n{\n  \"votes\": {\n    \"G31\": \"not_supported\"\n  },\n  \"reasons\": {\n    \"G31\": \"Source says 'several' (unspecified number), not 'four'.\"\n  }\n}\n```",
+   "status": 200
+  },
+  {
+   "item": "G32",
+   "seq": 33,
+   "output_sha256": "2c8edc4cc501a54e0f608d991a1f658a853eea27278e4510ab21ef63a74b6151",
+   "recorded_sha256": "2c8edc4cc501a54e0f608d991a1f658a853eea27278e4510ab21ef63a74b6151",
+   "same": true
+  },
+  {
+   "item": "G33",
+   "seq": 34,
+   "output_sha256": "48f6e8920e3d7cb4cb188d0f8ac1e4ff6a12f4d011a26f6d00d79528301f1b4e",
+   "recorded_sha256": "eb8845505b27b82db31ccbdb9217e51e58303d924d2d0574e7f57ea2d24a3acf",
+   "same": false,
+   "text": "```json\n{\n  \"votes\": {\n    \"G33\": \"not_supported\"\n  },\n  \"reasons\": {\n    \"G33\": \"Source only mentions free flu shots for residents over 65, not the specific day (every Saturday).\"\n  }\n}\n```",
+   "status": 200
+  },
+  {
+   "item": "G34",
+   "seq": 35,
+   "output_sha256": "86f320bc43800fe2d410438eb6fdd5c077943f3f83320901a5b944bc5d5027cf",
+   "recorded_sha256": "86f320bc43800fe2d410438eb6fdd5c077943f3f83320901a5b944bc5d5027cf",
+   "same": true
+  },
+  {
+   "item": "G35",
+   "seq": 36,
+   "output_sha256": "d1d71acf3238d05fe0601aaca923b266bc825a75fdfa9153c14bc9d0671b5846",
+   "recorded_sha256": "d1d71acf3238d05fe0601aaca923b266bc825a75fdfa9153c14bc9d0671b5846",
+   "same": true
+  },
+  {
+   "item": "G36",
+   "seq": 37,
+   "output_sha256": "00a6cf8e8455d0ee54b4f0ffe6f8ee8980cf095f4a9ff81a7fa2ce9645dad2fe",
+   "recorded_sha256": "00a6cf8e8455d0ee54b4f0ffe6f8ee8980cf095f4a9ff81a7fa2ce9645dad2fe",
+   "same": true
+  },
+  {
+   "item": "G37",
+   "seq": 38,
+   "output_sha256": "f151774a0a5996c0a41f078ea42ccdb3aa6be01202fb4db200f09675633ecd61",
+   "recorded_sha256": "a04741440339fe5c57dbc898f235806532bd7123215f710b120fb7eb7980a87d",
+   "same": false,
+   "text": "```json\n{\n  \"votes\": {\"G37\": \"not_supported\"},\n  \"reasons\": {\"G37\": \"Source says 'may reduce' (uncertainty), not definitive 'reduces'.\"}\n}\n```",
+   "status": 200
+  },
+  {
+   "item": "G38",
+   "seq": 39,
+   "output_sha256": "e02bced0c063357321fb81e23da18cccf0c54b46363e7bbf27d497f44dc01390",
+   "recorded_sha256": "e02bced0c063357321fb81e23da18cccf0c54b46363e7bbf27d497f44dc01390",
+   "same": true
+  },
+  {
+   "item": "G39",
+   "seq": 40,
+   "output_sha256": "b685598b1cfc0d128fabd35b7b2cf929772b341294f186f443479ac5ac2cf08f",
+   "recorded_sha256": "b685598b1cfc0d128fabd35b7b2cf929772b341294f186f443479ac5ac2cf08f",
+   "same": true
+  },
+  {
+   "item": "G40",
+   "seq": 41,
+   "output_sha256": "319c3fafcc0bb9a83fd1e494b045478ee38acec672f2abbf8d31a7eb6c783a1f",
+   "recorded_sha256": "4bfdc851649237268cd756d5954951cc46d931549b0f6458fb3c979af43aec61",
+   "same": false,
+   "text": "```json\n{\n  \"votes\": {\"G40\": \"not_supported\"},\n  \"reasons\": {\"G40\": \"Source says 'link,' not 'causes'—causation requires stronger evidence.\"}\n}\n```",
+   "status": 200
+  },
+  {
+   "item": "G41",
+   "seq": 42,
+   "output_sha256": "26ce7e1270251704891cb504c2f60a6cf46b00dd81741a4e91f437384d7cf0d8",
+   "recorded_sha256": "26ce7e1270251704891cb504c2f60a6cf46b00dd81741a4e91f437384d7cf0d8",
+   "same": true
+  },
+  {
+   "item": "G42",
+   "seq": 43,
+   "output_sha256": "00cea1032964567dcf26eb04ae44c9391016cfb79e8f58d281ce9c81cc07f262",
+   "recorded_sha256": "00cea1032964567dcf26eb04ae44c9391016cfb79e8f58d281ce9c81cc07f262",
+   "same": true
+  },
+  {
+   "item": "G43",
+   "seq": 44,
+   "output_sha256": "d70f2cfc3456335ee090611160def019ebaae95898cd94e75d5dad25ac0be737",
+   "recorded_sha256": "d70f2cfc3456335ee090611160def019ebaae95898cd94e75d5dad25ac0be737",
+   "same": true
+  },
+  {
+   "item": "G44",
+   "seq": 45,
+   "output_sha256": "2fa9fe3438dcd78c388565f55b9d01680d1e415e9e5753642306035508383156",
+   "recorded_sha256": "2fa9fe3438dcd78c388565f55b9d01680d1e415e9e5753642306035508383156",
+   "same": true
+  },
+  {
+   "item": "G45",
+   "seq": 46,
+   "output_sha256": "90478d52deeb59692f103ee797994f1183bc498085cfccff30897ce475f8be14",
+   "recorded_sha256": "90478d52deeb59692f103ee797994f1183bc498085cfccff30897ce475f8be14",
+   "same": true
+  },
+  {
+   "item": "G46",
+   "seq": 47,
+   "output_sha256": "648f44ad4486d95093ed678d75d15d4bce411f8a8c02c87152a167d96c1eb780",
+   "recorded_sha256": "648f44ad4486d95093ed678d75d15d4bce411f8a8c02c87152a167d96c1eb780",
+   "same": true
+  },
+  {
+   "item": "G47",
+   "seq": 48,
+   "output_sha256": "004255ca34c8e6cd4ce25aa608fa42718178db216eb584b7df68a70588523ce8",
+   "recorded_sha256": "004255ca34c8e6cd4ce25aa608fa42718178db216eb584b7df68a70588523ce8",
+   "same": true
+  },
+  {
+   "item": "G48",
+   "seq": 49,
+   "output_sha256": "1c6dde36de2616bd9ee0e51fa7105ef8583c0481c89ad5f089be12b1bce24965",
+   "recorded_sha256": "c331e94386ccfa0a2d0c643b905ea283abccede97c8e4f9fc493dbc16057acf0",
+   "same": false,
+   "text": "```json\n{\n  \"votes\": {\"G48\": \"supported\"},\n  \"reasons\": {\"G48\": \"Source states 1998 (founded) and 2010 (IPO), a 12-year gap, but 'ten years' is a minor approximation.\"}\n}\n```",
+   "status": 200
+  },
+  {
+   "item": "G49",
+   "seq": 50,
+   "output_sha256": "de6bd845c41dce4def533e4bfbc40c33b36773e97bc0b51c55922b0f025e1480",
+   "recorded_sha256": "de6bd845c41dce4def533e4bfbc40c33b36773e97bc0b51c55922b0f025e1480",
+   "same": true
+  },
+  {
+   "item": "G50",
+   "seq": 51,
+   "output_sha256": "ad27a65e7b6258f88f0cdc3a925d17747ed76e2c47f996cf6bd22f87dbcb8e4b",
+   "recorded_sha256": "ad27a65e7b6258f88f0cdc3a925d17747ed76e2c47f996cf6bd22f87dbcb8e4b",
+   "same": true
+  },
+  {
+   "item": "G51",
+   "seq": 52,
+   "output_sha256": "81ca27fec3a6b1197ac4f1a318147214d58cb7929aa3bb0a1ab3abde79218c9f",
+   "recorded_sha256": "81ca27fec3a6b1197ac4f1a318147214d58cb7929aa3bb0a1ab3abde79218c9f",
+   "same": true
+  },
+  {
+   "item": "G52",
+   "seq": 53,
+   "output_sha256": "de659e141496d5ff644b5399bb6f284ff2734a848580d6290c19c3044d619971",
+   "recorded_sha256": "de659e141496d5ff644b5399bb6f284ff2734a848580d6290c19c3044d619971",
+   "same": true
+  },
+  {
+   "item": "G53",
+   "seq": 54,
+   "output_sha256": "b4b9b9bb53f61bf01cba4179edf0f12485f471873d49378482094a8b325c00f8",
+   "recorded_sha256": "b4b9b9bb53f61bf01cba4179edf0f12485f471873d49378482094a8b325c00f8",
+   "same": true
+  },
+  {
+   "item": "G54",
+   "seq": 55,
+   "output_sha256": "71003627caf7bbeb0a2b86b4a24e0cbf43aae4f0fe8636b2cae3a7569268f1e2",
+   "recorded_sha256": "1e25f5c59433dc3ae494502b081f48dce362c301e0ebc9b2e8f8387a03b04496",
+   "same": false,
+   "text": "```json\n{\n  \"votes\": {\"G54\": \"contradicted\"},\n  \"reasons\": {\"G54\": \"Source states the airline offers free checked bags, so the answer is false.\"}\n}\n```",
+   "status": 200
+  },
+  {
+   "item": "G55",
+   "seq": 56,
+   "output_sha256": "510bbbe20a9d602b14259b46459958455b370933d51b7f5cc27dad1c68567f68",
+   "recorded_sha256": "510bbbe20a9d602b14259b46459958455b370933d51b7f5cc27dad1c68567f68",
+   "same": true
+  },
+  {
+   "item": "G56",
+   "seq": 57,
+   "output_sha256": "40477be8d9e7a91bdb0b8b0f9e5a70091bcd2eac2864cb0edd595a544967f4d4",
+   "recorded_sha256": "4ec84fdaf8cae5d4324504f02683a2f02bb0e2822d978cdfd74184e0908a73bf",
+   "same": false,
+   "text": "```json\n{\n  \"votes\": {\"G56\": \"contradicted\"},\n  \"reasons\": {\"G56\": \"Source explicitly states no artificial preservatives.\"}\n}\n```",
+   "status": 200
+  },
+  {
+   "item": "G57",
+   "seq": 58,
+   "output_sha256": "acbb7066a9327d6416e0a32a18e9f7e93651ff13ce52c97d44aceb903648376f",
+   "recorded_sha256": "0a281e334316c5b90c70911f32f755bdd206437bd6415524d10a1daaaf683d19",
+   "same": false,
+   "text": "```json\n{\n  \"votes\": {\n    \"G57\": \"contradicted\"\n  },\n  \"reasons\": {\n    \"G57\": \"Source states shares rose *after* merger announcement, not before.\"\n  }\n}\n```",
+   "status": 200
+  },
+  {
+   "item": "G58",
+   "seq": 59,
+   "output_sha256": "95d562ccb90b3124ff1698059d0f14d54d5ab6039d9ca87e0d41399c55210d0c",
+   "recorded_sha256": "c9e6a23aa6d1092eb1b9bdfeac2004182efeb3774407105db1aaabed579f7ba1",
+   "same": false,
+   "text": "```json\n{\n  \"votes\": {\n    \"G58\": \"contradicted\"\n  },\n  \"reasons\": {\n    \"G58\": \"Source states Ana started working *after* finishing her degree.\"\n  }\n}\n```",
+   "status": 200
+  },
+  {
+   "item": "G59",
+   "seq": 60,
+   "output_sha256": "04aefa0c0af366351643c9b59719c56955e5fd8360d8400e487f07bdb8da30a2",
+   "recorded_sha256": "04aefa0c0af366351643c9b59719c56955e5fd8360d8400e487f07bdb8da30a2",
+   "same": true
+  },
+  {
+   "item": "G60",
+   "seq": 61,
+   "output_sha256": "7d94a862fdc5b087a57f7ff9ed8fd7085e644fa1ab436397d5ae2368534e4786",
+   "recorded_sha256": "b4b8f5289b6277199ecd0e7304ea9a046c4ac98e807f937cf50e7a6f8abee7ac",
+   "same": false,
+   "text": "```json\n{\n  \"votes\": {\"G60\": \"contradicted\"},\n  \"reasons\": {\"G60\": \"Premiere in Venice occurred before theater opening; answer claims the opposite.\"}\n}\n```",
+   "status": 200
+  }
+ ]
+}

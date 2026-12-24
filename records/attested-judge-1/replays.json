@@ -1,0 +1,59 @@
+{
+ "format": "yoriai-attested-judge-replays-v1",
+ "replays": [
+  {
+   "avx512": true,
+   "bundle": "bundle_ministral_1.json",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "file": "replays/ministral_1_image_binary_51566851323.json",
+   "questions": 60,
+   "same_text": 60,
+   "same_vote": 60,
+   "server": "the image's own llama-server",
+   "votes_changed": [],
+   "workflow_run": "51566851323"
+  },
+  {
+   "avx512": false,
+   "bundle": "bundle_ministral_1.json",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "file": "replays/ministral_1_other_build_51567065833.json",
+   "questions": 60,
+   "same_text": 42,
+   "same_vote": 59,
+   "server": "the same commit of llama.cpp, built on the runner for AVX2",
+   "votes_changed": [
+    {
+     "question": "G31",
+     "replay": "not_supported",
+     "run": "contradicted"
+    }
+   ],
+   "workflow_run": "51567065833"
+  },
+  {
+   "avx512": true,
+   "bundle": "bundle_qwen3_1.json",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "file": "replays/qwen3_1_image_binary_51567276201.json",
+   "questions": 60,
+   "same_text": 60,
+   "same_vote": 60,
+   "server": "the image's own llama-server",
+   "votes_changed": [],
+   "workflow_run": "51567276201"
+  },
+  {
+   "avx512": true,
+   "bundle": "bundle_qwen3_1.json",
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "file": "replays/qwen3_1_other_build_51567498637.json",
+   "questions": 60,
+   "same_text": 50,
+   "same_vote": 60,
+   "server": "the same commit of llama.cpp, built on the runner for AVX2",
+   "votes_changed": [],
+   "workflow_run": "51567498637"
+  }
+ ]
+}

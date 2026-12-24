@@ -215,7 +215,7 @@ The policy there asks for the cosignatures of 3 of the 6 pinned witnesses. The b
 
 In the run above, which model really answered is still the providers' word: nobody outside can see the weights of Claude, GPT, Gemini or Grok. For a model whose weights are published it does not have to be. On 2026-12-24 Ministral 3 8B and Qwen3 8B answered the 60 questions of grounding 60 inside a program in Google Confidential Space ([`records/attested-judge-1/`](records/attested-judge-1/)). The program fetched each file from its publisher, checked its SHA-256, and signed every answer; Google's token names the image, and the questions, the plan and the settings are inside that image.
 
-Each model ran twice, on two machines. Each gave the same 60 texts on its two machines, character for character.
+Each model ran twice, on two machines. Each gave the same 60 texts on its two machines, character for character. Sent again on GitHub's machines, with no enclave, the same requests gave the same 60 texts with the image's own program, on an Intel and on an AMD CPU. A build of the same source for other vector instructions gave 42 and 50 of the 60, with one vote changed.
 
 Next to the people of grounding 60, on the 59 questions where their choice was not a tie, Ministral agreed on 49 and Qwen3 on 45; the eight models of that set's council agreed on 53 to 58. With the two added, the council's effective voters go from 1.092 to 1.307. The number counts disagreement, and these two differ from the people more often than any of the eight does.
 
@@ -401,7 +401,7 @@ ChaosNLI-MNLI の 60 組では、Kohli(2026)の聞き方にできるだけ合わ
 
 この回は、ファイル 1 つでも確かめられます。[`offline/enclave-h981144.html`](offline/enclave-h981144.html)([offline.yoriai-ai.com](https://offline.yoriai-ai.com) でも開けます)は、8 本の束と検算を 1 MB 足らずに収めたページです。保存して、網を切って、ボタンを押してください。答えの書き換えや問いの差し替えを自分で試し、どの照らしが気づくかも見られます。
 
-重みが公開されている AI なら、「どの AI が答えたか」も提供会社の言葉でなく記録で確かめられます(2026-12-24、[`records/attested-judge-1/`](records/attested-judge-1/))。Google の隔離された機械の中のプログラムが、公開元から AI のファイルを取り、SHA-256 を照らし、grounding 60 の 60 問に答えさせ、答えに 1 つずつ署名しました。Ministral 3 8B と Qwen3 8B に 2 回ずつ答えさせ、どちらの AI も、別の機械で 60 の答えが 1 字も違いませんでした。人の多数と同じだったのは、59 問中 Ministral が 49 問、Qwen3 が 45 問です。残る信頼は、Google の札と、公開元が書くファイルの中身です。
+重みが公開されている AI なら、「どの AI が答えたか」も提供会社の言葉でなく記録で確かめられます(2026-12-24、[`records/attested-judge-1/`](records/attested-judge-1/))。Google の隔離された機械の中のプログラムが、公開元から AI のファイルを取り、SHA-256 を照らし、grounding 60 の 60 問に答えさせ、答えに 1 つずつ署名しました。Ministral 3 8B と Qwen3 8B に 2 回ずつ答えさせ、どちらの AI も、別の機械で 60 の答えが 1 字も違いませんでした。隔離された機械を使わず、GitHub の Intel と AMD の機械で同じプログラムに同じ問いを送り直しても、60 の答えは 1 字も違いません。同じ元から別の CPU 命令向けに組み直したプログラムでは、同じ文は 60 問中 42 問と 50 問で、票が変わったのは 1 つでした。人の多数と同じだったのは、59 問中 Ministral が 49 問、Qwen3 が 45 問です。残る信頼は、Google の札と、公開元が書くファイルの中身です。
 
 自前の問い grounding 60(`datasets/grounding-60-en/`、CC BY 4.0)では、「答えは出典に支持されるか、支持されないか、矛盾するか」の 60 組について、問いと数え方を先に固定し、作り手の意図した答えを封じ、AI の回しと封を人の判定が始まる前に Bitcoin に刻んでから、4 社 8 体の AI(呼び出しはすべて証人つき)と Prolific の 50 人に答えさせました。1 回目で 8 体が持っていた独立した判断は 1.092 人分で、50 人から引いた人なら約 1.191 人分にあたります(8 人なら 2.296 人分)。人の多数の答えに対して、いちばん良い 1 体は 59 問中 0.983、8 体の多数決は 0.966(同票は誤りとして数えた値)でした。8 体の外し方は、問いが人にとってどれだけ難しかったかで説明できる以上にそろっていました(誤りの相関 0.699、難しさで説明できる幅は 0.588〜0.643)。誤り 17 個のうち 12 個は出典の範囲を広げた問いに集まり、そこは人と作り手の答えも分かれた所です。`python3 datasets/grounding-60-en/compute.py --check` で、署名つきの記録からすべての数字を計算し直せます。
 

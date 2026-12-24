@@ -70,7 +70,10 @@ python3 python/yoriai_judge_replay.py run  BUNDLE.json WEIGHTS.gguf     hash the
 `run` ends with `REPLAY_SAME n of n`, or `REPLAY_DIFFERS` and the count. The setting is greedy with a fixed seed, one
 slot and no prompt cache, so the same build on the same kind of CPU should give the same texts. llama.cpp does not
 promise the same bits on every CPU and build: a different text is not by itself a sign of a false record, and the report names
-the CPU. `.github/workflows/judge-replay.yml` does the same on a machine of GitHub's, started by hand.
+the CPU. `.github/workflows/judge-replay.yml` does the same on a machine of GitHub's, started by hand. In the first runs the
+image's own program gave every text again on Intel and on AMD, and a build for AVX2 gave 42 and 50 of 60
+([`records/attested-judge-1/`](records/attested-judge-1/)). Take the program from the image, or rebuild it there, for a
+replay that should match.
 
 ## Checks (same order, same statuses, in python and js)
 
