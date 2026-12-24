@@ -18,6 +18,8 @@
   { "name": "witness.stagemole.eu", "operator": "Mullvad VPN AB", "vkey": "witness.stagemole.eu+67f7aea0+BEqSG3yu9YrmcM3BHvQYTxwFj3uSWakQepafafpUqklv",
     "add_checkpoint": "https://witness.stagemole.eu/add-checkpoint", "about": "https://witness.stagemole.eu/about", "about_sha256": "3f7a1a02f0c5709923e3f69f3f0e7e5a83182886d9e31504bc9df94a6183f8c5", "url_from": "stated on the about page" },
   { "name": "staging.witness.transparency.goog/ring-any-bells", "operator": "TrustFabric (Google)", "vkey": "staging.witness.transparency.goog/ring-any-bells+2e1a8dc9+BG5JTpLc3FJtwzgh1Uv+Qelz9qeOH2bfWjS1s0s+y4rL",
-    "add_checkpoint": "https://staging.witness.transparency.goog/ring-any-bells/add-checkpoint", "about": "https://transparency.dev/witnesses/", "about_sha256": "30d9b70b592b1d8429673b95a4ef4c6d6aed05a7df1b581bf7e95368054a79dd", "url_from": "the url on the page, with add-checkpoint as tlog-witness puts it" }
+    "add_checkpoint": "https://staging.witness.transparency.goog/ring-any-bells/add-checkpoint", "about": "https://transparency.dev/witnesses/", "about_sha256": "30d9b70b592b1d8429673b95a4ef4c6d6aed05a7df1b581bf7e95368054a79dd", "url_from": "the url on the page, with add-checkpoint as tlog-witness puts it" },
+  { "name": "sencor.ai/yoriai-witness", "operator": "Sencor AI", "vkey": "sencor.ai/yoriai-witness+8bba52b2+BAWptzGctzdbd4IWTlggxeqF3StZpHIXeo2fD9pl9KQT",
+    "add_checkpoint": null, "cosigns": "by its operator's automated system, when asked and on the day of a run: its line posted to /log/cosignature", "about": "https://sencor.ai/keys/yoriai-witness.vkey", "about_sha256": "0aa40ca8a9274ef17c0cf5824789e06af1879580c1a5383c4c81cf2e9c03cb1e", "url_from": "no add-checkpoint URL: its lines are posted to /log/cosignature (direct arrangement of 2026-12-15)" }
  ]
 }
