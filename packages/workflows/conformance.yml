@@ -30,6 +30,8 @@ jobs:
         run: python3 index/check_prereg.py
       - name: Grounding 60 recomputes every preregistered number from its signed record
         run: python3 datasets/grounding-60-en/compute.py --check
+      - name: The judge's question files are the published sets, one question per call
+        run: python3 enclave/judge/make_job.py --check
       - name: Following 60 recomputes every preregistered number from its signed record
         run: python3 datasets/following-60-en/compute.py --check
       - name: Scope 60 recomputes every preregistered number from its signed record

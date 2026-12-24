@@ -92,3 +92,13 @@ replay that should match.
 | complete | for a job: one job record, naming a pinned question file when the policy pins them, every item answered once in order, asking its own messages, an end record that closes the chain and counts; without a job: skip (and fail if an end record does not close or count) |
 
 Verdict: `VERIFIED` when every check passes or skips, else `FAILED`.
+
+## Related work
+
+Running a benchmark inside a trusted execution environment is not new. Attestable Audits (Schnabl, Hugenroth, Marino and
+Beresford, 2025, arXiv:2506.23706) load a model, the audit code and a dataset into one and attest the result, also for models
+that stay secret. Checking a provider by sending the same request again to the same open weights is studied too, for
+instance in Token-DiFR (arXiv:2511.20621), which works despite numerical noise, and in work on bit-exact re-computation on
+other GPUs (arXiv:2606.00279). What this file specifies is smaller and puts the two together for judges: every answer signed
+in one chain with nothing left out, the questions, files and settings fixed by the image, and a replay with the image's own
+program on an ordinary CPU, which either gives the same texts or does not.

@@ -23,6 +23,70 @@
       "sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
       "license": "Apache-2.0",
       "publisher": "Qwen"
+    },
+    {
+      "name": "gemma-4-12b-it-qat-q4_0",
+      "url": "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf/resolve/29d097773436b69ff9feafd636ab4cf873786537/gemma-4-12b-it-qat-q4_0.gguf",
+      "size": 6975879296,
+      "sha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+      "license": "Apache-2.0",
+      "publisher": "google"
+    },
+    {
+      "name": "granite-4.2-8b-q4_k_m",
+      "url": "https://huggingface.co/ibm-granite/granite-4.2-8b-GGUF/resolve/40810e10af3567962da08f06a982d795f4238bd5/granite-4.2-8b-Q4_K_M.gguf",
+      "size": 5347917952,
+      "sha256": "16a9369d0805f80b7377d25d87f937a90c05dc04ad79173a52001e42c9aab311",
+      "license": "Apache-2.0",
+      "publisher": "ibm-granite"
+    },
+    {
+      "name": "phi-4-q4_k",
+      "url": "https://huggingface.co/microsoft/phi-4-gguf/resolve/6edc2ef6664b739a8e11e62f2672ff6afe0c15ac/phi-4-Q4_K.gguf",
+      "size": 9053114560,
+      "sha256": "5652b9be0ea4ae2842130d04fe31bc869fcb99a2b7106c53b4e754a343fd688f",
+      "license": "MIT",
+      "publisher": "microsoft"
+    },
+    {
+      "name": "olmo-2-1124-13b-instruct-q4_k_m",
+      "url": "https://huggingface.co/allenai/OLMo-2-1124-13B-Instruct-GGUF/resolve/02bfa6da698648c2472c57727cd0098049fe3ec8/olmo-2-1124-13B-instruct-Q4_K_M.gguf",
+      "size": 8354349536,
+      "sha256": "a74b6af24a669ce89c41e3b5348e6b72b7d0fe7fa6a53a31c1f65ba71c377f29",
+      "license": "Apache-2.0",
+      "publisher": "allenai"
+    },
+    {
+      "name": "internlm3-8b-instruct-q4_k_m",
+      "url": "https://huggingface.co/internlm/internlm3-8b-instruct-gguf/resolve/da5c6e82dacd20a4914fd304658e17d119b02ed5/internlm3-8b-instruct-q4_k_m.gguf",
+      "size": 5358623936,
+      "sha256": "e7b10f95f20a5c5a8e6213925c88bc6b02012e41c0c7d7da0b0788c528c0e010",
+      "license": "Apache-2.0",
+      "publisher": "internlm"
+    },
+    {
+      "name": "falcon3-10b-instruct-q4_k_m",
+      "url": "https://huggingface.co/tiiuae/Falcon3-10B-Instruct-GGUF/resolve/0072d525c72df8cbb1af9561672da481bd9e5595/Falcon3-10B-Instruct-q4_k_m.gguf",
+      "size": 6287521408,
+      "sha256": "0025e285ea335c7eb8abafd85f83105f0023f87aab17b4f593cb3c1703634239",
+      "license": "falcon-llm-license",
+      "publisher": "tiiuae"
+    },
+    {
+      "name": "afm-4.5b-q4_k_m",
+      "url": "https://huggingface.co/arcee-ai/AFM-4.5B-GGUF/resolve/741fded55739927f94be7934a174c2bcfc751969/AFM-4.5B-Q4_K_M.gguf",
+      "size": 2916301824,
+      "sha256": "f05516b323f581bebae1af2cbf900d83a2569b0a60c54366daf4a9c15ae30d4f",
+      "license": "Apache-2.0",
+      "publisher": "arcee-ai"
+    },
+    {
+      "name": "minerva-7b-instruct-v1.0-q4_k_m",
+      "url": "https://huggingface.co/sapienzanlp/Minerva-7B-instruct-v1.0-GGUF/resolve/9a87b0d5cec8f99fb245b92cc64a9d0394fe38d2/minerva-7b-instruct-v1.0-q4_k_m.gguf",
+      "size": 4478676576,
+      "sha256": "dc3fda6cfad45153e1e0bbe87b3cf421589aaf88086fa048afd619c6e2bfc681",
+      "license": "Apache-2.0",
+      "publisher": "sapienzanlp"
     }
   ],
   "llama": {
@@ -63,6 +127,12 @@
       "path": "/app/jobs/grounding-60-en.json",
       "items": 60,
       "sha256": "b81ce926f6436bc78970e8c64050651071fb858783fe2ae65066d707f654a069"
+    },
+    {
+      "name": "people-180-en",
+      "path": "/app/jobs/people-180-en.json",
+      "items": 180,
+      "sha256": "a189720baa9207200748e010489aef0d49ff68658245bac55c9c71a17226d57d"
     }
   ]
 }

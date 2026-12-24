@@ -1,0 +1,86 @@
+# Does each model of enclave/judge/policy.json load and answer in a form that can be read (enclave/JUDGE_PLAN_2.md, "Who sits")?
+# Four trial questions that are in none of the published sets, on a machine of GitHub's, before any run of a council.
+# The report is the result either way: a model that does not load or cannot be read is a line in it, not a red job.
+# Started by hand only.
+name: judge-smoke
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # The first image of the judge that made real runs (records/attested-judge-1/). Its llama-server is the same build as in
+  # every later image with the same llama.cpp commit, so it is taken from there when the CPU can run it.
+  IMAGE: ghcr.io/ogasurfproject-jpg/yoriai-enclave-judge@sha256:69613733e1cb3e2f2d890abe841454453a0dcea9f582d238171014cd1195fcf1
+
+jobs:
+  names:
+    runs-on: ubuntu-24.04
+    outputs:
+      models: ${{ steps.n.outputs.models }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: n
+        run: echo "models=$(python3 enclave/judge/smoke.py names)" >> "$GITHUB_OUTPUT"
+  smoke:
+    needs: names
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        model: ${{ fromJSON(needs.names.outputs.models) }}
+    env:
+      MODEL: ${{ matrix.model }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The weights, from their publisher
+        run: |
+          set -euo pipefail
+          df -h / | tail -1
+          curl -fsSL --retry 5 --retry-all-errors -C - -o "$RUNNER_TEMP/model.gguf" "$(python3 enclave/judge/smoke.py field "$MODEL" url)"
+          echo "$(python3 enclave/judge/smoke.py field "$MODEL" sha256)  $RUNNER_TEMP/model.gguf" | sha256sum -c -
+      - name: The server and the four questions
+        run: |
+          set -euo pipefail
+          grep -m1 'model name' /proc/cpuinfo
+          flags="$(grep -m1 '^flags' /proc/cpuinfo)"
+          can=yes
+          for f in avx512f avx512bw avx512vl avx512dq avx512cd avx512vbmi avx512_vnni avx512_bf16; do [[ " $flags " == *" $f "* ]] || { echo "this CPU has no $f"; can=no; }; done
+          read -ra args <<< "$(python3 enclave/judge/smoke.py args "$MODEL" "$RUNNER_TEMP/model.gguf")"
+          if [[ "$can" == yes ]]; then
+            docker pull -q "$IMAGE"
+            docker run -d --name server --network host -v "$RUNNER_TEMP:$RUNNER_TEMP:ro" --entrypoint /app/bin/llama-server "$IMAGE" "${args[@]}" >/dev/null
+          else
+            commit="$(python3 -c 'import json; print(json.load(open("enclave/judge/policy.json"))["llama"]["commit"])')"
+            git init -q "$RUNNER_TEMP/llama.cpp"
+            git -C "$RUNNER_TEMP/llama.cpp" fetch -q --depth 1 https://github.com/ggml-org/llama.cpp "$commit"
+            git -C "$RUNNER_TEMP/llama.cpp" checkout -q --detach FETCH_HEAD
+            [[ "$(git -C "$RUNNER_TEMP/llama.cpp" rev-parse HEAD)" == "$commit" ]]
+            cmake -S "$RUNNER_TEMP/llama.cpp" -B "$RUNNER_TEMP/build" -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF \
+              -DGGML_AVX=ON -DGGML_AVX2=ON -DGGML_BMI2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DGGML_OPENMP=OFF -DLLAMA_OPENSSL=OFF \
+              -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_SERVER=ON -DLLAMA_BUILD_TOOLS=ON -DLLAMA_BUILD_UI=OFF \
+              -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_CONNECT=OFF > "$RUNNER_TEMP/cmake.log"
+            cmake --build "$RUNNER_TEMP/build" --target llama-server -j "$(nproc)" >> "$RUNNER_TEMP/cmake.log"
+            nohup "$RUNNER_TEMP/build/bin/llama-server" "${args[@]}" > "$RUNNER_TEMP/server.log" 2>&1 &
+          fi
+          up=no
+          for _ in $(seq 1 300); do curl -fsS -m 5 http://127.0.0.1:8091/health >/dev/null 2>&1 && { up=yes; break; }; sleep 2; done
+          if [[ "$up" == yes ]]; then
+            python3 enclave/judge/smoke.py ask "$MODEL" --out "$RUNNER_TEMP/smoke.json" | tee "$RUNNER_TEMP/smoke.txt"
+          else
+            { docker logs server 2>&1 || cat "$RUNNER_TEMP/server.log"; } | tail -20 || true
+            python3 enclave/judge/smoke.py failed "$MODEL" "the server did not come up in ten minutes" --out "$RUNNER_TEMP/smoke.json" | tee "$RUNNER_TEMP/smoke.txt"
+          fi
+          { tail -1 "$RUNNER_TEMP/smoke.txt"; echo; echo "CPU: $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2-)"; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: smoke-${{ matrix.model }}
+          path: ${{ runner.temp }}/smoke.json
