@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Go offline. Then check us. YORIAI</title>
+<style>
+*{margin:0;box-sizing:border-box}
+:root{--ink:#161512;--mute:#6b665d;--line:#d9d5cc;--red:#d02a18;--plaster:#ebe5da;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Roboto Mono",monospace}
+html{background:#fff;color:var(--ink);font:18px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
+body{max-width:1080px;margin:0 auto;padding:28px 24px 96px}
+[lang=ja] body{line-height:1.75}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+button:focus-visible,summary:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+a{color:inherit;text-underline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:15px;padding-bottom:14px;border-bottom:1px solid var(--ink)}
+.top b{font-weight:650}
+.top button{text-decoration:underline;text-underline-offset:3px;padding:8px 0}
+h1{font-size:clamp(46px,10.2vw,112px);line-height:.96;letter-spacing:-.045em;font-weight:750;margin:clamp(40px,8vw,84px) 0 28px;text-wrap:balance}
+[lang=ja] h1,[lang=ja] h2{word-break:keep-all;text-wrap:wrap}
+[lang=ja] h1{font-size:clamp(38px,8vw,84px);line-height:1.16;letter-spacing:-.02em}
+h2{font-size:clamp(27px,4.2vw,42px);line-height:1.12;letter-spacing:-.028em;font-weight:700;margin:96px 0 16px;text-wrap:balance}
+[lang=ja] h2{line-height:1.35;letter-spacing:-.01em}
+p{max-width:41em;margin:0 0 16px}
+.lede{font-size:clamp(19px,2.3vw,23px);line-height:1.5;color:#35322c}
+[lang=ja] .lede{line-height:1.7}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin:34px 0 0}
+.btn{background:var(--ink);color:#fff;font-weight:650;padding:15px 26px;font-size:19px}
+.btn:hover{background:#000}.btn:disabled{background:#8d877c;cursor:default}
+.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);font-size:17px;padding:12px 20px}
+.btn.alt:hover{background:#f4f1ea}.btn.alt[aria-pressed=true]{background:var(--ink);color:#fff}
+.net{font-size:16px;color:var(--mute)}
+.net i{display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid var(--mute);margin-right:9px}
+.net.off i{background:var(--ink);border-color:var(--ink)}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);margin-top:44px}
+.sum div{padding:14px 14px 0 0}.sum strong{display:block;font-size:clamp(27px,4vw,44px);letter-spacing:-.03em;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}
+.sum span{font-size:15px;line-height:1.35;color:var(--mute);display:block;margin-top:4px}
+canvas{display:block;width:100%;margin:26px 0 14px;background:var(--plaster)}
+.mono{font-family:var(--mono);font-size:13.5px;line-height:1.55;overflow-wrap:anywhere;color:var(--mute)}
+.run{border-top:1px solid var(--line)}.run:last-child{border-bottom:1px solid var(--line)}
+.run summary{display:grid;grid-template-columns:9.5em 1fr auto;gap:4px 18px;padding:13px 0;cursor:pointer;list-style:none;align-items:baseline}
+.run summary::-webkit-details-marker{display:none}
+.run summary b{font-weight:650}.run summary em{font-style:normal;color:var(--mute)}
+.run summary u{text-decoration:none;font-weight:650;font-variant-numeric:tabular-nums}
+.run[data-s=wait] summary{color:#9d978b;cursor:default}.run[data-s=wait] summary em{color:#9d978b}
+.run[data-s=bad] summary u{color:var(--red)}
+.cks{padding:2px 0 22px}
+.cks li{list-style:none;display:grid;grid-template-columns:7em 1fr;gap:18px;padding:9px 0;border-top:1px solid #efece5;font-size:16px;line-height:1.5}
+.cks li>span:first-child{color:var(--mute)}.cks li.fail>span:first-child{color:var(--red);font-weight:650}
+.cks b{font-weight:650}.cks .mono{display:block;margin-top:3px;font-size:12.5px}
+ul.cks{padding-left:0}
+.tw{margin:26px 0 10px}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th{font-weight:500;text-align:left}
+thead th{height:172px;vertical-align:bottom;padding:0 0 9px;font-size:14px}
+thead th span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;display:block;margin:0 auto}
+thead th:first-child{width:46%}
+tbody th{font-size:15px;line-height:1.35;padding:7px 14px 7px 0;border-top:1px solid var(--line);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+tbody th b{font-weight:650;font-family:var(--mono);font-size:13.5px;margin-right:12px}
+tbody th small{font-size:15px;color:var(--mute)}
+td{border-top:1px solid var(--line);padding:3px 2px;text-align:center}
+td button{width:100%;height:32px;text-align:center;font-size:15px;font-weight:650;color:#4d483f}
+td button:hover{background:#efeae0}
+td button.c{background:var(--ink);color:#fff}td button.n{background:#d8d1c3}
+td button.on{outline:3px solid var(--red);outline-offset:-1px}td.same{color:var(--mute)}
+.key{font-size:15px;color:var(--mute)}.key b{display:inline-block;width:26px;height:22px;line-height:22px;text-align:center;margin:0 6px 0 16px;color:#4d483f;font-size:14px;box-shadow:inset 0 0 0 1px var(--line)}
+.key b:first-child{margin-left:0}.key b.c{background:var(--ink);color:#fff}.key b.n{background:#d8d1c3}
+.cheat{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 18px}
+.opt{display:flex;gap:12px;align-items:flex-start;max-width:41em;margin:0 0 22px;cursor:pointer}
+.opt input{width:20px;height:20px;margin-top:5px;accent-color:var(--ink);flex:none}
+.res{border-top:3px solid var(--ink);padding-top:18px;min-height:120px}
+.res.caught{border-color:var(--red)}
+.res h3{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.025em;line-height:1.15;font-weight:700;margin:0 0 12px}
+.res.caught h3{color:var(--red)}
+.res mark{background:var(--red);color:#fff;padding:0 2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+.two li,.trust li{list-style:none;padding:13px 0;border-top:1px solid var(--line);font-size:17px}
+ul{padding:0}
+.files{columns:2;column-gap:44px;margin-top:18px}.files button{display:block;padding:7px 0;font-family:var(--mono);font-size:13.5px;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+pre{font-family:var(--mono);font-size:13.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid var(--ink);padding:4px 0 4px 16px;margin:14px 0 20px}
+.end{max-width:none;margin-top:96px;border-top:1px solid var(--ink);padding-top:16px;font-size:16px;color:var(--mute)}
+.pre .later{display:none}
+@media(max-width:700px){
+ html{font-size:17px}body{padding:18px 18px 72px}h2{margin-top:72px}
+ .sum{grid-template-columns:1fr 1fr}.sum div{padding-bottom:12px}
+ .run summary{grid-template-columns:1fr auto}.run summary em{grid-row:2;grid-column:1/3}
+ .cks li{grid-template-columns:1fr;gap:2px}
+ thead th:first-child{width:44px}tbody th{padding-right:0}tbody th small{display:none}tbody th b{margin:0}thead th{font-size:13px;height:158px}
+ td button{height:36px}.two{grid-template-columns:1fr}.files{columns:1}
+}
+@media(prefers-reduced-motion:no-preference){.run[data-s=ok] summary u,.res h3{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(5px)}}}
+</style>
+</head>
+<body class="pre">
+<div class="top"><span><b>YORIAI</b></span><button id="lang" type="button"></button></div>
+<main>
+<h1 data-t="h1"></h1>
+<p class="lede" data-t="lede"></p>
+<div class="go"><button class="btn" id="go" type="button" data-t="go"></button><span class="net" id="net" role="status"></span></div>
+<div class="sum later" id="sum" aria-live="polite">
+ <div><strong id="s1">0</strong><span data-t="s1"></span></div><div><strong id="s2">0</strong><span data-t="s2"></span></div>
+ <div><strong id="s3">0</strong><span data-t="s3"></span></div><div><strong id="s4">0.0</strong><span data-t="s4"></span></div>
+</div>
+
+<section><h2 data-t="wall"></h2><p data-t="wallp"></p>
+<canvas id="wall" role="img"></canvas>
+<p class="mono" id="wallm"></p><p class="later" id="wallr"></p></section>
+
+<section class="later"><h2 data-t="runs"></h2><p data-t="runsp"></p><div id="runs"></div></section>
+
+<section class="later" id="votes" hidden><h2 data-t="votes"></h2><p id="votesp"></p>
+<div class="tw"><table><thead id="vh"></thead><tbody id="vb"></tbody></table></div><p class="key" id="key"></p></section>
+
+<section class="later" id="cheat" hidden><h2 data-t="cheat"></h2><p data-t="cheatp"></p>
+<div class="cheat" id="acts"></div>
+<label class="opt"><input type="checkbox" id="resign"><span data-t="resign"></span></label>
+<div class="res" id="res" aria-live="polite"></div></section>
+
+<section><h2 data-t="trust"></h2><ul class="trust two" id="trust"></ul></section>
+<section><h2 data-t="page"></h2><p data-t="pagep"></p><pre id="cmd"></pre><p class="later" data-t="filesp"></p><div class="files later" id="files"></div></section>
+<p class="end" id="end"></p>
+</main>
+<script type="application/json" id="data">/*DATA*/</script>
+<script type="text/plain" id="engine">/*ENGINE*/</script>
+<script>
+'use strict'
+const $ = (i) => document.getElementById(i)
+const REC = 'records/enclave-fetch-h981144-20261223_133544'
+const T = {
+ en: { other: '日本語', h1: 'Go offline. Then check us.',
+  lede: 'Eight AI models answered 20 questions that we did not get to pick. This one file holds every byte they sent back, and the program that checks it. It needs no server, and it tells your browser to refuse every connection. Turn off your wifi and press the button.',
+  go: 'Check everything', busy: 'Checking', again: 'Check again', on: 'You are online. The check runs the same without a network.', off: 'You are offline. This is all it needs.',
+  s1: 'files, byte for byte as published', s2: 'signatures checked here', s3: 'runs verified, of 8', s4: 'seconds on this device',
+  wall: 'We did not pick the questions', wallp: 'There were 60 questions, and only 20 would be asked. We put the plan in a public log and six outside witnesses signed it. Then we waited for a Bitcoin block that did not exist yet, and let its hash choose. That block came 7 hours and 44 minutes later.',
+  wallw: 'The wall is closed until you press the button.', wallr: (w) => `Your device hashed block ${w.height} again, found the work Bitcoin demands in it, and drew the same ${w.k} questions the run asked.`,
+  runs: 'The eight runs', runsp: 'A program in a locked cloud machine called each company itself and signed every reply into one chain. Open a run to read each check. All six witnesses are required here; the published policy asks for three.',
+  trial: 'trial', calls: (n) => (n === 1 ? '1 call' : n + ' calls'), wait: 'waiting', now: 'checking', ok: (n) => `verified, ${n} checks`, bad: 'FAILED',
+  votes: 'What they answered', votesp: (c) => `Each cell is read out of the bytes the company sent. The eight models were worth <b>${c.effective} independent votes</b>. That is not proof that they copy each other: the questions were easy for them, and judges who are all right agree. Dealt out at random, the same answers give ${c.baseline}. Press any cell to try to change that answer.`,
+  opt: { supported: 'the source backs the answer', not_supported: 'the source does not say it', contradicted: 'the source says otherwise' },
+  cheat: 'Now try to cheat', cheatp: 'You are the one who ran the test, and you do not like a result. Change the evidence and see whether the checks notice. Nothing is staged: your change is made to the real records, and the same checker runs again.',
+  acts: { answer: 'Change an answer', drop: 'Leave out a call', question: 'Swap a question', byte: 'Change one random character' },
+  resign: 'I am a better forger than that. Rebuild the chain after my change and sign every record again with a key I just made.',
+  broken: 'No longer true:', work: 'Checking your forgery', caught: (n) => (n === 1 ? 'Caught by 1 check' : `Caught by ${n} checks`), slip: 'Not caught',
+  slipp: 'The checks still pass. Only the file\'s SHA-256 is different. If you see this, please tell us: we want to know.',
+  did: { answer: (o) => `You made ${o.model} say “${o.to}” about ${o.question} instead of “${o.from}”.`, drop: (o) => `You removed the call that asked ${o.model} about ${o.question}.`, question: (o) => `You put ${o.to} in the place of ${o.question}, which the block had chosen.`, byte: (o) => `In the ${o.label} bundle, character ${o.at.toLocaleString('en')} of ${o.size.toLocaleString('en')} was “${o.was}”. You made it “${o.now}”.` },
+  rs: ' Then you rebuilt the chain and signed all the records with your own key.', idle: 'Pick one.',
+  trust: 'What you still have to trust', trustl: ['Google, whose signed token says which program ran in the machine. No evidence signed by Intel came with this run.', 'Each AI company, for which model really answered. We can show the bytes came from its servers, not what produced them.', 'That the 20 questions, drawn from one public set of ours, tell you about this run only, and not about AI models in general.', 'That Bitcoin and the six witnesses are not all lying together.'],
+  page: 'Do not trust this page either', pagep: 'A page can lie about itself. The checker in this one is the same code as in our public repository, and one command builds this file again. There is a second checker in Python. Save the files below out of this page and give them to it, on a machine we have never seen:',
+  filesp: 'The published files, taken out of this page:',
+  end: 'Not a claim about the work. The work.',
+  ck: { format: 'Every record has the right form and comes from one start of the machine.', attestation: 'Google\'s signed token names this exact program and the key that signed the records.', evidence: 'Evidence signed by Intel. None came with this run, so there is nothing to check.', signatures: 'Every record is signed by the machine\'s own key.', sequence: 'The records are numbered with no gap.', chain: 'Every record names the hash of the one before it.', no_key: 'No API key leaked into the records.', blocks: 'Every record names a real Bitcoin block, so its earliest time is fixed.', tls: 'Every call went to the company\'s real server, by its certificate.', sct: 'Every certificate was publicly logged.', run: 'The run\'s calls are counted and in order.', start_logged: 'The run was in the public log, signed by the witnesses, before its first call.', anchor: 'The questions were fixed in Bitcoin before the block that chose among them.', selection: 'The questions asked are the ones the block chose.', plan_logged: 'The plan was public and witnessed before that block, and no other plan was hidden.', series: 'All four companies were started, and no run was repeated.', run_config: 'Every call is word for word what the plan fixed.', end_logged: 'The end of the run is in the public log.', complete: 'Every chosen question was answered.', whole_run: 'The records hold one whole run.', malformed: 'The bundle can be read.' } },
+ ja: { other: 'English', h1: 'Wi-Fi を|切って、|確かめて|ください。',
+  lede: '8 つの AI が、私たちが選んだのではない 20 の問いに答えました。返ってきた全部のバイトと、それを確かめるプログラムが、このファイル 1 つに入っています。サーバーは要りません。ページからの通信は、すべてブラウザに断らせています。Wi-Fi を切って、ボタンを押してください。',
+  go: '全部確かめる', busy: '確かめています', again: 'もう一度確かめる', on: '今は網につながっています。切っても同じように動きます。', off: '今は網につながっていません。このままで動きます。',
+  s1: '本のファイルが、公開した物と 1 バイトも違わない', s2: '個の署名を、この端末で確かめた', s3: '本の回が合格(全部で 8 本)', s4: '秒(この端末でかかった時間)',
+  wall: '問いは、|私たちが|選んで|いません', wallp: '問いは 60 あり、聞くのは 20 だけです。計画を公開の帳面に載せ、外の証人 6 人が署名しました。その後、まだ存在しない Bitcoin のブロックを待ち、そのハッシュに選ばせました。ブロックができたのは 7 時間 44 分後です。',
+  wallw: 'ボタンを押すまで、壁は閉じています。', wallr: (w) => `この端末がブロック ${w.height} のハッシュを計算し直し、Bitcoin が求める計算量がある事を確かめ、回で聞いたのと同じ ${w.k} 問を引き当てました。`,
+  runs: '8 本の回', runsp: '鍵のかかったクラウドの機械の中のプログラムが、各社を自分で呼び、返事を全部 1 本の鎖に署名しました。行を開くと、照らしを 1 つずつ読めます。公開の決まりは証人 3 人ですが、ここでは 6 人全員を求めています。',
+  trial: '試し', calls: (n) => n + ' 回の呼び出し', wait: '待ち', now: '確かめています', ok: (n) => `合格(${n} 項目)`, bad: '不合格',
+  votes: 'AI の答え', votesp: (c) => `どのマスも、各社が送ってきたバイトから読み出した物です。8 つの AI は、<b>独立した ${c.effective} 票分</b>の値打ちでした。互いに写し合っている証拠ではありません。問いが易しく、全員が正しければ答えはそろいます。同じ答えを無作為に配り直しても ${c.baseline} です。マスを押すと、その答えの書き換えを試せます。`,
+  opt: { supported: '出典が答えを裏づける', not_supported: '出典には書かれていない', contradicted: '出典と食い違う' },
+  cheat: '今度は、|ごまかして|みてください', cheatp: 'あなたが測った側で、結果が気に入らないとします。証拠を書き換えて、照らしが気づくか見てください。作り物の演出ではありません。本物の記録を実際に書き換え、同じ検算をもう一度走らせます。',
+  acts: { answer: '答えを書き換える', drop: '呼び出しを 1 つ抜く', question: '問いを差し替える', byte: 'でたらめに 1 文字変える' },
+  resign: 'もっと上手に偽造する。書き換えた後に鎖をつなぎ直し、今作った自分の鍵で全部の記録に署名し直す。',
+  broken: 'もう成り立たない:', work: '偽造した記録を確かめています', caught: (n) => `${n} 項目で見破られました`, slip: '見破れませんでした',
+  slipp: '照らしは全部通りました。違うのはファイルの SHA-256 だけです。これが出たら、ぜひ知らせてください。',
+  did: { answer: (o) => `${o.question} への ${o.model} の答えを「${o.from}」から「${o.to}」に変えました。`, drop: (o) => `${o.model} に ${o.question} を聞いた呼び出しを抜きました。`, question: (o) => `ブロックが選んだ ${o.question} を ${o.to} に差し替えました。`, byte: (o) => `${o.label} の束の ${o.size.toLocaleString('en')} 文字のうち ${o.at.toLocaleString('en')} 文字目を「${o.was}」から「${o.now}」に変えました。` },
+  rs: 'その後、鎖をつなぎ直し、自分の鍵で全部の記録に署名し直しました。', idle: '1 つ選んでください。',
+  trust: 'まだ信じて|もらうしか|ない事', trustl: ['Google。どのプログラムが機械で動いたかは、Google の署名つきの札が言っています。この回には Intel が署名した証拠は付いていません。', '各 AI の会社。返事がその会社のサーバーから来た事は示せますが、本当にどの AI が答えたかは示せません。', '20 問は私たちの公開の問い集から引いた物です。言えるのはこの回の事だけで、AI 全般の事ではありません。', 'Bitcoin と 6 人の証人が、全員そろって嘘をついてはいない事。'],
+  page: 'このページも|信じないで|ください', pagep: 'ページは自分の事で嘘をつけます。ここで動く検算は公開リポジトリと同じコードで、このファイルは 1 行の命令で作り直せます。Python で書いた 2 つ目の検算もあります。下のファイルをこのページから取り出し、私たちの知らない機械で確かめてください。',
+  filesp: 'このページから取り出せる、公開したファイル:',
+  end: '主張ではなく、仕事そのものを。',
+  ck: { format: '記録の形が正しく、全部が機械の 1 回の起動から出ている。', attestation: 'Google の署名つきの札が、このプログラムと、記録に署名した鍵を名指ししている。', evidence: 'Intel が署名した証拠。この回には付いていないので、照らす物が無い。', signatures: '全部の記録に、機械の鍵の署名がある。', sequence: '記録の番号に抜けが無い。', chain: 'どの記録も、1 つ前の記録のハッシュを名指ししている。', no_key: '記録に API の鍵が漏れていない。', blocks: 'どの記録も本物の Bitcoin のブロックを名指しし、それより前の物ではないと分かる。', tls: '証明書のとおり、どの呼び出しも各社の本物のサーバーに届いている。', sct: '証明書は全部、公開の記録に載っている。', run: '呼び出しの数と順番が合っている。', start_logged: '最初の呼び出しより前に、回の始まりが証人の署名つきで公開の帳面にあった。', anchor: '問いの束は、選ぶブロックより前に Bitcoin に固定されていた。', selection: '聞いた問いは、ブロックが選んだ問いである。', plan_logged: '計画はブロックより前に公開され、証人が署名した。隠れた別の計画も無い。', series: '4 社とも始めていて、やり直した回が無い。', run_config: 'どの呼び出しも、計画で決めた文と一字一句同じ。', end_logged: '回の終わりが公開の帳面にある。', complete: '選ばれた問い全部に答えがある。', whole_run: '記録に 1 つの回が丸ごと入っている。', malformed: '束として読める。' } }
+}
+let L = /^ja/.test(navigator.language || '') ? 'ja' : 'en'
+const t = () => T[L]
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+const LAB = { anthropic: 'Anthropic', openai: 'OpenAI', gemini: 'Google', xai: 'xAI' }
+const NAMES = ['anthropic', 'openai', 'gemini', 'xai'].flatMap((p) => [p + '_trial', p])
+const labelOf = (n) => LAB[n.replace('_trial', '')] + (n.endsWith('_trial') ? (L === 'ja' ? '(試し)' : ' trial') : '')
+const ST = { run: {}, wall: null, count: null, files: null, phase: 'pre', res: null, pick: null }
+
+// ---- the worker, or this page's own thread where a browser allows no worker here ----
+const source = $('engine').textContent
+let post; let waiting = new Map(); let seq = 0
+function receive (m) { if (m.ev) onEvent(m); else { const w = waiting.get(m.id); waiting.delete(m.id); m.error ? w[1](new Error(m.error)) : w[0](m.value) } }
+function boot () {
+  if (post) return
+  const inline = () => { const s = document.createElement('script'); s.textContent = source; window.YORIAI_POST = receive; document.head.append(s); post = (m) => setTimeout(() => window.YORIAI_RUN(m), 30) }
+  try {
+    const w = new Worker(URL.createObjectURL(new Blob([source], { type: 'text/javascript' })))
+    w.onmessage = (e) => receive(e.data)
+    w.onerror = (e) => { if (!ST.files) { e.preventDefault(); inline(); for (const [id, x] of waiting) post({ id, ...x[2] }) } }
+    post = (m) => w.postMessage(m)
+  } catch { inline() }
+}
+const ask = (cmd, arg) => new Promise((resolve, reject) => { boot(); const id = ++seq; const m = { cmd, arg }; waiting.set(id, [resolve, reject, m]); post({ id, ...m }) })
+
+// ---- text ----
+function net () { const off = navigator.onLine === false; $('net').className = 'net' + (off ? ' off' : ''); $('net').innerHTML = '<i></i>' + esc(off ? t().off : t().on) }
+function render () {
+  document.documentElement.lang = L; $('lang').textContent = t().other; document.title = t().h1.replace(/\|/g, '') + ' YORIAI'
+  document.querySelectorAll('[data-t]').forEach((e) => { e.innerHTML = esc(t()[e.dataset.t]).replace(/\|/g, '<wbr>') })
+  $('go').textContent = ST.phase === 'busy' ? t().busy : ST.phase === 'done' ? t().again : t().go
+  $('trust').innerHTML = t().trustl.map((x) => `<li>${esc(x)}</li>`).join('')
+  $('cmd').textContent = 'git clone https://github.com/ogasurfproject-jpg/yoriai\ncd yoriai\npython3 python/yoriai_enclave_fetch.py check bundle_openai.json check_policy.json\n\nnode offline/build.mjs --check'
+  $('end').textContent = t().end
+  $('key').innerHTML = [['S', '', 'supported'], ['N', 'n', 'not_supported'], ['C', 'c', 'contradicted']].map(([a, c, k]) => `<b class="${c}">${a}</b>${esc(t().opt[k])}`).join(' ')
+  $('acts').innerHTML = Object.entries(t().acts).map(([k, v]) => `<button type="button" class="btn alt" data-k="${k}">${esc(v)}</button>`).join('')
+  net(); wallText(); runs(); votes(); result(); files()
+}
+function wallText () {
+  $('wall').setAttribute('aria-label', ST.wall ? ST.wall.selected.join(', ') : t().wallw)
+  if (!ST.wall) $('wallm').textContent = t().wallw
+  $('wallr').textContent = ST.wall && ST.wall.ok && ST.wall.same ? t().wallr(ST.wall) : ''
+}
+function checks (list, only) { return '<ul class="cks">' + list.filter((c) => !only || c[1] === 'fail').map((c) => `<li class="${c[1]}"><span>${esc(c[0].replace(/_/g, ' '))}</span><span>${only ? '<b>' + esc(t().broken) + '</b> ' : ''}${esc(t().ck[c[0]] || '')}<span class="mono">${esc(c[2])}</span></span></li>`).join('') + '</ul>' }
+function runs () {
+  const open = new Set([...document.querySelectorAll('.run[open]')].map((x) => x.id))
+  $('runs').innerHTML = NAMES.map((n) => {
+    const r = ST.run[n]; const s = !r ? 'wait' : r === 'now' ? 'now' : r.verdict === 'WHOLE_RUN_VERIFIED' ? 'ok' : 'bad'
+    const what = n.endsWith('_trial') ? t().trial : (r && r.models ? r.models.join(', ') : '')
+    const say = s === 'wait' ? t().wait : s === 'now' ? t().now : s === 'ok' ? t().ok(r.checks.filter((c) => c[1] === 'pass').length) : t().bad
+    return `<details class="run" id="r_${n}" data-s="${s}"${open.has('r_' + n) ? ' open' : ''}><summary><b>${LAB[n.replace('_trial', '')]}</b><em>${esc(what)}${r && r.calls ? (what ? ', ' : '') + esc(t().calls(r.calls)) : ''}</em><u>${esc(say)}</u></summary>${r && r.checks ? checks(r.checks) : ''}</details>`
+  }).join('')
+}
+const CL = { supported: ['S', ''], not_supported: ['N', 'n'], contradicted: ['C', 'c'] }
+function votes () {
+  const c = ST.count; if (!c) return
+  $('votes').hidden = $('cheat').hidden = false
+  $('votesp').innerHTML = t().votesp(c)
+  $('vh').innerHTML = '<tr><th></th>' + c.models.map((m) => `<th scope="col"><span>${esc(m)}</span></th>`).join('') + '</tr>'
+  $('vb').innerHTML = [...c.selected].sort().map((q) => `<tr><th scope="row"><b>${q}</b><small>${esc((ST.wall.texts[q].split('Answer: ')[1] || '').trim())}</small></th>` + c.models.map((m) => { const v = c.votes[m][q]; const on = ST.pick && ST.pick.model === m && ST.pick.question === q; return `<td><button type="button" class="${CL[v][1]}${on ? ' on' : ''}" data-m="${esc(m)}" data-q="${q}" aria-label="${esc(m)} ${q} ${esc(t().opt[v])}">${CL[v][0]}</button></td>` }).join('') + '</tr>').join('')
+}
+function files () { if (ST.files) $('files').innerHTML = ST.files.map((f) => `<button type="button" data-f="${esc(f.name)}">${esc(f.name)}</button>`).join('') }
+
+// ---- the wall ----
+const wall = (() => {
+  const c = $('wall'); let api
+  function make () {
+    const cssW = c.clientWidth; const cols = cssW < 620 ? 6 : 10; const rows = 60 / cols
+    const CW = 96; const CH = cols === 6 ? 104 : 118; const W = CW * cols; const H = CH * rows; const z = Math.min(3, Math.max(1, cssW / W * (window.devicePixelRatio || 1)))
+    c.width = Math.round(W * z); c.height = Math.round(H * z); c.style.aspectRatio = W + '/' + H
+    let sd = 7; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647; const r = (a, b) => a + R() * (b - a)
+    const layer = () => { const k = document.createElement('canvas'); k.width = c.width; k.height = c.height; const x = k.getContext('2d'); x.scale(z, z); return [k, x] }
+    const [back, x] = layer(); const [plaster, q] = layer(); const [tags, g] = layer()
+    const wood = (px, py, w, h, up) => {
+      const G = up ? x.createLinearGradient(px, 0, px + w, 0) : x.createLinearGradient(0, py, 0, py + h)
+      G.addColorStop(0, '#b98249'); G.addColorStop(0.18, '#dcae74'); G.addColorStop(0.7, '#d3a067'); G.addColorStop(1, '#96642f'); x.fillStyle = G; x.fillRect(px, py, w, h)
+      x.save(); x.beginPath(); x.rect(px, py, w, h); x.clip()
+      for (let i = 0; i < (up ? w : h) * 0.7; i++) { x.strokeStyle = `rgba(${R() < 0.5 ? '110,66,24' : '245,214,165'},${r(0.08, 0.3)})`; x.lineWidth = r(0.4, 1.1); x.beginPath(); const o = r(0, up ? w : h); const a = r(1, 4); const f = r(0.006, 0.016); const p = r(0, 6); for (let s = 0; s <= (up ? h : w); s += 6) { const d = o + Math.sin(s * f + p) * a; up ? x.lineTo(px + d, py + s) : x.lineTo(px + s, py + d) } x.stroke() }
+      x.restore()
+    }
+    x.fillStyle = '#2b2118'; x.fillRect(0, 0, W, H)
+    for (let i = 0; i < 6000; i++) { x.fillStyle = `rgba(${R() < 0.5 ? '70,52,34' : '18,12,8'},.35)`; x.fillRect(R() * W, R() * H, r(1, 3), r(1, 2)) }
+    const SX = []; for (let i = 0; i < cols; i++) SX.push(i * CW + CW * 0.5 - 17 + r(-13, 13))
+    for (let j = 0; j < rows; j++) { const i = Math.floor(r(0, cols - 1)); const y = j * CH + CH * 0.34; x.fillStyle = '#000'; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 12 * z; x.shadowOffsetY = 6 * z; x.fillRect(SX[i] + 20, y, SX[i + 1] - SX[i] - 10, 22); x.shadowColor = 'transparent'; x.shadowOffsetY = 0; wood(SX[i] + 20, y, SX[i + 1] - SX[i] - 10, 22, false) }
+    for (let i = 0; i < cols; i++) { x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 14 * z; x.shadowOffsetX = 7 * z; x.fillStyle = '#000'; x.fillRect(SX[i], 0, 34, H); x.shadowColor = 'transparent'; x.shadowOffsetX = 0; wood(SX[i], 0, 34, H, true) }
+    q.fillStyle = '#ebe5da'; q.fillRect(0, 0, W, H)
+    for (let i = 0; i < 170; i++) { const a = r(3.5, 5.6); const bx = R() * W; const by = R() * H + 90; const l = r(90, 240); const hi = R() < 0.55 ? '255,254,250' : '150,136,114'; for (let k = 0; k < 36; k++) { q.strokeStyle = `rgba(${hi},${r(0, 0.055)})`; q.lineWidth = r(0.4, 1.3); q.beginPath(); q.arc(bx, by, l + k * 0.9, a + r(0, 0.12), a + r(0.5, 1)); q.stroke() } }
+    for (let i = 0; i < 14000; i++) { q.fillStyle = `rgba(${R() < 0.5 ? '255,255,255' : '120,108,90'},${r(0.05, 0.2)})`; q.fillRect(R() * W, R() * H, 1, 1) }
+    q.strokeStyle = 'rgba(90,84,76,.42)'; q.lineWidth = 0.9
+    for (let i = 1; i < cols; i++) { q.beginPath(); q.moveTo(i * CW + r(-1, 1), 0); q.lineTo(i * CW + r(-1, 1), H); q.stroke() }
+    for (let j = 1; j < rows; j++) { q.beginPath(); q.moveTo(0, j * CH + r(-1, 1)); q.lineTo(W, j * CH + r(-1, 1)); q.stroke() }
+    const at = (id) => { const n = +id.slice(1) - 1; return [(n % cols + 0.5) * CW, (Math.floor(n / cols) + 0.5) * CH] }
+    const font = (w, s) => `${w} ${s}px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif`
+    for (let n = 1; n <= 60; n++) { const id = 'G' + String(n).padStart(2, '0'); const [cx, cy] = at(id); q.save(); q.translate(cx, cy); q.rotate(r(-0.05, 0.05)); q.font = font(500, 24); q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillStyle = 'rgba(74,70,64,.66)'; q.fillText(id, 0, 0); q.restore() }
+    const out = c.getContext('2d')
+    const paint = () => { out.drawImage(back, 0, 0); out.save(); out.shadowColor = 'rgba(0,0,0,.72)'; out.shadowBlur = 24 * z; out.shadowOffsetX = 11 * z; out.shadowOffsetY = 15 * z; out.drawImage(plaster, 0, 0); out.restore(); out.drawImage(tags, 0, 0) }
+    const open = (id) => {
+      const [cx, cy] = at(id); const w = CW - 13; const h = CH - 13; const P = []
+      for (const e of [[-1, -1, 1, -1], [1, -1, 1, 1], [1, 1, -1, 1], [-1, 1, -1, -1]]) for (let k = 0; k < 15; k++) { const s = k / 15; P.push([cx + (e[0] + (e[2] - e[0]) * s) * w / 2 + r(-2.6, 2.6), cy + (e[1] + (e[3] - e[1]) * s) * h / 2 + r(-2.6, 2.6)]) }
+      q.save(); q.beginPath(); P.forEach((a, i) => (i ? q.lineTo(...a) : q.moveTo(...a))); q.closePath(); q.lineWidth = 9; q.strokeStyle = '#cfc6b6'; q.stroke(); q.lineWidth = 4.5; q.strokeStyle = '#f8f5ee'; q.stroke(); q.globalCompositeOperation = 'destination-out'; q.fillStyle = '#000'; q.fill(); q.restore()
+      g.save(); g.translate(cx + r(-5, 5), cy + CH * 0.24); g.rotate(r(-0.09, 0.09)); g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 7 * z; g.shadowOffsetY = 4 * z; g.fillStyle = '#d02a18'; g.fillRect(-30, -17, 60, 34); g.shadowColor = 'transparent'; g.fillStyle = '#fff'; g.font = font(700, 23); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(id, 0, 1); g.restore()
+    }
+    return { paint, open, cols }
+  }
+  const fresh = (ids) => { api = make(); (ids || []).forEach(api.open); api.paint() }
+  return {
+    fresh,
+    async run (w) {
+      const slow = !matchMedia('(prefers-reduced-motion: reduce)').matches
+      fresh()
+      for (const id of w.selected) { api.open(id); api.paint(); $('wallm').textContent = `SHA-256( ${w.hash} , ${id} ) = ${w.scores[id].slice(0, 16)}…`; if (slow) await new Promise((resolve) => setTimeout(resolve, 95)) }
+      $('wallm').textContent = `block ${w.height}  ${w.hash}`
+    },
+    resize () { if (api && (c.clientWidth < 620 ? 6 : 10) !== api.cols) fresh(ST.wall && ST.wall.selected) }
+  }
+})()
+
+// ---- the check ----
+let clock = null
+function onEvent (m) { if (m.ev === 'sigs') $('s2').textContent = m.n.toLocaleString('en') }
+async function go () {
+  if (ST.phase === 'busy') return
+  document.body.classList.remove('pre'); ST.phase = 'busy'; ST.run = {}; ST.count = null; ST.res = null; ST.pick = null; ST.wall = null
+  $('votes').hidden = $('cheat').hidden = true; $('s3').textContent = '0'; $('go').disabled = true; render()
+  const t0 = performance.now(); clock = setInterval(() => { $('s4').textContent = ((performance.now() - t0) / 1000).toFixed(1) }, 100)
+  try {
+    ST.files = await ask('load')
+    const good = ST.files.filter((f) => f.ok).length; $('s1').textContent = good + '/' + ST.files.length; files()
+    const w = await ask('wall'); ST.wall = w
+    if (!w.ok || !w.same) throw new Error('the selection block does not check')
+    const shown = wall.run(w).then(wallText); let ok = 0
+    for (const n of NAMES) { ST.run[n] = 'now'; runs(); ST.run[n] = await ask('check', n); if (ST.run[n].verdict === 'WHOLE_RUN_VERIFIED') ok++; $('s3').textContent = ok; runs() }
+    ST.count = await ask('count'); await shown; votes()
+  } catch (e) { $('wallm').textContent = String(e.message || e) }
+  clearInterval(clock); $('s4').textContent = ((performance.now() - t0) / 1000).toFixed(1)
+  ST.phase = 'done'; $('go').disabled = false; render()
+}
+
+// ---- cheating ----
+const OPTS = ['supported', 'not_supported', 'contradicted']
+async function cheat (kind, cell) {
+  if (ST.phase === 'busy') return
+  const c = ST.count; const any = (a) => a[Math.floor(Math.random() * a.length)]
+  const o = { kind, resign: $('resign').checked && kind !== 'byte' }
+  if (kind === 'byte') { o.name = any(NAMES); o.label = labelOf(o.name) } else {
+    const p = cell || { model: any(c.models), question: any(c.selected) }
+    Object.assign(o, p)
+    if (kind === 'answer') { o.from = c.votes[o.model][o.question]; o.to = any(OPTS.filter((x) => x !== o.from)) }
+    if (kind === 'question') { o.name = 'openai'; o.to = any(ST.wall.ids.filter((x) => !c.selected.includes(x))) }
+  }
+  ST.pick = kind === 'answer' || kind === 'drop' ? { model: o.model, question: o.question } : null
+  ST.res = { o, busy: true }; ST.phase = 'busy'; votes(); result()
+  if (cell) $('cheat').scrollIntoView({ behavior: 'smooth', block: 'start' })
+  try { ST.res = { o, r: await ask('forge', o) } } catch (e) { ST.res = { o, r: { verdict: 'FAILED', failed: [['malformed', 'fail', String(e.message || e)]] } } }
+  ST.phase = 'done'; result()
+}
+function result () {
+  const b = $('res'); const x = ST.res
+  document.querySelectorAll('#acts button').forEach((e) => e.setAttribute('aria-pressed', String(!!x && x.o.kind === e.dataset.k)))
+  if (!x) { b.className = 'res'; b.innerHTML = `<p>${esc(t().idle)}</p>`; return }
+  if (x.busy) { b.className = 'res'; b.innerHTML = `<h3>${esc(t().work)}</h3>`; return }
+  const r = x.r; const caught = r.verdict !== 'WHOLE_RUN_VERIFIED'; const o = { ...x.o, ...r, label: x.o.name ? labelOf(x.o.name) : '' }
+  const list = r.failed.filter((c) => !/^not checked/.test(c[2]))
+  b.className = 'res' + (caught ? ' caught' : '')
+  b.innerHTML = `<h3>${esc(caught ? t().caught(list.length) : t().slip)}</h3><p>${esc(t().did[x.o.kind](o))}${x.o.resign ? esc(t().rs) : ''}</p>` +
+    (x.o.kind === 'byte' ? `<p class="mono">${esc(r.around.slice(0, Math.min(24, r.at)))}<mark>${esc(r.now)}</mark>${esc(r.around.slice(Math.min(24, r.at) + 1))}</p>` : '') + (caught ? checks(list, true) : `<p>${esc(t().slipp)}</p>`)
+}
+
+$('lang').onclick = () => { L = L === 'en' ? 'ja' : 'en'; render() }
+$('go').onclick = go
+$('acts').onclick = (e) => { const b = e.target.closest('button'); if (b) cheat(b.dataset.k) }
+$('vb').onclick = (e) => { const b = e.target.closest('button'); if (b) cheat('answer', { model: b.dataset.m, question: b.dataset.q }) }
+$('files').onclick = async (e) => { const b = e.target.closest('button'); if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([await ask('file', b.dataset.f)])); a.download = b.dataset.f; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000) }
+addEventListener('online', net); addEventListener('offline', net); addEventListener('resize', () => wall.resize())
+wall.fresh(); render()
+</script>
+</body>
+</html>

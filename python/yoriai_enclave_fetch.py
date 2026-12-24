@@ -279,6 +279,21 @@ def check_plan_log(bundle, run, starts, policy, own_runs=()):
         if why:
             return 'fail', 'an earlier run config of the plan log: ' + why, [], None, []
         prior[NOTE_PREFIX + hexsha(YL.canonical(c_))] = {'config': c_, 'plans': []}
+    # nothing in the plan log that the log does not name: an altered copy next to a true one would otherwise go unread
+    def hash_in(f, x, names):
+        try:
+            return is_obj(x) and f(x) in names
+        except Exception:  # noqa: BLE001 - what cannot be hashed is not named
+            return False
+    plan_hashes = set(e.get('plan_sha256') for e in entries if e.get('kind') == 'question-plan' and isinstance(e.get('plan_sha256'), str))
+    plan_notes = set(x.get('note') for h_, x in objs.items() if h_ in plan_hashes and isinstance(x.get('note'), str))
+    for k_, named in (('starts', lambda x: hash_in(record_hash, x, logged_starts)),
+                      ('runs', lambda x: isinstance(x, list) and len(x) > 0 and hash_in(record_hash, x[0], logged_starts)),
+                      ('plans', lambda x: hash_in(lambda y: hexsha(YL.canonical(y)), x, plan_hashes)),
+                      ('configs', lambda x: hash_in(lambda y: NOTE_PREFIX + hexsha(YL.canonical(y)), x, plan_notes))):
+        for i, x in enumerate(pl.get(k_) if isinstance(pl.get(k_), list) else []):
+            if not named(x):
+                return 'fail', '%s[%d] of the plan log is not one the log names: it was altered or does not belong there' % (k_, i), [], None, []
     logged_ends = {}
     for i, e in enumerate(entries):
         if e.get('kind') == 'enclave-fetch' and e.get('phase') == 'end' and e.get('record_sha256') not in logged_ends:

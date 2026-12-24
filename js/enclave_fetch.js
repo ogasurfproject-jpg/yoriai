@@ -160,6 +160,13 @@ export async function checkPlanLog (bundle, run, starts, policy, ownRuns = []) {
     if (why) return ['fail', 'an earlier run config of the plan log: ' + why, [], null, []]
     prior.set(NOTE_PREFIX + hex(sha256(canonical(c))), { config: c, plans: [] })
   }
+  // nothing in the plan log that the log does not name: an altered copy next to a true one would otherwise go unread
+  const listOf = (x) => (Array.isArray(x) ? x : [])
+  const hashIn = (f, x, set) => { try { return isObj(x) && set.has(f(x)) } catch { return false } }
+  const planHashes = new Set(entries.filter((e) => e.kind === 'question-plan').map((e) => e.plan_sha256))
+  const planNotes = new Set([...objs.entries()].filter(([h]) => planHashes.has(h)).map(([, x]) => x.note))
+  const strays = [['starts', (x) => hashIn(recordHash, x, loggedStarts)], ['runs', (x) => Array.isArray(x) && hashIn(recordHash, x[0], loggedStarts)], ['plans', (x) => hashIn((y) => hex(sha256(canonical(y))), x, planHashes)], ['configs', (x) => hashIn((y) => NOTE_PREFIX + hex(sha256(canonical(y))), x, planNotes)]]
+  for (const [k, named] of strays) { const i = listOf(pl[k]).findIndex((x) => !named(x)); if (i >= 0) return ['fail', `${k}[${i}] of the plan log is not one the log names: it was altered or does not belong there`, [], null, []] }
   const loggedEnds = new Map()
   entries.forEach((e, i) => { if (e.kind === 'enclave-fetch' && e.phase === 'end' && !loggedEnds.has(e.record_sha256)) loggedEnds.set(e.record_sha256, i) })
   const plans = []; const seen = new Set()
