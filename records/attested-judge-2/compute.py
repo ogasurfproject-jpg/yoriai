@@ -89,7 +89,11 @@ def brief(options, votes, gold):
     if 'error' in m:
         stop(m['error'])
     g = m['gold']
-    wrong = sorted(q for q in gold if all(v.get(q) is not None and v[q] != gold[q] for v in votes.values()))
+    # SPEC.md 6b: the questions at least two voters answered, on which every voter that answered is wrong
+    cast = {q: [v[q] for v in votes.values() if v.get(q) is not None] for q in gold}
+    wrong = sorted(q for q in gold if len(cast[q]) > 1 and all(x != gold[q] for x in cast[q]))
+    if len(wrong) != m['joint_errors']['all_wrong']:
+        stop('the questions all judges get wrong are not as many as python/yoriai_measure.py counts')
     return {'voters': m['voters'], 'questions': m['questions'], 'effective_voters': m['effective_voters'], 'item_baseline': m['item_baseline'],
             'mean_pairwise_agreement': m['mean_pairwise_agreement'], 'right': {v: sum(1 for q in gold if votes[v].get(q) == gold[q]) for v in sorted(votes)},
             'questions_with_a_right_answer': len(gold), 'majority_accuracy': g['majority_accuracy'], 'split_questions': g['split_questions'],
