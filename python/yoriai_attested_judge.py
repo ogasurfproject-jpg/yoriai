@@ -402,6 +402,8 @@ def _check(bundle, policy, checks, facts):
             st = ['fail', 'the bundle carries no job']
         elif job_sha != jr['body'].get('job_sha256'):
             st = ['fail', 'the job is not the one the job record names']
+        elif isinstance(policy.get('jobs'), list) and not any(is_obj(x) and x.get('sha256') == job_sha for x in policy['jobs']):
+            st = ['fail', 'job %s is not in the pinned list' % job_sha[:16]]
         elif jr['body'].get('items') != len(job['items']) or len(after) != len(job['items']) or any(r['body'].get('item') != job['items'][i].get('id') for i, r in enumerate(after)):
             st = ['fail', "the answers are not the job's items, each once, in order"]
         elif ends[0]['body'].get('answers') != len(answers) or ends[0]['body'].get('job_seq') != jr['seq']:

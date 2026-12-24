@@ -38,7 +38,8 @@ export function outputText (bytes) {
 }
 
 // policy: { enclave: {root_pem, image_digests, hardware, audience}, intel: {root_der_b64, collateral} | null,
-//   evidence_required, models: [{name, size, sha256}], generation: {request, max_tokens_cap} | null, max_target }
+//   evidence_required, models: [{name, size, sha256}], generation: {request, max_tokens_cap} | null, max_target,
+//   jobs: [{name, sha256}] (optional: when present, a job must be one of them) }
 export async function checkBundle (bundle, policy) {
   const state = { checks: [], facts: {} }
   try { return await checkInner(bundle, policy, state) } catch (e) {
@@ -237,6 +238,7 @@ async function checkInner (bundle, policy, state) {
       if (recs.some((r) => r.kind === 'answer' && r.seq < jr.seq)) st = ['fail', 'answers before the job record']
       else if (!isObj(job) || job.format !== JOB_FORMAT || !Array.isArray(job.items) || !job.items.every(isObj)) st = ['fail', 'the bundle carries no job']
       else if (jobSha !== jr.body.job_sha256) st = ['fail', 'the job is not the one the job record names']
+      else if (Array.isArray(policy.jobs) && !policy.jobs.some((x) => isObj(x) && x.sha256 === jobSha)) st = ['fail', `job ${jobSha.slice(0, 16)} is not in the pinned list`]
       else if (jr.body.items !== job.items.length || after.length !== job.items.length || after.some((r, i) => r.body.item !== job.items[i].id)) st = ['fail', 'the answers are not the job\'s items, each once, in order']
       else if (ends[0].body.answers !== answers.length || ends[0].body.job_seq !== jr.seq) st = ['fail', 'the end record does not count the job']
       else {

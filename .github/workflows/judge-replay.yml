@@ -1,0 +1,103 @@
+# Replays a published run of the attested judge on a machine of GitHub's (ATTESTED_JUDGE.md, "Replaying a run"): checks the bundle, fetches
+# the weights from their publisher, starts llama.cpp's server on them, sends the recorded request bytes, and compares the
+# answers' texts with the recorded ones. No enclave, no key, and nothing of YORIAI's servers takes part. When the runner's
+# CPU has the vector instructions the judge's image is built for, the server is the image's own binary; on another CPU the
+# same commit of llama.cpp is built from source for AVX2. The count is the result either way: the job is red only when
+# the replay could not be made, not when a text differs. Started by hand only.
+name: judge-replay
+
+on:
+  workflow_dispatch:
+    inputs:
+      bundle:
+        description: "A bundle in this repository, records/.../<name>.json, with check_policy.json beside it"
+        required: true
+      server:
+        description: "auto: the image's binary if the CPU can run it, else a build from source"
+        type: choice
+        options: [auto, source]
+        default: auto
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      BUNDLE: ${{ inputs.bundle }}
+      SERVER: ${{ inputs.server }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The bundle, checked with the policy beside it
+        run: |
+          set -euo pipefail
+          [[ "$BUNDLE" =~ ^records/[A-Za-z0-9._/-]+\.json$ && "$BUNDLE" != *..* ]] || { echo "not a bundle of this repository"; exit 1; }
+          policy="$(dirname "$BUNDLE")/check_policy.json"
+          python3 python/yoriai_attested_judge.py check "$BUNDLE" "$policy"
+          python3 - "$BUNDLE" "$policy" >> "$GITHUB_ENV" <<'PY'
+          import json, re, sys
+          boot = json.load(open(sys.argv[1]))["records"][0]["body"]
+          w = boot["weights"]
+          image = json.load(open("enclave/judge/policy.json"))
+          m = next(x for x in image["models"] if x["sha256"] == w["sha256"] and x["size"] == w["size"])
+          digests = json.load(open(sys.argv[2]))["enclave"]["image_digests"]
+          assert re.fullmatch(r"https://huggingface\.co/[A-Za-z0-9._/-]+\.gguf", m["url"]) and re.fullmatch(r"[0-9a-f]{64}", w["sha256"])
+          assert len(digests) == 1 and re.fullmatch(r"sha256:[0-9a-f]{64}", digests[0]) and re.fullmatch(r"[0-9a-f]{40}", image["llama"]["commit"])
+          print("URL=" + m["url"])
+          print("SHA=" + w["sha256"])
+          print("DIGEST=" + digests[0])
+          print("LLAMA_COMMIT=" + image["llama"]["commit"])
+          PY
+      - name: The weights, from their publisher
+        run: |
+          set -euo pipefail
+          df -h / | tail -1
+          curl -fsSL --retry 5 --retry-all-errors -C - -o "$RUNNER_TEMP/model.gguf" "$URL"
+          echo "$SHA  $RUNNER_TEMP/model.gguf" | sha256sum -c -
+      - name: The server
+        run: |
+          set -euo pipefail
+          grep -m1 'model name' /proc/cpuinfo
+          flags="$(grep -m1 '^flags' /proc/cpuinfo)"
+          can=yes
+          for f in avx512f avx512bw avx512vl avx512dq avx512cd avx512vbmi avx512_vnni avx512_bf16; do [[ " $flags " == *" $f "* ]] || { echo "this CPU has no $f"; can=no; }; done
+          read -ra args <<< "$(python3 python/yoriai_judge_replay.py args "$BUNDLE" "$RUNNER_TEMP/model.gguf")"
+          if [[ "$SERVER" == auto && "$can" == yes ]]; then
+            image="ghcr.io/ogasurfproject-jpg/yoriai-enclave-judge@$DIGEST"
+            docker pull -q "$image"
+            docker create --name judge "$image" >/dev/null
+            docker cp judge:/app/bin/llama-server "$RUNNER_TEMP/llama-server"
+            docker cp judge:/app/llama-server.sha256 "$RUNNER_TEMP/llama-server.sha256"
+            [[ "$(sha256sum "$RUNNER_TEMP/llama-server" | cut -d' ' -f1)" == "$(cut -d' ' -f1 "$RUNNER_TEMP/llama-server.sha256")" ]]
+            echo "SERVER_KIND=the binary of image $DIGEST" | tee -a "$GITHUB_ENV"
+            docker run -d --name server --network host -v "$RUNNER_TEMP:$RUNNER_TEMP:ro" --entrypoint /app/bin/llama-server "$image" "${args[@]}" >/dev/null
+          else
+            git init -q "$RUNNER_TEMP/llama.cpp"
+            git -C "$RUNNER_TEMP/llama.cpp" fetch -q --depth 1 https://github.com/ggml-org/llama.cpp "$LLAMA_COMMIT"
+            git -C "$RUNNER_TEMP/llama.cpp" checkout -q --detach FETCH_HEAD
+            [[ "$(git -C "$RUNNER_TEMP/llama.cpp" rev-parse HEAD)" == "$LLAMA_COMMIT" ]]
+            cmake -S "$RUNNER_TEMP/llama.cpp" -B "$RUNNER_TEMP/build" -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF \
+              -DGGML_AVX=ON -DGGML_AVX2=ON -DGGML_BMI2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DGGML_OPENMP=OFF -DLLAMA_OPENSSL=OFF \
+              -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_SERVER=ON -DLLAMA_BUILD_TOOLS=ON -DLLAMA_BUILD_UI=OFF \
+              -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_CONNECT=OFF > "$RUNNER_TEMP/cmake.log"
+            cmake --build "$RUNNER_TEMP/build" --target llama-server -j "$(nproc)" >> "$RUNNER_TEMP/cmake.log"
+            echo "SERVER_KIND=llama.cpp $LLAMA_COMMIT built here for AVX2" | tee -a "$GITHUB_ENV"
+            nohup "$RUNNER_TEMP/build/bin/llama-server" "${args[@]}" > "$RUNNER_TEMP/server.log" 2>&1 &
+          fi
+          for _ in $(seq 1 300); do curl -fsS -m 5 http://127.0.0.1:8091/health >/dev/null 2>&1 && { echo "the server is up"; exit 0; }; sleep 2; done
+          echo "the server did not come up"; docker logs server 2>&1 | tail -20 || tail -20 "$RUNNER_TEMP/server.log"; exit 1
+      - name: The replay
+        run: |
+          set -euo pipefail
+          python3 python/yoriai_judge_replay.py run "$BUNDLE" "$RUNNER_TEMP/model.gguf" --out "$RUNNER_TEMP/replay.json" | tee "$RUNNER_TEMP/replay.txt" || true
+          last="$(tail -1 "$RUNNER_TEMP/replay.txt")"
+          [[ "$last" == REPLAY_* ]] || exit 1
+          { echo "$last"; echo; echo "bundle: $BUNDLE"; echo "server: $SERVER_KIND"; echo "CPU: $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2-)"; } | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: replay
+          path: ${{ runner.temp }}/replay.json

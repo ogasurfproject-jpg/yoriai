@@ -10,8 +10,9 @@ The programs that run inside Google Confidential Space on Intel TDX. Their recor
 | `judge/` | runs an open-weights model with llama.cpp, the weights fetched at boot and checked by SHA-256 | `ATTESTED_JUDGE.md`, WITNESS.md section 15 |
 | `ct/` | Chrome's Certificate Transparency log list baked into the fetch image | |
 | `RUN_PLAN_1.md` | the plan of the first whole run (draft) | |
+| `JUDGE_PLAN_1.md` | the plan of the attested judge's first runs, also inside its image | `ATTESTED_JUDGE.md` |
 
-Status (2026-12-23): the fetch image `sha256:7074777adbf88d81b28e741b877cf0268fef1f008747bf1dc7e5888247dd3f22` (commit `76864c5`, workflow run 48802046773, the program's fourth image, the first that asks the launcher for a PKI token) is built and listed in `programs.json`; the second, which exposed no port, and the third, whose OIDC token carried no certificate chain, were taken out before any run. The fetch program has made three series of real runs with this image; the third counts ([`records/enclave-fetch-h981144-20261223_133544/`](../records/enclave-fetch-h981144-20261223_133544/)). The judge has made no real run yet.
+Status (2026-12-23): the fetch image `sha256:7074777adbf88d81b28e741b877cf0268fef1f008747bf1dc7e5888247dd3f22` (commit `76864c5`, workflow run 48802046773, the program's fourth image, the first that asks the launcher for a PKI token) is built and listed in `programs.json`; the second, which exposed no port, and the third, whose OIDC token carried no certificate chain, were taken out before any run. The fetch program has made three series of real runs with this image; the third counts ([`records/enclave-fetch-h981144-20261223_133544/`](../records/enclave-fetch-h981144-20261223_133544/)). The judge has made no real run yet; its first are planned in `JUDGE_PLAN_1.md`.
 
 ## Images
 
@@ -32,6 +33,7 @@ What is pinned:
 | llama.cpp (judge) | commit `9b4a75c47316f83f3d14ab8ac1189d9f459b7c26` (tag b12938), checked with `git rev-parse` |
 | CT log list (fetch) | `ct/log_list.json`, SHA-256 `946ad696a5d62effd5794ac7a3c8ef2f57644ca1412ba9a9128735c35403f4c7`, fetched 2026-12-09T17:29:34Z; the workflow checks it before building |
 | Weights (judge) | not in the image; `judge/policy.json` pins each model's URL at a fixed commit, its size and its SHA-256 |
+| Questions (judge) | `judge/jobs/`, in the image; `judge/policy.json` pins each file's SHA-256 |
 
 To rebuild by hand on a Linux x86-64 machine with Docker and buildx, run the commands of the workflow's step "Build
 twice on two fresh builders, compare" from the repository root, with `IMAGE`, `BUILDKIT` and `SOURCE_DATE_EPOCH` set

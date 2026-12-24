@@ -11347,6 +11347,704 @@
      ]
     ]
    }
+  },
+  {
+   "name": "job_pinned",
+   "about": "the policy pins the job file, and the job is that file",
+   "bundle": {
+    "format": "yoriai-attested-judge-bundle-v1",
+    "attestation": {
+     "gcp": {
+      "blob": "90db5f4b50eda237d2b05f67d9e0004433116631ce85c555622aefc6d120423e"
+     },
+     "evidence": {
+      "label": "V09SS0xPQURfQVRURVNUQVRJT04=",
+      "challenge": "eW9yaWFpX2tleXNldDpmOTViZmRjNDllNDU0ZWFlMmIxZTc0ODMyNTkzNmFhMTgwYzA1YjY2NWJhNzY0Yjg0NmQ2YjM5YjFmMzQ0NmUzCnlvcmlhaV93ZWlnaHRzOmIzNzc3ZTZiYmY0YmZiMDY2NmMwN2QzZDBjZDdkODY1NmU5MzliOWQ3ZDc3YTJiMjcwNDg3MTZkYjVmYmFjODc=",
+      "quote": {
+       "tdxCcelQuote": {
+        "ccelBootEventLog": {
+         "blob": "893d189f104ecae39b1a3d678c876d32f895c498b859fe9a2a53ba0e1f295ce9"
+        },
+        "celLaunchEventLog": {
+         "blob": "8471f4ec0f4ceec421c035d0b30157944a24ff4ac615dd7aa7a9c080858d4368"
+        },
+        "tdQuote": {
+         "blob": "1ac027696420f429f6ade73d002799c48c583737ee4bb746023a39cac47bbe80"
+        }
+       }
+      }
+     }
+    },
+    "records": [
+     {
+      "format": "yoriai-attested-judge-v1",
+      "boot": "f95bfdc49e454eae2b1e748325936aa180c05b665ba764b846d6b39b1f3446e3",
+      "seq": 0,
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "kind": "boot",
+      "body": {
+       "keyset": {
+        "suite": "yoriai-attested-judge-v1",
+        "sign": "NwvQCSlfogJZjG0QSiVKiXRuM0D6cJfjBuwh+jY/2KU=",
+        "kem": "FiUHZvOkXc9vPUKL9RmW6l6VY9VLdAbB4S67YUAb5X8=",
+        "kem_suite": "X25519-HKDF-SHA256-ChaCha20Poly1305"
+       },
+       "attestation": {
+        "token_sha256": "90db5f4b50eda237d2b05f67d9e0004433116631ce85c555622aefc6d120423e",
+        "evidence_sha256": "12919a7e1ee4208fd0cc8259e9e7bccd2f382c5dda500bc2e634d15c58b12920",
+        "evidence_error": null
+       },
+       "code": {
+        "name": "yoriai-attested-judge",
+        "version": "0.1.0-draft"
+       },
+       "weights": {
+        "name": "test-judge",
+        "url": "http://127.0.0.1:62825/test/judge-GGUF/resolve/abababababababababababababababababababab/model.gguf",
+        "size": 1048576,
+        "sha256": "b3777e6bbf4bfb0666c07d3d0cd7d8656e939b9d7d77a2b27048716db5fbac87"
+       },
+       "llama": {
+        "build_info": "b12938-9b4a75c4",
+        "args": [
+         "-m",
+         "<weights>",
+         "--host",
+         "127.0.0.1",
+         "--port",
+         "<port>",
+         "-t",
+         "4",
+         "-tb",
+         "4",
+         "-c",
+         "4096",
+         "-b",
+         "2048",
+         "-ub",
+         "512",
+         "-np",
+         "1",
+         "--no-cont-batching",
+         "--no-cache-prompt",
+         "-fa",
+         "off",
+         "--no-webui",
+         "--no-slots",
+         "--jinja",
+         "--offline",
+         "--log-disable"
+        ],
+        "total_slots": 1
+       },
+       "generation": {
+        "request": {
+         "temperature": 0,
+         "top_k": 1,
+         "top_p": 1,
+         "min_p": 0,
+         "seed": 20261210,
+         "samplers": [
+          "top_k",
+          "temperature"
+         ],
+         "cache_prompt": false,
+         "n_probs": 0,
+         "chat_template_kwargs": {
+          "enable_thinking": false
+         }
+        },
+        "max_tokens_cap": 512
+       },
+       "explorers": [
+        "http://127.0.0.1:62823",
+        "http://127.0.0.1:62824"
+       ],
+       "block": {
+        "height": 979420,
+        "hash": "1b71104da52a2fa54c4c088444248e69122eaf3516b43d1038aa43d7b2dcc5d0",
+        "header": "00000020bfd9834d275ac151500439a7bb53ddac57b9e6cb4433d0ab228e00a048f4db40a2a6b92455fec2c461c6e12ce504ed1bfbd7123723dc25226fa32461347ebbc4c08d196bffff7f2001000000"
+       }
+      },
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:5293920080723a62",
+       "public_key": "NwvQCSlfogJZjG0QSiVKiXRuM0D6cJfjBuwh+jY/2KU=",
+       "value": "/0nVGoHVWz/vNadQEafUjLgFEW1Ion5E4zR5jBY1YXITUOJFXY7u4xL1YrHuOZUJqi4dQgimVAwS6GzwVQLlDg=="
+      }
+     },
+     {
+      "format": "yoriai-attested-judge-v1",
+      "boot": "f95bfdc49e454eae2b1e748325936aa180c05b665ba764b846d6b39b1f3446e3",
+      "seq": 1,
+      "prev": "1d798a75e14bbcbde251547893415f7aafc7cb4d30d9fa6908cbf0aa5231ba3e",
+      "kind": "job",
+      "body": {
+       "job_sha256": "56226746d96e68d0c64b82d78bd7130956fe433df5cdac66a188a9d52c6b04b2",
+       "items": 3,
+       "block": {
+        "height": 979420,
+        "hash": "1b71104da52a2fa54c4c088444248e69122eaf3516b43d1038aa43d7b2dcc5d0",
+        "header": "00000020bfd9834d275ac151500439a7bb53ddac57b9e6cb4433d0ab228e00a048f4db40a2a6b92455fec2c461c6e12ce504ed1bfbd7123723dc25226fa32461347ebbc4c08d196bffff7f2001000000"
+       }
+      },
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:5293920080723a62",
+       "public_key": "NwvQCSlfogJZjG0QSiVKiXRuM0D6cJfjBuwh+jY/2KU=",
+       "value": "4v8L8GQ51no3h4wDwjmYBDmDE9n7bsLV84lSzkIZgtStpWYA6EvDM5Nnk7skwMqrXm7Zj32+xdTWV0dgan8NAQ=="
+      }
+     },
+     {
+      "format": "yoriai-attested-judge-v1",
+      "boot": "f95bfdc49e454eae2b1e748325936aa180c05b665ba764b846d6b39b1f3446e3",
+      "seq": 2,
+      "prev": "feaa9b69bb371ca2e8345e6461c046cb900aabb9e9ddf235b23fe23397302f7f",
+      "kind": "answer",
+      "body": {
+       "item": "G01",
+       "request_sha256": "334f2806b9e4f6e67d34527b14a053914aa548896d10cbe5ae7e89329211f95b",
+       "response_sha256": "af335149e895099b393c9b43fde3f65c555d30805a525f4db25d7a4201d35f02",
+       "output_sha256": "e24ac39c271a1688641ae3c371300b8d7231cd976be1a8763b549f322c22c681",
+       "weights_sha256": "b3777e6bbf4bfb0666c07d3d0cd7d8656e939b9d7d77a2b27048716db5fbac87",
+       "generation_sha256": "7bac9edab9266ba4fe5c386411337ee0845bab21798a3b64d7eaf75bf4ecbfa9",
+       "max_tokens": 200,
+       "status": 200,
+       "error": null,
+       "block": {
+        "height": 979420,
+        "hash": "1b71104da52a2fa54c4c088444248e69122eaf3516b43d1038aa43d7b2dcc5d0",
+        "header": "00000020bfd9834d275ac151500439a7bb53ddac57b9e6cb4433d0ab228e00a048f4db40a2a6b92455fec2c461c6e12ce504ed1bfbd7123723dc25226fa32461347ebbc4c08d196bffff7f2001000000"
+       }
+      },
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:5293920080723a62",
+       "public_key": "NwvQCSlfogJZjG0QSiVKiXRuM0D6cJfjBuwh+jY/2KU=",
+       "value": "bM/3Hgch51TPtZSUhIjtaweusurfPN4J4Hl5bh0mDu/ZguVw5DnWL0CWPueKr/o8OWg0xXNV9KMc1YE+9GwiAw=="
+      }
+     },
+     {
+      "format": "yoriai-attested-judge-v1",
+      "boot": "f95bfdc49e454eae2b1e748325936aa180c05b665ba764b846d6b39b1f3446e3",
+      "seq": 3,
+      "prev": "3aaab29cd721f7350eebab27caae5bba5d1f9f1a4e78154f44612203de22216d",
+      "kind": "answer",
+      "body": {
+       "item": "G02",
+       "request_sha256": "8096cc103b499120a6449c1e04d0c8ed8a5fc16aabd01998cd9ceb68200d96ac",
+       "response_sha256": "84786676208399a846a051a0a62aaa20b5a64bbc3a4cddbc467c7c59985b16d8",
+       "output_sha256": "0fedce5c26c285a72b234e4d63a18bddebb1d935dac97ea667b753a8c1340c49",
+       "weights_sha256": "b3777e6bbf4bfb0666c07d3d0cd7d8656e939b9d7d77a2b27048716db5fbac87",
+       "generation_sha256": "7bac9edab9266ba4fe5c386411337ee0845bab21798a3b64d7eaf75bf4ecbfa9",
+       "max_tokens": 200,
+       "status": 200,
+       "error": null,
+       "block": {
+        "height": 979420,
+        "hash": "1b71104da52a2fa54c4c088444248e69122eaf3516b43d1038aa43d7b2dcc5d0",
+        "header": "00000020bfd9834d275ac151500439a7bb53ddac57b9e6cb4433d0ab228e00a048f4db40a2a6b92455fec2c461c6e12ce504ed1bfbd7123723dc25226fa32461347ebbc4c08d196bffff7f2001000000"
+       }
+      },
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:5293920080723a62",
+       "public_key": "NwvQCSlfogJZjG0QSiVKiXRuM0D6cJfjBuwh+jY/2KU=",
+       "value": "WggnnNmnmH9BNb8m/+kgd70Obim01HH2axoQRkrWT800Zg17OSEYyBcVrITq+N8tumePmSbTMweCv6PmVrNHCg=="
+      }
+     },
+     {
+      "format": "yoriai-attested-judge-v1",
+      "boot": "f95bfdc49e454eae2b1e748325936aa180c05b665ba764b846d6b39b1f3446e3",
+      "seq": 4,
+      "prev": "c36745062ad971f221acbb28a4bff98b455f8026e31a771c7961658e0accce60",
+      "kind": "answer",
+      "body": {
+       "item": "G03",
+       "request_sha256": "bc4205017bf596f045aa1d856e16819d1044621d3fb86f9110b61d8a98eb1664",
+       "response_sha256": "251cbbbec9607ad17922aa7b8136a59038b9125376186d9e586200e8c71718ed",
+       "output_sha256": "17b30ac56dd81556f3b688dc0e34ac2e1997b6247047e69007e470b9cd9cbaa3",
+       "weights_sha256": "b3777e6bbf4bfb0666c07d3d0cd7d8656e939b9d7d77a2b27048716db5fbac87",
+       "generation_sha256": "7bac9edab9266ba4fe5c386411337ee0845bab21798a3b64d7eaf75bf4ecbfa9",
+       "max_tokens": 200,
+       "status": 200,
+       "error": null,
+       "block": {
+        "height": 979420,
+        "hash": "1b71104da52a2fa54c4c088444248e69122eaf3516b43d1038aa43d7b2dcc5d0",
+        "header": "00000020bfd9834d275ac151500439a7bb53ddac57b9e6cb4433d0ab228e00a048f4db40a2a6b92455fec2c461c6e12ce504ed1bfbd7123723dc25226fa32461347ebbc4c08d196bffff7f2001000000"
+       }
+      },
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:5293920080723a62",
+       "public_key": "NwvQCSlfogJZjG0QSiVKiXRuM0D6cJfjBuwh+jY/2KU=",
+       "value": "CydDjqmb4hayXYilGyBEvSnsJjfNG1fwScdvqXJ/vnWyTYgMsSj7IB3xlfYOeix9Hz8aTMVTQNcXt+UP/VNOBw=="
+      }
+     },
+     {
+      "format": "yoriai-attested-judge-v1",
+      "boot": "f95bfdc49e454eae2b1e748325936aa180c05b665ba764b846d6b39b1f3446e3",
+      "seq": 5,
+      "prev": "1189c5ba723421a0f5b5dd5973b3886aa8d4e6670819be504d97b37a774699e0",
+      "kind": "end",
+      "body": {
+       "answers": 3,
+       "job_seq": 1,
+       "errors": 0,
+       "block": {
+        "height": 979420,
+        "hash": "1b71104da52a2fa54c4c088444248e69122eaf3516b43d1038aa43d7b2dcc5d0",
+        "header": "00000020bfd9834d275ac151500439a7bb53ddac57b9e6cb4433d0ab228e00a048f4db40a2a6b92455fec2c461c6e12ce504ed1bfbd7123723dc25226fa32461347ebbc4c08d196bffff7f2001000000"
+       }
+      },
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:5293920080723a62",
+       "public_key": "NwvQCSlfogJZjG0QSiVKiXRuM0D6cJfjBuwh+jY/2KU=",
+       "value": "wvx08TX0QDFyji+LIveKPITz8DQhceeaUeb5eT6warD2eZMWPxrwQdxXnMtvFBtk46GNR1J4UbSwjGfNwU1YCA=="
+      }
+     }
+    ],
+    "exchanges": [
+     {
+      "seq": 2,
+      "request_b64": {
+       "blob": "2fefc53963627f44bb804212a2fdce078327e1f820008979e12cf0d9beb8babb"
+      },
+      "response_b64": {
+       "blob": "81f9b19bfb8ddad1d10f9c3fbb145b008235b74c9349882aee8bf6946c17930c"
+      }
+     },
+     {
+      "seq": 3,
+      "request_b64": {
+       "blob": "562d6dfa8b96e34bc0bf6c55ade9ff6f93c3176175edeb7689e6ed3469b7baaf"
+      },
+      "response_b64": {
+       "blob": "e44328d603077e3800e788f5c7c3e4696e121d4e85d9419ba337b50e97a92cd0"
+      }
+     },
+     {
+      "seq": 4,
+      "request_b64": {
+       "blob": "53963bef9487a0572413472546ff4e81995a47754448c53e0132c8b5387c7091"
+      },
+      "response_b64": {
+       "blob": "efb7a8e5e69bf3dee2b570d008989860d63409e7423c30eea96c367a3c67d43f"
+      }
+     }
+    ],
+    "job_b64": {
+     "blob": "dcefed678fa25f5d3df5e40c8b2d49b4a5cecbd0278ef7f2f9a533efa7d91751"
+    }
+   },
+   "policy_patch": {
+    "jobs": [
+     {
+      "name": "test",
+      "sha256": "56226746d96e68d0c64b82d78bd7130956fe433df5cdac66a188a9d52c6b04b2"
+     }
+    ]
+   },
+   "expect": {
+    "verdict": "VERIFIED",
+    "checks": [
+     [
+      "format",
+      "pass"
+     ],
+     [
+      "attestation",
+      "pass"
+     ],
+     [
+      "evidence",
+      "pass"
+     ],
+     [
+      "weights",
+      "pass"
+     ],
+     [
+      "signatures",
+      "pass"
+     ],
+     [
+      "sequence",
+      "pass"
+     ],
+     [
+      "chain",
+      "pass"
+     ],
+     [
+      "blocks",
+      "pass"
+     ],
+     [
+      "generation",
+      "pass"
+     ],
+     [
+      "answers",
+      "pass"
+     ],
+     [
+      "complete",
+      "pass"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "job_not_pinned",
+   "about": "the policy pins another job file",
+   "bundle": {
+    "format": "yoriai-attested-judge-bundle-v1",
+    "attestation": {
+     "gcp": {
+      "blob": "90db5f4b50eda237d2b05f67d9e0004433116631ce85c555622aefc6d120423e"
+     },
+     "evidence": {
+      "label": "V09SS0xPQURfQVRURVNUQVRJT04=",
+      "challenge": "eW9yaWFpX2tleXNldDpmOTViZmRjNDllNDU0ZWFlMmIxZTc0ODMyNTkzNmFhMTgwYzA1YjY2NWJhNzY0Yjg0NmQ2YjM5YjFmMzQ0NmUzCnlvcmlhaV93ZWlnaHRzOmIzNzc3ZTZiYmY0YmZiMDY2NmMwN2QzZDBjZDdkODY1NmU5MzliOWQ3ZDc3YTJiMjcwNDg3MTZkYjVmYmFjODc=",
+      "quote": {
+       "tdxCcelQuote": {
+        "ccelBootEventLog": {
+         "blob": "893d189f104ecae39b1a3d678c876d32f895c498b859fe9a2a53ba0e1f295ce9"
+        },
+        "celLaunchEventLog": {
+         "blob": "8471f4ec0f4ceec421c035d0b30157944a24ff4ac615dd7aa7a9c080858d4368"
+        },
+        "tdQuote": {
+         "blob": "1ac027696420f429f6ade73d002799c48c583737ee4bb746023a39cac47bbe80"
+        }
+       }
+      }
+     }
+    },
+    "records": [
+     {
+      "format": "yoriai-attested-judge-v1",
+      "boot": "f95bfdc49e454eae2b1e748325936aa180c05b665ba764b846d6b39b1f3446e3",
+      "seq": 0,
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "kind": "boot",
+      "body": {
+       "keyset": {
+        "suite": "yoriai-attested-judge-v1",
+        "sign": "NwvQCSlfogJZjG0QSiVKiXRuM0D6cJfjBuwh+jY/2KU=",
+        "kem": "FiUHZvOkXc9vPUKL9RmW6l6VY9VLdAbB4S67YUAb5X8=",
+        "kem_suite": "X25519-HKDF-SHA256-ChaCha20Poly1305"
+       },
+       "attestation": {
+        "token_sha256": "90db5f4b50eda237d2b05f67d9e0004433116631ce85c555622aefc6d120423e",
+        "evidence_sha256": "12919a7e1ee4208fd0cc8259e9e7bccd2f382c5dda500bc2e634d15c58b12920",
+        "evidence_error": null
+       },
+       "code": {
+        "name": "yoriai-attested-judge",
+        "version": "0.1.0-draft"
+       },
+       "weights": {
+        "name": "test-judge",
+        "url": "http://127.0.0.1:62825/test/judge-GGUF/resolve/abababababababababababababababababababab/model.gguf",
+        "size": 1048576,
+        "sha256": "b3777e6bbf4bfb0666c07d3d0cd7d8656e939b9d7d77a2b27048716db5fbac87"
+       },
+       "llama": {
+        "build_info": "b12938-9b4a75c4",
+        "args": [
+         "-m",
+         "<weights>",
+         "--host",
+         "127.0.0.1",
+         "--port",
+         "<port>",
+         "-t",
+         "4",
+         "-tb",
+         "4",
+         "-c",
+         "4096",
+         "-b",
+         "2048",
+         "-ub",
+         "512",
+         "-np",
+         "1",
+         "--no-cont-batching",
+         "--no-cache-prompt",
+         "-fa",
+         "off",
+         "--no-webui",
+         "--no-slots",
+         "--jinja",
+         "--offline",
+         "--log-disable"
+        ],
+        "total_slots": 1
+       },
+       "generation": {
+        "request": {
+         "temperature": 0,
+         "top_k": 1,
+         "top_p": 1,
+         "min_p": 0,
+         "seed": 20261210,
+         "samplers": [
+          "top_k",
+          "temperature"
+         ],
+         "cache_prompt": false,
+         "n_probs": 0,
+         "chat_template_kwargs": {
+          "enable_thinking": false
+         }
+        },
+        "max_tokens_cap": 512
+       },
+       "explorers": [
+        "http://127.0.0.1:62823",
+        "http://127.0.0.1:62824"
+       ],
+       "block": {
+        "height": 979420,
+        "hash": "1b71104da52a2fa54c4c088444248e69122eaf3516b43d1038aa43d7b2dcc5d0",
+        "header": "00000020bfd9834d275ac151500439a7bb53ddac57b9e6cb4433d0ab228e00a048f4db40a2a6b92455fec2c461c6e12ce504ed1bfbd7123723dc25226fa32461347ebbc4c08d196bffff7f2001000000"
+       }
+      },
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:5293920080723a62",
+       "public_key": "NwvQCSlfogJZjG0QSiVKiXRuM0D6cJfjBuwh+jY/2KU=",
+       "value": "/0nVGoHVWz/vNadQEafUjLgFEW1Ion5E4zR5jBY1YXITUOJFXY7u4xL1YrHuOZUJqi4dQgimVAwS6GzwVQLlDg=="
+      }
+     },
+     {
+      "format": "yoriai-attested-judge-v1",
+      "boot": "f95bfdc49e454eae2b1e748325936aa180c05b665ba764b846d6b39b1f3446e3",
+      "seq": 1,
+      "prev": "1d798a75e14bbcbde251547893415f7aafc7cb4d30d9fa6908cbf0aa5231ba3e",
+      "kind": "job",
+      "body": {
+       "job_sha256": "56226746d96e68d0c64b82d78bd7130956fe433df5cdac66a188a9d52c6b04b2",
+       "items": 3,
+       "block": {
+        "height": 979420,
+        "hash": "1b71104da52a2fa54c4c088444248e69122eaf3516b43d1038aa43d7b2dcc5d0",
+        "header": "00000020bfd9834d275ac151500439a7bb53ddac57b9e6cb4433d0ab228e00a048f4db40a2a6b92455fec2c461c6e12ce504ed1bfbd7123723dc25226fa32461347ebbc4c08d196bffff7f2001000000"
+       }
+      },
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:5293920080723a62",
+       "public_key": "NwvQCSlfogJZjG0QSiVKiXRuM0D6cJfjBuwh+jY/2KU=",
+       "value": "4v8L8GQ51no3h4wDwjmYBDmDE9n7bsLV84lSzkIZgtStpWYA6EvDM5Nnk7skwMqrXm7Zj32+xdTWV0dgan8NAQ=="
+      }
+     },
+     {
+      "format": "yoriai-attested-judge-v1",
+      "boot": "f95bfdc49e454eae2b1e748325936aa180c05b665ba764b846d6b39b1f3446e3",
+      "seq": 2,
+      "prev": "feaa9b69bb371ca2e8345e6461c046cb900aabb9e9ddf235b23fe23397302f7f",
+      "kind": "answer",
+      "body": {
+       "item": "G01",
+       "request_sha256": "334f2806b9e4f6e67d34527b14a053914aa548896d10cbe5ae7e89329211f95b",
+       "response_sha256": "af335149e895099b393c9b43fde3f65c555d30805a525f4db25d7a4201d35f02",
+       "output_sha256": "e24ac39c271a1688641ae3c371300b8d7231cd976be1a8763b549f322c22c681",
+       "weights_sha256": "b3777e6bbf4bfb0666c07d3d0cd7d8656e939b9d7d77a2b27048716db5fbac87",
+       "generation_sha256": "7bac9edab9266ba4fe5c386411337ee0845bab21798a3b64d7eaf75bf4ecbfa9",
+       "max_tokens": 200,
+       "status": 200,
+       "error": null,
+       "block": {
+        "height": 979420,
+        "hash": "1b71104da52a2fa54c4c088444248e69122eaf3516b43d1038aa43d7b2dcc5d0",
+        "header": "00000020bfd9834d275ac151500439a7bb53ddac57b9e6cb4433d0ab228e00a048f4db40a2a6b92455fec2c461c6e12ce504ed1bfbd7123723dc25226fa32461347ebbc4c08d196bffff7f2001000000"
+       }
+      },
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:5293920080723a62",
+       "public_key": "NwvQCSlfogJZjG0QSiVKiXRuM0D6cJfjBuwh+jY/2KU=",
+       "value": "bM/3Hgch51TPtZSUhIjtaweusurfPN4J4Hl5bh0mDu/ZguVw5DnWL0CWPueKr/o8OWg0xXNV9KMc1YE+9GwiAw=="
+      }
+     },
+     {
+      "format": "yoriai-attested-judge-v1",
+      "boot": "f95bfdc49e454eae2b1e748325936aa180c05b665ba764b846d6b39b1f3446e3",
+      "seq": 3,
+      "prev": "3aaab29cd721f7350eebab27caae5bba5d1f9f1a4e78154f44612203de22216d",
+      "kind": "answer",
+      "body": {
+       "item": "G02",
+       "request_sha256": "8096cc103b499120a6449c1e04d0c8ed8a5fc16aabd01998cd9ceb68200d96ac",
+       "response_sha256": "84786676208399a846a051a0a62aaa20b5a64bbc3a4cddbc467c7c59985b16d8",
+       "output_sha256": "0fedce5c26c285a72b234e4d63a18bddebb1d935dac97ea667b753a8c1340c49",
+       "weights_sha256": "b3777e6bbf4bfb0666c07d3d0cd7d8656e939b9d7d77a2b27048716db5fbac87",
+       "generation_sha256": "7bac9edab9266ba4fe5c386411337ee0845bab21798a3b64d7eaf75bf4ecbfa9",
+       "max_tokens": 200,
+       "status": 200,
+       "error": null,
+       "block": {
+        "height": 979420,
+        "hash": "1b71104da52a2fa54c4c088444248e69122eaf3516b43d1038aa43d7b2dcc5d0",
+        "header": "00000020bfd9834d275ac151500439a7bb53ddac57b9e6cb4433d0ab228e00a048f4db40a2a6b92455fec2c461c6e12ce504ed1bfbd7123723dc25226fa32461347ebbc4c08d196bffff7f2001000000"
+       }
+      },
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:5293920080723a62",
+       "public_key": "NwvQCSlfogJZjG0QSiVKiXRuM0D6cJfjBuwh+jY/2KU=",
+       "value": "WggnnNmnmH9BNb8m/+kgd70Obim01HH2axoQRkrWT800Zg17OSEYyBcVrITq+N8tumePmSbTMweCv6PmVrNHCg=="
+      }
+     },
+     {
+      "format": "yoriai-attested-judge-v1",
+      "boot": "f95bfdc49e454eae2b1e748325936aa180c05b665ba764b846d6b39b1f3446e3",
+      "seq": 4,
+      "prev": "c36745062ad971f221acbb28a4bff98b455f8026e31a771c7961658e0accce60",
+      "kind": "answer",
+      "body": {
+       "item": "G03",
+       "request_sha256": "bc4205017bf596f045aa1d856e16819d1044621d3fb86f9110b61d8a98eb1664",
+       "response_sha256": "251cbbbec9607ad17922aa7b8136a59038b9125376186d9e586200e8c71718ed",
+       "output_sha256": "17b30ac56dd81556f3b688dc0e34ac2e1997b6247047e69007e470b9cd9cbaa3",
+       "weights_sha256": "b3777e6bbf4bfb0666c07d3d0cd7d8656e939b9d7d77a2b27048716db5fbac87",
+       "generation_sha256": "7bac9edab9266ba4fe5c386411337ee0845bab21798a3b64d7eaf75bf4ecbfa9",
+       "max_tokens": 200,
+       "status": 200,
+       "error": null,
+       "block": {
+        "height": 979420,
+        "hash": "1b71104da52a2fa54c4c088444248e69122eaf3516b43d1038aa43d7b2dcc5d0",
+        "header": "00000020bfd9834d275ac151500439a7bb53ddac57b9e6cb4433d0ab228e00a048f4db40a2a6b92455fec2c461c6e12ce504ed1bfbd7123723dc25226fa32461347ebbc4c08d196bffff7f2001000000"
+       }
+      },
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:5293920080723a62",
+       "public_key": "NwvQCSlfogJZjG0QSiVKiXRuM0D6cJfjBuwh+jY/2KU=",
+       "value": "CydDjqmb4hayXYilGyBEvSnsJjfNG1fwScdvqXJ/vnWyTYgMsSj7IB3xlfYOeix9Hz8aTMVTQNcXt+UP/VNOBw=="
+      }
+     },
+     {
+      "format": "yoriai-attested-judge-v1",
+      "boot": "f95bfdc49e454eae2b1e748325936aa180c05b665ba764b846d6b39b1f3446e3",
+      "seq": 5,
+      "prev": "1189c5ba723421a0f5b5dd5973b3886aa8d4e6670819be504d97b37a774699e0",
+      "kind": "end",
+      "body": {
+       "answers": 3,
+       "job_seq": 1,
+       "errors": 0,
+       "block": {
+        "height": 979420,
+        "hash": "1b71104da52a2fa54c4c088444248e69122eaf3516b43d1038aa43d7b2dcc5d0",
+        "header": "00000020bfd9834d275ac151500439a7bb53ddac57b9e6cb4433d0ab228e00a048f4db40a2a6b92455fec2c461c6e12ce504ed1bfbd7123723dc25226fa32461347ebbc4c08d196bffff7f2001000000"
+       }
+      },
+      "sig": {
+       "alg": "Ed25519",
+       "kid": "ed25519:5293920080723a62",
+       "public_key": "NwvQCSlfogJZjG0QSiVKiXRuM0D6cJfjBuwh+jY/2KU=",
+       "value": "wvx08TX0QDFyji+LIveKPITz8DQhceeaUeb5eT6warD2eZMWPxrwQdxXnMtvFBtk46GNR1J4UbSwjGfNwU1YCA=="
+      }
+     }
+    ],
+    "exchanges": [
+     {
+      "seq": 2,
+      "request_b64": {
+       "blob": "2fefc53963627f44bb804212a2fdce078327e1f820008979e12cf0d9beb8babb"
+      },
+      "response_b64": {
+       "blob": "81f9b19bfb8ddad1d10f9c3fbb145b008235b74c9349882aee8bf6946c17930c"
+      }
+     },
+     {
+      "seq": 3,
+      "request_b64": {
+       "blob": "562d6dfa8b96e34bc0bf6c55ade9ff6f93c3176175edeb7689e6ed3469b7baaf"
+      },
+      "response_b64": {
+       "blob": "e44328d603077e3800e788f5c7c3e4696e121d4e85d9419ba337b50e97a92cd0"
+      }
+     },
+     {
+      "seq": 4,
+      "request_b64": {
+       "blob": "53963bef9487a0572413472546ff4e81995a47754448c53e0132c8b5387c7091"
+      },
+      "response_b64": {
+       "blob": "efb7a8e5e69bf3dee2b570d008989860d63409e7423c30eea96c367a3c67d43f"
+      }
+     }
+    ],
+    "job_b64": {
+     "blob": "dcefed678fa25f5d3df5e40c8b2d49b4a5cecbd0278ef7f2f9a533efa7d91751"
+    }
+   },
+   "policy_patch": {
+    "jobs": [
+     {
+      "name": "test",
+      "sha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+     }
+    ]
+   },
+   "expect": {
+    "verdict": "FAILED",
+    "checks": [
+     [
+      "format",
+      "pass"
+     ],
+     [
+      "attestation",
+      "pass"
+     ],
+     [
+      "evidence",
+      "pass"
+     ],
+     [
+      "weights",
+      "pass"
+     ],
+     [
+      "signatures",
+      "pass"
+     ],
+     [
+      "sequence",
+      "pass"
+     ],
+     [
+      "chain",
+      "pass"
+     ],
+     [
+      "blocks",
+      "pass"
+     ],
+     [
+      "generation",
+      "pass"
+     ],
+     [
+      "answers",
+      "pass"
+     ],
+     [
+      "complete",
+      "fail"
+     ]
+    ]
+   }
   }
  ],
  "shared": "tdx-collateral-v1.json",

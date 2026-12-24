@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# YORIAI attested judge image (ATTESTED_JUDGE.md, WITNESS.md section 15). Not built yet. Reproducible by design: base images pinned by digest, Debian
+# YORIAI attested judge image (ATTESTED_JUDGE.md, WITNESS.md section 15). Reproducible by design: base images pinned by digest, Debian
 # packages from one snapshot.debian.org date, llama.cpp fetched at one commit and checked, no network after the source
 # is in, fixed SOURCE_DATE_EPOCH, file paths mapped out of the binary, and an OCI export with rewritten timestamps.
 # The image holds no weights. The enclave fetches them at boot and checks their SHA-256 against policy.json.
@@ -62,9 +62,13 @@ COPY enclave/core/ /app/enclave/core/
 COPY enclave/fetch/fetch_enclave.mjs /app/enclave/fetch/
 COPY enclave/judge/judge_enclave.mjs enclave/judge/main.mjs /app/enclave/judge/
 COPY enclave/judge/policy.json /app/policy.json
+# The question files and the plan of the runs: in the image, so its digest, which Google's token names, fixes them.
+COPY enclave/judge/jobs/ /app/jobs/
+COPY enclave/JUDGE_PLAN_1.md /app/JUDGE_PLAN_1.md
 COPY LICENSE /app/LICENSE
-# Confidential Space launch policy: the operator may choose only these values; logs leave only on the debug image.
-LABEL "tee.launch_policy.allow_env_override"="WEIGHTS_NAME,MODE,JOB_GCS,OUT_GCS" \
+# Confidential Space launch policy: the operator may choose only which of the pinned models and which of the image's
+# question files, and where the bundle goes; logs leave only on the debug image.
+LABEL "tee.launch_policy.allow_env_override"="WEIGHTS_NAME,JOB_NAME,OUT_GCS" \
       "tee.launch_policy.log_redirect"="debugonly" \
       "tee.launch_policy.monitoring_memory_allow"="always" \
       "org.opencontainers.image.source"="https://github.com/ogasurfproject-jpg/yoriai" \

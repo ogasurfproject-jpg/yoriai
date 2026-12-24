@@ -1,6 +1,6 @@
 # A judge with attested weights: yoriai-attested-judge-v1
 
-Status (2026-12-10): specified, and tested end to end on this repository's vectors and on made-up runs with throwaway keys. It is not running in production: an image of the program was built twice with the same bytes (`ghcr.io/ogasurfproject-jpg/yoriai-enclave-judge@sha256:f352e126c80f6d4b7ada119ecb1d611078625d8e3f006833eddfd95362b8f95b`, commit `c493c17`, workflow run 48449794137) and is not listed in `enclave/programs.json`, and no record of a real run exists.
+Status (2026-12-24): specified, and tested end to end on this repository's vectors and on made-up runs with throwaway keys. The first real runs are planned in `enclave/JUDGE_PLAN_1.md`, with an image that holds the plan and the question file; no record of a real run exists yet. An earlier image (`ghcr.io/ogasurfproject-jpg/yoriai-enclave-judge@sha256:f352e126c80f6d4b7ada119ecb1d611078625d8e3f006833eddfd95362b8f95b`, commit `c493c17`, workflow run 48449794137) was built twice with the same bytes and is not used: it asks the launcher for a token without a certificate chain, and it takes its questions from the operator.
 
 Records signed by the attested judge enclave. Shares the skeleton of `yoriai-enclave-fetch-v1` (ENCLAVE_FETCH.md): per-boot
 Ed25519 and X25519 keys, the keyset hash as the boot id, canonical JSON (LOG.md section 4: whole numbers only), the
@@ -51,6 +51,27 @@ is a `system` message (the Ministral 3 template writes today's date into the pro
 { format: "yoriai-judge-job-v1", items: [{id, messages, max_tokens?}] }
 ```
 
+The question files are part of the image: `policy.jobs` names each with its path and SHA-256, and the program stops
+before it fetches any weights if the file is not the pinned one. The operator chooses which of the image's question files
+(`JOB_NAME`), which of the pinned models (`WEIGHTS_NAME`) and where the bundle goes (`OUT_GCS`); the image's launch policy
+lets nothing else in. So the image digest in Google's token fixes the questions, the models and the setting together. A
+checker's policy may pin the question files too (`jobs: [{name, sha256}]`): a job outside the list then fails `complete`.
+
+## Replaying a run
+
+The records say which file answered and carry the exact bytes sent to it, so nobody has to take the enclave's word: fetch the
+file from its publisher, start llama.cpp at the pinned commit on it, send the same bytes, and compare the texts.
+
+```
+python3 python/yoriai_judge_replay.py args BUNDLE.json WEIGHTS.gguf     the server's command line, with your file in it
+python3 python/yoriai_judge_replay.py run  BUNDLE.json WEIGHTS.gguf     hash the file, send every request, compare
+```
+
+`run` ends with `REPLAY_SAME n of n`, or `REPLAY_DIFFERS` and the count. The setting is greedy with a fixed seed, one
+slot and no prompt cache, so the same build on the same kind of CPU should give the same texts. llama.cpp does not
+promise the same bits on every CPU and build: a different text is not by itself a sign of a false record, and the report names
+the CPU. `.github/workflows/judge-replay.yml` does the same on a machine of GitHub's, started by hand.
+
 ## Checks (same order, same statuses, in python and js)
 
 | check | passes when |
@@ -65,6 +86,6 @@ is a `system` message (the Ministral 3 template writes today's date into the pro
 | blocks | valid headers, heights never going back, times consistent with the token's time |
 | generation | greedy with a fixed seed and no prompt cache, equal to the pinned setting, server started with one slot, no prompt cache, no continuous batching; every answer names it |
 | answers | the exchanged bytes hash to the records, the request is the fixed setting plus messages starting with a system message, the output text hashes to the record |
-| complete | for a job: one job record, every item answered once in order, asking its own messages, an end record that closes the chain and counts; without a job: skip (and fail if an end record does not close or count) |
+| complete | for a job: one job record, naming a pinned question file when the policy pins them, every item answered once in order, asking its own messages, an end record that closes the chain and counts; without a job: skip (and fail if an end record does not close or count) |
 
 Verdict: `VERIFIED` when every check passes or skips, else `FAILED`.

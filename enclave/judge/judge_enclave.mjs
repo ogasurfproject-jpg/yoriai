@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// YORIAI attested judge (draft, yoriai-attested-judge-v1): the program that runs inside Confidential Space, fetches a
+// YORIAI attested judge (yoriai-attested-judge-v1): the program that runs inside Confidential Space, fetches a
 // model's open weights from their publisher, checks their SHA-256 against the value fixed in the image's policy, starts
 // a llama.cpp server on them, and answers through it with a fixed, greedy generation setting. Google's token (and the
 // raw TDX evidence) is asked for over the boot's keys AND the weights' SHA-256, and every answer is signed into the
@@ -13,7 +13,7 @@ import { spawn } from 'node:child_process'
 import { Boot, Chain, canonicalBytes, recordHash, sha256hex, ZERO } from '../core/enclave_core.mjs'
 import { newestBlock } from '../fetch/fetch_enclave.mjs'
 
-export const VERSION = '0.1.0-draft'
+export const VERSION = '0.2.0'
 export const FORMAT = 'yoriai-attested-judge-v1'
 export const BUNDLE_FORMAT = 'yoriai-attested-judge-bundle-v1'
 export const JOB_FORMAT = 'yoriai-judge-job-v1'

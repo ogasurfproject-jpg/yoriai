@@ -1,13 +1,15 @@
 // SPDX-License-Identifier: Apache-2.0
-// Entry of the YORIAI attested judge image. Reads the policy baked into the image (never from the environment) and two
-// or three tee-env values that only choose among what the policy allows:
+// Entry of the YORIAI attested judge image. Reads the policy baked into the image (never from the environment) and a few
+// tee-env values that only choose among what the policy allows:
 //   WEIGHTS_NAME  one of policy.models[].name (its URL, size and SHA-256 come from the policy)
-//   MODE          "batch" (default) or "serve"
-//   JOB_GCS       batch: gs://bucket/object of a yoriai-judge-job-v1 file
+//   JOB_NAME      batch: one of policy.jobs[].name, a yoriai-judge-job-v1 file baked into the image (its path and
+//                 SHA-256 come from the policy), so the image digest in Google's token fixes the questions too
 //   OUT_GCS       batch: gs://bucket/prefix/ where the bundle is written (bundle-<boot>.json, then done-<boot>.json)
-// Batch mode needs no inbound port: it reads the job and writes the bundle with the VM's service account, through the
-// metadata server, then exits (restart policy Never). Nothing secret is read: the service account token is used for
-// those two calls only and is never written. Written new for YORIAI (Yakumo Co., Ltd.).
+//   MODE          "batch" (default) or "serve"; JOB_GCS, batch: a job read from gs://bucket/object instead of the image.
+//                 The image's launch policy lets the operator set neither (Dockerfile), so an image run takes its own jobs.
+// Batch mode needs no inbound port: it writes the bundle with the VM's service account, through the metadata server,
+// then exits (restart policy Never). Nothing secret is read: the service account token is used for the storage calls
+// only and is never written. Written new for YORIAI (Yakumo Co., Ltd.).
 import { readFileSync } from 'node:fs'
 import { Launcher, sha256hex } from '../core/enclave_core.mjs'
 import { JudgeEnclave } from './judge_enclave.mjs'
@@ -20,6 +22,15 @@ export function parseGs (u, { prefix = false } = {}) {
   const m = /^gs:\/\/([a-z0-9][a-z0-9._-]{1,61}[a-z0-9])\/(.*)$/.exec(u || '')
   if (!m || (!prefix && !m[2]) || (prefix && m[2] && !m[2].endsWith('/'))) throw new Error('not a gs:// ' + (prefix ? 'prefix ending in /' : 'object'))
   return { bucket: m[1], name: m[2] }
+}
+
+// A job of the image: named in the policy, read from the image, and checked against the policy's SHA-256.
+export function imageJob (policy, name) {
+  const j = (policy.jobs || []).find((x) => x.name === name)
+  if (!j) throw new Error(`no job named ${String(name).slice(0, 60)} in the policy`)
+  const bytes = readFileSync(j.path)
+  if (sha256hex(bytes) !== j.sha256) throw new Error(`job ${j.name}: the file is not the one the policy pins`)
+  return bytes
 }
 
 export class Gcs {
@@ -56,10 +67,12 @@ export async function main (env = process.env, { testSeed = null } = {}) {
     return app
   }
   if (mode !== 'batch') throw new Error('MODE is batch or serve')
-  const jobAt = parseGs(env.JOB_GCS); const out = parseGs(env.OUT_GCS, { prefix: true })
+  const out = parseGs(env.OUT_GCS, { prefix: true })
   try {
+    // the job first: a wrong name stops before any weights are fetched
+    if (env.JOB_NAME && env.JOB_GCS) throw new Error('JOB_NAME or JOB_GCS, not both')
+    const jobBytes = env.JOB_NAME ? imageJob(policy, env.JOB_NAME) : await gcs.get(parseGs(env.JOB_GCS))
     await app.start()
-    const jobBytes = await gcs.get(jobAt)
     const job = JSON.parse(jobBytes.toString('utf8'))
     const end = await app.runJob(job, jobBytes)
     const bundle = Buffer.from(JSON.stringify(app.bundle(jobBytes)))
