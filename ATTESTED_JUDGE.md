@@ -35,6 +35,11 @@ The canonical JSON of `{messages, max_tokens, stream: false, ...generation.reque
 n_probs 0, chat_template_kwargs {enable_thinking: false}`. Canonical JSON has no fractions, so a non-whole setting
 (for example `min_p 0.05`) cannot be named; the fixed setting does not need one.
 
+That was the setting of the first runs. From the image of `enclave/JUDGE_PLAN_3.md` on, the setting also holds `grammar`, a
+llama.cpp grammar that allows only the JSON form the questions ask for: a question id, one of the options, and a reason of
+at most 200 characters. The model chooses what stands in those places. A request is still nothing but the fixed setting and
+the messages, the setting is in the boot record, and a replay sends the same bytes.
+
 A client sends `{id?, messages, max_tokens?}` only. `messages` are `{role, content}` with string content, and the first
 is a `system` message (the Ministral 3 template writes today's date into the prompt when there is none).
 

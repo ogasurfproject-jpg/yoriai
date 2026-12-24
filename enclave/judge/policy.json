@@ -117,7 +117,8 @@
       "n_probs": 0,
       "chat_template_kwargs": {
         "enable_thinking": false
-      }
+      },
+      "grammar": "root ::= \"{\\\"votes\\\": {\\\"\" id \"\\\": \\\"\" option \"\\\"}, \\\"reasons\\\": {\\\"\" id \"\\\": \\\"\" char{0,200} \"\\\"}}\"\nid ::= [A-Z] [0-9] [0-9]\noption ::= \"supported\" | \"not_supported\" | \"contradicted\" | \"follows\" | \"breaks\"\nchar ::= [^\"\\\\\\x00-\\x1F]\n"
     },
     "max_tokens_cap": 512
   },

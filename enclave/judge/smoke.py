@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 """Does a model of enclave/judge/policy.json load and answer in a form that can be read? Asked before a council's runs, on
-four trial questions that are in none of the published sets (enclave/JUDGE_PLAN_2.md, "Who sits").
+four trial questions that are in none of the published sets (enclave/JUDGE_PLAN_3.md, "Who sits").
 
     python3 enclave/judge/smoke.py names                     the policy's model names, in order, as a JSON list
     python3 enclave/judge/smoke.py field NAME url|size|sha256

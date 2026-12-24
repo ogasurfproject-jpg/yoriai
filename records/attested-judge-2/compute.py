@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""The numbers of the council of eight open models (enclave/JUDGE_PLAN_2.md, "What will be compared", 2 to 6), computed from
-the bundles in this folder. It was put in the repository with the plan, before the runs.
+"""The numbers of the council of open models (enclave/JUDGE_PLAN_3.md; the comparisons are 2 to 6 of "What will be compared" in
+enclave/JUDGE_PLAN_2.md), computed from the bundles in this folder. It was put in the repository with the plan, before the runs.
 
     python3 compute.py            write results.json
     python3 compute.py --check    compute again and compare with results.json; the last line is COUNCIL_RESULTS_VERIFIED
 
 smoke/<model>.json are the reports of the smoke test, for every model of enclave/judge/policy.json: the council is the first
-eight, in the policy's order, whose report says ok. bundle_<model>.json is each one's bundle; a seat without a bundle has to
-be named in empty_seats.json with the reason. Every bundle is checked first (python/yoriai_attested_judge.py, with
+eight, in the policy's order, whose report says ok, or all of them when fewer than eight do. bundle_<model>.json is each one's
+bundle; a seat without a bundle has to be named in empty_seats.json with the reason. Every bundle is checked first (python/yoriai_attested_judge.py, with
 check_policy.json beside it), and the three sets are read through their own compute.py, which checks their signed records.
 Standard library and this repository's own files only; no network."""
 
@@ -61,7 +61,7 @@ def council(policy_models, reports):
         if len(seats) == SEATS:
             break
         (seats if r['ok'] else out).append(m['name'])
-    if len(seats) != SEATS:
+    if len(seats) < 2:
         stop('only %d models passed the smoke test' % len(seats))
     return seats, out
 
@@ -104,7 +104,7 @@ def brief(options, votes, gold):
 def compute(outputs, meta, seats, passed_over, empty, sets):
     """outputs: {model: {question: (text, finish_reason)}} for every seat with a bundle."""
     pooled = load(ROOT, 'datasets', 'people-sets', 'pooled_results.json')['sets']
-    res = {'format': 'yoriai-attested-council-results-v1', 'plan': 'enclave/JUDGE_PLAN_2.md', 'council': seats, 'passed_over': passed_over, 'empty_seats': empty,
+    res = {'format': 'yoriai-attested-council-results-v1', 'plan': 'enclave/JUDGE_PLAN_3.md', 'council': seats, 'passed_over': passed_over, 'empty_seats': empty,
            'boots': meta, 'sets': {}}
     for s in SETS:
         defn, d = load(ROOT, 'datasets', s, 'questions.json'), sets[s]

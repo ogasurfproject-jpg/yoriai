@@ -64,7 +64,7 @@ COPY enclave/judge/judge_enclave.mjs enclave/judge/main.mjs /app/enclave/judge/
 COPY enclave/judge/policy.json /app/policy.json
 # The question files and the plan of the runs: in the image, so its digest, which Google's token names, fixes them.
 COPY enclave/judge/jobs/ /app/jobs/
-COPY enclave/JUDGE_PLAN_1.md enclave/JUDGE_PLAN_2.md /app/
+COPY enclave/JUDGE_PLAN_1.md enclave/JUDGE_PLAN_2.md enclave/JUDGE_PLAN_3.md /app/
 COPY LICENSE /app/LICENSE
 # Confidential Space launch policy: the operator may choose only which of the pinned models and which of the image's
 # question files, and where the bundle goes; logs leave only on the debug image.

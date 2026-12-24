@@ -1,5 +1,9 @@
 # Plan of a council of open models whose every answer can be replayed
 
+**Status, 2026-12-24: not run.** Six of the ten models passed the smoke test, so the eight seats could not be filled. No
+model was asked any of the 180 questions under this plan. [`JUDGE_PLAN_3.md`](JUDGE_PLAN_3.md) takes its place. What
+follows is the plan as it was written.
+
 Written on 2026-12-24, before any answer of this council. This file, the question file and the policy are inside the
 image (`/app/JUDGE_PLAN_2.md`, `/app/jobs/`, `/app/policy.json`), so the image digest that Google's token names fixes all
 three.
