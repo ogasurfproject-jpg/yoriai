@@ -211,6 +211,21 @@ The policy there asks for the cosignatures of 3 of the 6 pinned witnesses. The b
 
 **What still has to be trusted.** Google, whose token says which image ran; no Intel evidence came with this boot. The providers, for which model really answered. And the 20 questions come from one public set, so the numbers are about this run, not about AI models in general.
 
+## Two judges whose model can be checked
+
+In the run above, which model really answered is still the providers' word: nobody outside can see the weights of Claude, GPT, Gemini or Grok. For a model whose weights are published it does not have to be. On 2026-12-24 Ministral 3 8B and Qwen3 8B answered the 60 questions of grounding 60 inside a program in Google Confidential Space ([`records/attested-judge-1/`](records/attested-judge-1/)). The program fetched each file from its publisher, checked its SHA-256, and signed every answer; Google's token names the image, and the questions, the plan and the settings are inside that image.
+
+Each model ran twice, on two machines. Each gave the same 60 texts on its two machines, character for character.
+
+Next to the people of grounding 60, on the 59 questions where their choice was not a tie, Ministral agreed on 49 and Qwen3 on 45; the eight models of that set's council agreed on 53 to 58. With the two added, the council's effective voters go from 1.092 to 1.307. The number counts disagreement, and these two differ from the people more often than any of the eight does.
+
+```bash
+python3 records/attested-judge-1/compute.py --check
+# checks the four bundles and computes every number again; the last line: JUDGE_RESULTS_VERIFIED
+```
+
+Google still has to be trusted, for its token, and the publisher, for what went into the file. How the records are made: [`ATTESTED_JUDGE.md`](ATTESTED_JUDGE.md).
+
 ## Recompute Issue 1 yourself
 
 Two files, Python 3, no network after the download:
@@ -334,6 +349,8 @@ Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evalua
 | `witness/` | the caller that asks a model through the attestor (`yoriai_witness.mjs`), the caller that calls the measurement service through it (`yoriai_service_witness.mjs`), the pinned attestors, and the first records |
 | `ENCLAVE_FETCH.md` | calls made by an enclave: a whole run in which the measurer chose neither the questions nor the answers (`yoriai-enclave-fetch-v1`) |
 | `python/yoriai_enclave_fetch.py`, `js/enclave_fetch.js` | check such a run from its bundle (`WHOLE_RUN_VERIFIED`), and read its votes |
+| `ATTESTED_JUDGE.md` | answers of an open-weights model, signed inside an enclave that fetched and checked the file (`yoriai-attested-judge-v1`) |
+| `python/yoriai_attested_judge.py`, `js/attested_judge.js`, `python/yoriai_judge_replay.py` | check such a bundle, and replay it on your own machine |
 | `enclave/` | the programs that run in the enclave, and how their images are rebuilt byte for byte |
 | `offline/` | one page that holds the counted enclave run and its checker, and works with no network; how it is built |
 | `python/yoriai_verify.py` and its core | the verifier for signed council records |
@@ -359,6 +376,7 @@ Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evalua
 | `records/enclave-fetch-h980799-20261219_20261220/` | the first series of enclave runs, closed without being complete: one OpenAI run never ended |
 | `records/enclave-fetch-h980948-20261221_103018/` | the second series, the complete one that had to come between; not counted |
 | `records/enclave-fetch-h981144-20261223_133544/` | the third series, which counts: 8 bundles, each `WHOLE_RUN_VERIFIED`, and the votes |
+| `records/attested-judge-1/` | two open-weights judges on the 60 questions of grounding 60, each twice: 4 bundles, each `VERIFIED`, and the program that computes the numbers |
 | `anchors/` | OpenTimestamps proofs (Bitcoin) of Issue 1's keys, definition and result, of Issue 2's questions, the people's ballot settings and commitments, and the sealed forecast of the people's answers, and of the ChaosNLI record's keys and results |
 
 The service that runs councils (choosing the models, putting the questions, collecting and signing the replies) is operated by Yakumo Co., Ltd. and is not part of this repository. Everything needed to check its output is.
@@ -382,6 +400,8 @@ ChaosNLI-MNLI の 60 組では、Kohli(2026)の聞き方にできるだけ合わ
 測った側が、問いも答えも選べない形の回も公開しました(2026-12-23、[`records/enclave-fetch-h981144-20261223_133544/`](records/enclave-fetch-h981144-20261223_133544/))。60 問の組の SHA-256 を名指しした計画を先に公開の台帳に載せ、外の証人 6 者が副署し、その 7 時間 44 分後に掘られた Bitcoin のブロックのハッシュが、聞く 20 問を決めました。4 社(Anthropic、OpenAI、Google、xAI)への 164 回の呼び出しは、Google Confidential Space の中のプログラムが自分で行い、返ってきたバイトを全部、1 本の鎖に署名して残しています。途中でやめた回、やり直した回、出さなかった回は台帳に見えます。8 つの束はどれも `WHOLE_RUN_VERIFIED` で、上の英語の節のコマンドで、網も鍵も無しに誰でも確かめられます。8 体の独立した判断は 1.096 人分でした。ただし、この 20 問は AI には易しく、人の答えがある 19 問に 8 体のうち 7 体は全問正解しています。そろって正しければ数は 1 に近づくので、互いに写し合っている証拠ではありません。ここまでに 3 回かかりました。1 回目は OpenAI の 1 つの run が終わらず、欠けたまま公開しています。2 回目は、先に決めた規則で間に挟む回で、数えません。残る前提は、どの image が動いたかを言う Google の札と、どのモデルが答えたかについての提供会社の言葉です。
 
 この回は、ファイル 1 つでも確かめられます。[`offline/enclave-h981144.html`](offline/enclave-h981144.html)([offline.yoriai-ai.com](https://offline.yoriai-ai.com) でも開けます)は、8 本の束と検算を 1 MB 足らずに収めたページです。保存して、網を切って、ボタンを押してください。答えの書き換えや問いの差し替えを自分で試し、どの照らしが気づくかも見られます。
+
+重みが公開されている AI なら、「どの AI が答えたか」も提供会社の言葉でなく記録で確かめられます(2026-12-24、[`records/attested-judge-1/`](records/attested-judge-1/))。Google の隔離された機械の中のプログラムが、公開元から AI のファイルを取り、SHA-256 を照らし、grounding 60 の 60 問に答えさせ、答えに 1 つずつ署名しました。Ministral 3 8B と Qwen3 8B に 2 回ずつ答えさせ、どちらの AI も、別の機械で 60 の答えが 1 字も違いませんでした。人の多数と同じだったのは、59 問中 Ministral が 49 問、Qwen3 が 45 問です。残る信頼は、Google の札と、公開元が書くファイルの中身です。
 
 自前の問い grounding 60(`datasets/grounding-60-en/`、CC BY 4.0)では、「答えは出典に支持されるか、支持されないか、矛盾するか」の 60 組について、問いと数え方を先に固定し、作り手の意図した答えを封じ、AI の回しと封を人の判定が始まる前に Bitcoin に刻んでから、4 社 8 体の AI(呼び出しはすべて証人つき)と Prolific の 50 人に答えさせました。1 回目で 8 体が持っていた独立した判断は 1.092 人分で、50 人から引いた人なら約 1.191 人分にあたります(8 人なら 2.296 人分)。人の多数の答えに対して、いちばん良い 1 体は 59 問中 0.983、8 体の多数決は 0.966(同票は誤りとして数えた値)でした。8 体の外し方は、問いが人にとってどれだけ難しかったかで説明できる以上にそろっていました(誤りの相関 0.699、難しさで説明できる幅は 0.588〜0.643)。誤り 17 個のうち 12 個は出典の範囲を広げた問いに集まり、そこは人と作り手の答えも分かれた所です。`python3 datasets/grounding-60-en/compute.py --check` で、署名つきの記録からすべての数字を計算し直せます。
 
