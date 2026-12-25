@@ -3,7 +3,7 @@
 """Does a model of enclave/judge/policy.json load and answer in a form that can be read? Asked before a council's runs, on
 four trial questions that are in none of the published sets (enclave/JUDGE_PLAN_3.md, "Who sits").
 
-    python3 enclave/judge/smoke.py names                     the policy's model names, in order, as a JSON list
+    python3 enclave/judge/smoke.py names                     the names of the policy's models that llama-server runs, in order, as a JSON list
     python3 enclave/judge/smoke.py field NAME url|size|sha256
     python3 enclave/judge/smoke.py args NAME WEIGHTS.gguf    llama-server's command line, as the judge starts it
     python3 enclave/judge/smoke.py ask NAME --out OUT.json   ask the server on 127.0.0.1 and write the report
@@ -94,7 +94,7 @@ def write(path, name, rows, why=None):
 def main(argv):
     a = argv[1:]
     if a == ['names']:
-        print(json.dumps([m['name'] for m in policy()['models']]))
+        print(json.dumps([m['name'] for m in policy()['models'] if m.get('engine') != 'portable']))
     elif len(a) == 3 and a[0] == 'field' and a[2] in ('url', 'size', 'sha256'):
         print(model(a[1])[a[2]])
     elif len(a) == 3 and a[0] == 'args':

@@ -87,6 +87,46 @@
       "sha256": "dc3fda6cfad45153e1e0bbe87b3cf421589aaf88086fa048afd619c6e2bfc681",
       "license": "Apache-2.0",
       "publisher": "sapienzanlp"
+    },
+    {
+      "name": "ministral-3-3b-q4_k_m",
+      "url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/resolve/eb599d408350ea2bb60452cb86be7c7b2fc28227/Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+      "size": 2147023008,
+      "sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8",
+      "license": "Apache-2.0",
+      "publisher": "mistralai",
+      "engine": "portable",
+      "module": "mt32"
+    },
+    {
+      "name": "granite-4.2-3b-q4_k_m",
+      "url": "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF/resolve/c40945d71cd90f249a56985e8155551a9188dc30/granite-4.2-3b-Q4_K_M.gguf",
+      "size": 2244011552,
+      "sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+      "license": "Apache-2.0",
+      "publisher": "ibm-granite",
+      "engine": "portable",
+      "module": "mt32"
+    },
+    {
+      "name": "qwen3-4b-q4_k_m",
+      "url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/bc640142c66e1fdd12af0bd68f40445458f3869b/Qwen3-4B-Q4_K_M.gguf",
+      "size": 2497280256,
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "license": "Apache-2.0",
+      "publisher": "Qwen",
+      "engine": "portable",
+      "module": "mt32"
+    },
+    {
+      "name": "gemma-4-e2b-qat-q4_0",
+      "url": "https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf/resolve/675cff42a74c774d6cb76f76d8eacb49b48c9b93/gemma-4-E2B_q4_0-it.gguf",
+      "size": 3349516256,
+      "sha256": "fa401b55b07ee70a54c6dae3903c783a6e65064312529ea57175cb5f8dec6634",
+      "license": "Apache-2.0",
+      "publisher": "google",
+      "engine": "portable",
+      "module": "mt64"
     }
   ],
   "llama": {
@@ -96,6 +136,30 @@
     "server": {
       "threads": 4,
       "threads_batch": 4,
+      "ctx_size": 4096,
+      "batch_size": 2048,
+      "ubatch_size": 512,
+      "flash_attn": "off"
+    }
+  },
+  "portable": {
+    "binary": "node",
+    "script": "/app/portable/serve.mjs",
+    "dir": "/app/portable/modules",
+    "commit": "9b4a75c47316f83f3d14ab8ac1189d9f459b7c26",
+    "modules": {
+      "mt32": {
+        "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a",
+        "js_sha256": "5df8ca0e7dfef953503f1c7365e83ad93ce9a1087f299cb126c270e0de5771c1"
+      },
+      "mt64": {
+        "wasm_sha256": "2be6f010378ee53c9f58e869a0a8204a98b88f13e103da3c5884e9b30f02fb38",
+        "js_sha256": "2c0d17aaf77e2b356a1a2daf96bd0181fbb14fbf601b98e02fb4a23d3254d27f"
+      }
+    },
+    "server": {
+      "threads": 7,
+      "threads_batch": 7,
       "ctx_size": 4096,
       "batch_size": 2048,
       "ubatch_size": 512,

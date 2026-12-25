@@ -6,14 +6,13 @@
 //        a machine that cannot do it leaves a report that says so
 //   node portable/cross.mjs compare REPORT.json...                   each question: is every logit the same on every machine?
 //   node portable/cross.mjs table REPORT.json...                     the same count as a table
-import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { createReadStream, existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { open as openFile } from 'node:fs/promises';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { cpus, release, totalmem } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { open } from './judge.mjs';
+import { cpuName, open } from './judge.mjs';
+import { weights } from './weights.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const MODELS = JSON.parse(readFileSync(join(HERE, 'models.json'), 'utf8')).models;
@@ -22,38 +21,6 @@ const BUNDLE = join(HERE, '..', 'records', 'attested-judge-2', 'bundle_qwen3-8b-
 const [cmd, ...a] = process.argv.slice(2);
 const arg = (k, d) => (a.includes(k) ? a[a.indexOf(k) + 1] : d);
 const sha = (b) => createHash('sha256').update(b).digest('hex');
-
-// Node.js does not know the name of an ARM processor on Linux; lscpu does.
-function cpuName() {
-  const m = cpus()[0]?.model.trim();
-  if (m && m !== 'unknown') return m;
-  try { return /^Model name:\s*(.+)$/m.exec(execFileSync('lscpu', { encoding: 'utf8' }))[1].trim(); } catch { return 'unknown'; }
-}
-
-async function weights(m, folder) {
-  const path = join(folder, m.name + '.gguf');
-  for (let k = 1; !existsSync(path + '.ok'); k++) {
-    try {
-      const r = await fetch(m.url);
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const h = createHash('sha256'), f = await openFile(path, 'w');
-      let n = 0;
-      for await (const c of r.body) { h.update(c); await f.write(c); n += c.length; }
-      await f.close();
-      const got = h.digest('hex');
-      if (n !== m.size || got !== m.sha256) throw new Error(`the file is not the pinned one: ${n} bytes, ${got}`);
-      writeFileSync(path + '.ok', got);
-    } catch (e) {
-      console.log(`download ${k}: ${e.message}`);
-      if (k === 5) throw e;
-      await new Promise((d) => setTimeout(d, 10000 * k));
-    }
-  }
-  const h = createHash('sha256');
-  for await (const c of createReadStream(path)) h.update(c);
-  if (h.digest('hex') !== m.sha256) throw new Error('the file on disk is not the pinned one');
-  return path;
-}
 
 if (cmd === 'names') {
   console.log(JSON.stringify(MODELS.map((m) => m.name)));
@@ -71,7 +38,7 @@ if (cmd === 'names') {
     console.log('PORTABLE_RUN_STOPPED ' + (e?.stack ?? e));
     process.exit(0);
   });
-  const path = await weights(m, a[1]);
+  const path = await weights(m, join(a[1], m.name + '.gguf'));
   console.log(`weights: ${m.name} ${m.sha256}`);
   const j = await open(path, { kind, threads, dir: arg('--dir') });
   console.log(`module: ${kind} ${j.wasm_sha256}, ${threads} threads`);

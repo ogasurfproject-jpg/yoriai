@@ -62,9 +62,13 @@ COPY enclave/core/ /app/enclave/core/
 COPY enclave/fetch/fetch_enclave.mjs /app/enclave/fetch/
 COPY enclave/judge/judge_enclave.mjs enclave/judge/main.mjs /app/enclave/judge/
 COPY enclave/judge/policy.json /app/policy.json
+# The portable judge (portable/README.md): the same llama.cpp as WebAssembly modules, as GitHub's machines built them from
+# portable/build.sh. policy.json pins each file by its SHA-256 and the enclave checks that before it starts one.
+COPY portable/judge.mjs portable/serve.mjs /app/portable/
+COPY portable/modules/ /app/portable/modules/
 # The question files and the plan of the runs: in the image, so its digest, which Google's token names, fixes them.
 COPY enclave/judge/jobs/ /app/jobs/
-COPY enclave/JUDGE_PLAN_1.md enclave/JUDGE_PLAN_2.md enclave/JUDGE_PLAN_3.md /app/
+COPY enclave/JUDGE_PLAN_1.md enclave/JUDGE_PLAN_2.md enclave/JUDGE_PLAN_3.md enclave/JUDGE_PLAN_4.md /app/
 COPY LICENSE /app/LICENSE
 # Confidential Space launch policy: the operator may choose only which of the pinned models and which of the image's
 # question files, and where the bundle goes; logs leave only on the debug image.

@@ -47,6 +47,12 @@ jobs:
           python3 records/attested-judge-2/compute.py --check
           python3 records/attested-judge-2/other_boots.py --check
           if [ -f records/attested-judge-2/replays.json ]; then python3 records/attested-judge-2/replays.py --check; fi
+      - name: The portable judge's modules are the pinned ones, and its reports from different machines still agree
+        run: |
+          (cd portable/modules && sha256sum -c ../modules.sha256)
+          node portable/cross.mjs compare records/portable-judge-1/*/*.json
+          if [ -f records/attested-judge-3/results.json ]; then python3 records/attested-judge-3/compute.py --check; fi
+          if [ -f records/attested-judge-3/replays.json ]; then python3 records/attested-judge-3/replays.py --check; fi
       - name: The packages build from this commit and pass their own selftest
         run: |
           python3 packages/build.py --out build-out

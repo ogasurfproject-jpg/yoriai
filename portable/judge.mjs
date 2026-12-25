@@ -4,20 +4,28 @@
 //
 // One request body a line in, one result a line out: the reply's text, its tokens, and the SHA-256 of the bits of every
 // logit the tokens were chosen from. On standard error: the module's SHA-256, the machine and the time.
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-export async function open(model, { kind = 'st32', threads = 1, dir, onPiece, onStep } = {}) {
+// Node.js does not know the name of an ARM processor on Linux; lscpu does.
+export function cpuName() {
+  const m = cpus()[0]?.model.trim();
+  if (m && m !== 'unknown') return m;
+  try { return /^Model name:\s*(.+)$/m.exec(execFileSync('lscpu', { encoding: 'utf8' }))[1].trim(); } catch { return 'unknown'; }
+}
+
+export async function open(model, { kind = 'st32', threads = 1, ctx = 4096, dir, onPiece, onStep } = {}) {
   const at = dir ?? join(dirname(fileURLToPath(import.meta.url)), 'modules');
   const js = resolve(at, `yoriai-judge-${kind}.mjs`), wasm = resolve(at, `yoriai-judge-${kind}.wasm`);
   const make = (await import(pathToFileURL(js))).default;
   const m = await make({ threads: Math.max(0, threads - 1), wasmBinary: readFileSync(wasm), onPiece, onStep, printErr: (s) => console.error(s) });
   m.FS.mkdir('/model');
   m.FS.mount(m.FS.filesystems.NODEFS, { root: resolve(dirname(model)) }, '/model');
-  const rc = m.ccall('yj_load', 'number', ['string', 'number', 'number'], ['/model/' + basename(model), threads, 4096]);
+  const rc = m.ccall('yj_load', 'number', ['string', 'number', 'number'], ['/model/' + basename(model), threads, ctx]);
   if (rc !== 0) throw new Error(`the model did not load (${rc})`);
   const sha = (f) => createHash('sha256').update(readFileSync(f)).digest('hex');
   return {

@@ -1,19 +1,19 @@
 // SPDX-License-Identifier: Apache-2.0
 // YORIAI attested judge (yoriai-attested-judge-v1): the program that runs inside Confidential Space, fetches a
 // model's open weights from their publisher, checks their SHA-256 against the value fixed in the image's policy, starts
-// a llama.cpp server on them, and answers through it with a fixed, greedy generation setting. Google's token (and the
-// raw TDX evidence) is asked for over the boot's keys AND the weights' SHA-256, and every answer is signed into the
-// per-boot hash chain of the shared skeleton (../core). Written new for YORIAI (Yakumo Co., Ltd.); no code of attestor-core or
+// a llama.cpp server on them (llama-server, or the portable judge of ../../portable), and answers through it with a fixed,
+// greedy generation setting. Google's token (and the raw TDX evidence) is asked for over the boot's keys AND the weights'
+// SHA-256, and every answer is signed into the per-boot hash chain of the shared skeleton (../core). Written new for YORIAI (Yakumo Co., Ltd.); no code of attestor-core or
 // REMORA. Shared skeleton: ../core/enclave_core.mjs (Boot, Launcher, Chain, canonicalBytes).
 import { createHash } from 'node:crypto'
-import { chmodSync, createWriteStream, mkdirSync, rmSync, statSync } from 'node:fs'
+import { chmodSync, createWriteStream, mkdirSync, readFileSync, rmSync, statSync } from 'node:fs'
 import http from 'node:http'
-import { dirname } from 'node:path'
+import { dirname, join } from 'node:path'
 import { spawn } from 'node:child_process'
 import { Boot, Chain, canonicalBytes, recordHash, sha256hex, ZERO } from '../core/enclave_core.mjs'
 import { newestBlock } from '../fetch/fetch_enclave.mjs'
 
-export const VERSION = '0.2.0'
+export const VERSION = '0.3.0'
 export const FORMAT = 'yoriai-attested-judge-v1'
 export const BUNDLE_FORMAT = 'yoriai-attested-judge-bundle-v1'
 export const JOB_FORMAT = 'yoriai-judge-job-v1'
@@ -59,6 +59,28 @@ export function llamaArgs (llama, weightsPath, port) {
     '-t', String(s.threads), '-tb', String(s.threads_batch), '-c', String(s.ctx_size), '-b', String(s.batch_size),
     '-ub', String(s.ubatch_size), '-np', '1', '--no-cont-batching', '--no-cache-prompt', '-fa', s.flash_attn,
     '--no-webui', '--no-slots', '--jinja', '--offline', '--log-disable']
+}
+
+// What answers for this model: llama-server, or, for a model whose policy entry says engine "portable", the portable judge
+// (portable/serve.mjs), the same llama.cpp as WebAssembly behind the same addresses. The portable judge is used only when
+// its module's files are the pinned ones, and its build_info has to name that module.
+export function engineOf (policy, model) {
+  if ((model.engine ?? 'llama-server') === 'llama-server') {
+    const l = policy.llama
+    return { binary: l.binary, args: (weights, port) => llamaArgs(l, weights, port),
+      check: (info) => { const built = info.split('-')[1] || ''; return !l.commit || (built.length >= 7 && l.commit.startsWith(built)) } }
+  }
+  const p = policy.portable; const pin = p?.modules?.[model.module]
+  if (model.engine !== 'portable' || !pin) throw new Error(`the policy names no engine for ${model.name}`)
+  for (const [ext, want] of [['wasm', pin.wasm_sha256], ['mjs', pin.js_sha256]]) {
+    const got = sha256hex(readFileSync(join(p.dir, `yoriai-judge-${model.module}.${ext}`)))
+    if (got !== want) throw new Error(`the ${ext} file of the module ${model.module} is ${got}, the policy pins ${want}`)
+  }
+  const s = p.server
+  return { binary: p.binary === 'node' ? process.execPath : p.binary, // the Node.js this program itself runs on
+    args: (weights, port) => [p.script, '-m', weights, '--host', '127.0.0.1', '--port', String(port), '-t', String(s.threads), '-tb', String(s.threads_batch), '-c', String(s.ctx_size),
+      '-b', String(s.batch_size), '-ub', String(s.ubatch_size), '-np', '1', '--no-cont-batching', '--no-cache-prompt', '-fa', s.flash_attn, '--module', model.module, '--dir', p.dir],
+    check: (info) => info === `wasm-${p.commit.slice(0, 7)}-${model.module}-${pin.wasm_sha256}` }
 }
 
 export class Llama {
@@ -128,7 +150,8 @@ class JudgeChain extends Chain {
 
 // ---------- the app ----------
 // policy (baked into the image): {audience, explorers, block_refresh_s, models: [{name, url, size, sha256}],
-//   llama: {binary, server: {...}}, generation: {request: {...}, max_tokens_cap}}
+//   llama: {binary, server: {...}}, portable: {binary, script, dir, commit, modules: {<kind>: {wasm_sha256, js_sha256}}, server: {...}},
+//   generation: {request: {...}, max_tokens_cap}}. A model with engine "portable" and a module runs on the portable judge.
 export class JudgeEnclave {
   constructor ({ launcher, policy, modelName, weightsPath, llamaPort = 8091, testSeed = null }) {
     Object.assign(this, { launcher, policy, modelName, weightsPath, llamaPort, testSeed })
@@ -141,9 +164,22 @@ export class JudgeEnclave {
   async block () {
     const ttl = (this.policy.block_refresh_s ?? 300) * 1000
     if (!this.lastBlock || Date.now() - this.lastBlockAt >= ttl) {
-      const b = await newestBlock(this.policy.explorers)
-      if (this.lastBlock && b.height < this.lastBlock.height) throw new Error('the explorers went back to an older block')
-      this.lastBlock = b; this.lastBlockAt = Date.now()
+      let b = null; let why = null
+      // An explorer that does not have the newest block yet (it answers 404), or a short loss of the network, is asked again.
+      for (let k = 0; k < 4 && !b; k++) {
+        if (k) await new Promise((resolve) => setTimeout(resolve, this.policy.block_retry_ms ?? 15000))
+        try {
+          b = await newestBlock(this.policy.explorers)
+          if (this.lastBlock && b.height < this.lastBlock.height) { b = null; throw new Error('the explorers went back to an older block') }
+        } catch (e) { why = e }
+      }
+      if (b) { this.lastBlock = b; this.lastBlockAt = Date.now() } else {
+        // Still nothing: a run goes on under the block it has, for at most an hour, and asks again after the usual time.
+        if (!this.lastBlock || Date.now() - (this.lastBlockSeen ?? this.lastBlockAt) > 3600 * 1000) throw why
+        this.lastBlockSeen ??= this.lastBlockAt; this.lastBlockAt = Date.now()
+        return this.lastBlock
+      }
+      this.lastBlockSeen = null
     }
     return this.lastBlock
   }
@@ -152,12 +188,12 @@ export class JudgeEnclave {
   async start () {
     const model = (this.policy.models || []).find((m) => m.name === this.modelName)
     if (!model) throw new Error(`no model named ${String(this.modelName).slice(0, 60)} in the policy`)
+    const engine = engineOf(this.policy, model)
     this.weights = await fetchWeights(model, this.weightsPath, { fetchImpl: this.policy.fetchImpl || fetch })
-    this.llama = new Llama({ binary: this.policy.llama.binary, args: llamaArgs(this.policy.llama, this.weightsPath, this.llamaPort), port: this.llamaPort })
+    this.llama = new Llama({ binary: engine.binary, args: engine.args(this.weightsPath, this.llamaPort), port: this.llamaPort })
     const props = await this.llama.start()
     if (props.model_path !== this.weightsPath) throw new Error('llama-server serves another file than the checked one')
-    const built = String(props.build_info ?? '').split('-')[1] || ''
-    if (this.policy.llama.commit && !(built.length >= 7 && this.policy.llama.commit.startsWith(built))) throw new Error('llama-server is not the pinned build')
+    if (!engine.check(String(props.build_info ?? ''))) throw new Error('llama-server is not the pinned build')
     const block = await this.block()
     const boot = new Boot({ testSeed: this.testSeed, extraKeyset: { suite: FORMAT } })
     const nonces = boot.nonces([WEIGHTS_NONCE_PREFIX + this.weights.sha256])
@@ -170,7 +206,7 @@ export class JudgeEnclave {
     this.bootRecord = await this.chain.append('boot', {
       keyset: boot.keyset, attestation, code: { name: 'yoriai-attested-judge', version: VERSION },
       weights: { name: this.weights.name, url: this.weights.url, size: this.weights.size, sha256: this.weights.sha256 },
-      llama: { build_info: String(props.build_info ?? ''), args: llamaArgs(this.policy.llama, '<weights>', '<port>'), total_slots: props.total_slots ?? null },
+      llama: { build_info: String(props.build_info ?? ''), args: engine.args('<weights>', '<port>'), total_slots: props.total_slots ?? null },
       generation: this.policy.generation, explorers: this.policy.explorers, block
     })
     return this.bootRecord

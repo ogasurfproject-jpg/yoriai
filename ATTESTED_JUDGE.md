@@ -23,6 +23,13 @@ the boot record).
 `block` is {height, hash, header (80 bytes, hex)} of the newest block two explorers agreed on, refreshed at most every
 `block_refresh_s` seconds (300 in the image policy).
 
+**The portable judge.** From the image of `enclave/JUDGE_PLAN_4.md` on, a model of the policy can say `engine: "portable"` and name a
+module. The enclave then starts `portable/serve.mjs` in place of llama-server, after checking the module's files against the
+SHA-256 values in the policy. Nothing in the record's form changes. `llama.build_info` is
+`wasm-<llama.cpp commit, 7 digits>-<module>-<SHA-256 of the module>`, `llama.args` are the options it was started with, and the response
+bytes also hold `portable` {`wasm_sha256`, `prompt_tokens_sha256`, `tokens`, `logits_sha256`}: the tokens of the answer and the SHA-256
+of the bits of every logit they were chosen from. The record signs the hash of those bytes.
+
 ## Token
 
 Google's token is asked for with the nonces `yoriai_keyset:<boot id>` (78 bytes) and `yoriai_weights:<sha256>`
@@ -81,8 +88,9 @@ image's own program gave every text again on Intel and on AMD, and a build for A
 replay that should match.
 
 [`portable/`](portable/) is the way out of that limit: the same llama.cpp built to WebAssembly, whose arithmetic has one result on
-every processor, so that one module should give the same answers in a browser, on a phone and in an enclave. No run of an
-enclave has used it yet.
+every processor, so that one module should give the same answers in a browser, on a phone and in an enclave. In its first
+test four small models gave the same bits on every kind of machine that ran them ([`records/portable-judge-1/`](records/portable-judge-1/)).
+A run that used it is repeated with `node portable/replay.mjs BUNDLE.json WEIGHTS.gguf`, on any computer with Node.js 24.
 
 ## Checks (same order, same statuses, in python and js)
 
