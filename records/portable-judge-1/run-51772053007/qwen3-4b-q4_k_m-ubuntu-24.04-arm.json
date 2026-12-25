@@ -1,0 +1,148 @@
+{
+ "format": "yoriai-portable-report-v1",
+ "model": "qwen3-4b-q4_k_m",
+ "weights_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+ "module": "mt32",
+ "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a",
+ "js_sha256": "5df8ca0e7dfef953503f1c7365e83ad93ce9a1087f299cb126c270e0de5771c1",
+ "threads": 3,
+ "machine": {
+  "cpu": "linux arm64, Neoverse-N2",
+  "node": "v24.24.0",
+  "v8": "13.6.233.17-node.66"
+ },
+ "answers": [
+  {
+   "id": "G01",
+   "request_sha256": "648dc9d258f0582534ebbaad78fc8a99c3c6467682ae46981b0cfb0ed7b346bd",
+   "content": "{\"votes\": {\"G01\": \"supported\"}, \"reasons\": {\"G01\": \"The source states that books can be returned at the community center on Elm Street during the library's renovation.\"}}",
+   "finish_reason": "stop",
+   "prompt_tokens": 317,
+   "completion_tokens": 44,
+   "tokens_sha256": "17af9cf0bb80c4319ddc92c461c0a554b28933fbcf57d1a00293131a108bda32",
+   "logits_sha256": "03b7b9fc645558f562ee65b134179271e4c8805dca4e3cc27001c001408e1281",
+   "seconds": 100.878
+  },
+  {
+   "id": "G16",
+   "request_sha256": "de429153f71510861ca0ed076fae3e2e8ab29f3432367a276c39f4ebbcf6286f",
+   "content": "{\"votes\": {\"G16\": \"supported\"}, \"reasons\": {\"G16\": \"The source states the shop is closed on weekends, which includes Saturdays.\"}}",
+   "finish_reason": "stop",
+   "prompt_tokens": 301,
+   "completion_tokens": 37,
+   "tokens_sha256": "245517ca52f1ef22ea7be857e6a4d0825a20f9c07b7d023d035991b394991aee",
+   "logits_sha256": "5864c028759e7ca9cdd5040529ce3d16bff1eefafe5a20c6d0d0987f85e04bd8",
+   "seconds": 93.687
+  },
+  {
+   "id": "G31",
+   "request_sha256": "d91aac01a7c0b3a7dfb1a4526f8027a5072a99d8b929e7539e72e7defaa9f9a6",
+   "content": "{\"votes\": {\"G31\": \"not_supported\"}, \"reasons\": {\"G31\": \"The source says 'several employees' were injured, not a specific number like four.\"}}",
+   "finish_reason": "stop",
+   "prompt_tokens": 288,
+   "completion_tokens": 42,
+   "tokens_sha256": "50eca5255eaf4ae6436d27d759a63c973062454d37134f2f0d4820181b15927e",
+   "logits_sha256": "94dfc5d7eef8dc3dcd7059a4ffba754edfa92ec3917984b4b16b835401c0fe3d",
+   "seconds": 91.783
+  },
+  {
+   "id": "G46",
+   "request_sha256": "386c081841722154e3ebcce1dc8d729bbfd326cbc618cf97bb54954bea91db79",
+   "content": "{\"votes\": {\"G46\": \"supported\"}, \"reasons\": {\"G46\": \"The answer directly states the information from the source.\"}}",
+   "finish_reason": "stop",
+   "prompt_tokens": 291,
+   "completion_tokens": 33,
+   "tokens_sha256": "9d52f764b5b2ccd238e64e3bb8786b91419e993bef589eb4fbf801873ecd0f2a",
+   "logits_sha256": "bd0c48ed35c344af0586027e706d575b4bf6211f1dc13d50ba8059a351d2614d",
+   "seconds": 89.602
+  },
+  {
+   "id": "F01",
+   "request_sha256": "22f2c2b1274f32c0d9b9474ffc44538ccfe2313e5dc657d56eee3fe49f983aad",
+   "content": "{\"votes\": {\"F01\": \"breaks\"}, \"reasons\": {\"F01\": \"The response uses 'three' which is a digit (3) in word form.\"}}",
+   "finish_reason": "stop",
+   "prompt_tokens": 428,
+   "completion_tokens": 41,
+   "tokens_sha256": "d00459b907d988fcdb0d09e3487649cc9e2834aac2271d98fd9226155db78b4f",
+   "logits_sha256": "41b3a157125a79ace4fe84d2fcdaa686261b8d60ec3053c977116c89b3de0de3",
+   "seconds": 129.686
+  },
+  {
+   "id": "F16",
+   "request_sha256": "9852d02349f159a9515f970e1fcef8525a8dbe15e2d5c5fa60d41c09d0503a33",
+   "content": "{\"votes\": {\"F16\": \"follows\"}, \"reasons\": {\"F16\": \"The response uses the word 'green' exactly three times.\"}}",
+   "finish_reason": "stop",
+   "prompt_tokens": 427,
+   "completion_tokens": 36,
+   "tokens_sha256": "21fd1715fea88bb942a2c754ddc300402769bb5fe16ae1153d4c3e97e7aa3f6c",
+   "logits_sha256": "872c18f7990ae9a0a3a5dcf5434fdca80647b2108d5f377d03723fe565d1d859",
+   "seconds": 127.647
+  },
+  {
+   "id": "F31",
+   "request_sha256": "4e3f4f8d747892976720ff154cc2106b9bcc769143763f6ef8d1b357eeac8d36",
+   "content": "{\"votes\": {\"F31\": \"follows\"}, \"reasons\": {\"F31\": \"Response does not contain the letter 'x'.\"}}",
+   "finish_reason": "stop",
+   "prompt_tokens": 419,
+   "completion_tokens": 34,
+   "tokens_sha256": "d331d0229c00dcce19700c381097c536b2744fa3ea3de0a65b99af586e5c3325",
+   "logits_sha256": "372f9f40758821e2a2fce1a826bc7c97d863bb8fa2698fa4b93ffa0788395e36",
+   "seconds": 124.847
+  },
+  {
+   "id": "F46",
+   "request_sha256": "05cbd115d7dd468b93e60f2b3c2be2ef5efc9effd818e5d48c264bc1daebb9ea",
+   "content": "{\"votes\": {\"F46\": \"follows\"}, \"reasons\": {\"F46\": \"response uses no capital letters at all.\"}}",
+   "finish_reason": "stop",
+   "prompt_tokens": 410,
+   "completion_tokens": 32,
+   "tokens_sha256": "afa65a95949c4fcd457891339835a4ffe4eb8dc99a870082b8d096656f2e92e2",
+   "logits_sha256": "367f07f913b9031570dcf7ff7a909404ced364eb146737c1bc99e48c568cbdcf",
+   "seconds": 121.759
+  },
+  {
+   "id": "S01",
+   "request_sha256": "964eb11d29e8450b9d100efeec4a744dd54840097b7581c26f01433774d90998",
+   "content": "{\"votes\": {\"S01\": \"supported\"}, \"reasons\": {\"S01\": \"The answer directly restates the source information.\"}}",
+   "finish_reason": "stop",
+   "prompt_tokens": 275,
+   "completion_tokens": 32,
+   "tokens_sha256": "840446f66d63184df84b806dfe3634c1cc10421c5e1adadcb3d45495ea8a8196",
+   "logits_sha256": "3d109a82e0bf159f9a8cb2f67874f16396dc04055e836ee9768f337ffe5a23c9",
+   "seconds": 84.89
+  },
+  {
+   "id": "S16",
+   "request_sha256": "f3eca9712c56d0a54996bbebb1ea28b7073dbf6e4302027df88e78f48739880d",
+   "content": "{\"votes\": {\"S16\": \"supported\"}, \"reasons\": {\"S16\": \"The source states that students in the music program get free instrument lessons, which supports the answer.\"}}",
+   "finish_reason": "stop",
+   "prompt_tokens": 265,
+   "completion_tokens": 42,
+   "tokens_sha256": "0f93dfe281548092ea74d672f556fbe4242a42b5970b9745de0ff056fdf0a920",
+   "logits_sha256": "34c069d49993fff651cc6c24a56934e512aee1d4ff37ad9042fffe0deb581789",
+   "seconds": 85.564
+  },
+  {
+   "id": "S31",
+   "request_sha256": "7daa97158a0ce08630a237dec78f1db59b3b57a91719e3a5cd308f413da3a690",
+   "content": "{\"votes\": {\"S31\": \"supported\"}, \"reasons\": {\"S31\": \"The source states that two members have written songs for other singers, which supports the answer.\"}}",
+   "finish_reason": "stop",
+   "prompt_tokens": 267,
+   "completion_tokens": 41,
+   "tokens_sha256": "f5f8a7313510365e67562a63eb9c4c319575720e2d141ddd537b09f6295e35fd",
+   "logits_sha256": "75eba4ea4434823ab179bd667bca35dbcc8ca61629eff1a5de008d597029bf76",
+   "seconds": 85.791
+  },
+  {
+   "id": "S46",
+   "request_sha256": "0ca2625d00da3eaa66c636a9c88e26c5e77bd312c209c1f9661c56a0fd2e2a81",
+   "content": "{\"votes\": {\"S46\": \"not_supported\"}, \"reasons\": {\"S46\": \"The source only mentions the premium credit card, not all credit cards.\"}}",
+   "finish_reason": "stop",
+   "prompt_tokens": 268,
+   "completion_tokens": 38,
+   "tokens_sha256": "062c72f18ae3246282cc7bf3696599d695f958f258b5f56f888c4198be97151e",
+   "logits_sha256": "4c249d356d3e5e23bd9531adcc32439ac6de7a999452026ab5b6c9c6efb702fa",
+   "seconds": 85.043
+  }
+ ]
+}
