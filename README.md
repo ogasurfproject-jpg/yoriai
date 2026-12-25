@@ -363,6 +363,7 @@ Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evalua
 | `ATTESTED_JUDGE.md` | answers of an open-weights model, signed inside an enclave that fetched and checked the file (`yoriai-attested-judge-v1`) |
 | `python/yoriai_attested_judge.py`, `js/attested_judge.js`, `python/yoriai_judge_replay.py` | check such a bundle, and replay it on your own machine |
 | `enclave/` | the programs that run in the enclave, and how their images are rebuilt byte for byte |
+| `portable/` | one judge call made to give the same words and the same bits on any computer: llama.cpp as WebAssembly, rebuilt byte for byte, and the test that tries to break that on machines with nothing in common |
 | `offline/` | one page that holds the counted enclave run and its checker, and works with no network; how it is built |
 | `python/yoriai_verify.py` and its core | the verifier for signed council records |
 | `python/yoriai_index.py` | verify an index issue from its two files, or against the live site |

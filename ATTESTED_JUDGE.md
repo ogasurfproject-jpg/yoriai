@@ -80,6 +80,10 @@ image's own program gave every text again on Intel and on AMD, and a build for A
 ([`records/attested-judge-1/`](records/attested-judge-1/)). Take the program from the image, or rebuild it there, for a
 replay that should match.
 
+[`portable/`](portable/) is the way out of that limit: the same llama.cpp built to WebAssembly, whose arithmetic has one result on
+every processor, so that one module should give the same answers in a browser, on a phone and in an enclave. No run of an
+enclave has used it yet.
+
 ## Checks (same order, same statuses, in python and js)
 
 | check | passes when |

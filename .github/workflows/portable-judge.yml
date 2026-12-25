@@ -1,0 +1,87 @@
+# The portable judge (portable/README.md): llama.cpp built to WebAssembly, where every arithmetic step has one result.
+# "module" rebuilds the three modules from source with a pinned compiler and says whether they are the ones in
+# portable/modules.sha256. "ask" gives them to machines that have nothing in common: Intel or AMD on Linux, ARM on Linux,
+# Apple silicon, and Windows. "compare" counts the questions whose every logit is the same on all of them. Started by hand only.
+name: portable-judge
+
+on:
+  workflow_dispatch:
+    inputs:
+      every:
+        description: "ask every k-th of the 180 questions"
+        default: "15"
+
+permissions:
+  contents: read
+
+jobs:
+  module:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs:
+      models: ${{ steps.n.outputs.models }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The three modules, from source
+        run: |
+          set -euo pipefail
+          portable/build.sh
+          (cd /tmp/yoriai-portable/modules && sha256sum yoriai-judge-*) | diff - portable/modules.sha256 && echo MODULES_SAME || echo MODULES_DIFFER
+      - id: n
+        run: echo "models=$(node portable/cross.mjs names)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: modules
+          path: /tmp/yoriai-portable/modules/
+          if-no-files-found: error
+  ask:
+    needs: module
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, windows-2025]
+        model: ${{ fromJSON(needs.module.outputs.models) }}
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      MODEL: ${{ matrix.model }}
+      EVERY: ${{ inputs.every }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: modules
+          path: portable/modules
+      - name: The questions
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          node portable/cross.mjs run "$MODEL" work --every "$EVERY" || echo "it did not reach its end; work/report.json says so"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: report-${{ matrix.model }}-${{ matrix.runner }}
+          path: work/report.json
+          if-no-files-found: error
+  compare:
+    needs: ask
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: report-*
+          path: reports
+      # The count is the result either way: a difference is a line in it, not a red job.
+      - run: node portable/cross.mjs compare reports/*/report.json || true
