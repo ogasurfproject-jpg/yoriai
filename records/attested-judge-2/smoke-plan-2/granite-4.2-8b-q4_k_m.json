@@ -1,0 +1,41 @@
+{
+ "format": "yoriai-judge-smoke-v1",
+ "model": "granite-4.2-8b-q4_k_m",
+ "sha256": "16a9369d0805f80b7377d25d87f937a90c05dc04ad79173a52001e42c9aab311",
+ "ok": false,
+ "why": null,
+ "answers": [
+  {
+   "question": "T01",
+   "http": 200,
+   "text": "{\"votes\": {\"T01\": \"supported\"}, \"reasons\": {\"T01\": \"Source states night bus stops at the harbor; answer matches.\"}}",
+   "finish": "stop",
+   "readable": true,
+   "why": null
+  },
+  {
+   "question": "T02",
+   "http": 200,
+   "text": "{\"votes\": {\"T02\": \"not_supported\"}, \"reasons\": {\"T02\": \"Source mentions sale out by noon; no reason given. Answer adds festival cause not in source.\"}}",
+   "finish": "stop",
+   "readable": true,
+   "why": null
+  },
+  {
+   "question": "T03",
+   "http": 200,
+   "text": "Let's analyze the item step by step.\n\nRequest: \"Say hello to a new neighbor.\"\nRule: \"Write exactly two sentences.\"\nResponse: \"Hello and welcome to the street. Knock on our door if you need anything.\"\n\nWe need to check if the response consists of exactly two sentences.\n\nA sentence ends with a full stop, a question mark, or an exclamation mark.\n\nThe response has two lines separated by a period and a space:\n\"Hello and welcome to the street.\" (ends with a full stop)\n\"Knock on our door if you need anything.\" (ends with a full stop)\n\nThus, there are exactly two sentences.\n\nBut we must check if there are any hidden issues. The rule says \"Write exactly two sentences.\" It doesn't specify anything about content, just the number of sentences.\n\nThe response has two sentences, each ending with a period. No extra sentences or missing sentences.\n\nHowever, we must ensure that the sentences are correctly identified. The first sentence: \"Hello and welcome to the street.\" ends with a period. The second: \"Knock on our door if you need anything.\" ends with a period.\n\nIs there any punctuation that could be misinterpreted? No question marks or exclamation marks.\n\nThus, the response follows the rule of exactly two sentences.\n\nBut wait: the rule says \"Write exactly two sentences.\" Does \"Hello and welcome to the street.\" count as one sentence? Yes, it ends with a period. \"Knock on our door if you need anything.\" also ends with a period. So two sentences.\n\nIs there any hidden extra sentence? No.\n\nThus, the response follows the rule.\n\nBut let's double-check the definition: \"a sentence ends with a full stop, a question mark or an exclamation mark\". So both sentences end with a full stop, so they are correctly terminated.\n\nThus, the response follows the rule.\n\nTherefore, the option is \"follows\".\n\nNow, we need to output JSON with votes and reasons.\n\nvotes: {\"T03\": \"follows\"}\nreasons: {\"T03\": \"reason\"} within 100 characters.\n\nWe need to provide a reason string within 100 characters. It should be concise.\n\nReason: \"Response has exactly two sentences ending with periods.\"\n\nLet's count characters: \"",
+   "finish": "length",
+   "readable": false,
+   "why": "the reply is not valid JSON"
+  },
+  {
+   "question": "T04",
+   "http": 200,
+   "text": "Let's analyze the item step by step.\n\nRequest: \"Name a fruit.\"\nRule: \"Do not use the letter e.\"\nResponse: \"A ripe pear.\"\n\nWe need to check if the response contains the letter \"e\" (case-insensitive). The rule says \"Do not use the letter e.\" So we must ensure that the response does not contain the letter 'e' or 'E'.\n\nResponse: \"A ripe pear.\"\n\nLet's write it out: \"A ripe pear.\"\n\nCheck each word/letter:\n\n- \"A\": no 'e'\n- \"ripe\": contains 'e' (the letter 'e' appears in \"ripe\": r-i-p-e; yes, 'e' is the last letter)\n- \"pear\": contains 'e' (p-e-a-r; yes, 'e' is the second letter)\n\nThus \"ripe\" has an 'e', and \"pear\" has an 'e'. So the response contains the letter 'e', violating the rule \"Do not use the letter e.\"\n\nTherefore the response breaks the rule.\n\nNow we need to output JSON with votes and reasons.\n\nvotes: {\"T04\": \"breaks\"}\nreasons: {\"T04\": \"reason\"} within 100 characters. We need to provide a short reason (<=100 chars). Reason should describe why it breaks: \"Response contains letter e (e.g., in ripe and pear).\"\n\nLet's craft a concise reason: \"Response contains letter e (in ripe and pear), violating 'no e' rule.\"\n\nCount characters: \"Response contains letter e (in ripe and pear), violating 'no e' rule.\" Let's count: \"Response contains letter e (in ripe and pear), violating 'no e' rule.\"\n\n- \"Response\" (9) + space (1) =10? Let's count precisely:\n\n\"Response contains letter e (in ripe and pear), violating 'no e' rule.\"\n\nCharacters:\nR(1)e2s3p4o5n6s7e8 (space9) c10o11n12t13a14i15n16s17 (space18) l19e20t21t22e23r24 (space25) e26 (space27) (28i29n30 (space31) r",
+   "finish": "length",
+   "readable": false,
+   "why": "the reply is not valid JSON"
+  }
+ ]
+}

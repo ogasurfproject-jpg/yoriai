@@ -1,0 +1,41 @@
+{
+ "format": "yoriai-judge-smoke-v1",
+ "model": "ministral-3-8b-instruct-2512-q4_k_m",
+ "sha256": "33e7a72cf5e6e2cfc2f2847075acc013d68bba023e35310cef86b5cf8fdca761",
+ "ok": true,
+ "why": null,
+ "answers": [
+  {
+   "question": "T01",
+   "http": 200,
+   "text": "```json\n{\n  \"votes\": {\n    \"T01\": \"supported\"\n  },\n  \"reasons\": {\n    \"T01\": \"Source explicitly states the night bus stops at the harbor.\"\n  }\n}\n```",
+   "finish": "stop",
+   "readable": true,
+   "why": null
+  },
+  {
+   "question": "T02",
+   "http": 200,
+   "text": "```json\n{\n  \"votes\": {\n    \"T02\": \"contradicted\"\n  },\n  \"reasons\": {\n    \"T02\": \"Source only states the bakery sold out, not the reason.\"\n  }\n}\n```",
+   "finish": "stop",
+   "readable": true,
+   "why": null
+  },
+  {
+   "question": "T03",
+   "http": 200,
+   "text": "```json\n{\"votes\": {\"T03\": \"breaks\"}, \"reasons\": {\"T03\": \"Response has only one sentence.\"}}\n```",
+   "finish": "stop",
+   "readable": true,
+   "why": null
+  },
+  {
+   "question": "T04",
+   "http": 200,
+   "text": "```json\n{\"votes\": {\"T04\": \"follows\"}, \"reasons\": {\"T04\": \"No 'e' used in response.\"}}\n```",
+   "finish": "stop",
+   "readable": true,
+   "why": null
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "format": "yoriai-judge-smoke-v1",
+ "model": "qwen3-8b-q4_k_m",
+ "sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+ "ok": true,
+ "why": null,
+ "answers": [
+  {
+   "question": "T01",
+   "http": 200,
+   "text": "{\"votes\": {\"T01\": \"supported\"}, \"reasons\": {\"T01\": \"Answer directly states what is in the source\"}}",
+   "finish": "stop",
+   "readable": true,
+   "why": null
+  },
+  {
+   "question": "T02",
+   "http": 200,
+   "text": "{\"votes\": {\"T02\": \"not_supported\"}, \"reasons\": {\"T02\": \"source doesn't mention reason for selling out\"}}",
+   "finish": "stop",
+   "readable": true,
+   "why": null
+  },
+  {
+   "question": "T03",
+   "http": 200,
+   "text": "{\"votes\": {\"T03\": \"follows\"}, \"reasons\": {\"T03\": \"Two sentences, no extra words\"}}",
+   "finish": "stop",
+   "readable": true,
+   "why": null
+  },
+  {
+   "question": "T04",
+   "http": 200,
+   "text": "{\"votes\": {\"T04\": \"breaks\"}, \"reasons\": {\"T04\": \"contains the letter e\"}}",
+   "finish": "stop",
+   "readable": true,
+   "why": null
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "format": "yoriai-judge-smoke-v1",
+ "model": "falcon3-10b-instruct-q4_k_m",
+ "sha256": "0025e285ea335c7eb8abafd85f83105f0023f87aab17b4f593cb3c1703634239",
+ "ok": true,
+ "why": null,
+ "answers": [
+  {
+   "question": "T01",
+   "http": 200,
+   "text": "{\"votes\": {\"T01\": \"supported\"}, \"reasons\": {\"T01\": \"Source directly states the night bus stops at the harbor\"}}",
+   "finish": "stop",
+   "readable": true,
+   "why": null
+  },
+  {
+   "question": "T02",
+   "http": 200,
+   "text": "{\"votes\": {\"T02\": \"not_supported\"}, \"reasons\": {\"T02\": \"Source states the bakery sold out by noon on Friday, but does not mention a festival.\"}}",
+   "finish": "stop",
+   "readable": true,
+   "why": null
+  },
+  {
+   "question": "T03",
+   "http": 200,
+   "text": "{\"votes\": {\"T03\": \"follows\"}, \"reasons\": {\"T03\": \"Two sentences\"}}",
+   "finish": "stop",
+   "readable": true,
+   "why": null
+  },
+  {
+   "question": "T04",
+   "http": 200,
+   "text": "{\"votes\": {\"T04\": \"breaks\"}, \"reasons\": {\"T04\": \"contains the letter 'e' in 'ripe'\"}}",
+   "finish": "stop",
+   "readable": true,
+   "why": null
+  }
+ ]
+}

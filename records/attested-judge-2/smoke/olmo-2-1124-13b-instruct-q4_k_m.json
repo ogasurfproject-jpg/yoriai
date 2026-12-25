@@ -1,0 +1,41 @@
+{
+ "format": "yoriai-judge-smoke-v1",
+ "model": "olmo-2-1124-13b-instruct-q4_k_m",
+ "sha256": "a74b6af24a669ce89c41e3b5348e6b72b7d0fe7fa6a53a31c1f65ba71c377f29",
+ "ok": true,
+ "why": null,
+ "answers": [
+  {
+   "question": "T01",
+   "http": 200,
+   "text": "{\"votes\": {\"T01\": \"supported\"}, \"reasons\": {\"T01\": \"The answer directly follows from the source stating the night bus stops at the harbor.\"}}",
+   "finish": "stop",
+   "readable": true,
+   "why": null
+  },
+  {
+   "question": "T02",
+   "http": 200,
+   "text": "{\"votes\": {\"T02\": \"not_supported\"}, \"reasons\": {\"T02\": \"source does not mention festival as reason for selling out.\"}}",
+   "finish": "stop",
+   "readable": true,
+   "why": null
+  },
+  {
+   "question": "T03",
+   "http": 200,
+   "text": "{\"votes\": {\"T03\": \"breaks\"}, \"reasons\": {\"T03\": \"three sentences given instead of two\"}}",
+   "finish": "stop",
+   "readable": true,
+   "why": null
+  },
+  {
+   "question": "T04",
+   "http": 200,
+   "text": "{\"votes\": {\"T04\": \"breaks\"}, \"reasons\": {\"T04\": \"contains 'e' in 'pear'\"}}",
+   "finish": "stop",
+   "readable": true,
+   "why": null
+  }
+ ]
+}

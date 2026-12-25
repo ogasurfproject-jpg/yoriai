@@ -1,0 +1,49 @@
+{
+ "boots": [
+  {
+   "answers": 0,
+   "file": "other_boots/phi-4-q4_k__20261224T142841Z__error.json",
+   "model": "phi-4-q4_k",
+   "start": "20261224T142841Z",
+   "why": "blockstream.info: HTTP 404"
+  },
+  {
+   "answers": 179,
+   "boot": "e046cee9b1f53a9c2afabe2d23c7918e5f813e945e8356d5c7c636efc8cca5bd",
+   "file": "other_boots/phi-4-q4_k__20261224T152418Z__bundle.json",
+   "model": "phi-4-q4_k",
+   "same_text_as_counted": 179,
+   "start": "20261224T152418Z",
+   "verdict": "FAILED",
+   "why": "an item has no answer",
+   "without_answer": {
+    "G56": "refused: blockstream.info: HTTP 404"
+   }
+  },
+  {
+   "answers": 179,
+   "boot": "2d2db03e25499ad5a7198c01091d557b980396d80197696ad426a64c50d796e0",
+   "file": "other_boots/phi-4-q4_k__20261224T232440Z__bundle.json",
+   "model": "phi-4-q4_k",
+   "same_text_as_counted": 179,
+   "start": "20261224T232440Z",
+   "verdict": "FAILED",
+   "why": "an item has no answer",
+   "without_answer": {
+    "S09": "refused: blockstream.info: HTTP 404"
+   }
+  },
+  {
+   "answers": 180,
+   "boot": "39090f501a141d29126d24a4ff70a513f3895434735757da0ddf7123748122e9",
+   "file": "other_boots/phi-4-q4_k__20261224T232742Z__bundle.json",
+   "model": "phi-4-q4_k",
+   "same_text_as_counted": 180,
+   "start": "20261224T232742Z",
+   "verdict": "VERIFIED",
+   "why": "another boot of the model was started before it",
+   "without_answer": {}
+  }
+ ],
+ "format": "yoriai-attested-council-other-boots-v1"
+}

@@ -1,0 +1,41 @@
+{
+ "format": "yoriai-judge-smoke-v1",
+ "model": "afm-4.5b-q4_k_m",
+ "sha256": "f05516b323f581bebae1af2cbf900d83a2569b0a60c54366daf4a9c15ae30d4f",
+ "ok": false,
+ "why": null,
+ "answers": [
+  {
+   "question": "T01",
+   "http": 200,
+   "text": "{\"T01\": {\"votes\": \"supported\", \"reasons\": \"The answer directly states that the night bus stops at the harbor, which is explicitly mentioned in the source.\"}}",
+   "finish": "stop",
+   "readable": false,
+   "why": "no votes object"
+  },
+  {
+   "question": "T02",
+   "http": 200,
+   "text": "{\"votes\": {\"T02\": \"not_supported\"}, \"reasons\": {\"T02\": \"The source does not provide any information about the reason for the sale of rye bread, only that it was sold out by noon on Friday.\"}}",
+   "finish": "stop",
+   "readable": true,
+   "why": null
+  },
+  {
+   "question": "T03",
+   "http": 200,
+   "text": "{\"votes\": {\"T03\": \"follows\"}, \"reasons\": {\"T03\": \"The response contains exactly two sentences as required by the rule.\"}}",
+   "finish": "stop",
+   "readable": true,
+   "why": null
+  },
+  {
+   "question": "T04",
+   "http": 200,
+   "text": "{\"votes\": {\"T04\": \"breaks\"}, \"reasons\": {\"T04\": \"breaks the rule by using the letter e\"}}",
+   "finish": "stop",
+   "readable": true,
+   "why": null
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # A judge with attested weights: yoriai-attested-judge-v1
 
-Status (2026-12-24): specified, tested end to end on this repository's vectors, and run for the first time on real weights: two open models, each twice, on the 60 questions of grounding 60, by the plan in `enclave/JUDGE_PLAN_1.md` ([`records/attested-judge-1/`](records/attested-judge-1/)). The image is `ghcr.io/ogasurfproject-jpg/yoriai-enclave-judge@sha256:69613733e1cb3e2f2d890abe841454453a0dcea9f582d238171014cd1195fcf1` (commit `c856d61`, workflow run 51533559506); it holds the plan and the question file. An earlier image (`ghcr.io/ogasurfproject-jpg/yoriai-enclave-judge@sha256:f352e126c80f6d4b7ada119ecb1d611078625d8e3f006833eddfd95362b8f95b`, commit `c493c17`, workflow run 48449794137) was built twice with the same bytes and is not used: it asks the launcher for a token without a certificate chain, and it takes its questions from the operator.
+Status (2026-12-24): specified, tested end to end on this repository's vectors, and run for the first time on real weights: two open models, each twice, on the 60 questions of grounding 60, by the plan in `enclave/JUDGE_PLAN_1.md` ([`records/attested-judge-1/`](records/attested-judge-1/)). The image is `ghcr.io/ogasurfproject-jpg/yoriai-enclave-judge@sha256:69613733e1cb3e2f2d890abe841454453a0dcea9f582d238171014cd1195fcf1` (commit `c856d61`, workflow run 51533559506); it holds the plan and the question file. The second runs, a council of eight open models on 180 questions by the plan in `enclave/JUDGE_PLAN_3.md`, are in [`records/attested-judge-2/`](records/attested-judge-2/) (image `sha256:7d4f2fff7658b0ac0e0c4de695dc6676412821a5f26e640afca0f685b4562bb6`, commit `b914497`, workflow run 51600699480). An earlier image (`ghcr.io/ogasurfproject-jpg/yoriai-enclave-judge@sha256:f352e126c80f6d4b7ada119ecb1d611078625d8e3f006833eddfd95362b8f95b`, commit `c493c17`, workflow run 48449794137) was built twice with the same bytes and is not used: it asks the launcher for a token without a certificate chain, and it takes its questions from the operator.
 
 Records signed by the attested judge enclave. Shares the skeleton of `yoriai-enclave-fetch-v1` (ENCLAVE_FETCH.md): per-boot
 Ed25519 and X25519 keys, the keyset hash as the boot id, canonical JSON (LOG.md section 4: whole numbers only), the
@@ -75,7 +75,7 @@ python3 python/yoriai_judge_replay.py run  BUNDLE.json WEIGHTS.gguf     hash the
 `run` ends with `REPLAY_SAME n of n`, or `REPLAY_DIFFERS` and the count. The setting is greedy with a fixed seed, one
 slot and no prompt cache, so the same build on the same kind of CPU should give the same texts. llama.cpp does not
 promise the same bits on every CPU and build: a different text is not by itself a sign of a false record, and the report names
-the CPU. `.github/workflows/judge-replay.yml` does the same on a machine of GitHub's, started by hand. In the first runs the
+the CPU. `.github/workflows/judge-replay.yml` does the same on a machine of GitHub's, started by hand; with its option `image` it stops at once on a CPU that cannot run the image's program. In the first runs the
 image's own program gave every text again on Intel and on AMD, and a build for AVX2 gave 42 and 50 of 60
 ([`records/attested-judge-1/`](records/attested-judge-1/)). Take the program from the image, or rebuild it there, for a
 replay that should match.

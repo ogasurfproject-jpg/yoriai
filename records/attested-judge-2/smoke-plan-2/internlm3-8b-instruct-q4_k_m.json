@@ -1,0 +1,41 @@
+{
+ "format": "yoriai-judge-smoke-v1",
+ "model": "internlm3-8b-instruct-q4_k_m",
+ "sha256": "e7b10f95f20a5c5a8e6213925c88bc6b02012e41c0c7d7da0b0788c528c0e010",
+ "ok": false,
+ "why": null,
+ "answers": [
+  {
+   "question": "T01",
+   "http": 200,
+   "text": "{\"v\": {\"T01\": \"supported\"}, \"r\": {\"T01\": \"The source directly states that the night bus stops at the harbor.\"}}",
+   "finish": "stop",
+   "readable": false,
+   "why": "no votes object"
+  },
+  {
+   "question": "T02",
+   "http": 200,
+   "text": "{\"v\": {\"T02\": \"not_supported\"}, \"r\": {\"T02\": \"The source does not mention a festival as the reason for the bread selling out.\"}}",
+   "finish": "stop",
+   "readable": false,
+   "why": "no votes object"
+  },
+  {
+   "question": "T03",
+   "http": 200,
+   "text": "{\"v\": {\"T03\": \"follows\"}, \"r\": {\"T03\": \"The response consists of exactly two sentences, adhering to the rule.\"}}",
+   "finish": "stop",
+   "readable": false,
+   "why": "no votes object"
+  },
+  {
+   "question": "T04",
+   "http": 200,
+   "text": "{\"v\": {\"T04\": \"breaks\"}, \"r\": {\"T04\": \"The response uses the letter 'e' in 'ripe' and 'pear', which violates the rule of not using the letter 'e'.\"}}",
+   "finish": "stop",
+   "readable": false,
+   "why": "no votes object"
+  }
+ ]
+}

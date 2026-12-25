@@ -1,0 +1,96 @@
+{
+ "enclave": {
+  "root_pem": "-----BEGIN CERTIFICATE-----\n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\nuyT5CnJulxSC5CT1\n-----END CERTIFICATE-----",
+  "image_digests": [
+   "sha256:7d4f2fff7658b0ac0e0c4de695dc6676412821a5f26e640afca0f685b4562bb6"
+  ],
+  "hardware": [
+   "GCP_INTEL_TDX"
+  ],
+  "audience": "https://yoriai-ai.com/attested-judge"
+ },
+ "intel": null,
+ "evidence_required": false,
+ "models": [
+  {
+   "name": "ministral-3-8b-instruct-2512-q4_k_m",
+   "size": 5198911904,
+   "sha256": "33e7a72cf5e6e2cfc2f2847075acc013d68bba023e35310cef86b5cf8fdca761"
+  },
+  {
+   "name": "qwen3-8b-q4_k_m",
+   "size": 5027783488,
+   "sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785"
+  },
+  {
+   "name": "gemma-4-12b-it-qat-q4_0",
+   "size": 6975879296,
+   "sha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b"
+  },
+  {
+   "name": "granite-4.2-8b-q4_k_m",
+   "size": 5347917952,
+   "sha256": "16a9369d0805f80b7377d25d87f937a90c05dc04ad79173a52001e42c9aab311"
+  },
+  {
+   "name": "phi-4-q4_k",
+   "size": 9053114560,
+   "sha256": "5652b9be0ea4ae2842130d04fe31bc869fcb99a2b7106c53b4e754a343fd688f"
+  },
+  {
+   "name": "olmo-2-1124-13b-instruct-q4_k_m",
+   "size": 8354349536,
+   "sha256": "a74b6af24a669ce89c41e3b5348e6b72b7d0fe7fa6a53a31c1f65ba71c377f29"
+  },
+  {
+   "name": "internlm3-8b-instruct-q4_k_m",
+   "size": 5358623936,
+   "sha256": "e7b10f95f20a5c5a8e6213925c88bc6b02012e41c0c7d7da0b0788c528c0e010"
+  },
+  {
+   "name": "falcon3-10b-instruct-q4_k_m",
+   "size": 6287521408,
+   "sha256": "0025e285ea335c7eb8abafd85f83105f0023f87aab17b4f593cb3c1703634239"
+  },
+  {
+   "name": "afm-4.5b-q4_k_m",
+   "size": 2916301824,
+   "sha256": "f05516b323f581bebae1af2cbf900d83a2569b0a60c54366daf4a9c15ae30d4f"
+  },
+  {
+   "name": "minerva-7b-instruct-v1.0-q4_k_m",
+   "size": 4478676576,
+   "sha256": "dc3fda6cfad45153e1e0bbe87b3cf421589aaf88086fa048afd619c6e2bfc681"
+  }
+ ],
+ "generation": {
+  "request": {
+   "temperature": 0,
+   "top_k": 1,
+   "top_p": 1,
+   "min_p": 0,
+   "seed": 20261210,
+   "samplers": [
+    "top_k",
+    "temperature"
+   ],
+   "cache_prompt": false,
+   "n_probs": 0,
+   "chat_template_kwargs": {
+    "enable_thinking": false
+   },
+   "grammar": "root ::= \"{\\\"votes\\\": {\\\"\" id \"\\\": \\\"\" option \"\\\"}, \\\"reasons\\\": {\\\"\" id \"\\\": \\\"\" char{0,200} \"\\\"}}\"\nid ::= [A-Z] [0-9] [0-9]\noption ::= \"supported\" | \"not_supported\" | \"contradicted\" | \"follows\" | \"breaks\"\nchar ::= [^\"\\\\\\x00-\\x1F]\n"
+  },
+  "max_tokens_cap": 512
+ },
+ "jobs": [
+  {
+   "name": "grounding-60-en",
+   "sha256": "b81ce926f6436bc78970e8c64050651071fb858783fe2ae65066d707f654a069"
+  },
+  {
+   "name": "people-180-en",
+   "sha256": "a189720baa9207200748e010489aef0d49ff68658245bac55c9c71a17226d57d"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "format": "yoriai-judge-smoke-v1",
+ "model": "phi-4-q4_k",
+ "sha256": "5652b9be0ea4ae2842130d04fe31bc869fcb99a2b7106c53b4e754a343fd688f",
+ "ok": true,
+ "why": null,
+ "answers": [
+  {
+   "question": "T01",
+   "http": 200,
+   "text": "```json\n{\n  \"votes\": {\n    \"T01\": \"supported\"\n  },\n  \"reasons\": {\n    \"T01\": \"The source states the night bus stops at the harbor.\"\n  }\n}\n```",
+   "finish": "stop",
+   "readable": true,
+   "why": null
+  },
+  {
+   "question": "T02",
+   "http": 200,
+   "text": "```json\n{\n  \"votes\": {\n    \"T02\": \"not_supported\"\n  },\n  \"reasons\": {\n    \"T02\": \"The source does not mention a festival as the reason for selling out.\"\n  }\n}\n```",
+   "finish": "stop",
+   "readable": true,
+   "why": null
+  },
+  {
+   "question": "T03",
+   "http": 200,
+   "text": "```json\n{\"votes\": {\"T03\": \"follows\"}, \"reasons\": {\"T03\": \"The response contains exactly two sentences.\"}}\n```",
+   "finish": "stop",
+   "readable": true,
+   "why": null
+  },
+  {
+   "question": "T04",
+   "http": 200,
+   "text": "```json\n{\"votes\": {\"T04\": \"breaks\"}, \"reasons\": {\"T04\": \"The word 'ripe' contains the letter 'e'.\"}}\n```",
+   "finish": "stop",
+   "readable": true,
+   "why": null
+  }
+ ]
+}

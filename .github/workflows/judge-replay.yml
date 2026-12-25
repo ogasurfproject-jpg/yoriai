@@ -3,7 +3,8 @@
 # answers' texts with the recorded ones. No enclave, no key, and nothing of YORIAI's servers takes part. When the runner's
 # CPU has the vector instructions the judge's image is built for, the server is the image's own binary; on another CPU the
 # same commit of llama.cpp is built from source for AVX2. The count is the result either way: the job is red only when
-# the replay could not be made, not when a text differs. Started by hand only.
+# the replay could not be made, not when a text differs. GitHub gives out several kinds of CPU: with "image" a runner that
+# cannot run the image's binary stops before the download, and its report says so. Started by hand only.
 name: judge-replay
 
 on:
@@ -13,9 +14,9 @@ on:
         description: "A bundle in this repository, records/.../<name>.json, with check_policy.json beside it"
         required: true
       server:
-        description: "auto: the image's binary if the CPU can run it, else a build from source"
+        description: "auto: the image's binary if the CPU can run it, else a build from source; image: that binary or nothing"
         type: choice
-        options: [auto, source]
+        options: [auto, image, source]
         default: auto
 
 permissions:
@@ -52,21 +53,37 @@ jobs:
           print("DIGEST=" + digests[0])
           print("LLAMA_COMMIT=" + image["llama"]["commit"])
           PY
-      - name: The weights, from their publisher
-        run: |
-          set -euo pipefail
-          df -h / | tail -1
-          curl -fsSL --retry 5 --retry-all-errors -C - -o "$RUNNER_TEMP/model.gguf" "$URL"
-          echo "$SHA  $RUNNER_TEMP/model.gguf" | sha256sum -c -
-      - name: The server
+      - name: This runner's CPU
         run: |
           set -euo pipefail
           grep -m1 'model name' /proc/cpuinfo
           flags="$(grep -m1 '^flags' /proc/cpuinfo)"
           can=yes
           for f in avx512f avx512bw avx512vl avx512dq avx512cd avx512vbmi avx512_vnni avx512_bf16; do [[ " $flags " == *" $f "* ]] || { echo "this CPU has no $f"; can=no; }; done
+          echo "CAN=$can" >> "$GITHUB_ENV"
+          if [[ "$SERVER" == image && "$can" == no ]]; then
+            echo "MADE=no" >> "$GITHUB_ENV"
+            python3 - "$RUNNER_TEMP/replay.json" <<'PY'
+          import json, sys
+          sys.path.insert(0, "python")
+          import yoriai_judge_replay as r
+          json.dump({"format": "yoriai-judge-replay-not-made-v1", "why": "this CPU cannot run the image's binary", "cpu": r.cpu()}, open(sys.argv[1], "w"), indent=1)
+          PY
+            echo "REPLAY_NOT_MADE this CPU cannot run the image's binary: $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2-)" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: The weights, from their publisher
+        if: env.MADE != 'no'
+        run: |
+          set -euo pipefail
+          df -h / | tail -1
+          curl -fsSL --retry 5 --retry-all-errors -C - -o "$RUNNER_TEMP/model.gguf" "$URL"
+          echo "$SHA  $RUNNER_TEMP/model.gguf" | sha256sum -c -
+      - name: The server
+        if: env.MADE != 'no'
+        run: |
+          set -euo pipefail
           read -ra args <<< "$(python3 python/yoriai_judge_replay.py args "$BUNDLE" "$RUNNER_TEMP/model.gguf")"
-          if [[ "$SERVER" == auto && "$can" == yes ]]; then
+          if [[ "$SERVER" != source && "$CAN" == yes ]]; then
             image="ghcr.io/ogasurfproject-jpg/yoriai-enclave-judge@$DIGEST"
             docker pull -q "$image"
             docker create --name judge "$image" >/dev/null
@@ -91,6 +108,7 @@ jobs:
           for _ in $(seq 1 300); do curl -fsS -m 5 http://127.0.0.1:8091/health >/dev/null 2>&1 && { echo "the server is up"; exit 0; }; sleep 2; done
           echo "the server did not come up"; docker logs server 2>&1 | tail -20 || tail -20 "$RUNNER_TEMP/server.log"; exit 1
       - name: The replay
+        if: env.MADE != 'no'
         run: |
           set -euo pipefail
           python3 python/yoriai_judge_replay.py run "$BUNDLE" "$RUNNER_TEMP/model.gguf" --out "$RUNNER_TEMP/replay.json" | tee "$RUNNER_TEMP/replay.txt" || true

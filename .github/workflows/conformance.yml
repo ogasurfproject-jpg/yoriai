@@ -42,6 +42,11 @@ jobs:
         run: python3 datasets/people-sets/pooled.py --check
       - name: The attested judge's first runs check and recompute
         run: python3 records/attested-judge-1/compute.py --check && python3 records/attested-judge-1/replays.py --check
+      - name: The council of open models checks and recomputes, and its replays when they are there
+        run: |
+          python3 records/attested-judge-2/compute.py --check
+          python3 records/attested-judge-2/other_boots.py --check
+          if [ -f records/attested-judge-2/replays.json ]; then python3 records/attested-judge-2/replays.py --check; fi
       - name: The packages build from this commit and pass their own selftest
         run: |
           python3 packages/build.py --out build-out
