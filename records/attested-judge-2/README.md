@@ -45,7 +45,19 @@ The numbers are in `results.json`; `compute.py --check` computes them again from
 
 **1. Replay outside the enclave.**
 
-The replays have not been made yet.
+Made on GitHub-hosted runners with the image's own llama-server (`.github/workflows/judge-replay.yml`). The files are in
+`replays/`, and `replays.py --check` counts them again.
+
+| model | same text, of 180 | same vote, of 180 | CPU of the runner | workflow run |
+|---|---|---|---|---|
+| `ministral-3-8b-instruct-2512-q4_k_m` | 180 | 180 | Intel(R) Xeon(R) 6975P-C | 51702861111 |
+| `qwen3-8b-q4_k_m` | 180 | 180 | AMD EPYC 9V45 96-Core Processor | 51702309096 |
+| `gemma-4-12b-it-qat-q4_0` | 180 | 180 | AMD EPYC 9V74 80-Core Processor | 51702364479 |
+| `granite-4.2-8b-q4_k_m` | 180 | 180 | AMD EPYC 9V45 96-Core Processor | 51702415125 |
+| `phi-4-q4_k` | 180 | 180 | Intel(R) Xeon(R) 6975P-C | 51702468426 |
+| `olmo-2-1124-13b-instruct-q4_k_m` | 180 | 180 | AMD EPYC 9V45 96-Core Processor | 51702913721 |
+| `internlm3-8b-instruct-q4_k_m` | 180 | 180 | Intel(R) Xeon(R) 6975P-C | 51702963568 |
+| `falcon3-10b-instruct-q4_k_m` | 180 | 180 | Intel(R) Xeon(R) 6975P-C | 51702635875 |
 
 **2. Votes.** All 1,440 answers could be read as a vote; none is missing.
 
