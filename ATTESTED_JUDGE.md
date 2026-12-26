@@ -91,6 +91,7 @@ replay that should match.
 every processor, so that one module should give the same answers in a browser, on a phone and in an enclave. In its first
 test four small models gave the same bits on every kind of machine that ran them ([`records/portable-judge-1/`](records/portable-judge-1/)).
 A run that used it is repeated with `node portable/replay.mjs BUNDLE.json WEIGHTS.gguf`, on any computer with Node.js 24.
+For the published runs `npx yoriai replay MODEL QUESTION` fetches everything it needs, checks the records and does the same.
 
 ## Checks (same order, same statuses, in python and js)
 

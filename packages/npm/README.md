@@ -25,6 +25,17 @@ From the command line, with one judgement per row (`voter,question,label`):
 npx yoriai measure judgements.csv --gold gold.csv
 ```
 
+## Ask a signed answer again
+
+Four small open models (Ministral 3 3B, Granite 4.2 3B, Qwen3 4B, Gemma 4 E2B) answered 180 questions each inside a locked machine at Google, and the machine signed every answer. If an answer is real, your computer gives the same one, to the last bit of every number the words were chosen from:
+
+```
+npx yoriai replay                  # which models and questions there are
+npx yoriai replay ministral F20    # check the signatures, fetch the model once (2.1 GB), ask again, compare
+```
+
+It ends with `PORTABLE_REPLAY_SAME 1 of 1` or says what differs. Every file it fetches has its SHA-256 in the package, and nothing is sent. It takes a few minutes and about 4 GB of free memory; Gemma 4 E2B needs Node 24. The same in a browser, with nothing to install: [replay.yoriai-ai.com](https://replay.yoriai-ai.com).
+
 ## Nothing leaves your machine unless you ask
 
 `measure()` runs the reference implementation in the package, the very file that serves yoriai-ai.com. `measureWithReceipt()` and `yoriai measure ... --receipt` send the input to https://yoriai-ai.com, which records salted hashes of the input and the answer in a public append-only log (yoriai-log-v1, its heads timestamped in Bitcoin) and returns a signed receipt; the package checks the receipt itself, the answer computed again included, and with witness records the service's report on them, computed again with the attestors and enclaves the package pins (WITNESS.md section 13). `npx yoriai verify-receipt answer.json` checks one later.

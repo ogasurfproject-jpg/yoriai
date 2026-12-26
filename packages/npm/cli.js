@@ -11,6 +11,8 @@ yoriai measure ... --publish                  the same, and publish the answer (
 yoriai measure ... --out ANSWER.json          also write the answer to a file
 yoriai published INDEX [--base URL]           check a published answer against the live log (LOG.md, section 9)
 yoriai verify-receipt ANSWER.json [--request REQUEST.json]   check a receipt of the public log
+yoriai replay [MODEL [QUESTION ...]]          ask one of the signed answers again on this computer and compare to the last bit
+              [--threads N] [--dir FOLDER] [--weights FILE] [--out REPORT.json] [--check]   (the model is fetched once, 2 to 3 GB)
 yoriai selftest                               the repository's conformance checkers, on this package's files
 yoriai provenance                             the commit the files come from, and every SHA-256 checked
 yoriai version
@@ -115,6 +117,7 @@ async function main(argv) {
     console.log(ok ? "RECEIPT_VERIFIED" : "RECEIPT_FAILED " + rows.filter((r) => !r.ok).map((r) => r.check).join(", "));
     return ok ? 0 : 1;
   }
+  if (cmd === "replay") return (await import("./ref/portable/repeat.mjs")).main(rest, "npx yoriai replay");
   if (cmd === "selftest") {
     const p = spawnSync(process.execPath, [fileURLToPath(new URL("./ref/vectors/check_js.mjs", import.meta.url))], { encoding: "utf8" });
     process.stdout.write(p.stdout + p.stderr);

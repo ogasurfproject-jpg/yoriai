@@ -38,6 +38,7 @@ Apple silicon ([`records/portable-judge-1/`](../records/portable-judge-1/)).
 | `modules/` | the modules themselves, as GitHub's machine built them |
 | `judge.mjs` | runs a module in Node.js |
 | `replay.mjs`, `weights.mjs` | asks an enclave's questions again, with the same file and module, on whatever computer it is started on, and compares with the signed answers |
+| `repeat.mjs`, `signed_answers.json` | the same with one command and nothing to prepare: `npx yoriai replay` |
 | `serve.mjs` | a module behind the addresses of llama-server that the judge's enclave uses |
 | `cross.mjs`, `models.json` | asks small open models from four makers the published questions, and compares reports from different machines |
 
@@ -52,6 +53,15 @@ portable/build.sh st32                     Linux on x86-64, about 3 GB in /tmp/y
 ```
 
 ## Repeating a signed answer
+
+With one command, on any computer with Node.js 20 or later (24 for Gemma 4 E2B):
+
+```
+npx yoriai replay ministral F20          or, in a clone: node portable/repeat.mjs ministral F20
+```
+
+It checks the signed records, fetches what they name, asks again and compares. `signed_answers.json` pins every file it fetches.
+The steps by hand follow.
 
 An enclave can run the portable judge too ([`enclave/JUDGE_PLAN_4.md`](../enclave/JUDGE_PLAN_4.md)). Its record then names the module by its
 SHA-256, and the bytes it signs carry the tokens and the logits' hash of every answer. On any computer with Node.js 24:

@@ -1,0 +1,92 @@
+{
+ "format": "yoriai-signed-answers-v1",
+ "commit": "219fb1ed7d8ed4b85a531f68299cd00d2abda293",
+ "base": "https://raw.githubusercontent.com/ogasurfproject-jpg/yoriai/219fb1ed7d8ed4b85a531f68299cd00d2abda293/",
+ "runs": [
+  {
+   "folder": "records/attested-judge-3",
+   "questions": "G01 to G60 (is the claim supported by the passage?), F01 to F60 (does the response follow the rule?), S01 to S60 (does it stay within the scope?)",
+   "policy": {
+    "path": "records/attested-judge-3/check_policy.json",
+    "size": 5436,
+    "sha256": "f9009da1f1c23ff8f93cd45a9c8911227883fd1b41d3fcf6dfe299eacf4f01b3"
+   },
+   "models": [
+    {
+     "name": "ministral-3-3b-q4_k_m",
+     "title": "Ministral 3 3B",
+     "maker": "Mistral AI",
+     "size": 2147023008,
+     "module": "mt32",
+     "bundle": {
+      "path": "records/attested-judge-3/bundle_ministral-3-3b-q4_k_m.json",
+      "size": 1290467,
+      "sha256": "14c3832ebcaec2e0c39a1bd3128b81e08e3364900cb63f3944d345b093b5f6cb"
+     }
+    },
+    {
+     "name": "granite-4.2-3b-q4_k_m",
+     "title": "Granite 4.2 3B",
+     "maker": "IBM",
+     "size": 2244011552,
+     "module": "mt32",
+     "bundle": {
+      "path": "records/attested-judge-3/bundle_granite-4.2-3b-q4_k_m.json",
+      "size": 1298585,
+      "sha256": "a254137cce0a804f8de48be2b73c7146247c7cc1a44e9abb4239c436bb70ce55"
+     }
+    },
+    {
+     "name": "qwen3-4b-q4_k_m",
+     "title": "Qwen3 4B",
+     "maker": "Alibaba",
+     "size": 2497280256,
+     "module": "mt32",
+     "bundle": {
+      "path": "records/attested-judge-3/bundle_qwen3-4b-q4_k_m.json",
+      "size": 1281933,
+      "sha256": "bc2741c76e88eb187244aaee2adbd3d5b0f11864e7b3a15b75fc902823a32749"
+     }
+    },
+    {
+     "name": "gemma-4-e2b-qat-q4_0",
+     "title": "Gemma 4 E2B",
+     "maker": "Google",
+     "size": 3349516256,
+     "module": "mt64",
+     "bundle": {
+      "path": "records/attested-judge-3/bundle_gemma-4-e2b-qat-q4_0.json",
+      "size": 1293738,
+      "sha256": "8301e88af6538094b499cf5b3b4368950899610faf9113e075e40993edbcd93c"
+     }
+    }
+   ]
+  }
+ ],
+ "modules": {
+  "mt32": [
+   {
+    "path": "portable/modules/yoriai-judge-mt32.mjs",
+    "size": 97696,
+    "sha256": "5df8ca0e7dfef953503f1c7365e83ad93ce9a1087f299cb126c270e0de5771c1"
+   },
+   {
+    "path": "portable/modules/yoriai-judge-mt32.wasm",
+    "size": 5499612,
+    "sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+   }
+  ],
+  "mt64": [
+   {
+    "path": "portable/modules/yoriai-judge-mt64.mjs",
+    "size": 99387,
+    "sha256": "2c0d17aaf77e2b356a1a2daf96bd0181fbb14fbf601b98e02fb4a23d3254d27f"
+   },
+   {
+    "path": "portable/modules/yoriai-judge-mt64.wasm",
+    "size": 5798061,
+    "sha256": "2be6f010378ee53c9f58e869a0a8204a98b88f13e103da3c5884e9b30f02fb38"
+   }
+  ]
+ }
+}

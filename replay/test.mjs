@@ -28,4 +28,6 @@ if (existsSync(join(ROOT, folder, 'results.json'))) {
   for (const d of ['js', 'bundles']) for (const f of readdirSync(join(out, d))) if (sha(readFileSync(join(out, d, f))) !== sha(readFileSync(join(ROOT, d === 'js' ? 'js' : folder, f)))) throw new Error(`${d}/${f} is not the repository's`)
   rmSync(out, { recursive: true })
 }
+// the same answers from the command line (npx yoriai replay): what it fetches is pinned, and the four signed records check
+for (const a of [['pins', '--check'], ...JSON.parse(readFileSync(join(ROOT, 'portable/signed_answers.json'), 'utf8')).runs.flatMap((r) => r.models.map((m) => [m.name, '--check']))]) execFileSync(process.execPath, [join(ROOT, 'portable/repeat.mjs'), ...a], { stdio: 'inherit' })
 console.log('REPLAY_PAGE_OK')
