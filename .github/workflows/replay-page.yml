@@ -1,0 +1,56 @@
+# The page of replay/ in real browsers, with the real models: each job builds the folder, serves it on its own machine with the
+# headers of the real host, opens it in the browser that GitHub's image brings, presses the button and writes down what the
+# page said. The models' files come from their makers, as for any visitor. Started by hand only.
+name: replay-page
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  page:
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: ubuntu-24.04, browser: chrome, model: qwen3-4b-q4_k_m, items: "G07,S20" }
+          - { runner: ubuntu-24.04, browser: firefox, model: ministral-3-3b-q4_k_m, items: "F11,S33" }
+          - { runner: ubuntu-24.04, browser: firefox, model: gemma-4-e2b-qat-q4_0, items: "G22,F40" }
+          - { runner: windows-2025, browser: edge, model: granite-4.2-3b-q4_k_m, items: "G31,F05" }
+          - { runner: windows-2025, browser: chrome, model: gemma-4-e2b-qat-q4_0, items: "G44,S51" }
+    name: ${{ matrix.browser }}, ${{ matrix.runner }}, ${{ matrix.model }}
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      BROWSER_NAME: ${{ matrix.browser }}
+      MODEL: ${{ matrix.model }}
+      ITEMS: ${{ matrix.items }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+      # What the page says is a result, not a red job. A machine that could not try the page leaves no report, and that is read as such.
+      - timeout-minutes: 100
+        continue-on-error: true
+        run: |
+          node replay/build.mjs site
+          case "$BROWSER_NAME" in
+            chrome) d="${CHROMEWEBDRIVER:-}/chromedriver" ;;
+            edge) d="${EDGEWEBDRIVER:-}/msedgedriver" ;;
+            firefox) d="${GECKOWEBDRIVER:-}/geckodriver" ;;
+          esac
+          node replay/drive.mjs site "$BROWSER_NAME" "$MODEL" "$ITEMS" page.json --driver "$d"
+          test -s page.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: page-${{ matrix.runner }}-${{ matrix.browser }}-${{ matrix.model }}
+          path: page.json
+          if-no-files-found: warn

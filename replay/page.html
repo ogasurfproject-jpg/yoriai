@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="An open AI model answered in a locked machine that signed what it said. Ask the same model again on your own computer and compare every bit.">
+<title>Ask it again yourself. YORIAI</title>
+<style>
+*{margin:0;box-sizing:border-box}
+:root{--ink:#161512;--mute:#6b665d;--line:#d9d5cc;--red:#d02a18;--plaster:#f1ede4;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Roboto Mono",monospace}
+html{background:#fff;color:var(--ink);font:18px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
+body{max-width:1080px;margin:0 auto;padding:28px 24px 96px}
+[lang=ja] body{line-height:1.75}
+button,select{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;border-radius:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+a{color:inherit;text-underline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:15px;padding-bottom:14px;border-bottom:1px solid var(--ink)}
+.top b{font-weight:650}
+.link{text-decoration:underline;text-underline-offset:3px;padding:8px 0}
+h1{font-size:clamp(46px,10.2vw,112px);line-height:.96;letter-spacing:-.045em;font-weight:750;margin:clamp(40px,8vw,84px) 0 28px;text-wrap:balance}
+[lang=ja] h1,[lang=ja] h2{word-break:keep-all;text-wrap:wrap}
+[lang=ja] h1{font-size:clamp(38px,8vw,84px);line-height:1.16;letter-spacing:-.02em}
+h2{font-size:clamp(27px,4.2vw,42px);line-height:1.12;letter-spacing:-.028em;font-weight:700;margin:84px 0 16px;text-wrap:balance}
+[lang=ja] h2{line-height:1.35;letter-spacing:-.01em}
+p{max-width:41em;margin:0 0 16px}
+.lede{font-size:clamp(19px,2.3vw,23px);line-height:1.5;color:#35322c}
+[lang=ja] .lede{line-height:1.7}
+.small{font-size:16px;color:var(--mute)}
+.models{border-top:1px solid var(--ink);margin-top:22px}
+.models label{display:grid;grid-template-columns:28px 1fr 9em 6em;gap:4px 14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.models input{accent-color:var(--ink);width:18px;height:18px;align-self:center}
+.models b{font-weight:650}.models span{color:var(--mute)}.models u{text-decoration:none;font-variant-numeric:tabular-nums;text-align:right}
+.models label.off{color:#9d978b;cursor:default}
+.pick{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline;margin:20px 0 0}
+.pick select{border-bottom:1.5px solid var(--ink);padding:6px 4px 6px 0;font-weight:650;appearance:auto}
+.q{border-top:1px solid var(--ink);margin-top:18px;padding-top:18px}
+.q pre{font:inherit;font-size:clamp(20px,2.5vw,25px);line-height:1.42;letter-spacing:-.01em;white-space:pre-wrap;overflow-wrap:anywhere;max-width:34em}
+[lang=ja] .q pre{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.two{display:grid;grid-template-columns:1fr 1fr;border-top:3px solid var(--ink);margin-top:34px}
+.two>div{padding:16px 28px 24px 0;min-width:0}.two>div+div{border-left:1px solid var(--line);padding-left:28px;padding-right:0}
+.two h3{font-size:16px;font-weight:650;margin:0 0 14px}
+.said{font-family:var(--mono);font-size:15.5px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;min-height:8.5em}
+.said i{font-style:normal;background:var(--red);color:#fff}
+.said.idle{color:var(--mute);font-family:inherit;font-size:17px;line-height:1.5}
+.btn{background:var(--ink);color:#fff;font-weight:650;padding:15px 26px;font-size:19px;margin:26px 0 14px}
+.btn:hover{background:#000}.btn:disabled{background:#8d877c;cursor:default}
+.steps{padding:0;margin:26px 0 0;border-top:1px solid var(--line)}
+.steps li{list-style:none;display:grid;grid-template-columns:7.5em 1fr;gap:4px 18px;padding:11px 0;border-bottom:1px solid var(--line);font-size:17px}
+.steps li>span:first-child{color:var(--mute)}
+.steps li.ok>span:first-child{color:var(--ink);font-weight:650}
+.steps li.bad>span:first-child{color:var(--red);font-weight:650}
+.steps small{display:block;font-family:var(--mono);font-size:12.5px;color:var(--mute);overflow-wrap:anywhere;line-height:1.5;margin-top:2px}
+.bar{height:3px;background:var(--line);margin-top:9px}.bar b{display:block;height:3px;background:var(--ink);width:0}
+.end{border-top:3px solid var(--ink);padding-top:20px;margin-top:44px}
+.end.bad{border-color:var(--red)}
+.end h2{margin:0 0 14px;font-size:clamp(34px,6.4vw,68px);line-height:1.02;letter-spacing:-.04em}
+[lang=ja] .end h2{line-height:1.25;letter-spacing:-.02em;font-size:clamp(30px,5.4vw,56px)}
+.end.bad h2{color:var(--red)}
+.hash{font-family:var(--mono);font-size:clamp(11px,1.63vw,17.5px);line-height:1.6;overflow-wrap:anywhere;margin:18px 0}
+.hash span{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans",sans-serif;font-size:15px;color:var(--mute)}
+.hash i{font-style:normal;background:var(--red);color:#fff}
+ul.trust{padding:0;columns:2;column-gap:44px}
+.trust li{list-style:none;padding:13px 0;border-top:1px solid var(--line);font-size:17px;break-inside:avoid}
+pre.cmd{font-family:var(--mono);font-size:13.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid var(--ink);padding:4px 0 4px 16px;margin:14px 0 20px}
+.foot{max-width:none;margin-top:84px;border-top:1px solid var(--ink);padding-top:16px;font-size:16px;color:var(--mute)}
+[hidden]{display:none!important}
+@media(max-width:700px){
+ html{font-size:17px}body{padding:18px 18px 72px}h2{margin-top:64px}
+ .models label{grid-template-columns:28px 1fr auto}.models span{grid-column:2;grid-row:2}
+ .two{grid-template-columns:1fr}.two>div{padding-right:0}.two>div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}
+ .steps li{grid-template-columns:1fr}ul.trust{columns:1}.said{min-height:5em}
+}
+</style>
+</head>
+<body>
+<div class="top"><span><b>YORIAI</b></span><button class="link" id="lang" type="button"></button></div>
+<main>
+<h1 data-t="h1"></h1>
+<p class="lede" data-t="lede"></p>
+
+<section><h2 data-t="who"></h2><div class="models" id="models" role="radiogroup"></div>
+<div class="pick"><span data-t="ask"></span><select id="item"></select><button class="link" type="button" id="other" data-t="other"></button></div>
+<div class="q"><pre id="question" lang="en"></pre></div></section>
+
+<div class="two">
+ <div><h3 data-t="left"></h3><div class="said" id="signed" lang="en"></div><p class="small" id="when"></p></div>
+ <div><h3 data-t="right"></h3><div class="said idle" id="here"></div><p class="small" id="now" role="status"></p></div>
+</div>
+<button class="btn" id="go" type="button"></button>
+<p class="small" id="cost"></p>
+<ol class="steps" id="steps"></ol>
+<div class="end" id="end" hidden aria-live="polite"><h2 id="verdict"></h2><p id="why"></p>
+ <div class="hash" id="h1h"></div><div class="hash" id="h2h"></div>
+ <p><button class="link" type="button" id="next"></button></p></div>
+
+<section><h2 data-t="how"></h2><p data-t="howp"></p><p data-t="howq"></p></section>
+<section><h2 data-t="trust"></h2><ul class="trust" id="trust"></ul></section>
+<section><h2 data-t="page"></h2><p data-t="pagep"></p><pre class="cmd" id="cmd"></pre>
+<p class="small" id="kept" hidden><span id="keptt"></span> <button class="link" type="button" id="forget" data-t="forget"></button></p></section>
+<p class="foot"><a href="https://github.com/ogasurfproject-jpg/yoriai/tree/main/portable" data-t="src"></a></p>
+</main>
+<script type="module">
+const $ = (i) => document.getElementById(i)
+const T = {
+ en: { langb: '日本語', h1: 'Do not take its word. Ask it again.',
+  lede: 'An open AI model answered these questions inside a locked machine in the cloud, and the machine signed what it said. Your computer can put the same question to the same model now. If the signed answer is the real one, yours comes out the same, down to the last bit.',
+  who: 'Pick a model and a question', ask: 'Question', other: 'Another one', left: 'What the locked machine signed', right: 'What your computer gets',
+  idle: 'Nothing yet. Press the button.', go: 'Ask it here', busy: 'Working', more: 'Ask this one too',
+  gb: (n) => (n / 1e9).toFixed(1) + ' GB',
+  cost: (s) => `The first time, this fetches the model's file, ${s}, from its maker's page on Hugging Face, and it needs about 4 GB of free memory. Use a computer, not a phone. Your question and answer never leave this page.`,
+  have: 'The model\'s file is already in this browser. It is hashed again before use.',
+  when: (b, s) => `Signed after Bitcoin block ${b}.` + (s ? ` It took the machine ${s} seconds.` : ''),
+  st: { sign: 'Signature', file: 'Model', engine: 'Engine', bytes: 'Question', answer: 'Answer' },
+  wait: 'not checked yet', signs: (n) => `The records check out, ${n} checks passed. Google's signed token names the program that ran and the key that signed.`, signbad: 'The records do not check out.',
+  filef: (a, b) => `Fetching, ${a} of ${b}`, filer: (a, b) => `Hashing the copy in this browser, ${a} of ${b}`, filew: (w) => `The connection broke (${w}). Trying again from where it stopped.`, fileok: 'This is the file the record names, byte for byte.', filebad: 'This is not the file the record names.',
+  eng: 'Starting', engok: (n) => `The same engine the locked machine used, ${n === 1 ? 'on one thread' : `on ${n} threads`}.`, engbad: 'This is not the engine the record names.',
+  bytes: 'The same request, byte for byte.', run: (s) => `Reading the question, ${s} s`, runt: (n, s) => `${n} pieces of the answer, ${s} s`, ans: (a, b, s) => `${a} of ${b} pieces the same, in ${s} seconds.`,
+  same: 'The same, to the last bit.', samep: (n) => `Your computer chose the same ${n} pieces of text. And before each choice it worked out a score for every word the model knows: all of those numbers, in every bit, are the ones the locked machine had. This is their fingerprint.`,
+  diff: 'Not the same.', diffp: 'Either the signed answer is not what this model says, or our claim about computers is wrong. Both matter. Please open an issue in the repository and paste the lines below.',
+  hs: 'Signed', hh: 'Here',
+  how: 'Why this usually does not work', howp: 'Two computers often disagree on the last digits of a long calculation. Different processors add the same numbers in a different order, and after a few billion steps a model can pick another word. Our own earlier signed answers could be repeated only with the same program on a processor that can run it.',
+  howq: 'This engine is built for the one kind of arithmetic that every browser has to do the same way, WebAssembly. It is slower. In return, a laptop can check a server.',
+  trust: 'What you still have to trust', trustl: ['Google, whose signed token says which program ran in the locked machine. No evidence signed by Intel came with these runs.', 'The maker, for what is inside the file. The hash says it is the same file, not that it is a good one.', 'Your browser, to do the arithmetic as its specification says.', 'Nobody, for whether the answer is right. A wrong answer repeats just as well.'],
+  page: 'Do not trust this page either', pagep: 'A page can lie about itself. The same check runs from the command line on Node.js 24, with the code in our public repository:',
+  forget: 'Delete it', kept: (s) => `This browser keeps ${s} of model files for this page.`, src: 'The code, the signed records and the replays',
+  no: 'This browser cannot run it: ', no64: 'needs a browser with 64-bit WebAssembly, such as Chrome or Firefox', noth: 'needs shared memory, which this browser does not give the page', err: 'It stopped: ' },
+ ja: { langb: 'English', h1: '信じないで、|もう一度|聞いて|ください。',
+  lede: '公開の AI が、クラウドの中の鍵のかかった機械でこの問いに答え、その機械が答えに署名しました。同じ AI に、同じ問いを、今あなたの計算機で聞き直せます。署名された答えが本物なら、あなたの答えも、最後の 1 bit まで同じになります。',
+  who: 'AI と問いを|選んで|ください', ask: '問い', other: '別の問い', left: '鍵のかかった機械が署名した答え', right: 'あなたの計算機の答え',
+  idle: 'まだありません。下のボタンを押してください。', go: 'ここで聞く', busy: '動いています', more: 'この問いも聞く',
+  gb: (n) => (n / 1e9).toFixed(1) + ' GB',
+  cost: (s) => `初めの 1 回だけ、AI のファイル(${s})を作り手の Hugging Face のページから取ります。空きメモリが 4 GB ほど要ります。スマートフォンではなく、パソコンで開いてください。問いも答えも、このページの外には出ません。`,
+  have: 'AI のファイルは、もうこのブラウザーにあります。使う前に、もう一度確かめます。',
+  when: (b, s) => `Bitcoin のブロック ${b} の後に署名。` + (s ? `機械では ${s} 秒かかりました。` : ''),
+  st: { sign: '署名', file: 'AI', engine: '計算の道具', bytes: '問い', answer: '答え' },
+  wait: 'まだ確かめていません', signs: (n) => `記録は正しい物です(${n} 項目に合格)。動いたプログラムと署名した鍵は、Google の署名つきの札が名指ししています。`, signbad: '記録の確かめに落ちました。',
+  filef: (a, b) => `取っています。${b} のうち ${a}`, filer: (a, b) => `このブラウザーにある写しを確かめています。${b} のうち ${a}`, filew: (w) => `通信が切れました(${w})。続きから取り直します。`, fileok: '記録にあるファイルと、1 バイトも違いません。', filebad: '記録にあるファイルと違います。',
+  eng: '起こしています', engok: (n) => `鍵のかかった機械が使った物と同じ道具です(${n} 本の並列)。`, engbad: '記録にある道具と違います。',
+  bytes: '同じ問いを、1 バイトも変えずに送ります。', run: (s) => `問いを読んでいます。${s} 秒`, runt: (n, s) => `答えの ${n} 片目。${s} 秒`, ans: (a, b, s) => `${b} 片のうち ${a} 片が同じ。${s} 秒かかりました。`,
+  same: '最後の|1 bit まで|同じです。', samep: (n) => `あなたの計算機は、同じ ${n} 片の言葉を選びました。1 片を選ぶたびに、AI が知っている全部の言葉に点数を付けています。その数字が全部、1 bit も違わず、鍵のかかった機械と同じでした。下は、その数字全部の指紋です。`,
+  diff: '同じに|なりません|でした。', diffp: '署名された答えがこの AI の答えではないか、計算機についての私たちの主張が間違っているか、どちらかです。どちらも大事な事です。下の行を貼って、リポジトリの issue で知らせてください。',
+  hs: '署名', hh: 'ここ',
+  how: 'ふつうは|なぜ|できないか', howp: '長い計算の最後の桁は、計算機が違うと、よくずれます。機械ごとに足し算の順番が違い、何十億回も重ねると、AI が別の言葉を選ぶ事があります。私たちの前の署名つきの答えも、同じプログラムと、それが動く種類の機械でしか出し直せませんでした。',
+  howq: 'この道具は、どのブラウザーも同じ計算をすると決められている WebAssembly で作ってあります。速さは落ちます。その代わり、手元のパソコンがサーバーを確かめられます。',
+  trust: 'まだ信じて|もらうしか|ない事', trustl: ['Google。どのプログラムが鍵のかかった機械で動いたかは、Google の署名つきの札が言っています。この回には、Intel が署名した証拠は付いていません。', 'AI の作り手。同じファイルである事は分かりますが、良い AI かどうかは分かりません。', 'あなたのブラウザー。決まりどおりに計算する事。', '答えが正しいかどうかは、だれも保証しません。間違った答えも、同じように出し直せます。'],
+  page: 'このページも|信じないで|ください', pagep: 'ページは自分の事で嘘をつけます。同じ確かめは、公開リポジトリのコードを使って、Node.js 24 の命令でもできます。',
+  forget: '消す', kept: (s) => `このブラウザーは、このページのために ${s} のファイルを持っています。`, src: 'コード、署名された記録、出し直しの記録',
+  no: 'このブラウザーでは動きません: ', no64: '64 bit の WebAssembly が要ります(Chrome か Firefox)', noth: 'このブラウザーは、ページに共有メモリーを使わせません', err: '止まりました: ' }
+}
+let L = new URLSearchParams(location.search).get('lang') || (/^ja/.test(navigator.language || '') ? 'ja' : 'en'); if (!T[L]) L = 'en'
+const t = () => T[L]
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+const soft = (s) => esc(s).replace(/\|/g, '<wbr>')
+const M = await (await fetch('./models.json')).json()
+const S = { m: null, open: {}, i: 0, busy: false, file: null, engine: null, kept: [], step: {}, res: null, here: '', err: null }
+
+// ---- the worker. A model that has been started keeps its memory until its worker ends, so another model gets a new one ----
+let w; let waiting = new Map(); let seq = 0; let hear = () => {}
+function worker () {
+  w?.terminate(); waiting = new Map(); S.file = S.engine = null
+  w = new Worker('./worker.mjs', { type: 'module' })
+  w.onmessage = ({ data }) => { if (data.ev) return hear(data); const x = waiting.get(data.id); waiting.delete(data.id); data.error ? x?.[1](new Error(data.error)) : x?.[0](data.value) }
+  w.onerror = (e) => { for (const x of waiting.values()) x[1](new Error(e.message || 'the worker did not start')) }
+}
+const ask = (cmd, arg) => new Promise((ok, no) => { const id = ++seq; waiting.set(id, [ok, no]); w.postMessage({ id, cmd, arg }) })
+
+const has64 = (() => { try { return WebAssembly.validate(Uint8Array.of(0, 97, 115, 109, 1, 0, 0, 0, 5, 3, 1, 4, 1)) } catch { return false } })()
+const cannot = (m) => (m.module !== 'st32' && !(self.crossOriginIsolated && self.SharedArrayBuffer) ? 'noth' : m.module === 'mt64' && !has64 ? 'no64' : null)
+const threads = () => Math.max(1, Math.min(16, (navigator.hardwareConcurrency || 2) - 1))
+
+// ---- what is on the page ----
+const answer = () => S.open[S.m.name]?.answers[S.i]
+const question = (a) => { const s = JSON.parse(a.request).messages.at(-1).content; return s.slice(s.indexOf('\nItems:\n') + 8, s.lastIndexOf('\n\nReply with JSON')).replace(/^\[\w+\] /, '') }
+function marked (mine, theirs) { let k = 0; while (k < mine.length && mine[k] === theirs[k]) k++; return esc(mine.slice(0, k)) + (k < mine.length ? '<i>' + esc(mine.slice(k)) + '</i>' : '') }
+function step (k, cls, text, small, bar) { S.step[k] = { cls, text, small, bar }; steps() }
+function steps () {
+  $('steps').innerHTML = Object.keys(t().st).map((k) => { const x = S.step[k]; return `<li class="${x?.cls ?? ''}" data-k="${k}"><span>${esc(t().st[k])}</span><span>${x ? esc(x.text(t())) : `<span class="small">${esc(t().wait)}</span>`}${x?.small ? `<small>${esc(x.small)}</small>` : ''}${x?.bar != null ? `<div class="bar"><b style="width:${(100 * x.bar).toFixed(1)}%"></b></div>` : ''}</span></li>` }).join('')
+}
+function render () {
+  document.documentElement.lang = L; document.title = t().h1.replace(/\|/g, '') + ' YORIAI'; $('lang').textContent = t().langb
+  document.querySelectorAll('[data-t]').forEach((e) => { e.innerHTML = soft(t()[e.dataset.t]) })
+  $('models').innerHTML = M.models.map((m) => { const no = cannot(m); return `<label class="${no ? 'off' : ''}"><input type="radio" name="m" value="${esc(m.name)}"${m === S.m ? ' checked' : ''}${no || S.busy ? ' disabled' : ''}><b>${esc(m.title)}</b><span>${no ? esc(t()[no]) : esc(m.maker)}</span><u>${t().gb(m.size)}</u></label>` }).join('')
+  $('trust').innerHTML = t().trustl.map((x) => `<li>${esc(x)}</li>`).join('')
+  $('cmd').textContent = `git clone https://github.com/ogasurfproject-jpg/yoriai\ncd yoriai\nnode portable/replay.mjs ${M.folder}/bundle_${S.m.name}.json model.gguf --every 60`
+  body(); steps(); end(); kept()
+}
+function body () {
+  const o = S.open[S.m.name]; const a = answer()
+  $('item').innerHTML = o ? o.answers.map((x, i) => `<option value="${i}"${i === S.i ? ' selected' : ''}>${esc(x.item)}</option>`).join('') : ''
+  $('item').disabled = $('other').disabled = S.busy || !o
+  $('question').textContent = a ? question(a) : ''
+  $('signed').textContent = a ? a.text : ''; $('when').textContent = a ? t().when(a.block, a.seconds ? a.seconds.toFixed(0) : '') : ''
+  $('here').className = 'said' + (S.here ? '' : ' idle'); $('here').innerHTML = S.here && a ? marked(S.here, a.text) : esc(S.err ? '' : t().idle)
+  if (S.err) $('here').textContent = t().err + S.err
+  const no = cannot(S.m); const have = S.kept.some((k) => k.name === S.m.sha256 + '.gguf' && k.size === S.m.size)
+  $('go').textContent = S.busy ? t().busy : S.engine ? t().more : t().go; $('go').disabled = S.busy || !a || !!no
+  $('cost').textContent = no ? t().no + t()[no] : have ? t().have : t().cost(t().gb(S.m.size))
+}
+function end () {
+  const r = S.res; $('end').hidden = !r; if (!r) return
+  const a = answer(); $('end').className = 'end' + (r.same ? '' : ' bad'); $('verdict').innerHTML = soft(r.same ? t().same : t().diff); $('why').textContent = r.same ? t().samep(a.tokens.length) : t().diffp
+  $('h1h').innerHTML = `<span>${esc(t().hs)}</span>${esc(a.logits)}`; $('h2h').innerHTML = `<span>${esc(t().hh)}</span>${[...String(r.logits)].map((c, i) => (c === a.logits[i] ? c : `<i>${esc(c)}</i>`)).join('')}`
+  $('next').textContent = r.same ? t().other : ''
+}
+function kept () { const n = S.kept.reduce((x, k) => x + k.size, 0); $('kept').hidden = !n; $('keptt').textContent = n ? t().kept(t().gb(n)) : '' }
+const look = async () => { S.kept = await ask('kept'); kept(); body() }
+function clear () { S.res = null; S.here = ''; S.err = null; $('now').textContent = ''; delete S.step.answer; delete S.step.bytes }
+
+async function choose (m, i) {
+  if (S.m && S.m !== m) worker()
+  S.m = m; S.step = {}; clear()
+  if (!S.open[m.name] || !S.file) {
+    try {
+      const o = await ask('open', { bundle: new URL(`./bundles/bundle_${m.name}.json`, location).href, policy: new URL('./bundles/check_policy.json', location).href })
+      if (S.m !== m) return
+      if (o.weights.sha256 !== m.sha256 || o.weights.size !== m.size) throw new Error('the list of models does not agree with the record')
+      S.open[m.name] = o
+    } catch (e) { S.err = e.message; return render() }
+  }
+  const o = S.open[m.name]; const n = o.checks.filter((c) => c[1] === 'pass').length
+  step('sign', o.verdict === 'VERIFIED' ? 'ok' : 'bad', (x) => (o.verdict === 'VERIFIED' ? x.signs(n) : x.signbad), `${o.image}, boot ${o.boot.slice(0, 16)}`)
+  S.i = i ?? Math.floor(Math.random() * o.answers.length)
+  history.replaceState(null, '', `#${m.name}/${o.answers[S.i].item}`)
+  render()
+}
+function pick (i) { S.i = i; clear(); history.replaceState(null, '', `#${S.m.name}/${answer().item}`); render() }
+
+async function go () {
+  const o = S.open[S.m.name]; const a = answer(); const g = t().gb; const m = S.m
+  S.busy = true; clear(); render()
+  try {
+    if (o.verdict !== 'VERIFIED') throw new Error(t().signbad)
+    if (!S.file) {
+      navigator.storage?.persist?.().catch(() => {})
+      hear = (e) => { if (e.ev === 'file') step('file', '', (x) => (e.phase === 'read' ? x.filer(g(e.n), g(e.size)) : e.phase === 'fetch' ? x.filef(g(e.n), g(e.size)) : x.filew(e.why)), '', e.n / e.size) }
+      step('file', '', (x) => x.filef(g(0), g(m.size)), '', 0)
+      const f = await ask('get', m); step('file', f.ok ? 'ok' : 'bad', (x) => (f.ok ? x.fileok : x.filebad), 'SHA-256 ' + f.got)
+      if (!f.ok) throw new Error(t().filebad)
+      S.file = f; look()
+    }
+    if (!S.engine) {
+      step('engine', '', (x) => x.eng)
+      const e = await ask('engine', { base: new URL('./modules/', location).href, threads: o.kind === 'st32' ? 1 : threads() })
+      step('engine', e.ok ? 'ok' : 'bad', (x) => (e.ok ? x.engok(e.threads) : x.engbad), 'SHA-256 ' + e.got); if (!e.ok) throw new Error(t().engbad)
+      S.engine = e
+    }
+    step('bytes', 'ok', (x) => x.bytes)
+    const t0 = Date.now(); let n = 0; const sec = () => ((Date.now() - t0) / 1000).toFixed(0)
+    const tick = setInterval(() => { $('now').textContent = n ? t().runt(n, sec()) : t().run(sec()) }, 500)
+    hear = (e) => { if (e.ev === 'piece') { n++; S.here += e.s; $('here').className = 'said'; $('here').innerHTML = marked(S.here, a.text) } }
+    let r; try { r = await ask('ask', { request: a.request }) } finally { clearInterval(tick); hear = () => {} }
+    if (r.error) throw new Error(r.error)
+    const k = a.tokens.filter((x, i) => x === r.tokens[i]).length
+    const same = r.content === a.text && JSON.stringify(r.tokens) === JSON.stringify(a.tokens) && r.logits_sha256 === a.logits
+    S.here = r.content; $('now').textContent = ''; step('answer', same ? 'ok' : 'bad', (x) => x.ans(k, a.tokens.length, r.seconds.toFixed(0)), navigator.userAgent)
+    S.res = { same, logits: r.logits_sha256 }
+  } catch (e) { S.err = e.message; S.file = S.engine = null; worker() }
+  S.busy = false; render(); window.replayed = { model: m.name, item: a.item, same: S.res?.same ?? null, error: S.err, threads: S.engine?.threads, agent: navigator.userAgent }
+}
+$('lang').onclick = () => { L = L === 'en' ? 'ja' : 'en'; render() }
+$('models').onchange = (e) => choose(M.models.find((m) => m.name === e.target.value), S.i)
+$('item').onchange = (e) => pick(+e.target.value)
+const some = () => { const n = S.open[S.m.name].answers.length; return (S.i + 1 + Math.floor(Math.random() * (n - 1))) % n }
+$('other').onclick = () => pick(some()); $('next').onclick = () => { pick(some()); $('question').scrollIntoView({ block: 'center' }) }
+$('go').onclick = go
+$('forget').onclick = async () => { if (S.busy) return; await ask('forget'); worker(); S.step = { sign: S.step.sign }; await look(); render() }
+worker()
+const [hm, hi] = decodeURIComponent(location.hash.slice(1)).split('/')
+await choose(M.models.find((m) => m.name === hm && !cannot(m)) ?? M.models.find((m) => !cannot(m)) ?? M.models[0])
+if (hi && answer()) { const i = S.open[S.m.name].answers.findIndex((x) => x.item === hi); if (i >= 0) pick(i) }
+look(); window.ready = true
+</script>
+</body>
+</html>

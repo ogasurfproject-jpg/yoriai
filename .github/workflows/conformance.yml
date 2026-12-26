@@ -51,6 +51,7 @@ jobs:
         run: |
           (cd portable/modules && sha256sum -c ../modules.sha256)
           node portable/cross.mjs compare records/portable-judge-1/*/*.json
+          node replay/test.mjs
           if [ -f records/attested-judge-3/results.json ]; then python3 records/attested-judge-3/compute.py --check; fi
           if [ -f records/attested-judge-3/replays.json ]; then python3 records/attested-judge-3/replays.py --check; fi
       - name: The packages build from this commit and pass their own selftest
