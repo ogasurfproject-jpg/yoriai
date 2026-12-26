@@ -1,0 +1,47 @@
+# The pieces of a signed answer (pieces/README.md), written down again and done again on machines that have nothing in common.
+# "module" rebuilds the two modules from source with a pinned compiler. "again" fetches the model's file from its maker, writes the
+# list of pieces again, compares its fingerprint with records/pieces-1, and does every piece. Started by hand only.
+name: pieces
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  module:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          portable/build.sh piece trace trace64
+          (cd /tmp/yoriai-portable/modules && sha256sum yoriai-piece.* yoriai-trace*) | diff - pieces/modules.sha256 && echo MODULES_SAME || echo MODULES_DIFFER
+  again:
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, windows-2025]
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+      # What a machine finds is a result, not a red job. A machine that did not reach the end says so in its report.
+      - run: node pieces/again.mjs records/pieces-1 work report.json || echo "it did not reach its end; report.json says so"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pieces-${{ matrix.runner }}
+          path: report.json
+          if-no-files-found: error

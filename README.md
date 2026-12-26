@@ -245,6 +245,8 @@ Your own computer can ask one again too. [replay.yoriai-ai.com](https://replay.y
 npx yoriai replay ministral F20
 ```
 
+That takes a computer and gigabytes. One of these answers is also cut into 13,153 pieces, small enough for a phone's browser: the numbers between the steps of its calculation are written down, and [pieces.yoriai-ai.com](https://pieces.yoriai-ai.com) hands out one piece at a time to be done again and compared, bit for bit ([`pieces/README.md`](pieces/README.md)). A false number anywhere makes at least one piece fail, and that one piece is enough to show it to everybody.
+
 This is about whether an answer is the model's, not whether it is right. As a council these four are weak: they held 1.626, 2.067 and 1.951 voters' worth of independent judgement, and their majority was right on 59%, 53% and 57% of the questions.
 
 Google still has to be trusted, for its token, and the publisher, for what went into the file. How the records are made: [`ATTESTED_JUDGE.md`](ATTESTED_JUDGE.md).
@@ -433,7 +435,7 @@ ChaosNLI-MNLI の 60 組では、Kohli(2026)の聞き方にできるだけ合わ
 
 同じ形で、8 社の公開の AI だけの合議も組みました(2026-12-24 と 25、[`records/attested-judge-2/`](records/attested-judge-2/))。Mistral AI、Alibaba、Google、IBM、Microsoft、Ai2、上海 AI 研究所、TII の 8 体が、3 つの組の 180 問すべてに答えています。答え 1,440 個のどれも署名つきで、同じファイルを取れば、誰でも同じ問いを送り直して照らせます。独立した判断は、grounding、following、scope の順に 2.355、4.258、1.957 人分でした。4 社の閉じた 8 体は 1.092、1.112、1.272 人分です。ただし、多数決が正しかった割合は 76%、65%、67% で、閉じた 8 体の 97%、100%、98% よりずっと低く、増えた独立の多くは、それぞれ別の間違いです。作り手を増やせば票はばらけますが、それだけで良い合議にはなりません。公開の 8 体は閉じた 8 体よりずっと小さい AI なので、公開と非公開の優劣を比べた数でもありません。1 体だけなら、Gemma 4 12B は 179 問中 170 問に正解し、閉じた AI に近い所まで来ていました。
 
-どの計算機でも同じ答えを出し直せる形も作りました(2026-12-25 と 26、[`records/attested-judge-3/`](records/attested-judge-3/))。小さい公開の AI 4 体(Ministral 3 3B、Granite 4.2 3B、Qwen3 4B、Gemma 4 E2B)が、WebAssembly で作った道具([`portable/`](portable/))を使って、隔離された機械の中で 180 問に答え、答えに 1 つずつ署名しています。GitHub の機械が、720 の答えを Linux の x86-64(Intel か AMD)と ARM で 1 回ずつ、うち 48 は Windows でも出し直し、1,488 回とも、文も、言葉を選んだ元の数字も、最後の 1 bit まで同じでした。[replay.yoriai-ai.com](https://replay.yoriai-ai.com) を開けば、自分のパソコンのブラウザーでも出し直せます。端末なら `npx yoriai replay ministral F20` の 1 行です。ここで分かるのは、その答えが本当にその AI の答えかどうかで、正しいかどうかではありません。この 4 体の多数決が正しかった割合は 59%、53%、57% でした。
+どの計算機でも同じ答えを出し直せる形も作りました(2026-12-25 と 26、[`records/attested-judge-3/`](records/attested-judge-3/))。小さい公開の AI 4 体(Ministral 3 3B、Granite 4.2 3B、Qwen3 4B、Gemma 4 E2B)が、WebAssembly で作った道具([`portable/`](portable/))を使って、隔離された機械の中で 180 問に答え、答えに 1 つずつ署名しています。GitHub の機械が、720 の答えを Linux の x86-64(Intel か AMD)と ARM で 1 回ずつ、うち 48 は Windows でも出し直し、1,488 回とも、文も、言葉を選んだ元の数字も、最後の 1 bit まで同じでした。[replay.yoriai-ai.com](https://replay.yoriai-ai.com) を開けば、自分のパソコンのブラウザーでも出し直せます。端末なら `npx yoriai replay ministral F20` の 1 行です。答えのうちの 1 つは、計算の途中の数まで書き取って 13,153 個の小さなかけらに切ってあり、[pieces.yoriai-ai.com](https://pieces.yoriai-ai.com) で、スマートフォンのブラウザーでも 1 つずつやり直して確かめられます([`pieces/`](pieces/))。ここで分かるのは、その答えが本当にその AI の答えかどうかで、正しいかどうかではありません。この 4 体の多数決が正しかった割合は 59%、53%、57% でした。
 
 自前の問い grounding 60(`datasets/grounding-60-en/`、CC BY 4.0)では、「答えは出典に支持されるか、支持されないか、矛盾するか」の 60 組について、問いと数え方を先に固定し、作り手の意図した答えを封じ、AI の回しと封を人の判定が始まる前に Bitcoin に刻んでから、4 社 8 体の AI(呼び出しはすべて証人つき)と Prolific の 50 人に答えさせました。1 回目で 8 体が持っていた独立した判断は 1.092 人分で、50 人から引いた人なら約 1.191 人分にあたります(8 人なら 2.296 人分)。人の多数の答えに対して、いちばん良い 1 体は 59 問中 0.983、8 体の多数決は 0.966(同票は誤りとして数えた値)でした。8 体の外し方は、問いが人にとってどれだけ難しかったかで説明できる以上にそろっていました(誤りの相関 0.699、難しさで説明できる幅は 0.588〜0.643)。誤り 17 個のうち 12 個は出典の範囲を広げた問いに集まり、そこは人と作り手の答えも分かれた所です。`python3 datasets/grounding-60-en/compute.py --check` で、署名つきの記録からすべての数字を計算し直せます。
 

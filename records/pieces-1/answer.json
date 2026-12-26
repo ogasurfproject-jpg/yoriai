@@ -1,0 +1,54 @@
+{
+ "format": "yoriai-pieces-answer-v1",
+ "answer": {
+  "bundle": "records/attested-judge-3/bundle_ministral-3-3b-q4_k_m.json",
+  "seq": 81,
+  "item": "F20",
+  "model": "ministral-3-3b-q4_k_m"
+ },
+ "model": {
+  "url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/resolve/eb599d408350ea2bb60452cb86be7c7b2fc28227/Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+  "size": 2147023008,
+  "sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8"
+ },
+ "pieces": 13153,
+ "multiplications": 1355605344256,
+ "plan_sha256": "fc2c107269e8fb3d702ca5ff4a6ec30b9bad07280ff7275ab21fdfb66a51d361",
+ "leaves_sha256": "1e873fad3c3af793039f7ff1b6f22c6b491e1133a7bff952fd33b0d010c85cbb",
+ "numbers": {
+  "bytes": 1125228544,
+  "sha256": "2588e171d4bcbc92cc1e046a37379d484bf093aac39088c9cc771df7928f609d",
+  "parts": [
+   {
+    "name": "n0",
+    "at": 0,
+    "bytes": 243302400,
+    "sha256": "a032d4482b34011da66dc74f3afe5183ae2febfc529b3b2c04b36887f706092d"
+   },
+   {
+    "name": "n1",
+    "at": 243302400,
+    "bytes": 246906880,
+    "sha256": "cc27c8f6d05636e1deadda688a2cd88d24da1800296b28e38512cb996527d596"
+   },
+   {
+    "name": "n2",
+    "at": 490209280,
+    "bytes": 245104640,
+    "sha256": "98d6ece0fcfdc787343661362df212f424412fc99744dcf414967b2a2f8e8ff6"
+   },
+   {
+    "name": "n3",
+    "at": 735313920,
+    "bytes": 243302400,
+    "sha256": "fc570b4935be3017738ae4a32f643dc3fb72634726225f4fbbc983bbdb57ca2d"
+   },
+   {
+    "name": "n4",
+    "at": 978616320,
+    "bytes": 146612224,
+    "sha256": "64c51147f6d825a937a5cf9d27412c4fe7b50bfeee63a3d18ee9fb65003e85fa"
+   }
+  ]
+ }
+}

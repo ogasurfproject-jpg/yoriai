@@ -30,4 +30,6 @@ if (existsSync(join(ROOT, folder, 'results.json'))) {
 }
 // the same answers from the command line (npx yoriai replay): what it fetches is pinned, and the four signed records check
 for (const a of [['pins', '--check'], ...JSON.parse(readFileSync(join(ROOT, 'portable/signed_answers.json'), 'utf8')).runs.flatMap((r) => r.models.map((m) => [m.name, '--check']))]) execFileSync(process.execPath, [join(ROOT, 'portable/repeat.mjs'), ...a], { stdio: 'inherit' })
+// the pieces of a signed answer (pieces/README.md)
+execFileSync(process.execPath, [join(ROOT, 'pieces/test.mjs')], { stdio: 'inherit' })
 console.log('REPLAY_PAGE_OK')

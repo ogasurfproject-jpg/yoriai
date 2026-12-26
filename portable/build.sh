@@ -2,6 +2,7 @@
 # The WebAssembly modules of the portable judge, from source, byte for byte (linux-64).
 #
 #   portable/build.sh [st32] [mt32] [mt64]      default: all three. They land in /tmp/yoriai-portable/modules
+#   portable/build.sh piece trace trace64       the modules of ../pieces, the same way
 #
 # Compiler and tools are the files of toolchain.lock, each checked against its SHA-256; llama.cpp is one commit, checked by
 # git's object id. Two things are held still that a build does not usually hold still. clang 21 orders some exception
@@ -50,22 +51,26 @@ for K in "${KINDS[@]}"; do
   C="-O3 -msimd128 -fwasm-exceptions -ffp-contract=off -ffile-prefix-map=$W=/yoriai-portable"
   L="-O3 -fwasm-exceptions --no-entry -sMODULARIZE=1 -sEXPORT_ES6=1 -sENVIRONMENT=node,web,worker -sALLOW_MEMORY_GROWTH=1 -sSTACK_SIZE=5MB"
   L="$L -sFORCE_FILESYSTEM=1 -lnodefs.js -lworkerfs.js -sEXPORTED_RUNTIME_METHODS=ccall,FS,UTF8ToString,stringToNewUTF8"
-  M64=OFF
+  M64=OFF; T=yoriai-judge; N=yoriai-judge-$K; SUMS=$HERE/modules.sha256
   case $K in
+    trace|trace64|piece) T=yoriai-${K%64}; N=yoriai-$K; SUMS=$HERE/../pieces/modules.sha256; cp "$HERE/../pieces/${K%64}.cpp" "$W/src/yoriai_${K%64}.cpp" ;;&
+    trace) L="${L%UTF8ToString*}UTF8ToString,HEAPU8 -sMAXIMUM_MEMORY=4GB" ;;
+    trace64) C="$C -sMEMORY64=1 -include $W/src/int64.h"; M64=ON; L="${L%UTF8ToString*}UTF8ToString,HEAPU8 -sMAXIMUM_MEMORY=16GB -sMEMORY64=1" ;;
+    piece) L="${L%% -sFORCE_FILESYSTEM*} -sEXPORTED_RUNTIME_METHODS=UTF8ToString,HEAPU8,HEAP32 -sEXPORTED_FUNCTIONS=_malloc,_free -sMAXIMUM_MEMORY=4GB" ;;
     st32) L="$L -sMAXIMUM_MEMORY=4GB" ;;
     mt32) C="$C -pthread"; L="$L -pthread -sPTHREAD_POOL_SIZE=Module.threads -sMAXIMUM_MEMORY=4GB" ;;
     mt64) C="$C -pthread -sMEMORY64=1 -include $W/src/int64.h"; M64=ON
           L="$L -pthread -sPTHREAD_POOL_SIZE=Module.threads -sMAXIMUM_MEMORY=16GB -sMEMORY64=1" ;;
-    *) echo "st32, mt32 or mt64"; exit 2 ;;
+    *) echo "st32, mt32, mt64, piece, trace or trace64"; exit 2 ;;
   esac
   B=$W/build-$K; rm -rf "$B"
   emcmake cmake -S "$W/src" -B "$B" -G "Unix Makefiles" -DLLAMA_CPP="$W/llama.cpp" -DCMAKE_BUILD_TYPE=Release -DEMSCRIPTEN_SYSTEM_PROCESSOR=wasm \
     -DLLAMA_WASM_MEM64=$M64 -DLLAMA_BUILD_COMMON=ON -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TOOLS=OFF \
     -DLLAMA_BUILD_SERVER=OFF -DLLAMA_BUILD_HTML=OFF -DLLAMA_OPENSSL=OFF -DGGML_OPENMP=OFF -DGGML_LLAMAFILE=OFF -DBUILD_SHARED_LIBS=OFF \
     -DCMAKE_C_FLAGS="$C" -DCMAKE_CXX_FLAGS="$C" -DCMAKE_EXE_LINKER_FLAGS="$L" > "$W/build-$K.log" 2>&1 || { tail -20 "$W/build-$K.log"; exit 1; }
-  cmake --build "$B" --target yoriai-judge -j"$(nproc)" >> "$W/build-$K.log" 2>&1 || { grep -n "error" "$W/build-$K.log" | head; tail -5 "$W/build-$K.log"; exit 1; }
-  for x in mjs wasm; do cp "$B/yoriai-judge.$x" "$W/modules/yoriai-judge-$K.$x"; done
-  sed -i "s/yoriai-judge\.wasm/yoriai-judge-$K.wasm/g; s/yoriai-judge\.mjs/yoriai-judge-$K.mjs/g" "$W/modules/yoriai-judge-$K.mjs"
+  cmake --build "$B" --target "$T" -j"$(nproc)" >> "$W/build-$K.log" 2>&1 || { grep -n "error" "$W/build-$K.log" | head; tail -5 "$W/build-$K.log"; exit 1; }
+  for x in mjs wasm; do cp "$B/$T.$x" "$W/modules/$N.$x"; done
+  sed -i "s/$T\.wasm/$N.wasm/g; s/$T\.mjs/$N.mjs/g" "$W/modules/$N.mjs"
   rm -rf "$B"
-  if (cd "$W/modules" && grep "yoriai-judge-$K\." "$HERE/modules.sha256" | sha256sum -c -); then echo "MODULE_SAME $K"; else (cd "$W/modules" && sha256sum yoriai-judge-$K.*); echo "MODULE_DIFFERS $K"; fi
+  if (cd "$W/modules" && grep "$N\." "$SUMS" | sha256sum -c -); then echo "MODULE_SAME $K"; else (cd "$W/modules" && sha256sum $N.*); echo "MODULE_DIFFERS $K"; fi
 done

@@ -91,6 +91,7 @@ pre.cmd{font-family:var(--mono);font-size:13.5px;line-height:1.6;white-space:pre
 </div>
 <button class="btn" id="go" type="button"></button>
 <p class="small" id="cost"></p>
+<p class="small"><a href="https://pieces.yoriai-ai.com" data-t="phone"></a></p>
 <ol class="steps" id="steps"></ol>
 <div class="end" id="end" hidden aria-live="polite"><h2 id="verdict"></h2><p id="why"></p>
  <div class="hash" id="h1h"></div><div class="hash" id="h2h"></div>
@@ -111,6 +112,7 @@ const T = {
   idle: 'Nothing yet. Press the button.', go: 'Ask it here', busy: 'Working', more: 'Ask this one too',
   gb: (n) => (n / 1e9).toFixed(1) + ' GB',
   cost: (s) => `The first time, this fetches the model's file, ${s}, from its maker's page on Hugging Face, and it needs about 4 GB of free memory. Use a computer, not a phone. Your question and answer never leave this page.`,
+  phone: 'On a phone? Check one small piece of a signed answer instead.',
   have: 'The model\'s file is already in this browser. It is hashed again before use.',
   when: (b, s) => `Signed after Bitcoin block ${b}.` + (s ? ` It took the machine ${s} seconds.` : ''),
   st: { sign: 'Signature', file: 'Model', engine: 'Engine', bytes: 'Question', answer: 'Answer' },
@@ -133,6 +135,7 @@ const T = {
   idle: 'まだありません。下のボタンを押してください。', go: 'ここで聞く', busy: '動いています', more: 'この問いも聞く',
   gb: (n) => (n / 1e9).toFixed(1) + ' GB',
   cost: (s) => `初めの 1 回だけ、AI のファイル(${s})を作り手の Hugging Face のページから取ります。空きメモリが 4 GB ほど要ります。スマートフォンではなく、パソコンで開いてください。問いも答えも、このページの外には出ません。`,
+  phone: 'スマートフォンの方は、署名された答えの小さなかけらを 1 つ、確かめられます。',
   have: 'AI のファイルは、もうこのブラウザーにあります。使う前に、もう一度確かめます。',
   when: (b, s) => `Bitcoin のブロック ${b} の後に署名。` + (s ? `機械では ${s} 秒かかりました。` : ''),
   st: { sign: '署名', file: 'AI', engine: '計算の道具', bytes: '問い', answer: '答え' },

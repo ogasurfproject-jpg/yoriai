@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<!-- The page speaks two languages itself: a browser that translates it changes what is shown as signed. -->
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="A signed answer of an open AI model, cut into pieces small enough for a phone. Take one, do it again, and compare every bit.">
+<link rel="icon" href="data:,">
+<title>Check one piece of an AI's answer. YORIAI</title>
+<style>
+*{margin:0;box-sizing:border-box}
+:root{--ink:#161512;--mute:#6b665d;--line:#d9d5cc;--red:#d02a18;--pale:#e6e2d9;--some:#a39d91;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Roboto Mono",monospace}
+html{background:#fff;color:var(--ink);font:18px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
+body{max-width:1080px;margin:0 auto;padding:28px 24px 96px}
+[lang=ja] body{line-height:1.75}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;border-radius:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+a{color:inherit;text-underline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:15px;padding-bottom:14px;border-bottom:1px solid var(--ink)}
+.top b{font-weight:650}
+.link{text-decoration:underline;text-underline-offset:3px;padding:8px 0}
+.link:disabled{color:var(--some);cursor:default}
+h1{font-size:clamp(44px,9.4vw,104px);line-height:.98;letter-spacing:-.045em;font-weight:750;margin:clamp(36px,7vw,76px) 0 26px;text-wrap:balance}
+[lang=ja] h1,[lang=ja] h2,[lang=ja] .say{word-break:keep-all;text-wrap:wrap}
+[lang=ja] h1{font-size:clamp(38px,8vw,84px);line-height:1.16;letter-spacing:-.02em}
+h2{font-size:clamp(27px,4.2vw,42px);line-height:1.12;letter-spacing:-.028em;font-weight:700;margin:84px 0 16px;text-wrap:balance}
+[lang=ja] h2{line-height:1.35;letter-spacing:-.01em}
+p{max-width:41em;margin:0 0 16px}
+.lede{font-size:clamp(19px,2.3vw,23px);line-height:1.5;color:#35322c}
+[lang=ja] .lede{line-height:1.7}
+.small{font-size:16px;color:var(--mute)}
+.map{border-top:3px solid var(--ink);margin-top:38px;padding-top:16px}
+.map canvas{display:block;width:100%;touch-action:manipulation;cursor:crosshair}
+.key{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px;color:var(--mute);margin:12px 0 0;padding:0}
+.key li{list-style:none}.key i{display:inline-block;width:10px;height:10px;margin-right:7px}
+#mapp{margin:14px 0 0}
+.count{font-size:clamp(19px,2.4vw,24px);line-height:1.4;font-weight:650;letter-spacing:-.01em;margin:14px 0 0;font-variant-numeric:tabular-nums}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;margin:24px 0 10px}
+.btn{background:var(--ink);color:#fff;font-weight:650;padding:15px 26px;font-size:19px}
+.btn:hover{background:#000}.btn:disabled{background:#8d877c;cursor:default}
+html{scroll-padding-top:14px}
+.now{border-top:3px solid var(--ink);margin-top:36px;padding-top:18px}
+.now.bad{border-color:var(--red)}
+.now h2{margin:0 0 6px;font-size:clamp(24px,3.6vw,36px)}
+.words{font-size:18px;color:var(--mute);overflow-wrap:anywhere;max-width:46em}
+.facts{padding:0;margin:20px 0 0;border-top:1px solid var(--line)}
+.facts li{list-style:none;display:grid;grid-template-columns:9em 1fr;gap:4px 18px;padding:11px 0;border-bottom:1px solid var(--line);font-size:17px}
+.facts li>span:first-child{color:var(--mute)}
+.facts code{font-family:var(--mono);font-size:clamp(11px,1.62vw,15px);line-height:1.6;overflow-wrap:anywhere;display:block}
+.facts code i{font-style:normal;background:var(--red);color:#fff}
+.say{font-size:clamp(34px,6.4vw,68px);line-height:1.04;letter-spacing:-.04em;font-weight:700;margin:30px 0 14px}
+[lang=ja] .say{line-height:1.25;letter-spacing:-.02em;font-size:clamp(30px,5.4vw,56px)}
+.bad .say{color:var(--red)}
+.log{padding:0;margin:14px 0 0;font-size:16px;font-variant-numeric:tabular-nums}
+.log li{list-style:none;padding:7px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:6em 1fr auto;gap:2px 16px}
+.log li>span:first-child{color:var(--mute)}.log b{font-weight:650}.log b.no{color:var(--red)}
+.q{display:grid;grid-template-columns:1.4fr 1fr;border-top:1px solid var(--ink);margin-top:20px}
+.q>div{padding:16px 28px 0 0;min-width:0}.q>div+div{border-left:1px solid var(--line);padding-left:28px;padding-right:0}
+.q h3{font-size:16px;font-weight:650;margin:0 0 10px}
+.q pre{font:inherit;font-size:17px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.q .said{font-family:var(--mono);font-size:15px;line-height:1.65}
+ul.trust{padding:0;columns:2;column-gap:44px}
+.trust li{list-style:none;padding:13px 0;border-top:1px solid var(--line);font-size:17px;break-inside:avoid}
+pre.cmd{font-family:var(--mono);font-size:13.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid var(--ink);padding:4px 0 4px 16px;margin:14px 0 20px}
+.foot{max-width:none;margin-top:84px;border-top:1px solid var(--ink);padding-top:16px;font-size:16px;color:var(--mute)}
+[hidden]{display:none!important}
+@media(max-width:700px){
+ html{font-size:17px}body{padding:18px 18px 72px}h2{margin-top:64px}
+ .facts li{grid-template-columns:1fr}.log li{grid-template-columns:1fr auto}.log li>span:first-child{grid-column:1/-1}
+ .q{grid-template-columns:1fr}.q>div{padding-right:0}.q>div+div{border-left:0;border-top:1px solid var(--line);padding-left:0;margin-top:18px}
+ ul.trust{columns:1}.btn{width:100%;text-align:center}
+}
+</style>
+</head>
+<body>
+<div class="top"><span><b>YORIAI</b></span><button class="link" id="lang" type="button"></button></div>
+<main>
+<h1 data-t="h1"></h1>
+<p class="lede" id="lede"></p>
+
+<section class="map" aria-labelledby="count">
+ <canvas id="map" role="img"></canvas>
+ <ul class="key"><li><i style="background:var(--pale)"></i><span data-t="k0"></span></li><li><i style="background:var(--some)"></i><span data-t="k1"></span></li><li><i style="background:var(--ink)"></i><span data-t="k2"></span></li><li id="oddkey" hidden><i style="background:var(--red)"></i><span data-t="k3"></span></li></ul>
+ <p class="small" id="mapp" data-t="map"></p>
+ <p class="count" id="count"></p>
+ <div class="act"><button class="btn" id="go" type="button" disabled></button><button class="link" id="on" type="button" disabled></button></div>
+ <p class="small" id="cost"></p>
+</section>
+
+<section class="now" id="now" hidden aria-live="polite">
+ <h2 id="what"></h2><p class="words" id="words" lang="en"></p>
+ <ol class="facts" id="facts"></ol>
+ <p class="say" id="say"></p><p id="why"></p>
+ <p><button class="link" id="flip" type="button" hidden data-t="flip"></button> <span class="small" id="flipped" role="status"></span></p>
+</section>
+<ol class="log" id="log"></ol>
+
+<section><h2 data-t="ans"></h2><div class="q"><div><h3 data-t="asked"></h3><pre id="question" lang="en"></pre></div><div><h3 data-t="signed"></h3><pre class="said" id="signed" lang="en"></pre></div></div></section>
+<section><h2 data-t="why1"></h2><p data-t="why2"></p><p id="why3"></p><p data-t="why4"></p></section>
+<section><h2 data-t="tie"></h2><p data-t="tiep"></p><p><button class="link" id="end" type="button" data-t="tieb"></button></p><p id="ended" role="status"></p></section>
+<section><h2 data-t="trust"></h2><ul class="trust" id="trust"></ul></section>
+<section><h2 data-t="page"></h2><p data-t="pagep"></p><pre class="cmd" id="cmd"></pre></section>
+<p class="foot"><a href="https://github.com/ogasurfproject-jpg/yoriai/tree/main/pieces" data-t="src"></a></p>
+</main>
+<script type="module">
+import { layout, piece } from './pieces.mjs'
+const $ = (i) => document.getElementById(i)
+const T = {
+ en: { langb: '日本語', h1: "Check one piece of an AI's answer.",
+  lede: (x, n) => `An open AI model answered a question inside a locked machine, and the machine signed what it said. On the way to that answer it did about ${x} multiplications. Here they are cut into ${n} pieces. Your phone can take one, do it again, and compare the result to the last bit.`,
+  big: (n) => (n < 1e12 ? Math.round(n / 1e10) * 10 + ' billion' : (n / 1e12).toFixed(1) + ' trillion'), num: (n) => n.toLocaleString('en-US'), mb: (n) => (n / 1e6).toFixed(1) + ' MB',
+  k0: 'nobody yet', k1: 'reported by others', k2: 'yours', k3: 'somebody says it does not come out',
+  count: (a, b, c) => `${a} of ${b} pieces checked${c ? `, ${c} of them by you` : ''}`, load: 'Loading the list of pieces',
+  map: 'Every square is a piece, in the order the model worked: the question goes in at the top left, the answer comes out at the bottom right. Tap one to choose it.',
+  go: 'Check a piece', more: 'Check another', busy: 'Working', on: 'Keep going', off: 'Stop',
+  cost: 'A piece takes 2 to 4 MB to fetch. The first one takes about 2 MB more, for the signed record and the list of steps. The model\'s numbers come straight from its maker\'s page on Hugging Face.',
+  layer: (a, b) => `Layer ${a} of ${b}. `, kind: { embd: 'Turning words into numbers.', Q: 'What each word is looking for.', K: 'What each word can be found by.', V: 'What each word hands on.', kqv: 'Which words look at which.', ffn_inp: 'Adding up what was gathered.', ffn_swiglu: 'The wide step, going out.', l_out: 'The wide step, coming back.', result: (a, b) => `Scoring words ${a} to ${b} of the vocabulary as the next one.` },
+  words: 'The piece covers these words: ', f: { sign: 'Signed record', get: 'Fetched', work: 'Done again', here: 'Here', rec: 'Recorded' },
+  signing: 'Checking the signature', signok: (n, b) => `It checks out, ${n} checks passed. Signed after Bitcoin block ${b}. The words that went in and the words that came out are the ones used here.`, signbad: 'The signed record does not check out, or it speaks of another answer.',
+  getting: (n) => `${n} so far`, got: (n, s) => `${n} in ${s} s: the numbers this piece starts from, and its part of the model`, work: (n, s, k) => `${n} multiplications in ${s} s, ${k} results`,
+  same: 'The same, to the last bit.', samep: 'Your device started from the same numbers and the same part of the model, and every bit of every result is the recorded one.',
+  diff: 'This piece does not come out.', diffp: 'Either the recorded calculation is wrong here, or this device calculates wrongly. Anybody can settle it by checking this one piece: send them the address of this page, which now points at it.',
+  flips: 'One bit, and it no longer matches.', flip: 'Turn over one bit and do it again', flipping: 'Doing it again', flipp: (b, c, o) => `One of the ${b} bits that went in was turned over. ${c} of the ${o} results came out different, and the fingerprint is another one. A false number in the record shows up the same way.`,
+  no: (id) => `Piece ${id}`, yes: 'same', nope: 'different', err: 'It stopped: ',
+  ans: 'The answer in question', asked: 'Asked: does the response follow the rule?', signed: 'What the locked machine signed',
+  why1: 'Why a piece can be enough', why2: 'If somebody had changed the calculation, at least one piece would no longer come out. Whoever draws that piece sees it, and can show it to everybody else: it takes a second to check, and nobody has to believe anybody. The pieces were fixed before you came, and your device draws them itself.',
+  why3: (n) => `One phone sees little of it. Ten pieces are ${(1000 / n).toFixed(2)}% of the whole, so ten pieces find a large change and miss a small one. That is why the map is shared. When it is full, people who do not know each other have done the whole answer again.`, why4: 'Half of the pieces your device draws are ones that nobody has reported yet.',
+  tie: 'What ties the pieces to the signature', tiep: 'The signed record names the words that went in, the words that came out, and one fingerprint of the last numbers, the ones the words were chosen from. The first two are compared before your first piece. The third takes 20 MB.', tieb: 'Compare the last numbers too',
+  tieing: 'Fetching the last numbers', tieok: (a, b, c) => `The fingerprint of the last numbers is the signed one. For ${a} of the ${b} words, the one that was written had the highest score of all.` + (c ? ` For the other ${c} the form of the answer ruled the highest one out.` : ''), tiebad: 'The last numbers do not have the signed fingerprint.',
+  trust: 'What you still have to trust', trustl: ['Us, for the list of steps. Whoever has the model\'s file can write the list again and compare one fingerprint. The commands are below.', 'The map, only as a count of what arrived. A report is a claim, not a proof. The pieces you did yourself are the ones you do not have to believe.', 'Google, whose signed token says which program ran in the locked machine. No evidence signed by Intel came with this run.', 'Your browser, to do the arithmetic as its specification says.', 'Nobody, for whether the answer is right. A wrong answer is calculated just as exactly.'],
+  page: 'Do not trust this page either', pagep: 'A page can lie about itself. On a computer with Node.js, these lines write the list of pieces again from the model\'s file, and then do all of them:', src: 'The code and the record' },
+ ja: { langb: 'English', h1: 'AI の答えを、|ひとかけら|確かめる。',
+  lede: (x, n) => `公開の AI が、クラウドの中の鍵のかかった機械で問いに答え、その機械が答えに署名しました。その答えまでに、AI は掛け算を約 ${x}回しています。ここでは、それを ${n} 個のかけらに切ってあります。1 つ受け取って、お手元のスマートフォンでやり直し、最後の 1 bit まで合うかを確かめられます。`,
+  big: (n) => (n < 1e12 ? (Math.round(n / 1e10) * 100).toLocaleString('ja-JP') + ' 億' : (n / 1e12).toFixed(1) + ' 兆'), num: (n) => n.toLocaleString('ja-JP'), mb: (n) => (n / 1e6).toFixed(1) + ' MB',
+  k0: 'まだ誰も', k1: 'ほかの人から報告あり', k2: 'あなた', k3: '合わないという報告あり',
+  count: (a, b, c) => `${b} 個のうち ${a} 個が確かめ済み` + (c ? `。そのうち ${c} 個があなた` : ''), load: 'かけらの一覧を読んでいます',
+  map: '四角の 1 つが、かけら 1 つです。AI が計算した順に並んでいて、左上から問いが入り、右下で答えが出ます。触ると、そのかけらを選べます。',
+  go: 'かけらを 1 つ確かめる', more: 'もう 1 つ確かめる', busy: '動いています', on: '続けて確かめる', off: '止める',
+  cost: 'かけら 1 つの通信は 2〜4 MB です。初めの 1 回だけ、署名の記録と計算の手順の分が 2 MB ほど増えます。AI の中身の数は、作り手の Hugging Face のページから直接取ります。',
+  layer: (a, b) => `${b} 層のうちの ${a} 層目。`, kind: { embd: '言葉を数に換える所。', Q: 'それぞれの言葉が、何を探しているか。', K: 'それぞれの言葉が、何で見つかるか。', V: 'それぞれの言葉が、何を渡すか。', kqv: 'どの言葉が、どの言葉を見るか。', ffn_inp: '集めた物を足し合わせる所。', ffn_swiglu: '幅の広い計算の、行き。', l_out: '幅の広い計算の、帰り。', result: (a, b) => `次に来る言葉の候補、${a} 番から ${b} 番に点数を付ける所。` },
+  words: 'このかけらが受け持つ言葉: ', f: { sign: '署名の記録', get: '取った物', work: 'やり直し', here: 'ここ', rec: '記録' },
+  signing: '署名を確かめています', signok: (n, b) => `正しい記録です(${n} 項目に合格)。Bitcoin のブロック ${b} の後に署名。入った言葉も出た言葉も、ここで使う物と同じです。`, signbad: '署名の記録の確かめに落ちたか、別の答えの記録です。',
+  getting: (n) => `ここまで ${n}`, got: (n, s) => `${n}、${s} 秒。このかけらの出発点の数と、AI の中身のうちの受け持ち分`, work: (n, s, k) => `掛け算 ${n} 回、${s} 秒。出た数は ${k} 個`,
+  same: '最後の|1 bit まで|同じです。', samep: 'お手元の機械は、同じ数と AI の同じ部分から出発して、出た数の全部が、1 bit も違わず記録と同じでした。',
+  diff: 'この|かけらは|合いません。', diffp: '記録の計算がここで間違っているか、この機械が計算を間違えたか、どちらかです。このかけら 1 つを確かめれば、誰でも決着をつけられます。このページの住所は、今このかけらを指しています。ほかの人に送ってください。',
+  flips: '1 bit で、|合わなく|なりました。', flip: '1 bit だけひっくり返して、もう一度', flipping: 'もう一度計算しています', flipp: (b, c, o) => `入る側の ${b} bit のうち、1 bit だけひっくり返しました。出た数は ${o} 個のうち ${c} 個が変わり、指紋は別の物になりました。記録に嘘の数が混じっていれば、同じように現れます。`,
+  no: (id) => `かけら ${id}`, yes: '同じ', nope: '違う', err: '止まりました: ',
+  ans: '確かめている|答え', asked: '問い: 応答は、決まりを守っているか', signed: '鍵のかかった機械が署名した答え',
+  why1: 'かけら 1 つで|足りる|わけ', why2: '誰かが計算をいじっていれば、少なくとも 1 つのかけらが合わなくなります。そのかけらを引いた人には、それが見えます。ほかの人に見せる事もできます。確かめるのは一瞬なので、誰の言葉も信じなくて済みます。かけらはあなたが来る前に決まっていて、どれを引くかはお手元の機械が決めます。',
+  why3: (n) => `1 台で見えるのは、わずかです。10 個でも全体の ${(1000 / n).toFixed(2)}% なので、大きな改ざんは見つかりますが、小さな物は見逃します。だから地図をみんなで使います。地図が埋まった時、互いに知らない人たちが、答えの全部をやり直した事になります。`, why4: 'お手元の機械が引くかけらの半分は、まだ誰からも報告のない物です。',
+  tie: 'かけらと署名を|つなぐ物', tiep: '署名の記録には、入った言葉、出た言葉、そして最後の数(言葉を選ぶ元になった点数)全部の指紋が 1 つ書いてあります。初めの 2 つは、最初のかけらの前に照らします。3 つ目には 20 MB の通信が要ります。', tieb: '最後の数も照らす',
+  tieing: '最後の数を取っています', tieok: (a, b, c) => `最後の数の指紋は、署名された物と同じです。${b} 個の言葉のうち ${a} 個は、点数が一番高い候補でした。` + (c ? `残りの ${c} 個は、答えの形の決まりが一番高い候補を外しています。` : ''), tiebad: '最後の数の指紋が、署名された物と違います。',
+  trust: 'まだ信じて|もらうしか|ない事', trustl: ['計算の手順の一覧は、私たちが作った物です。AI のファイルがあれば誰でも一覧を作り直し、指紋 1 つで比べられます。命令は下にあります。', '地図は、届いた報告を数えた物です。報告は言い分で、証明ではありません。信じなくて済むのは、あなたが自分でやった分です。', 'Google。どのプログラムが鍵のかかった機械で動いたかは、Google の署名つきの札が言っています。この回には、Intel が署名した証拠は付いていません。', 'あなたのブラウザー。決まりどおりに計算する事。', '答えが正しいかどうかは、だれも保証しません。間違った答えも、同じように正確に計算されます。'],
+  page: 'このページも|信じないで|ください', pagep: 'ページは自分の事で嘘をつけます。Node.js の入ったパソコンなら、次の命令で、AI のファイルからかけらの一覧を作り直し、全部のかけらをやり直せます。', src: 'コードと記録' }
+}
+let L = new URLSearchParams(location.search).get('lang') || (/^ja/.test(navigator.language || '') ? 'ja' : 'en'); if (!T[L]) L = 'en'
+const t = () => T[L], esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), soft = (s) => esc(s).replace(/\|/g, '<wbr>')
+const S = { a: null, plan: null, words: null, count: null, mine: new Set(), odd: new Set(), pick: null, run: false, on: false, sign: null, err: null, cur: null, log: [], flip: null, end: null, bytes: 0 }
+
+const w = new Worker('./work.mjs', { type: 'module' }), waiting = new Map(); let seq = 0
+w.onmessage = ({ data }) => { if (data.ev === 'bytes') { S.bytes += data.n; if (S.run) facts(); return } const x = waiting.get(data.id); waiting.delete(data.id); data.error ? x[1](new Error(data.error)) : x[0](data.value) }
+w.onerror = (e) => { for (const x of waiting.values()) x[1](new Error(e.message || 'the worker did not start')) }
+const ask = (cmd, arg) => new Promise((ok, no) => { const id = ++seq; waiting.set(id, [ok, no]); w.postMessage({ id, cmd, arg }) })
+
+// ---- the map ----
+const G = { cols: 1, cell: 3 }
+function draw () {
+  if (!S.plan) return
+  const c = $('map'), W = c.clientWidth, N = S.plan.leaves, d = Math.min(3, devicePixelRatio || 1); let cell = Math.max(3, Math.floor(Math.sqrt(W * Math.min(460, W * 0.95) / N) * d) / d)
+  const cols = Math.floor(W / cell); cell = W / cols; const rows = Math.ceil(N / cols); Object.assign(G, { cols, cell, rows })
+  const H = Math.ceil(rows * cell); c.style.height = H + 'px'; c.width = Math.round(W * d); c.height = Math.round(H * d)
+  const g = c.getContext('2d'), z = cell * d, gap = Math.max(1, Math.round(z * 0.16)), css = getComputedStyle(document.documentElement), col = (n) => css.getPropertyValue(n).trim(), C = [col('--pale'), col('--some'), col('--ink'), col('--red')]
+  for (let i = 0; i < N; i++) {
+    const x = Math.round((i % cols) * z), y = Math.round(Math.floor(i / cols) * z), s = Math.round(((i % cols) + 1) * z) - x - gap
+    g.fillStyle = C[S.mine.has(i) ? 2 : S.odd.has(i) ? 3 : S.count?.[i] ? 1 : 0]; g.fillRect(x, y, s, s)
+  }
+  const m = S.run ? S.cur?.id : S.pick; if (m != null) { g.strokeStyle = C[3]; g.lineWidth = 2 * d; g.strokeRect((m % cols) * z - gap - d, Math.floor(m / cols) * z - gap - d, z + gap + d, z + gap + d) }
+  c.setAttribute('aria-label', t().map)
+}
+$('map').onclick = (e) => { if (S.run || !S.plan) return; const r = $('map').getBoundingClientRect(), i = Math.floor((e.clientY - r.top) / G.cell) * G.cols + Math.floor((e.clientX - r.left) / G.cell); if (i < S.plan.leaves) { S.pick = i; S.cur = { id: i }; S.flip = null; paint() } }
+addEventListener('resize', draw)
+
+// ---- in words ----
+function name (p) {
+  const n = p.t.name, l = /-(\d+)$/.exec(n) ?? /_l(\d+)$/.exec(n), k = t().kind, layers = S.plan.tables.filter((x) => /^l_out/.test(x.name)).length, at = l ? t().layer(+l[1] + 1, layers) : ''
+  if (n === 'embd') return k.embd
+  if (/^result/.test(n)) return k.result(t().num(p.cols[0] + 1), t().num(p.cols[1]))
+  return at + (/^Q/.test(n) ? k.Q : /^cache_k/.test(n) ? k.K : /^cache_v/.test(n) ? k.V : /^kqv/.test(n) ? k.kqv : /^ffn_inp/.test(n) ? k.ffn_inp : /^ffn_/.test(n) ? k.ffn_swiglu : k.l_out)
+}
+function covers (p) {
+  if (!S.words) return ''
+  const [a, b] = p.t.rows === 'token' ? p.rows : p.rows.map((x) => x + S.plan.positions - S.plan.answers), s = S.words.slice(a, b).join('').replace(/\s+/g, ' ').trim()
+  return s
+}
+function facts () {
+  const c = S.cur, f = t().f, r = c.r, out = []; if (!S.run && !r) { $('facts').innerHTML = ''; return }
+  if (S.sign || S.signing) out.push([f.sign, S.sign ? esc(S.sign.ok ? t().signok(S.sign.checks, t().num(S.sign.block)) : t().signbad) : esc(t().signing)])
+  if (!S.signing) out.push([f.get, esc(r ? t().got(t().mb(r.fetched), r.wait.toFixed(1)) : t().getting(t().mb(S.bytes - (c.from ?? 0))))])
+  if (r) {
+    out.push([f.work, esc(t().work(t().num(r.times), r.seconds.toFixed(2), t().num(r.numbers)))])
+    const mark = (a, b) => [...a].map((x, i) => (x === b[i] ? x : `<i>${x}</i>`)).join('')
+    out.push([f.here, `<code>${mark(S.flip?.got ?? r.got, r.want)}</code>`], [f.rec, `<code>${esc(r.want)}</code>`])
+  }
+  $('facts').innerHTML = out.map(([a, b]) => `<li><span>${esc(a)}</span><span>${b}</span></li>`).join('')
+}
+function paint () {
+  document.documentElement.lang = L; document.title = t().h1.replace(/\|/g, '') + ' YORIAI'; $('lang').textContent = t().langb
+  document.querySelectorAll('[data-t]').forEach((e) => { e.innerHTML = soft(t()[e.dataset.t]) }); $('trust').innerHTML = t().trustl.map((x) => `<li>${esc(x)}</li>`).join('')
+  const ready = !!S.plan, n = ready ? S.plan.leaves : 0
+  if (S.a) {
+    $('lede').textContent = t().lede(t().big(S.a.multiplications), t().num(n)); $('why3').textContent = t().why3(n)
+    const done = S.count ? S.count.reduce((x, c, i) => x + (c || S.mine.has(i) ? 1 : 0), 0) : S.mine.size; $('count').textContent = t().count(t().num(done), t().num(n), S.mine.size ? t().num(S.mine.size) : '')
+    $('cmd').textContent = `git clone https://github.com/ogasurfproject-jpg/yoriai && cd yoriai\ncurl -L -o model.gguf ${S.a.model.url}\nnode pieces/trace.mjs model.gguf ${S.a.answer.bundle} ${S.a.answer.seq} out\nshasum -a 256 out/leaves.bin     # ${S.a.leaves_sha256}\nnode pieces/check.mjs model.gguf out`
+    $('signed').textContent = S.plan.response.content; $('question').textContent = S.question ?? ''
+  } else $('count').textContent = S.err ? t().err + S.err : t().load
+  $('oddkey').hidden = !S.odd.size
+  $('go').textContent = S.run ? t().busy : S.log.length ? t().more : t().go; $('go').disabled = !ready || S.run; $('on').textContent = S.on ? t().off : t().on; $('on').disabled = !ready || (S.run && !S.on); $('end').disabled = !ready || S.run
+  $('cost').textContent = t().cost
+  const c = S.cur; $('now').hidden = !c
+  if (c && ready) {
+    const p = c.p ??= piece(S.plan, c.id), s = covers(p), r = c.r
+    const turned = S.flip && S.flip !== true; $('now').className = 'now' + (r && (!r.same || turned) ? ' bad' : ''); $('what').textContent = name(p); $('words').textContent = s ? t().words + s : ''; $('words').hidden = !s; facts()
+    $('say').innerHTML = r ? soft(turned ? t().flips : r.same ? t().same : t().diff) : ''; $('say').hidden = !r; $('why').textContent = S.err ? t().err + S.err : r ? (turned ? t().flipp(t().num(S.flip.bits), t().num(S.flip.changed), t().num(S.flip.of)) : r.same ? t().samep : t().diffp) : ''
+    $('flip').hidden = !r || !r.same || S.run; $('flipped').textContent = S.flip === true ? t().flipping : ''
+  }
+  $('log').innerHTML = S.log.slice(0, 12).map((x) => `<li><span>${esc(t().no(t().num(x.id)))}</span><span>${esc(name(x.p))}</span><b class="${x.r.same ? '' : 'no'}">${esc(x.r.same ? t().yes : t().nope)}</b></li>`).join(''); $('log').hidden = S.log.length < 2
+  $('ended').textContent = S.end === true ? t().tieing : S.end?.err ? t().err + S.end.err : S.end ? (S.end.same ? t().tieok(S.end.top, S.end.words, S.end.other.length) : t().tiebad) : ''
+  draw()
+}
+
+// ---- doing it ----
+const rnd = (n) => { const m = 2 ** 32 - (2 ** 32 % n); for (;;) { const x = crypto.getRandomValues(new Uint32Array(1))[0]; if (x < m) return x % n } }
+function next () {          // one that somebody says is wrong, one that nobody has reported, or any
+  const N = S.plan.leaves, odd = [...S.odd].filter((i) => !S.mine.has(i)); if (odd.length && rnd(2)) return odd[rnd(odd.length)]
+  const left = S.count && rnd(2) ? [...Array(N).keys()].filter((i) => !S.count[i] && !S.mine.has(i)) : []; return left.length ? left[rnd(left.length)] : rnd(N)
+}
+async function work (id) {
+  S.run = true; S.err = null; S.flip = null; S.pick = null; S.cur = { id, from: S.bytes }; S.signing = !S.sign; paint()
+  if (!S.on) $('now').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  try {
+    if (!S.sign) { const s = await ask('sign'); S.sign = s; S.signing = false; S.cur.from = S.bytes; paint(); if (!s.ok) throw new Error(t().signbad) }
+    const r = await ask('one', { id }); S.cur.r = r; S.log.unshift(S.cur); if (r.same) S.mine.add(id); history.replaceState(null, '', '#' + id); report(id, r.same)
+  } catch (e) { S.err = e.message; S.on = false; S.signing = false }
+  S.run = false; paint(); window.checked = { id, same: S.cur.r?.same ?? null, error: S.err, done: S.log.length, agent: navigator.userAgent, r: S.cur.r }
+}
+function report (id, same) { fetch('./done', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(same ? { ids: [id] } : { odd: [id] }) }).catch(() => {}) }
+async function tally () { try { const r = await fetch('./map'); if (!r.ok) return; const m = await r.json(); S.count = Uint8Array.from(atob(m.counts), (c) => c.charCodeAt(0)); S.odd = new Set(m.odd); paint() } catch {} }
+$('go').onclick = () => work(S.pick ?? next())
+$('on').onclick = async () => { S.on = !S.on; paint(); while (S.on && !S.err) { await work(S.pick ?? next()); if (S.cur.r && !S.cur.r.same) S.on = false; if (S.log.length % 20 === 0) await tally() } S.on = false; paint() }
+$('flip').onclick = async () => { S.flip = true; S.run = true; paint(); try { S.flip = await ask('flip') } catch (e) { S.flip = null; S.err = e.message } S.run = false; paint() }
+$('end').onclick = async () => { S.end = true; S.run = true; paint(); try { S.end = await ask('end') } catch (e) { S.end = { err: e.message } } S.run = false; paint() }
+$('lang').onclick = () => { L = L === 'en' ? 'ja' : 'en'; paint() }
+paint()
+try {
+  const o = await ask('open'); S.a = o.answer; S.plan = layout(o.plan)
+  const x = await fetch('./words.json').then((r) => (r.ok ? r.json() : null)).catch(() => null); if (x) { S.words = x.words; S.question = x.question }
+  const id = Number(decodeURIComponent(location.hash.slice(1))); if (location.hash.length > 1 && Number.isInteger(id) && id >= 0 && id < S.plan.leaves) { S.pick = id; S.cur = { id } }
+} catch (e) { S.err = e.message }
+paint(); tally(); window.ready = true
+</script>
+</body>
+</html>

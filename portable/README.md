@@ -39,6 +39,7 @@ Apple silicon ([`records/portable-judge-1/`](../records/portable-judge-1/)).
 | `judge.mjs` | runs a module in Node.js |
 | `replay.mjs`, `weights.mjs` | asks an enclave's questions again, with the same file and module, on whatever computer it is started on, and compares with the signed answers |
 | `repeat.mjs`, `signed_answers.json` | the same with one command and nothing to prepare: `npx yoriai replay` |
+| [`../pieces/`](../pieces/) | one signed answer cut into pieces that can be done again one at a time, with modules this folder's `build.sh` makes |
 | `serve.mjs` | a module behind the addresses of llama-server that the judge's enclave uses |
 | `cross.mjs`, `models.json` | asks small open models from four makers the published questions, and compares reports from different machines |
 
