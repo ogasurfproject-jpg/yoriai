@@ -235,6 +235,18 @@ On 2026-12-24 and 25 eight open-weights models from eight makers (Mistral AI, Al
 
 More makers gave more independent votes, and much of that independence is mistakes of their own. The open models are also far smaller, so this compares two councils, not open and closed models as such. One of them came close to the closed ones alone: Gemma 4 12B was right on 170 of the 179 questions.
 
+### Answers any computer can repeat
+
+Those 1,440 answers can be asked for again, but only with our program on a processor that can run it. On 2026-12-25 and 26 four small open-weights models (Ministral 3 3B, Granite 4.2 3B, Qwen3 4B and Gemma 4 E2B) answered the same 180 questions in the enclave with an engine built to give the same bits on any computer ([`portable/`](portable/), [`records/attested-judge-3/`](records/attested-judge-3/)). GitHub's machines then asked all 720 again under Linux, once on x86-64 (Intel or AMD) and once on ARM, and 48 of them under Windows too. All 1,488 replays gave the signed text, the signed tokens and the same bits in every number the words were chosen from.
+
+Your own computer can ask one again too. [replay.yoriai-ai.com](https://replay.yoriai-ai.com) does it inside the browser: pick a signed answer, press the button, and the page fetches the model from its maker, hashes it and compares ([`replay/README.md`](replay/README.md)). From the command line, with Node.js 24:
+
+```bash
+node portable/replay.mjs records/attested-judge-3/bundle_ministral-3-3b-q4_k_m.json model.gguf --every 60
+```
+
+This is about whether an answer is the model's, not whether it is right. As a council these four are weak: they held 1.626, 2.067 and 1.951 voters' worth of independent judgement, and their majority was right on 59%, 53% and 57% of the questions.
+
 Google still has to be trusted, for its token, and the publisher, for what went into the file. How the records are made: [`ATTESTED_JUDGE.md`](ATTESTED_JUDGE.md).
 
 ## Recompute Issue 1 yourself
@@ -364,6 +376,7 @@ Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evalua
 | `python/yoriai_attested_judge.py`, `js/attested_judge.js`, `python/yoriai_judge_replay.py` | check such a bundle, and replay it on your own machine |
 | `enclave/` | the programs that run in the enclave, and how their images are rebuilt byte for byte |
 | `portable/` | one judge call made to give the same words and the same bits on any computer: llama.cpp as WebAssembly, rebuilt byte for byte, and the test that tries to break that on machines with nothing in common |
+| `replay/` | a page that asks one of the signed answers again in the reader's own browser and compares every bit |
 | `offline/` | one page that holds the counted enclave run and its checker, and works with no network; how it is built |
 | `python/yoriai_verify.py` and its core | the verifier for signed council records |
 | `python/yoriai_index.py` | verify an index issue from its two files, or against the live site |
@@ -390,6 +403,8 @@ Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evalua
 | `records/enclave-fetch-h981144-20261223_133544/` | the third series, which counts: 8 bundles, each `WHOLE_RUN_VERIFIED`, and the votes |
 | `records/attested-judge-1/` | two open-weights judges on the 60 questions of grounding 60, each twice: 4 bundles, each `VERIFIED`, and the program that computes the numbers |
 | `records/attested-judge-2/` | a council of eight open-weights judges from eight makers on all 180 questions of the three sets: 8 bundles, each `VERIFIED`, the boots that are not counted, the replays on other machines, and the programs that compute the numbers |
+| `records/portable-judge-1/` | the portable judge on four kinds of machine: 48 pairs of question and model, the same bits everywhere |
+| `records/attested-judge-3/` | four small open-weights judges on all 180 questions, with the engine that any computer can repeat: 4 bundles, each `VERIFIED`, 1,488 replays on other machines, and the programs that compute the numbers |
 | `anchors/` | OpenTimestamps proofs (Bitcoin) of Issue 1's keys, definition and result, of Issue 2's questions, the people's ballot settings and commitments, and the sealed forecast of the people's answers, and of the ChaosNLI record's keys and results |
 
 The service that runs councils (choosing the models, putting the questions, collecting and signing the replies) is operated by Yakumo Co., Ltd. and is not part of this repository. Everything needed to check its output is.
@@ -417,6 +432,8 @@ ChaosNLI-MNLI の 60 組では、Kohli(2026)の聞き方にできるだけ合わ
 重みが公開されている AI なら、「どの AI が答えたか」も提供会社の言葉でなく記録で確かめられます(2026-12-24、[`records/attested-judge-1/`](records/attested-judge-1/))。Google の隔離された機械の中のプログラムが、公開元から AI のファイルを取り、SHA-256 を照らし、grounding 60 の 60 問に答えさせ、答えに 1 つずつ署名しました。Ministral 3 8B と Qwen3 8B に 2 回ずつ答えさせ、どちらの AI も、別の機械で 60 の答えが 1 字も違いませんでした。隔離された機械を使わず、GitHub の Intel と AMD の機械で同じプログラムに同じ問いを送り直しても、60 の答えは 1 字も違いません。同じ元から別の CPU 命令向けに組み直したプログラムでは、同じ文は 60 問中 42 問と 50 問で、票が変わったのは 1 つでした。人の多数と同じだったのは、59 問中 Ministral が 49 問、Qwen3 が 45 問です。残る信頼は、Google の札と、公開元が書くファイルの中身です。
 
 同じ形で、8 社の公開の AI だけの合議も組みました(2026-12-24 と 25、[`records/attested-judge-2/`](records/attested-judge-2/))。Mistral AI、Alibaba、Google、IBM、Microsoft、Ai2、上海 AI 研究所、TII の 8 体が、3 つの組の 180 問すべてに答えています。答え 1,440 個のどれも署名つきで、同じファイルを取れば、誰でも同じ問いを送り直して照らせます。独立した判断は、grounding、following、scope の順に 2.355、4.258、1.957 人分でした。4 社の閉じた 8 体は 1.092、1.112、1.272 人分です。ただし、多数決が正しかった割合は 76%、65%、67% で、閉じた 8 体の 97%、100%、98% よりずっと低く、増えた独立の多くは、それぞれ別の間違いです。作り手を増やせば票はばらけますが、それだけで良い合議にはなりません。公開の 8 体は閉じた 8 体よりずっと小さい AI なので、公開と非公開の優劣を比べた数でもありません。1 体だけなら、Gemma 4 12B は 179 問中 170 問に正解し、閉じた AI に近い所まで来ていました。
+
+どの計算機でも同じ答えを出し直せる形も作りました(2026-12-25 と 26、[`records/attested-judge-3/`](records/attested-judge-3/))。小さい公開の AI 4 体(Ministral 3 3B、Granite 4.2 3B、Qwen3 4B、Gemma 4 E2B)が、WebAssembly で作った道具([`portable/`](portable/))を使って、隔離された機械の中で 180 問に答え、答えに 1 つずつ署名しています。GitHub の機械が、720 の答えを Linux の x86-64(Intel か AMD)と ARM で 1 回ずつ、うち 48 は Windows でも出し直し、1,488 回とも、文も、言葉を選んだ元の数字も、最後の 1 bit まで同じでした。[replay.yoriai-ai.com](https://replay.yoriai-ai.com) を開けば、自分のパソコンのブラウザーでも出し直せます。ここで分かるのは、その答えが本当にその AI の答えかどうかで、正しいかどうかではありません。この 4 体の多数決が正しかった割合は 59%、53%、57% でした。
 
 自前の問い grounding 60(`datasets/grounding-60-en/`、CC BY 4.0)では、「答えは出典に支持されるか、支持されないか、矛盾するか」の 60 組について、問いと数え方を先に固定し、作り手の意図した答えを封じ、AI の回しと封を人の判定が始まる前に Bitcoin に刻んでから、4 社 8 体の AI(呼び出しはすべて証人つき)と Prolific の 50 人に答えさせました。1 回目で 8 体が持っていた独立した判断は 1.092 人分で、50 人から引いた人なら約 1.191 人分にあたります(8 人なら 2.296 人分)。人の多数の答えに対して、いちばん良い 1 体は 59 問中 0.983、8 体の多数決は 0.966(同票は誤りとして数えた値)でした。8 体の外し方は、問いが人にとってどれだけ難しかったかで説明できる以上にそろっていました(誤りの相関 0.699、難しさで説明できる幅は 0.588〜0.643)。誤り 17 個のうち 12 個は出典の範囲を広げた問いに集まり、そこは人と作り手の答えも分かれた所です。`python3 datasets/grounding-60-en/compute.py --check` で、署名つきの記録からすべての数字を計算し直せます。
 

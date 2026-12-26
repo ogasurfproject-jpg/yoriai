@@ -4,6 +4,9 @@ Pick one of the signed answers of [`records/attested-judge-3/`](../records/attes
 inside the reader's own browser, on the reader's own processor. The page then compares the text, the tokens and the SHA-256 of the
 bits of every logit with what the enclave signed.
 
+The page is at [replay.yoriai-ai.com](https://replay.yoriai-ai.com): the files that `build.mjs` copies out of this repository, and no code on the
+server.
+
 What it does, in this order, and stops at the first thing that is not so:
 
 1. checks the bundle with `js/attested_judge.js`, the same checker as on the command line, and hashes every byte it shows against the
@@ -24,7 +27,7 @@ any download.
 | `_headers` | the headers the host has to send: shared memory needs two of them, and the policy names the only places the page may talk to |
 | `build.mjs` | copies the page, the checker, the modules and the bundles into one folder: `node replay/build.mjs OUT` |
 | `serve.mjs` | serves that folder on this computer |
-| `drive.mjs` | opens the page in Chrome, Edge, Firefox or Safari, presses the button and writes down what the page said |
+| `drive.mjs` | opens the page, from here or from its public address, in Chrome, Edge, Firefox or Safari, presses the button and writes down what the page said |
 | `test.mjs` | the hash against Node.js's, and the built folder against the repository |
 
 It needs a computer with about 4 GB of free memory and a browser with threads in WebAssembly. Gemma 4 E2B also needs 64-bit WebAssembly. While

@@ -1,10 +1,15 @@
-# The page of replay/ in real browsers, with the real models: each job builds the folder, serves it on its own machine with the
-# headers of the real host, opens it in the browser that GitHub's image brings, presses the button and writes down what the
-# page said. The models' files come from their makers, as for any visitor. Started by hand only.
+# The page of replay/ in real browsers, with the real models: each job opens the page in the browser that GitHub's image brings,
+# presses the button and writes down what the page said. The page is either the public one, or built from this commit and served
+# on the job's own machine with the headers of the real host. The models' files come from their makers, as for any visitor. Started by hand only.
 name: replay-page
 
 on:
   workflow_dispatch:
+    inputs:
+      page:
+        description: which page to open
+        type: choice
+        options: [built from this commit, "https://replay.yoriai-ai.com/"]
 
 permissions:
   contents: read
@@ -30,6 +35,7 @@ jobs:
       BROWSER_NAME: ${{ matrix.browser }}
       MODEL: ${{ matrix.model }}
       ITEMS: ${{ matrix.items }}
+      PAGE: ${{ inputs.page }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -41,13 +47,20 @@ jobs:
       - timeout-minutes: 100
         continue-on-error: true
         run: |
-          node replay/build.mjs site
-          case "$BROWSER_NAME" in
-            chrome) d="${CHROMEWEBDRIVER:-}/chromedriver" ;;
-            edge) d="${EDGEWEBDRIVER:-}/msedgedriver" ;;
-            firefox) d="${GECKOWEBDRIVER:-}/geckodriver" ;;
+          case "$PAGE" in
+            https://*) site="$PAGE" ;;
+            *) site=site; node replay/build.mjs site ;;
           esac
-          node replay/drive.mjs site "$BROWSER_NAME" "$MODEL" "$ITEMS" page.json --driver "$d"
+          # The images name the folders of the drivers in variables. On Windows this shell did not see them on 2026-12-26.
+          case "$BROWSER_NAME" in
+            chrome) dir="${CHROMEWEBDRIVER:-C:/SeleniumWebDrivers/ChromeDriver}"; d=chromedriver ;;
+            edge) dir="${EDGEWEBDRIVER:-C:/SeleniumWebDrivers/EdgeDriver}"; d=msedgedriver ;;
+            firefox) dir="${GECKOWEBDRIVER:-C:/SeleniumWebDrivers/GeckoDriver}"; d=geckodriver ;;
+          esac
+          if [ "$RUNNER_OS" = Windows ]; then d="$d.exe"; fi
+          if [ -f "$dir/$d" ]; then d="$dir/$d"; else echo "no $dir/$d"; ls "$dir" || true; d="$(command -v "$d")"; fi
+          echo "driver: $d"
+          node replay/drive.mjs "$site" "$BROWSER_NAME" "$MODEL" "$ITEMS" page.json --driver "$d"
           test -s page.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
