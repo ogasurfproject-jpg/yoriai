@@ -15,6 +15,8 @@ for (let i = 0; i < 1200; i++) {
   if (h.hex() !== sha(b)) throw new Error(`sha256.mjs is wrong for ${b.length} bytes`)
 }
 const big = randomBytes((1 << 24) + 7); if (new Sha256().update(big).hex() !== sha(big)) throw new Error('sha256.mjs is wrong for 16 MB')
+const page = readFileSync(join(HERE, 'page.html'), 'utf8')
+if (!/<html[^>]* translate="no"/.test(page) || !page.includes('<meta name="google" content="notranslate">')) throw new Error('page.html lets a browser translate the signed text')
 const folder = 'records/attested-judge-3'
 if (existsSync(join(ROOT, folder, 'results.json'))) {
   const out = mkdtempSync(join(tmpdir(), 'yoriai-replay-'))
