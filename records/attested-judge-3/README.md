@@ -27,7 +27,20 @@ SHA-256 of the logits of those 48 answers was published ([`portable-judge-1`](..
 
 ## 2. Every answer again, outside the enclave
 
-The replays have not been made yet.
+Workflow run 51877195114 (`.github/workflows/portable-replay.yml`) asked all of them again on GitHub's machines, on Linux on x86-64 and on
+Linux on ARM, and every 15th also on Windows.
+
+| model | Linux, x86-64 | Linux, ARM | Windows, x86-64 | processors |
+|---|---|---|---|---|
+| `gemma-4-e2b-qat-q4_0` | 180 of 180 | 180 of 180 | 12 of 12 | AMD EPYC 9V45 96-Core Processor<br>AMD EPYC 9V74 80-Core Processor<br>Intel(R) Xeon(R) 6975P-C<br>Neoverse-N2 |
+| `granite-4.2-3b-q4_k_m` | 180 of 180 | 180 of 180 | 12 of 12 | AMD EPYC 7763 64-Core Processor<br>AMD EPYC 9V45 96-Core Processor<br>Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz<br>Neoverse-N2 |
+| `ministral-3-3b-q4_k_m` | 180 of 180 | 180 of 180 | 12 of 12 | AMD EPYC 9V45 96-Core Processor<br>Intel(R) Xeon(R) 6975P-C<br>Neoverse-N2 |
+| `qwen3-4b-q4_k_m` | 180 of 180 | 180 of 180 | 12 of 12 | AMD EPYC 7763 64-Core Processor<br>AMD EPYC 9V45 96-Core Processor<br>Intel(R) Xeon(R) 6975P-C<br>Neoverse-N2 |
+
+The numbers count the answers whose text, tokens and bits of every logit are the signed ones.
+All 1488 replays gave them.
+
+The reports are in `replays/`, and `replays.py --check` counts them again.
 
 ## 3. Each judge
 
