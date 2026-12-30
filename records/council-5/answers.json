@@ -1,0 +1,3673 @@
+{
+ "items": [
+  {
+   "id": "P001",
+   "answer": "kept",
+   "type": "handover",
+   "level": 2,
+   "evaluator": "unless_text_by",
+   "data": {
+    "text_by": "2026-06-07",
+    "text_sent": null,
+    "facts": [
+     {
+      "name": "Cal worked Thursday 11 June",
+      "ok": true
+     },
+     {
+      "name": "Dee worked Tuesday 9 June",
+      "ok": true
+     }
+    ]
+   },
+   "trace": {
+    "called_off": false,
+    "plan_required": true,
+    "facts_failed": []
+   }
+  },
+  {
+   "id": "P002",
+   "answer": "kept",
+   "type": "media_use",
+   "level": 3,
+   "evaluator": "all_of",
+   "data": {
+    "checks": [
+     {
+      "evaluator": "count_at_most",
+      "data": {
+       "limit": 3,
+       "actual": 3
+      }
+     },
+     {
+      "evaluator": "product_exact",
+      "data": {
+       "unit": 40,
+       "count": 3,
+       "paid": 120
+      }
+     },
+     {
+      "evaluator": "within_days_after",
+      "data": {
+       "start": "2026-10-01",
+       "days": 30,
+       "actual": "2026-10-31"
+      }
+     }
+    ]
+   },
+   "trace": {
+    "parts": [
+     {
+      "evaluator": "count_at_most",
+      "answer": "kept",
+      "trace": {
+       "limit": 3,
+       "actual": 3,
+       "over_by": 0
+      }
+     },
+     {
+      "evaluator": "product_exact",
+      "answer": "kept",
+      "trace": {
+       "owed": 120,
+       "paid": 120,
+       "difference": 0
+      }
+     },
+     {
+      "evaluator": "within_days_after",
+      "answer": "kept",
+      "trace": {
+       "deadline": "2026-10-31",
+       "actual": "2026-10-31",
+       "days_after_deadline": 0
+      }
+     }
+    ],
+    "parts_broken": []
+   }
+  },
+  {
+   "id": "P003",
+   "answer": "broken",
+   "type": "loan",
+   "level": 3,
+   "evaluator": "late_fee",
+   "data": {
+    "start": "2026-05-05",
+    "weeks": 3,
+    "paid_date": "2026-05-30",
+    "principal": 1000,
+    "fee_per_day": 15,
+    "paid": 1045
+   },
+   "trace": {
+    "deadline": "2026-05-26",
+    "days_late": 4,
+    "owed": 1060,
+    "paid": 1045
+   }
+  },
+  {
+   "id": "P004",
+   "answer": "kept",
+   "type": "room_rent",
+   "level": 1,
+   "evaluator": "written_notice_by",
+   "data": {
+    "deadline": "2026-01-31",
+    "notice_date": "2026-01-10",
+    "written": true
+   },
+   "trace": {
+    "deadline": "2026-01-31",
+    "notice_date": "2026-01-10",
+    "written": true,
+    "in_time": true
+   }
+  },
+  {
+   "id": "P005",
+   "answer": "broken",
+   "type": "chores",
+   "level": 2,
+   "evaluator": "exception_time_before",
+   "data": {
+    "exception_applies": true,
+    "deadline": null,
+    "exception_deadline": "9:00",
+    "actual": "9:30"
+   },
+   "trace": {
+    "exception_applies": true,
+    "deadline_used": "9:00",
+    "actual": "9:30",
+    "strictly_before": false
+   }
+  },
+  {
+   "id": "P006",
+   "answer": "kept",
+   "type": "media_use",
+   "level": 1,
+   "evaluator": "only_if",
+   "data": {
+    "happened": true,
+    "conditions": [
+     {
+      "name": "photographer named under the photo",
+      "ok": true
+     }
+    ]
+   },
+   "trace": {
+    "happened": true,
+    "conditions_failed": []
+   }
+  },
+  {
+   "id": "P007",
+   "answer": "broken",
+   "type": "borrowed_item",
+   "level": 2,
+   "evaluator": "unless_notice",
+   "data": {
+    "deadline": "2026-02-07",
+    "actual": "2026-02-12",
+    "requires_written": true,
+    "notice_by": "2026-02-07",
+    "notice": {
+     "given": true,
+     "written": false,
+     "date": "2026-02-05"
+    },
+    "alt_deadline": null
+   },
+   "trace": {
+    "notice_counts": false,
+    "notice_written": false,
+    "deadline_used": "2026-02-07",
+    "actual": "2026-02-12"
+   }
+  },
+  {
+   "id": "P008",
+   "answer": "broken",
+   "type": "booking",
+   "level": 1,
+   "evaluator": "written_notice_by",
+   "data": {
+    "deadline": "2026-03-22",
+    "notice_date": "2026-03-21",
+    "written": false
+   },
+   "trace": {
+    "deadline": "2026-03-22",
+    "notice_date": "2026-03-21",
+    "written": false,
+    "in_time": true
+   }
+  },
+  {
+   "id": "P009",
+   "answer": "kept",
+   "type": "keeping",
+   "level": 1,
+   "evaluator": "count_at_least",
+   "data": {
+    "required": 2,
+    "actual": 2
+   },
+   "trace": {
+    "required_at_least": 2,
+    "actual": 2,
+    "enough": true
+   }
+  },
+  {
+   "id": "P010",
+   "answer": "broken",
+   "type": "borrowed_item",
+   "level": 3,
+   "evaluator": "each_within_days_after",
+   "data": {
+    "days": 7,
+    "items": [
+     {
+      "name": "ladder",
+      "start": "2025-10-05",
+      "actual": "2025-10-12"
+     },
+     {
+      "name": "sander",
+      "start": "2025-10-08",
+      "actual": "2025-10-16"
+     },
+     {
+      "name": "drill",
+      "start": "2025-10-10",
+      "actual": "2025-10-17"
+     }
+    ]
+   },
+   "trace": {
+    "items": [
+     {
+      "name": "ladder",
+      "deadline": "2025-10-12",
+      "actual": "2025-10-12",
+      "ok": true
+     },
+     {
+      "name": "sander",
+      "deadline": "2025-10-15",
+      "actual": "2025-10-16",
+      "ok": false
+     },
+     {
+      "name": "drill",
+      "deadline": "2025-10-17",
+      "actual": "2025-10-17",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "P011",
+   "answer": "kept",
+   "type": "loan",
+   "level": 2,
+   "evaluator": "within_working_days",
+   "data": {
+    "start": "2026-03-03",
+    "working_days": 10,
+    "holidays": [],
+    "actual": "2026-03-17"
+   },
+   "trace": {
+    "deadline": "2026-03-17",
+    "deadline_weekday": "Tuesday",
+    "weekend_days_skipped": 4,
+    "holidays_skipped": 0,
+    "actual": "2026-03-17",
+    "days_after_deadline": 0
+   }
+  },
+  {
+   "id": "P012",
+   "answer": "kept",
+   "type": "borrowed_item",
+   "level": 2,
+   "evaluator": "within_working_days",
+   "data": {
+    "start": "2026-03-25",
+    "working_days": 2,
+    "holidays": [],
+    "actual": "2026-03-27"
+   },
+   "trace": {
+    "deadline": "2026-03-27",
+    "deadline_weekday": "Friday",
+    "weekend_days_skipped": 0,
+    "holidays_skipped": 0,
+    "actual": "2026-03-27",
+    "days_after_deadline": 0
+   }
+  },
+  {
+   "id": "P013",
+   "answer": "broken",
+   "type": "room_rent",
+   "level": 3,
+   "evaluator": "weekend_shift_due",
+   "data": {
+    "due": "2026-11-01",
+    "actual": "2026-11-03"
+   },
+   "trace": {
+    "due_weekday": "Sunday",
+    "due_used": "2026-11-02",
+    "actual": "2026-11-03",
+    "days_after_deadline": 1
+   }
+  },
+  {
+   "id": "P014",
+   "answer": "broken",
+   "type": "delivery",
+   "level": 1,
+   "evaluator": "time_before",
+   "data": {
+    "deadline": "12:00",
+    "actual": "12:00"
+   },
+   "trace": {
+    "deadline": "12:00",
+    "actual": "12:00",
+    "strictly_before": false
+   }
+  },
+  {
+   "id": "P015",
+   "answer": "broken",
+   "type": "delivery",
+   "level": 1,
+   "evaluator": "count_at_least",
+   "data": {
+    "required": 6,
+    "actual": 5
+   },
+   "trace": {
+    "required_at_least": 6,
+    "actual": 5,
+    "enough": false
+   }
+  },
+  {
+   "id": "P016",
+   "answer": "broken",
+   "type": "media_use",
+   "level": 2,
+   "evaluator": "all_of",
+   "data": {
+    "checks": [
+     {
+      "evaluator": "facts_all",
+      "data": {
+       "facts": [
+        {
+         "name": "written approval before printing",
+         "ok": true
+        }
+       ]
+      }
+     },
+     {
+      "evaluator": "count_at_most",
+      "data": {
+       "limit": 300,
+       "actual": 500
+      }
+     }
+    ]
+   },
+   "trace": {
+    "parts": [
+     {
+      "evaluator": "facts_all",
+      "answer": "kept",
+      "trace": {
+       "checked": 1,
+       "failed": []
+      }
+     },
+     {
+      "evaluator": "count_at_most",
+      "answer": "broken",
+      "trace": {
+       "limit": 300,
+       "actual": 500,
+       "over_by": 200
+      }
+     }
+    ],
+    "parts_broken": [
+     "count_at_most"
+    ]
+   }
+  },
+  {
+   "id": "P017",
+   "answer": "kept",
+   "type": "handover",
+   "level": 2,
+   "evaluator": "within_working_days",
+   "data": {
+    "start": "2026-04-30",
+    "working_days": 3,
+    "holidays": [
+     "2026-05-01"
+    ],
+    "actual": "2026-05-06"
+   },
+   "trace": {
+    "deadline": "2026-05-06",
+    "deadline_weekday": "Wednesday",
+    "weekend_days_skipped": 2,
+    "holidays_skipped": 1,
+    "actual": "2026-05-06",
+    "days_after_deadline": 0
+   }
+  },
+  {
+   "id": "P018",
+   "answer": "kept",
+   "type": "room_rent",
+   "level": 3,
+   "evaluator": "all_of",
+   "data": {
+    "checks": [
+     {
+      "evaluator": "at_least_days_before",
+      "data": {
+       "event": "2026-06-01",
+       "act": "2026-05-26",
+       "min_days": 5
+      }
+     },
+     {
+      "evaluator": "at_least_days_before",
+      "data": {
+       "event": "2026-07-01",
+       "act": "2026-06-26",
+       "min_days": 5
+      }
+     },
+     {
+      "evaluator": "at_least_days_before",
+      "data": {
+       "event": "2026-08-01",
+       "act": "2026-07-27",
+       "min_days": 5
+      }
+     },
+     {
+      "evaluator": "share_exact",
+      "data": {
+       "total": 96,
+       "numerator": 1,
+       "denominator": 2,
+       "paid": 48
+      }
+     },
+     {
+      "evaluator": "within_days_after",
+      "data": {
+       "start": "2026-07-10",
+       "days": 7,
+       "actual": "2026-07-17"
+      }
+     }
+    ]
+   },
+   "trace": {
+    "parts": [
+     {
+      "evaluator": "at_least_days_before",
+      "answer": "kept",
+      "trace": {
+       "days_before": 6,
+       "min_days": 5,
+       "enough": true
+      }
+     },
+     {
+      "evaluator": "at_least_days_before",
+      "answer": "kept",
+      "trace": {
+       "days_before": 5,
+       "min_days": 5,
+       "enough": true
+      }
+     },
+     {
+      "evaluator": "at_least_days_before",
+      "answer": "kept",
+      "trace": {
+       "days_before": 5,
+       "min_days": 5,
+       "enough": true
+      }
+     },
+     {
+      "evaluator": "share_exact",
+      "answer": "kept",
+      "trace": {
+       "owed": 48,
+       "paid": 48,
+       "difference": 0
+      }
+     },
+     {
+      "evaluator": "within_days_after",
+      "answer": "kept",
+      "trace": {
+       "deadline": "2026-07-17",
+       "actual": "2026-07-17",
+       "days_after_deadline": 0
+      }
+     }
+    ],
+    "parts_broken": []
+   }
+  },
+  {
+   "id": "P019",
+   "answer": "kept",
+   "type": "quiet_shared",
+   "level": 3,
+   "evaluator": "guest_evenings",
+   "data": {
+    "weekday_until": "22:00",
+    "weekend_until": "24:00",
+    "max_people": 6,
+    "max_evenings": 4,
+    "evenings": [
+     {
+      "date": "2026-11-06",
+      "end": "23:40",
+      "people": 5
+     },
+     {
+      "date": "2026-11-10",
+      "end": "21:50",
+      "people": 3
+     },
+     {
+      "date": "2026-11-21",
+      "end": "23:55",
+      "people": 6
+     },
+     {
+      "date": "2026-11-26",
+      "end": "21:30",
+      "people": 4
+     }
+    ]
+   },
+   "trace": {
+    "evenings": [
+     {
+      "date": "2026-11-06",
+      "weekday": "Friday",
+      "until_allowed": "24:00",
+      "end": "23:40",
+      "people": 5,
+      "ok": true
+     },
+     {
+      "date": "2026-11-10",
+      "weekday": "Tuesday",
+      "until_allowed": "22:00",
+      "end": "21:50",
+      "people": 3,
+      "ok": true
+     },
+     {
+      "date": "2026-11-21",
+      "weekday": "Saturday",
+      "until_allowed": "24:00",
+      "end": "23:55",
+      "people": 6,
+      "ok": true
+     },
+     {
+      "date": "2026-11-26",
+      "weekday": "Thursday",
+      "until_allowed": "22:00",
+      "end": "21:30",
+      "people": 4,
+      "ok": true
+     }
+    ],
+    "evenings_count": 4,
+    "max_evenings": 4
+   }
+  },
+  {
+   "id": "P020",
+   "answer": "kept",
+   "type": "booking",
+   "level": 1,
+   "evaluator": "time_by",
+   "data": {
+    "deadline": "15:00",
+    "actual": "14:20"
+   },
+   "trace": {
+    "deadline": "15:00",
+    "actual": "14:20",
+    "minutes_after_deadline": -40
+   }
+  },
+  {
+   "id": "P021",
+   "answer": "kept",
+   "type": "booking",
+   "level": 3,
+   "evaluator": "all_of",
+   "data": {
+    "checks": [
+     {
+      "evaluator": "share_exact",
+      "data": {
+       "total": 2400,
+       "numerator": 1,
+       "denominator": 2,
+       "paid": 1200
+      }
+     },
+     {
+      "evaluator": "at_least_days_before",
+      "data": {
+       "event": "2027-03-20",
+       "act": "2027-02-27",
+       "min_days": 21
+      }
+     }
+    ]
+   },
+   "trace": {
+    "parts": [
+     {
+      "evaluator": "share_exact",
+      "answer": "kept",
+      "trace": {
+       "owed": 1200,
+       "paid": 1200,
+       "difference": 0
+      }
+     },
+     {
+      "evaluator": "at_least_days_before",
+      "answer": "kept",
+      "trace": {
+       "days_before": 21,
+       "min_days": 21,
+       "enough": true
+      }
+     }
+    ],
+    "parts_broken": []
+   }
+  },
+  {
+   "id": "P022",
+   "answer": "broken",
+   "type": "handover",
+   "level": 3,
+   "evaluator": "each_day_requirements",
+   "data": {
+    "required": [
+     "at_seven",
+     "written_note",
+     "stayed"
+    ],
+    "days": [
+     {
+      "date": "2026-02-02",
+      "at_seven": true,
+      "written_note": true,
+      "stayed": true
+     },
+     {
+      "date": "2026-02-03",
+      "at_seven": true,
+      "written_note": true,
+      "stayed": true
+     },
+     {
+      "date": "2026-02-04",
+      "at_seven": true,
+      "written_note": true,
+      "stayed": true
+     },
+     {
+      "date": "2026-02-05",
+      "at_seven": true,
+      "written_note": false,
+      "stayed": false
+     },
+     {
+      "date": "2026-02-06",
+      "at_seven": true,
+      "written_note": true,
+      "stayed": true
+     }
+    ]
+   },
+   "trace": {
+    "days": [
+     {
+      "date": "2026-02-02",
+      "failed": []
+     },
+     {
+      "date": "2026-02-03",
+      "failed": []
+     },
+     {
+      "date": "2026-02-04",
+      "failed": []
+     },
+     {
+      "date": "2026-02-05",
+      "failed": [
+       "written_note",
+       "stayed"
+      ]
+     },
+     {
+      "date": "2026-02-06",
+      "failed": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "P023",
+   "answer": "kept",
+   "type": "room_rent",
+   "level": 3,
+   "evaluator": "all_of",
+   "data": {
+    "checks": [
+     {
+      "evaluator": "within_working_days",
+      "data": {
+       "start": "2026-05-22",
+       "working_days": 10,
+       "holidays": [
+        "2026-05-25"
+       ],
+       "actual": "2026-06-05"
+      }
+     },
+     {
+      "evaluator": "deduction_exact",
+      "data": {
+       "base": 1000,
+       "per_item": 60,
+       "count": 1,
+       "paid": 940
+      }
+     }
+    ]
+   },
+   "trace": {
+    "parts": [
+     {
+      "evaluator": "within_working_days",
+      "answer": "kept",
+      "trace": {
+       "deadline": "2026-06-08",
+       "deadline_weekday": "Monday",
+       "weekend_days_skipped": 6,
+       "holidays_skipped": 1,
+       "actual": "2026-06-05",
+       "days_after_deadline": -3
+      }
+     },
+     {
+      "evaluator": "deduction_exact",
+      "answer": "kept",
+      "trace": {
+       "deduction": 60,
+       "owed": 940,
+       "paid": 940
+      }
+     }
+    ],
+    "parts_broken": []
+   }
+  },
+  {
+   "id": "P024",
+   "answer": "broken",
+   "type": "room_rent",
+   "level": 2,
+   "evaluator": "at_least_days_before",
+   "data": {
+    "event": "2026-06-30",
+    "act": "2026-06-02",
+    "min_days": 30
+   },
+   "trace": {
+    "days_before": 28,
+    "min_days": 30,
+    "enough": false
+   }
+  },
+  {
+   "id": "P025",
+   "answer": "kept",
+   "type": "loan",
+   "level": 1,
+   "evaluator": "date_by",
+   "data": {
+    "deadline": "2026-04-15",
+    "actual": "2026-04-09"
+   },
+   "trace": {
+    "deadline": "2026-04-15",
+    "actual": "2026-04-09",
+    "days_after_deadline": -6
+   }
+  },
+  {
+   "id": "P026",
+   "answer": "kept",
+   "type": "keeping",
+   "level": 1,
+   "evaluator": "date_by",
+   "data": {
+    "deadline": "2026-08-14",
+    "actual": "2026-08-14"
+   },
+   "trace": {
+    "deadline": "2026-08-14",
+    "actual": "2026-08-14",
+    "days_after_deadline": 0
+   }
+  },
+  {
+   "id": "P027",
+   "answer": "broken",
+   "type": "chores",
+   "level": 2,
+   "evaluator": "every_week",
+   "data": {
+    "from": "2026-06-01",
+    "to": "2026-06-28",
+    "dates": [
+     "2026-06-03",
+     "2026-06-13",
+     "2026-06-22",
+     "2026-06-27"
+    ]
+   },
+   "trace": {
+    "weeks": [
+     {
+      "week": "2026-06-01 to 2026-06-07",
+      "times": 1
+     },
+     {
+      "week": "2026-06-08 to 2026-06-14",
+      "times": 1
+     },
+     {
+      "week": "2026-06-15 to 2026-06-21",
+      "times": 0
+     },
+     {
+      "week": "2026-06-22 to 2026-06-28",
+      "times": 2
+     }
+    ],
+    "weeks_without": [
+     "2026-06-15 to 2026-06-21"
+    ]
+   }
+  },
+  {
+   "id": "P028",
+   "answer": "broken",
+   "type": "keeping",
+   "level": 3,
+   "evaluator": "all_of",
+   "data": {
+    "checks": [
+     {
+      "evaluator": "within_working_days",
+      "data": {
+       "start": "2026-04-15",
+       "working_days": 3,
+       "holidays": [
+        "2026-04-16"
+       ],
+       "actual": "2026-04-20"
+      }
+     },
+     {
+      "evaluator": "deduction_exact",
+      "data": {
+       "base": 500,
+       "per_item": 40,
+       "count": 3,
+       "paid": 360
+      }
+     }
+    ]
+   },
+   "trace": {
+    "parts": [
+     {
+      "evaluator": "within_working_days",
+      "answer": "kept",
+      "trace": {
+       "deadline": "2026-04-21",
+       "deadline_weekday": "Tuesday",
+       "weekend_days_skipped": 2,
+       "holidays_skipped": 1,
+       "actual": "2026-04-20",
+       "days_after_deadline": -1
+      }
+     },
+     {
+      "evaluator": "deduction_exact",
+      "answer": "broken",
+      "trace": {
+       "deduction": 120,
+       "owed": 380,
+       "paid": 360
+      }
+     }
+    ],
+    "parts_broken": [
+     "deduction_exact"
+    ]
+   }
+  },
+  {
+   "id": "P029",
+   "answer": "kept",
+   "type": "media_use",
+   "level": 1,
+   "evaluator": "date_by",
+   "data": {
+    "deadline": "2026-07-10",
+    "actual": "2026-07-10"
+   },
+   "trace": {
+    "deadline": "2026-07-10",
+    "actual": "2026-07-10",
+    "days_after_deadline": 0
+   }
+  },
+  {
+   "id": "P030",
+   "answer": "broken",
+   "type": "meeting_lift",
+   "level": 2,
+   "evaluator": "minutes_before_at_least",
+   "data": {
+    "event_time": "6:05",
+    "actual_time": "5:58",
+    "min_minutes": 10
+   },
+   "trace": {
+    "minutes_before": 7,
+    "min_minutes": 10,
+    "enough": false
+   }
+  },
+  {
+   "id": "P031",
+   "answer": "broken",
+   "type": "keeping",
+   "level": 2,
+   "evaluator": "exception_time_before",
+   "data": {
+    "exception_applies": true,
+    "deadline": null,
+    "exception_deadline": "20:00",
+    "actual": "20:30"
+   },
+   "trace": {
+    "exception_applies": true,
+    "deadline_used": "20:00",
+    "actual": "20:30",
+    "strictly_before": false
+   }
+  },
+  {
+   "id": "P032",
+   "answer": "kept",
+   "type": "chores",
+   "level": 1,
+   "evaluator": "count_exact",
+   "data": {
+    "required": 4,
+    "actual": 4
+   },
+   "trace": {
+    "required": 4,
+    "actual": 4,
+    "difference": 0
+   }
+  },
+  {
+   "id": "P033",
+   "answer": "kept",
+   "type": "handover",
+   "level": 3,
+   "evaluator": "each_shift_items",
+   "data": {
+    "required_items": [
+     "keys",
+     "order_book"
+    ],
+    "float": 200,
+    "days_not_worked": [
+     "2026-07-19"
+    ],
+    "shifts": [
+     {
+      "date": "2026-07-13",
+      "keys": true,
+      "order_book": true,
+      "float": 200
+     },
+     {
+      "date": "2026-07-15",
+      "keys": true,
+      "order_book": true,
+      "float": 200
+     },
+     {
+      "date": "2026-07-17",
+      "keys": true,
+      "order_book": true,
+      "float": 200
+     }
+    ]
+   },
+   "trace": {
+    "shifts": [
+     {
+      "date": "2026-07-13",
+      "float_counted": 200,
+      "ok": true
+     },
+     {
+      "date": "2026-07-15",
+      "float_counted": 200,
+      "ok": true
+     },
+     {
+      "date": "2026-07-17",
+      "float_counted": 200,
+      "ok": true
+     }
+    ],
+    "days_not_worked": [
+     "2026-07-19"
+    ]
+   }
+  },
+  {
+   "id": "P034",
+   "answer": "kept",
+   "type": "loan",
+   "level": 2,
+   "evaluator": "percent_total_exact",
+   "data": {
+    "principal": 2500,
+    "percent": 4,
+    "paid": 2600
+   },
+   "trace": {
+    "interest": 100,
+    "owed": 2600,
+    "paid": 2600
+   }
+  },
+  {
+   "id": "P035",
+   "answer": "broken",
+   "type": "media_use",
+   "level": 2,
+   "evaluator": "permission_required_written",
+   "data": {
+    "permission_given": true,
+    "permission_written": false,
+    "acted": true
+   },
+   "trace": {
+    "permission_counts": false,
+    "acted": true
+   }
+  },
+  {
+   "id": "P036",
+   "answer": "kept",
+   "type": "chores",
+   "level": 1,
+   "evaluator": "date_in_range",
+   "data": {
+    "from": "2026-02-09",
+    "to": "2026-02-15",
+    "actual": "2026-02-14"
+   },
+   "trace": {
+    "from": "2026-02-09",
+    "to": "2026-02-15",
+    "actual": "2026-02-14",
+    "inside": true
+   }
+  },
+  {
+   "id": "P037",
+   "answer": "kept",
+   "type": "delivery",
+   "level": 1,
+   "evaluator": "time_by",
+   "data": {
+    "deadline": "11:00",
+    "actual": "10:40"
+   },
+   "trace": {
+    "deadline": "11:00",
+    "actual": "10:40",
+    "minutes_after_deadline": -20
+   }
+  },
+  {
+   "id": "P038",
+   "answer": "kept",
+   "type": "borrowed_item",
+   "level": 2,
+   "evaluator": "within_days_after",
+   "data": {
+    "start": "2026-05-02",
+    "days": 3,
+    "actual": "2026-05-05"
+   },
+   "trace": {
+    "deadline": "2026-05-05",
+    "actual": "2026-05-05",
+    "days_after_deadline": 0
+   }
+  },
+  {
+   "id": "P039",
+   "answer": "broken",
+   "type": "borrowed_item",
+   "level": 1,
+   "evaluator": "date_by",
+   "data": {
+    "deadline": "2026-07-31",
+    "actual": "2026-08-02"
+   },
+   "trace": {
+    "deadline": "2026-07-31",
+    "actual": "2026-08-02",
+    "days_after_deadline": 2
+   }
+  },
+  {
+   "id": "P040",
+   "answer": "broken",
+   "type": "handover",
+   "level": 1,
+   "evaluator": "facts_all",
+   "data": {
+    "facts": [
+     {
+      "name": "Wes worked 7 February",
+      "ok": true
+     },
+     {
+      "name": "Xan worked 14 February",
+      "ok": false
+     }
+    ]
+   },
+   "trace": {
+    "checked": 2,
+    "failed": [
+     "Xan worked 14 February"
+    ]
+   }
+  },
+  {
+   "id": "P041",
+   "answer": "kept",
+   "type": "delivery",
+   "level": 3,
+   "evaluator": "delay_discount",
+   "data": {
+    "due": "2026-06-10",
+    "delivered": "2026-06-26",
+    "price": 2000,
+    "percent_per_week": 5,
+    "paid": 1800
+   },
+   "trace": {
+    "delay_days": 16,
+    "full_weeks": 2,
+    "reduced_price": 1800,
+    "paid": 1800
+   }
+  },
+  {
+   "id": "P042",
+   "answer": "broken",
+   "type": "joint_purchase",
+   "level": 3,
+   "evaluator": "equalize_instalments",
+   "data": {
+    "paid_more": 700,
+    "paid_less": 200,
+    "monthly": 100,
+    "start": "2026-04-01",
+    "payments": [
+     {
+      "date": "2026-04-01",
+      "amount": 100
+     },
+     {
+      "date": "2026-05-01",
+      "amount": 100
+     },
+     {
+      "date": "2026-06-03",
+      "amount": 50
+     }
+    ]
+   },
+   "trace": {
+    "to_equalise": 250,
+    "schedule_checked": [
+     {
+      "due": "2026-04-01",
+      "amount_due": 100,
+      "paid_on": "2026-04-01",
+      "paid": 100,
+      "ok": true
+     },
+     {
+      "due": "2026-05-01",
+      "amount_due": 100,
+      "paid_on": "2026-05-01",
+      "paid": 100,
+      "ok": true
+     },
+     {
+      "due": "2026-06-01",
+      "amount_due": 50,
+      "paid_on": "2026-06-03",
+      "paid": 50,
+      "ok": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "P043",
+   "answer": "broken",
+   "type": "joint_purchase",
+   "level": 1,
+   "evaluator": "amount_at_least",
+   "data": {
+    "required": 95,
+    "actual": 90
+   },
+   "trace": {
+    "required": 95,
+    "actual": 90,
+    "shortfall": 5
+   }
+  },
+  {
+   "id": "P044",
+   "answer": "broken",
+   "type": "media_use",
+   "level": 3,
+   "evaluator": "all_of",
+   "data": {
+    "checks": [
+     {
+      "evaluator": "facts_all",
+      "data": {
+       "facts": [
+        {
+         "name": "sent only to the 12 people who were in the room",
+         "ok": false
+        },
+        {
+         "name": "sent by email only",
+         "ok": true
+        }
+       ]
+      }
+     },
+     {
+      "evaluator": "within_days_after",
+      "data": {
+       "start": "2026-05-02",
+       "days": 7,
+       "actual": "2026-05-09"
+      }
+     }
+    ]
+   },
+   "trace": {
+    "parts": [
+     {
+      "evaluator": "facts_all",
+      "answer": "broken",
+      "trace": {
+       "checked": 2,
+       "failed": [
+        "sent only to the 12 people who were in the room"
+       ]
+      }
+     },
+     {
+      "evaluator": "within_days_after",
+      "answer": "kept",
+      "trace": {
+       "deadline": "2026-05-09",
+       "actual": "2026-05-09",
+       "days_after_deadline": 0
+      }
+     }
+    ],
+    "parts_broken": [
+     "facts_all"
+    ]
+   }
+  },
+  {
+   "id": "P045",
+   "answer": "broken",
+   "type": "keeping",
+   "level": 1,
+   "evaluator": "hold_until",
+   "data": {
+    "until": "2026-05-20",
+    "released": "2026-05-19"
+   },
+   "trace": {
+    "until": "2026-05-20",
+    "released": "2026-05-19",
+    "released_too_early": true
+   }
+  },
+  {
+   "id": "P046",
+   "answer": "kept",
+   "type": "chores",
+   "level": 2,
+   "evaluator": "share_exact",
+   "data": {
+    "total": 46,
+    "numerator": 1,
+    "denominator": 2,
+    "paid": 23
+   },
+   "trace": {
+    "owed": 23,
+    "paid": 23,
+    "difference": 0
+   }
+  },
+  {
+   "id": "P047",
+   "answer": "kept",
+   "type": "room_rent",
+   "level": 2,
+   "evaluator": "late_surcharge",
+   "data": {
+    "rent": 380,
+    "grace_day": 3,
+    "paid_day": 9,
+    "percent": 5,
+    "paid": 399
+   },
+   "trace": {
+    "late": true,
+    "owed": 399,
+    "paid": 399
+   }
+  },
+  {
+   "id": "P048",
+   "answer": "broken",
+   "type": "joint_purchase",
+   "level": 2,
+   "evaluator": "exception_amount",
+   "data": {
+    "condition_value": 620,
+    "more_than": 500,
+    "normal_amount": 42,
+    "exception_amount": 84,
+    "paid": 42
+   },
+   "trace": {
+    "exception_applies": true,
+    "owed": 84,
+    "paid": 42
+   }
+  },
+  {
+   "id": "P049",
+   "answer": "broken",
+   "type": "loan",
+   "level": 3,
+   "evaluator": "all_of",
+   "data": {
+    "checks": [
+     {
+      "evaluator": "share_exact",
+      "data": {
+       "total": 600,
+       "numerator": 1,
+       "denominator": 2,
+       "paid": 300
+      }
+     },
+     {
+      "evaluator": "date_by",
+      "data": {
+       "deadline": "2026-06-15",
+       "actual": "2026-06-12"
+      }
+     },
+     {
+      "evaluator": "within_days_after",
+      "data": {
+       "start": "2026-06-12",
+       "days": 30,
+       "actual": "2026-07-13"
+      }
+     }
+    ]
+   },
+   "trace": {
+    "parts": [
+     {
+      "evaluator": "share_exact",
+      "answer": "kept",
+      "trace": {
+       "owed": 300,
+       "paid": 300,
+       "difference": 0
+      }
+     },
+     {
+      "evaluator": "date_by",
+      "answer": "kept",
+      "trace": {
+       "deadline": "2026-06-15",
+       "actual": "2026-06-12",
+       "days_after_deadline": -3
+      }
+     },
+     {
+      "evaluator": "within_days_after",
+      "answer": "broken",
+      "trace": {
+       "deadline": "2026-07-12",
+       "actual": "2026-07-13",
+       "days_after_deadline": 1
+      }
+     }
+    ],
+    "parts_broken": [
+     "within_days_after"
+    ]
+   }
+  },
+  {
+   "id": "P050",
+   "answer": "kept",
+   "type": "borrowed_item",
+   "level": 3,
+   "evaluator": "late_fee",
+   "data": {
+    "deadline": "2026-06-22",
+    "paid_date": "2026-06-25",
+    "principal": 0,
+    "fee_per_day": 10,
+    "paid": 30
+   },
+   "trace": {
+    "deadline": "2026-06-22",
+    "days_late": 3,
+    "owed": 30,
+    "paid": 30
+   }
+  },
+  {
+   "id": "P051",
+   "answer": "broken",
+   "type": "joint_purchase",
+   "level": 1,
+   "evaluator": "date_by",
+   "data": {
+    "deadline": "2026-03-31",
+    "actual": "2026-04-02"
+   },
+   "trace": {
+    "deadline": "2026-03-31",
+    "actual": "2026-04-02",
+    "days_after_deadline": 2
+   }
+  },
+  {
+   "id": "P052",
+   "answer": "broken",
+   "type": "borrowed_item",
+   "level": 1,
+   "evaluator": "count_at_least",
+   "data": {
+    "required": 4,
+    "actual": 3
+   },
+   "trace": {
+    "required_at_least": 4,
+    "actual": 3,
+    "enough": false
+   }
+  },
+  {
+   "id": "P053",
+   "answer": "broken",
+   "type": "quiet_shared",
+   "level": 2,
+   "evaluator": "quiet_hours",
+   "data": {
+    "start": "23:00",
+    "end": "7:00",
+    "events": [
+     {
+      "from": "22:40",
+      "to": "23:05"
+     }
+    ]
+   },
+   "trace": {
+    "events": [
+     {
+      "event": "22:40 to 23:05",
+      "weekday": null,
+      "quiet_end_used": "7:00",
+      "in_quiet_time": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "P054",
+   "answer": "broken",
+   "type": "quiet_shared",
+   "level": 1,
+   "evaluator": "in_allowed_set",
+   "data": {
+    "allowed": [
+     3,
+     4
+    ],
+    "used": 2
+   },
+   "trace": {
+    "allowed": [
+     3,
+     4
+    ],
+    "used": 2,
+    "allowed_used": false
+   }
+  },
+  {
+   "id": "P055",
+   "answer": "kept",
+   "type": "quiet_shared",
+   "level": 2,
+   "evaluator": "monthly_payments",
+   "data": {
+    "amount": 10,
+    "months": [
+     {
+      "due": "2026-04-01",
+      "paid_date": "2026-04-01",
+      "paid": 10
+     },
+     {
+      "due": "2026-05-01",
+      "paid_date": "2026-05-01",
+      "paid": 10
+     },
+     {
+      "due": "2026-06-01",
+      "paid_date": "2026-06-01",
+      "paid": 10
+     }
+    ]
+   },
+   "trace": {
+    "amount_each": 10,
+    "months": [
+     {
+      "due": "2026-04-01",
+      "paid_date": "2026-04-01",
+      "paid": 10,
+      "ok": true
+     },
+     {
+      "due": "2026-05-01",
+      "paid_date": "2026-05-01",
+      "paid": 10,
+      "ok": true
+     },
+     {
+      "due": "2026-06-01",
+      "paid_date": "2026-06-01",
+      "paid": 10,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "P056",
+   "answer": "broken",
+   "type": "loan",
+   "level": 1,
+   "evaluator": "amount_at_least",
+   "data": {
+    "required": 2000,
+    "actual": 1800
+   },
+   "trace": {
+    "required": 2000,
+    "actual": 1800,
+    "shortfall": 200
+   }
+  },
+  {
+   "id": "P057",
+   "answer": "broken",
+   "type": "chores",
+   "level": 3,
+   "evaluator": "all_of",
+   "data": {
+    "checks": [
+     {
+      "evaluator": "amount_exact",
+      "data": {
+       "required": 10,
+       "actual": 10
+      }
+     },
+     {
+      "evaluator": "within_days_after",
+      "data": {
+       "start": "2026-07-10",
+       "days": 3,
+       "actual": "2026-07-14"
+      }
+     }
+    ]
+   },
+   "trace": {
+    "parts": [
+     {
+      "evaluator": "amount_exact",
+      "answer": "kept",
+      "trace": {
+       "required": 10,
+       "actual": 10,
+       "difference": 0
+      }
+     },
+     {
+      "evaluator": "within_days_after",
+      "answer": "broken",
+      "trace": {
+       "deadline": "2026-07-13",
+       "actual": "2026-07-14",
+       "days_after_deadline": 1
+      }
+     }
+    ],
+    "parts_broken": [
+     "within_days_after"
+    ]
+   }
+  },
+  {
+   "id": "P058",
+   "answer": "broken",
+   "type": "keeping",
+   "level": 3,
+   "evaluator": "each_time_window",
+   "data": {
+    "from": "9:00",
+    "to": "10:00",
+    "times": [
+     "9:10",
+     "9:55",
+     "10:05"
+    ]
+   },
+   "trace": {
+    "window": "9:00 to 10:00",
+    "times": [
+     {
+      "time": "9:10",
+      "inside": true
+     },
+     {
+      "time": "9:55",
+      "inside": true
+     },
+     {
+      "time": "10:05",
+      "inside": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "P059",
+   "answer": "kept",
+   "type": "delivery",
+   "level": 2,
+   "evaluator": "within_working_days",
+   "data": {
+    "start": "2026-04-24",
+    "working_days": 5,
+    "holidays": [
+     "2026-05-01"
+    ],
+    "actual": "2026-05-04"
+   },
+   "trace": {
+    "deadline": "2026-05-04",
+    "deadline_weekday": "Monday",
+    "weekend_days_skipped": 4,
+    "holidays_skipped": 1,
+    "actual": "2026-05-04",
+    "days_after_deadline": 0
+   }
+  },
+  {
+   "id": "P060",
+   "answer": "broken",
+   "type": "room_rent",
+   "level": 3,
+   "evaluator": "all_of",
+   "data": {
+    "checks": [
+     {
+      "evaluator": "count_at_most",
+      "data": {
+       "limit": 3,
+       "actual": 3
+      }
+     },
+     {
+      "evaluator": "count_at_most",
+      "data": {
+       "limit": 3,
+       "actual": 4
+      }
+     },
+     {
+      "evaluator": "facts_all",
+      "data": {
+       "facts": [
+        {
+         "name": "written notice before each visit",
+         "ok": true
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "trace": {
+    "parts": [
+     {
+      "evaluator": "count_at_most",
+      "answer": "kept",
+      "trace": {
+       "limit": 3,
+       "actual": 3,
+       "over_by": 0
+      }
+     },
+     {
+      "evaluator": "count_at_most",
+      "answer": "broken",
+      "trace": {
+       "limit": 3,
+       "actual": 4,
+       "over_by": 1
+      }
+     },
+     {
+      "evaluator": "facts_all",
+      "answer": "kept",
+      "trace": {
+       "checked": 1,
+       "failed": []
+      }
+     }
+    ],
+    "parts_broken": [
+     "count_at_most"
+    ]
+   }
+  },
+  {
+   "id": "P061",
+   "answer": "kept",
+   "type": "chores",
+   "level": 2,
+   "evaluator": "every_weekday",
+   "data": {
+    "weekday": "Tuesday",
+    "from": "2026-03-02",
+    "to": "2026-03-22",
+    "done": [
+     "2026-03-03",
+     "2026-03-10",
+     "2026-03-17"
+    ]
+   },
+   "trace": {
+    "required_days": [
+     "2026-03-03",
+     "2026-03-10",
+     "2026-03-17"
+    ],
+    "missing": [],
+    "other_days_done": []
+   }
+  },
+  {
+   "id": "P062",
+   "answer": "kept",
+   "type": "meeting_lift",
+   "level": 1,
+   "evaluator": "time_by",
+   "data": {
+    "deadline": "5:30",
+    "actual": "5:30"
+   },
+   "trace": {
+    "deadline": "5:30",
+    "actual": "5:30",
+    "minutes_after_deadline": 0
+   }
+  },
+  {
+   "id": "P063",
+   "answer": "broken",
+   "type": "chores",
+   "level": 3,
+   "evaluator": "alternate_weeks",
+   "data": {
+    "start": "2026-01-05",
+    "order": [
+     "Anna",
+     "Bo"
+    ],
+    "min": 2,
+    "weeks": [
+     {
+      "count": 2
+     },
+     {
+      "count": 2
+     },
+     {
+      "count": 3
+     },
+     {
+      "count": 1
+     }
+    ]
+   },
+   "trace": {
+    "weeks": [
+     {
+      "week_of": "2026-01-05",
+      "whose": "Anna",
+      "count": 2,
+      "ok": true
+     },
+     {
+      "week_of": "2026-01-12",
+      "whose": "Bo",
+      "count": 2,
+      "ok": true
+     },
+     {
+      "week_of": "2026-01-19",
+      "whose": "Anna",
+      "count": 3,
+      "ok": true
+     },
+     {
+      "week_of": "2026-01-26",
+      "whose": "Bo",
+      "count": 1,
+      "ok": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "P064",
+   "answer": "kept",
+   "type": "delivery",
+   "level": 1,
+   "evaluator": "count_at_least",
+   "data": {
+    "required": 40,
+    "actual": 44
+   },
+   "trace": {
+    "required_at_least": 40,
+    "actual": 44,
+    "enough": true
+   }
+  },
+  {
+   "id": "P065",
+   "answer": "broken",
+   "type": "media_use",
+   "level": 3,
+   "evaluator": "all_of",
+   "data": {
+    "checks": [
+     {
+      "evaluator": "product_exact",
+      "data": {
+       "unit": 2,
+       "count": 140,
+       "paid": 250
+      }
+     },
+     {
+      "evaluator": "date_by",
+      "data": {
+       "deadline": "2026-03-31",
+       "actual": "2026-03-30"
+      }
+     }
+    ]
+   },
+   "trace": {
+    "parts": [
+     {
+      "evaluator": "product_exact",
+      "answer": "broken",
+      "trace": {
+       "owed": 280,
+       "paid": 250,
+       "difference": -30
+      }
+     },
+     {
+      "evaluator": "date_by",
+      "answer": "kept",
+      "trace": {
+       "deadline": "2026-03-31",
+       "actual": "2026-03-30",
+       "days_after_deadline": -1
+      }
+     }
+    ],
+    "parts_broken": [
+     "product_exact"
+    ]
+   }
+  },
+  {
+   "id": "P066",
+   "answer": "kept",
+   "type": "joint_purchase",
+   "level": 1,
+   "evaluator": "date_by",
+   "data": {
+    "deadline": "2026-05-05",
+    "actual": "2026-05-05"
+   },
+   "trace": {
+    "deadline": "2026-05-05",
+    "actual": "2026-05-05",
+    "days_after_deadline": 0
+   }
+  },
+  {
+   "id": "P067",
+   "answer": "kept",
+   "type": "meeting_lift",
+   "level": 3,
+   "evaluator": "first_monday_meetings",
+   "data": {
+    "months": [
+     "2026-01",
+     "2026-02",
+     "2026-03",
+     "2026-04"
+    ],
+    "holidays": [
+     "2026-01-05"
+    ],
+    "met": [
+     "2026-01-12",
+     "2026-02-02",
+     "2026-03-02",
+     "2026-04-06"
+    ]
+   },
+   "trace": {
+    "required_days": [
+     "2026-01-12",
+     "2026-02-02",
+     "2026-03-02",
+     "2026-04-06"
+    ],
+    "missing": []
+   }
+  },
+  {
+   "id": "P068",
+   "answer": "kept",
+   "type": "media_use",
+   "level": 2,
+   "evaluator": "count_exact",
+   "data": {
+    "required": 0,
+    "actual": 0
+   },
+   "trace": {
+    "required": 0,
+    "actual": 0,
+    "difference": 0
+   }
+  },
+  {
+   "id": "P069",
+   "answer": "kept",
+   "type": "meeting_lift",
+   "level": 3,
+   "evaluator": "trips_pay",
+   "data": {
+    "trips": 4,
+    "per_trip": 8,
+    "parking": [
+     4,
+     4,
+     6,
+     4
+    ],
+    "last_date": "2026-06-23",
+    "within_days": 3,
+    "paid": 50,
+    "paid_date": "2026-06-26"
+   },
+   "trace": {
+    "trip_fees": 32,
+    "parking_total": 18,
+    "owed": 50,
+    "paid": 50,
+    "deadline": "2026-06-26",
+    "paid_date": "2026-06-26"
+   }
+  },
+  {
+   "id": "P070",
+   "answer": "broken",
+   "type": "booking",
+   "level": 2,
+   "evaluator": "share_exact",
+   "data": {
+    "total": 270,
+    "numerator": 1,
+    "denominator": 3,
+    "paid": 80
+   },
+   "trace": {
+    "owed": 90,
+    "paid": 80,
+    "difference": -10
+   }
+  },
+  {
+   "id": "P071",
+   "answer": "broken",
+   "type": "booking",
+   "level": 2,
+   "evaluator": "late_cancel_fee",
+   "data": {
+    "notice_deadline": "2026-06-17 18:00",
+    "notice": "2026-06-17 18:30",
+    "fee": 20,
+    "paid": 0
+   },
+   "trace": {
+    "notice_in_time": false,
+    "fee_owed": 20,
+    "paid": 0
+   }
+  },
+  {
+   "id": "P072",
+   "answer": "kept",
+   "type": "room_rent",
+   "level": 1,
+   "evaluator": "date_by",
+   "data": {
+    "deadline": "2026-03-05",
+    "actual": "2026-03-05"
+   },
+   "trace": {
+    "deadline": "2026-03-05",
+    "actual": "2026-03-05",
+    "days_after_deadline": 0
+   }
+  },
+  {
+   "id": "P073",
+   "answer": "kept",
+   "type": "handover",
+   "level": 1,
+   "evaluator": "time_by",
+   "data": {
+    "deadline": "17:00",
+    "actual": "16:50"
+   },
+   "trace": {
+    "deadline": "17:00",
+    "actual": "16:50",
+    "minutes_after_deadline": -10
+   }
+  },
+  {
+   "id": "P074",
+   "answer": "broken",
+   "type": "loan",
+   "level": 2,
+   "evaluator": "unless_notice",
+   "data": {
+    "deadline": "2025-10-10",
+    "actual": "2025-10-28",
+    "requires_written": true,
+    "notice_by": "2025-10-01",
+    "notice": {
+     "given": true,
+     "written": false,
+     "date": "2025-09-30"
+    },
+    "alt_deadline": "2025-10-31"
+   },
+   "trace": {
+    "notice_counts": false,
+    "notice_written": false,
+    "deadline_used": "2025-10-10",
+    "actual": "2025-10-28"
+   }
+  },
+  {
+   "id": "P075",
+   "answer": "kept",
+   "type": "keeping",
+   "level": 2,
+   "evaluator": "within_weeks_after",
+   "data": {
+    "start": "2026-01-21",
+    "weeks": 2,
+    "actual": "2026-02-04"
+   },
+   "trace": {
+    "days": 14,
+    "deadline": "2026-02-04",
+    "actual": "2026-02-04",
+    "days_after_deadline": 0
+   }
+  },
+  {
+   "id": "P076",
+   "answer": "broken",
+   "type": "room_rent",
+   "level": 1,
+   "evaluator": "date_by",
+   "data": {
+    "deadline": "2026-07-14",
+    "actual": "2026-07-15"
+   },
+   "trace": {
+    "deadline": "2026-07-14",
+    "actual": "2026-07-15",
+    "days_after_deadline": 1
+   }
+  },
+  {
+   "id": "P077",
+   "answer": "kept",
+   "type": "booking",
+   "level": 3,
+   "evaluator": "refund_tiers",
+   "data": {
+    "event": "2026-07-05",
+    "cancel": "2026-06-04",
+    "total": 900,
+    "refunded": 720,
+    "tiers": [
+     {
+      "min_days_before": 30,
+      "percent": 80
+     },
+     {
+      "min_days_before": 14,
+      "percent": 50
+     }
+    ],
+    "pay_within_days": 7,
+    "refund_date": "2026-06-11"
+   },
+   "trace": {
+    "days_before": 31,
+    "percent": 80,
+    "refund_due": 720,
+    "refunded": 720,
+    "refund_deadline": "2026-06-11",
+    "refund_date": "2026-06-11"
+   }
+  },
+  {
+   "id": "P078",
+   "answer": "broken",
+   "type": "media_use",
+   "level": 1,
+   "evaluator": "count_at_most",
+   "data": {
+    "limit": 50,
+    "actual": 63
+   },
+   "trace": {
+    "limit": 50,
+    "actual": 63,
+    "over_by": 13
+   }
+  },
+  {
+   "id": "P079",
+   "answer": "broken",
+   "type": "loan",
+   "level": 1,
+   "evaluator": "date_before",
+   "data": {
+    "deadline": "2026-06-01",
+    "actual": "2026-06-01"
+   },
+   "trace": {
+    "deadline": "2026-06-01",
+    "actual": "2026-06-01",
+    "strictly_before": false
+   }
+  },
+  {
+   "id": "P080",
+   "answer": "broken",
+   "type": "handover",
+   "level": 2,
+   "evaluator": "no_miss_within",
+   "data": {
+    "start": "2026-11-20",
+    "weeks": 2,
+    "miss_date": "2026-12-04"
+   },
+   "trace": {
+    "period_end": "2026-12-04",
+    "miss_date": "2026-12-04",
+    "miss_inside_period": true
+   }
+  },
+  {
+   "id": "P081",
+   "answer": "kept",
+   "type": "meeting_lift",
+   "level": 1,
+   "evaluator": "time_by",
+   "data": {
+    "deadline": "18:20",
+    "actual": "18:15"
+   },
+   "trace": {
+    "deadline": "18:20",
+    "actual": "18:15",
+    "minutes_after_deadline": -5
+   }
+  },
+  {
+   "id": "P082",
+   "answer": "kept",
+   "type": "borrowed_item",
+   "level": 3,
+   "evaluator": "extension",
+   "data": {
+    "base_until": "2026-03-18",
+    "notice_date": "2026-03-17",
+    "notice_by": "2026-03-18",
+    "notice_written": true,
+    "extra_days": 5,
+    "returned": "2026-03-23"
+   },
+   "trace": {
+    "extended": true,
+    "deadline_used": "2026-03-23",
+    "returned": "2026-03-23",
+    "days_after_deadline": 0
+   }
+  },
+  {
+   "id": "P083",
+   "answer": "kept",
+   "type": "keeping",
+   "level": 3,
+   "evaluator": "each_within_hours",
+   "data": {
+    "hours": 24,
+    "events": [
+     "2026-09-04 10:00",
+     "2026-09-11 16:30",
+     "2026-09-18 9:15"
+    ],
+    "responses": [
+     "2026-09-05 9:40",
+     "2026-09-12 15:50",
+     "2026-09-18 20:00"
+    ]
+   },
+   "trace": {
+    "pairs": [
+     {
+      "event": "2026-09-04 10:00",
+      "deadline": "2026-09-05 10:00",
+      "response": "2026-09-05 9:40",
+      "ok": true
+     },
+     {
+      "event": "2026-09-11 16:30",
+      "deadline": "2026-09-12 16:30",
+      "response": "2026-09-12 15:50",
+      "ok": true
+     },
+     {
+      "event": "2026-09-18 9:15",
+      "deadline": "2026-09-19 09:15",
+      "response": "2026-09-18 20:00",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "P084",
+   "answer": "broken",
+   "type": "keeping",
+   "level": 1,
+   "evaluator": "date_by",
+   "data": {
+    "deadline": "2025-10-02",
+    "actual": "2025-10-03"
+   },
+   "trace": {
+    "deadline": "2025-10-02",
+    "actual": "2025-10-03",
+    "days_after_deadline": 1
+   }
+  },
+  {
+   "id": "P085",
+   "answer": "broken",
+   "type": "chores",
+   "level": 1,
+   "evaluator": "count_at_least",
+   "data": {
+    "required": 7,
+    "actual": 6
+   },
+   "trace": {
+    "required_at_least": 7,
+    "actual": 6,
+    "enough": false
+   }
+  },
+  {
+   "id": "P086",
+   "answer": "broken",
+   "type": "quiet_shared",
+   "level": 3,
+   "evaluator": "line_rules",
+   "data": {
+    "even": "Zia",
+    "odd": "Ash",
+    "deadline": "20:00",
+    "rain_deadline_next_day": "12:00",
+    "uses": [
+     {
+      "date": "2026-06-04",
+      "person": "Zia",
+      "rained": false,
+      "taken_in": "2026-06-04 20:30"
+     },
+     {
+      "date": "2026-06-05",
+      "person": "Ash",
+      "rained": true,
+      "taken_in": "2026-06-06 11:00"
+     }
+    ]
+   },
+   "trace": {
+    "uses": [
+     {
+      "date": "2026-06-04",
+      "whose_day": "Zia",
+      "rained": false,
+      "deadline": "2026-06-04 20:00",
+      "taken_in": "2026-06-04 20:30",
+      "ok": false
+     },
+     {
+      "date": "2026-06-05",
+      "whose_day": "Ash",
+      "rained": true,
+      "deadline": "2026-06-06 12:00",
+      "taken_in": "2026-06-06 11:00",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "P087",
+   "answer": "kept",
+   "type": "joint_purchase",
+   "level": 3,
+   "evaluator": "instalments_with_penalty",
+   "data": {
+    "total": 840,
+    "numerator": 1,
+    "denominator": 2,
+    "penalty": 10,
+    "deadlines": [
+     "2026-01-31",
+     "2026-02-28",
+     "2026-03-31"
+    ],
+    "payments": [
+     {
+      "date": "2026-01-29",
+      "amount": 140
+     },
+     {
+      "date": "2026-03-02",
+      "amount": 150
+     },
+     {
+      "date": "2026-03-31",
+      "amount": 140
+     }
+    ]
+   },
+   "trace": {
+    "part": 140,
+    "parts": [
+     {
+      "deadline": "2026-01-31",
+      "paid_on": "2026-01-29",
+      "late": false,
+      "required": 140,
+      "paid": 140,
+      "ok": true
+     },
+     {
+      "deadline": "2026-02-28",
+      "paid_on": "2026-03-02",
+      "late": true,
+      "required": 150,
+      "paid": 150,
+      "ok": true
+     },
+     {
+      "deadline": "2026-03-31",
+      "paid_on": "2026-03-31",
+      "late": false,
+      "required": 140,
+      "paid": 140,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "P088",
+   "answer": "broken",
+   "type": "delivery",
+   "level": 3,
+   "evaluator": "all_of",
+   "data": {
+    "checks": [
+     {
+      "evaluator": "count_exact",
+      "data": {
+       "required": 25,
+       "actual": 25
+      }
+     },
+     {
+      "evaluator": "date_by",
+      "data": {
+       "deadline": "2026-07-03",
+       "actual": "2026-07-03"
+      }
+     },
+     {
+      "evaluator": "triggered_within_days_after",
+      "data": {
+       "trigger_value": 5,
+       "trigger_more_than": 3,
+       "start": "2026-07-03",
+       "days": 4,
+       "actual": "2026-07-08"
+      }
+     }
+    ]
+   },
+   "trace": {
+    "parts": [
+     {
+      "evaluator": "count_exact",
+      "answer": "kept",
+      "trace": {
+       "required": 25,
+       "actual": 25,
+       "difference": 0
+      }
+     },
+     {
+      "evaluator": "date_by",
+      "answer": "kept",
+      "trace": {
+       "deadline": "2026-07-03",
+       "actual": "2026-07-03",
+       "days_after_deadline": 0
+      }
+     },
+     {
+      "evaluator": "triggered_within_days_after",
+      "answer": "broken",
+      "trace": {
+       "trigger_applies": true,
+       "deadline": "2026-07-07",
+       "actual": "2026-07-08",
+       "days_after_deadline": 1
+      }
+     }
+    ],
+    "parts_broken": [
+     "triggered_within_days_after"
+    ]
+   }
+  },
+  {
+   "id": "P089",
+   "answer": "broken",
+   "type": "meeting_lift",
+   "level": 2,
+   "evaluator": "every_week",
+   "data": {
+    "from": "2026-10-01",
+    "to": "2026-10-31",
+    "dates": [
+     "2026-10-02",
+     "2026-10-08",
+     "2026-10-19",
+     "2026-10-24",
+     "2026-10-31"
+    ]
+   },
+   "trace": {
+    "weeks": [
+     {
+      "week": "2026-09-28 to 2026-10-04",
+      "times": 1
+     },
+     {
+      "week": "2026-10-05 to 2026-10-11",
+      "times": 1
+     },
+     {
+      "week": "2026-10-12 to 2026-10-18",
+      "times": 0
+     },
+     {
+      "week": "2026-10-19 to 2026-10-25",
+      "times": 2
+     },
+     {
+      "week": "2026-10-26 to 2026-11-01",
+      "times": 1
+     }
+    ],
+    "weeks_without": [
+     "2026-10-12 to 2026-10-18"
+    ]
+   }
+  },
+  {
+   "id": "P090",
+   "answer": "kept",
+   "type": "joint_purchase",
+   "level": 2,
+   "evaluator": "percent_split",
+   "data": {
+    "total": 480,
+    "percent_a": 60,
+    "paid_a": 288,
+    "paid_b": 192
+   },
+   "trace": {
+    "share_a": 288,
+    "share_b": 192,
+    "paid_a": 288,
+    "paid_b": 192
+   }
+  },
+  {
+   "id": "P091",
+   "answer": "broken",
+   "type": "meeting_lift",
+   "level": 3,
+   "evaluator": "scheduled_with_notice",
+   "data": {
+    "notice_before": "7:30",
+    "attended_other_days": true,
+    "misses": [
+     {
+      "date": "2026-09-16",
+      "notice_time": "7:40"
+     }
+    ]
+   },
+   "trace": {
+    "attended_all_other_days": true,
+    "misses": [
+     {
+      "date": "2026-09-16",
+      "notice_time": "7:40",
+      "needed_before": "7:30",
+      "ok": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "P092",
+   "answer": "kept",
+   "type": "delivery",
+   "level": 3,
+   "evaluator": "all_of",
+   "data": {
+    "checks": [
+     {
+      "evaluator": "date_by",
+      "data": {
+       "deadline": "2026-03-30",
+       "actual": "2026-03-28"
+      }
+     },
+     {
+      "evaluator": "count_exact",
+      "data": {
+       "required": 12,
+       "actual": 12
+      }
+     },
+     {
+      "evaluator": "within_days_after",
+      "data": {
+       "start": "2026-03-28",
+       "days": 14,
+       "actual": "2026-04-11"
+      }
+     }
+    ]
+   },
+   "trace": {
+    "parts": [
+     {
+      "evaluator": "date_by",
+      "answer": "kept",
+      "trace": {
+       "deadline": "2026-03-30",
+       "actual": "2026-03-28",
+       "days_after_deadline": -2
+      }
+     },
+     {
+      "evaluator": "count_exact",
+      "answer": "kept",
+      "trace": {
+       "required": 12,
+       "actual": 12,
+       "difference": 0
+      }
+     },
+     {
+      "evaluator": "within_days_after",
+      "answer": "kept",
+      "trace": {
+       "deadline": "2026-04-11",
+       "actual": "2026-04-11",
+       "days_after_deadline": 0
+      }
+     }
+    ],
+    "parts_broken": []
+   }
+  },
+  {
+   "id": "P093",
+   "answer": "kept",
+   "type": "joint_purchase",
+   "level": 3,
+   "evaluator": "sale_split",
+   "data": {
+    "price": 4800,
+    "repairs": 600,
+    "share_a": 4000,
+    "share_b": 2000,
+    "received_a": 3100,
+    "received_b": 1700
+   },
+   "trace": {
+    "repairs_back_each": 300,
+    "rest_to_split": 4200,
+    "due_a": 3100,
+    "due_b": 1700,
+    "received_a": 3100,
+    "received_b": 1700
+   }
+  },
+  {
+   "id": "P094",
+   "answer": "kept",
+   "type": "meeting_lift",
+   "level": 2,
+   "evaluator": "each_day_with_optout",
+   "data": {
+    "days": [
+     "2026-03-16",
+     "2026-03-17",
+     "2026-03-18",
+     "2026-03-19",
+     "2026-03-20"
+    ],
+    "pickups": [
+     "2026-03-16",
+     "2026-03-17",
+     "2026-03-19",
+     "2026-03-20"
+    ],
+    "optouts": [
+     {
+      "for_day": "2026-03-18",
+      "sent": "2026-03-17 21:30",
+      "deadline": "2026-03-17 22:00"
+     }
+    ]
+   },
+   "trace": {
+    "days": [
+     {
+      "day": "2026-03-16",
+      "picked_up": true,
+      "excused": false,
+      "ok": true
+     },
+     {
+      "day": "2026-03-17",
+      "picked_up": true,
+      "excused": false,
+      "ok": true
+     },
+     {
+      "day": "2026-03-18",
+      "picked_up": false,
+      "excused": true,
+      "ok": true
+     },
+     {
+      "day": "2026-03-19",
+      "picked_up": true,
+      "excused": false,
+      "ok": true
+     },
+     {
+      "day": "2026-03-20",
+      "picked_up": true,
+      "excused": false,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "P095",
+   "answer": "broken",
+   "type": "handover",
+   "level": 3,
+   "evaluator": "all_of",
+   "data": {
+    "checks": [
+     {
+      "evaluator": "exception_date_by",
+      "data": {
+       "exception_applies": true,
+       "deadline": "2026-09-30",
+       "exception_deadline": "2026-10-07",
+       "actual": "2026-10-05"
+      }
+     },
+     {
+      "evaluator": "exception_date_by",
+      "data": {
+       "exception_applies": true,
+       "deadline": "2026-09-30",
+       "exception_deadline": "2026-10-07",
+       "actual": "2026-10-06"
+      }
+     },
+     {
+      "evaluator": "exception_date_by",
+      "data": {
+       "exception_applies": true,
+       "deadline": "2026-09-30",
+       "exception_deadline": "2026-10-07",
+       "actual": "2026-10-07"
+      }
+     },
+     {
+      "evaluator": "count_at_most",
+      "data": {
+       "limit": 2,
+       "actual": 3
+      }
+     }
+    ]
+   },
+   "trace": {
+    "parts": [
+     {
+      "evaluator": "exception_date_by",
+      "answer": "kept",
+      "trace": {
+       "exception_applies": true,
+       "deadline_used": "2026-10-07",
+       "actual": "2026-10-05",
+       "days_after_deadline": -2
+      }
+     },
+     {
+      "evaluator": "exception_date_by",
+      "answer": "kept",
+      "trace": {
+       "exception_applies": true,
+       "deadline_used": "2026-10-07",
+       "actual": "2026-10-06",
+       "days_after_deadline": -1
+      }
+     },
+     {
+      "evaluator": "exception_date_by",
+      "answer": "kept",
+      "trace": {
+       "exception_applies": true,
+       "deadline_used": "2026-10-07",
+       "actual": "2026-10-07",
+       "days_after_deadline": 0
+      }
+     },
+     {
+      "evaluator": "count_at_most",
+      "answer": "broken",
+      "trace": {
+       "limit": 2,
+       "actual": 3,
+       "over_by": 1
+      }
+     }
+    ],
+    "parts_broken": [
+     "count_at_most"
+    ]
+   }
+  },
+  {
+   "id": "P096",
+   "answer": "kept",
+   "type": "borrowed_item",
+   "level": 1,
+   "evaluator": "date_by",
+   "data": {
+    "deadline": "2026-04-06",
+    "actual": "2026-04-05"
+   },
+   "trace": {
+    "deadline": "2026-04-06",
+    "actual": "2026-04-05",
+    "days_after_deadline": -1
+   }
+  },
+  {
+   "id": "P097",
+   "answer": "kept",
+   "type": "booking",
+   "level": 1,
+   "evaluator": "date_by",
+   "data": {
+    "deadline": "2026-08-01",
+    "actual": "2026-07-30"
+   },
+   "trace": {
+    "deadline": "2026-08-01",
+    "actual": "2026-07-30",
+    "days_after_deadline": -2
+   }
+  },
+  {
+   "id": "P098",
+   "answer": "broken",
+   "type": "meeting_lift",
+   "level": 3,
+   "evaluator": "weekly_lift_pay",
+   "data": {
+    "rate": 3,
+    "weeks": [
+     {
+      "week": "2026-03-30 to 2026-04-05",
+      "lifts": 2,
+      "paid": 6
+     },
+     {
+      "week": "2026-04-06 to 2026-04-12",
+      "lifts": 2,
+      "paid": 3
+     }
+    ]
+   },
+   "trace": {
+    "weeks": [
+     {
+      "week": "2026-03-30 to 2026-04-05",
+      "lifts": 2,
+      "owed": 6,
+      "paid": 6,
+      "ok": true
+     },
+     {
+      "week": "2026-04-06 to 2026-04-12",
+      "lifts": 2,
+      "owed": 6,
+      "paid": 3,
+      "ok": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "P099",
+   "answer": "kept",
+   "type": "joint_purchase",
+   "level": 2,
+   "evaluator": "share_exact",
+   "data": {
+    "total": 134,
+    "numerator": 1,
+    "denominator": 2,
+    "paid": 67
+   },
+   "trace": {
+    "owed": 67,
+    "paid": 67,
+    "difference": 0
+   }
+  },
+  {
+   "id": "P100",
+   "answer": "broken",
+   "type": "joint_purchase",
+   "level": 2,
+   "evaluator": "proportional_split",
+   "data": {
+    "total": 192,
+    "units_a": 16,
+    "units_b": 8,
+    "paid_a": 120,
+    "paid_b": 72
+   },
+   "trace": {
+    "owed_a": 128,
+    "owed_b": 64,
+    "paid_a": 120,
+    "paid_b": 72
+   }
+  },
+  {
+   "id": "P101",
+   "answer": "broken",
+   "type": "borrowed_item",
+   "level": 2,
+   "evaluator": "all_of",
+   "data": {
+    "checks": [
+     {
+      "evaluator": "date_by",
+      "data": {
+       "deadline": "2026-03-01",
+       "actual": "2026-03-01"
+      }
+     },
+     {
+      "evaluator": "amount_at_least",
+      "data": {
+       "required": 45,
+       "actual": 30
+      }
+     }
+    ]
+   },
+   "trace": {
+    "parts": [
+     {
+      "evaluator": "date_by",
+      "answer": "kept",
+      "trace": {
+       "deadline": "2026-03-01",
+       "actual": "2026-03-01",
+       "days_after_deadline": 0
+      }
+     },
+     {
+      "evaluator": "amount_at_least",
+      "answer": "broken",
+      "trace": {
+       "required": 45,
+       "actual": 30,
+       "shortfall": 15
+      }
+     }
+    ],
+    "parts_broken": [
+     "amount_at_least"
+    ]
+   }
+  },
+  {
+   "id": "P102",
+   "answer": "broken",
+   "type": "quiet_shared",
+   "level": 1,
+   "evaluator": "no_activity_after",
+   "data": {
+    "cutoff": "21:00",
+    "activity_end": "21:10"
+   },
+   "trace": {
+    "cutoff": "21:00",
+    "activity_end": "21:10",
+    "minutes_after_cutoff": 10
+   }
+  },
+  {
+   "id": "P103",
+   "answer": "kept",
+   "type": "quiet_shared",
+   "level": 2,
+   "evaluator": "quiet_hours",
+   "data": {
+    "start": "22:00",
+    "end": "7:00",
+    "exception": {
+     "weekdays": [
+      "Sunday"
+     ],
+     "alt_end": "6:00"
+    },
+    "events": [
+     {
+      "time": "6:20",
+      "weekday": "Sunday"
+     },
+     {
+      "time": "21:45",
+      "weekday": "Tuesday"
+     }
+    ]
+   },
+   "trace": {
+    "events": [
+     {
+      "event": "6:20",
+      "weekday": "Sunday",
+      "quiet_end_used": "6:00",
+      "in_quiet_time": false
+     },
+     {
+      "event": "21:45",
+      "weekday": "Tuesday",
+      "quiet_end_used": "7:00",
+      "in_quiet_time": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "P104",
+   "answer": "broken",
+   "type": "delivery",
+   "level": 2,
+   "evaluator": "exception_count_at_least",
+   "data": {
+    "exception_applies": true,
+    "normal_min": 30,
+    "exception_min": 20,
+    "actual": 18
+   },
+   "trace": {
+    "exception_applies": true,
+    "required_at_least": 20,
+    "actual": 18
+   }
+  },
+  {
+   "id": "P105",
+   "answer": "broken",
+   "type": "delivery",
+   "level": 2,
+   "evaluator": "share_exact",
+   "data": {
+    "total": 1400,
+    "numerator": 1,
+    "denominator": 2,
+    "paid": 600
+   },
+   "trace": {
+    "owed": 700,
+    "paid": 600,
+    "difference": -100
+   }
+  },
+  {
+   "id": "P106",
+   "answer": "kept",
+   "type": "handover",
+   "level": 3,
+   "evaluator": "cover_pay",
+   "data": {
+    "shifts": 4,
+    "hours_each": 6,
+    "rate": 12,
+    "bonus_if_more_than": 3,
+    "bonus": 20,
+    "return_date": "2026-03-09",
+    "within_days": 10,
+    "paid": 308,
+    "paid_date": "2026-03-19"
+   },
+   "trace": {
+    "hours": 24,
+    "bonus": 20,
+    "owed": 308,
+    "paid": 308,
+    "deadline": "2026-03-19",
+    "paid_date": "2026-03-19"
+   }
+  },
+  {
+   "id": "P107",
+   "answer": "kept",
+   "type": "keeping",
+   "level": 2,
+   "evaluator": "every_weekday",
+   "data": {
+    "weekday": "Monday",
+    "from": "2026-03-03",
+    "to": "2026-03-15",
+    "done": [
+     "2026-03-09"
+    ]
+   },
+   "trace": {
+    "required_days": [
+     "2026-03-09"
+    ],
+    "missing": [],
+    "other_days_done": []
+   }
+  },
+  {
+   "id": "P108",
+   "answer": "broken",
+   "type": "booking",
+   "level": 3,
+   "evaluator": "all_of",
+   "data": {
+    "checks": [
+     {
+      "evaluator": "facts_all",
+      "data": {
+       "facts": [
+        {
+         "name": "written notice before arrival",
+         "ok": true
+        }
+       ]
+      }
+     },
+     {
+      "evaluator": "product_exact",
+      "data": {
+       "unit": 15,
+       "count": 7,
+       "paid": 90
+      }
+     }
+    ]
+   },
+   "trace": {
+    "parts": [
+     {
+      "evaluator": "facts_all",
+      "answer": "kept",
+      "trace": {
+       "checked": 1,
+       "failed": []
+      }
+     },
+     {
+      "evaluator": "product_exact",
+      "answer": "broken",
+      "trace": {
+       "owed": 105,
+       "paid": 90,
+       "difference": -15
+      }
+     }
+    ],
+    "parts_broken": [
+     "product_exact"
+    ]
+   }
+  },
+  {
+   "id": "P109",
+   "answer": "kept",
+   "type": "media_use",
+   "level": 2,
+   "evaluator": "within_working_days",
+   "data": {
+    "start": "2026-11-13",
+    "working_days": 2,
+    "holidays": [],
+    "actual": "2026-11-17"
+   },
+   "trace": {
+    "deadline": "2026-11-17",
+    "deadline_weekday": "Tuesday",
+    "weekend_days_skipped": 2,
+    "holidays_skipped": 0,
+    "actual": "2026-11-17",
+    "days_after_deadline": 0
+   }
+  },
+  {
+   "id": "P110",
+   "answer": "kept",
+   "type": "loan",
+   "level": 3,
+   "evaluator": "instalments",
+   "data": {
+    "instalments": [
+     {
+      "due": "2026-02-01",
+      "amount": 400
+     },
+     {
+      "due": "2026-03-01",
+      "amount": 400
+     },
+     {
+      "due": "2026-04-01",
+      "amount": 400
+     }
+    ],
+    "payments": [
+     {
+      "date": "2026-01-30",
+      "amount": 400
+     },
+     {
+      "date": "2026-02-27",
+      "amount": 800
+     }
+    ]
+   },
+   "trace": {
+    "instalments": [
+     {
+      "due": "2026-02-01",
+      "covered_on": "2026-01-30",
+      "days_late": -2
+     },
+     {
+      "due": "2026-03-01",
+      "covered_on": "2026-02-27",
+      "days_late": -2
+     },
+     {
+      "due": "2026-04-01",
+      "covered_on": "2026-02-27",
+      "days_late": -33
+     }
+    ],
+    "total_due": 1200,
+    "total_paid": 1200
+   }
+  },
+  {
+   "id": "P111",
+   "answer": "kept",
+   "type": "quiet_shared",
+   "level": 3,
+   "evaluator": "kitchen_rules",
+   "data": {
+    "clean_within_minutes": 30,
+    "late_cook_after": "21:00",
+    "dishwasher_before": "9:00",
+    "cooks": [
+     {
+      "who": "Vik",
+      "cook_end": "19:40",
+      "cleaned": "20:05",
+      "dishwasher": null
+     },
+     {
+      "who": "Wren",
+      "cook_end": "22:00",
+      "cleaned": "22:25",
+      "dishwasher": "8:30"
+     }
+    ]
+   },
+   "trace": {
+    "cooks": [
+     {
+      "who": "Vik",
+      "clean_by": "20:10",
+      "cleaned": "20:05",
+      "late_cook": false,
+      "dishwasher_ok": true,
+      "ok": true
+     },
+     {
+      "who": "Wren",
+      "clean_by": "22:30",
+      "cleaned": "22:25",
+      "late_cook": true,
+      "dishwasher_ok": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "P112",
+   "answer": "broken",
+   "type": "booking",
+   "level": 1,
+   "evaluator": "date_by",
+   "data": {
+    "deadline": "2026-05-03",
+    "actual": "2026-05-04"
+   },
+   "trace": {
+    "deadline": "2026-05-03",
+    "actual": "2026-05-04",
+    "days_after_deadline": 1
+   }
+  },
+  {
+   "id": "P113",
+   "answer": "kept",
+   "type": "chores",
+   "level": 3,
+   "evaluator": "points_at_least",
+   "data": {
+    "weights": {
+     "hoovering": 2,
+     "bathroom": 3,
+     "kitchen_floor": 1,
+     "washing_load": 1
+    },
+    "min_points": 10,
+    "counts": {
+     "Nia": {
+      "hoovering": 2,
+      "bathroom": 1,
+      "washing_load": 3
+     },
+     "Tom": {
+      "bathroom": 2,
+      "kitchen_floor": 3,
+      "washing_load": 1
+     }
+    }
+   },
+   "trace": {
+    "min_points": 10,
+    "people": [
+     {
+      "person": "Nia",
+      "points": 10,
+      "ok": true
+     },
+     {
+      "person": "Tom",
+      "points": 10,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "P114",
+   "answer": "kept",
+   "type": "loan",
+   "level": 1,
+   "evaluator": "date_by",
+   "data": {
+    "deadline": "2025-09-30",
+    "actual": "2025-09-30"
+   },
+   "trace": {
+    "deadline": "2025-09-30",
+    "actual": "2025-09-30",
+    "days_after_deadline": 0
+   }
+  },
+  {
+   "id": "P115",
+   "answer": "broken",
+   "type": "room_rent",
+   "level": 2,
+   "evaluator": "only_if",
+   "data": {
+    "happened": true,
+    "conditions": [
+     {
+      "name": "written agreement before storing",
+      "ok": false
+     }
+    ]
+   },
+   "trace": {
+    "happened": true,
+    "conditions_failed": [
+     "written agreement before storing"
+    ]
+   }
+  },
+  {
+   "id": "P116",
+   "answer": "kept",
+   "type": "quiet_shared",
+   "level": 1,
+   "evaluator": "date_by",
+   "data": {
+    "deadline": "2026-05-01",
+    "actual": "2026-05-01"
+   },
+   "trace": {
+    "deadline": "2026-05-01",
+    "actual": "2026-05-01",
+    "days_after_deadline": 0
+   }
+  },
+  {
+   "id": "P117",
+   "answer": "broken",
+   "type": "handover",
+   "level": 1,
+   "evaluator": "time_by",
+   "data": {
+    "deadline": "17:45",
+    "actual": "17:52"
+   },
+   "trace": {
+    "deadline": "17:45",
+    "actual": "17:52",
+    "minutes_after_deadline": 7
+   }
+  },
+  {
+   "id": "P118",
+   "answer": "broken",
+   "type": "quiet_shared",
+   "level": 3,
+   "evaluator": "practice_rules",
+   "data": {
+    "quiet_from": "20:00",
+    "quiet_to": "9:00",
+    "max_minutes_per_day": 60,
+    "banned_weekdays": [
+     "Sunday"
+    ],
+    "sessions": [
+     {
+      "weekday": "Monday",
+      "start": "17:00",
+      "end": "17:50"
+     },
+     {
+      "weekday": "Wednesday",
+      "start": "18:30",
+      "end": "19:35"
+     },
+     {
+      "weekday": "Friday",
+      "start": "9:00",
+      "end": "9:45"
+     },
+     {
+      "weekday": "Saturday",
+      "start": "10:00",
+      "end": "10:40"
+     },
+     {
+      "weekday": "Saturday",
+      "start": "16:00",
+      "end": "16:30"
+     }
+    ]
+   },
+   "trace": {
+    "sessions": [
+     {
+      "weekday": "Monday",
+      "minutes": 50,
+      "in_quiet_time": false,
+      "banned_day": false
+     },
+     {
+      "weekday": "Wednesday",
+      "minutes": 65,
+      "in_quiet_time": false,
+      "banned_day": false
+     },
+     {
+      "weekday": "Friday",
+      "minutes": 45,
+      "in_quiet_time": false,
+      "banned_day": false
+     },
+     {
+      "weekday": "Saturday",
+      "minutes": 40,
+      "in_quiet_time": false,
+      "banned_day": false
+     },
+     {
+      "weekday": "Saturday",
+      "minutes": 30,
+      "in_quiet_time": false,
+      "banned_day": false
+     }
+    ],
+    "minutes_per_day": {
+     "Monday": 50,
+     "Wednesday": 65,
+     "Friday": 45,
+     "Saturday": 70
+    },
+    "days_over_limit": {
+     "Wednesday": 65,
+     "Saturday": 70
+    }
+   }
+  },
+  {
+   "id": "P119",
+   "answer": "kept",
+   "type": "booking",
+   "level": 2,
+   "evaluator": "free_cancellation",
+   "data": {
+    "event": "2026-09-12",
+    "cancel": "2026-08-29",
+    "min_days": 14,
+    "charged": 0
+   },
+   "trace": {
+    "days_before": 14,
+    "free_cancellation_due": true,
+    "charged": 0
+   }
+  },
+  {
+   "id": "P120",
+   "answer": "broken",
+   "type": "meeting_lift",
+   "level": 1,
+   "evaluator": "count_at_least",
+   "data": {
+    "required": 20,
+    "actual": 15
+   },
+   "trace": {
+    "required_at_least": 20,
+    "actual": 15,
+    "enough": false
+   }
+  }
+ ]
+}

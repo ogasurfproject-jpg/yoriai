@@ -84,6 +84,13 @@ jobs:
           node portable/clause.mjs question records/clause-1/clause.json records/clause-1/statements.json | cmp - records/clause-1/question.json
           node records/clause-2/make.mjs --check
           node records/council-1/count.mjs --check
+          node records/council-3/count.mjs --check
+          (cd records/council-3 && python3 check.py)
+          node ways/ways_test.mjs
+          node ways/ways.mjs pin records/council-5/final60.json | cmp - records/council-5/final60_requests.json
+          python3 -I ways/ways.py pin records/council-5/final60.json | cmp - records/council-5/final60_requests.json
+          python3 -I ways/count.py --self-test
+          (cd records/council-5 && python3 check_practice.py practice120.json answers.json)
       - name: The packages build from this commit and pass their own selftest
         run: |
           python3 packages/build.py --out build-out

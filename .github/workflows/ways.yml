@@ -1,0 +1,158 @@
+# The same question put to the four small judges in one or more ways of ways/ways.mjs, on Linux on x86-64. Each judge's work in
+# each way is cut into shares of at most about four hours; the parts of each way are joined to a record, the record is counted again
+# from its answers, and, for the practice set, counted against its answers. Started by hand only.
+name: ways
+
+on:
+  workflow_dispatch:
+    inputs:
+      ways:
+        description: "Ways, as w0,w2,w4 (w0 is yoriai-council-v1 itself)"
+        type: string
+        default: "w0,w1,w2,w3,w4,w5"
+      question:
+        description: "A question file of this repository"
+        type: string
+        default: records/council-5/practice120_part1.json
+      judges:
+        description: "A list of judges of this repository"
+        type: string
+        default: portable/models.json
+      answers:
+        description: "The open answers to count the records against (leave empty for a sealed set)"
+        type: string
+        default: records/council-5/answers.json
+      minutes:
+        description: "The longest share, in minutes, by the long estimate"
+        type: string
+        default: "240"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: council              # the same group as council.yml: one council at a time. A second run started while one waits replaces it:
+  cancel-in-progress: false   # start the next round only when the one before has finished, or the one waiting is cancelled unseen.
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+      - run: node ways/ways_test.mjs
+      - run: python3 -I ways/count.py --self-test
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      jobs: ${{ steps.count.outputs.jobs }}
+      ways: ${{ steps.count.outputs.ways }}
+    env:
+      WAYS: ${{ inputs.ways }}
+      QUESTION: ${{ inputs.question }}
+      JUDGES: ${{ inputs.judges }}
+      MINUTES: ${{ inputs.minutes }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+      - id: count
+        run: |
+          node ways/ways.mjs fit "$QUESTION"
+          jobs="$(node ways/ways.mjs matrix "$WAYS" "$QUESTION" --judges "$JUDGES" --minutes "$MINUTES")"
+          echo "jobs=$jobs" >> "$GITHUB_OUTPUT"
+          echo "ways=$(node -p 'JSON.stringify(process.env.WAYS.split(","))')" >> "$GITHUB_OUTPUT"
+          node -p '`${JSON.parse(process.argv[1]).length} jobs`' "$jobs"
+  part:
+    needs: [test, plan]
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 8           # of the 20 jobs the account may run at once
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    runs-on: ubuntu-24.04
+    env:
+      QUESTION: ${{ inputs.question }}
+      JUDGES: ${{ inputs.judges }}
+      WAY: ${{ matrix.way }}
+      JUDGE: ${{ matrix.judge }}
+      SHARE: ${{ matrix.share }}
+      OF: ${{ matrix.of }}
+      WAYS_TIMES: times.jsonl
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+      # The answers a job that timed out or broke down had kept: taken up again when the job is run again (no answer is asked twice).
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: kept-${{ matrix.way }}-${{ matrix.judge }}-${{ matrix.share }}
+          path: work
+      - run: node ways/ways.mjs part "$WAY" "$JUDGE" "$QUESTION" part.json --judges "$JUDGES" --dir work --share "$SHARE/$OF"
+        timeout-minutes: 325      # below the job's own limit, so that the step after it still puts away what was answered
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kept-${{ matrix.way }}-${{ matrix.judge }}-${{ matrix.share }}
+          path: work/ways-*/*.jsonl
+          if-no-files-found: ignore
+          overwrite: true
+          retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: part-${{ matrix.way }}-${{ matrix.judge }}-${{ matrix.share }}
+          path: |
+            part.json
+            times.jsonl
+          if-no-files-found: error
+  join:
+    needs: [plan, part]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      QUESTION: ${{ inputs.question }}
+      JUDGES: ${{ inputs.judges }}
+      ANSWERS: ${{ inputs.answers }}
+      WAYS: ${{ inputs.ways }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: part-*
+          path: parts
+      - run: |
+          set -euo pipefail
+          for w in ${WAYS//,/ }; do
+            node ways/ways.mjs join "$w" "$QUESTION" parts/part-"$w"-*/part.json --judges "$JUDGES" --out "record-$w.json"
+            node ways/ways.mjs check "record-$w.json"
+          done
+          cat parts/part-*/times.jsonl > times.jsonl
+          sha256sum record-*.json
+          if [ -n "$ANSWERS" ]; then python3 -I ways/count.py "$ANSWERS" record-*.json --question "$QUESTION" --json count.json | tee count.md; fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: records
+          path: |
+            record-*.json
+            times.jsonl
+            count.*
+          if-no-files-found: error
