@@ -56,6 +56,7 @@ jobs:
     env:
       QUESTION: ${{ inputs.question }}
       JUDGES: ${{ inputs.judges }}
+      MACHINES: ${{ inputs.machines }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -65,7 +66,9 @@ jobs:
           node-version: 24.24.0
       - id: count
         run: |
-          list="$(node portable/council.mjs shares "$QUESTION" --judges "$JUDGES")"
+          # a run may have 256 jobs: four judges times the kinds of machine times the shares
+          case "$MACHINES" in "Linux on x86-64") most=60;; "Linux on ARM and Windows") most=30;; *) most=16;; esac
+          list="$(node portable/council.mjs shares "$QUESTION" --judges "$JUDGES" --most "$most")"
           names="$(node -p 'JSON.stringify(JSON.parse(fs.readFileSync(process.env.JUDGES, "utf8")).models.map((m) => m.name))')"
           echo "list=$list" >> "$GITHUB_OUTPUT"
           echo "names=$names" >> "$GITHUB_OUTPUT"
