@@ -27,6 +27,8 @@ ask the judges, and the decisions and the fingerprint come as a comment (`counci
 
 The first council is in [`records/council-1/`](records/council-1/): the same record on three kinds of machine, seven of twelve disputes decided, six of them rightly.
 Of sixty harder items it decided 39, 28 of them rightly. On those, leaving out the votes that turn with the options did not make the decisions better.
+Of sixty other disputes, written after the larger judges had been chosen and with the right answers sealed until both records were there, the small four decided 35, 32 of them rightly, and the larger four 48, 45 of them
+rightly ([`records/council-3/`](records/council-3/)). One of the larger judges alone, Gemma 4 12B, was right on 57.
 
 ## 1. The question
 

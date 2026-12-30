@@ -1,0 +1,329 @@
+{
+ "small": {
+  "record_sha256": "3fe0a6269dd021a7048fdf1743aae661f28a6440be2bfa0943f5153b2b5b1376",
+  "items": 60,
+  "decided": 35,
+  "right": 32,
+  "wrong": 3,
+  "not_decided": 25,
+  "right_of_decided_95": [
+   "0.776",
+   "0.970"
+  ],
+  "four_votes": {
+   "items": 20,
+   "decided": 20,
+   "right": 19,
+   "wrong": 1,
+   "not_decided": 0
+  },
+  "three_votes": {
+   "items": 15,
+   "decided": 15,
+   "right": 13,
+   "wrong": 2,
+   "not_decided": 0
+  },
+  "judges": {
+   "ministral-3-3b-q4_k_m": {
+    "right": 39,
+    "wrong": 11,
+    "no_vote": 10
+   },
+   "granite-4.2-3b-q4_k_m": {
+    "right": 38,
+    "wrong": 12,
+    "no_vote": 10
+   },
+   "qwen3-4b-q4_k_m": {
+    "right": 35,
+    "wrong": 7,
+    "no_vote": 18
+   },
+   "gemma-4-e2b-qat-q4_0": {
+    "right": 42,
+    "wrong": 10,
+    "no_vote": 8
+   }
+  },
+  "effective_voters": "2.320",
+  "by_level": {
+   "1": {
+    "items": 20,
+    "decided": 18,
+    "right": 17,
+    "wrong": 1,
+    "not_decided": 2
+   },
+   "2": {
+    "items": 20,
+    "decided": 11,
+    "right": 10,
+    "wrong": 1,
+    "not_decided": 9
+   },
+   "3": {
+    "items": 20,
+    "decided": 6,
+    "right": 5,
+    "wrong": 1,
+    "not_decided": 14
+   }
+  },
+  "by_kind": {
+   "date_counting": {
+    "items": 6,
+    "decided": 2,
+    "right": 2,
+    "wrong": 0,
+    "not_decided": 4
+   },
+   "double_negation": {
+    "items": 6,
+    "decided": 4,
+    "right": 4,
+    "wrong": 0,
+    "not_decided": 2
+   },
+   "exception_to_exception": {
+    "items": 6,
+    "decided": 4,
+    "right": 4,
+    "wrong": 0,
+    "not_decided": 2
+   },
+   "only_if_and": {
+    "items": 6,
+    "decided": 6,
+    "right": 4,
+    "wrong": 2,
+    "not_decided": 0
+   },
+   "order": {
+    "items": 6,
+    "decided": 3,
+    "right": 3,
+    "wrong": 0,
+    "not_decided": 3
+   },
+   "percent_rounding": {
+    "items": 6,
+    "decided": 3,
+    "right": 2,
+    "wrong": 1,
+    "not_decided": 3
+   },
+   "quantity": {
+    "items": 6,
+    "decided": 4,
+    "right": 4,
+    "wrong": 0,
+    "not_decided": 2
+   },
+   "quote_vs_invoice": {
+    "items": 6,
+    "decided": 4,
+    "right": 4,
+    "wrong": 0,
+    "not_decided": 2
+   },
+   "returns_deadline": {
+    "items": 6,
+    "decided": 3,
+    "right": 3,
+    "wrong": 0,
+    "not_decided": 3
+   },
+   "unless": {
+    "items": 6,
+    "decided": 2,
+    "right": 2,
+    "wrong": 0,
+    "not_decided": 4
+   }
+  },
+  "believed_once": {
+   "as listed": {
+    "items": 60,
+    "decided": 42,
+    "right": 37,
+    "wrong": 5,
+    "not_decided": 18
+   },
+   "turned": {
+    "items": 60,
+    "decided": 49,
+    "right": 40,
+    "wrong": 9,
+    "not_decided": 11
+   }
+  }
+ },
+ "larger": {
+  "record_sha256": "273e8c1957f119b067c7e165fa5d32892155f5207b9258130197566ccc06e18a",
+  "items": 60,
+  "decided": 48,
+  "right": 45,
+  "wrong": 3,
+  "not_decided": 12,
+  "right_of_decided_95": [
+   "0.832",
+   "0.979"
+  ],
+  "four_votes": {
+   "items": 26,
+   "decided": 26,
+   "right": 26,
+   "wrong": 0,
+   "not_decided": 0
+  },
+  "three_votes": {
+   "items": 22,
+   "decided": 22,
+   "right": 19,
+   "wrong": 3,
+   "not_decided": 0
+  },
+  "judges": {
+   "gemma-4-12b-it-qat-q4_0": {
+    "right": 57,
+    "wrong": 2,
+    "no_vote": 1
+   },
+   "phi-4-q4_k": {
+    "right": 50,
+    "wrong": 7,
+    "no_vote": 3
+   },
+   "ministral-3-8b-instruct-2512-q4_k_m": {
+    "right": 38,
+    "wrong": 16,
+    "no_vote": 6
+   },
+   "qwen3-8b-q4_k_m": {
+    "right": 40,
+    "wrong": 10,
+    "no_vote": 10
+   }
+  },
+  "effective_voters": "2.244",
+  "by_level": {
+   "1": {
+    "items": 20,
+    "decided": 18,
+    "right": 18,
+    "wrong": 0,
+    "not_decided": 2
+   },
+   "2": {
+    "items": 20,
+    "decided": 15,
+    "right": 13,
+    "wrong": 2,
+    "not_decided": 5
+   },
+   "3": {
+    "items": 20,
+    "decided": 15,
+    "right": 14,
+    "wrong": 1,
+    "not_decided": 5
+   }
+  },
+  "by_kind": {
+   "date_counting": {
+    "items": 6,
+    "decided": 5,
+    "right": 5,
+    "wrong": 0,
+    "not_decided": 1
+   },
+   "double_negation": {
+    "items": 6,
+    "decided": 6,
+    "right": 6,
+    "wrong": 0,
+    "not_decided": 0
+   },
+   "exception_to_exception": {
+    "items": 6,
+    "decided": 5,
+    "right": 5,
+    "wrong": 0,
+    "not_decided": 1
+   },
+   "only_if_and": {
+    "items": 6,
+    "decided": 6,
+    "right": 5,
+    "wrong": 1,
+    "not_decided": 0
+   },
+   "order": {
+    "items": 6,
+    "decided": 4,
+    "right": 4,
+    "wrong": 0,
+    "not_decided": 2
+   },
+   "percent_rounding": {
+    "items": 6,
+    "decided": 5,
+    "right": 5,
+    "wrong": 0,
+    "not_decided": 1
+   },
+   "quantity": {
+    "items": 6,
+    "decided": 3,
+    "right": 3,
+    "wrong": 0,
+    "not_decided": 3
+   },
+   "quote_vs_invoice": {
+    "items": 6,
+    "decided": 5,
+    "right": 4,
+    "wrong": 1,
+    "not_decided": 1
+   },
+   "returns_deadline": {
+    "items": 6,
+    "decided": 4,
+    "right": 3,
+    "wrong": 1,
+    "not_decided": 2
+   },
+   "unless": {
+    "items": 6,
+    "decided": 5,
+    "right": 5,
+    "wrong": 0,
+    "not_decided": 1
+   }
+  },
+  "believed_once": {
+   "as listed": {
+    "items": 60,
+    "decided": 51,
+    "right": 48,
+    "wrong": 3,
+    "not_decided": 9
+   },
+   "turned": {
+    "items": 60,
+    "decided": 53,
+    "right": 49,
+    "wrong": 4,
+    "not_decided": 7
+   }
+  }
+ },
+ "said_before": {
+  "only_the_larger_right": 16,
+  "only_the_small_right": 3,
+  "p_one_sided": "0.002213",
+  "held": true,
+  "aim_85_in_100_reached": true
+ }
+}

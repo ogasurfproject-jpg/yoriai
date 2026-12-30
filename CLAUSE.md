@@ -14,8 +14,9 @@ npx yoriai clause --check ruling.json clause.json statements.json record.json   
 
 From version 0.16.25 of the package on. It needs Node.js 24, about 10 GB of room for the four judges, and no key or account. Nothing is sent anywhere.
 
-Without a command line, [clause.yoriai-ai.com](https://clause.yoriai-ai.com) does everything but asking the judges in a browser: write a clause, read one, write down what each side says, and check a ruling. Nothing that is typed
-there leaves the page ([`clause-page/`](clause-page/)).
+Without a command line, [clause.yoriai-ai.com](https://clause.yoriai-ai.com) does it in a browser: write a clause, read one, write down what each side says, and check a ruling. Nothing that is typed
+there leaves the page ([`clause-page/`](clause-page/)). Its page [`/ask`](https://clause.yoriai-ai.com/ask) asks the four small judges in the browser too, on a computer with 10 GB of room: the models come from their makers, and nothing of the
+case is sent.
 
 ## 1. What is agreed beforehand
 
@@ -30,7 +31,7 @@ The fingerprint of the clause is the SHA-256 of its one form. Put it into the co
 `statements.json` names the clause by its fingerprint and holds what both sides say happened (`both`, may be empty) and what each side says. **Both have to agree on this file before anybody runs it**: it is
 the only thing left that decides the ruling. Exchange its fingerprint first, then run.
 
-A statement is refused when a line in it begins like a part of the case, such as "The painter says:". What a side says reaches the judges as lines that begin with `>`, so that whatever a side writes, however its words look, stays inside its own part.
+A statement is refused when a line in it begins like a part of the case, such as "The painter says:". What a side says reaches the judges as lines that begin with `>`, so that every line of it is marked as that side's. The mark is no guarantee: a judge can still be taken in by what it reads.
 
 Before you sign, run `read`: its last line is `CLAUSE` and the fingerprint. A text of the clause that runs over several lines is printed with six spaces before each further line, so that nothing written in it can look like a line of the program.
 It shows what follows from each answer and from no decision, and says of each judge whether it is the file this program knows by that name. A judge with a known name and another file is a model the other side chose. The two sides are refused when a reader cannot tell their names apart, and so is a clause that names the same weights twice.
@@ -47,7 +48,8 @@ happens then.
 
 - **It does not find out what happened.** The judges read what the two sides say, and nothing else. Whoever lies well can win. A statement can also hold a command to the judges; how often that works is being measured ([`records/clause-2`](records/clause-2/)). Use it where the facts are in files both can see, and put them into `both`.
 - **The clause can lean.** Who writes the options and `undecided` can make a decision unlikely and no decision good for one side, for example with many options that mean almost the same. Read them as the other side would.
-- **The judges are weak.** Four small models. On sixty hard items about rules they decided 39, of which 28 rightly ([`records/council-1`](records/council-1/)). Try your clause on cases whose answer you know before you rely on it.
+- **The judges are weak.** Four small models. On sixty hard items about rules they decided 39, of which 28 rightly ([`records/council-1`](records/council-1/)); on sixty disputes about whether a rule was kept 35, of which 32 rightly, and four larger judges
+  48, of which 45 rightly ([`records/council-3`](records/council-3/)). Try your clause on cases whose answer you know before you rely on it.
 - **It is not a court and not arbitration under any law.** It is a way to reach a decision that two sides said they would accept. Whether that binds them is for their contract and their law to say. Ask a lawyer before money hangs on it.
 - **Not about people.** Not for decisions about a person's work, health, credit or rights.
 
@@ -64,7 +66,7 @@ JSON as in [`COUNCIL.md`](COUNCIL.md), section 7, with the parts in the order of
 - **Ruling**: `format` `yoriai-ruling-v1`, `clause_sha256`, `statements_sha256`, `question_sha256`, `record_sha256`, `heard` (for each item `item`, `heard_first` as the id of the side, and `decision`, `count` and `no_vote` as the record's decision of that item), `decision`, `outcome` (the clause's `undecided` when there is no decision); written with
   one space of indent and a line break at the end. The ruling is made only from a record whose question is this one and whose `judges` are the clause's, in its order, and only when each judge of the clause comes from an `https://` address and runs on an engine that this version of the program has, with the same `wasm_sha256`. In counting that record, the clause's judges stand in for the judges this program knows by the same names.
 
-What the judges call a side is read with the tables of Unicode 16.0, as JavaScript's `\p{L}`, `\p{M}`, `\p{N}` and `\p{Script=...}` read them: the first character a letter or digit, then letters, marks, digits, spaces and `.'-`, up to 60 characters. Two sides are the same when their names are after Unicode's NFKD, without marks, in small letters, with the Cyrillic and Greek letters `авекмнорстухіјѕԁһӏԛԝ` and `αβεηικμνορτυχϲϳ` read as `abekmhopctyxijsdhlqw` and `abenikuvoptuxcj`, and white space as one space. A name with characters of more than one of Latin, Cyrillic and Greek is refused; every character counts, so a Roman numeral (of the Latin script) and a Cyrillic letter do not go together. A line of a statement begins like a part of the case when, after white space and any of `>*#_"'-`, it holds `What was agreed`, `What both sides say` or `NAME says`, in any case (as Unicode's simple case folding reads it, so that U+017F, the long s, is an `s`) and with any white space between the words, then white space or `*_"')`, then `:`.
+What the judges call a side is read with the tables of Unicode 16.0, as JavaScript's `\p{L}`, `\p{M}`, `\p{N}` and `\p{Script=...}` read them: the first character a letter or digit, then letters, marks, digits, spaces and `.'-`, up to 60 characters. Two sides are the same when their names are after Unicode's NFKD, without marks, each character by itself in small letters and `ς` as `σ`, with the Cyrillic and Greek letters `авекмнорстухіјѕԁһӏԛԝ` and `αβεηικμνορτυχϲϳ` read as `abekmhopctyxijsdhlqw` and `abenikuvoptuxcj`, and white space as one space. A name with characters of more than one of Latin, Cyrillic and Greek is refused; every character counts, so a Roman numeral (of the Latin script) and a Cyrillic letter do not go together. A line of a statement begins like a part of the case when, after white space and any of `>*#_"'-`, it holds `What was agreed`, `What both sides say` or `NAME says`, in any case (as Unicode's simple case folding reads it, so that U+017F, the long s, is an `s`, and U+0131, the dotless i, is not an `i`) and with any white space between the words, then white space or `*_"')`, then `:`.
 
 `--check` asks every answer of the record again, which takes about as long as asking the judges. With `--draw N` it asks N of them, drawn on this computer, and says `RULING_FOLLOWS` instead of `RULING_CHECKED`: the ruling follows from the record, but the answers that were not asked again may be made up.
 

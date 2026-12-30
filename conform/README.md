@@ -15,7 +15,7 @@ Your program offers seven commands on its command line: [`CONTRACT.md`](CONTRACT
 [`vectors/conform-v1.json`](../vectors/conform-v1.json) to it, several at a time, and compares what comes out. Every answer is in those
 files, so it runs nothing of `portable/` or `python/`.
 
-The last line is `CONFORMS 472 of 472 council-v1 clause-v1 conform-v1`, or `CONFORMS_NOT` with how many matched. Above it, each case that
+The last line is `CONFORMS 477 of 477 council-v1 clause-v1 conform-v1`, or `CONFORMS_NOT` with how many matched. Above it, each case that
 did not pass is named, with the folder that holds its input files, what your program gave and what the case wanted.
 
 **What it says.** That your program, on your computer, gave what these cases have to give. Not that it is right on other inputs, and nothing

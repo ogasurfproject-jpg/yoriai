@@ -12,8 +12,6 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import yoriai_clause as ycl  # noqa: E402
 import yoriai_council as yc  # noqa: E402
 
-PINS = ("maker", "url", "size", "sha256", "module", "wasm_sha256")
-
 
 def refuse(why):
     sys.stdout.write("REFUSED %s\n" % str(why).split("\n")[0])
@@ -49,12 +47,7 @@ def main(verb, a):
         print("RECORD " + yc.sha(f))
     elif verb == "check-record":
         b = raw(a[0])
-        r = yc.recount(b)
-        known = ycl.known_judges()
-        for j in r["judges"]:
-            k = known.get(j["name"])
-            if k and any(k[p] != j[p] for p in PINS):
-                refuse("%s is not the judge this program knows by that name" % j["name"])
+        yc.check(b)
         print("COUNTED " + yc.sha(b))
     elif verb == "clause":
         print("CLAUSE " + ycl.fingerprint(ycl.read(a[0], ycl.clause_of)))

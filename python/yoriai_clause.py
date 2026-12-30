@@ -27,10 +27,10 @@ import yoriai_council as yc  # noqa: E402
 
 Refused, need, SPACE = yc.Refused, yc.need, yc.SPACE
 HERE = os.path.dirname(os.path.abspath(__file__))
-PORTABLE = os.path.join(HERE, "..", "portable")
 CLAUSE, STATEMENTS, RULING, QUESTION = "yoriai-clause-v1", "yoriai-statements-v1", "yoriai-ruling-v1", "yoriai-council-question-v1"
 PARTS = ("format", "title", "parties", "agreed", "question", "purpose", "options", "outcomes", "undecided", "judges")
-PINS = ("name", "maker", "url", "size", "sha256", "module", "wasm_sha256")
+PINS = ("name",) + yc.PINS
+engines, known_judges = yc.engines, yc.known_judges
 AGREED, BOTH = "What was agreed", "What both sides say"
 HOW = ("Each item is one case: what was agreed, and what each side says. What only one side says is a claim, not a fact. Judge only by what was "
        "agreed.")
@@ -164,8 +164,9 @@ def name_ok(v):
 
 
 def skeleton(v):
-    """Two names that a reader cannot tell apart have the same skeleton."""
-    s = "".join(c for c in unicodedata.normalize("NFKD", v) if not _in(c, "M")).lower()
+    """Two names that a reader cannot tell apart have the same skeleton. Small letters are made one character at a time, and the two small sigmas are
+    one: made from the whole name, a sigma depends on what stands around it, and that on the version of Unicode this Python has."""
+    s = "".join(c.lower() for c in unicodedata.normalize("NFKD", v) if not _in(c, "M")).replace("\u03c2", "\u03c3")
     return re.sub("[%s]+" % re.escape(SPACE), " ", "".join(LOOK.get(c, c) for c in s)).strip(" ")
 
 
@@ -261,7 +262,9 @@ def statements_of(x, c):
     ids, s = list(c["parties"]), x.get("statements")
     need(isinstance(s, dict) and sorted(s) == sorted(ids), "statements has to hold what each side says: %s" % ", ".join(ids))
     sp = "[%s]" % re.escape(SPACE)
-    heads = [re.escape(h).replace("\\ ", sp + "+") for h in [AGREED, BOTH] + [v + " says" for v in c["parties"].values()]]
+    # re.I takes a dotless i and a capital I with a dot for an i; simple case folding (and the other program) does not, so these four are spelled out
+    one = {"i": "(?-i:[iI])", "I": "(?-i:[iI])", "\u0130": "(?-i:\u0130)", "\u0131": "(?-i:\u0131)", " ": sp + "+"}
+    heads = ["".join(one.get(ch) or re.escape(ch) for ch in h) for h in [AGREED, BOTH] + [v + " says" for v in c["parties"].values()]]
     head = re.compile("^(?:%s|[>*#_\"'-])*(?:%s)(?:%s|[*_\"')])*:" % (sp, "|".join(heads), sp), re.I | re.M)
 
     def say(v, what, empty):
@@ -289,19 +292,6 @@ def question_for(c, s):
     return yc.question_of({"format": QUESTION, "title": c["title"], "question": c["question"],
                            "purpose": "%s\n%s%s" % (trim(c["purpose"]), HOW, QUOTED) if c["purpose"] else HOW + QUOTED,
                            "options": c["options"], "items": [{"id": "Q01", "text": one(ids)}, {"id": "Q02", "text": one(ids[::-1])}]})
-
-
-def engines():
-    """The engine of each module, as portable/signed_answers.json pins it."""
-    return dict((k, v[1]["sha256"]) for k, v in json.load(open(os.path.join(PORTABLE, "signed_answers.json"), encoding="utf-8"))["modules"].items())
-
-
-def known_judges():
-    out = {}
-    for f in ("models.json", "larger.json"):
-        for j in json.load(open(os.path.join(PORTABLE, f), encoding="utf-8"))["models"]:
-            out[j["name"]] = dict(j, wasm_sha256=engines().get(j["module"]))  # as a Map in JavaScript: the later file wins
-    return out
 
 
 def engine_check(c):

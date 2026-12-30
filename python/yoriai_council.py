@@ -21,6 +21,8 @@ from yoriai_measure import ABSTAIN_WORDS, measure  # noqa: E402
 
 FORMAT, QUESTION, CTX, TURNS = "yoriai-council-v1", "yoriai-council-question-v1", 4096, ("as listed", "turned")
 PARTS = ("format", "title", "question", "purpose", "options", "items")
+PORTABLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "portable")
+PINS = ("maker", "url", "size", "sha256", "module", "wasm_sha256")
 SPACE = "\t\n\x0b\x0c\r \xa0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000\ufeff"
 CONTROL = re.compile("[\x00-\x09\x0b-\x1f\x7f-\x9f\u2028\u2029]")
 HIDDEN = re.compile("[\u00ad\u061c\u180b-\u180f\u200b\u200e\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff\ufff9-\ufffb\U0001bca0-\U0001bca3\U000e0000-\U000e007f]"
@@ -196,6 +198,28 @@ def recount(raw):
     return again
 
 
+def engines():
+    """The engine of each module, as portable/signed_answers.json pins it."""
+    return dict((k, v[1]["sha256"]) for k, v in json.load(open(os.path.join(PORTABLE, "signed_answers.json"), encoding="utf-8"))["modules"].items())
+
+
+def known_judges():
+    out = {}
+    for f in ("models.json", "larger.json"):
+        for j in json.load(open(os.path.join(PORTABLE, f), encoding="utf-8"))["models"]:
+            out[j["name"]] = dict(j, wasm_sha256=engines().get(j["module"]))  # as a Map in JavaScript: the later file wins
+    return out
+
+
+def check(raw):
+    """The record in raw, counted again, and none of its judges goes by the name of one this program knows with something else behind it; or Refused."""
+    r, known = recount(raw), known_judges()
+    for j in r["judges"]:
+        odd = j["name"] in known and next((p for p in PINS if known[j["name"]].get(p) != j[p]), None)
+        need(not odd, "%s in this record is not the judge this program knows by that name: its %s is another" % (j["name"], odd))
+    return r
+
+
 def shown(t):
     """Somebody else's text on the way to a terminal: its further lines begin with six spaces, so that none can pass for a line of this program."""
     return re.sub("[\x00-\x09\x0b-\x1f\x7f-\x9f\u200e\u200f\u2028-\u202e\u2066-\u2069]", "?", str(t)).replace("\n", "\n      ")
@@ -215,7 +239,7 @@ def main(argv):
         return 2
     raw = open(argv[0], "rb").read()
     try:
-        r = recount(raw)
+        r = check(raw)
         if wanted is not None:
             need(fingerprint(question_of(parsed(open(wanted, "rb").read()))) == r["question_sha256"], "the record is about another question")
     except Refused as e:

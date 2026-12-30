@@ -353,7 +353,7 @@ node vectors/check_js.mjs           # VECTORS_PASS
 
 [`COUNCIL.md`](COUNCIL.md) fixes the council anybody can count again (`yoriai-council-v1`): the question, the bytes every judge is sent, how a vote is read, and every byte of the record. [`vectors/council-v1.json`](vectors/council-v1.json) holds 251 cases, 155 questions, 47 sets of made-up answers and 49 files that say they are records, and the same two commands run them, on two programs of which the second was first written from the page alone.
 
-For the council and the clause, [`conform/`](conform/) holds a program in any language to every case through seven commands on its command line, 472 cases in all.
+For the council and the clause, [`conform/`](conform/) holds a program in any language to every case through seven commands on its command line, 477 cases in all.
 
 If you write an implementation in another language and it passes the vectors, open an issue and we will list it. Sections 9a and 9b of the spec describe the index of an issue and the comparisons with known answers.
 

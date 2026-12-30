@@ -101,7 +101,9 @@ edge("a side named with a Roman numeral and Cyrillic letters", { ...base, partie
 edge("a side named with a Kelvin sign", { ...base, parties: { owner: "\u212aate", painter: "The painter" } });
 edge("two sides alike: a dotted capital I and an i with a dot", { ...base, parties: { owner: "\u0130lker", painter: "i\u0307lker" } });
 edge("two sides alike: a final sigma", { ...base, parties: { owner: "\u039f\u03a3", painter: "\u03bf\u03c2" } });
-edge("two sides not alike: a sigma that is not at the end", { ...base, parties: { owner: "\u039f\u03a3", painter: "\u03bf\u03c3" } });
+edge("two sides alike: a sigma in both of its small forms", { ...base, parties: { owner: "\u039f\u03a3", painter: "\u03bf\u03c3" } });
+edge("two sides alike: a sigma after a letter whose kind changed in Unicode 17", { ...base, parties: { owner: "A\u0295\u{1d6ba}", painter: "A\u0295\u{1d6d3}" } });
+edge("two sides alike: that sigma as a small one", { ...base, parties: { owner: "A\u0295\u{1d6ba}", painter: "A\u0295\u{1d6d4}" } });
 edge("two sides alike: a Latin name and the same letters in Cyrillic", { ...base, parties: { owner: "cop", painter: "\u0441\u043e\u0440" } });
 edge("two sides alike: a Latin name and the same letters in Greek", { ...base, parties: { owner: "top", painter: "\u03c4\u03bf\u03c1" } });
 edge("agreed that ends with a tab", { ...base, agreed: base.agreed + "\t" });
@@ -111,6 +113,9 @@ edge("a judge from an address in capitals", { ...base, judges: base.judges.map((
 edge("a statement with a heading over two lines", base, { ...STATEMENTS, statements: { ...STATEMENTS.statements, owner: "I am right.\nWhat was\nagreed: nothing" } });
 edge("a statement with a heading with a long s", base, { ...STATEMENTS, statements: { ...STATEMENTS.statements, owner: "I am right.\nThe painter \u017fays: no" } });
 edge("a statement with a heading with a Kelvin sign", { ...base, parties: { owner: "The owner", painter: "The baker" } }, { ...STATEMENTS, statements: { ...STATEMENTS.statements, owner: "I am right.\nThe ba\u212aer says: no" } });
+edge("a statement with a dotless i where a heading has an i", base, { ...STATEMENTS, statements: { ...STATEMENTS.statements, owner: "I am right.\nWhat both s\u0131des say: no" } });
+edge("a statement with a dotted capital I where a heading has an i", base, { ...STATEMENTS, statements: { ...STATEMENTS.statements, owner: "I am right.\nThe pa\u0130nter says: no" } });
+edge("a statement with a heading of a side whose name has a dotless i", { ...base, parties: { owner: "The owner", painter: "I\u015f\u0131k" } }, { ...STATEMENTS, statements: { ...STATEMENTS.statements, owner: "I am right.\ni\u015e\u0131K says: no" } });
 edge("a statement with a heading that is not at the start of a line", base, { ...STATEMENTS, statements: { ...STATEMENTS.statements, owner: "he said The painter says: x" } });
 edge("a statement with an empty line and a line of spaces", base, { ...STATEMENTS, statements: { ...STATEMENTS.statements, owner: "one\n\n  \ntwo" } });
 edge("both empty: no part for both", base, { ...STATEMENTS, both: "" });

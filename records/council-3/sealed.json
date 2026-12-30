@@ -1,0 +1,1344 @@
+{
+ "format": "disputes60-sealed-v1",
+ "items": [
+  {
+   "id": "D01",
+   "key": "U5",
+   "type": "unless",
+   "step": 3,
+   "answer": "kept",
+   "data": {
+    "kind": "unless_hours",
+    "applies": true,
+    "did": false,
+    "cleared": 540,
+    "entered": 3480,
+    "hours": 48,
+    "note": true
+   },
+   "text": "Rule: Nobody may enter the lab without goggles, unless no chemicals have been in the lab for at least 48 hours and the safety officer has written this on the door.\nWhat happened: The last chemicals were taken out of the lab on Monday at 09:00, and the safety officer wrote a note on the door saying so. On Wednesday at 10:00, Ida went in without goggles."
+  },
+  {
+   "id": "D02",
+   "key": "O3",
+   "type": "order",
+   "step": 2,
+   "answer": "kept",
+   "data": {
+    "kind": "order",
+    "events": {
+     "earliest": 3960,
+     "out": 4005,
+     "latest": 4680
+    },
+    "gaps": [
+     [
+      "earliest",
+      "out",
+      0
+     ],
+     [
+      "out",
+      "latest",
+      0
+     ]
+    ]
+   },
+   "text": "Rule: Bins may be put out no earlier than 18:00 on the day before collection, and must be out by 06:00 on the day of collection.\nWhat happened: Collection was on Thursday. Kim put the bins out on Wednesday at 18:45."
+  },
+  {
+   "id": "D03",
+   "key": "R3",
+   "type": "returns_deadline",
+   "step": 2,
+   "answer": "kept",
+   "data": {
+    "kind": "window",
+    "start": "2027-04-28",
+    "end": "2027-05-20",
+    "window": 21,
+    "conds": {
+     "unworn": true
+    },
+    "action": false,
+    "logic": "iff"
+   },
+   "text": "Rule: The shop takes back unworn shoes within 21 days after delivery, and refuses every other return.\nWhat happened: A pair of boots reached Ines on 28 April. She had not worn them. She brought them to the shop on 20 May, and the shop refused to take them back."
+  },
+  {
+   "id": "D04",
+   "key": "E1",
+   "type": "exception_to_exception",
+   "step": 1,
+   "answer": "kept",
+   "data": {
+    "kind": "layers",
+    "base": false,
+    "layers": [
+     [
+      true,
+      true
+     ]
+    ],
+    "action": true
+   },
+   "text": "Rule: No animals in the building, except guide dogs.\nWhat happened: A visitor came into the building with her guide dog, which stayed at her side the whole time."
+  },
+  {
+   "id": "D05",
+   "key": "U2",
+   "type": "unless",
+   "step": 1,
+   "answer": "broken",
+   "data": {
+    "kind": "unless_interval",
+    "unlocked": [
+     840,
+     900
+    ],
+    "present": [
+     0,
+     870
+    ]
+   },
+   "text": "Rule: The back door stays locked unless the caretaker is in the building.\nWhat happened: The caretaker left the building at 14:30. The back door was unlocked from 14:00 to 15:00."
+  },
+  {
+   "id": "D06",
+   "key": "Q2",
+   "type": "quote_vs_invoice",
+   "step": 1,
+   "answer": "broken",
+   "data": {
+    "kind": "quote",
+    "quote": {
+     "all": 2400
+    },
+    "bill": {
+     "all": 2580
+    },
+    "max_abs": 150
+   },
+   "text": "Rule: An invoice must not go over the quote by more than 150.\nWhat happened: The garden work was quoted at 2,400 and invoiced at 2,580."
+  },
+  {
+   "id": "D07",
+   "key": "R5",
+   "type": "returns_deadline",
+   "step": 3,
+   "answer": "kept",
+   "data": {
+    "kind": "window",
+    "start": "2027-01-15",
+    "end": "2027-02-14",
+    "window": 30,
+    "conds": {
+     "original_box": true,
+     "receipt": true
+    },
+    "action": true,
+    "logic": "iff"
+   },
+   "text": "Rule: A refund is given when, and only when, the item comes back within 30 days after delivery, in its original box, and with the receipt.\nWhat happened: A kettle was delivered on 15 January. It came back on 14 February in its original box, with the receipt, and the shop gave a refund."
+  },
+  {
+   "id": "D08",
+   "key": "P3",
+   "type": "percent_rounding",
+   "step": 2,
+   "answer": "kept",
+   "data": {
+    "kind": "calc",
+    "expr": [
+     [
+      "start",
+      "200"
+     ],
+     [
+      "off",
+      "15"
+     ],
+     [
+      "add",
+      "10"
+     ]
+    ],
+    "round": null,
+    "actual": "187"
+   },
+   "text": "Rule: Members get 15% off the price before tax, and tax of 10% is then added to the reduced price.\nWhat happened: An item cost 200 before tax. A member paid 187 for it."
+  },
+  {
+   "id": "D09",
+   "key": "N2",
+   "type": "quantity",
+   "step": 1,
+   "answer": "broken",
+   "data": {
+    "kind": "sim",
+    "start": {},
+    "events": [],
+    "limits": [
+     [
+      "jars",
+      ">=",
+      24
+     ]
+    ],
+    "parts": {
+     "jars": [
+      11,
+      11
+     ]
+    }
+   },
+   "text": "Rule: Every box that leaves the store has to hold at least 24 jars.\nWhat happened: A box left the store with two layers of jars, 11 jars in each layer."
+  },
+  {
+   "id": "D10",
+   "key": "O2",
+   "type": "order",
+   "step": 1,
+   "answer": "broken",
+   "data": {
+    "kind": "order",
+    "events": {
+     "lock": 1260,
+     "oven_off": 1275
+    },
+    "gaps": [
+     [
+      "oven_off",
+      "lock",
+      1
+     ]
+    ]
+   },
+   "text": "Rule: The oven has to be switched off before the kitchen is locked.\nWhat happened: Max locked the kitchen at 21:00. At 21:15 he remembered the oven, came back, unlocked the door and switched the oven off."
+  },
+  {
+   "id": "D11",
+   "key": "P5",
+   "type": "percent_rounding",
+   "step": 3,
+   "answer": "kept",
+   "data": {
+    "kind": "calc",
+    "expr": [
+     [
+      "start",
+      "59.99"
+     ],
+     [
+      "off",
+      "30"
+     ],
+     [
+      "off",
+      "10"
+     ]
+    ],
+    "round": [
+     "down",
+     "0.01"
+    ],
+    "actual": "37.79"
+   },
+   "text": "Rule: In the sale everything is 30% off. Members get a further 10% off the sale price. The result is rounded down to whole cents.\nWhat happened: A jacket normally costs 59.99. A member bought it in the sale and paid 37.79."
+  },
+  {
+   "id": "D12",
+   "key": "Q3",
+   "type": "quote_vs_invoice",
+   "step": 2,
+   "answer": "kept",
+   "data": {
+    "kind": "quote",
+    "quote": {
+     "all": 1200
+    },
+    "bill": {
+     "all": 1500
+    },
+    "max_abs": 0,
+    "extras": [
+     {
+      "amount": 300,
+      "written": true,
+      "agreed_day": 2,
+      "done_day": 3
+     }
+    ]
+   },
+   "text": "Rule: Work beyond the quote may be billed only if the customer agreed to it in writing before it was done.\nWhat happened: Painting two rooms was quoted at 1,200. On Tuesday the customer signed a note agreeing to have the ceiling painted as well, for 300. The ceiling was painted on Wednesday, and the invoice came to 1,500."
+  },
+  {
+   "id": "D13",
+   "key": "O1",
+   "type": "order",
+   "step": 1,
+   "answer": "kept",
+   "data": {
+    "kind": "order",
+    "events": {
+     "arrive": 1085,
+     "sign": 1087,
+     "enter": 1090
+    },
+    "gaps": [
+     [
+      "sign",
+      "enter",
+      1
+     ]
+    ]
+   },
+   "text": "Rule: Guests sign the visitors' book before they go into the hall.\nWhat happened: Lea arrived at 18:05, signed the visitors' book at 18:07, and went into the hall at 18:10."
+  },
+  {
+   "id": "D14",
+   "key": "D6",
+   "type": "date_counting",
+   "step": 3,
+   "answer": "broken",
+   "data": {
+    "kind": "date",
+    "mode": "working_days_after",
+    "start": "2026-03-31",
+    "n": 3,
+    "holidays": [
+     "2026-04-03"
+    ],
+    "act": "2026-04-07",
+    "weekdays": {
+     "2026-03-31": "Tuesday",
+     "2026-04-03": "Friday",
+     "2026-04-07": "Tuesday"
+    }
+   },
+   "text": "Rule: The monthly report is due 3 working days after the last day of the month. Working days are Monday to Friday, except public holidays.\nWhat happened: March ended on Tuesday 31 March. Friday 3 April was a public holiday. The March report was handed in on Tuesday 7 April."
+  },
+  {
+   "id": "D15",
+   "key": "R6",
+   "type": "returns_deadline",
+   "step": 3,
+   "answer": "broken",
+   "data": {
+    "kind": "window",
+    "start": "2027-07-09",
+    "end": "2027-07-17",
+    "window": 14,
+    "window_alt": 7,
+    "alt_applies": true,
+    "conds": {},
+    "action": true,
+    "logic": "iff",
+    "weekdays": {
+     "2027-07-09": "Friday",
+     "2027-07-12": "Monday",
+     "2027-07-17": "Saturday"
+    }
+   },
+   "text": "Rule: Furniture may be returned within 14 days after delivery. When the shop's own team assembled it, the period is 7 days instead, still counted from the day of delivery. Inside the period the shop accepts the return; outside it the shop refuses.\nWhat happened: A wardrobe was delivered on Friday 9 July, and the shop's team came and assembled it on Monday 12 July. The buyer returned it on Saturday 17 July, and the shop accepted the return."
+  },
+  {
+   "id": "D16",
+   "key": "A4",
+   "type": "only_if_and",
+   "step": 2,
+   "answer": "broken",
+   "data": {
+    "kind": "only_if",
+    "action": true,
+    "conds": {
+     "sunday": false,
+     "approved_before": true
+    }
+   },
+   "text": "Rule: Overtime is paid at double rate only if it is worked on a Sunday and was approved in advance.\nWhat happened: Leo's overtime was approved on Thursday and he worked it on Saturday. It was paid at double rate."
+  },
+  {
+   "id": "D17",
+   "key": "N3",
+   "type": "quantity",
+   "step": 2,
+   "answer": "kept",
+   "data": {
+    "kind": "sim",
+    "start": {
+     "films": 2
+    },
+    "parts": {
+     "total": [
+      3,
+      2
+     ]
+    },
+    "events": [
+     {
+      "total": 1
+     }
+    ],
+    "limits": [
+     [
+      "total",
+      "<=",
+      6
+     ],
+     [
+      "films",
+      "<=",
+      2
+     ]
+    ],
+    "check": "end"
+   },
+   "text": "Rule: A member may have at most 6 items on loan at once, and at most 2 of them may be films.\nWhat happened: Uma had 3 books and 2 films on loan. She borrowed one more book."
+  },
+  {
+   "id": "D18",
+   "key": "G4",
+   "type": "double_negation",
+   "step": 2,
+   "answer": "broken",
+   "data": {
+    "kind": "forbid",
+    "applies": [
+     15,
+     ">",
+     10
+    ],
+    "did": true
+   },
+   "text": "Rule: A bike must never be left not locked for more than 10 minutes.\nWhat happened: Ali left his bike unlocked outside the shop for 15 minutes."
+  },
+  {
+   "id": "D19",
+   "key": "N6",
+   "type": "quantity",
+   "step": 3,
+   "answer": "broken",
+   "data": {
+    "kind": "sim",
+    "start": {
+     "cans": 20
+    },
+    "events": [
+     {
+      "cans": -5
+     },
+     {
+      "cans": 6
+     },
+     {
+      "cans": -12
+     },
+     {
+      "cans": 10
+     }
+    ],
+    "limits": [
+     [
+      "cans",
+      ">=",
+      12
+     ]
+    ],
+    "check": "all"
+   },
+   "text": "Rule: The pantry must hold at least 12 cans of beans at all times.\nWhat happened: On Monday morning it held 20 cans. On Monday 5 cans were given out. On Tuesday 6 cans were delivered. On Wednesday 3 bags of 4 cans each were given out. On Thursday 10 cans were delivered."
+  },
+  {
+   "id": "D20",
+   "key": "P1",
+   "type": "percent_rounding",
+   "step": 1,
+   "answer": "kept",
+   "data": {
+    "kind": "calc",
+    "expr": [
+     [
+      "start",
+      "480"
+     ],
+     [
+      "pct",
+      "25"
+     ]
+    ],
+    "round": null,
+    "actual": "120"
+   },
+   "text": "Rule: The kitchen staff get 25% of all tips.\nWhat happened: The tips for the evening came to 480, and the kitchen staff were given 120."
+  },
+  {
+   "id": "D21",
+   "key": "Q4",
+   "type": "quote_vs_invoice",
+   "step": 2,
+   "answer": "broken",
+   "data": {
+    "kind": "quote",
+    "quote": {
+     "labour_parts": 2000
+    },
+    "bill": {
+     "labour_parts": 2140,
+     "travel": 60
+    },
+    "excluded": [
+     "travel"
+    ],
+    "max_pct": 5
+   },
+   "text": "Rule: The invoice may exceed the quote by at most 5%. Only labour and parts are compared; travel is charged on its own and does not count.\nWhat happened: The quote for labour and parts was 2,000. The invoice showed labour and parts of 2,140 and travel of 60."
+  },
+  {
+   "id": "D22",
+   "key": "D2",
+   "type": "date_counting",
+   "step": 1,
+   "answer": "broken",
+   "data": {
+    "kind": "date",
+    "mode": "before",
+    "limit": "2027-04-01",
+    "act": "2027-04-01"
+   },
+   "text": "Rule: The parking form has to be handed in before 1 April.\nWhat happened: Ravi came at 08:00 on 1 April, as soon as the office opened, and handed in his parking form."
+  },
+  {
+   "id": "D23",
+   "key": "A3",
+   "type": "only_if_and",
+   "step": 2,
+   "answer": "kept",
+   "data": {
+    "kind": "only_if",
+    "action": false,
+    "conds": {
+     "cancel_within_24h": [
+      30,
+      "<=",
+      24
+     ],
+     "not_sent": true
+    }
+   },
+   "text": "Rule: A refund is paid only if the order is cancelled within 24 hours and the goods have not yet been sent.\nWhat happened: Jo cancelled her order 30 hours after placing it. The goods had not been sent. No refund was paid."
+  },
+  {
+   "id": "D24",
+   "key": "R4",
+   "type": "returns_deadline",
+   "step": 2,
+   "answer": "broken",
+   "data": {
+    "kind": "window",
+    "start": "2027-06-03",
+    "end": "2027-06-13",
+    "window": 10,
+    "conds": {
+     "unopened": true
+    },
+    "action": false,
+    "logic": "if"
+   },
+   "text": "Rule: Unopened games may be returned within 10 days after purchase, and the store has to take such a return. Opened games cannot be returned.\nWhat happened: Omar bought a board game on 3 June. On 13 June he brought it back, still sealed in its plastic. The store refused, saying that the time for returns was over."
+  },
+  {
+   "id": "D25",
+   "key": "R2",
+   "type": "returns_deadline",
+   "step": 1,
+   "answer": "broken",
+   "data": {
+    "kind": "window",
+    "start": "2027-01-10",
+    "end": "2027-01-25",
+    "window": 14,
+    "conds": {},
+    "action": true,
+    "logic": "only_if"
+   },
+   "text": "Rule: The shop refunds a sale item only when it is brought back within 14 days after the purchase.\nWhat happened: Theo bought a sale coat on 10 January, brought it back on 25 January, and got a full refund."
+  },
+  {
+   "id": "D26",
+   "key": "R1",
+   "type": "returns_deadline",
+   "step": 1,
+   "answer": "kept",
+   "data": {
+    "kind": "window",
+    "start": "2027-03-02",
+    "end": "2027-03-28",
+    "window": 30,
+    "conds": {},
+    "action": null,
+    "logic": "deadline"
+   },
+   "text": "Rule: A customer who wants a refund has to send the item back within 30 days after it was delivered.\nWhat happened: A lamp was delivered to Nora on 2 March. She sent it back on 28 March and asked for a refund."
+  },
+  {
+   "id": "D27",
+   "key": "P4",
+   "type": "percent_rounding",
+   "step": 2,
+   "answer": "broken",
+   "data": {
+    "kind": "calc",
+    "expr": [
+     [
+      "start",
+      "1234"
+     ],
+     [
+      "pct",
+      "20"
+     ]
+    ],
+    "round": [
+     "up",
+     "1"
+    ],
+    "actual": "246"
+   },
+   "text": "Rule: The deposit is 20% of the total price, rounded up to a whole number.\nWhat happened: The total price was 1,234, and the deposit asked for was 246."
+  },
+  {
+   "id": "D28",
+   "key": "O5",
+   "type": "order",
+   "step": 3,
+   "answer": "kept",
+   "data": {
+    "kind": "steps",
+    "seq": [
+     [
+      540,
+      1
+     ],
+     [
+      545,
+      2
+     ],
+     [
+      550,
+      1
+     ],
+     [
+      552,
+      2
+     ],
+     [
+      555,
+      3
+     ]
+    ]
+   },
+   "text": "Rule: The weekly check has three steps: (1) test the alarm, (2) write the result in the log, (3) sign the log. A step may be repeated, but no step may be done until every step with a lower number has been done at least once.\nWhat happened: At 09:00 the alarm was tested. At 09:05 the result was written in the log. At 09:10 the alarm was tested again, and at 09:12 that result was written too. At 09:15 the log was signed."
+  },
+  {
+   "id": "D29",
+   "key": "A2",
+   "type": "only_if_and",
+   "step": 1,
+   "answer": "broken",
+   "data": {
+    "kind": "only_if",
+    "action": true,
+    "conds": {
+     "adult_watching": true,
+     "lifeguard_on_duty": false
+    }
+   },
+   "text": "Rule: Children may use the pool only if an adult is watching them and the lifeguard is on duty.\nWhat happened: The lifeguard's shift ended at 18:00 and she went home. At 18:20 two children swam while their father watched from the side."
+  },
+  {
+   "id": "D30",
+   "key": "A1",
+   "type": "only_if_and",
+   "step": 1,
+   "answer": "kept",
+   "data": {
+    "kind": "only_if",
+    "action": true,
+    "conds": {
+     "staff_present": true,
+     "alarm_off": true
+    }
+   },
+   "text": "Rule: The side gate may be opened only if a staff member is there and the alarm is switched off.\nWhat happened: At 07:30 a staff member switched the alarm off and then opened the side gate."
+  },
+  {
+   "id": "D31",
+   "key": "Q6",
+   "type": "quote_vs_invoice",
+   "step": 3,
+   "answer": "broken",
+   "data": {
+    "kind": "quote",
+    "quote": {
+     "frame": 400,
+     "glass": 600,
+     "fitting": 1000
+    },
+    "bill": {
+     "frame": 440,
+     "glass": 650,
+     "fitting": 1040
+    },
+    "line_max_pct": 10,
+    "max_pct": 6
+   },
+   "text": "Rule: No line of the invoice may be more than 10% above the same line of the quote, and the invoice total may be no more than 6% above the quoted total.\nWhat happened: The quote had three lines: frame 400, glass 600, fitting 1,000. The invoice had the same three lines: frame 440, glass 650, fitting 1,040."
+  },
+  {
+   "id": "D32",
+   "key": "G3",
+   "type": "double_negation",
+   "step": 2,
+   "answer": "kept",
+   "data": {
+    "kind": "forbid",
+    "applies": [
+     true,
+     "==",
+     false
+    ],
+    "did": true
+   },
+   "text": "Rule: Staff may not refuse a return that is not damaged.\nWhat happened: A customer brought back a kettle that she had bought the week before. Its lid was cracked. The staff looked at it and refused the return."
+  },
+  {
+   "id": "D33",
+   "key": "U4",
+   "type": "unless",
+   "step": 2,
+   "answer": "broken",
+   "data": {
+    "kind": "unless",
+    "applies": true,
+    "did": false,
+    "exception": false,
+    "away_days": [
+     "Mon",
+     "Tue",
+     "Wed",
+     "Thu"
+    ],
+    "week": [
+     "Mon",
+     "Tue",
+     "Wed",
+     "Thu",
+     "Fri",
+     "Sat",
+     "Sun"
+    ]
+   },
+   "text": "Rule: Each flat cleans the stairs in its turn, unless nobody lives in the flat during that whole week.\nWhat happened: It was flat 2's turn. Its tenant was away from Monday to Thursday and came home on Friday. The stairs were not cleaned that week."
+  },
+  {
+   "id": "D34",
+   "key": "N1",
+   "type": "quantity",
+   "step": 1,
+   "answer": "kept",
+   "data": {
+    "kind": "sim",
+    "start": {},
+    "events": [],
+    "limits": [
+     [
+      "guests",
+      "<=",
+      8
+     ]
+    ],
+    "parts": {
+     "guests": [
+      5,
+      3
+     ]
+    }
+   },
+   "text": "Rule: A table may seat at most 8 guests.\nWhat happened: At table 3 there were 5 adults and 3 children, all of them guests."
+  },
+  {
+   "id": "D35",
+   "key": "O4",
+   "type": "order",
+   "step": 2,
+   "answer": "broken",
+   "data": {
+    "kind": "order",
+    "events": {
+     "pay": 0,
+     "approve": 1440,
+     "print": 2880
+    },
+    "gaps": [
+     [
+      "approve",
+      "pay",
+      1
+     ],
+     [
+      "pay",
+      "print",
+      1
+     ]
+    ]
+   },
+   "text": "Rule: A new member is first approved by the board, then pays the fee, and only after the fee is paid is the card printed.\nWhat happened: Ana paid the fee on Monday. The board approved her on Tuesday. Her card was printed on Wednesday."
+  },
+  {
+   "id": "D36",
+   "key": "U6",
+   "type": "unless",
+   "step": 3,
+   "answer": "broken",
+   "data": {
+    "kind": "unless_move",
+    "refunded": true,
+    "cancelled": false,
+    "from": "2026-10-09",
+    "to": "2026-10-12",
+    "more_than": 3,
+    "weekdays": {
+     "2026-10-09": "Friday",
+     "2026-10-12": "Monday"
+    }
+   },
+   "text": "Rule: Tickets are not refunded, unless the show is cancelled or moved by more than 3 days.\nWhat happened: The show was moved from Friday 9 October to Monday 12 October. Ben asked for his money back, and the box office refunded his ticket."
+  },
+  {
+   "id": "D37",
+   "key": "D5",
+   "type": "date_counting",
+   "step": 3,
+   "answer": "kept",
+   "data": {
+    "kind": "date",
+    "mode": "at_least_before",
+    "start": "2027-05-03",
+    "n": 14,
+    "act": "2027-04-18",
+    "sunday_shift": true,
+    "weekdays": {
+     "2027-05-03": "Monday",
+     "2027-04-18": "Sunday"
+    }
+   },
+   "text": "Rule: A holiday has to be requested at least 14 days before its first day. A request made on a Sunday counts as made on the following Monday.\nWhat happened: Sam's holiday began on Monday 3 May. He sent his request on Sunday 18 April."
+  },
+  {
+   "id": "D38",
+   "key": "N5",
+   "type": "quantity",
+   "step": 3,
+   "answer": "kept",
+   "data": {
+    "kind": "sim",
+    "start": {
+     "total": 7,
+     "young": 3
+    },
+    "events": [
+     {
+      "total": -1,
+      "young": -1
+     },
+     {
+      "total": -1
+     },
+     {
+      "total": 1,
+      "young": 1
+     }
+    ],
+    "limits": [
+     [
+      "total",
+      ">=",
+      5
+     ],
+     [
+      "young",
+      ">=",
+      2
+     ]
+    ],
+    "check": "all"
+   },
+   "text": "Rule: A team must have at least 5 players on the field at all times, and at least 2 of those on the field must be under 16.\nWhat happened: The team started with 7 players on the field, 3 of them under 16. One player under 16 was sent off. Later an adult player was hurt and left the field. Then a substitute under 16 came on."
+  },
+  {
+   "id": "D39",
+   "key": "E6",
+   "type": "exception_to_exception",
+   "step": 3,
+   "answer": "broken",
+   "data": {
+    "kind": "layer_limit",
+    "base": 30,
+    "layers": [
+     [
+      [
+       80,
+       "<",
+       100
+      ],
+      60
+     ],
+     [
+      [
+       5,
+       "<",
+       12
+      ],
+      30
+     ]
+    ],
+    "actual": 45
+   },
+   "text": "Rule: Invoices must be paid within 30 days. Invoices under 100 may instead be paid within 60 days. But if the supplier is new, meaning its first order was less than 12 months ago, the 30 day limit applies even under 100.\nWhat happened: An invoice of 80 came from a supplier whose first order was 5 months ago. It was paid 45 days after it arrived."
+  },
+  {
+   "id": "D40",
+   "key": "U3",
+   "type": "unless",
+   "step": 2,
+   "answer": "kept",
+   "data": {
+    "kind": "unless",
+    "applies": [
+     12,
+     ">",
+     10
+    ],
+    "did": false,
+    "exception": true
+   },
+   "text": "Rule: A late fee is charged unless the payment was late because the bank was closed.\nWhat happened: The payment was due on the 10th and arrived on the 12th, because the bank was closed on the 10th and the 11th. No late fee was charged."
+  },
+  {
+   "id": "D41",
+   "key": "G6",
+   "type": "double_negation",
+   "step": 3,
+   "answer": "broken",
+   "data": {
+    "kind": "only_if",
+    "action": true,
+    "conds": {
+     "both_signatures": true,
+     "dated": false
+    }
+   },
+   "text": "Rule: No form may be filed unless it is not missing either of its two signatures and it is not undated.\nWhat happened: A form was filed. It had both signatures, but nobody had written a date on it."
+  },
+  {
+   "id": "D42",
+   "key": "N4",
+   "type": "quantity",
+   "step": 2,
+   "answer": "broken",
+   "data": {
+    "kind": "sim",
+    "start": {
+     "people": 9
+    },
+    "events": [],
+    "limits": [
+     [
+      "people",
+      "<=",
+      10
+     ],
+     [
+      "kg",
+      "<=",
+      750
+     ]
+    ],
+    "parts": {
+     "kg": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      60
+     ]
+    }
+   },
+   "text": "Rule: The lift may carry no more than 10 people and no more than 750 kg.\nWhat happened: Nine people, who weighed 80 kg each, went up together with a cart of 60 kg."
+  },
+  {
+   "id": "D43",
+   "key": "D3",
+   "type": "date_counting",
+   "step": 2,
+   "answer": "kept",
+   "data": {
+    "kind": "date",
+    "mode": "working_days_after",
+    "start": "2027-09-02",
+    "n": 5,
+    "holidays": [],
+    "act": "2027-09-09",
+    "weekdays": {
+     "2027-09-02": "Thursday",
+     "2027-09-09": "Thursday"
+    }
+   },
+   "text": "Rule: Rent has to be paid no later than 5 working days after the bill is sent. Working days are Monday to Friday.\nWhat happened: The bill was sent by post and by e-mail on Thursday 2 September. The tenant paid the full amount by bank transfer on Thursday 9 September."
+  },
+  {
+   "id": "D44",
+   "key": "Q1",
+   "type": "quote_vs_invoice",
+   "step": 1,
+   "answer": "kept",
+   "data": {
+    "kind": "quote",
+    "quote": {
+     "all": 800
+    },
+    "bill": {
+     "all": 870
+    },
+    "max_pct": 10
+   },
+   "text": "Rule: The final bill may be at most 10% higher than the written quote.\nWhat happened: The plumber's written quote was 800. The final bill was 870."
+  },
+  {
+   "id": "D45",
+   "key": "A5",
+   "type": "only_if_and",
+   "step": 3,
+   "answer": "kept",
+   "data": {
+    "kind": "only_if_derived",
+    "action": true,
+    "day_before": "Saturday",
+    "forbidden_day": "Sunday",
+    "wind": 20,
+    "wind_below": 30,
+    "times": [
+     1170,
+     1195
+    ],
+    "window": [
+     480,
+     1200
+    ]
+   },
+   "text": "Rule: Laundry may be hung on the balcony only if it is not a Sunday, the wind is below 30 km/h, and it is between 08:00 and 20:00.\nWhat happened: On the day before a Saturday, with the wind at 20 km/h, Mo hung his laundry out at 19:30 and took it in again at 19:55."
+  },
+  {
+   "id": "D46",
+   "key": "G5",
+   "type": "double_negation",
+   "step": 3,
+   "answer": "kept",
+   "data": {
+    "kind": "companion",
+    "age": 16,
+    "companions": [
+     19,
+     17
+    ],
+    "adult": 18,
+    "entered": true
+   },
+   "text": "Rule: It is not true that people under 18 may not enter. They may, but not without someone who is not under 18 with them.\nWhat happened: Tom, who is 16, came in together with his brother, who is 19, and his friend, who is 17."
+  },
+  {
+   "id": "D47",
+   "key": "G2",
+   "type": "double_negation",
+   "step": 1,
+   "answer": "broken",
+   "data": {
+    "kind": "must",
+    "applies": true,
+    "did": false
+   },
+   "text": "Rule: No guest may fail to sign out when leaving.\nWhat happened: A guest packed her bag and left at 17:00 without signing out."
+  },
+  {
+   "id": "D48",
+   "key": "O6",
+   "type": "order",
+   "step": 3,
+   "answer": "broken",
+   "data": {
+    "kind": "order",
+    "events": {
+     "coat1": 600,
+     "coat2": 2100,
+     "furniture": 3420
+    },
+    "gaps": [
+     [
+      "coat1",
+      "coat2",
+      1440
+     ],
+     [
+      "coat2",
+      "furniture",
+      1440
+     ]
+    ]
+   },
+   "text": "Rule: The second coat of paint may go on only after the first coat has dried for at least 24 hours, and furniture may go back only after the second coat has dried for at least 24 hours.\nWhat happened: The first coat went on at 10:00 on Monday, the second at 11:00 on Tuesday, and the furniture was moved back at 09:00 on Wednesday."
+  },
+  {
+   "id": "D49",
+   "key": "E4",
+   "type": "exception_to_exception",
+   "step": 2,
+   "answer": "broken",
+   "data": {
+    "kind": "layer_limit",
+    "base": 22,
+    "layers": [
+     [
+      true,
+      24
+     ],
+     [
+      true,
+      22
+     ]
+    ],
+    "actual": 23
+   },
+   "text": "Rule: Music in the garden must stop at 22:00. On Fridays it may go on until midnight, except on Fridays in exam weeks, when it must stop at 22:00.\nWhat happened: On a Friday in an exam week, music played in the garden until 23:00."
+  },
+  {
+   "id": "D50",
+   "key": "P2",
+   "type": "percent_rounding",
+   "step": 1,
+   "answer": "broken",
+   "data": {
+    "kind": "calc",
+    "expr": [
+     [
+      "start",
+      "3.27"
+     ]
+    ],
+    "round": [
+     "nearest",
+     "0.05"
+    ],
+    "actual": "3.30"
+   },
+   "text": "Rule: Prices on labels are rounded to the nearest 0.05.\nWhat happened: A price worked out at 3.27, and the label showed 3.30."
+  },
+  {
+   "id": "D51",
+   "key": "Q5",
+   "type": "quote_vs_invoice",
+   "step": 3,
+   "answer": "kept",
+   "data": {
+    "kind": "quote",
+    "quote": {
+     "all": 5000
+    },
+    "bill": {
+     "all": 5700
+    },
+    "deduct": 450,
+    "max_pct": 8
+   },
+   "text": "Rule: The bill may be at most 8% higher than the quote. Extra cost for materials that the customer chose after the quote was made does not count toward the 8%.\nWhat happened: The bathroom was quoted at 5,000. After seeing the quote, the customer picked dearer tiles, which added 450. The bill came to 5,700."
+  },
+  {
+   "id": "D52",
+   "key": "E2",
+   "type": "exception_to_exception",
+   "step": 1,
+   "answer": "broken",
+   "data": {
+    "kind": "layers",
+    "base": false,
+    "layers": [
+     [
+      false,
+      true
+     ]
+    ],
+    "action": true
+   },
+   "text": "Rule: Shoes come off at the door, except staff, who may keep theirs on.\nWhat happened: A visitor who was not staff walked in with her shoes on."
+  },
+  {
+   "id": "D53",
+   "key": "D4",
+   "type": "date_counting",
+   "step": 2,
+   "answer": "broken",
+   "data": {
+    "kind": "date",
+    "mode": "days_after",
+    "start": "2028-02-25",
+    "n": 10,
+    "act": "2028-03-07"
+   },
+   "text": "Rule: A complaint has to be answered within 10 days after it arrives.\nWhat happened: In the year 2028, a complaint arrived on 25 February and was answered on 7 March."
+  },
+  {
+   "id": "D54",
+   "key": "E3",
+   "type": "exception_to_exception",
+   "step": 2,
+   "answer": "kept",
+   "data": {
+    "kind": "layers",
+    "base": false,
+    "layers": [
+     [
+      [
+       540,
+       "<",
+       600
+      ],
+      true
+     ],
+     [
+      [
+       "Tuesday",
+       "==",
+       "Saturday"
+      ],
+      false
+     ]
+    ],
+    "action": true
+   },
+   "text": "Rule: No cars in the square, except delivery vans before 10:00; but on market days not even delivery vans may come in.\nWhat happened: Market day is Saturday. On Tuesday at 09:00 a delivery van drove into the square, unloaded crates of fruit for the shop on the corner, then drove out again."
+  },
+  {
+   "id": "D55",
+   "key": "P6",
+   "type": "percent_rounding",
+   "step": 3,
+   "answer": "broken",
+   "data": {
+    "kind": "rent",
+    "rents": [
+     "1000",
+     "1030",
+     "1061"
+    ],
+    "max_pct": "3"
+   },
+   "text": "Rule: Each year the rent may rise by at most 3%, counted on the rent of the year before.\nWhat happened: The rent was 1,000 in the first year, 1,030 in the second year and 1,061 in the third year."
+  },
+  {
+   "id": "D56",
+   "key": "A6",
+   "type": "only_if_and",
+   "step": 3,
+   "answer": "broken",
+   "data": {
+    "kind": "loan",
+    "action": true,
+    "amount": 600,
+    "over": 500,
+    "joined": "2026-03-01",
+    "granted": "2027-02-15",
+    "months": 12,
+    "open_loan": false
+   },
+   "text": "Rule: A loan of more than 500 may be granted only if the member has belonged to the club for at least 12 months and has no loan still open.\nWhat happened: Kai joined the club on 1 March 2026. His earlier loan was paid back in full in January 2027. On 15 February 2027 he was granted a loan of 600."
+  },
+  {
+   "id": "D57",
+   "key": "G1",
+   "type": "double_negation",
+   "step": 1,
+   "answer": "kept",
+   "data": {
+    "kind": "must",
+    "applies": true,
+    "did": true
+   },
+   "text": "Rule: It is not allowed to leave the shed not locked overnight.\nWhat happened: Rosa locked the shed at 20:00. It stayed locked until the morning."
+  },
+  {
+   "id": "D58",
+   "key": "U1",
+   "type": "unless",
+   "step": 1,
+   "answer": "kept",
+   "data": {
+    "kind": "unless",
+    "applies": true,
+    "did": false,
+    "exception": true
+   },
+   "text": "Rule: The hall lights must be off after 22:00, unless an event is still running.\nWhat happened: At 22:30 the hall lights were on. The choir's concert was still running; it ended at 22:50."
+  },
+  {
+   "id": "D59",
+   "key": "D1",
+   "type": "date_counting",
+   "step": 1,
+   "answer": "kept",
+   "data": {
+    "kind": "date",
+    "mode": "by",
+    "limit": "2027-11-14",
+    "act": "2027-11-14"
+   },
+   "text": "Rule: Essays are due by 14 November.\nWhat happened: Pia uploaded her essay on 14 November at 23:40."
+  },
+  {
+   "id": "D60",
+   "key": "E5",
+   "type": "exception_to_exception",
+   "step": 3,
+   "answer": "kept",
+   "data": {
+    "kind": "layers",
+    "base": false,
+    "date": "2027-05-10",
+    "season": [
+     "2027-04-01",
+     "2027-06-15"
+    ],
+    "layers": [
+     [
+      true,
+      true
+     ],
+     [
+      "season",
+      false
+     ],
+     [
+      true,
+      true
+     ]
+    ],
+    "action": true
+   },
+   "text": "Rule: Camping in the park is forbidden. Club members may camp on the lower field. Even club members may not camp there from 1 April to 15 June, the nesting season, unless they help with the bird count that night.\nWhat happened: On 10 May a club member camped on the lower field and helped with the bird count that night."
+  }
+ ]
+}

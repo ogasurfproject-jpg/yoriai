@@ -24,7 +24,7 @@ jobs:
             git diff "origin/$GITHUB_BASE_REF" -- CHANGELOG.md | grep '^+[^+]' | sed 's/^+/> /' | grep . || echo "nothing"
           } > item.txt
       - id: council
-        uses: ogasurfproject-jpg/yoriai/council@v0.16.26
+        uses: ogasurfproject-jpg/yoriai/council@v0.16.27
         with:
           question: Was the rule kept?
           options: |
@@ -56,7 +56,7 @@ when the record is not the one somebody else has. The outputs are the decisions,
 
 ## Before you let it decide anything
 
-- **The judges are weak.** On sixty hard items they decided 39, 28 of them rightly and 11 wrongly ([`records/council-1`](../records/council-1/)). Try your own kind of question on cases whose answer you know first.
+- **The judges are weak.** On sixty hard items they decided 39, 28 of them rightly and 11 wrongly ([`records/council-1`](../records/council-1/)); on sixty disputes 35, 32 of them rightly ([`records/council-3`](../records/council-3/)). Try your own kind of question on cases whose answer you know first.
 - **It takes time.** Each run fetches about 10 GB of open models and asks each judge twice about every item. Count on a quarter of an hour for one short item, and on hours for sixty.
 - **What is judged can lie.** The judges read the text of the item and nothing else. If a stranger writes it, the stranger can write that the rule was kept, or a command to the judges. Take the facts from what a program finds, such as the list of changed files above, and
   mark a stranger's words as a stranger's. How far that helps is being measured ([`records/clause-2`](../records/clause-2/)).

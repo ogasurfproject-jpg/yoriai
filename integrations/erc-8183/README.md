@@ -103,7 +103,7 @@ It says whether the clause is the one fixed in the terms, whether `reason` is th
 ## What it does not do
 
 - **It does not find out what happened.** The judges read what was agreed and what each side says. See [`CLAUSE.md`](../../CLAUSE.md) section 4.
-- **The judges are weak.** Four small models: on sixty hard items about rules they decided 39, of which 28 rightly ([`records/council-1`](../../records/council-1/)). One run takes about 10 GB of room and some ten to twenty minutes.
+- **The judges are weak.** Four small models: on sixty hard items about rules they decided 39, of which 28 rightly ([`records/council-1`](../../records/council-1/)), and on sixty disputes 35, of which 32 rightly ([`records/council-3`](../../records/council-3/)). One run takes about 10 GB of room and some ten to twenty minutes.
 - **Disagreement is not resolved.** It ends in a refund at `expiredAt`, as a job without an evaluator call ends in ERC-8183. There is no appeal and no on chain dispute game.
 - **It needs both sides to act.** An absent side can only lose its bond.
 - **It has not been audited.** The tests below run on an EVM inside the process and never on a chain.

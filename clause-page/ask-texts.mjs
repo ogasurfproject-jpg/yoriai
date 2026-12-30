@@ -16,7 +16,7 @@ export const EN = {
   honest: [
     "It is not a court and not arbitration. A ruling binds nobody unless you both agree that it does.",
     "It does not look into facts. The judges read only what both sides wrote.",
-    "The judges make mistakes. On 60 test questions with a known answer they came to a decision on 39, and 28 of those were right.",
+    "The judges make mistakes, and often come to no decision. In two trials, each of 60 questions with a known answer, these four decided 39 and 35, and 28 and 32 of those were right.",
     "It is for a computer, not a phone: about 4 GB of free memory, about 10 GB to fetch in all, and some tens of minutes.",
     "Hugging Face, where the makers keep the judges, learns only that their files were fetched. What you open here is not sent anywhere.",
   ],
@@ -106,7 +106,7 @@ export const JA = {
   honest: [
     "裁判でも仲裁でもありません。両方が従うと決めていなければ、裁定はだれも縛りません。",
     "事実は調べません。審査役が読むのは、両方が書いた事だけです。",
-    "審査役は間違えます。答えの分かっている 60 問の試しで、決まったのは 39 問、そのうち正しかったのは 28 問でした。",
+    "審査役は間違えます。決めきれない事もよくあります。答えの分かっている 60 問の試しを 2 回して、この 4 体が決めたのは 39 問と 35 問、そのうち正しかったのは 28 問と 32 問でした。",
     "スマホではなくパソコン向けです。空きのメモリーが 4 GB ほど要り、取ってくる物は全部で 10 GB ほど、何十分か掛かります。",
     "審査役を置いている Hugging Face には、ファイルを取った事だけが分かります。ここで開いた物は、どこにも送りません。",
   ],
