@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="{{lang}}" translate="no">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{csp}}">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="{{desc}}">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="ask.css">
+<title>{{title}}</title>
+<script src="shim/globals.js"></script>
+<script type="importmap">{{importmap}}</script>
+<script type="module" src="ask.mjs"></script>
+</head>
+<body>
+<div class="top"><span><b>YORIAI</b> {{brand}}</span><a href="{{other}}" hreflang="{{other_lang}}">{{other_name}}</a></div>
+<main>
+<h1>{{h1}}</h1>
+<p class="lede">{{lede}}</p>
+<div class="honest" aria-labelledby="honest-h"><h3 id="honest-h">{{honest_h}}</h3><ul>{{honest}}</ul></div>
+
+<section id="files" aria-labelledby="h1s">
+ <h2 id="h1s"><span class="n">1</span>{{s1_h}}</h2>
+ <p>{{s1_p}}</p>
+ <div class="two">
+  <div class="field"><label for="fc">{{f_clause}}</label><input type="file" id="fc" accept=".json,application/json"></div>
+  <div class="field"><label for="fs">{{f_statements}}</label><input type="file" id="fs" accept=".json,application/json"></div>
+ </div>
+ <div class="field"><label for="fq">{{f_question}}</label><input type="file" id="fq" accept=".json,application/json"></div>
+ <p class="say" id="say1" role="status" aria-live="polite"></p>
+ <div id="made1" hidden>
+  <p id="parties1"></p>
+  <ul class="list" id="outcomes1"></ul>
+  <div id="prints1"></div>
+ </div>
+</section>
+
+<section id="judges" aria-labelledby="h2s">
+ <h2 id="h2s"><span class="n">2</span>{{s2_h}}</h2>
+ <p>{{s2_p}}</p>
+ <div id="cannot2" class="cannot" role="alert" hidden></div>
+ <div id="run2" hidden>
+  <ul class="jlist" id="jlist"></ul>
+  <p class="quiet" id="room2"></p>
+  <label class="check"><input type="checkbox" id="auto"> {{auto}}</label>
+  <p class="row"><button type="button" class="main" id="go">{{go}}</button></p>
+  <p class="now" id="now" role="status" aria-live="polite"></p>
+  <p class="quiet" id="left"></p>
+  <p class="say" id="say2" role="alert"></p>
+  <details><summary>{{parts}}</summary><p class="quiet">{{parts_hint}}</p><input type="file" id="fp" accept=".json,application/json" multiple><p class="say" id="sayp" role="status"></p></details>
+ </div>
+</section>
+
+<section id="ruling" aria-labelledby="h3s">
+ <h2 id="h3s"><span class="n">3</span>{{s3_h}}</h2>
+ <p>{{s3_p}}</p>
+ <div id="made3" hidden>
+  <p class="verdict" id="verdict3"></p>
+  <ul class="list" id="heard3"></ul>
+  <div id="prints3"></div>
+  <div class="row"><button type="button" class="main" id="saveu">{{save_ruling}}</button><button type="button" id="saver">{{save_record}}</button><button type="button" id="saveq">{{save_question}}</button></div>
+  <p id="check3"></p><pre id="cmd3"></pre>
+ </div>
+</section>
+
+<p class="foot"><a href="https://github.com/ogasurfproject-jpg/yoriai/tree/main/clause-page" rel="noopener noreferrer">{{src}}</a> · <a href="https://github.com/ogasurfproject-jpg/yoriai/blob/main/CLAUSE.md" rel="noopener noreferrer">{{spec}}</a></p>
+</main>
+</body>
+</html>

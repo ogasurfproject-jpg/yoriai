@@ -6,6 +6,7 @@ It is served at https://clause.yoriai-ai.com (English) and https://clause.yoriai
 
     node clause-page/build.mjs OUT          the folder to serve: index.html (English) and ja.html (Japanese)
     node clause-page/test.mjs [CHROME]      the page in a headless Chrome; ends with CLAUSE_PAGE_OK
+    node clause-page/ask-test.mjs [CHROME]  the page that asks the judges, with stand-ins for the judges; ends with ASK_PAGE_OK
 
 ## The same code as the command line
 
@@ -25,4 +26,19 @@ The page has no server to send to. Its Content Security Policy (in the page and 
 
 ## What the page cannot do
 
-It does not run the judges. A ruling is checked as `--check --draw 0` checks it: the ruling follows from the clause, the statements and the record, and the page says that none of the answers was asked again. To ask the judges, or to ask some answers again, use `npx yoriai clause` on a computer with Node.js 24. The form Ask the council on GitHub makes the same question only for a clause without a title that names the four small judges; the page says whether it does.
+It does not run the judges. A ruling is checked as `--check --draw 0` checks it: the ruling follows from the clause, the statements and the record, and the page says that none of the answers was asked again. To ask the judges in a browser, use the page that asks them (below); to ask some answers of a record again, use `npx yoriai clause` on a computer with Node.js 24. The form Ask the council on GitHub makes the same question only for a clause without a title that names the four small judges; the page says whether it does.
+
+## The page that asks the judges
+
+ask.html (English, served at /ask) and ask-ja.html (Japanese, /ask-ja) run the four small judges of a clause in the visitor's browser and write record.json and ruling.json, the files `npx yoriai clause` writes, byte for byte. The other side can do the same in their own browser and compare the fingerprint of the ruling.
+
+- It opens clause.json and statements.json, or a question.json alone (then it writes the record and no ruling, and asks the four small judges of portable/models.json).
+- Each judge runs in a worker of its own: replay/worker.mjs, copied byte for byte, as on replay.yoriai-ai.com. The worker checks a signed record of records/attested-judge-3 that names the engine, fetches the judge's file from the address in the clause, hashes all of it against the clause, keeps it in the browser's private storage, compares the engine's bytes, and answers. Every request is made by requestOf of portable/council.mjs; the record is made by recordOf and fileOf, the ruling by rulingOf of portable/clause.mjs. ask.mjs only does what ask() in council.mjs does with its child process: it sends each request and keeps each answer as it comes, so a page that was closed goes on where it stopped.
+- A judge's file can be deleted when the judge is done. The answers of one judge can be saved as the file `council.mjs part` writes, and opened on another computer; `council.mjs join` reads the same files.
+- The larger judges (larger.json, about 16 GB of memory) are not run here; the page says so and gives the command.
+
+This page has to fetch and needs shared memory, so its policy is not the clause page's. ask-build.mjs gives its own paths (/ask, /ask-ja and /council/*) their policy in _headers: the clause page's policy is taken away with `! Content-Security-Policy`, and this one is given, with Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy. It may connect to its own address and to huggingface.co and its file hosts, nothing else. Each HTML file also names its policy itself, so a host that ignores _headers cannot widen the clause page; at worst it narrows this one.
+
+ask-test.mjs builds the folder, puts ask-fake.mjs in place of the engines' glue (only in the test), and serves four test judges under the name huggingface.co on 127.0.0.1. It goes through too little room, a file with the wrong fingerprint, a judge that stops in the middle, a page closed and opened again, the answers files, the Japanese page and a phone 360 pixels wide, and checks the files against recordOf, `clause ruling` and `council join`, and that no request goes anywhere but this computer and huggingface.co.
+
+ask-drive.mjs opens the page in Chrome and asks one judge, or makes the record of answers files. The workflow council-page.yml (started by hand) asks the four real judges the question of records/clause-1, one judge in each job, and checks that the record the page makes is the one the command line made on three kinds of machine.

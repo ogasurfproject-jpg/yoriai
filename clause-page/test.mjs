@@ -14,6 +14,7 @@ import { fileURLToPath } from "node:url";
 import { clauseOf, example, exampleStatements, main, questionFor, statementsOf } from "../portable/clause.mjs";
 import { fileOf, fingerprint } from "../portable/council.mjs";
 import { recordFor } from "../vectors/check_clause_js.mjs";
+import { headersFor } from "./ask-build.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = dirname(HERE), argv = process.argv.slice(2);
 const shotsAt = argv.includes("--shots") ? argv.splice(argv.indexOf("--shots"), 2)[1] : null, keep = argv.includes("--keep") && argv.splice(argv.indexOf("--keep"), 1);
@@ -42,13 +43,13 @@ writeFileSync(join(files, "forged.json"), forged);
 writeFileSync(join(files, "notjson.json"), "{ this is not a clause");
 const readCli = await say(["read", join(files, "clause.json")]);
 
-// a server for the folder, on 127.0.0.1, with the headers of _headers
+// a server for the folder, on 127.0.0.1, with the headers that _headers gives each path
 const TYPES = { ".html": "text/html; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json" };
-const HEADERS = Object.fromEntries(readFileSync(join(out, "_headers"), "utf8").split("\n").slice(1).filter((l) => l.trim()).map((l) => l.trim().split(/:\s(.*)/s).slice(0, 2)));
+const HEADERS = readFileSync(join(out, "_headers"), "utf8");
 const server = http.createServer((req, res) => {
   const p = decodeURIComponent(new URL(req.url, "http://x").pathname), f = join(out, p.endsWith("/") ? p + "index.html" : p);
   if (!f.startsWith(out) || !existsSync(f) || extname(f) === "") { res.writeHead(404); res.end(); return; }
-  res.writeHead(200, { "Content-Type": TYPES[extname(f)] ?? "application/octet-stream", ...HEADERS }); res.end(readFileSync(f));
+  res.writeHead(200, { "Content-Type": TYPES[extname(f)] ?? "application/octet-stream", ...headersFor(HEADERS, p) }); res.end(readFileSync(f));
 });
 await new Promise((r) => server.listen(0, "127.0.0.1", r)); const BASE = `http://127.0.0.1:${server.address().port}/`;
 

@@ -1,0 +1,107 @@
+# The page that asks the judges (clause-page/ask.html) in a real Chrome, with the real judges: the clause of records/clause-1, its two
+# items in both orders, put to each of the four judges in a job of its own, as a visitor's browser would put them. Each judge's file comes
+# from its maker on Hugging Face. The last job gives the four answers files to the page, and the record it makes has to be the one that
+# three kinds of machine made from the same question with node (council.yml): 67654c7cf776edc58307267daffcf378a2549e136161187ccede5ac97c3d92d9.
+# Started by hand only.
+name: council-page
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  RECORD: 67654c7cf776edc58307267daffcf378a2549e136161187ccede5ac97c3d92d9
+
+jobs:
+  # both pages, with stand-in judges: every step a person takes, and what they refuse
+  page:
+    timeout-minutes: 20
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+      - run: |
+          node clause-page/test.mjs
+          node clause-page/ask-test.mjs
+
+  judge:
+    needs: page
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        judge: [ministral-3-3b-q4_k_m, granite-4.2-3b-q4_k_m, qwen3-4b-q4_k_m, gemma-4-e2b-qat-q4_0]
+    name: ${{ matrix.judge }}
+    runs-on: ubuntu-24.04
+    env:
+      JUDGE: ${{ matrix.judge }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+      - timeout-minutes: 130
+        run: |
+          set -eu
+          node clause-page/build.mjs site
+          mkdir -p out
+          node clause-page/ask-drive.mjs site judge "$JUDGE" records/clause-1/clause.json records/clause-1/statements.json "out/answers-$JUDGE.json" --minutes 120
+          test -s "out/answers-$JUDGE.json"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: answers-${{ matrix.judge }}
+          path: out/
+          if-no-files-found: warn
+
+  join:
+    needs: judge
+    timeout-minutes: 20
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: answers-*
+          merge-multiple: true
+          path: parts
+      - run: |
+          set -eu
+          ls -l parts
+          for f in parts/drive-*.json; do node -e 'const r = require(process.argv[1]); const odd = r.hosts.filter((h) => !/^(this computer|huggingface\.co|[a-z0-9.-]+\.huggingface\.co|[a-z0-9.-]+\.hf\.co)$/.test(h)); console.log(process.argv[1], r.browser, r.minutes + " min", r.hosts.join(" ")); if (odd.length) { console.log("ASKED ELSEWHERE " + odd.join(" ")); process.exit(1); }' "$f"; done
+          node clause-page/build.mjs site
+          parts="parts/answers-ministral-3-3b-q4_k_m.json parts/answers-granite-4.2-3b-q4_k_m.json parts/answers-qwen3-4b-q4_k_m.json parts/answers-gemma-4-e2b-qat-q4_0.json"
+          # the page makes the record and the ruling of the four answers files
+          node clause-page/ask-drive.mjs site join records/clause-1/clause.json records/clause-1/statements.json page $parts
+          # and node makes them of the same files, without the page
+          node portable/council.mjs join records/clause-1/question.json $parts --out node-record.json
+          node portable/clause.mjs ruling records/clause-1/clause.json records/clause-1/statements.json node-record.json --out node-ruling.json
+          node portable/clause.mjs question records/clause-1/clause.json records/clause-1/statements.json > question.json
+          cmp question.json records/clause-1/question.json && echo "the question is the one of records/clause-1"
+          sha256sum page/record.json page/ruling.json node-record.json node-ruling.json
+          cmp page/record.json node-record.json && cmp page/ruling.json node-ruling.json && echo "the page and node make the same files"
+          got=$(sha256sum page/record.json | cut -c1-64)
+          if [ "$got" = "$RECORD" ]; then echo "COUNCIL_PAGE_SAME the record of the browsers is the one of the three kinds of machine, $got"; else echo "COUNCIL_PAGE_DIFFERS $got, expected $RECORD"; exit 1; fi
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: council-page
+          path: |
+            page/
+            node-record.json
+            node-ruling.json
+          if-no-files-found: warn

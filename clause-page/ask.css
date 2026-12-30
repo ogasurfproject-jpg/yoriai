@@ -1,0 +1,24 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* The page that asks the judges: page.css, and these few parts more. */
+.jlist{list-style:none;padding:0;border-top:1px solid var(--ink);margin:18px 0 10px}
+.jlist li{border-bottom:1px solid var(--line);padding:12px 0}
+.jlist .head{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap}
+.jlist .head b{font-size:18px}
+.jlist .st{margin:4px 0 0}
+.jlist li.done .st{color:var(--ink)}
+.jlist li.bad .st{color:var(--red)}
+.jlist .row{margin:8px 0 0}
+.jlist button{font-size:16px;padding:6px 10px}
+progress{display:block;width:100%;height:4px;margin:8px 0 4px;border:0;background:var(--line);-webkit-appearance:none;appearance:none}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--ink)}
+progress::-moz-progress-bar{background:var(--ink)}
+label.check{font-weight:400;display:flex;gap:10px;align-items:flex-start;margin:14px 0}
+label.check input{margin-top:.35em;width:18px;height:18px;flex:none}
+.now{font-weight:600;min-height:1.6em;margin:14px 0 4px}
+.cannot{border-left:3px solid var(--red);padding:2px 0 2px 12px;margin:16px 0}
+.cannot p{margin:0 0 10px}
+.cannot pre{border-left-color:var(--line)}
+details summary{cursor:pointer;margin:14px 0 6px;font-size:17px}
+[lang=ja] h1{text-wrap:balance;word-break:auto-phrase}
+button:disabled{background:none}

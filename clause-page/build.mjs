@@ -9,6 +9,7 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { EN, JA } from "./texts.mjs";
+import { buildAsk } from "./ask-build.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = dirname(HERE), out = process.argv[2], vectors = process.argv.includes("--vectors");
 if (!out || out.startsWith("--")) { console.error("usage: node clause-page/build.mjs OUT [--vectors]"); process.exit(2); }
@@ -37,7 +38,9 @@ const fill = (T, other) => page.replace(/\{\{(\w+)\}\}/g, (_, k) => {
 });
 writeFileSync(join(out, "index.html"), fill(EN, "ja")); writeFileSync(join(out, "ja.html"), fill(JA, "en"));
 // where a server reads headers from a file (as Cloudflare Pages does): the same policy, and that the page may not be framed
-writeFileSync(join(out, "_headers"), `/*\n  Content-Security-Policy: ${csp}; frame-ancestors 'none'\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Cache-Control: no-cache\n`);
+// The page that asks the judges (ask-build.mjs) has a policy of its own, given only to its own paths.
+const ask = buildAsk({ HERE, ROOT, out, importmap, esc });
+writeFileSync(join(out, "_headers"), `/*\n  Content-Security-Policy: ${csp}; frame-ancestors 'none'\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Cache-Control: no-cache\n${ask.headers}`);
 
 if (vectors) {
   writeFileSync(join(out, "vectors", "data.mjs"), `export default ${JSON.stringify(readFileSync(join(ROOT, "vectors/clause-v1.json"), "utf8"))};\n`);
