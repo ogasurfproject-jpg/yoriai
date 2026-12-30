@@ -145,7 +145,7 @@ export const JA = {
 };
 
 // what each part is called in a refusal of portable/clause.mjs, and the refusals people meet most, in Japanese; any other stays in English
-const PART = [[/^agreed$/, "何を約束したか"], [/^question$/, "何を聞くか"], [/^purpose$/, "どう判断するか"], [/^title$/, "題"], [/^undecided$/, "決めきれない時"], [/^option (\w+)$/, "答え $1 の意味"], [/^outcome (\w+)$/, "答え $1 の結果"], [/^both$/, "両方が認める事"], [/^what (.+) says$/, "$1 の言い分"]];
+const PART = [[/^judge (\d+): maker$/, "審査役 $1 の作り手"], [/^judge (\d+): url$/, "審査役 $1 の置き場"], [/^agreed$/, "何を約束したか"], [/^question$/, "何を聞くか"], [/^purpose$/, "どう判断するか"], [/^title$/, "題"], [/^undecided$/, "決めきれない時"], [/^option (\w+)$/, "答え $1 の意味"], [/^outcome (\w+)$/, "答え $1 の結果"], [/^both$/, "両方が認める事"], [/^what (.+) says$/, "$1 の言い分"]];
 const part = (w) => { for (const [re, j] of PART) if (re.test(w)) return w.replace(re, j); return w; };
 export const JA_REFUSAL = [
   [/^.+: an id in small letters/, () => "側の名は、字か数字で始めて 60 字までにしてください。使えるのは字、数字、空白と . ' - です。"],

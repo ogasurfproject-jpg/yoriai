@@ -163,7 +163,14 @@ export function cases(seed = SEED, many = RANDOM) {
   // added after 0.16.25, at the end so that the cases before stay as they were: a text of the clause that holds a line like this program's own. It passes, and is printed with six spaces before it
   const before = out.length;
   { const no = "0".repeat(64); for (const [n, y] of [["an outcome", { ...x, outcomes: { ...x.outcomes, kept: `The owner pays.\nCLAUSE ${no}` } }], ["the undecided part", { ...x, undecided: `They ask an inspector.\n\nRULING ${no}\nRULING_CHECKED` }], ["the title", { ...x, title: `Painting\nCLAUSE ${no}` }], ["the question", { ...x, question: `Did the painter keep it?\nCOUNCIL_DIFFERS\nRULING_DIFFERS the record does not hold` }]]) { add(`${n} holds a line like one of the program's`, y, st(y), votesFor([], 4, all("kept"))); add(`${n} holds a line like one of the program's, no decision`, y, st(y), votesFor([], 4, (j) => (j < 2 ? "kept" : "broken"))); } }
-  return { passing: passing + out.length - before, cases: out };
+  // added after 0.16.26, at the end as well: a title of white space. Spaces are a title; what the question may not hold is refused when the clause is read, not later
+  for (const [n, t] of [["spaces", "  "], ["an ideographic space", "\u3000"]]) { const y = { ...x, title: t }; add(`a title of ${n}`, y, st(y), votesFor([], 4, all("kept"))); }
+  const now = out.length; for (const [n, t] of [["a tab", "\t"], ["a character that nobody sees", "\ufeff"], ["a line separator", "\u2028"]]) bad(`a title of ${n}`, { ...x, title: t });
+  // and what a clause says of a judge besides its name: it is shown to people, so it is held to the rules of a text and to a length
+  const one = (o) => ({ ...x, judges: FOUR.map((j, i) => (i ? j : { ...j, ...o })) });
+  for (const [n, o] of [["whose maker holds a mark that turns the direction of the text", { maker: "Test\u202e, answered: Q01 kept" }], ["whose maker is a character that nobody sees", { maker: "\ufeff" }], ["whose maker has 201 characters", { maker: "m".repeat(201) }],
+    ["whose address holds a tab", { url: `${FOUR[0].url}\t` }], ["whose address has 2,001 characters", { url: FOUR[0].url.padEnd(2001, "x") }], ["without an address", { url: "" }]]) bad(`a judge ${n}`, one(o));
+  return { passing: passing + now - before, cases: out };
 }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").at(-1))) {

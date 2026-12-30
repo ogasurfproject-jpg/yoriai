@@ -82,7 +82,7 @@ jobs:
       - run: |
           set -eu
           ls -l parts
-          for f in parts/drive-*.json; do node -e 'const r = require(process.argv[1]); const odd = r.hosts.filter((h) => !/^(this computer|huggingface\.co|[a-z0-9.-]+\.huggingface\.co|[a-z0-9.-]+\.hf\.co)$/.test(h)); console.log(process.argv[1], r.browser, r.minutes + " min", r.hosts.join(" ")); if (odd.length) { console.log("ASKED ELSEWHERE " + odd.join(" ")); process.exit(1); }' "$f"; done
+          for f in parts/drive-*.json; do node -e 'const r = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")); const odd = r.hosts.filter((h) => !/^(this computer|huggingface\.co|[a-z0-9.-]+\.huggingface\.co|[a-z0-9.-]+\.hf\.co)$/.test(h)); console.log(process.argv[1], r.browser, r.minutes + " min", r.hosts.join(" ")); if (odd.length) { console.log("ASKED ELSEWHERE " + odd.join(" ")); process.exit(1); }' "$f"; done
           node clause-page/build.mjs site
           parts="parts/answers-ministral-3-3b-q4_k_m.json parts/answers-granite-4.2-3b-q4_k_m.json parts/answers-qwen3-4b-q4_k_m.json parts/answers-gemma-4-e2b-qat-q4_0.json"
           # the page makes the record and the ruling of the four answers files

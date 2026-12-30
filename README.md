@@ -353,6 +353,8 @@ node vectors/check_js.mjs           # VECTORS_PASS
 
 [`COUNCIL.md`](COUNCIL.md) fixes the council anybody can count again (`yoriai-council-v1`): the question, the bytes every judge is sent, how a vote is read, and every byte of the record. [`vectors/council-v1.json`](vectors/council-v1.json) holds 251 cases, 155 questions, 47 sets of made-up answers and 49 files that say they are records, and the same two commands run them, on two programs of which the second was first written from the page alone.
 
+For the council and the clause, [`conform/`](conform/) holds a program in any language to every case through seven commands on its command line, 472 cases in all.
+
 If you write an implementation in another language and it passes the vectors, open an issue and we will list it. Sections 9a and 9b of the spec describe the index of an issue and the comparisons with known answers.
 
 ## Issue 2 is fixed before it runs
@@ -410,6 +412,7 @@ Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evalua
 | `python/yoriai_compare.py` | recompute and check a comparison with known answers |
 | `python/yoriai_forecast.py` | score a sealed forecast of the people's answers, as its preregistration fixes |
 | `vectors/` | conformance vectors and the two checkers |
+| `conform/` | holds a program of your own, in any language, to the cases of the council and of the clause |
 | `action.yml`, `action/run.py` | the GitHub Action: measure a panel in CI and fail the job below a threshold |
 | `packages/` | how the `yoriai` packages for PyPI and npm are built from this repository, byte for byte (`build.py`), their thin interfaces, and the release workflows |
 | `VERIFIED.md` | three checks anyone can run, and the independent checks so far |

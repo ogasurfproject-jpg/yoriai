@@ -79,6 +79,8 @@ jobs:
           node clause-page/build.mjs "$RUNNER_TEMP/clause-page"
           python3 vectors/check_clause_python.py
           node vectors/make_clause_vectors.mjs --out "$RUNNER_TEMP/clause-v1.json" && cmp "$RUNNER_TEMP/clause-v1.json" vectors/clause-v1.json
+          node vectors/make_conform_vectors.mjs --out "$RUNNER_TEMP/conform-v1.json" && cmp "$RUNNER_TEMP/conform-v1.json" vectors/conform-v1.json
+          node conform/test.mjs
           node portable/clause.mjs question records/clause-1/clause.json records/clause-1/statements.json | cmp - records/clause-1/question.json
           node records/clause-2/make.mjs --check
           node records/council-1/count.mjs --check

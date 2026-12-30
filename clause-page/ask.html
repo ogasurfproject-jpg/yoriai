@@ -32,6 +32,7 @@
  </div>
  <div class="field"><label for="fq">{{f_question}}</label><input type="file" id="fq" accept=".json,application/json"></div>
  <p class="say" id="say1" role="status" aria-live="polite"></p>
+ <p class="row"><button type="button" class="link" id="close1" hidden>{{close}}</button></p>
  <div id="made1" hidden>
   <p id="parties1"></p>
   <ul class="list" id="outcomes1"></ul>
@@ -45,10 +46,11 @@
  <div id="cannot2" class="cannot" role="alert" hidden></div>
  <div id="run2" hidden>
   <ul class="jlist" id="jlist"></ul>
+  <div id="odd2" class="cannot" hidden><div id="oddlist"></div><label class="check"><input type="checkbox" id="oddok"> {{odd_ok}}</label></div>
   <p class="quiet" id="room2"></p>
   <label class="check"><input type="checkbox" id="auto"> {{auto}}</label>
   <p class="row"><button type="button" class="main" id="go">{{go}}</button></p>
-  <p class="now" id="now" role="status" aria-live="polite"></p>
+  <p class="now"><span id="now" role="status" aria-live="polite"></span> <span id="secs" class="secs" aria-hidden="true"></span></p>
   <p class="quiet" id="left"></p>
   <p class="say" id="say2" role="alert"></p>
   <details><summary>{{parts}}</summary><p class="quiet">{{parts_hint}}</p><input type="file" id="fp" accept=".json,application/json" multiple><p class="say" id="sayp" role="status"></p></details>
@@ -60,7 +62,10 @@
  <p>{{s3_p}}</p>
  <div id="made3" hidden>
   <p class="verdict" id="verdict3"></p>
+  <div id="outcome3"></div>
+  <p class="quiet" id="not3"></p>
   <ul class="list" id="heard3"></ul>
+  <p class="say" id="from3"></p>
   <div id="prints3"></div>
   <div class="row"><button type="button" class="main" id="saveu">{{save_ruling}}</button><button type="button" id="saver">{{save_record}}</button><button type="button" id="saveq">{{save_question}}</button></div>
   <p id="check3"></p><pre id="cmd3"></pre>

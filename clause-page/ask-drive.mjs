@@ -45,6 +45,8 @@ try {
   const [clause, statements] = verb === "judge" ? rest.slice(1, 3) : rest.slice(0, 2);
   await fileIn("fc", clause); await fileIn("fs", statements); await until("!document.getElementById('run2').hidden || !document.getElementById('cannot2').hidden || document.getElementById('say1').classList.contains('bad')", 30000);
   const no = await ev("document.getElementById('run2').hidden && (document.getElementById('cannot2').textContent || document.getElementById('say1').textContent)"); if (no) throw new Error(no);
+  // judges that are not the ones this program knows are asked only when the box is ticked; this is a test harness, so it ticks it and writes that down
+  report.odd_judges = await ev("(() => { const o = document.getElementById('odd2'), k = document.getElementById('oddok'); if (o.hidden) return false; if (!k.checked) k.click(); return true; })()");
   if (verb === "judge") {
     const name = rest[0]; at = resolve(rest[3]);
     if (!await ev(`!!document.querySelector('#jlist button.one[data-judge=${JSON.stringify(name)}]')`)) throw new Error(`the clause names no judge ${name}`);

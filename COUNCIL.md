@@ -65,13 +65,14 @@ The engine is the portable judge ([`portable/README.md`](portable/README.md)): W
 processor. `council.yml` lets machines that have nothing in common count the same question and compares the fingerprints.
 
 `--check` works the votes and decisions out again from the answers in the record, so a changed vote shows at once, and so do a judge who is there twice, an
-answer no judge can have given, and a judge who is not the one this program knows by that name. Then it draws answers and asks them again. Someone who made up `m` of `n` answers is caught by `d` draws with the probability `1 - (1 - m/n)^d`, and by a full
+answer no judge can have given, and a judge who is not the one this program knows by that name. Then it draws answers and asks them again. Someone who made up `m` of `n` answers is caught by `d` draws with a probability of at least `1 - (1 - m/n)^d` (the draws are of different answers, so it is `1 - C(n-m, d) / C(n, d)`), and by a full
 count for certain.
 
 A second program counts a record without any of the first: `python/yoriai_council.py`, or `yoriai council RECORD.json` from the Python package. It goes
 back to a program that was written from this page alone, without sight of `portable/council.mjs`, and gave the same 64 digits for the first record. That
 program had to guess in 17 places, because this page did not say enough; section 7 says it now. `vectors/council-v1.json` holds both programs to it with
 251 cases: questions that are read and questions that are refused, made-up answers of every kind, and files that say they are records and are not.
+A program of your own, in any language, can be held to them too: [`conform/`](conform/).
 
 ## 5. What it does not show
 
@@ -110,7 +111,7 @@ question's fingerprint. A `title` or `purpose` that is missing or `null` is the 
 - `format` is `yoriai-council-question-v1` and no part has another name;
 - there are 2 to 8 options, each id `[a-z][a-z0-9_]{0,31}` and none of the words that mean no vote in [SPEC.md](SPEC.md), section 1 (`abstain`, `unknown`, `none`);
 - there are 1 to 200 items, each id one letter A to Z and two or three digits 0 to 9, no id twice;
-- every text is a text and, but for `title` and `purpose`, holds more than white space; the longest allowed are 200 (`title`), 2,000
+- every text is a text and, but for `title` and `purpose`, holds more than white space (what JavaScript's `trim` takes off: U+0009 to U+000D, U+0020, U+00A0, U+1680, U+2000 to U+200A, U+2028, U+2029, U+202F, U+205F, U+3000 and U+FEFF, but not U+0085); the longest allowed are 200 (`title`), 2,000
   (`question`), 8,000 (`purpose`), 1,000 (an option) and 20,000 (an item), counted in UTF-16 units, so an emoji counts as two;
 - no text holds half a character, a control character (U+0000 to U+001F but for the line break U+000A, U+007F to U+009F, U+2028, U+2029), a character that nobody sees, or a mark
   that is read as a change of speaker;
@@ -169,7 +170,7 @@ char ::= [^"\\\x00-\x1F]
 tokens the request became, `prompt_tokens_sha256` the SHA-256 of their numbers, each as a 32-bit integer with the low byte first; `tokens` are the numbers of the answer's tokens, the one that ends it
 included; `logits_sha256` is the SHA-256 of all logits of the model's vocabulary, as 32-bit floating-point numbers with the low byte first, one row for every token of the answer, in order.
 
-**A vote.** The grammar leaves an answer that its judge ended only one form, character by character: `{"item": "Q01", "reason": "R", "vote": "V"}`, with the item's own id, 0 to 300 characters for R, none of them `"`, `\`
+**A vote.** The grammar leaves an answer that its judge ended only one form, character by character: `{"item": "Q01", "reason": "R", "vote": "V"}`, with the item's own id, 0 to 300 characters for R (counted as code points; half a character counts as one), none of them `"`, `\`
 or below U+0020, and an option id for V. V is its vote. An answer that was cut off has `finish_reason` `length`, exactly 512 `tokens`, and no vote. Any other answer no judge can have given, and a record that holds one is
 refused. The judge's vote on the item is the vote that both of its answers give; when they differ, or one gives none, it is `null`.
 

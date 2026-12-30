@@ -78,7 +78,9 @@ try {
   hold(await later(run('two', 'join', at('q.json'), at('share-1'), at('share-2'), at('bent'), ...parts, '--out', at('3.json')), /different answers to the same request: tiny-mistral3 Q01, options as listed/), 'two parts that contradict each other');
   hold(await run('two', at('q.json'), '--out', at('4.json'), '--only', 'tiny-q,tiny-m', '--expect', print) === 1 && last().includes('COUNCIL_DIFFERS expected'), 'another council gave the same record');
   // a start that was broken off goes on where it stopped
-  const j0 = judgesOf({ file: at('judges.json') })[0], keep = join(at('one'), `council-${r.question_sha256.slice(0, 16)}`); mkdirSync(keep); const a0 = r.answers[0]; writeFileSync(join(keep, `${j0.name}-${j0.wasm_sha256.slice(0, 8)}.jsonl`), JSON.stringify(a0) + '\n{"request_sh'); said.length = 0;
+  const j0 = judgesOf({ file: at('judges.json') })[0], keep = join(at('one'), `council-${r.question_sha256.slice(0, 16)}`); mkdirSync(keep); const a0 = r.answers[0]; writeFileSync(join(keep, `${j0.name}-${j0.sha256.slice(0, 16)}-${j0.wasm_sha256.slice(0, 8)}.jsonl`), JSON.stringify(a0) + '\n{"request_sh');
+  // and what other weights said under the same name is not taken for this judge's
+  writeFileSync(join(keep, `${j0.name}-${'0'.repeat(16)}-${j0.wasm_sha256.slice(0, 8)}.jsonl`), r.answers.filter((x) => x.judge === j0.name).map((x) => JSON.stringify({ ...x, content: 'x' })).join('\n') + '\n'); said.length = 0;
   hold(await run('one', at('q.json'), '--out', at('5.json')) === 0 && readFileSync(at('5.json'), 'utf8') === raw && said.filter((l) => /^ {2}Q\d\d, options/.test(l)).length === 17, 'going on after a stop');
   // somebody else's record: honest, with a changed vote, and with an answer made up so that everything fits
   hold(await run('two', '--check', at('1.json')) === 0 && /COUNCIL_CHECKED 2 of 2/.test(last()), 'an honest record'); hold(await run('two', '--check', at('1.json'), '--draw', '18') === 0 && /COUNCIL_CHECKED 18 of 18/.test(last()), 'an honest record, all of it');

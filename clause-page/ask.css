@@ -5,6 +5,9 @@
 .jlist .head{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap}
 .jlist .head b{font-size:18px}
 .jlist .st{margin:4px 0 0}
+.jlist .who{margin:4px 0 0;font-size:16px}
+.jlist li.odd .who{color:var(--red)}
+.jlist li.odd .who::before{content:"\00d7  "}
 .jlist li.done .st{color:var(--ink)}
 .jlist li.bad .st{color:var(--red)}
 .jlist .row{margin:8px 0 0}
@@ -16,6 +19,8 @@ progress::-moz-progress-bar{background:var(--ink)}
 label.check{font-weight:400;display:flex;gap:10px;align-items:flex-start;margin:14px 0}
 label.check input{margin-top:.35em;width:18px;height:18px;flex:none}
 .now{font-weight:600;min-height:1.6em;margin:14px 0 4px}
+.secs{font-weight:400;color:var(--mute)}
+.quote{border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:6px 0 14px;max-width:44em}
 .cannot{border-left:3px solid var(--red);padding:2px 0 2px 12px;margin:16px 0}
 .cannot p{margin:0 0 10px}
 .cannot pre{border-left-color:var(--line)}

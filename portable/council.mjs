@@ -132,9 +132,10 @@ async function serve(at, weights, module, threads) {
 
 const keptAt = (q, dir) => join(dir, `council-${fingerprint(q).slice(0, 16)}`);
 
-// Asks the wanted of one judge: [{item, turn}]. What it said is kept, so that a second start goes on where the first one stopped.
+// Asks the wanted of one judge: [{item, turn}]. What it said is kept, so that a second start goes on where the first one stopped. It is kept under
+// the judge's name, its weights and its engine: another list that names other weights by the same name finds nothing of it.
 export async function ask(q, j, wanted, { dir, threads, keep = true, say = console.log } = {}) {
-  const at = await engine(j, dir, say), file = join(dir, j.sha256.slice(0, 16) + '.gguf'), kept = join(keptAt(q, dir), `${j.name}-${j.wasm_sha256.slice(0, 8)}.jsonl`), have = new Map(), out = new Map();
+  const at = await engine(j, dir, say), file = join(dir, j.sha256.slice(0, 16) + '.gguf'), kept = join(keptAt(q, dir), `${j.name}-${j.sha256.slice(0, 16)}-${j.wasm_sha256.slice(0, 8)}.jsonl`), have = new Map(), out = new Map();
   if (keep && existsSync(kept)) for (const l of readFileSync(kept, 'utf8').split('\n')) try { const a = JSON.parse(l); have.set(a.request_sha256, a); } catch { /* the end of a line that was not finished */ }
   const todo = [];
   for (const { item, turn } of wanted) { const request = requestOf(q, item, turn), a = have.get(sha(request)); if (a) out.set(`${j.name} ${item.id} ${turn}`, a); else todo.push({ item, turn, request }); }

@@ -183,9 +183,9 @@ def text(v, what, most, empty=False):
     """A text as the council takes it (COUNCIL.md section 7): no hidden characters, no mark that is read as a change of speaker."""
     need(isinstance(v, str) and (empty or trim(v)), "%s has to be a text" % what)
     need(len(yc.units(v)) <= most, "%s is longer than %d characters" % (what, most))
-    if trim(v):
+    if trim(v) or (v and what.endswith(("title", "maker"))):  # white space alone is a title or a maker, but not one with hidden characters in it
         try:
-            yc.question_of({"format": QUESTION, "question": "x", "options": {"a": "x", "b": "x"}, "items": [{"id": "Q01", "text": v}]})
+            yc.question_of({"format": QUESTION, "question": "x", "options": {"a": "x", "b": "x"}, "items": [{"id": "Q01", "text": v if trim(v) else "x" + v}]})
         except Refused as e:
             raise Refused(str(e).replace("item Q01", what))
     return v
@@ -242,6 +242,8 @@ def clause_of(x):
         need(all(k in i for k in PINS) and all(isinstance(i[k], str) for k in ("name", "maker", "url", "module")) and size is not None
              and all(isinstance(i[k], str) and re.fullmatch("[0-9a-f]{64}", i[k]) for k in ("sha256", "wasm_sha256")),
              "judge %d needs %s, as --new writes them" % (n + 1, ", ".join(PINS)))
+        text(i["maker"], "judge %d: maker" % (n + 1), 200, True)
+        text(i["url"], "judge %d: url" % (n + 1), 2000)
         need(re.fullmatch("[a-z0-9][a-z0-9._-]{0,63}", i["name"]) and not re.fullmatch("[0-9]+", i["name"]),
              "judge %d: %s is not a name a record can hold: small letters, digits, . _ and -, and not digits alone" % (n + 1, i["name"]))
         judges.append(dict((k, size if k == "size" else i[k]) for k in PINS))
