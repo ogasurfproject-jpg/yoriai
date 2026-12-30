@@ -24,7 +24,7 @@ Each one starts from what the one before it ends in.
 | 4 the votes | the four signed records of [`attested-judge-3`](../attested-judge-3/) are fetched and checked, and all 240 votes are read again from the answers in them | the answers, each signed inside a locked machine that names the model's file |
 | 5 whose word | Google signed which program ran in those four machines. The answers are compared with those the same four judges gave in machines that Intel vouches for ([`attested-judge-4`](../attested-judge-4/), [`attested-judge-5`](../attested-judge-5/)), and in Microsoft's cloud on AMD's processors, which sign the report themselves ([`attested-judge-6`](../attested-judge-6/)) | the same bits, whichever of the three you believe |
 | 6 the bits | Every one of the 240 answers is cut into pieces, 3,519,349 in all ([`pieces-2`](../pieces-2/)); some, drawn on your computer from any of the answers, are done again without a model's file | the steps of the calculation |
-| 7 other people | the marks that the three people listed in [`VERIFIED.md`](../../VERIFIED.md#pieces-done-on-other-peoples-devices) left when they did a piece on their own device are done again | work that was not ours |
+| 7 other people | the marks that the first three people listed in [`VERIFIED.md`](../../VERIFIED.md#pieces-done-on-other-peoples-devices) left when they did a piece on their own device are done again | work that was not ours |
 
 The last line is `CHAIN_WHOLE`, or `CHAIN_BROKEN` with the link that does not hold. While Bitcoin has not taken the head yet it is
 `CHAIN_WAITS_FOR_BITCOIN`. A server that does not answer is neither: the program stops with `STOP` and can be started again.
