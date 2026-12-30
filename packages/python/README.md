@@ -72,7 +72,7 @@ It asks no judge again, so it never says RULING_CHECKED: the ruling follows from
 
 ```
 yoriai provenance   # the commit the files come from; every SHA-256 checked
-yoriai selftest     # the repository's own conformance checkers: 123 measurement, 455 log, 234 witness, 56 select, 84 conversion, 95 details, 251 council and 148 clause vectors, and more
+yoriai selftest     # the repository's own conformance checkers: 123 measurement, 455 log, 234 witness, 56 select, 84 conversion, 95 details, 251 council and 156 clause vectors, and more
 ```
 
 The files under `yoriai/_repo` are the repository's own, byte for byte: the reference implementation, the conformance vectors and their checkers, the pinned log key and attestor addresses, and the three specifications. The package adds only `yoriai/__init__.py` and `yoriai/__main__.py`.

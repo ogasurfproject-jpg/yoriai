@@ -54,7 +54,7 @@ npx yoriai council --new > question.json
 npx yoriai council question.json --judges larger --expect 784fcbb60a0c35ece3a0ac528e8589545a5bc936ae16d3152c7fb806f9731c8d
 ```
 
-They decided eleven of the twelve, all eleven rightly; on Q11 two said kept and two said broken. Whether this is more than luck, twelve small items cannot say, and the four had been chosen by how
+The record is [`larger-record.json`](larger-record.json). They decided eleven of the twelve, all eleven rightly; on Q11 two said kept and two said broken. Whether this is more than luck, twelve small items cannot say, and the four had been chosen by how
 they answered other questions of ours. [`records/council-3`](../council-3/) puts sixty new disputes to both councils.
 
 | judge | right | wrong | no vote | one answer on GitHub's free machines |

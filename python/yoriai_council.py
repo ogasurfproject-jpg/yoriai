@@ -196,6 +196,11 @@ def recount(raw):
     return again
 
 
+def shown(t):
+    """Somebody else's text on the way to a terminal: its further lines begin with six spaces, so that none can pass for a line of this program."""
+    return re.sub("[\x00-\x09\x0b-\x1f\x7f-\x9f\u200e\u200f\u2028-\u202e\u2066-\u2069]", "?", str(t)).replace("\n", "\n      ")
+
+
 def main(argv):
     argv, wanted = list(argv), None
     if "--question" in argv:
@@ -216,7 +221,7 @@ def main(argv):
     except Refused as e:
         print("COUNCIL_DIFFERS %s" % e)
         return 1
-    print("\n".join(x for x in (r["question"]["title"], r["question"]["question"]) if x) + "\n")
+    print("\n".join(shown(x) for x in (r["question"]["title"], r["question"]["question"]) if x) + "\n")
     wide = max(11, *map(len, r["question"]["options"]))
     for d in r["decisions"]:
         print("  %s  %s  %s" % (d["item"], (d["decision"] or "no decision").ljust(wide), ", ".join(["%d %s" % (n, k) for k, n in d["count"].items() if n]

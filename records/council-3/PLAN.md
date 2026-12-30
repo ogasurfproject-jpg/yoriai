@@ -30,6 +30,9 @@ c201526d013d5f2e8eddf91221a06916f16597366c907785e0feec921d27ec22  check.py
 The same question file is put to the four small judges and to the four larger ones (`council.yml`, once with `portable/models.json` and once with `portable/larger.json`), each on Linux on x86-64, Linux on ARM and Windows. If a machine
 breaks down, its part is run again; an answer that is there is not asked a second time to get a better one.
 
+Added on 2026-12-30, before either record was there: the larger council takes GitHub's machines about ten hours on each kind of machine. It is run on Linux on x86-64 first, and the seal is opened when both councils have a record
+on that kind. The run on ARM and Windows follows and has to come to the same file (`council.yml` with `expect`); it cannot change a decision, only show that the record is not the same everywhere, which would be written here.
+
 ## What is said before the run
 
 1. **The larger council is right on more of the sixty items than the small one.** An item counts as right when the council decided it, and rightly. The items on which only one of the two is right are compared with the exact sign test, one-sided. Below

@@ -160,7 +160,10 @@ export function cases(seed = SEED, many = RANDOM) {
   { const r = JSON.parse(rec(x, st(x), votesFor([], 4, all("kept")))); r.judges[0].sha256 = "e".repeat(64); add("a record whose judge has the name of the clause's and another file", x, st(x), undefined, { record: fileOf(r) }); }
   { const r = rec(x, st(x), votesFor([], 4, all("kept"))); add("a record with one more space", x, st(x), undefined, { record: r.replace('"context": 4096', '"context":  4096') }); }
   add("a ruling with another outcome", x, st(x), votesFor([], 4, all("kept")), { check: "LIE" }); add("a ruling with a line break more", x, st(x), votesFor([], 4, all("kept")), { check: "PLUS" });
-  return { passing, cases: out };
+  // added after 0.16.25, at the end so that the cases before stay as they were: a text of the clause that holds a line like this program's own. It passes, and is printed with six spaces before it
+  const before = out.length;
+  { const no = "0".repeat(64); for (const [n, y] of [["an outcome", { ...x, outcomes: { ...x.outcomes, kept: `The owner pays.\nCLAUSE ${no}` } }], ["the undecided part", { ...x, undecided: `They ask an inspector.\n\nRULING ${no}\nRULING_CHECKED` }], ["the title", { ...x, title: `Painting\nCLAUSE ${no}` }], ["the question", { ...x, question: `Did the painter keep it?\nCOUNCIL_DIFFERS\nRULING_DIFFERS the record does not hold` }]]) { add(`${n} holds a line like one of the program's`, y, st(y), votesFor([], 4, all("kept"))); add(`${n} holds a line like one of the program's, no decision`, y, st(y), votesFor([], 4, (j) => (j < 2 ? "kept" : "broken"))); } }
+  return { passing: passing + out.length - before, cases: out };
 }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").at(-1))) {

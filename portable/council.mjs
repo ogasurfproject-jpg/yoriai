@@ -180,8 +180,11 @@ export function sharesOf(q, most = 16, size = 0) {
 }
 
 // ---- for people
+// Somebody else's text on the way to a terminal. A further line of it begins with six spaces, so that no text can pass for a line of this program, such as
+// CLAUSE and a fingerprint; what would move the cursor, change colours or turn the direction of writing is shown as a question mark.
+export const shown = (t) => String(t).replace(/[\x00-\x09\x0b-\x1f\x7f-\x9f\u200e\u200f\u2028-\u202e\u2066-\u2069]/g, '?').replace(/\n/g, '\n      ');
 export function told(r) {
-  const o = [...(r.question.title ? [r.question.title] : []), `${r.question.question}\n`], wide = Math.max(11, ...Object.keys(r.question.options).map((k) => k.length));
+  const o = [...(r.question.title ? [shown(r.question.title)] : []), `${shown(r.question.question)}\n`], wide = Math.max(11, ...Object.keys(r.question.options).map((k) => k.length));
   for (const d of r.decisions) o.push(`  ${d.item.padEnd(5)}${(d.decision ?? 'no decision').padEnd(wide + 3)}${Object.entries(d.count).filter(([, n]) => n).map(([k, n]) => `${n} ${k}`).join(', ')}${d.no_vote ? `${d.no_vote < r.judges.length ? ', ' : ''}${d.no_vote} without a vote (the answer turned with the order of the options)` : ''}`);
   o.push('', `${r.judges.length} judges, ${r.decisions.length} items: ${r.decisions.filter((d) => d.decision).length} decided, ${r.decisions.filter((d) => !d.decision).length} not decided`);
   if (r.judges.length > 1 && r.decisions.length >= 10) { const m = measure({ options: Object.keys(r.question.options), votes: r.votes }); if (!m.error) o.push(`On these items the ${r.judges.length} judges held ${m.effective_voters} independent votes (yoriai-measure-v2).`); }
@@ -210,13 +213,13 @@ export async function check(raw, { draw = 2, judges: file, dir, threads, say = c
     for (const j of r.judges) { const k = known.get(j.name), x = k && PARTS.find((p) => k[p] !== j[p]); need(!x, `${j.name} in this record is not the judge this program knows by that name: its ${x} is another`); }
   } catch (e) { say(`COUNCIL_DIFFERS ${e instanceof TypeError || e instanceof RangeError ? 'this is not a record of a council: a part of it is missing or of another kind' : e.message}`); return 1; }
   judges = r.judges.map((j) => known.get(j.name) ?? j);
-  say(told(r)); for (const j of r.judges) if (!known.has(j.name)) say(`\n${j.name} is not one of the judges this program knows. The record says it is of ${j.maker}, from ${j.url}`);
+  say(told(r)); for (const j of r.judges) if (!known.has(j.name)) say(`\n${j.name} is not one of the judges this program knows. The record says it is of ${shown(j.maker)}, from ${shown(j.url)}`);
   say(`\nthe votes and the decisions follow from the ${r.answers.length} answers in the record`);
   const all = r.answers.length, n = Math.min(draw, all), ids = new Set(); while (ids.size < n) ids.add(randomInt(all)); let same = 0;
   for (const j of judges) {
     const mine = [...ids].map((i) => r.answers[i]).filter((a) => a.judge === j.name); if (!mine.length) continue;
     need(known.has(j.name), `${j.name} is not one of the judges this program knows; name its file with --judges to ask it`);
-    say(`\n${j.name} (${j.maker}), ${mine.length} of its answers, drawn here`); const got = await ask(q, j, mine.map((a) => ({ item: q.items.find((i) => i.id === a.item), turn: TURNS.indexOf(a.options) })), { dir, threads, keep: false, say });
+    say(`\n${j.name} (${shown(j.maker)}), ${mine.length} of its answers, drawn here`); const got = await ask(q, j, mine.map((a) => ({ item: q.items.find((i) => i.id === a.item), turn: TURNS.indexOf(a.options) })), { dir, threads, keep: false, say });
     for (const a of mine) { const b = got.get(`${j.name} ${a.item} ${TURNS.indexOf(a.options)}`), ok = b.content === a.content && String(b.tokens) === String(a.tokens) && b.logits_sha256 === a.logits_sha256; same += ok; say(`  ${a.item} ${ok ? 'the same, to the last bit' : 'NOT THE SAME'}\n    in the record ${a.logits_sha256}\n    here          ${b.logits_sha256}`); }
   }
   say(`\n${same === n ? 'COUNCIL_CHECKED' : 'COUNCIL_DIFFERS'} ${same} of ${n} answers asked again${n < all ? ` (of ${all} in the record)` : ''}, record ${sha(raw)}`); return same === n ? 0 : 1;
@@ -240,7 +243,7 @@ export async function main(argv, cmd = 'node portable/council.mjs', say = consol
   else {
     need(a.length === (part ? 1 : 0), `not understood: ${a.join(' ')}`); for (const j of judges) await engine(j, o.dir, say);       // before anything large is fetched
     say(`question ${fingerprint(q)}\n${judges.length} judge${judges.length === 1 ? '' : 's'}, ${mine.length / 2} item${mine.length === 2 ? '' : 's'}${n > 1 ? ` (share ${k} of ${n})` : ''}, each asked twice\n`);
-    for (const j of judges) { say(`${j.name} (${j.maker})`); for (const [k, v] of await ask(q, j, mine, { ...o, say })) answers.set(k, v); }
+    for (const j of judges) { say(`${j.name} (${shown(j.maker)})`); for (const [k, v] of await ask(q, j, mine, { ...o, say })) answers.set(k, v); }
   }
   if (part) { writeFileSync(a[0], JSON.stringify({ format: 'yoriai-council-part-v1', question_sha256: fingerprint(q), judge: part, answers: [...answers] }) + '\n'); rmSync(keptAt(q, o.dir), { recursive: true, force: true }); say(`COUNCIL_PART ${judges[0].name} ${answers.size} answers`); return 0; }
   const r = recordOf(q, judges, answers), file = fileOf(r), print = sha(file), at = o.out ?? `council-${print.slice(0, 16)}.json`; writeFileSync(at, file); rmSync(keptAt(q, o.dir), { recursive: true, force: true });      // the next count asks again

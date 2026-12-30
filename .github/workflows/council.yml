@@ -18,6 +18,15 @@ on:
         description: "Also on Apple silicon (few of these machines are free at a time)"
         type: boolean
         default: true
+      machines:
+        description: "All kinds of machine at once, or one kind first and the others in a second run"
+        type: choice
+        options: [all, Linux on x86-64, Linux on ARM and Windows]
+        default: all
+      expect:
+        description: "The SHA-256 of a record this run has to come to (may stay empty)"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -67,7 +76,7 @@ jobs:
       fail-fast: false
       max-parallel: 8           # of the 20 jobs the account may run at once
       matrix:
-        runner: ${{ fromJSON(inputs.mac && '["ubuntu-24.04", "ubuntu-24.04-arm", "windows-2025", "macos-15"]' || '["ubuntu-24.04", "ubuntu-24.04-arm", "windows-2025"]') }}
+        runner: ${{ fromJSON(inputs.machines == 'Linux on x86-64' && '["ubuntu-24.04"]' || inputs.machines == 'Linux on ARM and Windows' && '["ubuntu-24.04-arm", "windows-2025"]' || inputs.mac && '["ubuntu-24.04", "ubuntu-24.04-arm", "windows-2025", "macos-15"]' || '["ubuntu-24.04", "ubuntu-24.04-arm", "windows-2025"]') }}
         judge: ${{ fromJSON(needs.shares.outputs.names) }}
         share: ${{ fromJSON(needs.shares.outputs.list) }}
     runs-on: ${{ matrix.runner }}
@@ -103,6 +112,7 @@ jobs:
       QUESTION: ${{ inputs.question }}
       JUDGES: ${{ inputs.judges }}
       NAMES: ${{ needs.shares.outputs.names }}
+      EXPECT: ${{ inputs.expect }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -121,9 +131,13 @@ jobs:
           done
           sha256sum record-*.json
           test "$(sha256sum record-*.json | cut -c1-64 | sort -u | wc -l)" = 1
-          echo "::notice title=COUNCIL_SAME_EVERYWHERE::$(sha256sum record-ubuntu-24.04.json | cut -c1-64) on $(find . -maxdepth 1 -name 'record-*.json' | wc -l) kinds of machine"
+          print="$(sha256sum record-*.json | cut -c1-64 | head -1)"
+          kinds="$(find . -maxdepth 1 -name 'record-*.json' | wc -l)"
+          if [ -n "$EXPECT" ] && [ "$print" != "$EXPECT" ]; then echo "::error title=COUNCIL_DIFFERS::$print here, $EXPECT expected"; exit 1; fi
+          if [ "$kinds" -gt 1 ] || [ -n "$EXPECT" ]; then echo "::notice title=COUNCIL_SAME_EVERYWHERE::$print on $kinds kinds of machine${EXPECT:+, as expected}"
+          else echo "::notice title=COUNCIL_RECORD::$print on one kind of machine"; fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: record
-          path: record-ubuntu-24.04.json
+          path: record-*.json       # the same file under the name of each kind of machine
           if-no-files-found: error

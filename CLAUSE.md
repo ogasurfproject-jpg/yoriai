@@ -14,6 +14,9 @@ npx yoriai clause --check ruling.json clause.json statements.json record.json   
 
 From version 0.16.25 of the package on. It needs Node.js 24, about 10 GB of room for the four judges, and no key or account. Nothing is sent anywhere.
 
+Without a command line, [clause.yoriai-ai.com](https://clause.yoriai-ai.com) does everything but asking the judges in a browser: write a clause, read one, write down what each side says, and check a ruling. Nothing that is typed
+there leaves the page ([`clause-page/`](clause-page/)).
+
 ## 1. What is agreed beforehand
 
 The clause names the two sides, what was agreed (`agreed`), the question with its options, what follows from each option (`outcomes`), what happens when there is no decision
@@ -29,7 +32,8 @@ the only thing left that decides the ruling. Exchange its fingerprint first, the
 
 A statement is refused when a line in it begins like a part of the case, such as "The painter says:". What a side says reaches the judges as lines that begin with `>`, so that whatever a side writes, however its words look, stays inside its own part.
 
-Before you sign, run `read`: it shows what follows from each answer and from no decision, and says of each judge whether it is the file this program knows by that name. A judge with a known name and another file is a model the other side chose. The two sides are refused when a reader cannot tell their names apart, and so is a clause that names the same weights twice.
+Before you sign, run `read`: its last line is `CLAUSE` and the fingerprint. A text of the clause that runs over several lines is printed with six spaces before each further line, so that nothing written in it can look like a line of the program.
+It shows what follows from each answer and from no decision, and says of each judge whether it is the file this program knows by that name. A judge with a known name and another file is a model the other side chose. The two sides are refused when a reader cannot tell their names apart, and so is a clause that names the same weights twice.
 
 ## 3. How it is decided
 

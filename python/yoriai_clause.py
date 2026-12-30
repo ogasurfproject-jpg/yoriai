@@ -373,8 +373,8 @@ def main(argv, say=print):
         c = read(a[0], clause_of)
         if verb == "read":
             known = known_judges()
-            lines = ["%s: %s, %d judges" % (c["title"] or "A clause", " and ".join(c["parties"].values()), len(c["judges"]))]
-            lines += ["  %s: %s" % (k, c["outcomes"][k]) for k in c["options"]] + ["  no decision: %s" % c["undecided"]]
+            lines = ["%s: %s, %d judges" % (yc.shown(c["title"] or "A clause"), " and ".join(c["parties"].values()), len(c["judges"]))]
+            lines += ["  %s: %s" % (k, yc.shown(c["outcomes"][k])) for k in c["options"]] + ["  no decision: %s" % yc.shown(c["undecided"])]
             for j in c["judges"]:
                 k = known.get(j["name"])
                 odd = k and next((p for p in PINS if k.get(p) != j[p]), None)
@@ -400,7 +400,7 @@ def main(argv, say=print):
         f = file_of(ruling)
         p = yc.sha(f)
         say("\nheard first: %s\n%s%s\n\nRULING %s" % ("; ".join("%s, %s" % (c["parties"][h["heard_first"]], h["decision"] or "no decision") for h in ruling["heard"]),
-                                                     "Decided: %s. " % ruling["decision"] if ruling["decision"] else "Not decided. ", ruling["outcome"], p))
+                                                     "Decided: %s. " % ruling["decision"] if ruling["decision"] else "Not decided. ", yc.shown(ruling["outcome"]), p))
         code = 0
         if o["expect"]:
             code = 0 if o["expect"] == p else 1
