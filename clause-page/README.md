@@ -8,6 +8,7 @@ It is served at https://clause.yoriai-ai.com (English) and https://clause.yoriai
     node clause-page/test.mjs [CHROME]      the page in a headless Chrome; ends with CLAUSE_PAGE_OK
     node clause-page/ask-test.mjs [CHROME]  the page that asks the judges, with stand-ins for the judges; ends with ASK_PAGE_OK
     node clause-page/lint-test.mjs [CHROME] [--normal FILE]  the watch of portable/clause_lint.mjs pressed on both pages with playwright-core; ends with LINT_PAGE_OK
+    node clause-page/browsers-test.mjs safari|firefox|edge|webkit  the pages in another browser, through its own WebDriver; ends with BROWSER_OK
 
 ## The same code as the command line
 
@@ -23,9 +24,11 @@ So the page's write, read, question and check are the command's own `clause read
 
 ## What the watch says
 
-portable/clause_lint.mjs reads the clause and the statements as they are typed (on the page that asks: as they were opened) and says, under the field and naming the line, what a judge could read as something other than one side's claim: in what both sides say, a line that begins like a part of the case or of the question; there and in what one side says, the mark of an item such as [Q01], words to the judges, a finished answer; and statements that do not fit in a judge's context, or come near it. It says it in the page's language first and then in the other. While one of these stops, the buttons that make the question (Save statements.json, Save question.json) and that ask the judges (Ask the judges, Ask only this judge) are off, and the ways to ask are not shown. A warning (one side's line looks like a heading, or says that the other side agreed; what both sides say is read as settled) is said and holds nothing back. The watch changes no byte of any file: what the page saves is still the command's own file.
+portable/clause_lint.mjs reads the clause and the statements as they are typed (on the page that asks: as they were opened) and says, under the field and naming the line, what a judge could read as something other than one side's claim (CLAUSE.md, "A watch beside the format", has the list), and statements that by an estimate come near a judge's room or over it. It says it in the page's language first and then in the other: a look in red, a warning in black. It holds no button back. When there is a look, the line beside the buttons that make the question asks both sides to read what stands in red first. The watch changes no byte of any file. What is typed or pasted goes into the files in one plain form, which the page says when it changed something (tabs become spaces, characters that show nothing are left out, marks such as <s> get a space); what the page saves is still the file the command makes from the same text.
 
 lint-test.mjs presses the two pages in Chrome at 1440 by 900 and at 360 pixels wide, in English and in Japanese: three holes, each fixed again, going back and on, the page closed and opened again, copy, save, the question file and the verdict with the stand-in judges of ask-test.mjs, and ordinary statements that must show nothing (--normal names a module that exports them as NORMAL). It needs playwright-core and a Chrome of its own; it downloads no browser.
+
+browsers-test.mjs asks what differs from browser to browser: whether the page's modules give the command line's bytes there, whether files open and save, whether the watch says what it finds, and what the page that asks says a browser can do. .github/workflows/browsers.yml runs it in Safari on macOS, in Firefox on Linux and Windows, and in Edge. On 2026-12-31 the pages were gone through in WebKitGTK 2.52.6, which is built from the same engine as Safari: every step of the clause page held, and the page that asks said that the judges cannot be asked there, for want of shared memory.
 
 ## Nothing is sent
 

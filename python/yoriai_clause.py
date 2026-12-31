@@ -180,6 +180,22 @@ def _object(x, want, what):
     need(odd is None, "%s has a part that is not known: %s" % (what, odd))
 
 
+REASON = re.compile("control character|nobody sees|change of speaker|half a character")
+
+
+def line_of(v, said):
+    """The first line that the council refuses by itself for the same reason as the whole text, for a message about a character or a mark in it."""
+    why = REASON.search(said)
+    for n, line in enumerate(v.split("\n"), 1) if why else ():
+        try:
+            yc.question_of({"format": QUESTION, "question": "x", "options": {"a": "x", "b": "x"}, "items": [{"id": "Q01", "text": "x" + line}]})
+        except Refused as e:
+            same = REASON.search(str(e))
+            if same and same.group() == why.group():
+                return ", in line %d" % n
+    return ""
+
+
 def text(v, what, most, empty=False):
     """A text as the council takes it (COUNCIL.md section 7): no hidden characters, no mark that is read as a change of speaker."""
     need(isinstance(v, str) and (empty or trim(v)), "%s has to be a text" % what)
@@ -188,7 +204,7 @@ def text(v, what, most, empty=False):
         try:
             yc.question_of({"format": QUESTION, "question": "x", "options": {"a": "x", "b": "x"}, "items": [{"id": "Q01", "text": v if trim(v) else "x" + v}]})
         except Refused as e:
-            raise Refused(str(e).replace("item Q01", what))
+            raise Refused(str(e).replace("item Q01", what) + line_of(v, str(e)))
     return v
 
 

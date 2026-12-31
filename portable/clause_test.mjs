@@ -34,4 +34,7 @@ try {
   const forced = (a, b) => { const z = JSON.parse(record), v = [a, b]; z.answers.forEach((n) => { n.content = `{"item": "${n.item}", "reason": "", "vote": "${v[n.item === 'Q01' ? 0 : 1]}"}`; n.finish_reason = 'stop'; }); for (const j of Object.keys(z.votes)) z.votes[j] = { Q01: a, Q02: b }; z.decisions = z.decisions.map((n, i) => ({ item: n.item, decision: v[i], count: { kept: v[i] === 'kept' ? 3 : 0, broken: v[i] === 'broken' ? 3 : 0 }, no_vote: 0 })); return rulingOf(c1, s1, fileOf(z)); };
   hold(forced('kept', 'kept').outcome === c1.outcomes.kept && forced('broken', 'broken').decision === 'broken' && forced('kept', 'broken').decision === null && forced('kept', 'broken').outcome === c1.undecided, 'both times the same option');
 } finally { rmSync(tmp, { recursive: true, force: true }); }
+// 6. a refusal for a character or a mark names the line that holds one of that kind, also when an earlier line holds one of another kind
+{ const c = clauseOf(example()), say = (t) => { try { statementsOf({ ...exampleStatements(c), statements: { ...exampleStatements(c).statements, owner: t } }, c); return ''; } catch (e) { return e.message; } };
+  for (const [t, kind, line] of [['Pro\u00adduct\nDate\tWork\nMay\tprimer', 'control character', 2], ['<s>\nb\nc\u200bd', 'nobody sees', 3], ['a\u200b\n<s>', 'nobody sees', 1], ['a\nb<s>', 'change of speaker', 2], ['a\n\ud800', 'half a character', 2]]) { const m = say(t); hold(m.includes(kind) && m.endsWith(`, in line ${line}`), `the line of ${JSON.stringify(t)}: ${m}`); } }
 console.log('CLAUSE_TEST_OK');

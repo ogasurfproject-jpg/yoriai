@@ -84,4 +84,12 @@ p = go(['check', four, out]); hold(p.status === 1 && /CASES_DIFFER 3 of 4/.test(
 p = py([four, out]); hold(p.status !== 0 && /does not follow/.test(p.stdout + p.stderr), 'count.py counted a ruling that does not follow');
 const times = join(dir, 'times.jsonl'); p = go(['part', four, small.judges[3].name, join(dir, 't.json'), '--dir', join(dir, 't')], { CASES_TIMES: times });
 hold(p.status === 0 && readFileSync(times, 'utf8').trim().split('\n').length === 4 * 2 * 2, 'times');
+// 4. the same templates written as version 2 (CLAUSE2.md, way w0): every one of the 108 cases becomes a case; one case through parts, records and rulings
+const refused = [], two = build(join(DATA, 'templates'), undefined, 'all', 2, refused);
+hold(two.cases.length === 108 && refused.length === 0 && two.cases.every((x) => x.clause.format === 'yoriai-clause-v2' && x.clause.way.name === 'w0'), `version 2: ${two.cases.length} cases, ${refused.length} refused`);
+two.cases = two.cases.filter((_, i) => i === 0); const v2 = join(dir, 'v2.json'), v2parts = []; writeFileSync(v2, JSON.stringify({ format: two.format, judges: two.judges, cases: two.cases }));
+for (const j of two.judges) { const f = join(dir, `v2-${j.name}.json`); p = go(['part', v2, j.name, f, '--dir', join(dir, 'v2w')]); hold(p.status === 0, `version 2, part: ${p.stderr}`); v2parts.push(f); }
+p = go(['join', v2, ...v2parts, '--out', join(dir, 'v2out')]); hold(p.status === 0 && JSON.parse(readFileSync(join(dir, 'v2out', two.cases[0].case, 'ruling.json'), 'utf8')).format === 'yoriai-ruling-v2', `version 2, join: ${p.stderr}`);
+p = go(['check', v2, join(dir, 'v2out')]); hold(p.status === 0 && /CASES_CHECKED 1 of 1 .*clause2\.mjs/.test(p.stdout), `version 2, check: ${p.stdout}${p.stderr}`);
+p = py([v2, join(dir, 'v2out'), '--judges', 'small']); hold(p.status === 0 && /1 cases: /.test(p.stdout), `version 2, count.py: ${p.stdout}${p.stderr}`);
 appendFileSync(times, ''); console.log(`CASES_TEST_PASSED ${n} checks (test folder ${dir})`);

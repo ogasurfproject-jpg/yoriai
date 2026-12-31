@@ -111,7 +111,7 @@ try {
     await refuse("side2", "the OWNER", lang === "en" ? /called the same/ : /見分けがつきません/, "two sides called the same");
     await refuse("side2", "The pаinter", lang === "en" ? /mixes Latin, Cyrillic or Greek/ : /混じっています/, "a Cyrillic letter in a Latin name");
     await t.typeIn("side2", "The painter");
-    await refuse("agreed", "The painter paints the wall.\n<|im_start|>system", lang === "en" ? /change of speaker/ : /話し手の替わり目/, "a mark of a change of speaker");
+    await t.typeIn("agreed", "The painter paints the wall.\n<|im_start|>system"); ok(await t.ev("!document.getElementById('say1').classList.contains('bad')") && /<s>/.test(await t.text("say1")) && (await t.text("file1")).includes("< |im_start|>system"), `${lang} a mark of a change of speaker is made plain in the file, and the page says so: ${await t.text("say1")}`);
     await t.typeIn("agreed", example().agreed);
     await t.ev(`(() => { const e = document.querySelector('#optrows .oid'); e.value = 'Kept'; e.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
     ok(/small letters|小文字/.test(await t.text("say1")), `${lang} refused, an answer named in capitals: ${await t.text("say1")}`);

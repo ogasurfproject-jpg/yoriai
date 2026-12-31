@@ -8,7 +8,7 @@ import { EN, JA, JA_REFUSAL, lintShow } from "./texts.mjs";
 import { clauseOf, example, main, questionFor, statementsOf } from "./portable/clause.mjs";
 import { fileOf, fingerprint, parsed } from "./portable/council.mjs";
 import { fromIssue } from "./portable/council_issue.mjs";
-import { lint } from "./portable/clause_lint.mjs";
+import { cleaned, lint } from "./portable/clause_lint.mjs";
 
 for (const [f, text] of Object.entries(DATA)) put(new URL(f, import.meta.url).pathname, text);
 const T = document.documentElement.lang === "ja" ? JA : EN, $ = (id) => document.getElementById(id);
@@ -28,6 +28,12 @@ const tell = (box, kind, text) => { box.className = "say" + (kind === "bad" ? " 
 const empty = (m) => /has to be a text$|^outcomes has to say|^parties has to name/.test(m);
 const mark = (ids, bad) => { for (const id of ids) $(id)?.setAttribute("aria-invalid", String(bad)); };
 
+// Version 1 refuses a tab, a character that shows nothing and marks such as <s>, and people paste them: the page puts each field into its files in the
+// plain form of portable/clause_lint.mjs, and says under the step what that changed. What stands in the field stays as it was pasted.
+let changed; const afresh = () => { changed = { tabs: 0, hidden: 0, tags: 0, breaks: 0 }; };
+const plain = (v) => { const r = cleaned(v); for (const k of Object.keys(changed)) changed[k] += r[k]; return r.text; };
+const note = () => (Object.values(changed).some(Boolean) ? " " + T.plain(changed) : "");
+
 // 1. the clause, from the fields
 let made1 = null, read2 = null;
 const optrow = (id = "", means = "", then = "") => {
@@ -40,9 +46,10 @@ const optrow = (id = "", means = "", then = "") => {
 // an id for each side from what it is called, when that can be one; otherwise first and second
 const idsOf = (a, b) => { const id = (v) => v.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").replace(/^the_/, ""); const x = id(a), y = id(b), ok = (v) => /^[a-z][a-z0-9_]{0,31}$/.test(v); return ok(x) && ok(y) && x !== y ? [x, y] : ["first", "second"]; };
 function draft1() {
-  const [p, q] = idsOf($("side1").value, $("side2").value), rows = [...$("optrows").children];
-  const x = { format: "yoriai-clause-v1", ...($("title").value ? { title: $("title").value } : {}), parties: { [p]: $("side1").value, [q]: $("side2").value }, agreed: $("agreed").value, question: $("question").value, ...($("purpose").value ? { purpose: $("purpose").value } : {}),
-    options: Object.fromEntries(rows.map((r) => [r.querySelector(".oid").value, r.querySelector(".omeans").value])), outcomes: Object.fromEntries(rows.map((r) => [r.querySelector(".oid").value, r.querySelector(".othen").value])), undecided: $("undecided").value,
+  afresh(); const v = (id) => plain($(id).value), title = v("title"), purpose = v("purpose"), side1 = v("side1"), side2 = v("side2");
+  const [p, q] = idsOf(side1, side2), rows = [...$("optrows").children];
+  const x = { format: "yoriai-clause-v1", ...(title ? { title } : {}), parties: { [p]: side1, [q]: side2 }, agreed: v("agreed"), question: v("question"), ...(purpose ? { purpose } : {}),
+    options: Object.fromEntries(rows.map((r) => [r.querySelector(".oid").value, plain(r.querySelector(".omeans").value)])), outcomes: Object.fromEntries(rows.map((r) => [r.querySelector(".oid").value, plain(r.querySelector(".othen").value)])), undecided: v("undecided"),
     judges: example(document.querySelector("input[name=judges]:checked").value === "larger" ? "larger" : undefined).judges };
   return x;
 }
@@ -51,19 +58,19 @@ function update1() {
   mark(["side1", "side2", "agreed", "title", "question", "purpose", "undecided"], false);
   try {
     const c = clauseOf(draft1()), file = fileOf(c);
-    made1 = { c, file, print: fingerprint(c) }; last = 1; lint1(lint(c).findings); tell($("say1"), "ok", T.ok_clause); $("fp1").textContent = made1.print; $("file1").textContent = file; $("made1").hidden = false;
+    made1 = { c, file, print: fingerprint(c) }; last = 1; lint1(lint(c).findings); tell($("say1"), "ok", T.ok_clause + note()); $("fp1").textContent = made1.print; $("file1").textContent = file; $("made1").hidden = false;
   } catch (e) {
     // a side is named by its place, not by the id the page made for it
-    const ids = idsOf($("side1").value, $("side2").value), m = e.message.replace(/^side (\w+):/, (_, k) => `${k === ids[0] ? T.f_side1 : T.f_side2}:`), f = FIELD.find(([re]) => re.test(m));
+    const ids = idsOf(cleaned($("side1").value).text, cleaned($("side2").value).text), m = e.message.replace(/^side (\w+):/, (_, k) => `${k === ids[0] ? T.f_side1 : T.f_side2}:`), f = FIELD.find(([re]) => re.test(m));
     made1 = null; $("made1").hidden = true; lint1([]);
     if (f && !empty(m)) mark(f[1], true);
-    tell($("say1"), empty(m) ? "todo" : "bad", (empty(m) ? T.todo : T.refused) + said(m));
+    tell($("say1"), empty(m) ? "todo" : "bad", (empty(m) ? T.todo : T.refused) + said(m) + note());
   }
   update3();
 }
 
-// what portable/clause_lint.mjs finds in the clause alone: a line of what was agreed that reads as another part (a warning), and a clause
-// that leaves the statements too little room (that stops; step 3 holds back its buttons for it too)
+// what portable/clause_lint.mjs finds in the clause alone: a line of what was agreed that reads as another part and a clause that by
+// a guess leaves the statements too little room , and a side that is called like the judges
 function lint1(findings) { lintShow($("lint-agreed"), findings.filter((f) => f.part === "agreed"), T.lang, $("agreed")); lintShow($("lint1"), findings.filter((f) => f.part === "clause"), T.lang); }
 
 // 2. a clause that was sent: the command read, said in words
@@ -98,20 +105,20 @@ function update3() {
     box.replaceChildren(...ids.flatMap((k) => [el("label", { htmlFor: "says-" + k, textContent: T.f_says(u.c.parties[k]) }), el("p", { className: "quiet", textContent: T.f_says_hint }), Object.assign(el("textarea", { id: "says-" + k }), { oninput: update3 }), el("div", { className: "lint", id: "lint-says-" + k })]));
     for (const k of ids) $("says-" + k).setAttribute("aria-describedby", "lint-says-" + k);
   }
-  const x = { format: "yoriai-statements-v1", clause_sha256: u.print, ...($("both").value ? { both: $("both").value } : {}), statements: Object.fromEntries(ids.map((k) => [k, $("says-" + k).value])) };
-  // what portable/clause_lint.mjs finds, under the field it is about, as it is typed (it need not hold yet); while one finding stops, the page
-  // makes no question and points to no way of asking the judges. The files stay the command's own: the watch changes no byte of them
-  const found = lint(u.c, { both: $("both").value, statements: Object.fromEntries(ids.map((k) => [k, $("says-" + k).value])) }).findings, held = found.some((f) => f.level === "stop");
+  afresh(); const both = plain($("both").value), says = Object.fromEntries(ids.map((k) => [k, plain($("says-" + k).value)])), x = { format: "yoriai-statements-v1", clause_sha256: u.print, ...(both ? { both } : {}), statements: says };
+  // what portable/clause_lint.mjs finds, under the field it is about, as it is typed (it need not hold yet). It holds nothing
+  // back, and the files stay the command's own: the watch changes no byte of them
+  const found = lint(u.c, { both, statements: says }).findings;
   lintShow($("lint-both"), found.filter((f) => f.part === "both"), T.lang, $("both"));
   for (const k of ids) lintShow($("lint-says-" + k), found.filter((f) => f.part === `what ${k} says`), T.lang, $("says-" + k));
   lintShow($("lint3"), found.filter((f) => f.part === "statements" || f.part === "clause" || (f.part === "agreed" && u.from === T.from2)), T.lang);
   try {
-    const s = statementsOf(x, u.c), q = questionFor(u.c, s); made3 = { s, q, statements: fileOf(s), question: fileOf(q), held };
-    tell($("say3"), held ? "bad" : "ok", held ? T.lint_held : T.ok_statements); $("made3").hidden = false;
-    $("save3s").disabled = held; $("save3q").disabled = held; $("next3").hidden = held;
+    const s = statementsOf(x, u.c), q = questionFor(u.c, s); made3 = { s, q, statements: fileOf(s), question: fileOf(q) };
+    tell($("say3"), "ok", (found.some((f) => f.level === "look") ? T.ok_look : T.ok_statements) + note()); $("made3").hidden = false;
+    $("next3").hidden = false;
     $("cmd3").textContent = "npx yoriai clause clause.json statements.json";
     issue3(u.c, q);
-  } catch (e) { $("made3").hidden = true; const m = e.message.replace(/\bwhat (\w+) says\b/, (_, k) => `what ${u.c.parties[k] ?? k} says`); tell($("say3"), empty(m) ? "todo" : "bad", (empty(m) ? T.todo : T.refused) + said(m)); }
+  } catch (e) { $("made3").hidden = true; const m = e.message.replace(/\bwhat (\w+) says\b/, (_, k) => `what ${u.c.parties[k] ?? k} says`); tell($("say3"), empty(m) ? "todo" : "bad", (empty(m) ? T.todo : T.refused) + said(m) + note()); }
 }
 function issue3(c, q) {
   const parts = [["Question", q.question], ["How to judge", q.purpose], ["Options", Object.entries(q.options).map(([k, v]) => `${k}: ${v}`).join("\n")], ["Items", q.items.map((i) => i.text).join("\n\n---\n\n")]];
@@ -144,7 +151,7 @@ $("addopt").addEventListener("click", () => { if ($("optrows").children.length <
 $("save1").addEventListener("click", () => made1 && save("clause.json", made1.file));
 $("copy1").addEventListener("click", async () => { try { await navigator.clipboard.writeText(made1.print); $("copied1").textContent = T.copied; } catch { $("copied1").textContent = ""; } });
 $("open2").addEventListener("change", open2); $("both").addEventListener("input", update3);
-$("save3s").addEventListener("click", () => made3 && !made3.held && save("statements.json", made3.statements)); $("save3q").addEventListener("click", () => made3 && !made3.held && save("question.json", made3.question));
+$("save3s").addEventListener("click", () => made3 && save("statements.json", made3.statements)); $("save3q").addEventListener("click", () => made3 && save("question.json", made3.question));
 $("check4").addEventListener("click", check4);
 update1();
 document.documentElement.dataset.ready = "1";

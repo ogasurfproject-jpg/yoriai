@@ -58,8 +58,8 @@ const filler = (w) => ({ request_sha256: sha(requestOf(S.q, w.item, w.turn)), co
 const holds = (j, answers) => recordOf(S.q, [j], new Map(everything().map((w) => [keyOf(j, w), answers.get(keyOf(j, w)) ?? filler(w)])));
 
 // what portable/clause_lint.mjs finds in the clause and the statements, under the file it is about (the statements as they were written,
-// before they are taken); while one finding stops, no judge is asked
-const LANGS = { en: EN, ja: JA }, held = () => S.lint.some((f) => f.level === "stop");
+// before they are taken); it holds nothing back
+const LANGS = { en: EN, ja: JA };
 function showLint() {
   const parties = S.c?.parties ?? {}, partOf = (p, lang) => LANGS[lang].lint_part(p, parties);
   lintShow($("lint-fc"), S.lint.filter((f) => f.part === "clause" || f.part === "agreed"), T.lang, null, partOf);
@@ -198,7 +198,7 @@ function stopped(e) {
   return t.other(m);
 }
 async function run(list) {
-  if (S.busy || !allowed() || held()) return; S.busy = true; tell($("say2"), "", ""); window.councilRun = null; render();
+  if (S.busy || !allowed()) return; S.busy = true; tell($("say2"), "", ""); window.councilRun = null; render();
   let error = null;
   try { for (const j of list) await one(j, S.judges.indexOf(j) + 1, S.judges.length); }
   catch (e) { error = T.stop + stopped(e); tell($("say2"), "bad", error); }
@@ -227,7 +227,7 @@ function row(j) {
   li.querySelector(".st").textContent = (done ? T.st_done(voteOf(j)) : k ? T.st_have(k, n) : T.st_wait) + (from ? ` ${T.st_from(from, n)}` : "");
   li.querySelector(".kept").textContent = isKept(j) ? T.st_kept : "";
   const p = li.querySelector("progress"); p.hidden = S.prog[j.name] === undefined; p.value = S.prog[j.name] ?? 0;
-  for (const b of li.querySelectorAll("button")) b.disabled = S.busy || (b.classList.contains("one") && (!allowed() || held()));
+  for (const b of li.querySelectorAll("button")) b.disabled = S.busy || (b.classList.contains("one") && !allowed());
   li.querySelector(".forget").hidden = !isKept(j); li.querySelector(".part").hidden = !k; li.querySelector(".unkeep").hidden = !k;
 }
 function render() {
@@ -258,8 +258,8 @@ function render() {
   const need = S.judges.filter((j) => !complete(j) && !isKept(j)).reduce((n, j) => n + j.size, 0), kept = [...S.kept.values()].reduce((n, x) => n + x, 0);
   $("room2").textContent = kept ? T.kept_all(kept) : "";
   navigator.storage?.estimate?.().then((e) => { if (need && e?.quota) $("room2").textContent = [kept ? T.kept_all(kept) : "", T.room(e.quota - e.usage, need), e.quota - e.usage < need ? T.room_low : ""].filter(Boolean).join(" "); }).catch(() => {});
-  $("go").disabled = S.busy || S.judges.every(complete) || !allowed() || held();
-  if (held()) tell($("say2"), "bad", T.lint_held); else if ($("say2").textContent === T.lint_held) tell($("say2"), "", ""); $("fp").disabled = S.busy; $("oddok").disabled = S.busy;
+  $("go").disabled = S.busy || S.judges.every(complete) || !allowed();
+  $("fp").disabled = S.busy; $("oddok").disabled = S.busy;
   if (S.judges.every(complete)) ruling();
 }
 

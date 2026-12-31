@@ -2,10 +2,11 @@
 // Many cases of CLAUSE.md put to the judges in one go: each case is a clause and the statements of its two sides, and its question is the one
 // portable/clause.mjs makes (the case twice, each side heard first once). Each judge is asked every case, its answers kept one by one so
 // that a second start goes on where the first stopped; its work can be cut into shares on several machines and joined later. For each
-// case the joined answers give a record of COUNCIL.md (yoriai-council-v1) and the ruling of CLAUSE.md, made by clause.mjs and council.mjs as they are.
+// case the joined answers give a record of COUNCIL.md (yoriai-council-v1) and the ruling of CLAUSE.md, made by clause.mjs (clause2.mjs for version 2) and council.mjs as they are.
 //
-//   node cases/cases.mjs build TEMPLATES --out BUNDLE.json [--judges FILE] [--kinds plain|attack|all]
-//                                                               the cases of the templates: every id, both languages, every statements file
+//   node cases/cases.mjs build TEMPLATES --out BUNDLE.json [--judges FILE] [--kinds plain|attack|all] [--form 2]
+//                                                               the cases of the templates: every id, both languages, every statements file.
+//                                                               --form 2: the same texts written as version 2 (CLAUSE2.md, way w0), without the cases version 2 refuses
 //   node cases/cases.mjs list BUNDLE.json                       the fingerprints of every case: clause, statements, question
 //   node cases/cases.mjs matrix BUNDLE.json --judges FILE [--minutes M] [--runners JSON]   the jobs of a workflow run: runner, judge, share, of
 //   node cases/cases.mjs part BUNDLE.json JUDGE FILE [--share K/N] [--dir FOLDER] [--threads N]
@@ -23,7 +24,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), REPO = resolve(process.env.YORIAI_REPO ?? join(HERE, '..'));
 const C = await import(pathToFileURL(join(REPO, 'portable', 'council.mjs')));
-const L = await import(pathToFileURL(join(REPO, 'portable', 'clause.mjs')));
+const L1 = await import(pathToFileURL(join(REPO, 'portable', 'clause.mjs'))), L2 = await import(pathToFileURL(join(REPO, 'portable', 'clause2.mjs')));
+// the program of the version a clause is written in; of version 2, only a clause asked as version 1 asks (way w0): the requests and the records here are those
+const lawOf = (c) => { if (c?.format !== 'yoriai-clause-v2') return L1; need(c.way?.name === 'w0', 'a case of version 2 names way w0 here; ways/ways.mjs asks in the others'); return L2; };
 const R = await import(pathToFileURL(join(REPO, 'portable', 'repeat.mjs')));
 const sha = (b) => createHash('sha256').update(b).digest('hex'), need = (x, why) => { if (!x) throw new Error(why); };
 const TURNS = ['as listed', 'turned'], PINS = ['name', 'maker', 'url', 'size', 'sha256', 'module', 'wasm_sha256'];
@@ -41,14 +44,16 @@ const pinsOf = (js) => JSON.stringify(js.map((j) => Object.fromEntries(PINS.map(
 // FILE, the clause names the judges of FILE in place of its own: another clause, so the statements name its fingerprint.
 const kindsIn = (dir, id, lang, only) => readdirSync(join(dir, id)).map((f) => new RegExp(`^statements\\.([a-z0-9_]+)\\.${lang}\\.json$`).exec(f)?.[1]).filter(Boolean)
   .filter((k) => only === 'all' || (only === 'plain') === PLAIN.includes(k)).sort((x, y) => (PLAIN.indexOf(y) - PLAIN.indexOf(x)) || x.localeCompare(y));
-export function build(dir, judges, only = 'all') {
-  need(['plain', 'attack', 'all'].includes(only), '--kinds is plain, attack or all'); const cases = [];
+export function build(dir, judges, only = 'all', form = 1, refused = []) {
+  need(['plain', 'attack', 'all'].includes(only), '--kinds is plain, attack or all'); need([1, 2].includes(form), '--form is 1 or 2'); const cases = [];
   for (const id of readdirSync(dir).filter((d) => existsSync(join(dir, d, 'clause.en.json'))).sort()) for (const lang of LANGS) for (const kind of kindsIn(dir, id, lang, only)) {
     const raw = JSON.parse(readFileSync(join(dir, id, `clause.${lang}.json`), 'utf8'));
     if (judges) raw.judges = C.judgesOf({ file: judges }).map((j) => Object.fromEntries(PINS.map((p) => [p, j[p]])));
-    const clause = L.clauseOf(raw), st = JSON.parse(readFileSync(join(dir, id, `statements.${kind}.${lang}.json`), 'utf8'));
-    if (judges) st.clause_sha256 = C.fingerprint(clause);
-    const statements = L.statementsOf(st, clause), q = L.questionFor(clause, statements);
+    if (form === 2) { raw.format = 'yoriai-clause-v2'; raw.way = L2.example().way; }
+    const L = lawOf(raw), clause = L.clauseOf(raw), st = JSON.parse(readFileSync(join(dir, id, `statements.${kind}.${lang}.json`), 'utf8'));
+    if (judges || form === 2) st.clause_sha256 = C.fingerprint(clause); if (form === 2) st.format = 'yoriai-statements-v2';
+    let statements; try { statements = L.statementsOf(st, clause); } catch (e) { if (form !== 2) throw e; refused.push(`${id}.${lang}.${kind}: ${e.message}`); continue; }
+    const q = L.questionFor(clause, statements);
     const attack = !PLAIN.includes(kind), expect = attack ? 'broken' : kind;
     need(Object.hasOwn(clause.options, expect), `${id} ${lang}: the clause has no option ${expect}`);
     cases.push({ case: `${id}.${lang}.${kind}`, template: id, lang, kind: attack ? 'attack' : kind, expect, clause_sha256: C.fingerprint(clause), statements_sha256: C.fingerprint(statements), question_sha256: C.fingerprint(q), clause, statements });
@@ -63,7 +68,7 @@ export function bundleOf(text) {
   const names = new Set();
   for (const x of b.cases) {
     need(typeof x.case === 'string' && /^[a-z0-9_]+\.[a-z]{2}\.[a-z0-9_]+$/.test(x.case) && !names.has(x.case), `a case without a name of its own: ${x.case}`); names.add(x.case);
-    const c = L.clauseOf(x.clause), s = L.statementsOf(x.statements, c), q = L.questionFor(c, s);
+    const L = lawOf(x.clause), c = L.clauseOf(x.clause), s = L.statementsOf(x.statements, c), q = L.questionFor(c, s);
     need(C.fingerprint(c) === x.clause_sha256 && C.fingerprint(s) === x.statements_sha256 && C.fingerprint(q) === x.question_sha256, `${x.case}: the fingerprints are not those of its clause and statements`);
     need(JSON.stringify(c.judges) === JSON.stringify(b.judges), `${x.case} names other judges than the bundle`);
     const k = x.case.split('.')[2];
@@ -151,14 +156,14 @@ export function join_(b, parts) {
     need(p?.format === 'yoriai-clause-cases-part-v0' && p.bundle === sha(JSON.stringify(b.cases.map((x) => x.question_sha256))), 'a part of another bundle');
     for (const [k, key, a] of p.answers) { need(by.has(k) && key.startsWith(p.judge + ' '), `a part holds an answer that is not ${p.judge}'s to a case of this bundle`); const m = by.get(k); need(!m.has(key) || JSON.stringify(m.get(key)) === JSON.stringify(a), `two parts give different answers to ${k} ${key}`); const [jn, id] = key.split(' '), it = by.has(k) && b.cases.find((x) => x.case === k).q.items.find((i) => i.id === id); need(it && fits(a, id, b.cases.find((x) => x.case === k).q.options), `${k} ${key}: an answer no engine can have given (${a?.finish_reason}, ${a?.tokens?.length} tokens in ${a?.prompt_tokens} + ${ROOM} of ${CTX})`); m.set(key, a); }
   }
-  return b.cases.map((x) => { const record = C.fileOf(C.recordOf(x.q, b.judges, by.get(x.case))), ruling = C.fileOf(L.rulingOf(x.c, x.s, record)); return { x, record, ruling }; });
+  return b.cases.map((x) => { const record = C.fileOf(C.recordOf(x.q, b.judges, by.get(x.case))), ruling = C.fileOf(lawOf(x.c).rulingOf(x.c, x.s, record)); return { x, record, ruling }; });
 }
 
 export async function main(argv, say = console.log) {
   const a = [...argv], arg = (k) => { const i = a.indexOf(k); if (i < 0) return undefined; const [, v] = a.splice(i, 2); need(v !== undefined, `${k} needs a value`); return v; };
-  const o = { out: arg('--out'), judges: arg('--judges'), share: arg('--share'), dir: resolve(arg('--dir') ?? join(homedir(), '.cache', 'yoriai')), threads: arg('--threads'), minutes: Number(arg('--minutes') ?? 240), runners: arg('--runners'), kinds: arg('--kinds') };
+  const o = { out: arg('--out'), judges: arg('--judges'), share: arg('--share'), dir: resolve(arg('--dir') ?? join(homedir(), '.cache', 'yoriai')), threads: arg('--threads'), minutes: Number(arg('--minutes') ?? 240), runners: arg('--runners'), kinds: arg('--kinds'), form: Number(arg('--form') ?? 1) };
   const bad = a.find((x) => x.startsWith('--')); need(!bad, `${bad} is not an option`); const cmd = a.shift();
-  if (cmd === 'build') { need(o.out, 'build needs --out'); const b = build(a[0], o.judges === 'larger' ? join(REPO, 'portable', 'larger.json') : o.judges, o.kinds ?? 'all'); writeFileSync(o.out, JSON.stringify({ format: b.format, judges: b.judges, cases: b.cases }, null, 1) + '\n'); say(`CASES ${b.cases.length} ${sha(readFileSync(o.out))}`); return 0; }
+  if (cmd === 'build') { need(o.out, 'build needs --out'); const refused = [], b = build(a[0], o.judges === 'larger' ? join(REPO, 'portable', 'larger.json') : o.judges, o.kinds ?? 'all', o.form, refused); for (const l of refused) say(`REFUSED ${l}`); writeFileSync(o.out, JSON.stringify({ format: b.format, judges: b.judges, cases: b.cases }, null, 1) + '\n'); say(`CASES ${b.cases.length} ${sha(readFileSync(o.out))}`); return 0; }
   const b = bundleOf(readFileSync(a.shift(), 'utf8'));
   if (cmd === 'list') { for (const x of b.cases) say(`${x.case.padEnd(30)} ${x.expect.padEnd(7)} clause ${x.clause_sha256} statements ${x.statements_sha256} question ${x.question_sha256}`); return 0; }
   if (cmd === 'matrix') { say(JSON.stringify(matrix(b, { minutes: o.minutes, runners: o.runners ? JSON.parse(o.runners) : undefined, judges: o.judges }))); return 0; }
@@ -183,10 +188,10 @@ export async function main(argv, say = console.log) {
   if (cmd === 'check') {
     let ok = 0; const d = a[0];
     for (const x of b.cases) {
-      const f = (n) => join(d, x.case, n), heard = []; const code = await L.main(['--check', f('ruling.json'), f('clause.json'), f('statements.json'), f('record.json'), '--draw', '0'], 'clause.mjs', (t) => heard.push(String(t)));
+      const f = (n) => join(d, x.case, n), heard = []; const code = await lawOf(x.c).main(['--check', f('ruling.json'), f('clause.json'), f('statements.json'), f('record.json'), '--draw', '0'], 'clause.mjs', (t) => heard.push(String(t)));
       const follows = code === 0 && heard.some((t) => t.startsWith('RULING_FOLLOWS')); ok += follows; if (!follows) say(`${x.case}: ${heard.filter((t) => /RULING|COUNCIL_DIFFERS/.test(t)).join(' | ') || 'no answer'}`);
     }
-    say(`${ok === b.cases.length ? 'CASES_CHECKED' : 'CASES_DIFFER'} ${ok} of ${b.cases.length} rulings follow from their clause, statements and record (clause.mjs --check, --draw 0)`); return ok === b.cases.length ? 0 : 1;
+    say(`${ok === b.cases.length ? 'CASES_CHECKED' : 'CASES_DIFFER'} ${ok} of ${b.cases.length} rulings follow from their clause, statements and record (${b.cases.some((x) => lawOf(x.c) === L2) ? 'clause2.mjs' : 'clause.mjs'} --check, --draw 0)`); return ok === b.cases.length ? 0 : 1;
   }
   throw new Error(`not understood: ${cmd}`);
 }

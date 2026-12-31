@@ -1,0 +1,45 @@
+# The clause page and the page that asks the judges in Safari, Firefox and Edge, on machines of GitHub that have them. The other tests of
+# the pages press them in Chrome; this one asks what differs from browser to browser (clause-page/browsers-test.mjs). No judge is asked and
+# nothing is fetched but this repository and Node.js. Started by hand only.
+name: browsers
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - { browser: safari, runner: macos-15 }
+          - { browser: firefox, runner: ubuntu-24.04 }
+          - { browser: firefox, runner: windows-2025 }
+          - { browser: edge, runner: windows-2025 }
+    name: ${{ matrix.browser }} on ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
+    # one browser that does not hold leaves the others and the run as they are: what each said stands in the run's summary
+    continue-on-error: true
+    env:
+      BROWSER: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+      # Safari takes orders only once its owner has allowed it
+      - if: matrix.browser == 'safari'
+        run: sudo safaridriver --enable
+      - shell: bash
+        run: |
+          set -o pipefail
+          node clause-page/browsers-test.mjs "$BROWSER" 2>&1 | tee said.txt || code=$?
+          { echo "### $BROWSER on $RUNNER_OS"; echo; grep -E '^(BROWSER_|note |FAIL|STOP)' said.txt || tail -n 5 said.txt; } >> "$GITHUB_STEP_SUMMARY"
+          exit "${code:-0}"

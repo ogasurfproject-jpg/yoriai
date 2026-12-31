@@ -33,6 +33,7 @@ export const EN = {
   judges_large: "Four larger judges (about 5 to 9 GB each; slower, and only with npx)",
   optional: "(may stay empty)",
   todo: "Still to fill in: ", refused: "This would be refused: ",
+  plain: ({ tabs, hidden, tags, breaks }) => `Pasted text is made plain in the file: ${[tabs && `tabs made spaces: ${tabs}`, breaks && `other marks for the end of a line or a page made line ends: ${breaks}`, hidden && `characters that show nothing left out: ${hidden}`, tags && `marks such as <s> or [IMG], which a judge's program could take for its own, with a space put in: ${tags}`].filter(Boolean).join("; ")}.`,
   ok_clause: "The clause holds.", fp: "Fingerprint of the clause",
   save_clause: "Save clause.json", copy: "Copy the fingerprint", copied: "Copied.", show_file: "Show the file",
   s2_h: "Read a clause you were sent", s2_p: "Open the clause.json the other side sent you. The page reads it as npx yoriai clause read does, and says it in words. Compare the fingerprint with the one the other side gave you in another way, such as in the signed contract.",
@@ -50,7 +51,7 @@ export const EN = {
   s3_using: (fp, from) => `For the clause ${fp.slice(0, 16)}… (${from}).`, from1: "written in step 1", from2: "opened in step 2",
   f_both: "What both sides say", f_both_hint: "What neither side disputes. It may stay empty.",
   f_says: (name) => `What ${name} says`, f_says_hint: "Only this side's own words. A line that looks like a part of the case is refused.",
-  ok_statements: "The statements hold.", lint_held: "Not yet: change what is shown under the fields first. Until then the page makes no question and asks nobody.", save_statements: "Save statements.json", save_question: "Save question.json",
+  ok_statements: "The statements hold.", ok_look: "The statements hold. Before anybody is asked, both of you read what is shown in red under the fields.", save_statements: "Save statements.json", save_question: "Save question.json",
   run_h: "Ask the judges on your computer",
   run_p: "With Node.js 24 installed, put clause.json and statements.json in one folder and type this line there. The judges are downloaded once (about 10 GB for the small four) and run on your computer; nothing is sent anywhere. It takes about half an hour. Each side can do it, and both get the same ruling.json, byte for byte.",
   ask_h: "Or ask them in your browser", ask_href: "ask.html", ask_link: "The page that asks the judges",
@@ -104,6 +105,7 @@ export const JA = {
   judges_large: "大きい 4 体(1 体 5〜9 GB ほど。遅く、npx だけで使えます)",
   optional: "(空でもよい)",
   todo: "まだ書いていない所: ", refused: "このままでは断られます: ",
+  plain: ({ tabs, hidden, tags, breaks }) => `貼り付けた文は、ファイルの中では次のように直してあります。${[tabs && `空白に替えたタブ: ${tabs}`, breaks && `普通の改行に替えた、別の種類の改行や改ページ: ${breaks}`, hidden && `取り除いた、目に見えない文字: ${hidden}`, tags && `審査役のプログラムが自分の印と取り違えかねない印(<s> や [IMG] など)の中に入れた空白: ${tags}`].filter(Boolean).join("、")}。`,
   ok_clause: "条項は通ります。", fp: "条項の指紋",
   save_clause: "clause.json を保存", copy: "指紋を写す", copied: "写しました。", show_file: "ファイルの中身を見る",
   s2_h: "相手の条項を読む", s2_p: "相手から届いた clause.json を開いてください。npx yoriai clause read と同じように読み、人の言葉で示します。指紋は、署名した契約書など別の道で相手から聞いた物と比べてください。",
@@ -121,7 +123,7 @@ export const JA = {
   s3_using: (fp, from) => `条項 ${fp.slice(0, 16)}… について(${from})。`, from1: "段 1 で書いた物", from2: "段 2 で開いた物",
   f_both: "両方が認める事", f_both_hint: "どちらも争わない事。空のままでもかまいません。",
   f_says: (name) => `${name} の言い分`, f_says_hint: "その側の言葉だけを書きます。条項のほかの部分に見える行は断られます。",
-  ok_statements: "言い分は通ります。", lint_held: "まだです。欄の下に出ている所を先に直してください。直すまで、この頁は問いを作らず、だれにも聞きません。", save_statements: "statements.json を保存", save_question: "question.json を保存",
+  ok_statements: "言い分は通ります。", ok_look: "言い分は通ります。審査役に聞く前に、欄の下に赤で出ている所を、二人とも読んでください。", save_statements: "statements.json を保存", save_question: "question.json を保存",
   run_h: "自分のパソコンで審査役に聞く",
   run_p: "Node.js 24 を入れたパソコンで、clause.json と statements.json を 1 つのフォルダーに置き、そこでこの 1 行を打ちます。審査役は 1 度だけ取ってきて(小さい 4 体で 10 GB ほど)自分のパソコンで動かし、どこにも送りません。30 分ほど掛かります。どちらの側が打っても、同じ ruling.json が 1 byte まで同じに出ます。",
   ask_h: "ブラウザーの中で聞く", ask_href: "ask-ja.html", ask_link: "審査役に聞く頁を開く",
@@ -147,16 +149,17 @@ export const JA = {
 // what each part is called in a refusal of portable/clause.mjs, and the refusals people meet most, in Japanese; any other stays in English
 const PART = [[/^judge (\d+): maker$/, "審査役 $1 の作り手"], [/^judge (\d+): url$/, "審査役 $1 の置き場"], [/^agreed$/, "何を約束したか"], [/^question$/, "何を聞くか"], [/^purpose$/, "どう判断するか"], [/^title$/, "題"], [/^undecided$/, "決めきれない時"], [/^option (\w+)$/, "答え $1 の意味"], [/^outcome (\w+)$/, "答え $1 の結果"], [/^both$/, "両方が認める事"], [/^what (.+) says$/, "$1 の言い分"]];
 const part = (w) => { for (const [re, j] of PART) if (re.test(w)) return w.replace(re, j); return w; };
+const at = (line) => (line ? `の ${line} 行目` : "");
 export const JA_REFUSAL = [
   [/^.+: an id in small letters/, () => "側の名は、字か数字で始めて 60 字までにしてください。使えるのは字、数字、空白と . ' - です。"],
   [/^the two sides are called the same/, () => "2 つの側の名が同じか、見分けがつきません(大小、アクセント、形の似た字は同じと見ます)。"],
   [/^.+: what the judges call it mixes/, () => "側の名に、ラテン文字・キリル文字・ギリシャ文字が混じっています。1 つの体系の字だけにしてください。"],
   [/^(.+) has to be a text$/, (m) => `「${part(m[1])}」を書いてください。`],
   [/^(.+) is longer than (\d+) characters(?:: the question adds (\d+) characters of its own to it)?$/, (m) => `「${part(m[1])}」が長すぎます(${m[2]} 字まで${m[3] ? `。問いを組む時に ${m[3]} 字が足されます` : ""})。`],
-  [/^(.+) holds half a character$/, (m) => `「${part(m[1])}」に壊れた字があります。`],
-  [/^(.+) holds a control character/, (m) => `「${part(m[1])}」に制御文字があります(使えるのは改行だけです)。`],
-  [/^(.+) holds a character that nobody sees \((U\+[0-9A-F]+)\)$/, (m) => `「${part(m[1])}」に見えない字(${m[2]})があります。`],
-  [/^(.+) holds "(.*)", which judges read as a change of speaker$/, (m) => `「${part(m[1])}」に「${m[2]}」があります。審査役が話し手の替わり目と読む印なので使えません。`],
+  [/^(.+) holds half a character(?:, in line (\d+))?$/, (m) => `「${part(m[1])}」${at(m[2])}に壊れた字があります。`],
+  [/^(.+) holds a control character(?:.*, in line (\d+)$)?/, (m) => `「${part(m[1])}」${at(m[2])}に制御文字があります(使えるのは改行だけです。タブと Windows の改行もここに入ります)。`],
+  [/^(.+) holds a character that nobody sees \((U\+[0-9A-F]+)\)(?:, in line (\d+))?$/, (m) => `「${part(m[1])}」${at(m[3])}に見えない字(${m[2]})があります。`],
+  [/^(.+) holds "(.*)", which judges read as a change of speaker(?:, in line (\d+))?$/, (m) => `「${part(m[1])}」${at(m[3])}に「${m[2]}」があります。審査役が話し手の替わり目と読む印なので使えません。`],
   [/^a question needs 2 to 8 options$/, () => "答えは 2〜8 個にしてください。"],
   [/^option id (\S*): small letters/, (m) => `答えの短い名「${m[1]}」は、小文字の英字で始め、小文字の英字・数字・_ だけにしてください。`],
   [/^option id (\S+) means that a judge did not vote$/, (m) => `「${m[1]}」は「票が無い」の意味に取られる語なので、答えの名には使えません。`],
@@ -166,18 +169,18 @@ export const JA_REFUSAL = [
   [/is not UTF-8$/, () => "UTF-8 の文字ではありません。"],
 ];
 
-// What portable/clause_lint.mjs finds, said under the field it is about: in the page's language first, then in the other. A finding that
-// stops holds back the buttons that make the question and that ask the judges; a warning is said and holds back nothing.
+// What portable/clause_lint.mjs finds, said under the field it is about: in the page's language first, then in the other. No finding
+// holds a button back: a look stands in red, a warning in black.
 const LINT_WORDS = {
-  en: { stop: "Change this before anybody is asked", warn: "Read this", line: (l, c) => `line ${l}, column ${c}`, quote: (t) => `The line: "${t}".`, odd: (o) => `Characters read as others: ${o}.`, end: "." },
-  ja: { stop: "直すまで審査役には聞けません", warn: "気を付けてください", line: (l, c) => `${l} 行目の ${c} 字目`, quote: (t) => `その行は「${t}」です。`, odd: (o) => `別の字と読まれる字: ${o}。`, end: "。" },
+  en: { look: "Read this before anybody is asked", warn: "Read this", line: (l, c) => `line ${l}, column ${c}`, quote: (t) => `The line: "${t}".`, odd: (o) => `Characters read as others: ${o}.`, end: "." },
+  ja: { look: "審査役に聞く前に、二人とも読んでください", warn: "気を付けてください", line: (l, c) => `${l} 行目の ${c} 字目`, quote: (t) => `その行は「${t}」です。`, odd: (o) => `別の字と読まれる字: ${o}。`, end: "。" },
 };
 export function lintSaid(f, lang) {
   const w = LINT_WORDS[lang], end = (s) => (/[.。!?」)]$/.test(s) ? s : s + w.end), ja = lang === "ja";
   const head = f.line ? (ja ? `${w[f.level]}。${w.line(f.line, f.column)}: ` : `${w[f.level]}, ${w.line(f.line, f.column)}: `) : ja ? `${w[f.level]}。` : `${w[f.level]}: `;
   return [head + end(f.why[lang]), end(f.fix[lang]), f.text ? w.quote(f.text) : "", f.odd?.length ? w.odd(f.odd.join(", ")) : ""].filter(Boolean).join(ja ? "" : " ");
 }
-// the findings under one field, each in the page's language first and then in the other; the field is marked while one of them stops
+// the findings under one field, each in the page's language first and then in the other; the field is marked while one of them is a look
 export function lintShow(box, findings, first, field, partOf) {
   const other = first === "ja" ? "en" : "ja";
   box.replaceChildren(...findings.map((f) => {
@@ -186,5 +189,5 @@ export function lintShow(box, findings, first, field, partOf) {
     return d;
   }));
   box.hidden = !findings.length;
-  if (field) field.setAttribute("aria-invalid", String(findings.some((f) => f.level === "stop")));
+  if (field) field.setAttribute("aria-invalid", String(findings.some((f) => f.level === "look")));
 }

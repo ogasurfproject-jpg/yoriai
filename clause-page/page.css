@@ -63,6 +63,6 @@ pre{font-family:var(--mono);font-size:16px;line-height:1.5;white-space:pre-wrap;
 }
 .lint{margin:6px 0 10px}
 .lint .finding{border-left:3px solid var(--ink);padding:2px 0 2px 12px;margin:6px 0}
-.lint .finding.stop{border-left-color:var(--red)}
+.lint .finding.look{border-left-color:var(--red)}
 .lint .finding p{margin:0 0 4px;font-size:16px}
-.lint .finding.stop p:first-child{color:var(--red)}
+.lint .finding.look p:first-child{color:var(--red)}

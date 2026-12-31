@@ -110,8 +110,23 @@ def run(path=os.path.join(HERE, "clause-v1.json")):
     return len(doc["cases"]), bad
 
 
+def lines():
+    """A refusal for a character or a mark names the line that holds one of that kind (portable/clause_test.mjs has the same five)."""
+    bad = []
+    for t, kind, line in (("Pro\u00adduct\nDate\tWork\nMay\tprimer", "control character", 2), ("<s>\nb\nc\u200bd", "nobody sees", 3), ("a\u200b\n<s>", "nobody sees", 1), ("a\nb<s>", "change of speaker", 2), ("a\n\ud800", "half a character", 2)):
+        try:
+            ycl.text(t, "a text", 4000)
+            said = ""
+        except yc.Refused as e:
+            said = str(e)
+        if kind not in said or not said.endswith(", in line %d" % line):
+            bad.append("the line of %a: %a" % (t, said))
+    return bad
+
+
 if __name__ == "__main__":
     total, bad = run(*sys.argv[1:2])
+    bad += lines()
     print("python clause: %d of %d vectors match" % (total - len(bad), total))
     print("CLAUSE_VECTORS_FAIL %s" % "; ".join(bad[:10]) if bad else "CLAUSE_VECTORS_PASS")
     sys.exit(1 if bad else 0)
