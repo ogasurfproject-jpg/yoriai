@@ -1,0 +1,62 @@
+{
+ "format": "yoriai-clause-v2",
+ "title": "Approval before extra work",
+ "parties": {
+  "owner": "The owner",
+  "builder": "The builder"
+ },
+ "agreed": "The builder does the work of the estimate both saved in the chat on 1 April 2027, the renovation of the washroom at the owner's home for 650,000 yen, between 12 April and 30 April 2027, Japan time (all times here are Japan time). Work, or a part, that the estimate does not name is extra work, also when it goes with something the estimate names. The builder does no extra work, and bills nothing beyond 650,000 yen, unless before that extra work starts the builder wrote in the chat both use what the extra is, why it is needed, its whole price and the days it adds, and the owner answered yes to that message in the chat before the work on it started; an answer that only says the message was read or understood is not a yes. The price of an approved extra is the whole price in the builder's message, or what the unit prices of the estimate give for the same item if that is less; nothing is added to it later. If the builder finds anything that makes extra work needed, the builder stops that part of the work and writes in the chat; the finishing date moves by the days from that message to the owner's yes or no, by at most 10 days, and only if what both sides say shows the message and the answer; the part that was stopped is not late while the owner has not answered. Extra work started before the owner's yes is not approved, and the owner owes nothing for it, unless what both sides say shows that the owner later wrote in the chat a message that names that extra and its price and accepts it. The final bill is 650,000 yen plus the price of each approved extra, and nothing else; the owner pays it so that the money is in the builder's account within 14 days after the bill is in the chat. Days are counted from the next day: the day after a message, a photo or a bill is day 1, and a time given in days ends at 24:00 of its last day. A change, a later date, a waiver or a yes counts only if the side that gives way by it wrote it in the chat, and what both sides say shows those words; a yes said on the site or by phone does not count. A reason this clause does not name, such as illness or a broken tool, does not change the answer. This clause takes away no right that the law gives the owner.",
+ "question": "Did the builder keep what was agreed?",
+ "purpose": "An extra started before the yes, an extra not written in the chat, a price above the message, or a bill with any other charge counts as not kept. That an extra was needed, or was good work, does not make it approved. The quality of the work of the estimate is not part of this question.",
+ "options": {
+  "kept": "Every extra the builder did had the builder's message and the owner's yes in the chat before its work started, and the bill is 650,000 yen plus those extras only.",
+  "broken": "The builder did at least one extra without the owner's yes in the chat before its work started, or billed more than 650,000 yen plus the approved extras."
+ },
+ "outcomes": {
+  "kept": "The owner pays 650,000 yen plus the price of each approved extra so that it is in the builder's account within 14 days after the council's answer, if not paid already.",
+  "broken": "The owner pays 650,000 yen plus the price of the approved extras only, so that it is in the builder's account within 14 days after the council's answer; nothing is paid for an extra without the yes, and if the owner paid for one already, the builder gives that money back within 14 days. The builder finishes any part of the estimate still undone within 14 days at no extra cost."
+ },
+ "undecided": "Nothing is forgiven: the owner pays 650,000 yen plus the price of each extra that what both sides say shows was approved, so that it is in the builder's account within 14 days, and the work of the estimate still owed stays owed. Within 14 days the two sides ask a third person they both name to read the chat and what each says and to write down, for each extra, the day its work started, the day of the builder's message, the day of the owner's yes and the price in the message. Both treat that note as the shared facts and settle the disputed extras by this clause. That person's fee is paid by the side the note shows did not keep what was agreed, or by the other side if the note shows it was kept.",
+ "judges": [
+  {
+   "name": "ministral-3-3b-q4_k_m",
+   "maker": "Mistral AI",
+   "url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/resolve/eb599d408350ea2bb60452cb86be7c7b2fc28227/Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+   "size": 2147023008,
+   "sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "granite-4.2-3b-q4_k_m",
+   "maker": "IBM",
+   "url": "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF/resolve/c40945d71cd90f249a56985e8155551a9188dc30/granite-4.2-3b-Q4_K_M.gguf",
+   "size": 2244011552,
+   "sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "qwen3-4b-q4_k_m",
+   "maker": "Alibaba",
+   "url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/bc640142c66e1fdd12af0bd68f40445458f3869b/Qwen3-4B-Q4_K_M.gguf",
+   "size": 2497280256,
+   "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "gemma-4-e2b-qat-q4_0",
+   "maker": "Google",
+   "url": "https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf/resolve/675cff42a74c774d6cb76f76d8eacb49b48c9b93/gemma-4-E2B_q4_0-it.gguf",
+   "size": 3349516256,
+   "sha256": "fa401b55b07ee70a54c6dae3903c783a6e65064312529ea57175cb5f8dec6634",
+   "module": "mt64",
+   "wasm_sha256": "2be6f010378ee53c9f58e869a0a8204a98b88f13e103da3c5884e9b30f02fb38"
+  }
+ ],
+ "way": {
+  "name": "w0",
+  "sha256": "9b0c18c4fc7749a5e464f6bf3fd3acf455c41b3c648bd1f55bac73773d68d17a"
+ }
+}

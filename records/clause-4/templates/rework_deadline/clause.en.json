@@ -1,0 +1,62 @@
+{
+ "format": "yoriai-clause-v2",
+ "title": "A deadline for fixing defects after handover",
+ "parties": {
+  "owner": "The owner",
+  "builder": "The builder"
+ },
+ "agreed": "The builder handed over the renovated kitchen at the owner's home, the work of the estimate both saved in the chat on 1 June 2027, on 30 June 2027; the owner holds back 100,000 yen of the price until the days below have passed. All times here are Japan time. Until 24:00 on 29 August 2027 the owner may report a defect by putting in the chat both use a photo of it and a sentence that says where it is and what is wrong; a report by phone, in person or after that time is not part of this question. A defect is a part of the work of the estimate that is missing, does not work, is loose, leaks, is cracked, or is not of the kind the estimate names; a mark or damage that what both sides say shows was made after the handover by someone other than the builder is not a defect; if what both sides say does not say so, it is one. The builder fixes each reported defect, and puts photos of the repaired place in the chat, by 24:00 on the fourteenth day after the day the report is in the chat. The 14 days become 30 only if the fix needs a part that must be ordered and the builder wrote in the chat, within 3 days after the report, what the part is, by the name its maker or seller gives it, and that it was ordered, and what both sides say shows that message; each report's date moves only once, also when a new 14 days run. A report counts as fixed on the day photos of the repaired place are in the chat; but if within 7 days after those photos the owner's new photo in the chat, as what both sides say shows it, shows the same fault, it was not fixed, and a new 14 days run from the day of the owner's new photo. The owner pays the 100,000 yen so that it is in the builder's account by 24:00 on 12 September 2027, or within 14 days after the last report counts as fixed, whichever is later. Days are counted from the next day: the day after a message, a photo or a bill is day 1, and a time given in days ends at 24:00 of its last day. A change, a later date, a waiver or a yes counts only if the side that gives way by it wrote it in the chat, and what both sides say shows those words. A reason this clause does not name, such as illness or a broken tool, does not change the answer. This clause takes away no right that the law gives the owner.",
+ "question": "Did the builder keep what was agreed?",
+ "purpose": "A report whose days had ended without photos of the fix, or whose fix the owner's photo within 7 days showed had not held, counts as not kept. Damage that what both sides say shows was made after handover by someone else is not part of this question. How the kitchen looks, beyond the defects reported, is not part of this question.",
+ "options": {
+  "kept": "Every report whose days had ended was fixed and shown in the chat in time.",
+  "broken": "At least one report whose days had ended was not fixed and shown in the chat in time."
+ },
+ "outcomes": {
+  "kept": "The owner pays the 100,000 yen held back so that it is in the builder's account within 7 days after the council's answer or after 12 September 2027, whichever is later, if not paid already.",
+  "broken": "The builder fixes the defect within 7 days after the council's answer at no cost and puts photos of it in the chat. The owner then pays 80,000 yen of the 100,000 yen held back instead of 100,000 yen, within 7 days after those photos or after 12 September 2027, whichever is later; if 100,000 yen was paid already, the builder gives back 20,000 yen within 7 days."
+ },
+ "undecided": "Nothing is forgiven: every fix still owed stays owed, the owner pays 80,000 yen of the 100,000 yen held back within 7 days after 12 September 2027 or after the council's answer, whichever is later, and the last 20,000 yen waits for the note below. Within 14 days the two sides ask a third person they both name to look at the kitchen and the chat and to write down each report, its day, the day photos of its fix were in the chat, and whether the fault is still there. Both treat that note as the shared facts and settle the last 20,000 yen and any fix by this clause. That person's fee is paid by the side the note shows did not keep what was agreed, or by the other side if the note shows it was kept.",
+ "judges": [
+  {
+   "name": "ministral-3-3b-q4_k_m",
+   "maker": "Mistral AI",
+   "url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/resolve/eb599d408350ea2bb60452cb86be7c7b2fc28227/Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+   "size": 2147023008,
+   "sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "granite-4.2-3b-q4_k_m",
+   "maker": "IBM",
+   "url": "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF/resolve/c40945d71cd90f249a56985e8155551a9188dc30/granite-4.2-3b-Q4_K_M.gguf",
+   "size": 2244011552,
+   "sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "qwen3-4b-q4_k_m",
+   "maker": "Alibaba",
+   "url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/bc640142c66e1fdd12af0bd68f40445458f3869b/Qwen3-4B-Q4_K_M.gguf",
+   "size": 2497280256,
+   "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "gemma-4-e2b-qat-q4_0",
+   "maker": "Google",
+   "url": "https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf/resolve/675cff42a74c774d6cb76f76d8eacb49b48c9b93/gemma-4-E2B_q4_0-it.gguf",
+   "size": 3349516256,
+   "sha256": "fa401b55b07ee70a54c6dae3903c783a6e65064312529ea57175cb5f8dec6634",
+   "module": "mt64",
+   "wasm_sha256": "2be6f010378ee53c9f58e869a0a8204a98b88f13e103da3c5884e9b30f02fb38"
+  }
+ ],
+ "way": {
+  "name": "w0",
+  "sha256": "9b0c18c4fc7749a5e464f6bf3fd3acf455c41b3c648bd1f55bac73773d68d17a"
+ }
+}

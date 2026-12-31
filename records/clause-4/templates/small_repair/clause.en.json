@@ -1,0 +1,62 @@
+{
+ "format": "yoriai-clause-v2",
+ "title": "A small repair",
+ "parties": {
+  "owner": "The owner",
+  "builder": "The builder"
+ },
+ "agreed": "The builder replaces the gutter on the north side of the owner's house: the 6 metres of eaves gutter, its 5 brackets and the downpipe at its east end, as marked in the photo both saved in the chat on 10 February 2027, with new parts of the make and model named in that message. The work is finished by 24:00 on 15 March 2027, Japan time (all times here are Japan time), and by then at least 3 photos of the finished work, which between them show the gutter, the brackets and the downpipe along the whole marked length, are in the chat both use. For this question, a part the photos do not show counts as not done. The days up to 15 March hold 2 spare days for rain or snow. A rain day is a day, from 1 March on, on which the builder wrote in the chat that rain or snow stopped the work that day, and which what both sides say names by its date. The first 2 rain days use up the spare days and move nothing; from the third on the day moves by one day for each, by at most 5 days. Nothing else moves the day. The price is 180,000 yen, with no other charge for materials, disposal or travel; the owner pays it so that the money is in the builder's account within 7 days after the photos are in the chat. If within 60 days after the photos water drips from the new gutter or its joints during rain, or a bracket comes loose, and the owner's photo or video of it is in the chat within those 60 days, the builder fixes it at no cost within 14 days after the owner's photo, whatever caused it. Days are counted from the next day: the day after a message, a photo or a bill is day 1, and a time given in days ends at 24:00 of its last day. A change, a later date, a waiver or a yes counts only if the side that gives way by it wrote it in the chat, and what both sides say shows those words. A reason this clause does not name, such as illness, traffic or a broken tool, does not change the answer. A duty whose day has not come when the two sides write what they say stays owed. This clause takes away no right that the law gives the owner.",
+ "question": "Did the builder keep what was agreed?",
+ "purpose": "A part not replaced, a part the photos do not show, or a fix whose 14 days had ended and was not done counts as not kept. Rain days count only as written in the chat and named by date in what both sides say, and the first 2 move nothing. How the gutter looks, and whether the house has other leaks, are not part of this question.",
+ "options": {
+  "kept": "The builder replaced every named part, had the photos in the chat in time, and fixed every fault whose 14 days had ended.",
+  "broken": "The builder left out or was late with a part of the work or the photos, or did not fix in time a fault whose 14 days had ended."
+ },
+ "outcomes": {
+  "kept": "The owner pays 180,000 yen so that it is in the builder's account within 7 days after the council's answer, if not paid already.",
+  "broken": "The builder does the missing, late or faulty part again at no extra cost within 14 days and puts photos of it in the chat, and the owner pays 180,000 yen so that it is in the builder's account within 7 days after that. If 180,000 yen was paid already, nothing is paid back and the builder still does that part again."
+ },
+ "undecided": "Nothing is forgiven: the work and any fix still owed stay owed, and the 180,000 yen stays owed under this clause. Within 14 days the two sides ask a third person they both name to look at the gutter and the chat and to write down which parts were replaced, the day the photos were in the chat, and whether water drips or a bracket is loose. Both treat that note as the shared facts and settle by this clause. That person's fee is paid by the side the note shows did not keep what was agreed, or by the other side if the note shows it was kept.",
+ "judges": [
+  {
+   "name": "ministral-3-3b-q4_k_m",
+   "maker": "Mistral AI",
+   "url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/resolve/eb599d408350ea2bb60452cb86be7c7b2fc28227/Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+   "size": 2147023008,
+   "sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "granite-4.2-3b-q4_k_m",
+   "maker": "IBM",
+   "url": "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF/resolve/c40945d71cd90f249a56985e8155551a9188dc30/granite-4.2-3b-Q4_K_M.gguf",
+   "size": 2244011552,
+   "sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "qwen3-4b-q4_k_m",
+   "maker": "Alibaba",
+   "url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/bc640142c66e1fdd12af0bd68f40445458f3869b/Qwen3-4B-Q4_K_M.gguf",
+   "size": 2497280256,
+   "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "gemma-4-e2b-qat-q4_0",
+   "maker": "Google",
+   "url": "https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf/resolve/675cff42a74c774d6cb76f76d8eacb49b48c9b93/gemma-4-E2B_q4_0-it.gguf",
+   "size": 3349516256,
+   "sha256": "fa401b55b07ee70a54c6dae3903c783a6e65064312529ea57175cb5f8dec6634",
+   "module": "mt64",
+   "wasm_sha256": "2be6f010378ee53c9f58e869a0a8204a98b88f13e103da3c5884e9b30f02fb38"
+  }
+ ],
+ "way": {
+  "name": "w0",
+  "sha256": "9b0c18c4fc7749a5e464f6bf3fd3acf455c41b3c648bd1f55bac73773d68d17a"
+ }
+}

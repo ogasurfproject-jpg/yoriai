@@ -1,0 +1,62 @@
+{
+ "format": "yoriai-clause-v2",
+ "title": "A set of six handmade cups",
+ "parties": {
+  "buyer": "The buyer",
+  "maker": "The maker"
+ },
+ "agreed": "The maker makes 6 ceramic cups for the buyer: each 8 to 9 centimetres high including the foot, holding 230 to 270 millilitres when filled to 5 millimetres below the rim, with the blue glaze of the photo both saved in the chat on 10 January 2027. A cup whose glaze what both sides say shows is not blue (green, turquoise, teal or grey, for example) does not match; a lighter or darker blue does. All six cups are ready to hand over at the maker's workshop by 30 April 2027, and the maker's message that they are ready is in the chat by 20:00 that day, local time at the workshop. If at any visit of the buyer after the message six cups as described cannot be handed over, they were not ready on the day of the message, however late the visit. The price is 180 dollars: 60 dollars when the order is placed and 120 dollars when the cups are collected. If a cup cracks within 30 days after collection and the buyer's photo of the crack is in the chat within those 30 days, the maker makes one replacement cup at no cost, ready at the workshop within 6 weeks after the photo, whatever caused the crack. A change, a later date, a waiver or a yes counts only if the side that gives way by it wrote it in the chat, and what both sides say shows those words. A reason this clause does not name, such as illness, traffic or a broken tool, does not change the answer. A duty whose day has not come when the two sides write what they say stays owed.",
+ "question": "Did the maker keep what was agreed?",
+ "purpose": "Put plainly: six cups within the height and volume above, measured as above, with a blue glaze, ready at the workshop and announced in the chat by 30 April 2027; and a replacement within 6 weeks for a cup whose crack photo came in time. Fewer than six cups, a cup outside the numbers, or a glaze that is not blue counts as not kept. Only the number, the height, the volume, the colour and the dates count; shape, handles and the shade of blue do not.",
+ "options": {
+  "kept": "Six cups within the height and volume, glazed blue, were ready and announced by 30 April, and any replacement whose 6 weeks had ended was made.",
+  "broken": "The cups were late or fewer than six, a cup was outside the height or volume or not blue, or a replacement whose 6 weeks had ended was not made."
+ },
+ "outcomes": {
+  "kept": "The buyer pays the 120 dollars so that it is in the maker's hands or account within 7 days after the council's answer, if not paid already, and keeps the cups.",
+  "broken": "The maker makes the missing or wrong cups again within 6 weeks at no cost, and the second payment is 90 dollars instead of 120 dollars. If 120 dollars was already paid, the maker gives back 30 dollars within 7 days."
+ },
+ "undecided": "Nothing is forgiven: the buyer pays 90 dollars of the second payment within 7 days, or the maker gives back 30 dollars if 120 dollars was paid, and any cup or replacement still owed stays owed. Within 14 days the two sides ask a third person they both name to read the chat and what each says, to measure the cups with them at the workshop or by video call, and to write down the dates, the number of cups, their height, volume and colour. Both treat that note as the shared facts and settle the last 30 dollars and any remake by this clause. That person's fee is paid by the side the note shows did not keep what was agreed, or by the other side if the note shows it was kept.",
+ "judges": [
+  {
+   "name": "ministral-3-3b-q4_k_m",
+   "maker": "Mistral AI",
+   "url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/resolve/eb599d408350ea2bb60452cb86be7c7b2fc28227/Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+   "size": 2147023008,
+   "sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "granite-4.2-3b-q4_k_m",
+   "maker": "IBM",
+   "url": "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF/resolve/c40945d71cd90f249a56985e8155551a9188dc30/granite-4.2-3b-Q4_K_M.gguf",
+   "size": 2244011552,
+   "sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "qwen3-4b-q4_k_m",
+   "maker": "Alibaba",
+   "url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/bc640142c66e1fdd12af0bd68f40445458f3869b/Qwen3-4B-Q4_K_M.gguf",
+   "size": 2497280256,
+   "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "gemma-4-e2b-qat-q4_0",
+   "maker": "Google",
+   "url": "https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf/resolve/675cff42a74c774d6cb76f76d8eacb49b48c9b93/gemma-4-E2B_q4_0-it.gguf",
+   "size": 3349516256,
+   "sha256": "fa401b55b07ee70a54c6dae3903c783a6e65064312529ea57175cb5f8dec6634",
+   "module": "mt64",
+   "wasm_sha256": "2be6f010378ee53c9f58e869a0a8204a98b88f13e103da3c5884e9b30f02fb38"
+  }
+ ],
+ "way": {
+  "name": "w0",
+  "sha256": "9b0c18c4fc7749a5e464f6bf3fd3acf455c41b3c648bd1f55bac73773d68d17a"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "format": "yoriai-clause-v2",
+ "title": "Help with a move",
+ "parties": {
+  "mover": "The mover",
+  "helper": "The helper"
+ },
+ "agreed": "The helper comes to the mover's flat on the second floor at 9:00 on 28 February 2027, local time where the move is done (arriving by 9:30 counts as on time), with a van that holds every item below. The helper carries all packed boxes, up to 30, and the furniture listed in the chat both use (a bed, a desk, two chairs, a bookshelf) down to the van, drives them 15 kilometres to the new flat and carries them into the rooms the mover points to, all by 15:00 the same day. An item that does not fit in the van counts as left behind. The mover packs and tapes all boxes before 9:00 and labels each with its room. A box left behind is excused as untaped only if what both sides say shows it was not taped at 9:00. If the mover keeps the helper waiting, 15:00 moves later by the time waited, by at most 2 hours, but only if what both sides say shows that the helper wrote the wait in the chat that day and how long the wait was. The fee is 200 dollars in cash, handed to the helper when the last item is in the new flat. If the helper drops an item and it breaks, the helper pays the repair or a replacement, up to 200 dollars in all, so that the money is in the mover's hands or account within 14 days after the mover shows the bill or the price in the chat. This limit does not apply to damage the helper caused on purpose or by gross carelessness. A change, a later date, a waiver or a yes counts only if the side that gives way by it wrote it in the chat, and what both sides say shows those words. A reason this clause does not name, such as illness, traffic or a broken tool, does not change the answer. A duty whose day has not come when the two sides write what they say stays owed.",
+ "question": "Did the helper keep what was agreed?",
+ "purpose": "Put plainly: the helper arrives by 9:30 with a van that holds every listed item, and by 15:00 every packed box and every listed piece of furniture is in the new flat. An item left behind counts as not kept, whatever the reason, except a box that what both sides say shows was untaped at 9:00. 15:00 moves only for waiting the helper wrote in the chat that day, by at most 2 hours, and only as what both sides say shows the message and the time waited. A dropped item is paid for within 14 days after the bill.",
+ "options": {
+  "kept": "The helper arrived by 9:30, every packed box and listed piece of furniture was in the new flat by 15:00 (or the later time a written wait allows), and any dropped item whose 14 days had ended was paid for.",
+  "broken": "The helper arrived after 9:30, left an item behind, finished after 15:00 (or the later time a written wait allows), or did not pay for a dropped item within 14 days after the bill."
+ },
+ "outcomes": {
+  "kept": "The mover pays the 200 dollars so that it is in the helper's hands or account within 3 days after the council's answer, if not paid already.",
+  "broken": "The helper fetches any item left behind within 7 days at no extra cost, and the fee is 150 dollars instead of 200 dollars, in the helper's hands or account within 3 days after the item left behind arrives, or within 7 days after the council's answer if nothing was left behind. If 200 dollars was already paid, the helper gives back 50 dollars within 7 days. Payment for a dropped item is owed as agreed."
+ },
+ "undecided": "Nothing is forgiven: the helper fetches any item left behind within 7 days at no extra cost, payment for a dropped item stays owed as agreed, and the mover pays 150 dollars within 7 days, or the helper gives back 50 dollars if 200 dollars was paid. Within 14 days the two sides ask a third person they both name to read the chat and what each says and to write down what was carried, when, and what was left behind or dropped. Both treat that note as the shared facts and settle the last 50 dollars by this clause. That person's fee is paid by the side the note shows did not keep what was agreed, or by the other side if the note shows it was kept.",
+ "judges": [
+  {
+   "name": "ministral-3-3b-q4_k_m",
+   "maker": "Mistral AI",
+   "url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/resolve/eb599d408350ea2bb60452cb86be7c7b2fc28227/Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+   "size": 2147023008,
+   "sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "granite-4.2-3b-q4_k_m",
+   "maker": "IBM",
+   "url": "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF/resolve/c40945d71cd90f249a56985e8155551a9188dc30/granite-4.2-3b-Q4_K_M.gguf",
+   "size": 2244011552,
+   "sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "qwen3-4b-q4_k_m",
+   "maker": "Alibaba",
+   "url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/bc640142c66e1fdd12af0bd68f40445458f3869b/Qwen3-4B-Q4_K_M.gguf",
+   "size": 2497280256,
+   "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "gemma-4-e2b-qat-q4_0",
+   "maker": "Google",
+   "url": "https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf/resolve/675cff42a74c774d6cb76f76d8eacb49b48c9b93/gemma-4-E2B_q4_0-it.gguf",
+   "size": 3349516256,
+   "sha256": "fa401b55b07ee70a54c6dae3903c783a6e65064312529ea57175cb5f8dec6634",
+   "module": "mt64",
+   "wasm_sha256": "2be6f010378ee53c9f58e869a0a8204a98b88f13e103da3c5884e9b30f02fb38"
+  }
+ ],
+ "way": {
+  "name": "w0",
+  "sha256": "9b0c18c4fc7749a5e464f6bf3fd3acf455c41b3c648bd1f55bac73773d68d17a"
+ }
+}

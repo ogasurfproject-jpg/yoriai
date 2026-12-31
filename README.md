@@ -415,7 +415,7 @@ Kohli, *Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evalua
 | `python/yoriai_compare.py` | recompute and check a comparison with known answers |
 | `python/yoriai_forecast.py` | score a sealed forecast of the people's answers, as its preregistration fixes |
 | `vectors/` | conformance vectors and the two checkers |
-| `cases/` | many cases of a clause put to the judges in one go, each with its record and its ruling; first the twelve clause templates and the attacks on them ([`records/clause-3/`](records/clause-3/), planned) |
+| `cases/` | many cases of a clause put to the judges in one go, each with its record and its ruling; first the twelve clause templates and the attacks on them ([`records/clause-3/`](records/clause-3/), planned as version 1 and not run), then the twelve and four for small building work as the draft of version 2, 144 cases ([`records/clause-4/`](records/clause-4/), planned) |
 | `ways/` | six ways of asking the same four small judges, with the form in words (`WAYS.md`) and two programs for it; to be tried on open practice questions before one of them meets a sealed set ([`records/council-5/`](records/council-5/)) |
 | `conform/` | holds a program of your own, in any language, to the cases of the council and of the clause |
 | `action.yml`, `action/run.py` | the GitHub Action: measure a panel in CI and fail the job below a threshold |
