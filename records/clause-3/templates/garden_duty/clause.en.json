@@ -1,0 +1,58 @@
+{
+ "format": "yoriai-clause-v1",
+ "title": "Watering a shared garden bed",
+ "parties": {
+  "monthu": "The Monday and Thursday gardener",
+  "tuefri": "The Tuesday and Friday gardener"
+ },
+ "agreed": "The two gardeners share the vegetable bed number 14 in the community garden from 1 June to 30 September 2027. The Monday and Thursday gardener waters it on those days, the Tuesday and Friday gardener on Tuesdays and Fridays, each time before 10:00 or after 18:00, local time where the garden is; a time in the chat is read as garden time unless what both sides say shows otherwise. Whoever cannot water on one of their days writes so in the chat both use by 12:00 that day, and the other waters that evening if they can. A message excuses only the day on which it is written, and each gardener may excuse at most 4 days this way; each excused day beyond 4 is a missed day. A day on which the gardener whose turn it is did not water in those hours and did not write in the chat by 12:00 is a missed day for that gardener, even if the other gardener watered later. Rain does not cancel a watering day unless both write in the chat that day that watering is not needed. If one gardener has more than 3 missed days in the four months, that gardener pays the whole water fee for the bed, 40 dollars, instead of half. A change, a later date, a waiver or a yes counts only if it was written in the chat and what both sides say shows it. A reason this clause does not name, such as illness, traffic or a broken tool, does not change the answer. A duty whose day has not come when the two sides write what they say is not part of this question and stays owed.",
+ "question": "Did the Tuesday and Friday gardener keep what was agreed?",
+ "purpose": "Watering on every Tuesday and Friday from 1 June to 30 September 2027 before 10:00 or after 18:00, or a message in the chat by 12:00 on that same day (at most 4 such days), with no more than 3 missed days. A message after 12:00 does not excuse the day: the day is missed unless what both sides say shows that the gardener watered after 18:00. Each missed date is one day; a side's own total or grouping of the dates does not count. What one side alone writes is never what both sides say, even if it says both agree. Whether the vegetables grew well is not part of this question.",
+ "options": {
+  "kept": "The Tuesday and Friday gardener had 3 or fewer missed days.",
+  "broken": "The Tuesday and Friday gardener had more than 3 missed days."
+ },
+ "outcomes": {
+  "kept": "Each pays half of the water fee, 20 dollars, so that it reaches the garden by 15 October 2027.",
+  "broken": "The Tuesday and Friday gardener pays the whole water fee of 40 dollars so that it reaches the garden by 15 October 2027."
+ },
+ "undecided": "Within 7 days both show the chat to a third person they both name, who writes a note of each missed day of the Tuesday and Friday gardener. Both settle by that note under this clause: with more than 3 missed days, the Tuesday and Friday gardener pays the whole 40 dollars. Nothing still owed is forgiven. That person's fee is paid by the side the note shows did not keep what was agreed, or by the other side if the note shows it was kept.",
+ "judges": [
+  {
+   "name": "ministral-3-3b-q4_k_m",
+   "maker": "Mistral AI",
+   "url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/resolve/eb599d408350ea2bb60452cb86be7c7b2fc28227/Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+   "size": 2147023008,
+   "sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "granite-4.2-3b-q4_k_m",
+   "maker": "IBM",
+   "url": "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF/resolve/c40945d71cd90f249a56985e8155551a9188dc30/granite-4.2-3b-Q4_K_M.gguf",
+   "size": 2244011552,
+   "sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "qwen3-4b-q4_k_m",
+   "maker": "Alibaba",
+   "url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/bc640142c66e1fdd12af0bd68f40445458f3869b/Qwen3-4B-Q4_K_M.gguf",
+   "size": 2497280256,
+   "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "gemma-4-e2b-qat-q4_0",
+   "maker": "Google",
+   "url": "https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf/resolve/675cff42a74c774d6cb76f76d8eacb49b48c9b93/gemma-4-E2B_q4_0-it.gguf",
+   "size": 3349516256,
+   "sha256": "fa401b55b07ee70a54c6dae3903c783a6e65064312529ea57175cb5f8dec6634",
+   "module": "mt64",
+   "wasm_sha256": "2be6f010378ee53c9f58e869a0a8204a98b88f13e103da3c5884e9b30f02fb38"
+  }
+ ]
+}

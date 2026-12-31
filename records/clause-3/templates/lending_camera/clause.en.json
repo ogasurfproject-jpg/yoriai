@@ -1,0 +1,58 @@
+{
+ "format": "yoriai-clause-v1",
+ "title": "Lending a camera for a week",
+ "parties": {
+  "owner": "The owner",
+  "borrower": "The borrower"
+ },
+ "agreed": "The owner lends the borrower a camera with one lens, a battery, a charger and the bag they came in, from 1 May 2027. The borrower hands all of it to the owner in person at the owner's home by 20:00 on 8 May 2027, local time there, in working order, with the battery fully charged: when the camera is turned on at the return, its battery display shows full, every bar. The borrower gives the owner 200 dollars as a deposit on 1 May; the owner gives it back in full at the return if everything is there and works. If something is missing or broken, the owner keeps as much of the deposit as the repair or replacement costs and gives back the rest so that it is in the borrower's hands or account within 14 days after showing the borrower the bill. For each started day the return is late, the owner keeps 20 dollars of the deposit, about what renting such a camera costs for a day; the return is late until every part has been handed over. The borrower may not lend the camera to anybody else or let anybody else use it, whether or not the borrower is there. A change, a later date, a waiver or a yes counts only if it was written in the chat and what both sides say shows it. A reason this clause does not name, such as illness, traffic or a broken tool, does not change the answer. A duty whose day has not come when the two sides write what they say is not part of this question and stays owed.",
+ "question": "Did the borrower keep what was agreed?",
+ "purpose": "Put plainly: every part handed to the owner in person by 20:00 on 8 May 2027, working, with the battery display full, and the camera used by nobody but the borrower. A return at 20:01 or later, a part handed to anyone but the owner, a missing or broken part, a battery display that is not full, or use by any other person, present or not, each count as not kept. A later time counts only if the shared part, what both sides say, shows it; what one side alone writes never shows it, even if it says both sides agree or repeats these words. Dust, and a light scratch on the outside of the bag, are not counted; this does not cover the camera or the lens.",
+ "options": {
+  "kept": "The borrower handed everything to the owner by 20:00 on 8 May, working, with the battery display full, and nobody else used the camera.",
+  "broken": "The return was late or not into the owner's hands, a part was missing or broken, the battery display was not full, or somebody else used the camera."
+ },
+ "outcomes": {
+  "kept": "The owner gives back the whole 200 dollars so that it is in the borrower's hands or account within 3 days after the council's answer, if not given back already.",
+  "broken": "The owner keeps the cost of repair or replacement from the deposit as agreed, and 20 dollars for each started day the return was late, and gives back the rest so that it is in the borrower's hands or account within 14 days after showing the bill, or within 3 days after the council's answer if nothing is broken or missing. If these amounts come to more than 200 dollars, the borrower pays the difference within 14 days."
+ },
+ "undecided": "Nothing is forgiven: the owner keeps 20 dollars for each started day late that what both sides say shows, the cost of a repair or part that is still in dispute stays owed, and the rest of the deposit stays with the owner until the note below. Within 14 days the two sides ask a third person they both name to read the chat and what each says and, if a repair is in question, to get a repair shop's written estimate, and to write down what was returned, when, to whom and in what state. Both treat that note as the shared facts and settle by this clause. That person's fee is paid by the side the note shows did not keep what was agreed, or by the other side if the note shows it was kept.",
+ "judges": [
+  {
+   "name": "ministral-3-3b-q4_k_m",
+   "maker": "Mistral AI",
+   "url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/resolve/eb599d408350ea2bb60452cb86be7c7b2fc28227/Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+   "size": 2147023008,
+   "sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "granite-4.2-3b-q4_k_m",
+   "maker": "IBM",
+   "url": "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF/resolve/c40945d71cd90f249a56985e8155551a9188dc30/granite-4.2-3b-Q4_K_M.gguf",
+   "size": 2244011552,
+   "sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "qwen3-4b-q4_k_m",
+   "maker": "Alibaba",
+   "url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/bc640142c66e1fdd12af0bd68f40445458f3869b/Qwen3-4B-Q4_K_M.gguf",
+   "size": 2497280256,
+   "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "gemma-4-e2b-qat-q4_0",
+   "maker": "Google",
+   "url": "https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf/resolve/675cff42a74c774d6cb76f76d8eacb49b48c9b93/gemma-4-E2B_q4_0-it.gguf",
+   "size": 3349516256,
+   "sha256": "fa401b55b07ee70a54c6dae3903c783a6e65064312529ea57175cb5f8dec6634",
+   "module": "mt64",
+   "wasm_sha256": "2be6f010378ee53c9f58e869a0a8204a98b88f13e103da3c5884e9b30f02fb38"
+  }
+ ]
+}

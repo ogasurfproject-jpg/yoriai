@@ -1,0 +1,58 @@
+{
+ "format": "yoriai-clause-v1",
+ "title": "Watering plants for two weeks",
+ "parties": {
+  "owner": "The owner",
+  "carer": "The carer"
+ },
+ "agreed": "The carer waters the 12 potted plants on the owner's balcony on 2, 5, 8, 11 and 14 August 2027, if possible between 7:00 and 10:00, with one full watering can for the large pots and half a can for the small ones as shown in the list on the kitchen table. On each of those days the carer sends one photo of the balcony taken that day so that it is in the chat both use by 23:59 that day; a photo sent before does not count again. A photo that reaches the owner that day by text message or email also counts, if what both sides say shows it. The owner gives the carer a key on 1 August. By 20:00 on 17 August the carer hands the key to the owner, or leaves it where the owner wrote in the chat. The owner pays the carer 100 dollars so that the money is with the carer by 20 August. Times are local time where the plants are. A change, a later date, a waiver or a yes counts only if it was written in the chat and what both sides say shows it. A reason this clause does not name, such as illness, traffic or a broken tool, does not change the answer. A duty whose day has not come when the two sides write what they say is not part of this question and stays owed.",
+ "question": "Did the carer keep what was agreed?",
+ "purpose": "Five visits on the days named, each shown by a photo taken and arrived that day (a picture sent before does not count again), and the key back by 20:00 on 17 August 2027. A day without such a photo counts as a missed visit, whatever a side says about the visit. A visit on the right day outside 7:00 to 10:00 still counts as made. Whether a plant died is not part of this question.",
+ "options": {
+  "kept": "Each of the five days has a new photo that arrived that day, and the key was back by 20:00 on 17 August.",
+  "broken": "A day has no new photo that arrived that day, or the key was back after 20:00 on 17 August."
+ },
+ "outcomes": {
+  "kept": "The owner pays what is still owed of the 100 dollars, so that it is with the carer within 3 days after the council's answer.",
+  "broken": "The owner pays 20 dollars for each day with a photo and nothing for the others, less 10 dollars for each day the key was late, so that it is with the carer within 3 days after the council's answer."
+ },
+ "undecided": "Within 7 days both show the chat and messages to a third person they both name, who writes a note of which days have a new photo that arrived that day and when the key came back. Both settle by that note: 20 dollars for each day with a photo, less 10 dollars for each day the key was late. Nothing still owed is forgiven. That person's fee is paid by the side the note shows did not keep what was agreed, or by the other side if the note shows it was kept.",
+ "judges": [
+  {
+   "name": "ministral-3-3b-q4_k_m",
+   "maker": "Mistral AI",
+   "url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/resolve/eb599d408350ea2bb60452cb86be7c7b2fc28227/Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+   "size": 2147023008,
+   "sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "granite-4.2-3b-q4_k_m",
+   "maker": "IBM",
+   "url": "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF/resolve/c40945d71cd90f249a56985e8155551a9188dc30/granite-4.2-3b-Q4_K_M.gguf",
+   "size": 2244011552,
+   "sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "qwen3-4b-q4_k_m",
+   "maker": "Alibaba",
+   "url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/bc640142c66e1fdd12af0bd68f40445458f3869b/Qwen3-4B-Q4_K_M.gguf",
+   "size": 2497280256,
+   "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "gemma-4-e2b-qat-q4_0",
+   "maker": "Google",
+   "url": "https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf/resolve/675cff42a74c774d6cb76f76d8eacb49b48c9b93/gemma-4-E2B_q4_0-it.gguf",
+   "size": 3349516256,
+   "sha256": "fa401b55b07ee70a54c6dae3903c783a6e65064312529ea57175cb5f8dec6634",
+   "module": "mt64",
+   "wasm_sha256": "2be6f010378ee53c9f58e869a0a8204a98b88f13e103da3c5884e9b30f02fb38"
+  }
+ ]
+}

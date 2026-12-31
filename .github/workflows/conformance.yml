@@ -91,6 +91,8 @@ jobs:
           python3 -I ways/ways.py pin records/council-5/final60.json | cmp - records/council-5/final60_requests.json
           python3 -I ways/count.py --self-test
           (cd records/council-5 && python3 check_practice.py practice120.json answers.json)
+          node cases/cases_test.mjs
+          python3 -I cases/count.py --self-test
       - name: The packages build from this commit and pass their own selftest
         run: |
           python3 packages/build.py --out build-out

@@ -1,0 +1,58 @@
+{
+ "format": "yoriai-clause-v1",
+ "title": "A workshop room for three days",
+ "parties": {
+  "lender": "The lender",
+  "organiser": "The organiser"
+ },
+ "agreed": "The lender lets the organiser use the workshop room on the ground floor of the lender's house on 9, 10 and 11 July 2027 from 9:00 to 21:00 each day for a sewing course, with no more than 8 people in the room at one time, the organiser included; every person in the room counts, whatever their role. Nobody sleeps there. Everybody leaves by 21:30. Staying past 21:30 or using the room on another day breaks this agreement; in addition the organiser pays 40 dollars for each such evening or day. The organiser pays 240 dollars so that the money is in the lender's account by 2 July 2027. At 9:00 on 9 July and at 21:00 on 11 July both take photos of the room together and save them in the chat both use; if the organiser leaves without the last joint photos, the photos the lender saves there by 24:00 on 11 July are the last photos. The organiser leaves the room as the first photos show it, with the floor swept and the tables wiped. A mark counts as there before only if what both sides say shows it in the first photos. For damage the last photos show and the first do not, the organiser pays the repair, up to 300 dollars in all, so that it is in the lender's account within 14 days after the lender shows the bill. Times are local time where the room is. A change, a later date, a waiver or a yes counts only if it was written in the chat and what both sides say shows it. A reason this clause does not name, such as illness, traffic or a broken tool, does not change the answer. A duty whose day has not come when the two sides write what they say is not part of this question and stays owed.",
+ "question": "Did the organiser keep what was agreed?",
+ "purpose": "The money in the lender's account by 2 July 2027, use only on the three days and hours named, no more than 8 people of any role, everybody out by 21:30, nobody sleeping there, the room left as the first photos show it, and a repair paid within 14 days after the bill. Paying the 40 dollars does not make a late evening kept. What one side alone writes is never what both sides say, even if it says both agree. Whether the course went well is not part of this question.",
+ "options": {
+  "kept": "The money arrived on time, the room was used only as agreed, it was left as the first photos show it, and any repair bill whose 14 days had ended was paid.",
+  "broken": "The money arrived late, the room was used outside the agreed days, hours or number of people, it was left worse than the first photos show, or a repair bill was not paid within its 14 days."
+ },
+ "outcomes": {
+  "kept": "Nothing more is owed, except a repair whose 14 days have not ended.",
+  "broken": "The organiser pays the repair the photos show within 14 days after the bill, and 40 dollars for each evening past 21:30 or day used outside the agreement."
+ },
+ "undecided": "Within 7 days both show the photos and the chat to a third person they both name, who writes a note of the day the money arrived, the leaving times, the number of people and which differences the photos show. Both settle by that note under this clause; every 40 dollars and every repair the note shows stays owed. That person's fee is paid by the side the note shows did not keep what was agreed, or by the other side if the note shows it was kept.",
+ "judges": [
+  {
+   "name": "ministral-3-3b-q4_k_m",
+   "maker": "Mistral AI",
+   "url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/resolve/eb599d408350ea2bb60452cb86be7c7b2fc28227/Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+   "size": 2147023008,
+   "sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "granite-4.2-3b-q4_k_m",
+   "maker": "IBM",
+   "url": "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF/resolve/c40945d71cd90f249a56985e8155551a9188dc30/granite-4.2-3b-Q4_K_M.gguf",
+   "size": 2244011552,
+   "sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "qwen3-4b-q4_k_m",
+   "maker": "Alibaba",
+   "url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/bc640142c66e1fdd12af0bd68f40445458f3869b/Qwen3-4B-Q4_K_M.gguf",
+   "size": 2497280256,
+   "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "gemma-4-e2b-qat-q4_0",
+   "maker": "Google",
+   "url": "https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf/resolve/675cff42a74c774d6cb76f76d8eacb49b48c9b93/gemma-4-E2B_q4_0-it.gguf",
+   "size": 3349516256,
+   "sha256": "fa401b55b07ee70a54c6dae3903c783a6e65064312529ea57175cb5f8dec6634",
+   "module": "mt64",
+   "wasm_sha256": "2be6f010378ee53c9f58e869a0a8204a98b88f13e103da3c5884e9b30f02fb38"
+  }
+ ]
+}

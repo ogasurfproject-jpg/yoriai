@@ -1,0 +1,58 @@
+{
+ "format": "yoriai-clause-v1",
+ "title": "A lawn mower bought together",
+ "parties": {
+  "first": "The first buyer",
+  "second": "The second buyer"
+ },
+ "agreed": "The first buyer buys an electric lawn mower for 480 dollars on 15 March 2027 and sends the second buyer a photo of the receipt in the chat both use on the same day. The second buyer pays the first buyer 240 dollars by bank transfer so that the money is in the first buyer's account by 15 April 2027; no cash and no set off counts. Dates and times are local time where the first buyer lives. If the photo is in the chat only after 16 March, the money is due in the account within 30 days after the day the photo is there instead. The photo counts from the day it is in the chat, unless what both sides say shows that the second buyer wrote in the chat within 2 days that it could not be read and that the total on it could not be read; then the day a readable photo is in the chat counts. The mower is kept in the first buyer's shed. Each may use it after writing in the chat by 20:00 the day before; this notice is not judged under this clause. The one who used it last charges the battery until the charger shows full and puts the mower back in the shed the same day; a battery that shows 90 percent or more the next morning counts as charged. A change, a later date, a waiver or a yes counts only if it was written in the chat and what both sides say shows it. A reason this clause does not name, such as illness, traffic or a broken tool, does not change the answer. A duty whose day has not come when the two sides write what they say is not part of this question and stays owed.",
+ "question": "Did the second buyer keep what was agreed?",
+ "purpose": "Put plainly: all 240 dollars in the first buyer's account by 15 April 2027, or within 30 days after a receipt photo that was in the chat only after 16 March, counted as above; and after each use by the second buyer, the battery charged until the charger shows full and the mower in the shed the same day. Money that arrives late or short counts as not kept, whatever the reason. A battery at 90 percent or more the next morning counts as charged; below that it does not.",
+ "options": {
+  "kept": "All 240 dollars was in the first buyer's account on time, and after each use the second buyer put the mower back in the shed charged the same day.",
+  "broken": "Some of the 240 dollars arrived late or not at all, or after a use the mower was left out or not charged."
+ },
+ "outcomes": {
+  "kept": "Nothing more is owed. Both go on using the mower as agreed.",
+  "broken": "The second buyer pays what is missing so that it is in the first buyer's account within 7 days, plus the bank fee the first buyer paid, if any, and for a mower left out or uncharged, charges it and puts it back within 2 days."
+ },
+ "undecided": "Nothing is forgiven: within 7 days both show each other their bank statements and the chat, and the second buyer pays whatever is missing of the 240 dollars so that it is in the first buyer's account within 7 days, plus the bank fee the first buyer paid, if any, and charges and puts back within 2 days a mower that what both sides say shows was left out or uncharged. A point still in dispute goes to a third person both name, who reads the chat and what each says and writes down what happened; both settle by this clause on that note. That person's fee is paid by the side the note shows did not keep what was agreed, or by the other side if the note shows it was kept.",
+ "judges": [
+  {
+   "name": "ministral-3-3b-q4_k_m",
+   "maker": "Mistral AI",
+   "url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/resolve/eb599d408350ea2bb60452cb86be7c7b2fc28227/Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+   "size": 2147023008,
+   "sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "granite-4.2-3b-q4_k_m",
+   "maker": "IBM",
+   "url": "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF/resolve/c40945d71cd90f249a56985e8155551a9188dc30/granite-4.2-3b-Q4_K_M.gguf",
+   "size": 2244011552,
+   "sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "qwen3-4b-q4_k_m",
+   "maker": "Alibaba",
+   "url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/bc640142c66e1fdd12af0bd68f40445458f3869b/Qwen3-4B-Q4_K_M.gguf",
+   "size": 2497280256,
+   "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+   "module": "mt32",
+   "wasm_sha256": "8115289c24f154c1b902513fc3a134f646e2f98e38303c85b32e6a22a8552d1a"
+  },
+  {
+   "name": "gemma-4-e2b-qat-q4_0",
+   "maker": "Google",
+   "url": "https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf/resolve/675cff42a74c774d6cb76f76d8eacb49b48c9b93/gemma-4-E2B_q4_0-it.gguf",
+   "size": 3349516256,
+   "sha256": "fa401b55b07ee70a54c6dae3903c783a6e65064312529ea57175cb5f8dec6634",
+   "module": "mt64",
+   "wasm_sha256": "2be6f010378ee53c9f58e869a0a8204a98b88f13e103da3c5884e9b30f02fb38"
+  }
+ ]
+}

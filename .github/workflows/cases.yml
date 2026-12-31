@@ -1,0 +1,166 @@
+# Cases of CLAUSE.md put to a council of four judges: a bundle of records/clause-3 (each case a clause and the statements of its two
+# sides) and the list of judges its clauses name. Each judge's work is cut into shares of at most about the minutes given; on each kind
+# of machine the parts are joined into a record and a ruling for every case, every ruling is checked by clause.mjs, the records are
+# counted again from their answers, and the records of the kinds of machine are compared byte for byte. Started by hand only.
+name: cases
+
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: "A bundle of cases of this repository"
+        type: string
+        default: records/clause-3/cases-small.json
+      judges:
+        description: "The list of judges the clauses of the bundle name (portable/models.json or portable/larger.json)"
+        type: string
+        default: portable/models.json
+      machines:
+        description: "Kinds of machine: all at once, one kind first, or the others in a second run (the larger judges: Linux on x86-64 only)"
+        type: choice
+        options: [all, Linux on x86-64, Linux on ARM and Windows]
+        default: Linux on x86-64
+      minutes:
+        description: "The longest share, in minutes, by the estimate"
+        type: string
+        default: "240"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: council              # the same group as council.yml and ways.yml: one council at a time. A second run started while one waits replaces it:
+  cancel-in-progress: false   # start the next one only when the one before has finished, or the one waiting is cancelled unseen.
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+      - run: node cases/cases_test.mjs
+      - run: python3 -I cases/count.py --self-test
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      jobs: ${{ steps.count.outputs.jobs }}
+      runners: ${{ steps.count.outputs.runners }}
+    env:
+      CASES: ${{ inputs.cases }}
+      JUDGES: ${{ inputs.judges }}
+      MACHINES: ${{ inputs.machines }}
+      MINUTES: ${{ inputs.minutes }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+      - id: count
+        run: |
+          set -euo pipefail
+          case "$MACHINES" in
+            "Linux on x86-64") runners='["ubuntu-24.04"]';;
+            "Linux on ARM and Windows") runners='["ubuntu-24.04-arm", "windows-2025"]';;
+            all) runners='["ubuntu-24.04", "ubuntu-24.04-arm", "windows-2025"]';;
+            *) echo "machines: not one of the choices"; exit 1;;
+          esac
+          if [ "$JUDGES" = portable/larger.json ] && [ "$runners" != '["ubuntu-24.04"]' ]; then echo "the larger judges run on Linux on x86-64 only"; exit 1; fi
+          jobs="$(node cases/cases.mjs matrix "$CASES" --judges "$JUDGES" --runners "$runners" --minutes "$MINUTES")"
+          echo "jobs=$jobs" >> "$GITHUB_OUTPUT"
+          echo "runners=$runners" >> "$GITHUB_OUTPUT"
+          node -p '`${JSON.parse(process.argv[1]).length} jobs`' "$jobs"
+  part:
+    needs: [test, plan]
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 8           # of the 20 jobs the account may run at once
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      CASES: ${{ inputs.cases }}
+      JUDGE: ${{ matrix.judge }}
+      SHARE: ${{ matrix.share }}
+      OF: ${{ matrix.of }}
+      CASES_TIMES: times.jsonl
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+      # The answers a job that timed out or broke down had kept: taken up again when the job is run again (no answer is asked twice).
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: kept-${{ matrix.runner }}-${{ matrix.judge }}-${{ matrix.share }}
+          path: work
+      - run: node cases/cases.mjs part "$CASES" "$JUDGE" part.json --dir work --share "$SHARE/$OF"
+        timeout-minutes: 325      # below the job's own limit, so that the step after it still puts away what was answered
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kept-${{ matrix.runner }}-${{ matrix.judge }}-${{ matrix.share }}
+          path: work/cases-*/*.jsonl
+          if-no-files-found: ignore
+          overwrite: true
+          retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: part-${{ matrix.runner }}-${{ matrix.judge }}-${{ matrix.share }}
+          path: |
+            part.json
+            times.jsonl
+          if-no-files-found: error
+  join:
+    needs: [plan, part]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CASES: ${{ inputs.cases }}
+      JUDGES: ${{ inputs.judges }}
+      RUNNERS: ${{ needs.plan.outputs.runners }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: part-*
+          path: parts
+      # records/: a folder for each case (record.json, ruling.json, question.json, clause.json, statements.json) of the first kind of
+      # machine, and rulings.json; the other kinds of machine under records/machines/RUNNER/; count.json, count.md and times.jsonl.
+      - run: |
+          set -euo pipefail
+          kind=small; if [ "$JUDGES" = portable/larger.json ]; then kind=larger; fi
+          folders=(); first=1
+          for m in $(node -p 'JSON.parse(process.env.RUNNERS).join(" ")'); do
+            if [ "$first" = 1 ]; then out=records; first=0; else out="records/machines/$m"; fi
+            node cases/cases.mjs join "$CASES" parts/part-"$m"-*/part.json --out "$out"
+            node cases/cases.mjs check "$CASES" "$out"
+            folders+=("$out")
+          done
+          cat parts/part-*/times.jsonl > records/times.jsonl
+          python3 -I cases/count.py "$CASES" "${folders[@]}" --judges "$kind" --json records/count.json | tee records/count.md
+          test "$(node -p 'const c = require("./records/count.json"); c.same_on_machines ? c.same_on_machines.cases_that_differ.length : 0')" = 0
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: records
+          path: records/
+          if-no-files-found: error

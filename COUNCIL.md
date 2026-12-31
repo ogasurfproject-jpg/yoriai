@@ -131,7 +131,7 @@ JavaScript's `\s` matches.
 
 **The request.** The same bytes for every judge; the judge's own chat template, which is in its file, is applied to them by the engine. JSON without
 spaces, in this order: `cache_prompt` false; `chat_template_kwargs` `{"enable_thinking":false}`; `grammar`; `max_tokens` 512; `messages`, two objects `{"content", "role"}`, the first of
-role `system` and the second of role `user`; `min_p` 0; `n_probs` 0; `samplers` `["top_k","temperature"]`; `seed` 0; `stream` false; `temperature` 0; `top_k` 1; `top_p` 1. The system message:
+role `system` and the second of role `user`; `min_p` 0; `n_probs` 0; `samplers` `["top_k","temperature"]`; `seed` 0; `stream` false; `temperature` 0; `top_k` 1; `top_p` 1. The system message, two lines with no line break at the end:
 
 ```
 You are an independent judge.
@@ -181,7 +181,7 @@ refused. The judge's vote on the item is the vote that both of its answers give;
 - `judges`: `{"name", "maker", "url", "size", "sha256", "module", "wasm_sha256"}` each, in the order of `portable/models.json`. `module` names the engine and `wasm_sha256` is the SHA-256 of its
   `.wasm` file (`portable/modules.sha256`). A name is `[a-z0-9][a-z0-9._-]{0,63}`, holds something else than digits, and is there once.
 - `decisions`, in the order of the items: `{"item", "decision", "count", "no_vote"}`; `decision` is an option id or `null`, `count` has every option, also those with 0.
-- `votes`: for each judge, for each item, an option id or `null`.
+- `votes`: an object with one member for each judge, by name and in the order of `judges`, each an object with one member for each item, by id and in the order of the items: an option id or `null`.
 - `answers`: judge by judge, item by item, first `as listed`, then `turned`: `{"judge", "item", "options", "request_sha256", "content", "finish_reason", "prompt_tokens", "prompt_tokens_sha256", "tokens", "logits_sha256"}`.
 
 The file is this object as JSON with each part on a line of its own, one space deeper for every level, a space after each colon, and a line break at the end: `JSON.stringify(record, null, 1) + "\n"` in JavaScript. An empty
