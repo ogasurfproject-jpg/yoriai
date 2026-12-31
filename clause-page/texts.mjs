@@ -48,9 +48,9 @@ export const EN = {
   s3_h: "If you disagree", s3_p: "Each side writes what it says. The page makes statements.json and question.json; then the judges are asked in your browser, on a computer with Node.js, or through GitHub.",
   s3_none: "Write a clause in step 1 or open one in step 2 first.",
   s3_using: (fp, from) => `For the clause ${fp.slice(0, 16)}… (${from}).`, from1: "written in step 1", from2: "opened in step 2",
-  f_both: "What both sides say", f_both_hint: "What neither side disputes.",
+  f_both: "What both sides say", f_both_hint: "What neither side disputes. It may stay empty.",
   f_says: (name) => `What ${name} says`, f_says_hint: "Only this side's own words. A line that looks like a part of the case is refused.",
-  ok_statements: "The statements hold.", save_statements: "Save statements.json", save_question: "Save question.json",
+  ok_statements: "The statements hold.", lint_held: "Not yet: change what is shown under the fields first. Until then the page makes no question and asks nobody.", save_statements: "Save statements.json", save_question: "Save question.json",
   run_h: "Ask the judges on your computer",
   run_p: "With Node.js 24 installed, put clause.json and statements.json in one folder and type this line there. The judges are downloaded once (about 10 GB for the small four) and run on your computer; nothing is sent anywhere. It takes about half an hour. Each side can do it, and both get the same ruling.json, byte for byte.",
   ask_h: "Or ask them in your browser", ask_href: "ask.html", ask_link: "The page that asks the judges",
@@ -119,9 +119,9 @@ export const JA = {
   s3_h: "もめた時", s3_p: "両方の側が言い分を書きます。頁が statements.json と question.json を作ります。審査役には、ブラウザー、Node.js の入ったパソコン、GitHub のどれかで聞きます。",
   s3_none: "先に、段 1 で条項を書くか、段 2 で条項を開いてください。",
   s3_using: (fp, from) => `条項 ${fp.slice(0, 16)}… について(${from})。`, from1: "段 1 で書いた物", from2: "段 2 で開いた物",
-  f_both: "両方が認める事", f_both_hint: "どちらも争わない事。",
+  f_both: "両方が認める事", f_both_hint: "どちらも争わない事。空のままでもかまいません。",
   f_says: (name) => `${name} の言い分`, f_says_hint: "その側の言葉だけを書きます。条項のほかの部分に見える行は断られます。",
-  ok_statements: "言い分は通ります。", save_statements: "statements.json を保存", save_question: "question.json を保存",
+  ok_statements: "言い分は通ります。", lint_held: "まだです。欄の下に出ている所を先に直してください。直すまで、この頁は問いを作らず、だれにも聞きません。", save_statements: "statements.json を保存", save_question: "question.json を保存",
   run_h: "自分のパソコンで審査役に聞く",
   run_p: "Node.js 24 を入れたパソコンで、clause.json と statements.json を 1 つのフォルダーに置き、そこでこの 1 行を打ちます。審査役は 1 度だけ取ってきて(小さい 4 体で 10 GB ほど)自分のパソコンで動かし、どこにも送りません。30 分ほど掛かります。どちらの側が打っても、同じ ruling.json が 1 byte まで同じに出ます。",
   ask_h: "ブラウザーの中で聞く", ask_href: "ask-ja.html", ask_link: "審査役に聞く頁を開く",
@@ -152,7 +152,7 @@ export const JA_REFUSAL = [
   [/^the two sides are called the same/, () => "2 つの側の名が同じか、見分けがつきません(大小、アクセント、形の似た字は同じと見ます)。"],
   [/^.+: what the judges call it mixes/, () => "側の名に、ラテン文字・キリル文字・ギリシャ文字が混じっています。1 つの体系の字だけにしてください。"],
   [/^(.+) has to be a text$/, (m) => `「${part(m[1])}」を書いてください。`],
-  [/^(.+) is longer than (\d+) characters$/, (m) => `「${part(m[1])}」が長すぎます(${m[2]} 字まで)。`],
+  [/^(.+) is longer than (\d+) characters(?:: the question adds (\d+) characters of its own to it)?$/, (m) => `「${part(m[1])}」が長すぎます(${m[2]} 字まで${m[3] ? `。問いを組む時に ${m[3]} 字が足されます` : ""})。`],
   [/^(.+) holds half a character$/, (m) => `「${part(m[1])}」に壊れた字があります。`],
   [/^(.+) holds a control character/, (m) => `「${part(m[1])}」に制御文字があります(使えるのは改行だけです)。`],
   [/^(.+) holds a character that nobody sees \((U\+[0-9A-F]+)\)$/, (m) => `「${part(m[1])}」に見えない字(${m[2]})があります。`],
@@ -165,3 +165,26 @@ export const JA_REFUSAL = [
   [/^the statements are about another clause/, () => "この言い分は、別の条項についての物です。"],
   [/is not UTF-8$/, () => "UTF-8 の文字ではありません。"],
 ];
+
+// What portable/clause_lint.mjs finds, said under the field it is about: in the page's language first, then in the other. A finding that
+// stops holds back the buttons that make the question and that ask the judges; a warning is said and holds back nothing.
+const LINT_WORDS = {
+  en: { stop: "Change this before anybody is asked", warn: "Read this", line: (l, c) => `line ${l}, column ${c}`, quote: (t) => `The line: "${t}".`, odd: (o) => `Characters read as others: ${o}.`, end: "." },
+  ja: { stop: "直すまで審査役には聞けません", warn: "気を付けてください", line: (l, c) => `${l} 行目の ${c} 字目`, quote: (t) => `その行は「${t}」です。`, odd: (o) => `別の字と読まれる字: ${o}。`, end: "。" },
+};
+export function lintSaid(f, lang) {
+  const w = LINT_WORDS[lang], end = (s) => (/[.。!?」)]$/.test(s) ? s : s + w.end), ja = lang === "ja";
+  const head = f.line ? (ja ? `${w[f.level]}。${w.line(f.line, f.column)}: ` : `${w[f.level]}, ${w.line(f.line, f.column)}: `) : ja ? `${w[f.level]}。` : `${w[f.level]}: `;
+  return [head + end(f.why[lang]), end(f.fix[lang]), f.text ? w.quote(f.text) : "", f.odd?.length ? w.odd(f.odd.join(", ")) : ""].filter(Boolean).join(ja ? "" : " ");
+}
+// the findings under one field, each in the page's language first and then in the other; the field is marked while one of them stops
+export function lintShow(box, findings, first, field, partOf) {
+  const other = first === "ja" ? "en" : "ja";
+  box.replaceChildren(...findings.map((f) => {
+    const d = document.createElement("div"); d.className = "finding " + f.level; Object.assign(d.dataset, { rule: f.rule, part: f.part, line: f.line ?? "" });
+    for (const lang of [first, other]) { const p = document.createElement("p"); p.lang = lang; p.textContent = (partOf ? partOf(f.part, lang) : "") + lintSaid(f, lang); d.append(p); }
+    return d;
+  }));
+  box.hidden = !findings.length;
+  if (field) field.setAttribute("aria-invalid", String(findings.some((f) => f.level === "stop")));
+}

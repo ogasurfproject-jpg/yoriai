@@ -94,6 +94,9 @@ node pieces/check.mjs model.gguf out --from 1234     one piece
 Without the model's file, `npx yoriai pieces` (in a clone, `node pieces/remote.mjs`) does five random pieces with the numbers from the page
 and the weights from the maker's page. The pieces are drawn on your computer, so whoever hands out the numbers cannot know which ones you will look at. `node pieces/again.mjs records/pieces-1 work report.json` does everything on your own computer, and compares the list it wrote with the one in this repository.
 
+The last line is `PIECES_SAME`, and the program ends with code 0. With files of your own instead of the signed record (`--record`, `--list`) it is
+`PIECES_SAME_UNSIGNED` and code 3, since agreeing with a list says nothing about who made the list; a piece that differs gives code 1.
+
 ## All the answers behind one number
 
 `records/pieces-1` is one answer. The number that [`records/chain-1/`](../records/chain-1/) follows is about 240 of them, sixty from each of four models of different makers. All 240

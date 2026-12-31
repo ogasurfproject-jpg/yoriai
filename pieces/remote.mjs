@@ -13,6 +13,8 @@
 // and the weights from the maker's page, only the part each piece needs: 1 to 5 MB a piece. The signed record is checked first, and
 // that it speaks of this answer. --end also fetches the last numbers (20 MB) and compares them with the signed fingerprint. Nothing is
 // sent, unless --tell leaves a mark for each piece on the page's map (marks.mjs). In the npm package this is `npx yoriai pieces`.
+// It ends with code 0 when every piece came out and the list is a signed one, 3 when every piece came out of a list that nobody signed
+// (--record or --list with files of your own), 1 when a piece differs, 2 when it had to stop.
 import { createHash, randomInt } from 'node:crypto'
 import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import { homedir } from 'node:os'
@@ -154,7 +156,7 @@ export async function main (argv, cmd = 'node pieces/remote.mjs') {
   if (tell) { await send(true); console.log(told === ids.length ? `left ${told} marks on the map, the last one is number ${late?.n}, head ${late?.head}` : `the map took ${told} of ${ids.length} marks`) }
   // the line that the page shows too, for whoever wants to be listed in VERIFIED.md: the last mark, and how many were left with it
   if (told === ids.length && late?.n) console.log(`\n${site}/#${mine.id} ${mine.same ? 'same' : 'different'}, mark ${late.n} ${mine.result.slice(0, 16)}, ${process.platform} ${process.arch} Node ${process.versions.node.split('.')[0]}, ${new Date().toISOString().slice(0, 10)}${told > 1 ? `, and ${told - 1} more` : ''}\nTo be listed, paste this line into https://github.com/ogasurfproject-jpg/yoriai/issues/9 and say which name to show, or none.\n`)
-  const good = done === ids.length && last; console.log(`${good ? (unsigned ? 'PIECES_SAME_UNSIGNED' : 'PIECES_SAME') : 'PIECES_DIFFER'} ${done} of ${ids.length}${good && unsigned ? ': the pieces agree with this list, but no signed record says that the list is of a signed answer' : ''}`); return good ? 0 : 1
+  const good = done === ids.length && last; console.log(`${good ? (unsigned ? 'PIECES_SAME_UNSIGNED' : 'PIECES_SAME') : 'PIECES_DIFFER'} ${done} of ${ids.length}${good && unsigned ? ': the pieces agree with this list, but no signed record says that the list is of a signed answer' : ''}`); return good ? (unsigned ? 3 : 0) : 1
 }
 
 const self = (p) => { try { return realpathSync(p) } catch { return p } }

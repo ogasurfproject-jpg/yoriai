@@ -70,10 +70,12 @@ processor. `council.yml` lets machines that have nothing in common count the sam
 answer no judge can have given, and a judge who is not the one this program knows by that name. Then it draws answers and asks them again. Someone who made up `m` of `n` answers is caught by `d` draws with a probability of at least `1 - (1 - m/n)^d` (the draws are of different answers, so it is `1 - C(n-m, d) / C(n, d)`), and by a full
 count for certain.
 
+So a record that passes `--check` with no answer asked again shows that its votes and decisions follow from the answers written in it, not that any judge gave them. A changed reason, a vote changed together with everything that follows from it, or the SHA-256 of a judge that this program does not know by name, is seen only by asking again.
+
 A second program counts a record without any of the first: `python/yoriai_council.py`, or `yoriai council RECORD.json` from the Python package. It goes
 back to a program that was written from this page alone, without sight of `portable/council.mjs`, and gave the same 64 digits for the first record. That
 program had to guess in 17 places, because this page did not say enough; section 7 says it now. `vectors/council-v1.json` holds both programs to it with
-251 cases: questions that are read and questions that are refused, made-up answers of every kind, and files that say they are records and are not.
+253 cases: questions that are read and questions that are refused, made-up answers of every kind, and files that say they are records and are not.
 A program of your own, in any language, can be held to them too: [`conform/`](conform/).
 
 ## 5. What it does not show
@@ -173,7 +175,7 @@ tokens the request became, `prompt_tokens_sha256` the SHA-256 of their numbers, 
 included; `logits_sha256` is the SHA-256 of all logits of the model's vocabulary, as 32-bit floating-point numbers with the low byte first, one row for every token of the answer, in order.
 
 **A vote.** The grammar leaves an answer that its judge ended only one form, character by character: `{"item": "Q01", "reason": "R", "vote": "V"}`, with the item's own id, 0 to 300 characters for R (counted as code points; half a character counts as one), none of them `"`, `\`
-or below U+0020, and an option id for V. V is its vote. An answer that was cut off has `finish_reason` `length`, exactly 512 `tokens`, and no vote. Any other answer no judge can have given, and a record that holds one is
+or below U+0020, and an option id for V. V is its vote. An answer that was cut off has `finish_reason` `length`, exactly 512 `tokens`, and no vote. No answer has more than 512. Any other answer no judge can have given, and a record that holds one is
 refused. The judge's vote on the item is the vote that both of its answers give; when they differ, or one gives none, it is `null`.
 
 **The record.** `{"format", "question_sha256", "question", "judges", "context", "decisions", "votes", "answers"}`: `format` is `yoriai-council-v1` and `context` is 4096.

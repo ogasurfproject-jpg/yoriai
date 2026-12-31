@@ -28,7 +28,7 @@ Identical voters count as 1. A panel of N voters reaches N only when their vote 
 https://yoriai-ai.com/mcp
 ```
 
-Eight tools, all read-only but `measure_with_receipt`:
+Eleven tools, all read-only but `measure_with_receipt`:
 
 - `measure_effective_voters`: one panel. The same numbers as `POST /measure` below.
 - `measure_with_receipt`: the same measurement, also written to YORIAI's public measurement log, with a signed receipt (below). With `publish: true` the answer is also published, with a badge for a README (below).
@@ -38,6 +38,9 @@ Eight tools, all read-only but `measure_with_receipt`:
 - `verify_index_record`: rechecks a published issue against its signed record on YORIAI's server: the SHA-256 of every file, every Ed25519 signature, each ballot against the hash of the model's raw reply, and the effective voters, mean agreement and baselines recomputed from the signed ballots. It shows the record is consistent with itself and with the published numbers, not that the server is honest; for that, run the Python command it returns on your own machine.
 - `verify_receipt`: checks a receipt of `measure_with_receipt` against the measurement log on YORIAI's server: its signatures, the entry's hash, the proof that the entry is in the receipt's head, that the log still holds the entry and has only grown since (a consistency proof), and, given what was sent and the answer, both commitments and the answer computed again. It gives the log's signed head now, to keep. It shows the log it serves agrees with the receipt, not that the server is honest; `python/yoriai_log.py verify` checks the same on your own machine and completes the Bitcoin anchor.
 - `read_measurement_log`: reads the measurement log itself: its signed head now, one entry with the Merkle proof that it is in a signed head, a consistency proof between two sizes, and the published answers. Entries hold only salted commitments, never the votes or the numbers. The proofs are the ones `python/yoriai_log.py` checks against the pinned key.
+- `write_clause`: a clause (`yoriai-clause-v1`, [`CLAUSE.md`](CLAUSE.md)): two sides agree beforehand which question decides a dispute between them, what follows from each answer, what happens when there is no decision, and which pinned open models judge it. Gives the text of `clause.json` and its fingerprint, the same bytes as `npx yoriai clause` and the clause page make.
+- `write_dispute`: from the clause and what each side says, the one question the council is asked, the same bytes as `npx yoriai clause question`, so that either side can ask the judges alone and both get the same record.
+- `check_ruling`: whether a ruling follows from a record of that question, as `npx yoriai clause ruling` works it out. None of the three asks a judge; [`integrations/mcp-clause/`](integrations/mcp-clause/) shows two agents using them.
 
 Official MCP registry name: `com.yoriai-ai/yoriai`. Glama lists it as a connector, where its tools and their quality score can be browsed and tried:
 
@@ -351,9 +354,9 @@ node vectors/check_js.mjs           # VECTORS_PASS
 
 [`DETAILS.md`](DETAILS.md) fixes what stands beside the number (`yoriai-details-v1`): coverage per judge and per question, the questions every judge answered, the missing answers filled in both ways, every pair of judges, a 95% range from drawing the questions again, a card per judge, and the rules that ran beside them. [`vectors/details-v1.json`](vectors/details-v1.json) holds 24 inputs, 8 of them errors, and 71 files of DeepEval, promptfoo and OpenTelemetry, and the same two commands run them.
 
-[`COUNCIL.md`](COUNCIL.md) fixes the council anybody can count again (`yoriai-council-v1`): the question, the bytes every judge is sent, how a vote is read, and every byte of the record. [`vectors/council-v1.json`](vectors/council-v1.json) holds 251 cases, 155 questions, 47 sets of made-up answers and 49 files that say they are records, and the same two commands run them, on two programs of which the second was first written from the page alone.
+[`COUNCIL.md`](COUNCIL.md) fixes the council anybody can count again (`yoriai-council-v1`): the question, the bytes every judge is sent, how a vote is read, and every byte of the record. [`vectors/council-v1.json`](vectors/council-v1.json) holds 253 cases, 155 questions, 47 sets of made-up answers and 51 files that say they are records, and the same two commands run them, on two programs of which the second was first written from the page alone.
 
-For the council and the clause, [`conform/`](conform/) holds a program in any language to every case through seven commands on its command line, 477 cases in all.
+For the council and the clause, [`conform/`](conform/) holds a program in any language to every case through seven commands on its command line, 483 cases in all.
 
 If you write an implementation in another language and it passes the vectors, open an issue and we will list it. Sections 9a and 9b of the spec describe the index of an issue and the comparisons with known answers.
 

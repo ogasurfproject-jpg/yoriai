@@ -15,7 +15,8 @@ on GitHub's machines: Linux on x86-64, Linux on ARM, macOS on Apple silicon and 
 PORTABLE_SAME 48 of 48 (question, model) pairs have the same text and the same bits in every logit on every machine
 
 Not measured: `gemma-4-e2b-qat-q4_0` on `macos-15`. GitHub had no free Mac for some of the jobs and cancelled them before
-they started. Every job that got a machine is in the table.
+they started. Every job that got a machine is in the table. The same four files were later asked on a Mac in [`pieces-2`](../pieces-2/), Gemma's
+answers among them (29 December 2026), and came out the same there.
 
 The hash behind the last column covers the bits of every logit of every token: for each token, one number for each entry of
 the model's vocabulary. Two runs that agree on it had the same bits in all of them.

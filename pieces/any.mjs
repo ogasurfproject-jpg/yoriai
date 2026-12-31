@@ -56,7 +56,7 @@ export async function main (argv, cmd = 'node pieces/any.mjs') {
     const p = await seen.get(key).fetched(id), ok = p.same(); if (ok) done++
     console.log(`${key}, piece ${id} (${nameOf(p.p)}): ${ok ? 'the same bits' : 'DIFFERENT'}, ${p.took}`)
   }
-  const good = done === ids.size && last; console.log(`\n${good ? (unsigned ? 'PIECES_SAME_UNSIGNED' : 'PIECES_SAME') : 'PIECES_DIFFER'} ${done} of ${ids.size}, from ${seen.size} answer${seen.size > 1 ? 's' : ''}${good && unsigned ? `, ${unsigned} of them without a signed record` : ''}`); return good ? 0 : 1
+  const good = done === ids.size && last; console.log(`\n${good ? (unsigned ? 'PIECES_SAME_UNSIGNED' : 'PIECES_SAME') : 'PIECES_DIFFER'} ${done} of ${ids.size}, from ${seen.size} answer${seen.size > 1 ? 's' : ''}${good && unsigned ? `, ${unsigned} of them without a signed record` : ''}`); return good ? (unsigned ? 3 : 0) : 1
 }
 
 if (process.argv[1] && existsSync(process.argv[1]) && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main(process.argv.slice(2)).then((c) => process.exit(c), (e) => { console.error('STOP: ' + e.message); process.exit(2) })

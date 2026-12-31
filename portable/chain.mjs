@@ -67,7 +67,7 @@ export async function block(height, get) {
     if (!h) continue;
     const hash = text(h).trim(), b = await get(`${x}/block/${hash}`).catch(() => null);
     if (!b) continue;
-    const j = JSON.parse(text(b)), one = { hash, root: j.merkle_root, time: j.timestamp };
+    const j = JSON.parse(text(b)); must(j.id === hash, 3, `a block explorer answers with another block than the one asked for at height ${height}`); const one = { hash, root: j.merkle_root, time: j.timestamp };
     must(!got || (got.hash === one.hash && got.root === one.root), 3, `the block explorers show different blocks at height ${height}`);
     got = one; seen.push(new URL(x).host);
   }

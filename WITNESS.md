@@ -25,7 +25,7 @@ Addition of 2026-12-09: the first two real records of the live service, an answe
 
 Addition of 2026-12-10: the attestors file lists a second image of YORIAI's attestor, built from commit `3d75faa` of the fork (section 13). The first entry stays, so records signed under the first image hold as before. No record or vector of this document changed.
 
-Addition of 2026-12-10: section 13 checks raw TDX evidence against Intel's root when a record carries it; sections 14 and 15, calls made by an enclave (`ENCLAVE_FETCH.md`) and a judge with attested weights (`ATTESTED_JUDGE.md`), with their checkers and vectors. Neither runs in production yet. No earlier record or vector changed.
+Addition of 2026-12-10: section 13 checks raw TDX evidence against Intel's root when a record carries it; sections 14 and 15, calls made by an enclave (`ENCLAVE_FETCH.md`) and a judge with attested weights (`ATTESTED_JUDGE.md`), with their checkers and vectors. Neither ran in production then; both have since, the first records being [`records/enclave-fetch-h980799-20261219_20261220/`](records/enclave-fetch-h980799-20261219_20261220/) (2026-12-19) and [`records/attested-judge-1/`](records/attested-judge-1/) (2026-12-24). No earlier record or vector changed.
 
 Revision of 2026-12-09: check 8 (whole body) also asks that the body the attestor extracted is not empty. Before, a record whose extracted body was empty passed it, and failed only at reply read (section 3) or service reply read (section 12), as the record of section 13's earlier image did; no verdict changes. Two vectors were added for it. The checks of every earlier vector are the same, and the earlier checkers fail the two new ones only. The measurement service checks this from version 0.24.1.
 

@@ -27,8 +27,8 @@
  <h2 id="h1s"><span class="n">1</span>{{s1_h}}</h2>
  <p>{{s1_p}}</p>
  <div class="two">
-  <div class="field"><label for="fc">{{f_clause}}</label><input type="file" id="fc" accept=".json,application/json"></div>
-  <div class="field"><label for="fs">{{f_statements}}</label><input type="file" id="fs" accept=".json,application/json"></div>
+  <div class="field"><label for="fc">{{f_clause}}</label><input type="file" id="fc" accept=".json,application/json" aria-describedby="lint-fc"><div class="lint" id="lint-fc" hidden></div></div>
+  <div class="field"><label for="fs">{{f_statements}}</label><input type="file" id="fs" accept=".json,application/json" aria-describedby="lint-fs"><div class="lint" id="lint-fs" hidden></div></div>
  </div>
  <div class="field"><label for="fq">{{f_question}}</label><input type="file" id="fq" accept=".json,application/json"></div>
  <p class="say" id="say1" role="status" aria-live="polite"></p>

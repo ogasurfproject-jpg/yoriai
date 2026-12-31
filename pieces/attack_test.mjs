@@ -52,8 +52,8 @@ try {
   const mark = async (id, same, k) => M.write({ id, same, lot: lot(k), result: await (await honest.fetched(id)).on(lot(k)) })
 
   // 1. an answer that no signed record speaks of is not PIECES_SAME
-  let y = await R(String(plan.leaves)); hold(y.code === 0 && y.last.startsWith(`PIECES_SAME_UNSIGNED ${plan.leaves} of ${plan.leaves}`), `remote.mjs on an unsigned record: ${y.last}`)
-  y = await A(String(plan.leaves)); hold(y.code === 0 && y.last.startsWith(`PIECES_SAME_UNSIGNED ${plan.leaves} of ${plan.leaves}`), `any.mjs on an unsigned list: ${y.last}`)
+  let y = await R(String(plan.leaves)); hold(y.code === 3 && y.last.startsWith(`PIECES_SAME_UNSIGNED ${plan.leaves} of ${plan.leaves}`), `remote.mjs on an unsigned record: ${y.last}`)
+  y = await A(String(plan.leaves)); hold(y.code === 3 && y.last.startsWith(`PIECES_SAME_UNSIGNED ${plan.leaves} of ${plan.leaves}`), `any.mjs on an unsigned list: ${y.last}`)
   // 2. a number that is not the recorded one is untrue, not a server that does not answer
   lie = { bit: true }; y = await A('2'); hold(y.code === 'STOP' && y.name === 'Untrue', `a changed bit: ${y.name} ${y.last}`); lie = {}
   // 3. marks: an honest one shows; one that says the piece does not come out when it does, one copied, one that needs no work, a list made again do not
@@ -71,7 +71,7 @@ try {
   // 4. chain.mjs: what does not check breaks the link it belongs to; and the list of pieces has to name the records the votes were read from
   const c = C.chain(), enc = (s) => new TextEncoder().encode(s), [, node] = C.proofRead(c, new Uint8Array(readFileSync(new URL('../records/chain-1/proof.ots', import.meta.url))))
   const real = log.otsWalk(node).filter(([k]) => k === 'bitcoin').sort((u, v) => u[1] - v[1])[0], after = c.answer.receipt.body.after_block
-  const get = async (u) => { const s = new URL(u), w = s.pathname; if (/block-height\/(\d+)$/.test(w)) { const h = +w.split('/').pop(); return enc(h === real[1] ? 'r'.repeat(64) : h === after.height ? after.hash : 'z'.repeat(64)) } if (/\/block\//.test(w)) return enc(JSON.stringify({ merkle_root: w.endsWith('r'.repeat(64)) ? log.hex(real[2].slice().reverse()) : 'x', timestamp: 1767000000 })); if (s.host === 'pieces.yoriai-ai.com') return enc(JSON.stringify({ lines: c.others.map((o) => o.line + '\n') })); return null }
+  const get = async (u) => { const s = new URL(u), w = s.pathname; if (/block-height\/(\d+)$/.test(w)) { const h = +w.split('/').pop(); return enc(h === real[1] ? 'r'.repeat(64) : h === after.height ? after.hash : 'z'.repeat(64)) } if (/\/block\//.test(w)) return enc(JSON.stringify({ id: w.split('/').pop(), merkle_root: w.endsWith('r'.repeat(64)) ? log.hex(real[2].slice().reverse()) : 'x', timestamp: 1767000000 })); if (s.host === 'pieces.yoriai-ai.com') return enc(JSON.stringify({ lines: c.others.map((o) => o.line + '\n') })); return null }
   const Untrue = remote.Untrue ?? Error, chainSays = async (w) => { const said = []; await C.main(['1', '--dir', join(tmp, 'chain')], 'x', (l) => said.push(l), get, w); return said.filter((l) => l.trim()).at(-1).trim() }
   hold(/^CHAIN_WHOLE/.test(await chainSays(async () => 0)), 'every link holds')
   y = await chainSays(async (v) => { if (v.includes('--any')) throw new Untrue('the numbers that came are not the recorded ones'); return 0 }); hold(/^CHAIN_BROKEN at link 6/.test(y), `a number that is not the recorded one at link 6: ${y}`)

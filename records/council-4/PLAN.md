@@ -29,7 +29,7 @@ Two other agents, which had not seen the data, answered the sixty from the text 
 were worded more clearly, without a change of an answer; two fresh agents read the new files from the start and agreed again on all sixty. Another agent compared the two files fact by fact and found no fact in one language only that
 bears on an answer. Of 238 simple tricks on the Japanese file and 242 on the English one (the length of a text, a single word in it, the place in the file, always the first option) none guesses more than 36 of the 60.
 
-All these agents are models of one maker. Nobody who works on a building site has read the sixty items yet.
+All these agents are models of one maker. Nobody who works on a building site had read the sixty items when this was written.
 
 The right answers are sealed until the runs are done. Whoever chose the judges and starts the runs has not opened them:
 
@@ -37,6 +37,16 @@ The right answers are sealed until the runs are done. Whoever chose the judges a
 694d57f605afef1e3a778386a0205c73f77967c95b38cc49e47b5214513d88ac  sealed.json
 7afb46d7f4d1a4ff29a359f3ff12e00158b47418bc103e8659548a253f89f5bd  check.py
 ```
+
+## Added on 2026-12-31, before the seal was opened
+
+One person who has worked on building sites in Japan, beginning as a carpenter in 1994, has now read the sixty Japanese items and answered each with kept, broken, or that the text does not say enough. That was after the small judges had answered in both languages and before the larger ones had finished in either. This person had seen neither the right answers nor how any judge voted on any item. The file of those answers, which names every item, the answer and the time, has the SHA-256
+
+```
+86418b165b790bfe0508603732bf4d61b2a8a67787459221ce3f27f6425a4eca
+```
+
+It is compared with the councils and with the right answers when the seal is opened. It was not part of the plan above, so what comes of it is told apart from it; and one person is one person, not the people who work on sites.
 
 ## The runs
 

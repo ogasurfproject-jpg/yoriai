@@ -24,7 +24,7 @@ jobs:
             git diff "origin/$GITHUB_BASE_REF" -- CHANGELOG.md | grep '^+[^+]' | sed 's/^+/> /' | grep . || echo "nothing"
           } > item.txt
       - id: council
-        uses: ogasurfproject-jpg/yoriai/council@v0.16.27
+        uses: ogasurfproject-jpg/yoriai/council@v0.16.28
         with:
           question: Was the rule kept?
           options: |

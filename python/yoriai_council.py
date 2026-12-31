@@ -148,7 +148,7 @@ def record_of(q, judges, answers):
                 a, request = answers.get((j, i["id"], turn)), sha(request_of(q, i, turn))
                 need(a, "no answer of %s to %s, options %s" % (j, i["id"], name))
                 need(a["request_sha256"] == request, "%s %s: this answers another request" % (j, i["id"]))
-                need(words(a["content"], a["finish_reason"]) and whole(a["prompt_tokens"]) and isinstance(a["tokens"], list) and all(map(whole, a["tokens"]))
+                need(words(a["content"], a["finish_reason"]) and whole(a["prompt_tokens"]) and isinstance(a["tokens"], list) and len(a["tokens"]) <= 512 and all(map(whole, a["tokens"]))
                      and hexs(a["prompt_tokens_sha256"], a["logits_sha256"]), "%s %s: not an answer" % (j, i["id"]))
                 out.append(dict([("judge", j), ("item", i["id"]), ("options", name), ("request_sha256", request)]
                                 + [(k, a[k]) for k in ("content", "finish_reason", "prompt_tokens", "prompt_tokens_sha256", "tokens", "logits_sha256")]))
@@ -245,7 +245,8 @@ def main(argv):
     except Refused as e:
         print("COUNCIL_DIFFERS %s" % e)
         return 1
-    print("\n".join(shown(x) for x in (r["question"]["title"], r["question"]["question"]) if x) + "\n")
+    title = r["question"]["title"]
+    print("\n".join(([shown(title), "(a title for people; the judges were not shown it)"] if title else []) + [shown(r["question"]["question"])]) + "\n")
     wide = max(11, *map(len, r["question"]["options"]))
     for d in r["decisions"]:
         print("  %s  %s  %s" % (d["item"], (d["decision"] or "no decision").ljust(wide), ", ".join(["%d %s" % (n, k) for k, n in d["count"].items() if n]

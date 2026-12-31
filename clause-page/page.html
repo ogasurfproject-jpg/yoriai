@@ -32,12 +32,13 @@
   <div><label for="side2">{{f_side2}}</label><input type="text" id="side2" autocomplete="off" placeholder="The seller"></div>
  </div>
  <p class="quiet">{{f_side_hint}}</p>
- <label for="agreed">{{f_agreed}}</label><p class="quiet">{{f_agreed_hint}}</p><textarea id="agreed"></textarea>
+ <label for="agreed">{{f_agreed}}</label><p class="quiet">{{f_agreed_hint}}</p><textarea id="agreed" aria-describedby="lint-agreed"></textarea><div class="lint" id="lint-agreed"></div>
  <label for="question">{{f_question}}</label><p class="quiet">{{f_question_hint}}</p><input type="text" id="question" autocomplete="off">
  <label for="purpose">{{f_purpose}} <span class="opt">{{optional}}</span></label><p class="quiet">{{f_purpose_hint}}</p><textarea id="purpose"></textarea>
  <fieldset id="options"><legend>{{opts_legend}}</legend><p class="quiet">{{opts_hint}}</p><div class="opts" id="optrows"></div><p><button type="button" class="link" id="addopt">{{opt_add}}</button></p></fieldset>
  <label for="undecided">{{f_undecided}}</label><p class="quiet">{{f_undecided_hint}}</p><textarea id="undecided"></textarea>
  <fieldset><legend>{{judges_legend}}</legend><div class="radio"><label><input type="radio" name="judges" value="small" checked> {{judges_small}}</label><label><input type="radio" name="judges" value="larger"> {{judges_large}}</label></div></fieldset>
+ <div class="lint" id="lint1"></div>
  <p class="say" id="say1" role="status" aria-live="polite"></p>
  <div id="made1" hidden>
   <p><b>{{fp}}</b></p><p class="print" id="fp1"></p>
@@ -65,16 +66,19 @@
  <p>{{s3_p}}</p>
  <p id="using3">{{s3_none}}</p>
  <div id="form3" hidden>
-  <label for="both">{{f_both}} <span class="opt">{{optional}}</span></label><p class="quiet">{{f_both_hint}}</p><textarea id="both"></textarea>
+  <label for="both">{{f_both}} <span class="opt">{{optional}}</span></label><p class="quiet">{{f_both_hint}}</p><textarea id="both" aria-describedby="lint-both"></textarea><div class="lint" id="lint-both"></div>
   <div id="says3"></div>
+  <div class="lint" id="lint3"></div>
   <p class="say" id="say3" role="status" aria-live="polite"></p>
   <div id="made3" hidden>
    <div class="row"><button type="button" class="main" id="save3s">{{save_statements}}</button><button type="button" id="save3q">{{save_question}}</button></div>
+   <div id="next3">
    <h3>{{run_h}}</h3><p>{{run_p}}</p><pre id="cmd3"></pre>
    <h3>{{ask_h}}</h3><p>{{ask_p}}</p><p><a href="{{ask_href}}">{{ask_link}}</a></p>
    <h3>{{issue_h}}</h3><p>{{issue_p}}</p>
    <div id="issue3"></div>
    <p><a href="https://github.com/ogasurfproject-jpg/yoriai/issues/new?template=council.yml" rel="noopener noreferrer">{{issue_link}}</a></p>
+   </div>
   </div>
  </div>
 </section>

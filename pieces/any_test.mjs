@@ -48,9 +48,9 @@ try {
   // started again, it does only what is not there
   writeFileSync(have, got.filter((n) => !n.includes('/gemma4.F02.numbers')).map((n) => `${n.split('/')[1]} ${statSync(join(shelf, n)).size}\n`).join('')); const [code, o] = await maker('gemma4', '2/2'); hold(code === 0 && /1 answers, 1 to do/.test(o), `started again: ${o}`)
   const said = [], read = async (...a) => { said.length = 0; console.log = (x) => said.push(String(x)); try { return await main([...a, '--at', `${at}/shelf/`, '--list', list, '--dir', join(tmp, 'keep')], 'x') } finally { console.log = say } }
-  sent = 0; hold(await read(String(all)) === 0 && said.at(-1) === `\nPIECES_SAME_UNSIGNED ${all} of ${all}, from 6 answers, 6 of them without a signed record`, `every piece of every answer: ${said.at(-1)}`)
-  hold(await read('4', '--of', 'gemma/f02') === 0 && /^\nPIECES_SAME_UNSIGNED 4 of 4, from 1 answer, 1 of them without a signed record$/.test(said.at(-1)) && said.filter((l) => l.startsWith('gemma4 F02, piece')).length === 4, 'pieces of one answer')
-  hold(await read('4', '--of', 'gemma/f02', '--ends', '1') === 0 && said.filter((l) => /the last numbers have the signed fingerprint/.test(l)).length === 1 && await read('2', '--ends', '0') === 0 && !said.some((l) => /last numbers/.test(l)), 'the last numbers of an answer')
+  sent = 0; hold(await read(String(all)) === 3 && said.at(-1) === `\nPIECES_SAME_UNSIGNED ${all} of ${all}, from 6 answers, 6 of them without a signed record`, `every piece of every answer: ${said.at(-1)}`)
+  hold(await read('4', '--of', 'gemma/f02') === 3 && /^\nPIECES_SAME_UNSIGNED 4 of 4, from 1 answer, 1 of them without a signed record$/.test(said.at(-1)) && said.filter((l) => l.startsWith('gemma4 F02, piece')).length === 4, 'pieces of one answer')
+  hold(await read('4', '--of', 'gemma/f02', '--ends', '1') === 3 && said.filter((l) => /the last numbers have the signed fingerprint/.test(l)).length === 1 && await read('2', '--ends', '0') === 3 && !said.some((l) => /last numbers/.test(l)), 'the last numbers of an answer')
   hold(await read('4', '--of', 'nobody').then(() => false, (e) => /no answer/.test(e.message)), 'an answer that is not there')
   // a server that turns one bit of the numbers, of the list, of the fingerprints, of the model's file
   lie = /numbers/; const slow = globalThis.setTimeout; globalThis.setTimeout = (f, ms, ...a) => slow(f, Math.min(ms, 1), ...a)

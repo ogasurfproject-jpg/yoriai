@@ -29,7 +29,7 @@ PYTHON = (sorted("python/" + os.path.basename(p) for p in glob.glob(os.path.join
                    for p in glob.glob(os.path.join(ROOT, "records", "witnessed-council-20261204", "**", "*"), recursive=True)
                    if os.path.isfile(p)))
 NPM = ["CLAUSE.md", "js/measure.js", "js/log.js", "js/witness.js", "js/enclave.js", "js/select.js", "js/convert.js", "js/details.js", "js/yoriai_tdx.js", "js/yoriai_snp.js", "js/x509ct.js", "js/enclave_fetch.js", "js/enclave_answer.js", "js/attested_judge.js", "js/package.json",
-       "portable/judge.mjs", "portable/council.mjs", "portable/clause.mjs", "portable/council_example.json", "portable/models.json", "portable/larger.json", "portable/weights.mjs", "portable/repeat.mjs", "portable/signed_answers.json", "portable/vouchers.mjs", "portable/two_vouchers.json", "portable/chain.mjs",
+       "portable/judge.mjs", "portable/council.mjs", "portable/clause.mjs", "portable/clause_lint.mjs", "portable/council_example.json", "portable/models.json", "portable/larger.json", "portable/weights.mjs", "portable/repeat.mjs", "portable/signed_answers.json", "portable/vouchers.mjs", "portable/two_vouchers.json", "portable/chain.mjs",
        "pieces/pieces.mjs", "pieces/marks.mjs", "pieces/remote.mjs", "pieces/any.mjs", "pieces/shelf.mjs", "pieces/modules/yoriai-piece.mjs", "pieces/modules/yoriai-piece.wasm",
        "records/pieces-1/answer.json", "records/pieces-1/plan.json", "records/pieces-1/leaves.bin", "records/pieces-2/council.json",
        "records/chain-1/chain.json", "records/chain-1/request.json", "records/chain-1/answer.json", "records/chain-1/proof.ots",

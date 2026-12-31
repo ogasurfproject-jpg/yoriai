@@ -7,10 +7,11 @@ It is served at https://clause.yoriai-ai.com (English) and https://clause.yoriai
     node clause-page/build.mjs OUT          the folder to serve: index.html (English) and ja.html (Japanese)
     node clause-page/test.mjs [CHROME]      the page in a headless Chrome; ends with CLAUSE_PAGE_OK
     node clause-page/ask-test.mjs [CHROME]  the page that asks the judges, with stand-ins for the judges; ends with ASK_PAGE_OK
+    node clause-page/lint-test.mjs [CHROME] [--normal FILE]  the watch of portable/clause_lint.mjs pressed on both pages with playwright-core; ends with LINT_PAGE_OK
 
 ## The same code as the command line
 
-The page works with portable/clause.mjs, portable/council.mjs, portable/council_issue.mjs and js/measure.js, copied byte for byte; build.mjs checks the copies. Those modules import node:crypto, node:fs, node:os, node:path, node:url and a few parts that only serve to run the judges. An import map sends these names to the files in shim/:
+The page works with portable/clause.mjs, portable/clause_lint.mjs, portable/council.mjs, portable/council_issue.mjs and js/measure.js, copied byte for byte; build.mjs checks the copies. Those modules import node:crypto, node:fs, node:os, node:path, node:url and a few parts that only serve to run the judges. An import map sends these names to the files in shim/:
 
 - crypto.mjs: SHA-256 worked out in the page, as createHash does it.
 - fs.mjs: files kept in the page's memory. The page puts the files it was given there, and the modules read them as from a disk.
@@ -19,6 +20,12 @@ The page works with portable/clause.mjs, portable/council.mjs, portable/council_
 - globals.js: Buffer for UTF-8 text, and a process with no arguments.
 
 So the page's write, read, question and check are the command's own `clause read`, `clause question` and `clause --check --draw 0`. The test runs vectors/check_clause_js.mjs, also byte for byte, on all of vectors/clause-v1.json inside the page's modules, and compares every file the page saves with the command's file.
+
+## What the watch says
+
+portable/clause_lint.mjs reads the clause and the statements as they are typed (on the page that asks: as they were opened) and says, under the field and naming the line, what a judge could read as something other than one side's claim: in what both sides say, a line that begins like a part of the case or of the question; there and in what one side says, the mark of an item such as [Q01], words to the judges, a finished answer; and statements that do not fit in a judge's context, or come near it. It says it in the page's language first and then in the other. While one of these stops, the buttons that make the question (Save statements.json, Save question.json) and that ask the judges (Ask the judges, Ask only this judge) are off, and the ways to ask are not shown. A warning (one side's line looks like a heading, or says that the other side agreed; what both sides say is read as settled) is said and holds nothing back. The watch changes no byte of any file: what the page saves is still the command's own file.
+
+lint-test.mjs presses the two pages in Chrome at 1440 by 900 and at 360 pixels wide, in English and in Japanese: three holes, each fixed again, going back and on, the page closed and opened again, copy, save, the question file and the verdict with the stand-in judges of ask-test.mjs, and ordinary statements that must show nothing (--normal names a module that exports them as NORMAL). It needs playwright-core and a Chrome of its own; it downloads no browser.
 
 ## Nothing is sent
 

@@ -74,6 +74,7 @@ jobs:
           node council/action_test.mjs
           node portable/clause_test.mjs
           node portable/clause_attack_test.mjs
+          node portable/clause_lint_test.mjs
           node integrations/erc-8183/test/check_test.mjs
           node vectors/check_clause_js.mjs
           node clause-page/build.mjs "$RUNNER_TEMP/clause-page"

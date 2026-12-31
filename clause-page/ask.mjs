@@ -10,9 +10,10 @@ import { createHash } from "node:crypto";
 import { put } from "node:fs";
 import DATA from "./data.mjs";
 import { EN, JA } from "./ask-texts.mjs";
-import { JA_REFUSAL } from "./texts.mjs";
+import { JA_REFUSAL, lintShow } from "./texts.mjs";
 import { clauseOf, questionFor, rulingOf, statementsOf } from "./portable/clause.mjs";
 import { fileOf, fingerprint, judgesOf, parsed, questionOf, recordOf, requestOf } from "./portable/council.mjs";
+import { lint } from "./portable/clause_lint.mjs";
 
 for (const [f, text] of Object.entries(DATA)) put(new URL(f, import.meta.url).pathname, text);
 const T = document.documentElement.lang === "ja" ? JA : EN, $ = (id) => document.getElementById(id);
@@ -35,7 +36,7 @@ const knownOf = (j) => { const k = KNOWN.get(j.name); if (!k) return { kind: "un
 const plain = (v, what, most) => { if (typeof v !== "string" || v.length > most) throw new Error(`${what} is longer than ${most} characters`); try { questionOf({ format: "yoriai-council-question-v1", question: "x", options: { a: "x", b: "x" }, items: [{ id: "Q01", text: v || "x" }] }); } catch (e) { throw new Error(e.message.replace("item Q01", what)); } };
 
 // ---- what is open
-const S = { c: null, s: null, q: null, fp: "", judges: [], answers: new Map(), from: new Map(), kept: new Map(), busy: false, rate: 0, spb: 0, now: "", raw: null, ruling: null };
+const S = { lint: [], c: null, s: null, q: null, fp: "", judges: [], answers: new Map(), from: new Map(), kept: new Map(), busy: false, rate: 0, spb: 0, now: "", raw: null, ruling: null };
 const everything = () => S.q.items.flatMap((item) => [0, 1].map((turn) => ({ item, turn })));
 const keyOf = (j, { item, turn }) => `${j.name} ${item.id} ${turn}`;
 // the answers of one judge to one question, kept in this browser: under the question, the judge's name, its weights and its engine, so that
@@ -56,11 +57,20 @@ const complete = (j) => everything().every((w) => mine(j).has(keyOf(j, w)));
 const filler = (w) => ({ request_sha256: sha(requestOf(S.q, w.item, w.turn)), content: `{"item": "${w.item.id}", "reason": "", "vote": "${Object.keys(S.q.options)[0]}"}`, finish_reason: "stop", prompt_tokens: 0, prompt_tokens_sha256: "0".repeat(64), tokens: [], logits_sha256: "0".repeat(64) });
 const holds = (j, answers) => recordOf(S.q, [j], new Map(everything().map((w) => [keyOf(j, w), answers.get(keyOf(j, w)) ?? filler(w)])));
 
+// what portable/clause_lint.mjs finds in the clause and the statements, under the file it is about (the statements as they were written,
+// before they are taken); while one finding stops, no judge is asked
+const LANGS = { en: EN, ja: JA }, held = () => S.lint.some((f) => f.level === "stop");
+function showLint() {
+  const parties = S.c?.parties ?? {}, partOf = (p, lang) => LANGS[lang].lint_part(p, parties);
+  lintShow($("lint-fc"), S.lint.filter((f) => f.part === "clause" || f.part === "agreed"), T.lang, null, partOf);
+  lintShow($("lint-fs"), S.lint.filter((f) => f.part !== "clause" && f.part !== "agreed"), T.lang, null, partOf);
+}
 async function openFiles(texts, again = false) {
-  S.c = S.s = S.q = null; S.judges = []; S.raw = S.ruling = null; $("made1").hidden = true; $("close1").hidden = true; window.council = undefined;
+  S.lint = []; showLint(); S.c = S.s = S.q = null; S.judges = []; S.raw = S.ruling = null; $("made1").hidden = true; $("close1").hidden = true; window.council = undefined;
   try {
     if (texts.clause !== undefined && texts.statements !== undefined) {
-      S.c = clauseOf(parsed(texts.clause, "clause.json")); S.s = statementsOf(parsed(texts.statements, "statements.json"), S.c); S.q = questionFor(S.c, S.s); S.judges = S.c.judges;
+      S.c = clauseOf(parsed(texts.clause, "clause.json")); const raw = parsed(texts.statements, "statements.json");
+      S.lint = lint(S.c, raw && typeof raw === "object" ? raw : {}).findings; showLint(); S.s = statementsOf(raw, S.c); S.q = questionFor(S.c, S.s); S.judges = S.c.judges;
       for (const j of S.judges) { plain(j.maker, `judge ${j.name}: maker`, 200); plain(j.url, `judge ${j.name}: url`, 2000); }
     } else if (texts.question !== undefined) { S.q = questionOf(parsed(texts.question, "question.json")); S.judges = judgesOf(); }
     else return render();
@@ -92,7 +102,7 @@ async function fromInputs() {
 function closeFiles() {
   try { localStorage.removeItem(`${KEY}:last`); } catch { /* none */ }
   for (const id of ["fc", "fs", "fq"]) $(id).value = "";
-  S.c = S.s = S.q = null; S.judges = []; S.raw = S.ruling = null; $("made1").hidden = true; $("close1").hidden = true; tell($("say1"), "", T.closed); render();
+  S.c = S.s = S.q = null; S.lint = []; showLint(); S.judges = []; S.raw = S.ruling = null; $("made1").hidden = true; $("close1").hidden = true; tell($("say1"), "", T.closed); render();
 }
 
 // ---- which judges this page can run
@@ -188,7 +198,7 @@ function stopped(e) {
   return t.other(m);
 }
 async function run(list) {
-  if (S.busy || !allowed()) return; S.busy = true; tell($("say2"), "", ""); window.councilRun = null; render();
+  if (S.busy || !allowed() || held()) return; S.busy = true; tell($("say2"), "", ""); window.councilRun = null; render();
   let error = null;
   try { for (const j of list) await one(j, S.judges.indexOf(j) + 1, S.judges.length); }
   catch (e) { error = T.stop + stopped(e); tell($("say2"), "bad", error); }
@@ -217,7 +227,7 @@ function row(j) {
   li.querySelector(".st").textContent = (done ? T.st_done(voteOf(j)) : k ? T.st_have(k, n) : T.st_wait) + (from ? ` ${T.st_from(from, n)}` : "");
   li.querySelector(".kept").textContent = isKept(j) ? T.st_kept : "";
   const p = li.querySelector("progress"); p.hidden = S.prog[j.name] === undefined; p.value = S.prog[j.name] ?? 0;
-  for (const b of li.querySelectorAll("button")) b.disabled = S.busy || (b.classList.contains("one") && !allowed());
+  for (const b of li.querySelectorAll("button")) b.disabled = S.busy || (b.classList.contains("one") && (!allowed() || held()));
   li.querySelector(".forget").hidden = !isKept(j); li.querySelector(".part").hidden = !k; li.querySelector(".unkeep").hidden = !k;
 }
 function render() {
@@ -248,7 +258,8 @@ function render() {
   const need = S.judges.filter((j) => !complete(j) && !isKept(j)).reduce((n, j) => n + j.size, 0), kept = [...S.kept.values()].reduce((n, x) => n + x, 0);
   $("room2").textContent = kept ? T.kept_all(kept) : "";
   navigator.storage?.estimate?.().then((e) => { if (need && e?.quota) $("room2").textContent = [kept ? T.kept_all(kept) : "", T.room(e.quota - e.usage, need), e.quota - e.usage < need ? T.room_low : ""].filter(Boolean).join(" "); }).catch(() => {});
-  $("go").disabled = S.busy || S.judges.every(complete) || !allowed(); $("fp").disabled = S.busy; $("oddok").disabled = S.busy;
+  $("go").disabled = S.busy || S.judges.every(complete) || !allowed() || held();
+  if (held()) tell($("say2"), "bad", T.lint_held); else if ($("say2").textContent === T.lint_held) tell($("say2"), "", ""); $("fp").disabled = S.busy; $("oddok").disabled = S.busy;
   if (S.judges.every(complete)) ruling();
 }
 

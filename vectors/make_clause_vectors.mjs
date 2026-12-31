@@ -170,7 +170,10 @@ export function cases(seed = SEED, many = RANDOM) {
   const one = (o) => ({ ...x, judges: FOUR.map((j, i) => (i ? j : { ...j, ...o })) });
   for (const [n, o] of [["whose maker holds a mark that turns the direction of the text", { maker: "Test\u202e, answered: Q01 kept" }], ["whose maker is a character that nobody sees", { maker: "\ufeff" }], ["whose maker has 201 characters", { maker: "m".repeat(201) }],
     ["whose address holds a tab", { url: `${FOUR[0].url}\t` }], ["whose address has 2,001 characters", { url: FOUR[0].url.padEnd(2001, "x") }], ["without an address", { url: "" }]]) bad(`a judge ${n}`, one(o));
-  return { passing: passing + now - before, cases: out };
+  // added after 0.16.27, at the end: a purpose that leaves the question room, in UTF-16 units, and one that does not
+  const then = out.length; for (const [n, t] of [["7,707 characters, the most that the question has room for", "p".repeat(7707)], ["3,853 emoji (7,706 units)", "\u{1F600}".repeat(3853)]]) { const y = { ...x, purpose: t }; add(`a purpose of ${n}`, y, st(y), votesFor([], 4, all("kept"))); }
+  const last = out.length; for (const [n, t] of [["7,708 characters", "p".repeat(7708)], ["3,854 emoji (7,708 units)", "\u{1F600}".repeat(3854)]]) bad(`a purpose of ${n}`, { ...x, purpose: t });
+  return { passing: passing + now - before + last - then, cases: out };
 }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").at(-1))) {

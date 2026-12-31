@@ -35,7 +35,7 @@ async function overTheNet (model, out, r, c) {
   try {
     const said = []; console.log = (x) => said.push(x)
     const args = ['--at', at, '--record', out]
-    hold(await remote(['--numbers', ...args]) === 0, 'the numbers over the net'); hold(await remote([String(r.pieces), '--end', '--tell', ...args]) === 0, 'the pieces over the net')
+    hold(await remote(['--numbers', ...args]) === 0, 'the numbers over the net'); hold(await remote([String(r.pieces), '--end', '--tell', ...args]) === 3, 'the pieces over the net, of a record that nobody signed')
     list = told.flatMap((x) => x[1].marks); const m = list.map((l) => read(l, r.pieces)), chain = async () => { let h = await start(c.list); for (const l of list) h = await link(h, l); head = h }, marks = ['--marks', ...args]
     hold(m.length === r.pieces && m.every((x) => x?.same) && new Set(m.map((x) => x.id)).size === r.pieces && new Set(m.map((x) => x.lot)).size === r.pieces && told.every((x) => x[0] === at && x[1].marks.length <= 16), 'what the map heard')
     const line = (x) => said.some((l) => l.startsWith(`\n${at}/#${x.id} ${x.same ? 'same' : 'different'}, mark 1 ${x.result.slice(0, 16)}, `)); hold(line(m.at(-1)) && !line(m[0]), 'the line for the record')

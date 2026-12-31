@@ -22,6 +22,10 @@ const CHROME = argv[0] ?? ["/Applications/Google Chrome.app/Contents/MacOS/Googl
 if (!CHROME) { console.error("STOP: no Chrome; name it: node clause-page/test.mjs CHROME"); process.exit(2); }
 const sha = (b) => createHash("sha256").update(b).digest("hex"), fails = [];
 const ok = (cond, what) => { console.log(`${cond ? "ok  " : "FAIL"} ${what}`); if (!cond) fails.push(what); };
+// every refusal of portable/clause.mjs that names a length has its Japanese, the one that says why too
+{ const { JA_REFUSAL } = await import("./texts.mjs"), ja = (m) => { for (const [re, f] of JA_REFUSAL) { const x = re.exec(m); if (x) return f(x); } return null; };
+  ok(ja("agreed is longer than 8000 characters") === "「何を約束したか」が長すぎます(8000 字まで)。", "a length refusal in Japanese");
+  ok(ja("purpose is longer than 7707 characters: the question adds 293 characters of its own to it") === "「どう判断するか」が長すぎます(7707 字まで。問いを組む時に 293 字が足されます)。", "the purpose refusal, with its why, in Japanese"); }
 const work = mkdtempSync(join(tmpdir(), "yoriai-clause-page-")), out = join(work, "site"), files = join(work, "files"), got = join(work, "downloads");
 for (const d of [files, got]) mkdirSync(d);
 execFileSync(process.execPath, [join(HERE, "build.mjs"), out, "--vectors"], { stdio: "inherit" });

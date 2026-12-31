@@ -94,7 +94,7 @@ export function recordOf(q, judges, answers) {
     for (const i of q.items) {
       const two = TURNS.map((_, turn) => {
         const a = answers.get(`${j.name} ${i.id} ${turn}`), request = sha(requestOf(q, i, turn)); need(a, `no answer of ${j.name} to ${i.id}, options ${TURNS[turn]}`); need(a.request_sha256 === request, `${j.name} ${i.id}: this answers another request`);
-        need(words(a.content, a.finish_reason) && whole(a.prompt_tokens) && Array.isArray(a.tokens) && a.tokens.every(whole) && hex(a.prompt_tokens_sha256, a.logits_sha256) && voteIn(a, i.id, q.options) !== undefined, `${j.name} ${i.id}, options ${TURNS[turn]}: no judge can have answered this`);
+        need(words(a.content, a.finish_reason) && whole(a.prompt_tokens) && Array.isArray(a.tokens) && a.tokens.length <= 512 && a.tokens.every(whole) && hex(a.prompt_tokens_sha256, a.logits_sha256) && voteIn(a, i.id, q.options) !== undefined, `${j.name} ${i.id}, options ${TURNS[turn]}: no judge can have answered this`);
         list.push({ judge: j.name, item: i.id, options: TURNS[turn], request_sha256: request, content: a.content, finish_reason: a.finish_reason, prompt_tokens: a.prompt_tokens, prompt_tokens_sha256: a.prompt_tokens_sha256, tokens: a.tokens, logits_sha256: a.logits_sha256 });
         return voteIn(a, i.id, q.options);
       });
@@ -185,7 +185,7 @@ export function sharesOf(q, most = 16, size = 0) {
 // CLAUSE and a fingerprint; what would move the cursor, change colours or turn the direction of writing is shown as a question mark.
 export const shown = (t) => String(t).replace(/[\x00-\x09\x0b-\x1f\x7f-\x9f\u200e\u200f\u2028-\u202e\u2066-\u2069]/g, '?').replace(/\n/g, '\n      ');
 export function told(r) {
-  const o = [...(r.question.title ? [shown(r.question.title)] : []), `${shown(r.question.question)}\n`], wide = Math.max(11, ...Object.keys(r.question.options).map((k) => k.length));
+  const o = [...(r.question.title ? [`${shown(r.question.title)}\n(a title for people; the judges were not shown it)`] : []), `${shown(r.question.question)}\n`], wide = Math.max(11, ...Object.keys(r.question.options).map((k) => k.length));
   for (const d of r.decisions) o.push(`  ${d.item.padEnd(5)}${(d.decision ?? 'no decision').padEnd(wide + 3)}${Object.entries(d.count).filter(([, n]) => n).map(([k, n]) => `${n} ${k}`).join(', ')}${d.no_vote ? `${d.no_vote < r.judges.length ? ', ' : ''}${d.no_vote} without a vote (the answer turned with the order of the options)` : ''}`);
   o.push('', `${r.judges.length} judges, ${r.decisions.length} items: ${r.decisions.filter((d) => d.decision).length} decided, ${r.decisions.filter((d) => !d.decision).length} not decided`);
   if (r.judges.length > 1 && r.decisions.length >= 10) { const m = measure({ options: Object.keys(r.question.options), votes: r.votes }); if (!m.error) o.push(`On these items the ${r.judges.length} judges held ${m.effective_voters} independent votes (yoriai-measure-v2).`); }

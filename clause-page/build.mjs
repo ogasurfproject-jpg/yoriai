@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Puts together the folder that is served as the clause page: node clause-page/build.mjs OUT [--vectors]
-// portable/clause.mjs, portable/council.mjs, portable/council_issue.mjs and js/measure.js are copied byte for byte, and so are the judge
+// portable/clause.mjs, portable/clause_lint.mjs, portable/council.mjs, portable/council_issue.mjs and js/measure.js are copied byte for byte, and so are the judge
 // lists they read. They import node:crypto, node:fs and others, which a browser has not: an import map sends those names to the small
 // files in clause-page/shim, which do the same for files kept in the page's memory and never touch a network. With --vectors the folder
 // also holds vectors.html, which runs vectors/check_clause_js.mjs (byte for byte as well) on all of vectors/clause-v1.json in the browser.
@@ -17,7 +17,7 @@ const sha = (b) => createHash("sha256").update(b).digest("hex");
 for (const d of ["", "portable", "js", "shim", ...(vectors ? ["vectors"] : [])]) mkdirSync(join(out, d), { recursive: true });
 
 // the same bytes as in the repository; checked again after copying
-const SAME = ["portable/clause.mjs", "portable/council.mjs", "portable/council_issue.mjs", "js/measure.js", ...(vectors ? ["vectors/check_clause_js.mjs"] : [])];
+const SAME = ["portable/clause.mjs", "portable/clause_lint.mjs", "portable/council.mjs", "portable/council_issue.mjs", "js/measure.js", ...(vectors ? ["vectors/check_clause_js.mjs"] : [])];
 for (const f of SAME) copyFileSync(join(ROOT, f), join(out, f));
 for (const f of ["globals.js", "crypto.mjs", "fs.mjs", "os.mjs", "path.mjs", "url.mjs", "none.mjs"]) copyFileSync(join(HERE, "shim", f), join(out, "shim", f));
 for (const f of ["app.mjs", "texts.mjs", "page.css"]) copyFileSync(join(HERE, f), join(out, f));

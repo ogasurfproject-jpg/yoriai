@@ -40,7 +40,7 @@ const world = (o = {}) => async (u) => {
   if (s.host.endsWith('opentimestamps.org')) return x === `/timestamp/${log.hex(root)}` && o.ready ? Uint8Array.from(bitcoin) : null;
   const other = o.lies === s.host, hash = { [H]: 'ab'.repeat(32), [REAL[1]]: 'ad'.repeat(32), [A.height]: o.after ?? A.hash };
   if (x.startsWith('/api/block-height/')) return enc(other ? 'cd'.repeat(32) : hash[x.split('/').pop()]);
-  return enc(JSON.stringify({ merkle_root: x.includes('ab'.repeat(32)) ? o.root ?? rootHex : x.includes('ad'.repeat(32)) ? o.root ?? log.hex(REAL[2].slice().reverse()) : '00'.repeat(32), timestamp: 1800000000 }));
+  return enc(JSON.stringify({ id: o.other ?? x.split('/').pop(), merkle_root: x.includes('ab'.repeat(32)) ? o.root ?? rootHex : x.includes('ad'.repeat(32)) ? o.root ?? log.hex(REAL[2].slice().reverse()) : '00'.repeat(32), timestamp: 1800000000 }));
 };
 for (const [what, get, proof] of [['a finished proof at hand', world(), done], ['the proof of the log, finished by a calendar', world({ proof: waiting, ready: true }), null], ['one explorer silent', world({ down: ['mempool'] }), done]]) {
   const b = await inBitcoin(C, get, proof); if (!b || b.height !== H || b.after.height !== A.height) bad.push(what);
@@ -52,6 +52,7 @@ for (const [what, get, proof] of [['every calendar silent', world({ proof: waiti
 }
 await breaks('a proof for another head', 3, 'another head', () => inBitcoin(with_((c) => { c.answer.receipt.inclusion.head.size += 1; }), world(), done));
 await breaks('a block without it', 3, 'does not hold', () => inBitcoin(C, world({ root: '11'.repeat(32) }), done));
+await breaks('an explorer that answers with another block', 3, 'another block than the one asked for', () => inBitcoin(C, world({ other: '12'.repeat(32) }), done));
 await breaks('two explorers that differ', 3, 'different blocks', () => inBitcoin(C, world({ lies: 'blockstream.info' }), done));
 await breaks('another block before the entry', 3, 'not the one the entry names', () => inBitcoin(C, world({ after: 'ef'.repeat(32) }), done));
 await breaks('half a proof', 3, 'cannot be read', () => inBitcoin(C, world(), done.slice(0, 60)));

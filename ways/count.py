@@ -41,9 +41,13 @@ TURNS = ['as listed', 'turned']
 
 
 def dates_in(text):
-    """(month, day) pairs written in a text: 2026-06-07, 7 June 2026, 7 June, June 7, 7 Jun."""
+    """(month, day) pairs written in a text: 2026-06-07, 2026/6/7, 7 June 2026, 7 June, June 7, 7 Jun; 07/06/2026 and 25/06 both ways."""
     out = set()
     for y, m, d in re.findall(r'\b(\d{4})-(\d{2})-(\d{2})\b', text):
+        out.add((int(m), int(d)))
+    for a, b in re.findall(r'(?<![\d/])(\d{1,2}(?=/\d{1,2}/\d)|\d{2})/(\d{1,2}(?=/\d)|\d{2})(?:/(?:\d{4}|\d{2}))?(?![\d/])', text):   # 07/06/2026 is read both ways: which one is meant is not said
+        out |= {(m, d) for m, d in ((int(a), int(b)), (int(b), int(a))) if 1 <= m <= 12}
+    for y, m, d in re.findall(r'\b(\d{4})/(\d{1,2})/(\d{1,2})\b', text):
         out.add((int(m), int(d)))
     t = text.lower()
     for d, m in re.findall(r'\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b', t):
@@ -272,6 +276,7 @@ def self_test():
     assert worked_out('Promise: pay by 15 April 2026.\nWhat happened: paid on 9 April 2026.', one['trace']) == (set(), set(), set())
     assert diagnose(one, 'Promise: pay by 15 April 2026.\nWhat happened: paid on 9 April 2026.', 'paid after the day') == 'misread'
     assert dates_in('on 1st May, June 7, 2026-06-08 and 9 Sept') == {(5, 1), (6, 7), (6, 8), (9, 9)}
+    assert dates_in('due 7/6/2026, paid 25/06, seen 2026/06/09, 3/4 of the wall, open 24/7') == {(7, 6), (6, 7), (6, 25), (6, 9)}, dates_in('due 7/6/2026, paid 25/06, seen 2026/06/09, 3/4 of the wall, open 24/7')
     assert numbers_in('paid 1,800 and 7.5 on 2026-06-08; 12') == {1800.0, 7.5, 12.0}
     q = {'format': 'yoriai-council-question-v1', 'title': 'T', 'question': 'Q?', 'purpose': 'P\nline', 'options': {'kept': 'a', 'broken': 'b'}, 'items': [{'id': 'P001', 'text': 'x "y" \\ z'}]}
     assert fingerprint(q) == '81ef82715d618579c554177a808f0f3f4ab7f45b36e5c3dd06783e6d679100fd', fingerprint(q)

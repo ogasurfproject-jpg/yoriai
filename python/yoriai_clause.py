@@ -230,6 +230,9 @@ def clause_of(x):
     purpose = trim(x["purpose"]) if isinstance(x.get("purpose"), str) else x.get("purpose")
     q = yc.question_of({"format": QUESTION, "question": x.get("question"), "purpose": "" if purpose is None else purpose, "options": x.get("options"),
                         "items": [{"id": "Q01", "text": agreed}]})
+    # the question adds two sentences to the purpose (question_for); a clause whose purpose leaves them no room could be agreed on and never ruled on
+    room = 8000 - 1 - len(HOW) - len(QUOTED)
+    need(not q["purpose"] or len(yc.units(q["purpose"])) <= room, "purpose is longer than %d characters: the question adds %d characters of its own to it" % (room, 8000 - room))
     ids = list(q["options"])
     o = x.get("outcomes")
     need(isinstance(o, dict) and sorted(o) == sorted(ids), "outcomes has to say what follows from each option: %s" % ", ".join(ids))

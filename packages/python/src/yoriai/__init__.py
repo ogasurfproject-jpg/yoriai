@@ -29,7 +29,7 @@ import sys
 import urllib.error
 import urllib.request
 
-__version__ = "0.16.27"
+__version__ = "0.16.28"
 SPEC = "yoriai-measure-v2"
 BASE = "https://yoriai-ai.com"
 __all__ = ["measure", "details", "missing_note", "beside", "published", "compare", "select", "from_promptfoo", "from_inspect", "from_deepeval", "from_otel", "verify_receipt", "verify_witness",

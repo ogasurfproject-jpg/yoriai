@@ -4,10 +4,11 @@
 // what the modules say into words. Nothing is sent anywhere: the page has no address to send to, and its Content Security Policy forbids it.
 import { put } from "node:fs";
 import DATA from "./data.mjs";
-import { EN, JA, JA_REFUSAL } from "./texts.mjs";
+import { EN, JA, JA_REFUSAL, lintShow } from "./texts.mjs";
 import { clauseOf, example, main, questionFor, statementsOf } from "./portable/clause.mjs";
 import { fileOf, fingerprint, parsed } from "./portable/council.mjs";
 import { fromIssue } from "./portable/council_issue.mjs";
+import { lint } from "./portable/clause_lint.mjs";
 
 for (const [f, text] of Object.entries(DATA)) put(new URL(f, import.meta.url).pathname, text);
 const T = document.documentElement.lang === "ja" ? JA : EN, $ = (id) => document.getElementById(id);
@@ -50,16 +51,20 @@ function update1() {
   mark(["side1", "side2", "agreed", "title", "question", "purpose", "undecided"], false);
   try {
     const c = clauseOf(draft1()), file = fileOf(c);
-    made1 = { c, file, print: fingerprint(c) }; last = 1; tell($("say1"), "ok", T.ok_clause); $("fp1").textContent = made1.print; $("file1").textContent = file; $("made1").hidden = false;
+    made1 = { c, file, print: fingerprint(c) }; last = 1; lint1(lint(c).findings); tell($("say1"), "ok", T.ok_clause); $("fp1").textContent = made1.print; $("file1").textContent = file; $("made1").hidden = false;
   } catch (e) {
     // a side is named by its place, not by the id the page made for it
     const ids = idsOf($("side1").value, $("side2").value), m = e.message.replace(/^side (\w+):/, (_, k) => `${k === ids[0] ? T.f_side1 : T.f_side2}:`), f = FIELD.find(([re]) => re.test(m));
-    made1 = null; $("made1").hidden = true;
+    made1 = null; $("made1").hidden = true; lint1([]);
     if (f && !empty(m)) mark(f[1], true);
     tell($("say1"), empty(m) ? "todo" : "bad", (empty(m) ? T.todo : T.refused) + said(m));
   }
   update3();
 }
+
+// what portable/clause_lint.mjs finds in the clause alone: a line of what was agreed that reads as another part (a warning), and a clause
+// that leaves the statements too little room (that stops; step 3 holds back its buttons for it too)
+function lint1(findings) { lintShow($("lint-agreed"), findings.filter((f) => f.part === "agreed"), T.lang, $("agreed")); lintShow($("lint1"), findings.filter((f) => f.part === "clause"), T.lang); }
 
 // 2. a clause that was sent: the command read, said in words
 async function open2() {
@@ -85,17 +90,25 @@ let last = 1;
 function using() { const one = made1 && { ...made1, from: T.from1 }, two = read2 && { ...read2, from: T.from2 }; return (last === 2 ? two || one : one || two) || null; }
 function update3() {
   const u = using(); $("form3").hidden = !u; made3 = null;
-  if (!u) { $("using3").textContent = T.s3_none; return; }
+  if (!u) { $("using3").textContent = T.s3_none; for (const id of ["lint-both", "lint3"]) lintShow($(id), [], T.lang); return; }
   $("using3").textContent = T.s3_using(u.print, u.from);
   const ids = Object.keys(u.c.parties), box = $("says3");
   if (box.dataset.for !== ids.map((k) => k + "=" + u.c.parties[k]).join("|")) {
     box.dataset.for = ids.map((k) => k + "=" + u.c.parties[k]).join("|");
-    box.replaceChildren(...ids.flatMap((k) => [el("label", { htmlFor: "says-" + k, textContent: T.f_says(u.c.parties[k]) }), el("p", { className: "quiet", textContent: T.f_says_hint }), Object.assign(el("textarea", { id: "says-" + k }), { oninput: update3 })]));
+    box.replaceChildren(...ids.flatMap((k) => [el("label", { htmlFor: "says-" + k, textContent: T.f_says(u.c.parties[k]) }), el("p", { className: "quiet", textContent: T.f_says_hint }), Object.assign(el("textarea", { id: "says-" + k }), { oninput: update3 }), el("div", { className: "lint", id: "lint-says-" + k })]));
+    for (const k of ids) $("says-" + k).setAttribute("aria-describedby", "lint-says-" + k);
   }
   const x = { format: "yoriai-statements-v1", clause_sha256: u.print, ...($("both").value ? { both: $("both").value } : {}), statements: Object.fromEntries(ids.map((k) => [k, $("says-" + k).value])) };
+  // what portable/clause_lint.mjs finds, under the field it is about, as it is typed (it need not hold yet); while one finding stops, the page
+  // makes no question and points to no way of asking the judges. The files stay the command's own: the watch changes no byte of them
+  const found = lint(u.c, { both: $("both").value, statements: Object.fromEntries(ids.map((k) => [k, $("says-" + k).value])) }).findings, held = found.some((f) => f.level === "stop");
+  lintShow($("lint-both"), found.filter((f) => f.part === "both"), T.lang, $("both"));
+  for (const k of ids) lintShow($("lint-says-" + k), found.filter((f) => f.part === `what ${k} says`), T.lang, $("says-" + k));
+  lintShow($("lint3"), found.filter((f) => f.part === "statements" || f.part === "clause" || (f.part === "agreed" && u.from === T.from2)), T.lang);
   try {
-    const s = statementsOf(x, u.c), q = questionFor(u.c, s); made3 = { s, q, statements: fileOf(s), question: fileOf(q) };
-    tell($("say3"), "ok", T.ok_statements); $("made3").hidden = false;
+    const s = statementsOf(x, u.c), q = questionFor(u.c, s); made3 = { s, q, statements: fileOf(s), question: fileOf(q), held };
+    tell($("say3"), held ? "bad" : "ok", held ? T.lint_held : T.ok_statements); $("made3").hidden = false;
+    $("save3s").disabled = held; $("save3q").disabled = held; $("next3").hidden = held;
     $("cmd3").textContent = "npx yoriai clause clause.json statements.json";
     issue3(u.c, q);
   } catch (e) { $("made3").hidden = true; const m = e.message.replace(/\bwhat (\w+) says\b/, (_, k) => `what ${u.c.parties[k] ?? k} says`); tell($("say3"), empty(m) ? "todo" : "bad", (empty(m) ? T.todo : T.refused) + said(m)); }
@@ -131,7 +144,7 @@ $("addopt").addEventListener("click", () => { if ($("optrows").children.length <
 $("save1").addEventListener("click", () => made1 && save("clause.json", made1.file));
 $("copy1").addEventListener("click", async () => { try { await navigator.clipboard.writeText(made1.print); $("copied1").textContent = T.copied; } catch { $("copied1").textContent = ""; } });
 $("open2").addEventListener("change", open2); $("both").addEventListener("input", update3);
-$("save3s").addEventListener("click", () => made3 && save("statements.json", made3.statements)); $("save3q").addEventListener("click", () => made3 && save("question.json", made3.question));
+$("save3s").addEventListener("click", () => made3 && !made3.held && save("statements.json", made3.statements)); $("save3q").addEventListener("click", () => made3 && !made3.held && save("question.json", made3.question));
 $("check4").addEventListener("click", check4);
 update1();
 document.documentElement.dataset.ready = "1";
